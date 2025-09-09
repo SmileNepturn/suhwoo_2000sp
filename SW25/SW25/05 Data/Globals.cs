@@ -9,7 +9,11 @@ namespace SW25
 {
     public static class Globals
     {
+        public static readonly string SWVERSION = "Ver 0.0.0.0";        // Program Version
+
+
         public static readonly string NONE = "NONE";
+
         /// <summary>
         /// 장비의 그라인더 갯수
         /// </summary>

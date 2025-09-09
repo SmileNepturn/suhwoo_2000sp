@@ -78,8 +78,10 @@ namespace SW25
 
         private void _Initialize()
         {
+            lbl_Ver.Text = Globals.SWVERSION;                   // 프로그램 버전 표시
+
             LogManager.Instance.SetDirectory(Paths.LOG);
-            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000MW PROGRAM START ■■■■■");
+            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000SP PROGRAM START ■■■■■");
 
             // Tool 폴더에 virtual 폴더 존재지 가상모드로 진행
             if (Directory.Exists(Paths.TOOLS + "virtual"))

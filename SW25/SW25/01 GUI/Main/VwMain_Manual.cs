@@ -135,7 +135,7 @@ namespace SW25.GUI
 
         private void _TickMotion()
         {
-            foreach (EAx axis in SeqManager.Axes[ESequence.GRIND1])
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
                 int num = (int)axis;
                 _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
@@ -178,7 +178,7 @@ namespace SW25.GUI
         {
             Button btn = sender as Button;
             EManual manual = (EManual)btn.Tag;
-            SeqManager.Manual(ESequence.GRIND1, manual);
+            SeqManager.Manual(ESequence.STAGE1, manual);
         }
 
         private async void ckb_Click(object sender, EventArgs e)

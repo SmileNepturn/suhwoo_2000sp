@@ -9,11 +9,11 @@ namespace SW25
 {
     public static class Paths
     {
-        private static readonly string BASE = @"D:\Suhwoo\SG2000MW\";
+        private static readonly string BASE = @"D:\Suhwoo\SG2000SP\";
         public static readonly string START = BASE + @"Program\";
-        public static readonly string LOG = BASE + @"Logs\";
-        public static readonly string SPC = BASE + @"SPC\";
-        public static readonly string ERR = BASE + @"Error\";
+        public static readonly string LOG = @"D:\LOG\SG2000SP\";
+        public static readonly string SPC = @"D:\LOG\SG2000SP\SPC\";
+        public static readonly string ERR = @"D:\LOG\SG2000SP\Error\";
         public static readonly string ERR_DB = BASE + @"Error\error.db";
         /// <summary>
         /// 레서피 파일 경로

@@ -15,11 +15,58 @@ namespace SW25
     public enum EAx
     {
         NONE = -1,
-        GRIND_X = 0,//1,
-        GRIND_Y = 1,//3,
-        GRIND_Z = 2,//5,
-        GRIND_PZ = 3,//4,
-        GRIND_DZ = 4,//2,
+        //GRIND_X = 0,//1,
+        //GRIND_Y = 1,//3,
+        //GRIND_Z = 2,//5,
+        //GRIND_PZ = 3,//4,
+        //GRIND_DZ = 4,//2,
+
+
+        IN_CONV_R1 = 0,     // In Conveyor 회전 R축 Master
+        IN_CONV_R2,         // In Conveyor 회전 R축 Slave
+        IN_CONV_Y1,         // In Conveyor 폭 조정 Y축
+        IN_CONV_Y2,         // In Conveyor 위치 이동 Y축
+        IN_CONV_BY,         // In Conveyor BCR Y축
+
+        IN_RAIL_Y,          // In rail 자재 폭 조절 Y축
+        IN_RAIL_X,          // In Rail Feeder X축
+        IN_RAIL_Z,          // In Rail Lifter Z축
+
+        PICKER1_X,          // Picker 1 X축
+        PICKER1_Z,          // Picker 1 Z축
+        PICKER1_R,          // Picker 1 R축
+
+        PICKER2_X,          // Picker 2 X축
+        PICKER2_Z,          // Picker 2 Z축
+        PICKER2_R,          // Picker 2 R축
+
+        DRYER_X,            // Dryer Pusher X축
+        DRYER_Z,            // Dryer Z축
+        DRYER_R,            // Dryer Rotate R축
+        DRYER_SR,           // Dryer Swing R축
+
+        OUT_CONV_R1,          // Out Conveyor 회전 R축 Master
+        OUT_CONV_R2,          // Out Conveyor 회전 R축 Slave
+        OUT_CONV_Y1,          // Out Conveyor 폭 조정 Y축
+        OUT_CONV_Y2,          // Out Conveyor 위치 이동 Y축
+
+        STAGE1_Y,           // Stage 1 Y축 (Table) 
+        STAGE1_Z,           // Stage 1 Z축 (Spindle)
+        STAGE1_PX,          // Stage 1 Probe X축
+        STAGE1_PZ,          // Stage 1 Probe Z축
+        STAGE1_DZ,          // Stage 1 Dresser Z축
+        STAGE1_R,           // Stage 1 Spindle R축
+        STAGE1_VX,          // Stage 1 Vision X축
+
+        STAGE2_Y,           // Stage 2 Y축 (Table) 
+        STAGE2_Z,           // Stage 2 Z축 (Spindle)
+        STAGE2_PX,          // Stage 2 Probe X축
+        STAGE2_PZ,          // Stage 2 Probe Z축
+        STAGE2_DZ,          // Stage 2 Dresser Z축
+        STAGE2_R,           // Stage 2 Spindle R축
+
+        MAX_AxisCount,      // 최대 축
+
     }
 
     public static class Motion
@@ -32,18 +79,29 @@ namespace SW25
 
         public static void Initiailize()
         {
-            _map = new List<int>
+            _map = new List<int>();
+
+            // List에 각 축의 번호를 추가한다.
+            foreach (EAx axis in Enum.GetValues(typeof(EAx)))
             {
-                (int)EAx.GRIND_X,
-                (int)EAx.GRIND_Y,
-                (int)EAx.GRIND_Z,
-                (int)EAx.GRIND_PZ,
-                (int)EAx.GRIND_DZ
-            };
+                _map.Add((int)axis);
+            }
+
+            //{
+            //    (int)EAx.GRIND_X,
+            //    (int)EAx.GRIND_Y,
+            //    (int)EAx.GRIND_Z,
+            //    (int)EAx.GRIND_PZ,
+            //    (int)EAx.GRIND_DZ
+            //};
+
             if (Data.IsVirtual)
-            { _manager = new VrAxisManager(_map, Paths.TOOLS_MOTION); }
+            { 
+                _manager = new VrAxisManager(_map, Paths.TOOLS_MOTION); 
+            }
             else
-            { _manager = new Wmx3AxisManager(_map, Paths.TOOLS_MOTION); }
+            {   _manager = new Wmx3AxisManager(_map, Paths.TOOLS_MOTION); 
+            }
         }
 
         public static IAxis GetAxis(EAx axis)
@@ -69,32 +127,83 @@ namespace SW25
                 return "ERROR:The set position is less than the minimum limit.";
             }
 
+
             switch (axis)
             {
-                case EAx.GRIND_X:
+                //case EAx.GRIND_X:
+                //    {
+                //        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                //            return "ERROR:The probe Z-axis is not in the wait position.";
+                //        break;
+                //    }
+                //case EAx.GRIND_Y:
+                //    {
+                //        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                //            return "ERROR:The probe Z-axis is not in the wait position.";
+                //        break;
+                //    }
+
+
+                case EAx.IN_CONV_R1:         // In Conveyor 회전 R축 Master
+                case EAx.IN_CONV_R2:         // In Conveyor 회전 R축 Slave
+                case EAx.IN_CONV_Y1:         // In Conveyor 폭 조정 Y축
+                case EAx.IN_CONV_Y2:         // In Conveyor 위치 이동 Y축
+                case EAx.IN_CONV_BY:         // In Conveyor BCR Y축
+
+                case EAx.IN_RAIL_Y:          // In rail 자재 폭 조절 Y축
+                case EAx.IN_RAIL_X:          // In Rail Feeder X축
+                case EAx.IN_RAIL_Z:          // In Rail Lifter Z축
+
+                case EAx.PICKER1_X:          // Picker 1 X축
+                case EAx.PICKER1_Z:          // Picker 1 Z축
+                case EAx.PICKER1_R:          // Picker 1 R축
+
+                case EAx.PICKER2_X:          // Picker 2 X축
+                case EAx.PICKER2_Z:          // Picker 2 Z축
+                case EAx.PICKER2_R:          // Picker 2 R축
+
+                case EAx.DRYER_X:            // Dryer Pusher X축
+                case EAx.DRYER_Z:            // Dryer Z축
+                case EAx.DRYER_R:            // Dryer Rotate R축
+                case EAx.DRYER_SR:           // Dryer Swing R축
+
+                case EAx.OUT_CONV_R1:          // Out Conveyor 회전 R축 Master
+                case EAx.OUT_CONV_R2:          // Out Conveyor 회전 R축 Slave
+                case EAx.OUT_CONV_Y1:          // Out Conveyor 폭 조정 Y축
+                case EAx.OUT_CONV_Y2:          // Out Conveyor 위치 이동 Y축
+                    break;
+
+                case EAx.STAGE1_Y:           // Stage 1 Y축 (Table) 
+                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
                     {
-                        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
-                            return "ERROR:The probe Z-axis is not in the wait position.";
-                        break;
+                        return "ERROR:The probe Z-axis is not in the wait position.";
                     }
-                case EAx.GRIND_Y:
+                    break;
+
+                case EAx.STAGE1_Z:           // Stage 1 Z축 (Spindle)
+                    break;
+
+                case EAx.STAGE1_PX:          // Stage 1 Probe X축
+                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
                     {
-                        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
-                            return "ERROR:The probe Z-axis is not in the wait position.";
-                        break;
+                        return "ERROR:The probe Z-axis is not in the wait position.";
                     }
-                case EAx.GRIND_Z:
-                    {
-                        break;
-                    }
-                case EAx.GRIND_PZ:
-                    {
-                        break;
-                    }
-                case EAx.GRIND_DZ:
-                    {
-                        break;
-                    }
+                    break;
+
+                case EAx.STAGE1_PZ:          // Stage 1 Probe Z축
+                case EAx.STAGE1_DZ:          // Stage 1 Dresser Z축
+                case EAx.STAGE1_R:           // Stage 1 Spindle R축
+                case EAx.STAGE1_VX:          // Stage 1 Vision X축
+
+                case EAx.STAGE2_Y:           // Stage 2 Y축 (Table) 
+                case EAx.STAGE2_Z:           // Stage 2 Z축 (Spindle)
+                case EAx.STAGE2_PX:          // Stage 2 Probe X축
+                case EAx.STAGE2_PZ:          // Stage 2 Probe Z축
+                case EAx.STAGE2_DZ:          // Stage 2 Dresser Z축
+                case EAx.STAGE2_R:           // Stage 2 Spindle R축
+                    break;
+
+
             }
 
             return Globals.NONE;

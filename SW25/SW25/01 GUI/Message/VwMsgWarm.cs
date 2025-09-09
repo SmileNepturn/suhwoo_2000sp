@@ -46,7 +46,7 @@ namespace SW25.MessageUI
             { lbl_Elp.Text = $"{Option.General.WarmUp_Interval}/{Option.General.WarmUp_Interval}"; }
 
             if (Data.State == EState.MANUAL 
-                && Data.CurSequence[ESequence.GRIND1] == EManual.GRD_WARMUP 
+                && Data.CurSequence[ESequence.STAGE1] == EManual.GRD_WARMUP 
                 && Data.Grind[0].WarmUpTarget != DateTime.MinValue)
             { lbl_Rem.Text = $"{(Data.Grind[0].WarmUpTarget - DateTime.Now).TotalMinutes}/{Option.General.WarmUp_Time}"; }
             else
@@ -76,7 +76,7 @@ namespace SW25.MessageUI
 
         private void btn_Warm_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_WARMUP);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_WARMUP);
         }
 
         private void btn_Stop_Click(object sender, EventArgs e)

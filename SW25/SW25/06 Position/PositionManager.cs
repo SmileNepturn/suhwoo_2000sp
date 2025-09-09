@@ -13,81 +13,81 @@ namespace SW25
         public static void Initialize()
         {
             List = new Dictionary<ESequence, List<VwPosItem>>();
-            _InitGrind(ESequence.GRIND1);
+            _InitGrind(ESequence.STAGE1);
         }
 
         private static void _InitGrind(ESequence seq)
         {
             List[seq] = new List<VwPosItem>();
-            int num = seq == ESequence.GRIND1 ? 0 : 1;
+            int num = seq == ESequence.STAGE1 ? 0 : 1;
             // Table Axis ////////////////////////////////////////////////////////////
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Wait",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_Wait,
                 (val) => PosSystem.Grinds[num].Tbl_Wait = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Table Clean Start",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_CleanS,
                 (val) => PosSystem.Grinds[num].Tbl_CleanS = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Table Clean End",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_CleanE,
                 (val) => PosSystem.Grinds[num].Tbl_CleanE = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Grinding Start",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_GrdS,
                 (val) => PosSystem.Grinds[num].Tbl_GrdS = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Grinding End",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_GrdE,
                 (val) => PosSystem.Grinds[num].Tbl_GrdE = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Dressing Start",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_DrsS,
                 (val) => PosSystem.Grinds[num].Tbl_DrsS = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Dressing End",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosSystem.Grinds[num].Tbl_DrsE,
                 (val) => PosSystem.Grinds[num].Tbl_DrsE = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Probe Meets Tool Setter",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosBase.Grinds[num].Tbl_Ts2Prb,
                 (val) => PosBase.Grinds[num].Tbl_Ts2Prb = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Spindle Meets Tool Setter",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosBase.Grinds[num].Tbl_Ts2Spl,
                 (val) => PosBase.Grinds[num].Tbl_Ts2Spl = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Laser Meets Tool Setter",
-                EAx.GRIND_X,
+                EAx.STAGE1_Y,
                 () => PosBase.Grinds[num].Tbl_Ts2Lsr,
                 (val) => PosBase.Grinds[num].Tbl_Ts2Lsr = val
             ));
@@ -95,35 +95,35 @@ namespace SW25
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Wait",
-                EAx.GRIND_Y,
+                EAx.STAGE1_PX,
                 () => PosSystem.Grinds[num].Prb_Wait,
                 (val) => PosSystem.Grinds[num].Prb_Wait = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Porbe Meets Tool Setter",
-                EAx.GRIND_Y,
+                EAx.STAGE1_PX,
                 () => PosBase.Grinds[num].Prb_Ts2Prb,
                 (val) => PosBase.Grinds[num].Prb_Ts2Prb = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Laser Head 1 Meets Probe",
-                EAx.GRIND_Y,
+                EAx.STAGE1_PX,
                 () => PosBase.Grinds[num].Prb_Head[0],
                 (val) => PosBase.Grinds[num].Prb_Head[0] = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Laser Head 2 Meets Probe",
-                EAx.GRIND_Y,
+                EAx.STAGE1_PX,
                 () => PosBase.Grinds[num].Prb_Head[1],
                 (val) => PosBase.Grinds[num].Prb_Head[1] = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Laser Head 3 Meets Probe",
-                EAx.GRIND_Y,
+                EAx.STAGE1_PX,
                 () => PosBase.Grinds[num].Prb_Head[2],
                 (val) => PosBase.Grinds[num].Prb_Head[2] = val
             ));
@@ -131,21 +131,21 @@ namespace SW25
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Wait",
-                EAx.GRIND_Z,
+                EAx.STAGE1_Z,
                 () => PosSystem.Grinds[num].SplZ_Wait,
                 (val) => PosSystem.Grinds[num].SplZ_Wait = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Able",
-                EAx.GRIND_Z,
+                EAx.STAGE1_Z,
                 () => PosSystem.Grinds[num].SplZ_Able,
                 (val) => PosSystem.Grinds[num].SplZ_Able = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Wheel Base Contact Tool Setter",
-                EAx.GRIND_Z,
+                EAx.STAGE1_Z,
                 () => PosBase.Grinds[num].Spl_WhlBaseValue,
                 (val) => PosBase.Grinds[num].Spl_WhlBaseValue = val
             ));
@@ -153,14 +153,14 @@ namespace SW25
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Wait",
-                EAx.GRIND_PZ,
+                EAx.STAGE1_PZ,
                 () => PosSystem.Grinds[num].PrbZ_Wait,
                 (val) => PosSystem.Grinds[num].PrbZ_Wait = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Down",
-                EAx.GRIND_PZ,
+                EAx.STAGE1_PZ,
                 () => PosSystem.Grinds[num].PrbZ_Down,
                 (val) => PosSystem.Grinds[num].PrbZ_Down = val
             ));
@@ -168,14 +168,14 @@ namespace SW25
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Wait",
-                EAx.GRIND_DZ,
+                EAx.STAGE1_DZ,
                 () => PosSystem.Grinds[num].DrsZ_Wait,
                 (val) => PosSystem.Grinds[num].DrsZ_Wait = val
             ));
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
                 "Up",
-                EAx.GRIND_DZ,
+                EAx.STAGE1_DZ,
                 () => PosSystem.Grinds[num].DrsZ_Up,
                 (val) => PosSystem.Grinds[num].DrsZ_Up = val
             ));

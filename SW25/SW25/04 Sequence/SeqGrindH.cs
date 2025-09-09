@@ -8,7 +8,7 @@ using System.Collections.Generic;
 
 namespace SW25.Sequence
 {
-    public enum EGrindUnit
+    public enum EStageUnit
     {
         NONE = 0,
         //IPG,
@@ -34,7 +34,7 @@ namespace SW25.Sequence
         PROBE_SUHTTER,
     }
 
-    public enum EGrindClean
+    public enum EStageClean
     {
         STRIP = 0,
         TABLE,
@@ -48,7 +48,7 @@ namespace SW25.Sequence
         TABLEGRD,
     }
 
-    public partial class SeqGrind : SeqBase
+    public partial class SeqStage: SeqBase
     {
         private const string BEFORE = "BEFORE";
         private const string AFTER = "AFTER";
@@ -59,11 +59,11 @@ namespace SW25.Sequence
 
         private readonly DataGrind _data;
 
-        private readonly EAx _axPrb = EAx.GRIND_Y;
-        private readonly EAx _axTbl = EAx.GRIND_X;
-        private readonly EAx _axSpl = EAx.GRIND_Z;
-        private readonly EAx _axPZ = EAx.GRIND_PZ;
-        private readonly EAx _axDZ = EAx.GRIND_DZ;
+        private readonly EAx _axPrb = EAx.STAGE1_PX;
+        private readonly EAx _axTbl = EAx.STAGE1_Y;
+        private readonly EAx _axSpl = EAx.STAGE1_Z;
+        private readonly EAx _axPZ = EAx.STAGE1_PZ;
+        private readonly EAx _axDZ = EAx.STAGE1_DZ;
         private readonly ISpl _spl;
         private readonly IProbe _prb;
         private readonly ILaser _lsr;
@@ -189,10 +189,10 @@ namespace SW25.Sequence
         private double _cleanPosE = 0;
         #endregion
 
-        public SeqGrind(ESequence stage)
+        public SeqStage(ESequence stage, int Idx)
         {
             _seq = stage;
-            _number = (int)_seq;
+            _number = (int)Idx;
 
             _data = Data.Grind[_number];
 
@@ -212,7 +212,7 @@ namespace SW25.Sequence
                 _pos.Add(axis, 0);
             }
 
-            _part = "Grind 1";
+            _part = "Stage 1";
 
             // 시퀀스 관련 초기화
             _Null();

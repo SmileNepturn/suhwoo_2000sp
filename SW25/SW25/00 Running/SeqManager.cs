@@ -10,16 +10,23 @@ namespace SW25
 {
     public enum ESequence
     {
-        GRIND1 = 0,
+        INCONV = 0,         // In Conveyor
+        INRAIL = 1,         // In Rail
+        PICKER1 = 2,        // Picker 1
+        STAGE1 = 3,         // Stage 1
+        STAGE2 = 4,         // Stage 2
+        PICKER2 = 5,        // Picker 2
+        DRYER = 6,          // Dryer
+        OUTCONV = 7,        // Cout Conveyor
 
-        LOADER = 10,
-        INRAIL = 11,
+        //LOADER = 10,
+        //INRAIL = 11,
 
-        PICKER1 = 20,
-        PICKER2 = 21,
+        //PICKER1 = 20,
+        //PICKER2 = 21,
 
-        DRYER = 30,
-        UNLOADER = 31,
+        //DRYER = 30,
+        //UNLOADER = 31,
     }
 
     public enum EManual
@@ -68,15 +75,80 @@ namespace SW25
 
         public static void Initialize()
         {
-            _seqAxes[ESequence.GRIND1] = new List<EAx>
+            // 각 Module unit별 초기화
+            _seqAxes[ESequence.INCONV] = new List<EAx>
             {
-                EAx.GRIND_X,
-                EAx.GRIND_Y,
-                EAx.GRIND_Z,
-                EAx.GRIND_PZ,
-                EAx.GRIND_DZ,
+                EAx.IN_CONV_R1,         // In Conveyor 회전 R축 Master
+                EAx.IN_CONV_R2,         // In Conveyor 회전 R축 Slave
+                EAx.IN_CONV_Y1,         // In Conveyor 폭 조정 Y축
+                EAx.IN_CONV_Y2,         // In Conveyor 위치 이동 Y축
+                EAx.IN_CONV_BY,         // In Conveyor BCR Y축// Barcode Y
             };
-            _seqMap[ESequence.GRIND1] = new SeqGrind(ESequence.GRIND1);
+
+            _seqAxes[ESequence.INRAIL] = new List<EAx>
+            {
+                EAx.IN_RAIL_Y,          // In rail 자재 폭 조절 Y축
+                EAx.IN_RAIL_X,          // In Rail Feeder X축
+                EAx.IN_RAIL_Z,          // In Rail Lifter Z축
+            };
+
+            _seqAxes[ESequence.PICKER1] = new List<EAx>
+            {
+                EAx.PICKER1_X,          // Picker 1 X축
+                EAx.PICKER1_Z,          // Picker 1 Z축
+                EAx.PICKER1_R,          // Picker 1 R축
+            };
+
+            _seqAxes[ESequence.PICKER2] = new List<EAx>
+            {
+                EAx.PICKER2_X,          // Picker 2 X축
+                EAx.PICKER2_Z,          // Picker 2 Z축
+                EAx.PICKER2_R,          // Picker 2 R축
+            };
+
+            _seqAxes[ESequence.DRYER] = new List<EAx>
+            {
+                EAx.DRYER_X,            // Dryer Pusher X축
+                EAx.DRYER_Z,            // Dryer Z축
+                EAx.DRYER_R,            // Dryer Rotate R축
+                EAx.DRYER_SR,           // Dryer Swing R축
+            };
+
+
+            _seqAxes[ESequence.OUTCONV] = new List<EAx>
+            {
+                EAx.OUT_CONV_R1,          // Out Conveyor 회전 R축 Master
+                EAx.OUT_CONV_R2,          // Out Conveyor 회전 R축 Slave
+                EAx.OUT_CONV_Y1,          // Out Conveyor 폭 조정 Y축
+                EAx.OUT_CONV_Y2,          // Out Conveyor 위치 이동 Y축
+            };
+
+
+            _seqAxes[ESequence.STAGE1] = new List<EAx>
+            {
+                EAx.STAGE1_Y,           // Stage 1 Y축 (Table) 
+                EAx.STAGE1_Z,           // Stage 1 Z축 (Spindle)
+                EAx.STAGE1_PX,          // Stage 1 Probe X축
+                EAx.STAGE1_PZ,          // Stage 1 Probe Z축
+                EAx.STAGE1_DZ,          // Stage 1 Dresser Z축
+                EAx.STAGE1_R,           // Stage 1 Spindle R축
+                EAx.STAGE1_VX,          // Stage 1 Vision X축
+            };
+
+
+            _seqAxes[ESequence.STAGE2] = new List<EAx>
+            {
+                EAx.STAGE2_Y,           // Stage 2 Y축 (Table) 
+                EAx.STAGE2_Z,           // Stage 2 Z축 (Spindle)
+                EAx.STAGE2_PX,          // Stage 2 Probe X축
+                EAx.STAGE2_PZ,          // Stage 2 Probe Z축
+                EAx.STAGE2_DZ,          // Stage 2 Dresser Z축
+                EAx.STAGE2_R,           // Stage 2 Spindle R축
+            };
+
+
+
+            _seqMap[ESequence.STAGE1] = new SeqStage(ESequence.STAGE1, 0);
 
             //_seqMap[ESequence.LOADER] = new SeqLoader(ESequence.LOADER);
             //_seqMap[ESequence.INRAIL] = new SeqInrail(ESequence.INRAIL);
@@ -142,7 +214,7 @@ namespace SW25
                 if (isOk)
                 {
                     Data.Grind[0].StripID = value1;
-                    _seqMap[ESequence.GRIND1].Start(EManual.GRD_GRINDING);
+                    _seqMap[ESequence.STAGE1].Start(EManual.GRD_GRINDING);
                 }
                 _isShow = false;
             }

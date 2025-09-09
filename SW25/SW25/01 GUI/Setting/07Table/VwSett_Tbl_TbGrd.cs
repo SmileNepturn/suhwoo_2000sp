@@ -78,7 +78,7 @@ namespace SW25.GUI.TABLE
         {
             btn_Grd.Enabled = Data.IsEnable;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.GRIND1])
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
                 int num = (int)axis;
                 _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
@@ -201,7 +201,7 @@ namespace SW25.GUI.TABLE
 
         private void btn_Mea_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_MEASURE_TABLE);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_TABLE);
         }
 
     }

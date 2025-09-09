@@ -27,7 +27,7 @@ namespace SW25.GUI.PositionUI
             InitializeComponent();
 
             _view = new ViewManager<Eview>(pnl_View);
-            _view.Register(Eview.GRIND1, new VwPosList(ESequence.GRIND1, EPosType.SYSTEM)); 
+            _view.Register(Eview.GRIND1, new VwPosList(ESequence.STAGE1, EPosType.SYSTEM)); 
 
             rdb_Grd1.Tag = Eview.GRIND1;
         }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace SW25.Sequence
 {
-    public partial class SeqGrind
+    public partial class SeqStage
     {
         protected override void _Log(string msg, ELogLevel level = ELogLevel.INFO)
         {

@@ -68,7 +68,7 @@ namespace SW25.PosUI
             _DrawIO();
             _DrawPos(type);
 
-            if (seq == ESequence.GRIND1 && type == EPosType.BASE)
+            if (seq == ESequence.STAGE1 && type == EPosType.BASE)
             { btn_MeaMeca.Visible = true; }
 
             if (Globals.PAD_OPTION == 1)
@@ -81,7 +81,7 @@ namespace SW25.PosUI
         public void Open()
         {
             cmb_Axis.SelectedIndex = 0;
-            Axis = EAx.GRIND_X;
+            Axis = EAx.IN_CONV_R1;
 
             _isJog = true;
 

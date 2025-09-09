@@ -34,7 +34,7 @@ namespace SW25.GUI.ToolUI
             InitializeComponent();
 
             _LoadAxisNames();
-            _axis = (int)EAx.GRIND_X;
+            _axis = (int)EAx.IN_CONV_R1;            // 가장 첫번째 축 ???
 
             if (lbx_Axis.Items.Count > 0)
                 lbx_Axis.SelectedIndex = 0;

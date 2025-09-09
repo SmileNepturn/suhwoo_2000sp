@@ -44,7 +44,7 @@ namespace SW25.GUI
 
         public void OnTick()
         {
-            lbl_Seq.Text = Data.CurSequence[ESequence.GRIND1].ToString();
+            lbl_Seq.Text = Data.CurSequence[ESequence.STAGE1].ToString();
             lbl_Strip.Text = "-";
             lbl_Pad.Text = Data.Grind[0].Pad.Name;
             lbl_Recipe.Text = Data.Grind[0].Recipe.Name;
@@ -64,16 +64,16 @@ namespace SW25.GUI
             _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE_WATER);
             ckb_Lamp.Checked = Io.Get(EIo.Y_MAIN_ROOM_LAMP_ON);
 
-            lbl_XPos.Text = Motion.Manager.GetAxis((int)EAx.GRIND_X).GetEnc().ToString();
-            lbl_XVel.Text = Motion.Manager.GetAxis((int)EAx.GRIND_X).GetVel().ToString();
-            lbl_YPos.Text = Motion.Manager.GetAxis((int)EAx.GRIND_Y).GetEnc().ToString();
-            lbl_YVel.Text = Motion.Manager.GetAxis((int)EAx.GRIND_Y).GetVel().ToString();
-            lbl_ZPos.Text = Motion.Manager.GetAxis((int)EAx.GRIND_Z).GetEnc().ToString();
-            lbl_ZVel.Text = Motion.Manager.GetAxis((int)EAx.GRIND_Z).GetVel().ToString();
-            lbl_PzPos.Text = Motion.Manager.GetAxis((int)EAx.GRIND_PZ).GetEnc().ToString();
-            lbl_PzVel.Text = Motion.Manager.GetAxis((int)EAx.GRIND_PZ).GetVel().ToString();
-            lbl_DzPos.Text = Motion.Manager.GetAxis((int)EAx.GRIND_DZ).GetEnc().ToString();
-            lbl_DzVel.Text = Motion.Manager.GetAxis((int)EAx.GRIND_DZ).GetVel().ToString();
+            lbl_YPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Y).GetEnc().ToString();
+            lbl_YVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Y).GetVel().ToString();
+            lbl_PXPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PX).GetEnc().ToString();
+            lbl_PXVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PX).GetVel().ToString();
+            lbl_ZPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Z).GetEnc().ToString();
+            lbl_ZVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Z).GetVel().ToString();
+            lbl_PzPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PZ).GetEnc().ToString();
+            lbl_PzVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PZ).GetVel().ToString();
+            lbl_DzPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_DZ).GetEnc().ToString();
+            lbl_DzVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_DZ).GetVel().ToString();
 
             lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_AIR1)];
@@ -171,7 +171,7 @@ namespace SW25.GUI
 
         private void btn_Init_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_INITIAL);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_INITIAL);
         }
 
         private void btn_Grd_Click(object sender, EventArgs e)

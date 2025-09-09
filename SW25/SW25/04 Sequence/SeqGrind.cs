@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace SW25.Sequence
 {
-    public partial class SeqGrind : ISequence
+    public partial class SeqStage : ISequence
     {
         /// <summary>
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
@@ -23,19 +23,19 @@ namespace SW25.Sequence
             EErr err = EErr.NONE;
             switch (axis)
             {
-                case EAx.GRIND_X:
+                case EAx.STAGE1_PX:
                     err = EErr.GRIND_X_AXIS_ERROR;
                     break;
-                case EAx.GRIND_Y:
+                case EAx.STAGE1_Y:
                     err = EErr.GRIND_Y_AXIS_ERROR;
                     break;
-                case EAx.GRIND_Z:
+                case EAx.STAGE1_Z:
                     err = EErr.GRIND_Z_AXIS_ERROR;
                     break;
-                case EAx.GRIND_PZ:
+                case EAx.STAGE1_PZ:
                     err = EErr.GRIND_PZ_AXIS_ERROR;
                     break;
-                case EAx.GRIND_DZ:
+                case EAx.STAGE1_DZ:
                     err = EErr.GRIND_DZ_AXIS_ERROR;
                     break;
             }
@@ -285,7 +285,7 @@ namespace SW25.Sequence
         private void _Work_CleanTable()
         {
             Data.CurSequence[_seq] = EManual.GRD_CLEAN_TABLE;
-            Cycle_Clean(EGrindClean.TABLE);
+            Cycle_Clean(EStageClean.TABLE);
             if (_done == EDone.Finish)
             {
                 if (State == EState.ToSTOP)
@@ -320,7 +320,7 @@ namespace SW25.Sequence
         private void _Work_CleanStrip()
         {
             Data.CurSequence[_seq] = EManual.GRD_CLEAN_STRIP;
-            Cycle_Clean(EGrindClean.STRIP);
+            Cycle_Clean(EStageClean.STRIP);
             if (_done == EDone.Finish)
             {
                 if (State == EState.ToSTOP)
@@ -1427,7 +1427,7 @@ namespace SW25.Sequence
             }
         }
 
-        public void Cycle_Clean(EGrindClean type)
+        public void Cycle_Clean(EStageClean type)
         {
             switch (_step)
             {
@@ -1439,7 +1439,7 @@ namespace SW25.Sequence
 
                 case STEP_START:    // [공통] 시작
                     {
-                        _Log($"===== CLEANING {(type == EGrindClean.TABLE ? "TABLE" : "STRIP")} START =====");
+                        _Log($"===== CLEANING {(type == EStageClean.TABLE ? "TABLE" : "STRIP")} START =====");
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -1496,9 +1496,9 @@ namespace SW25.Sequence
 
                 case STEP_LOOP:    // [준비] 동작 구분 (스폰지, 워터나이프, 에어나이프), 종료 체크
                     {
-                        int sponge = (type == EGrindClean.TABLE) ? Option.Grinds[_number].CleanTbl_SpongeCount : 0;
-                        int wknife = (type == EGrindClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeCount : Option.Grinds[_number].CleanStr_WKnifeCount;
-                        int aknife = (type == EGrindClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeCount : Option.Grinds[_number].CleanStr_AKnifeCount;
+                        int sponge = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_SpongeCount : 0;
+                        int wknife = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeCount : Option.Grinds[_number].CleanStr_WKnifeCount;
+                        int aknife = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeCount : Option.Grinds[_number].CleanStr_AKnifeCount;
                         if (sponge > 0 && _cleanSponge == 0)
                         {
                             _cleanCnt = sponge;
@@ -1511,7 +1511,7 @@ namespace SW25.Sequence
                         else if (wknife > 0 && _cleanWKnife == 0)
                         {
                             _cleanCnt = wknife;
-                            _cleanVel = (type == EGrindClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeSpeed : Option.Grinds[_number].CleanStr_WKnifeSpeed;
+                            _cleanVel = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeSpeed : Option.Grinds[_number].CleanStr_WKnifeSpeed;
                             _cleanPosS = PosSystem.Grinds[_number].Tbl_CleanS;
                             _cleanPosE = PosSystem.Grinds[_number].Tbl_CleanE;
                             _Log($"Water Knife cleaning start.  Count : {wknife}");
@@ -1520,7 +1520,7 @@ namespace SW25.Sequence
                         else if (aknife > 0 && _cleanAKnife == 0)
                         {
                             _cleanCnt = aknife;
-                            _cleanVel = (type == EGrindClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeSpeed : Option.Grinds[_number].CleanStr_AKnifeSpeed;
+                            _cleanVel = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeSpeed : Option.Grinds[_number].CleanStr_AKnifeSpeed;
                             _cleanPosS = PosSystem.Grinds[_number].Tbl_CleanS;
                             _cleanPosE = PosSystem.Grinds[_number].Tbl_CleanE;
                             _Log($"Air knife cleaning start.  Count : {aknife}");

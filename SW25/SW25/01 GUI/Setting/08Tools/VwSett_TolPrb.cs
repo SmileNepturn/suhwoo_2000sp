@@ -106,7 +106,7 @@ namespace SW25.GUI.ToolUI
             else
             { lbl_Val.Text = "-"; }
 
-            if (Data.CurSequence[ESequence.GRIND1] == EManual.GRD_MEASURE_PROBE_REPEAT)
+            if (Data.CurSequence[ESequence.STAGE1] == EManual.GRD_MEASURE_PROBE_REPEAT)
             {
                 for (int i = 0; i < 10; i++)
                 {
@@ -162,7 +162,7 @@ namespace SW25.GUI.ToolUI
         }
         private void btn_MeaStart_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_MEASURE_PROBE_REPEAT);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_PROBE_REPEAT);
         }
         private void btn_Open_Click(object sender, EventArgs e)
         {

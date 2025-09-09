@@ -8,7 +8,7 @@
     <ProjectGuid>{CB4B2C3B-0726-4AC8-930D-9AA12E1FD047}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>SW25</RootNamespace>
-    <AssemblyName>SG2000MW</AssemblyName>
+    <AssemblyName>SG2000SP</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -36,7 +36,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\..\Suhwoo\SG2000MW\Program\</OutputPath>
+    <OutputPath>D:\Suhwoo\SG2000SP\Program\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>

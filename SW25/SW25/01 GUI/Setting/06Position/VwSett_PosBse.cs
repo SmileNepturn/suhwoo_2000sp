@@ -29,7 +29,7 @@ namespace SW25.GUI.PositionUI
 
             _view = new ViewManager<Eview>(pnl_View);
             _view.Register(Eview.DIMENSION1, new VwSett_PosBse_Dim(0));
-            _view.Register(Eview.GRIND1, new VwPosList(ESequence.GRIND1, EPosType.BASE));
+            _view.Register(Eview.GRIND1, new VwPosList(ESequence.STAGE1, EPosType.BASE));
 
             rdb_Dim1.Tag = Eview.DIMENSION1;
             rdb_Grd1.Tag = Eview.GRIND1;

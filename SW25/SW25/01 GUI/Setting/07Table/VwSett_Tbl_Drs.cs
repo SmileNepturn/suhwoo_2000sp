@@ -81,7 +81,7 @@ namespace SW25.GUI.TABLE
             btn_MeaDrs.Enabled = Data.IsEnable;
             btn_MeaWhl.Enabled = Data.IsEnable;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.GRIND1])
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
                 int num = (int)axis;
                 _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
@@ -160,17 +160,17 @@ namespace SW25.GUI.TABLE
 
         private void btn_Drs_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_DRESSING_TBL);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_DRESSING_TBL);
         }
 
         private void btn_MeaWhl_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_MEASURE_WHEEL_TBL);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_WHEEL_TBL);
         }
 
         private void btn_MeaDrs_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_MEASURE_DRESSER_TBL);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_DRESSER_TBL);
         }
 
         private void btn_Stop_Click(object sender, EventArgs e)

@@ -147,7 +147,7 @@ namespace SW25.GUI.ToolUI
                 }
             }
 
-            SeqManager.Manual(ESequence.GRIND1, EManual.GRD_MEASURE_LASER);
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_LASER);
             _isDraw = true;
         }
 

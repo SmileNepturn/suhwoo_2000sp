@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5AB76007-C1D9-4A93-9D0B-D8684F6D4457}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SwTools</RootNamespace>
+    <AssemblyName>SwTools</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AdvancedMotionApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\AdvancedMotionApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="ApiBufferApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\ApiBufferApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="CoreMotionApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\CoreMotionApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="EcApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\EcApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="EventApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\EventApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="IOApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\IOApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UserMemoryApi_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\UserMemoryApi_CLRLib.dll</HintPath>
+    </Reference>
+    <Reference Include="WMX3Api_CLRLib">
+      <HintPath>C:\Program Files\SoftServo\WMX3\Lib\WMX3Api_CLRLib.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Define.cs" />
+    <Compile Include="IO\IIoManager.cs" />
+    <Compile Include="IO\IoBase.cs" />
+    <Compile Include="IO\Virtual\VrIo.cs" />
+    <Compile Include="IO\Virtual\VrIoManager.cs" />
+    <Compile Include="IO\Wmx3\Wmx3Io.cs" />
+    <Compile Include="IO\Wmx3\Wmx3IoManager.cs" />
+    <Compile Include="Laser\Define.cs" />
+    <Compile Include="Laser\Filter.cs" />
+    <Compile Include="Laser\ILaser.cs" />
+    <Compile Include="Laser\ILaserManager.cs" />
+    <Compile Include="Laser\LaserBase.cs" />
+    <Compile Include="Laser\Virtual\VrLaserManager.cs" />
+    <Compile Include="Laser\Virtual\VrLaser.cs" />
+    <Compile Include="Laser\Keyence\KeyenceLaser.cs" />
+    <Compile Include="Laser\Keyence\KeyenceLaserManager.cs" />
+    <Compile Include="Laser\Keyence\NativeMethods.cs" />
+    <Compile Include="Motion\AxisBase.cs" />
+    <Compile Include="Motion\Virtual\VrAxis.cs" />
+    <Compile Include="Motion\Virtual\VrAxisManager.cs" />
+    <Compile Include="Motion\Wmx3\Wmx3Axis.cs" />
+    <Compile Include="Motion\Wmx3\Wmx3AxisManager.cs" />
+    <Compile Include="Motion\IAxis.cs" />
+    <Compile Include="Motion\IAxisManager.cs" />
+    <Compile Include="Probe\IPrbManager.cs" />
+    <Compile Include="Probe\IProbe.cs" />
+    <Compile Include="Probe\ProbeBase.cs" />
+    <Compile Include="Probe\Virtual\VrPrbManager.cs" />
+    <Compile Include="Probe\Virtual\VrProbe.cs" />
+    <Compile Include="Probe\Keyence\KeyenceProbe.cs" />
+    <Compile Include="Probe\Keyence\KeyencePrbManager.cs" />
+    <Compile Include="Spindle\SplBase.cs" />
+    <Compile Include="Spindle\ISpl.cs" />
+    <Compile Include="Spindle\ISplManager.cs" />
+    <Compile Include="Spindle\Virtual\VrSpl.cs" />
+    <Compile Include="Spindle\Virtual\VrSplManager.cs" />
+    <Compile Include="Spindle\Wmx3\Wmx3Factory.cs" />
+    <Compile Include="Spindle\Wmx3\Wmx3Spl.cs" />
+    <Compile Include="Spindle\Wmx3\Wmx3SplManager.cs" />
+    <Compile Include="Wmx3Controller.cs" />
+    <Compile Include="Motion\Wmx3\Wmx3Factory.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwUtil\SwUtil.csproj">
+      <Project>{8513669e-07fd-448c-80ef-8ca070917956}</Project>
+      <Name>SwUtil</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>copy /y "C:\Program Files\SoftServo\WMX3\lib\IMDll.dll" "$(TargetDir)"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

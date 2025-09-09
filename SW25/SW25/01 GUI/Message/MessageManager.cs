@@ -1,0 +1,162 @@
+﻿using SW25.MessageUI;
+using SwComponent;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SW25
+{
+    public enum EMessageType
+    {
+        NOTICE = 0,
+        WARNING,
+        ERROR,
+    }
+
+    public struct TInputMessage
+    {
+        /// <summary>
+        /// 1번 항목 타이틀
+        /// </summary>
+        public string Title1;
+        /// <summary>
+        /// 2번 항목 타이틀
+        /// </summary>
+        public string Title2;
+        /// <summary>
+        /// 1번 항목 초기 입력값
+        /// </summary>
+        public string Input1;
+        /// <summary>
+        /// 2번 항목 초기 입력값
+        /// </summary>
+        public string Input2;
+        /// <summary>
+        /// 1번 항목 수정 가능여부
+        /// </summary>
+        public bool IsDisable1;
+        /// <summary>
+        /// 2번 항목 표시여부
+        /// </summary>
+        public bool IsVisible2;
+    }
+
+    public interface IInputControl<T>
+    {
+        event Action<T, T> OkRequested;
+        event Action CancelRequested;
+    }
+
+    public interface IDialogControl
+    {
+        event Action YesRequested;
+        event Action NoRequested;
+    }
+
+    public interface ICloseRequestable
+    {
+        event EventHandler CloseRequested;
+    }
+
+    public static class MessageManager
+    {
+        /// <summary>
+        /// 기본적인 메시지창 출력 NOTICE/WARNING 출력 가능
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="text"></param>
+        public static void ShowNotice(EMessageType type, string text)
+        {
+            var notice = new VwMsgNotice(type, text);
+            FmMain.Instance.ShowMessageOverlay(notice);
+        }
+
+        public static void ShowSafty()
+        {
+            var view = new VwMsgSafty();
+            FmMain.Instance.ShowMessageOverlay(view);
+        }
+
+        public static void ShowWait()
+        {
+            var view = new VwMsgWait();
+            FmMain.Instance.ShowMessageOverlay(view);
+        }
+
+        public static void ShowLogin()
+        {
+            var view = new VwMsgLogin();
+            FmMain.Instance.ShowMessageOverlay(view);
+        }
+
+        /// <summary>
+        /// 에러 메시지창 출력
+        /// </summary>
+        public static void ShowError()
+        {
+            var error = new VwMsgError();
+            FmMain.Instance.ShowErrorOverlay(error);
+        }
+
+        public static void ShowWarm()
+        {
+            var view = new VwMsgWarm();
+            FmMain.Instance.ShowMessageOverlay(view);
+        }
+
+        public static void ShowGreen()
+        {
+            var view = new VwMsgGreen();
+            FmMain.Instance.ShowMessageOverlay(view);
+        }
+
+        /// <summary>
+        /// 값을 입력받는 메시지창 출력
+        /// </summary>
+        /// <param name="title1"></param>
+        /// <param name="title2"></param>
+        public static Task<(bool, string, string)> ShowInputAsync(TInputMessage parm)
+        {
+            var input = new VwMsgInput(parm);
+            var tcs = new TaskCompletionSource<(bool, string, string)>();
+
+            input.OkRequested += (val1, val2) =>
+            {
+                tcs.TrySetResult((true, val1, val2));
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            input.CancelRequested += () =>
+            {
+                tcs.TrySetResult((false, null, null));
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            FmMain.Instance.ShowMessageOverlay(input);
+            return tcs.Task;
+        }
+
+        public static Task<bool> ShowDialogAsync(string text)
+        {
+            var dialog = new VwMsgDialog(text);
+            var tcs = new TaskCompletionSource<bool>();
+
+            dialog.YesRequested += () =>
+            {
+                tcs.TrySetResult(true);
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            dialog.NoRequested += () =>
+            {
+                tcs.TrySetResult(false);
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            FmMain.Instance.ShowMessageOverlay(dialog);
+            return tcs.Task;
+        }
+    }
+}

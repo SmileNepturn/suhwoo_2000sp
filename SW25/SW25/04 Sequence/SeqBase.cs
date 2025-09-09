@@ -1,0 +1,525 @@
+﻿using SwTools;
+using SwTools.IO;
+using SwTools.Motion;
+using SwUtil;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+
+namespace SW25.Sequence
+{
+    public enum EDone
+    {
+        Error = -2,
+        Finish = -1,
+        Empty = 0,
+        Run = 1
+    }
+
+    public abstract class SeqBase
+    {
+        protected const int STEP_START = 10;
+        protected const int STEP_READY = 30;
+        protected const int STEP_ACTION1 = 100;
+        protected const int STEP_ACTION2 = 200;
+        protected const int STEP_ACTION3 = 300;
+        protected const int STEP_ACTION4 = 400;
+        protected const int STEP_LOOP = 600;
+        protected const int STEP_SAVE = 800;
+        protected const int STEP_FINAL = 900;
+        protected const int STEP_FINISH = 999;
+
+        protected const int TIMEOUT = 10000;
+        protected const int TIMEOUT_HOME = 60000;
+        protected const int TIMEOUT_MOVE = 30000;
+        protected const int TIMEOUT_SPL = 30000;
+
+        protected delegate void FuncPointer();
+        /// <summary>
+        /// 다음 워크 함수를 담아두는 함수 포인터
+        /// </summary>
+        protected FuncPointer _work = null;
+
+        protected FuncPointer _workPre = null;
+
+        protected ESequence _seq;
+
+        public EState State { get; protected set; }
+
+        /// <summary>
+        /// 메뉴얼 동작시 수행해야하는 설정된 시퀀스 
+        /// NONE로 시작시 오토런
+        /// </summary>
+        protected EManual _seqSet = EManual.NONE;
+
+        /// <summary>
+        /// 사이클 스탭의 번호
+        /// </summary>
+        protected int _step = 0;
+        /// <summary>
+        /// 서브 사이클 스탭의 번호
+        /// </summary>
+        protected int _stepSub = 0;
+        /// <summary>
+        /// 스탭 도중에 에러 발생시 저장후 정리 시퀀스에서 에러 처리필요
+        /// </summary>
+        protected EErr _err = EErr.NONE;
+
+        /// <summary>
+        /// 스탭간 타임아웃 체크용
+        /// </summary>
+        protected SwTimer _tmrStepTimeout = new SwTimer();
+        /// <summary>
+        /// 스탭간 안정화 용
+        /// </summary>
+        protected SwTimer _tmrStepDelay = new SwTimer();
+
+        /// <summary>
+        /// 축별로 타임아웃 체크를 위한 타이머 맵
+        /// </summary>
+        protected Dictionary<EAx, SwTimer> _timerAxes;
+        /// <summary>
+        /// 축별로 이동 포지션 맵
+        /// </summary>
+        protected Dictionary<EAx, double> _pos;
+
+        protected Dictionary<EAx, IAxis> _axes;
+
+        protected IIoManager _io;
+
+        /// <summary>
+        /// 유닛 함수의 완료 상태
+        /// </summary>
+        protected EDone _done;
+
+        protected string _part;
+
+        /// <summary>
+        /// 텍타임 계산용 스톱워치
+        /// </summary>
+        protected Stopwatch _timer = new Stopwatch();
+        protected Stopwatch _timerSub = new Stopwatch();
+
+        /// <summary>
+        /// 서보 진행시 ON/OFF 설정.  true:ON  false:OFF
+        /// </summary>
+        protected bool _isServo = false;
+
+        /// <summary>
+        /// 홈 동작시 무조건 홈을 잡아야하는지 판단.  true:무조건 홈  false:홈이 잡혀있으면 안잡음
+        /// </summary>
+        protected bool _isReHome = false;
+
+        /// <summary>
+        /// Work 내부에서 사용하는 스탭 번호
+        /// Work 내부에서 여러 Work를 순차적으로 적용시 필요
+        /// </summary>
+        protected int _workStep = 0;
+        /// <summary>
+        /// 반복 동작시 현재 진행 횟수
+        /// </summary>
+        protected int _index = 0;
+        /// <summary>
+        /// 반복 동작시 총 진행 횟수
+        /// </summary>
+        protected int _count = 0;
+
+        /// <summary>
+        /// 동작을 시작하는 함수
+        /// 파라메터를 NONE으로 시작하면 오토런
+        /// 파라메터를 지정하고 시작하면 메뉴얼런
+        /// </summary>
+        /// <param name="seq"></param>
+        public void Start(EManual seq = EManual.NONE)
+        {
+            if (State == EState.IDLE)
+            {
+                if (seq == EManual.NONE)
+                {
+                    State = EState.AUTO;
+                }
+                else
+                {
+                    _seqSet = seq;
+                    State = EState.MANUAL;
+                }
+            }
+        }
+
+        public void Stop()
+        {
+            if (State == EState.AUTO)
+            {
+                State = EState.ToSTOP;
+            }
+            else if (State == EState.MANUAL)
+            {
+                if (_seqSet != EManual.GRD_GRINDING)
+                {
+                    _step = STEP_FINAL;
+                }
+
+                State = EState.ToSTOP;
+            }
+        }
+
+        public void Reset()
+        {
+            if (State == EState.ERROR)
+            {
+                State = EState.IDLE;
+            }
+
+            foreach (var axis in _axes.Values)
+            {
+                axis.SetClear();
+            }
+        }
+
+        public void Run()
+        {
+            _Set_InitCycle();
+
+            _Check();
+
+            switch (State)
+            {
+                default:
+                    {
+                        _Null();
+                        break;
+                    }
+
+                case EState.AUTO:
+                case EState.MANUAL:
+                case EState.INITIAL:
+                    {
+                        if (_work == null)
+                        { _work = _Init_First; }
+                        else
+                        { _work(); }
+                        break;
+                    }
+
+                case EState.ERROR:
+                    {
+                        break;
+                    }
+
+                case EState.ToSTOP:
+                    {
+                        if (_work == null || _done == EDone.Finish)
+                        {   // 수행중인 동작이 없거나, 동작이 완료되면 정지
+                            _Null();
+                        }
+                        else if (_seqSet != EManual.NONE)
+                        {   // 수행중인 동작이 있으면 마저 수행
+                            _work();
+                        }
+                        else
+                        {   // 그외에는 정지
+                            _Null();
+                        }
+                        break;
+                    }
+            }
+        }
+
+        protected abstract void _Check();
+
+        protected abstract void _Error(EAx axis, string txt);
+
+        protected abstract void _Error(EErr err, string txt);
+
+        protected abstract void _Null();
+
+        protected abstract void _EStop();
+
+        protected abstract void _Init_First();
+
+        protected abstract void _Init_Servo();
+
+        protected abstract void _Init_Initial();
+
+        protected abstract void _Init_End();
+
+        /// <summary>
+        /// 시퀀스 내에서 일반적으로 사용되는 로그
+        /// </summary>
+        /// <param name="msg"></param>
+        /// <param name="level"></param>
+        protected abstract void _Log(string msg, ELogLevel level = ELogLevel.INFO);
+        /// <summary>
+        /// 모션 이동시 저장되는 로그
+        /// </summary>
+        /// <param name="msg"></param>
+        /// <param name="pos"></param>
+        protected abstract void _Log(string msg, double pos);
+
+        /// <summary>
+        /// Cycle 함수 호출하기 위해 초기화 하는 부분
+        /// </summary>
+        protected void _Set_InitCycle()
+        {
+            if (_work == null)
+            {
+                _workPre = null;
+            }
+            else if (_work != _workPre)
+            {
+                _workPre = _work;
+                _step = STEP_START;
+                _done = EDone.Empty;
+            }
+        }
+
+        /// <summary>
+        /// 타이머의 현재 간격 시간을 스트링으로 반환
+        /// </summary>
+        /// <param name="isSub">서브 타이머 사용유무</param>
+        /// <returns></returns>
+        protected string _Get_TactTime(bool isSub = false)
+        {
+            if (isSub)
+            { return $"{_timerSub.Elapsed:hh\\:mm\\:ss\\.ff}"; }
+            else
+            { return $"{_timer.Elapsed:hh\\:mm\\:ss\\.ff}"; }
+        }
+
+        #region Motion
+
+        /// <summary>
+        /// 해당 축 타이머 초기화
+        /// </summary>
+        /// <param name="axis"></param>
+        protected void _Init_AxesTimer(EAx axis)
+        {
+            _timerAxes[axis].Stop();
+        }
+
+        /// <summary>
+        /// 모션 동작전 타이머 조기화
+        /// </summary>
+        protected void _Init_AxesTimer()
+        {
+            foreach (var axis in _axes)
+            {
+                _Init_AxesTimer(axis.Key);
+            }
+        }
+
+        /// <summary>
+        /// 스테이지 모든 축의 서보상태 설정
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns>true:설정성공  false:설정실패</returns>
+        protected bool _Servo(bool val = true)
+        {
+            foreach (var axis in _axes)
+            {
+                _timerAxes[axis.Key].Start(TIMEOUT);
+                axis.Value.SetServo(val);
+
+                if (axis.Value.GetServo() != val)
+                {
+                    if (_timerAxes[axis.Key].Check())
+                    {
+                        _Error(axis.Key, "ERROR : Servo on/off timeout.");
+                    }
+
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 스테이지 모든 축의 서보상태 점검
+        /// </summary>
+        /// <param name="val"></param>
+        /// <returns>true:확인완료  false:확인실패</returns>
+        protected bool _Check_Servo(bool val = true)
+        {
+            foreach (var axis in _axes)
+            {
+                if (axis.Value.GetServo() != val)
+                { return false; }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 스테이지 모든 축의 준비상태 점검
+        /// </summary>
+        /// <returns>true:확인완료  false:확인실패</returns>
+        protected bool _Check_ReadyAxes(bool isHD = true)
+        {
+            foreach (var axis in _axes)
+            {
+                string txt = axis.Value.IsReady(isHD);
+                if (txt != Define.SUCCESS)
+                {
+                    _Error(axis.Key, txt);
+                    return false;
+                }
+            }
+
+            _Log("All axes state ready.");
+
+            return true;
+        }
+
+        /// <summary>
+        /// 스테이지 모든 축의 홈상태 점검
+        /// </summary>
+        /// <param name="axis"></param>
+        /// <returns>true:확인완료  false:확인실패</returns>
+        protected bool _Check_HomeFlag()
+        {
+            foreach (var axis in _axes)
+            {
+                if (!axis.Value.GetUse())
+                { continue; }
+
+                if (!axis.Value.GetHomeDone())
+                { return false; }
+            }
+
+            return true;
+        }
+
+        protected void _MoveF(EAx axis, double pos)
+        {
+            _pos[axis] = pos;
+
+            string txt = _axes[axis].MoveAbsF(pos);
+            if (txt != Define.SUCCESS)
+            {
+                _Error(axis, txt);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move position.  Position:{pos}mm  Fast");
+            }
+        }
+
+        protected void _MoveS(EAx axis, double pos)
+        {
+            _pos[axis] = pos;
+
+            string txt = _axes[axis].MoveAbsS(pos);
+            if (txt != Define.SUCCESS)
+            {
+                _Error(axis, txt);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move position.  Position:{pos}mm  Slow");
+            }
+        }
+
+        protected void _MoveV(EAx axis, double pos, double vel)
+        {
+            _pos[axis] = pos;
+            string txt = _axes[axis].MoveAbs(pos, vel, 100, 100);
+            if (txt != Define.SUCCESS)
+            {
+                _Error(axis, txt);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move position.  Position:{pos}mm  Velocity:{vel}mm/s");
+            }
+        }
+
+        protected void _MoveFI(EAx axis, double step)
+        {
+            _pos[axis] = SwMath.Add(_axes[axis].GetEnc(), step);
+
+            string txt = _axes[axis].MoveRelF(step);
+            if (txt != Define.SUCCESS)
+            {
+                _Error(axis, txt);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move step position.  Step:{step}mm  Fast");
+            }
+        }
+
+        protected void _MoveSI(EAx axis, double step)
+        {
+            _pos[axis] = SwMath.Add(_axes[axis].GetEnc(), step);
+
+            string txt = _axes[axis].MoveRelS(step);
+            if (txt != Define.SUCCESS)
+            {
+                _Error(axis, txt);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move step position.  Step:{step}mm  Slow");
+            }
+        }
+
+        protected void _MotStop(EAx axis)
+        {
+            _axes[axis].Stop();
+        }
+
+        protected void _MotStop()
+        {
+            foreach (var axis in _axes.Values)
+            {
+                axis.Stop();
+            }
+        }
+
+        protected bool _IsStop(EAx axis)
+        {
+            return _axes[axis].IsStop();
+        }
+
+        protected bool _IsStop()
+        {
+            foreach (var axis in _axes.Values)
+            {
+                if (!axis.IsStop())
+                    return false;
+            }
+            return true;
+        }
+
+        protected bool _IsReach(EAx axis)
+        {
+            return _IsReach(axis, _pos[axis]);
+        }
+
+        protected bool _IsReach(EAx axis, double pos)
+        {
+            if (_timerAxes[axis].Check())
+            {
+                _Error(axis, "ERROR : Move timeout.");
+                return false;
+            }
+
+            if (_axes[axis].IsStop(pos))
+            {
+                _Log($"{axis} axis move complete.  Encoder:{_axes[axis].GetEnc()}mm");
+                return true;
+            }
+
+            return false;
+        }
+
+        #endregion
+    }
+}

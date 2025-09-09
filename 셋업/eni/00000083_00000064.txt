@@ -1,0 +1,23 @@
+
+[boot2init]
+
+[init2boot]
+
+[init2preop]
+
+[preop2init]
+
+[preop2safeop]
+
+[safeop2preop]
+
+[safeop2op]
+
+[op2safeop]
+
+
+
+[ExtraInfo]
+Type: GX-JC06(IN,X2,X3) Main device
+Description: GX-JC06(IN,X2,X3) 6 port junction slave
+[/ExtraInfo]

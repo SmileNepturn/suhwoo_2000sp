@@ -1,0 +1,903 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CB4B2C3B-0726-4AC8-930D-9AA12E1FD047}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SW25</RootNamespace>
+    <AssemblyName>SG2000MW</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>게시\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\Suhwoo\SG2000MW\Program\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icon1.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="ScottPlot, Version=4.1.74.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
+      <HintPath>..\packages\ScottPlot.4.1.74\lib\net472\ScottPlot.dll</HintPath>
+    </Reference>
+    <Reference Include="ScottPlot.WinForms, Version=4.1.74.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
+      <HintPath>..\packages\ScottPlot.WinForms.4.1.74\lib\net472\ScottPlot.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Collections.Specialized, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Specialized.4.3.0\lib\net46\System.Collections.Specialized.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Drawing.Common, Version=4.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Drawing.Common.4.7.2\lib\net461\System.Drawing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="00 Running\EtcManager.cs" />
+    <Compile Include="00 Running\SwitchManager.cs" />
+    <Compile Include="00 Running\LampManager.cs" />
+    <Compile Include="01 GUI\Message\VwMsgWait_Laser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait_Laser.Designer.cs">
+      <DependentUpon>VwMsgWait_Laser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait_Probe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait_Probe.Designer.cs">
+      <DependentUpon>VwMsgWait_Probe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait_Main.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait_Main.Designer.cs">
+      <DependentUpon>VwMsgWait_Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\00Master\VwSett_Mst1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\00Master\VwSett_Mst1.Designer.cs">
+      <DependentUpon>VwSett_Mst1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="04 Sequence\Handler\SeqInrail.cs" />
+    <Compile Include="04 Sequence\Handler\SeqInrailH.cs" />
+    <Compile Include="04 Sequence\Handler\SeqLElevatorH.cs" />
+    <Compile Include="04 Sequence\Handler\SeqLElevator.cs" />
+    <Compile Include="06 Position\PositionManager.cs" />
+    <Compile Include="01 GUI\Message\VwMsgError.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgError.Designer.cs">
+      <DependentUpon>VwMsgError.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgGreen.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgGreen.Designer.cs">
+      <DependentUpon>VwMsgGreen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWarm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWarm.Designer.cs">
+      <DependentUpon>VwMsgWarm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgLogin.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgLogin.Designer.cs">
+      <DependentUpon>VwMsgLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgWait.Designer.cs">
+      <DependentUpon>VwMsgWait.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdLsr.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdLsr.Designer.cs">
+      <DependentUpon>VwMain_GrdLsr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdPrb.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdPrb.Designer.cs">
+      <DependentUpon>VwMain_GrdPrb.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdMain.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_GrdMain.Designer.cs">
+      <DependentUpon>VwMain_GrdMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgSafty.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgSafty.Designer.cs">
+      <DependentUpon>VwMsgSafty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="06 Position\VwPosItem.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="06 Position\VwPosItem.Designer.cs">
+      <DependentUpon>VwPosItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="06 Position\VwPosList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="06 Position\VwPosList.Designer.cs">
+      <DependentUpon>VwPosList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_ErrHist.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_ErrHist.Designer.cs">
+      <DependentUpon>VwSett_ErrHist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_ErrList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_ErrList.Designer.cs">
+      <DependentUpon>VwSett_ErrList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoAnl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoAnl.Designer.cs">
+      <DependentUpon>VwSett_IoAnl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoIO.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoIO.Designer.cs">
+      <DependentUpon>VwSett_IoIO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptLv.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptLv.Designer.cs">
+      <DependentUpon>VwSett_OptLv.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.Designer.cs">
+      <DependentUpon>VwSett_OptMea_Lsr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.Designer.cs">
+      <DependentUpon>VwSett_OptMea_Gen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea.Designer.cs">
+      <DependentUpon>VwSett_OptMea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGrd.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGrd.Designer.cs">
+      <DependentUpon>VwSett_OptGrd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosSys.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosSys.Designer.cs">
+      <DependentUpon>VwSett_PosSys.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosBse.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosBse.Designer.cs">
+      <DependentUpon>VwSett_PosBse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosBse_Dim.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_PosBse_Dim.Designer.cs">
+      <DependentUpon>VwSett_PosBse_Dim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_RcpLst_Sum.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_RcpLst_Sum.Designer.cs">
+      <DependentUpon>VwSett_RcpLst_Sum.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl.Designer.cs">
+      <DependentUpon>VwSett_Tbl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl_Drs.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl_Drs.Designer.cs">
+      <DependentUpon>VwSett_Tbl_Drs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl_TbGrd.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\07Table\VwSett_Tbl_TbGrd.Designer.cs">
+      <DependentUpon>VwSett_Tbl_TbGrd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolLamp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolLamp.Designer.cs">
+      <DependentUpon>VwSett_TolLamp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_WhlEdt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_WhlEdt.Designer.cs">
+      <DependentUpon>VwSett_WhlEdt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_WhlLst.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_WhlLst.Designer.cs">
+      <DependentUpon>VwSett_WhlLst.cs</DependentUpon>
+    </Compile>
+    <Compile Include="02 Files\LastConfig.cs" />
+    <Compile Include="02 Files\Master.cs" />
+    <Compile Include="02 Files\Recipe.cs" />
+    <Compile Include="02 Files\Table.cs" />
+    <Compile Include="03 Tools\IoUnit.cs" />
+    <Compile Include="03 Tools\TowerLamp.cs" />
+    <Compile Include="02 Files\Wheel.cs" />
+    <Compile Include="03 Tools\Probe.cs" />
+    <Compile Include="03 Tools\Spindle.cs" />
+    <Compile Include="04 Sequence\ISequence.cs" />
+    <Compile Include="04 Sequence\SeqBase.cs" />
+    <Compile Include="04 Sequence\SeqGrind.cs" />
+    <Compile Include="04 Sequence\SeqGrindS.cs" />
+    <Compile Include="04 Sequence\SeqGrindH.cs" />
+    <Compile Include="00 Running\SeqManager.cs" />
+    <Compile Include="05 Data\DataGrind.cs" />
+    <Compile Include="05 Data\Data.cs" />
+    <Compile Include="02 Files\Option.cs" />
+    <Compile Include="06 Position\PosBase.cs" />
+    <Compile Include="06 Position\PosSystem.cs" />
+    <Compile Include="05 Data\Define.cs" />
+    <Compile Include="02 Files\Strip.cs" />
+    <Compile Include="Error.cs" />
+    <Compile Include="FmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FmMain.Designer.cs">
+      <DependentUpon>FmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="05 Data\Globals.cs" />
+    <Compile Include="01 GUI\Message\VwMsgDialog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgDialog.Designer.cs">
+      <DependentUpon>VwMsgDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgInput.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgInput.Designer.cs">
+      <DependentUpon>VwMsgInput.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgNotice.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\VwMsgNotice.Designer.cs">
+      <DependentUpon>VwMsgNotice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoVal.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_IoVal.Designer.cs">
+      <DependentUpon>VwSett_IoVal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGen.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGen.Designer.cs">
+      <DependentUpon>VwSett_OptGen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Etc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Etc.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt_Etc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Lsr.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Lsr.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt_Lsr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Prb.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Prb.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt_Prb.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Grd.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Grd.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt_Grd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Gen.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Gen.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt_Gen.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt.Designer.cs">
+      <DependentUpon>VwSett_RcpEdt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_RcpLst.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_RcpLst.Designer.cs">
+      <DependentUpon>VwSett_RcpLst.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolLsr.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolLsr.Designer.cs">
+      <DependentUpon>VwSett_TolLsr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolSpl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolSpl.Designer.cs">
+      <DependentUpon>VwSett_TolSpl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolPrb.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolPrb.Designer.cs">
+      <DependentUpon>VwSett_TolPrb.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolMot.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_TolMot.Designer.cs">
+      <DependentUpon>VwSett_TolMot.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\00Master\VwSett_Mst.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\00Master\VwSett_Mst.Designer.cs">
+      <DependentUpon>VwSett_Mst.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_Io.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\09IO\VwSett_Io.Designer.cs">
+      <DependentUpon>VwSett_Io.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_Tol.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\08Tools\VwSett_Tol.Designer.cs">
+      <DependentUpon>VwSett_Tol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_Err.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\05Error\VwSett_Err.Designer.cs">
+      <DependentUpon>VwSett_Err.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_Pos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\06Position\VwSett_Pos.Designer.cs">
+      <DependentUpon>VwSett_Pos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_Opt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\04Option\VwSett_Opt.Designer.cs">
+      <DependentUpon>VwSett_Opt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_Manual.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_Manual.Designer.cs">
+      <DependentUpon>VwMain_Manual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_Grd.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain_Grd.Designer.cs">
+      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Main\VwMain.Designer.cs">
+      <DependentUpon>VwMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\03SPC\VwSett_Spc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\03SPC\VwSett_Spc.Designer.cs">
+      <DependentUpon>VwSett_Spc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_Whl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\02Wheel\VwSett_Whl.Designer.cs">
+      <DependentUpon>VwSett_Whl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_Rcp.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\01Recipe\VwSett_Rcp.Designer.cs">
+      <DependentUpon>VwSett_Rcp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Setting\VwSett.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\VwSett.Designer.cs">
+      <DependentUpon>VwSett.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\MessageManager.cs" />
+    <Compile Include="02 Files\Paths.cs" />
+    <Compile Include="03 Tools\Io.cs" />
+    <Compile Include="03 Tools\Laser.cs" />
+    <Compile Include="03 Tools\Motion.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="01 GUI\Message\VwMsgError.resx">
+      <DependentUpon>VwMsgError.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgGreen.resx">
+      <DependentUpon>VwMsgGreen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Laser.resx">
+      <DependentUpon>VwMsgWait_Laser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Probe.resx">
+      <DependentUpon>VwMsgWait_Probe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Main.resx">
+      <DependentUpon>VwMsgWait_Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgWarm.resx">
+      <DependentUpon>VwMsgWarm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgLogin.resx">
+      <DependentUpon>VwMsgLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgWait.resx">
+      <DependentUpon>VwMsgWait.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdLsr.resx">
+      <DependentUpon>VwMain_GrdLsr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdPrb.resx">
+      <DependentUpon>VwMain_GrdPrb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdMain.resx">
+      <DependentUpon>VwMain_GrdMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgSafty.resx">
+      <DependentUpon>VwMsgSafty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\00Master\VwSett_Mst1.resx">
+      <DependentUpon>VwSett_Mst1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="06 Position\VwPosItem.resx">
+      <DependentUpon>VwPosItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="06 Position\VwPosList.resx">
+      <DependentUpon>VwPosList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\05Error\VwSett_ErrHist.resx">
+      <DependentUpon>VwSett_ErrHist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\05Error\VwSett_ErrList.resx">
+      <DependentUpon>VwSett_ErrList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_IoAnl.resx">
+      <DependentUpon>VwSett_IoAnl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_IoIO.resx">
+      <DependentUpon>VwSett_IoIO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptLv.resx">
+      <DependentUpon>VwSett_OptLv.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.resx">
+      <DependentUpon>VwSett_OptMea_Lsr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.resx">
+      <DependentUpon>VwSett_OptMea_Gen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea.resx">
+      <DependentUpon>VwSett_OptMea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptGrd.resx">
+      <DependentUpon>VwSett_OptGrd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\06Position\VwSett_PosSys.resx">
+      <DependentUpon>VwSett_PosSys.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\06Position\VwSett_PosBse.resx">
+      <DependentUpon>VwSett_PosBse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\06Position\VwSett_PosBse_Dim.resx">
+      <DependentUpon>VwSett_PosBse_Dim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\VwSett_RcpLst_Sum.resx">
+      <DependentUpon>VwSett_RcpLst_Sum.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\07Table\VwSett_Tbl.resx">
+      <DependentUpon>VwSett_Tbl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\07Table\VwSett_Tbl_Drs.resx">
+      <DependentUpon>VwSett_Tbl_Drs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\07Table\VwSett_Tbl_TbGrd.resx">
+      <DependentUpon>VwSett_Tbl_TbGrd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_TolLamp.resx">
+      <DependentUpon>VwSett_TolLamp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\02Wheel\VwSett_WhlEdt.resx">
+      <DependentUpon>VwSett_WhlEdt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\02Wheel\VwSett_WhlLst.resx">
+      <DependentUpon>VwSett_WhlLst.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FmMain.resx">
+      <DependentUpon>FmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain_Manual.resx">
+      <DependentUpon>VwMain_Manual.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain_Grd.resx">
+      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Main\VwMain.resx">
+      <DependentUpon>VwMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgDialog.resx">
+      <DependentUpon>VwMsgDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgInput.resx">
+      <DependentUpon>VwMsgInput.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Message\VwMsgNotice.resx">
+      <DependentUpon>VwMsgNotice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_IoVal.resx">
+      <DependentUpon>VwSett_IoVal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptGen.resx">
+      <DependentUpon>VwSett_OptGen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Etc.resx">
+      <DependentUpon>VwSett_RcpEdt_Etc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Lsr.resx">
+      <DependentUpon>VwSett_RcpEdt_Lsr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Prb.resx">
+      <DependentUpon>VwSett_RcpEdt_Prb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Grd.resx">
+      <DependentUpon>VwSett_RcpEdt_Grd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Gen.resx">
+      <DependentUpon>VwSett_RcpEdt_Gen.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt.resx">
+      <DependentUpon>VwSett_RcpEdt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\VwSett_RcpLst.resx">
+      <DependentUpon>VwSett_RcpLst.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_TolLsr.resx">
+      <DependentUpon>VwSett_TolLsr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_TolSpl.resx">
+      <DependentUpon>VwSett_TolSpl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_TolPrb.resx">
+      <DependentUpon>VwSett_TolPrb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_TolMot.resx">
+      <DependentUpon>VwSett_TolMot.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\00Master\VwSett_Mst.resx">
+      <DependentUpon>VwSett_Mst.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_Io.resx">
+      <DependentUpon>VwSett_Io.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\08Tools\VwSett_Tol.resx">
+      <DependentUpon>VwSett_Tol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\05Error\VwSett_Err.resx">
+      <DependentUpon>VwSett_Err.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\06Position\VwSett_Pos.resx">
+      <DependentUpon>VwSett_Pos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_Opt.resx">
+      <DependentUpon>VwSett_Opt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\03SPC\VwSett_Spc.resx">
+      <DependentUpon>VwSett_Spc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\02Wheel\VwSett_Whl.resx">
+      <DependentUpon>VwSett_Whl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\01Recipe\VwSett_Rcp.resx">
+      <DependentUpon>VwSett_Rcp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\VwSett.resx">
+      <DependentUpon>VwSett.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Image1.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Recipe_General.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Recipe_Grind1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Recipe_Grind2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SwLibrary\SwComponent\SwComponent.csproj">
+      <Project>{14d9930d-ae2d-4f40-a4c6-a01205a86f1d}</Project>
+      <Name>SwComponent</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SwLibrary\SwData\SwData.csproj">
+      <Project>{8a33172d-8527-48b8-8c58-8e9ca1b5135d}</Project>
+      <Name>SwData</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SwLibrary\SwTools\SwTools.csproj">
+      <Project>{5AB76007-C1D9-4A93-9D0B-D8684F6D4457}</Project>
+      <Name>SwTools</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SwLibrary\SwUtil\SwUtil.csproj">
+      <Project>{8513669e-07fd-448c-80ef-8ca070917956}</Project>
+      <Name>SwUtil</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Recipe_Grind3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Recipe_Laser1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\BasePosition11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Main.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pad1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Safty.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Green Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Green Icon1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Safty Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Stop Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Reset Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Warm Icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pad.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\TIMER2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\clean.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\CLEAN_STRIP.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\MEASURER.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\measure1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mesurepad.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\toolsetter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\laser_1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icon1.ico" />
+    <Content Include="icon_black.ico" />
+    <Content Include="icon_rev02.ico" />
+    <Content Include="main.ico" />
+    <None Include="Resources\table_measure.png" />
+    <None Include="Resources\measure_table.png" />
+    <None Include="Resources\black_logo1.png" />
+    <None Include="Resources\black_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2%28x86 및 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>이 프로젝트는 이 컴퓨터에 없는 NuGet 패키지를 참조합니다. 해당 패키지를 다운로드하려면 NuGet 패키지 복원을 사용하십시오. 자세한 내용은 http://go.microsoft.com/fwlink/?LinkID=322105를 참조하십시오. 누락된 파일은 {0}입니다.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <PropertyGroup>
+    <PreBuildEvent>if not exist "$(TargetDir)\_dll" mkdir "$(TargetDir)\_dll"</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PostBuildEvent>move "$(TargetDir)\*.dll" "$(TargetDir)\_dll"
+move "$(TargetDir)\*.pdb" "$(TargetDir)\_dll"
+del "$(TargetDir)\*.xml"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

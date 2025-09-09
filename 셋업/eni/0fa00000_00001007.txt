@@ -1,0 +1,67 @@
+IdentificationRegAdo: 0x0012
+DcAssignActive: 0x0300
+Op2SafeOpWaitTime: 200
+PreOp2InitWaitTime: 5000
+SafeOp2PreOpWaitTime: 5000
+SafeOp2OpWaitTime: 9000
+PreOp2SafeOpWaitTime: 9000
+Init2PreOpWaitTime: 2000
+ControlWord: 0, 0, 2
+TargetPosition: 0, 2, 4
+DigitalOutput: 0, 6, 4
+TouchProbeFunction: 0, 10, 2
+ModesOfOperation: 0, 12, 1
+StatusWord: 0, 0, 2
+PositionActualValue: 0, 2, 4
+DigitalInput: 0, 6, 4
+ErrorCode: 0, 10, 2
+TouchProbeStatus: 0, 12, 2
+TouchProbePositionPos1: 0, 14, 4
+TouchProbePositionPos2: 0, 18, 4
+
+[boot2init]
+
+[init2boot]
+
+[init2preop]
+SMConfig: 0x0,0x1000,128,0x26,1
+SMConfig: 0x1,0x1400,128,0x22,1
+SMConfig: 0x2,0x1800,13,0x64,1
+SMConfig: 0x3,0x1c00,22,0x20,1
+FMMUConfig: 0x0,0x1800,13,2
+FMMUConfig: 0x1,0x1c00,22,1
+
+[preop2init]
+
+[preop2safeop]
+SDODownload: 0x1c12,0x0,1,0x00,1
+SDODownload: 0x1c13,0x0,1,0x00,1
+SDODownload: 0x1600,0x0,1,0x00,1
+SDODownload: 0x1600,0x01,4,0x60400010,1
+SDODownload: 0x1600,0x02,4,0x607a0020,1
+SDODownload: 0x1600,0x03,4,0x60fe0120,1
+SDODownload: 0x1600,0x04,4,0x60b80010,1
+SDODownload: 0x1600,0x05,4,0x60600008,1
+SDODownload: 0x1600,0x0,1,0x05,1
+SDODownload: 0x1a00,0x0,1,0x00,1
+SDODownload: 0x1a00,0x01,4,0x60410010,1
+SDODownload: 0x1a00,0x02,4,0x60640020,1
+SDODownload: 0x1a00,0x03,4,0x60fd0020,1
+SDODownload: 0x1a00,0x04,4,0x603f0010,1
+SDODownload: 0x1a00,0x05,4,0x60b90010,1
+SDODownload: 0x1a00,0x06,4,0x60ba0020,1
+SDODownload: 0x1a00,0x07,4,0x60bc0020,1
+SDODownload: 0x1a00,0x0,1,0x07,1
+SDODownload: 0x1c12,0x01,2,0x1600,1
+SDODownload: 0x1c12,0x0,1,0x01,1
+SDODownload: 0x1c13,0x01,2,0x1a00,1
+SDODownload: 0x1c13,0x0,1,0x01,1
+
+[safeop2preop]
+
+[safeop2op]
+SDODownload: 0x6060,0x00,1,0x08,1
+
+[op2safeop]
+
+

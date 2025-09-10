@@ -15,6 +15,7 @@ namespace SW25
     public enum EAx
     {
         NONE = -1,
+
         //GRIND_X = 0,//1,
         //GRIND_Y = 1,//3,
         //GRIND_Z = 2,//5,
@@ -22,7 +23,7 @@ namespace SW25
         //GRIND_DZ = 4,//2,
 
 
-        IN_CONV_R1 = 0,     // In Conveyor 회전 R축 Master
+        IN_CONV_R1,         // In Conveyor 회전 R축 Master
         IN_CONV_R2,         // In Conveyor 회전 R축 Slave
         IN_CONV_Y1,         // In Conveyor 폭 조정 Y축
         IN_CONV_Y2,         // In Conveyor 위치 이동 Y축
@@ -31,14 +32,6 @@ namespace SW25
         IN_RAIL_Y,          // In rail 자재 폭 조절 Y축
         IN_RAIL_X,          // In Rail Feeder X축
         IN_RAIL_Z,          // In Rail Lifter Z축
-
-        PICKER1_X,          // Picker 1 X축
-        PICKER1_Z,          // Picker 1 Z축
-        PICKER1_R,          // Picker 1 R축
-
-        PICKER2_X,          // Picker 2 X축
-        PICKER2_Z,          // Picker 2 Z축
-        PICKER2_R,          // Picker 2 R축
 
         DRYER_X,            // Dryer Pusher X축
         DRYER_Z,            // Dryer Z축
@@ -49,6 +42,15 @@ namespace SW25
         OUT_CONV_R2,          // Out Conveyor 회전 R축 Slave
         OUT_CONV_Y1,          // Out Conveyor 폭 조정 Y축
         OUT_CONV_Y2,          // Out Conveyor 위치 이동 Y축
+
+        PICKER1_X,          // Picker 1 X축
+        PICKER1_Z,          // Picker 1 Z축
+        PICKER1_R,          // Picker 1 R축
+
+        PICKER2_X,          // Picker 2 X축
+        PICKER2_Z,          // Picker 2 Z축
+        PICKER2_R,          // Picker 2 R축
+
 
         STAGE1_Y,           // Stage 1 Y축 (Table) 
         STAGE1_Z,           // Stage 1 Z축 (Spindle)
@@ -65,7 +67,7 @@ namespace SW25
         STAGE2_DZ,          // Stage 2 Dresser Z축
         STAGE2_R,           // Stage 2 Spindle R축
 
-        MAX_AxisCount,      // 최대 축
+       // MAX_AxisCount,      // 최대 축
 
     }
 
@@ -84,7 +86,10 @@ namespace SW25
             // List에 각 축의 번호를 추가한다.
             foreach (EAx axis in Enum.GetValues(typeof(EAx)))
             {
-                _map.Add((int)axis);
+                //if ((int)axis >= 0)
+                {
+                    _map.Add((int)axis);
+                }
             }
 
             //{

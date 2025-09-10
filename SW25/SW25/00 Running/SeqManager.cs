@@ -131,7 +131,7 @@ namespace SW25
                 EAx.STAGE1_PX,          // Stage 1 Probe X축
                 EAx.STAGE1_PZ,          // Stage 1 Probe Z축
                 EAx.STAGE1_DZ,          // Stage 1 Dresser Z축
-                EAx.STAGE1_R,           // Stage 1 Spindle R축
+                //삭제 EAx.STAGE1_R,           // Stage 1 Spindle R축
                 EAx.STAGE1_VX,          // Stage 1 Vision X축
             };
 
@@ -143,7 +143,7 @@ namespace SW25
                 EAx.STAGE2_PX,          // Stage 2 Probe X축
                 EAx.STAGE2_PZ,          // Stage 2 Probe Z축
                 EAx.STAGE2_DZ,          // Stage 2 Dresser Z축
-                EAx.STAGE2_R,           // Stage 2 Spindle R축
+                // 삭제 EAx.STAGE2_R,           // Stage 2 Spindle R축
             };
 
 

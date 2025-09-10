@@ -195,16 +195,32 @@ namespace SwTools.Motion
 
         public IAxis GetAxis(int axisNo)
         {
-            return _axisMap[axisNo];
+            if (_axisMap.ContainsKey(axisNo))
+            {
+                return _axisMap[axisNo];
+            }
+
+            return null;
         }
 
         public AxisRuntimeSetting GetRunSetting(int axisNo)
         {
-            return _settingMap[axisNo].Runtime;
+            if (_settingMap.ContainsKey(axisNo))
+            {
+                return _settingMap[axisNo].Runtime;
+            }
+
+            return null;
         }
+
         public AxisInitSetting GetInitSetting(int axisNo) //init 값을 받아오기 위해 추가
         {
-            return _settingMap[axisNo].Init;
+            if (_settingMap.ContainsKey(axisNo))
+            {
+                return _settingMap[axisNo].Init;
+            }
+
+            return null;
         }
     }
 }

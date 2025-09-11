@@ -101,8 +101,6 @@ namespace SW25.GUI.TABLE
             }
 
 
-
-
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
             lbl_SplCur.Text = Spindle.Manager.GetSpl(0).GetCurrent().ToString();
             lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
@@ -140,6 +138,21 @@ namespace SW25.GUI.TABLE
         public void Set()
         {
             lbl_lmtime.Text = Data.Table[0].DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
+
+            int nIdx = 0;
+            SwTools.Motion.IAxis pAxis;
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+
+                if (pAxis != null)
+                {
+                    _lblMotName[nIdx].Text = pAxis.GetName();
+                }
+
+                nIdx++;
+            }
+
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {

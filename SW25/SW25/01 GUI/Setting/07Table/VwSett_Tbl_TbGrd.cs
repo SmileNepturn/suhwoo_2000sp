@@ -177,6 +177,19 @@ namespace SW25.GUI.TABLE
 
 
             // 각 축의 이름을 표기한다.
+            int nIdx = 0;
+            SwTools.Motion.IAxis pAxis;
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+
+                if (pAxis != null)
+                {
+                    _lblMotName[nIdx].Text = pAxis.GetName();
+                }
+
+                nIdx++;
+            }
 
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)

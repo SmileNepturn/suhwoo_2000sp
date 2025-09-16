@@ -37,8 +37,8 @@ namespace SW25.GUI
         }
         public void Open()
         {
-            _view.Show(EView.GRIND);
-            rdb_Grd.Checked = true;
+            _view.Show(EView.DRESSING);
+            rdb_Drs.Checked = true;
         }
 
         public void Close()
@@ -53,6 +53,7 @@ namespace SW25.GUI
 
         public void OnTick()
         {
+            btn_Save.Visible = Data.State == EState.IDLE;
 
         }
 

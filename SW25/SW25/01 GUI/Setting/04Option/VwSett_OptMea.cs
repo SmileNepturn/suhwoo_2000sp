@@ -57,7 +57,7 @@ namespace SW25.GUI.OptionUI
 
         public void Get()
         {
-            _view.Get();
+            _view.Get(_view.Current);
         }
 
         public void Set()

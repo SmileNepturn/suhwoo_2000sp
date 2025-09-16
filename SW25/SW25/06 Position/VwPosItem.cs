@@ -86,23 +86,36 @@ namespace SW25.PosUI
                 Setter?.Invoke(val);
         }
 
-        private void btn_Get_Click(object sender, EventArgs e)
+        private async void btn_Get_Click(object sender, EventArgs e)
         {
             var pos = Motion.GetAxis(Axis).GetEnc();
-            txt_Pos.Text = pos.ToString();
+            if (pos.ToString() == txt_Pos.Text) return;
+
+            string txt = $"Do you want to change '{txt_Pos.Text}mm' position value to '{pos}mm'?";
+            if (await MessageManager.ShowDialogAsync(txt))
+            {
+                txt_Pos.Text = pos.ToString();
+            }           
         }
 
-        private void btn_Mv_Click(object sender, EventArgs e)
+        private async void btn_Mv_Click(object sender, EventArgs e)
         {
+            var enc = Motion.GetAxis(Axis).GetEnc();
             double.TryParse(txt_Pos.Text, out double pos);
-            string ret = Motion.Safty(Axis, pos);
-            if (ret != Globals.NONE)
-            {
-                MessageManager.ShowNotice(EMessageType.ERROR, ret);
-                return;
-            }
+            if (pos == enc) return;
 
-            Motion.GetAxis(Axis).MoveAbsF(pos);
+            string txt = $"Do you want to move the {Motion.GetAxis(Axis).GetName()} to the '{pos}mm' position?";
+            if (await MessageManager.ShowDialogAsync(txt))
+            {
+                string ret = Motion.Safty(Axis, pos);
+                if (ret != Globals.NONE)
+                {
+                    MessageManager.ShowNotice(EMessageType.ERROR, ret);
+                    return;
+                }
+
+                Motion.GetAxis(Axis).MoveAbsF(pos);
+            }
         }
     }
 }

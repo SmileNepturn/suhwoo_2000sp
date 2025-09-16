@@ -15,9 +15,9 @@ namespace SW25
 
         public Last()
         {
-            Group = new string[Globals.GRIND_COUNT];
-            Recipe = new string[Globals.GRIND_COUNT];
-            Wheel = new string[Globals.GRIND_COUNT];
+            Group = new string[Globals.STAGE_COUNT];
+            Recipe = new string[Globals.STAGE_COUNT];
+            Wheel = new string[Globals.STAGE_COUNT];
         }
     }
 

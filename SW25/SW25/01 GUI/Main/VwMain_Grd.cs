@@ -58,12 +58,7 @@ namespace SW25.GUI
 
         public void OnTick()
         {
-            if (btn_Safty.Enabled != Data.IsEnable)
-                btn_Safty.Enabled = Data.IsEnable;
-            if (btn_Warm.Enabled != Data.IsEnable)
-                btn_Warm.Enabled = Data.IsEnable;
-            if (btn_Grren.Enabled != Data.IsEnable)
-                btn_Grren.Enabled = Data.IsEnable;
+
         }
 
         public void Get()

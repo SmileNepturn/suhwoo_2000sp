@@ -86,6 +86,7 @@
     <Compile Include="ExMeasurePanel.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="ExLabel.cs" />
     <Compile Include="PAD\ExNumberPad.cs">
       <SubType>UserControl</SubType>
     </Compile>

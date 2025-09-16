@@ -8,52 +8,16 @@ using System.Collections.Generic;
 
 namespace SW25.Sequence
 {
-    public enum EStageUnit
+    public partial class SeqStage : SeqBase
     {
-        NONE = 0,
-        //IPG,
-        //IPG_COOLANT,
-
-        TCLEAN_MOVE,
-        TCLEAN_SPONGE,
-        TCLEAN_WKNIFE,
-        TCLEAN_AKNIFE,
-
-        SPINDLE_WATER,
-        WHEEL_CLEANER,
-        BOTTOM_WATER,
-
-        TABLE_WATER,
-        TABLE_EJECT,
-        TABLE_VACCUM,
-
-        PUMP,
-
-        LASER_AIR,
-
-        PROBE_SUHTTER,
-    }
-
-    public enum EStageClean
-    {
-        STRIP = 0,
-        TABLE,
-    }
-
-    public enum EGrdType
-    {
-        NONE,
-        GRINDING,
-        DRESSING,
-        TABLEGRD,
-    }
-
-    public partial class SeqStage: SeqBase
-    {
+        public enum ECleanType { STRIP, TABLE, }
+        public enum EGrdType { NONE, GRINDING, DRESSING, TABLEGRD, }
+        public enum EReplaceType { NONE, WHEEL, DRESSER }
         private const string BEFORE = "BEFORE";
         private const string AFTER = "AFTER";
         private const string MEASURE = "MEASURE";
         private const string MENUAL = "MANUAL";
+        private const int SPL_DELAY = 3000;
 
         private readonly int _number;
 
@@ -64,6 +28,7 @@ namespace SW25.Sequence
         private readonly EAx _axSpl = EAx.STAGE1_Z;
         private readonly EAx _axPZ = EAx.STAGE1_PZ;
         private readonly EAx _axDZ = EAx.STAGE1_DZ;
+        private readonly EAx _axVX = EAx.STAGE1_VX;     // Vision X
         private readonly ISpl _spl;
         private readonly IProbe _prb;
         private readonly ILaser _lsr;
@@ -72,10 +37,19 @@ namespace SW25.Sequence
         private readonly SwTimer _timerPrb = new SwTimer();
 
         /// <summary>
+        ///  IO 유닛 상태 변화 추적용
+        /// </summary>
+        private readonly Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
+
+        /// <summary>
         /// 웜업 진행시 방향설정  true:E->S  false:S->E
         /// </summary>
         private bool _warmDirection = false;
-        
+        /// <summary>
+        /// 교체 시퀀스 타입  1:휠 2:드레셔
+        /// </summary>
+        private EReplaceType _replaceType;
+
         #region Grinding/Dressing/TableGrinding
 
         /// <summary>
@@ -95,7 +69,6 @@ namespace SW25.Sequence
 
         private GrindParm[] _parmArr = new GrindParm[Globals.DRESSING_PARA_COUNT];
         private GrindParm _parm = new GrindParm();
-        private TPadGrdParameter _padParm = new TPadGrdParameter();
 
         private double _padContactPos = 0;
         private double _padFinalPos = 0;
@@ -156,6 +129,10 @@ namespace SW25.Sequence
         /// 휠 측정시 상승 값 [mm]
         /// </summary>
         private double[] _whlUp = new double[3] { 0.1, 0.001, 0.001 };
+        /// <summary>
+        /// 패드 측정시 레퍼런스 측정인지 확인
+        /// </summary>
+        private bool _isPadRef = false;
         #endregion
 
         #region Cleaning 
@@ -189,12 +166,165 @@ namespace SW25.Sequence
         private double _cleanPosE = 0;
         #endregion
 
-        public SeqStage(ESequence stage, int Idx)
-        {
-            _seq = stage;
-            _number = (int)Idx;
 
-            _data = Data.Grind[_number];
+        #region I/O Define
+
+        private EIo _ioX_PowerControl   = EIo.X_MAIN_GPS1_CONTROL_POWER;    // = 1344,     //X278    [A] GPS1 Control Power On Check (G-MC01)
+        private EIo _ioX_PowerMotor     = EIo.X_MAIN_GPS1_MOTOR_POWER;      // = 1345,     //X279    [A] GPS1 Servo Motor Power On Check (G-MC100)
+        private EIo _ioX_PowerServo     = EIo.X_MAIN_GPS1_SERVO_POWER;      // = 1346,     //X27A    [A] GPS1 Servo Control Power On Check (G-MC200)
+        private EIo _ioX_PowerSpindleZ  = EIo.X_MAIN_GPS1_SPINDLEZ_POWER;   // = 1347,     //X27B    [A] GPS1 Spindle-Z Power On Check (G-MC300)
+
+        private EIo _ioX_PowerSpindle   = EIo.X_MAIN_GPS2_SPINDLE_POWER;    // = 1492,     //X37C    [A] GPS2 Spindle Power On Check (G-MC600)
+        private EIo _ioX_PowerPump      = EIo.X_MAIN_GPS2_PUMP_POWER;       // = 1493,     //X37D    [A] GPS2 Pump Power On Check (G-MC700)
+
+        private EIo _ioX_PumpRun        = EIo.X_MAIN_PUMP1_RUN;             //  = 1512,     //X390    [A] PUMP#1 Run Check
+        private EIo _ioX_PumpFlowLow    = EIo.X_MAIN_PUMP1_FLOW_LOW;       // = 1513,     //X391    [B] PUMP#1 Flow Low Check
+        private EIo _ioX_PumpTempHigh   = EIo.X_MAIN_PUMP1_TEMP_HIGH;      // = 1514,     //X392    [B] PUMP#1 Temp. High Check
+        private EIo _ioX_PumpOverload   = EIo.X_MAIN_PUMP1_OVERLOAD;       // = 1515,     //X393    [B] PUMP#1 Overload Check
+
+
+        private EIo _ioX_VShutterL_Open     = EIo.X_STAGE1_VSHUTTER_L_OPEN    ; // 1240,     //[A] Stage-1 Vision Shutter-L Open Check
+        private EIo _ioX_VShutterL_Close    = EIo.X_STAGE1_VSHUTTER_L_CLOSE   ; // 1241,     //[A] Stage-1 Vision Shutter-L Close Check
+        private EIo _ioX_VShutterR_Open     = EIo.X_STAGE1_VSHUTTER_R_OPEN    ; // 1242,     //[A] Stage-1 Vision Shutter-R Open Check
+        private EIo _ioX_VShutterRClose     = EIo.X_STAGE1_VSHUTTER_R_CLOSE   ; // 1243,     //[A] Stage-1 Vision Shutter-R Close Check
+        private EIo _ioX_TopCleanUp         = EIo.X_STAGE1_TOP_CLEANER_UP     ; // 1248,     //[A] Stage-1 Top Cleaner Cylinder Up Check
+        private EIo _ioX_TopCleanDown       = EIo.X_STAGE1_TOP_CLEANER_DOWN   ; // 1249,     //[A] Stage-1 Top Cleaner Cylinder Down Check
+        
+        private EIo _ioX_WaterCoverOpen     = EIo.X_STAGE1_WATER_COVER_OPEN   ; // 1256,     //X220    [A] Stage-1 Water Cover Open Check
+        private EIo _ioX_TableVacuumValveOn = EIo.X_STAGE1_TABLE_VAC_VALVE_ON ; // 1260,     //X224    [A] Stage-1 Chuck Table Pilot Vacuum Valve On Check
+        private EIo _ioX_TableVacuumValveOff= EIo.X_STAGE1_TABLE_VAC_VALVE_OFF; // 1261,     //X225    [A] Stage-1 Chuck Table Pilot Vacuum Valve Off Check
+        private EIo _ioX_TableVacumm        = EIo.X_STAGE1_TABLE_VACUUM       ; // 1264,     //X228    [A] Stage-1 Chuck Table Vacuum Press Check
+        private EIo _ioX_TableTempAlarm     = EIo.X_STAGE1_TABLE_TEMP_ALARM   ; // 1270,     //X22E    [A] Stage-1 Table #1 Temp' Alarm
+        
+        private EIo _ioX_WheelCleanFlow     = EIo.X_STAGE1_WHEEL_CLEAN_WATER_FLOW ; // 1272, //X230    [A] Stage-1 Wheel Clean Water Flow Check
+        private EIo _ioX_TopCleanFlow       = EIo.X_STAGE1_TOP_CLEANER_FLOW   ; // 1273,     //X231    [A] Stage-1 Top Cleaner Water Flow Check
+        private EIo _ioX_IPGCoolingFlow     = EIo.X_STAGE1_IPG_COOLING_FLOW   ; // 1274,     //X232    [A] Stage-1 IPG Cooling Water Flow Check
+        private EIo _ioX_GrindingWaterFlow  = EIo.X_STAGE1_GRINDING_WATER_FLOW; // 1275,     //X233    [A] Stage-1 Grinding Water Flow Check
+        private EIo _ioX_SpindleWaterFlow   = EIo.X_STAGE1_SPINDLE_WATER_FLOW ; // 1276,     //X234    [A] Stage-1 Spindle Water Flow Check
+        private EIo _ioX_TableCleanFlow     = EIo.X_STAGE1_TABLE_CLEAN_FLOW   ; // 1277,     //X235    [A] Stage-1 Chuck Table Cleaning Flow Check
+        private EIo _ioX_SpindlePCWFlow     = EIo.X_STAGE1_SPINDLE_PCW_FLOW   ; // 1278,     //X236    [A] Stage-1 Spindle PCW Water Out Flow Check
+        
+        private EIo _ioX_MainAir1           = EIo.X_STAGE1_MAIN_AIR1          ; // 1280,     //X238    [A] Stage-1 Main Air 1 Press Check
+        private EIo _ioX_MainAir2           = EIo.X_STAGE1_MAIN_AIR2          ; // 1281,     //X239    [A] Stage-1 Main Air 2 Press Check
+
+        private EIo _ioX_IPGAlarm           = EIo.X_STAGE1_IPG_AMP_ALARM      ; // 1288,     //X240    [A] Stage-1 IPG Gauge Amplifier Alarm
+
+        private EIo _ioX_ToolSetter         = EIo.X_STAGE1_TOOL_SETTER        ; // 1296,     //X248    [A] Stage-1 Right Tool Setter Check
+        private EIo _ioX_ToolSetterOver     = EIo.X_STAGE1_TOOL_SETTER_OVER   ; // 1297,     //X249    [A] Stage-1 Right Tool Setter OVER LOAD Check
+        
+        private EIo _ioX_ProbeLL            = EIo.X_STAGE1_PROBE_LL           ; // 1304,     //X250    [A] Stage-1 AMP 신호 - Probe AMP_LL
+        private EIo _ioX_ProbeHH            = EIo.X_STAGE1_PROBE_HH           ; // 1305,     //X251    [A] Stage-1 AMP 신호 - Probe AMP_HH
+        private EIo _ioX_BalancerHigh       = EIo.X_STAGE1_BALANCER_HIGH      ; // 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
+        private EIo _ioX_BalancerLow        = EIo.X_STAGE1_BALANCER_LOW       ; // 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
+
+        private EIo _ioX_JigDetect          = EIo.X_STAGE1_JIG_DETECT;          // 1316,     //X25C	[A] Stage-1 Jig Detector Check
+        private EIo _ioX_WheelDetect        = EIo.X_STAGE1_WHEEL_DETECT;        // 1318,     //X25E	[A] Stage-1 Spindle Wheel Detector Check
+
+        private EIo _ioX_LeftLeak           = EIo.X_STAGE1_LEFT_LEAK          ; // 1320,     //X260    [A] Stage-1 Grind Left Leak Check
+        private EIo _ioX_RightLeak          = EIo.X_STAGE1_RIGHT_LEAK         ; // 1320,     //X261    [A] Stage-1 Grind Right Leak Check
+        private EIo _ioX_WaterCoverLeak1    = EIo.X_STAGE1_WATER_COVER_LEAK1  ; // 1324,     //X264    [A] Stage-1 Water Cover#1 Leak Check
+        private EIo _ioX_WaterCoverLeak2    = EIo.X_STAGE1_WATER_COVER_LEAK2  ; // 1325,     //X265    [A] Stage-1 Water Cover#2 Leak Check
+        private EIo _ioX_WaterCoverLeak3    = EIo.X_STAGE1_WATER_COVER_LEAK3  ; // 1326,     //X266    [A] Stage-1 Water Cover#3 Leak Check
+        private EIo _ioX_SmokeDetect        = EIo.X_STAGE1_SMOKE_DETECT       ; // 1336,     //X270    [A] Grinder Box1 Smoke Detect Check
+        private EIo _ioX_BoxTemp            = EIo.X_STAGE1_BOX_TEMP           ; // 1337,     //X271    [A] Grinder Box1 Temp 40℃ Alarm Check
+        private EIo _ioX_BoxDoorOpen        = EIo.X_STAGE1_BOX_DOOR_OPEN      ; // 1338,     //X272    [A] Grinder Box1 Door Open Check
+
+        // 출력
+        private EIo _ioY_LaserStorage       = EIo.Y_STAGE1_NCG_START;           // 10234,    //Y23A    [A] Stage-1 NCG Storage Start/Stop
+
+
+
+
+        #endregion //of I/O Define
+
+
+
+
+        public SeqStage(int nStage)
+        {
+            _number = nStage;                   // Stage 번호 0 or 1
+
+
+            // 시퀀스 module index
+            if (nStage == Globals.STAGE_2)
+            {
+                _seq = ESequence.STAGE2; // Stage 시퀀스 index
+                _part = "Stage 2";
+
+                _ioX_PowerControl       = EIo.X_MAIN_GPS2_CONTROL_POWER;        // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+                _ioX_PowerMotor         = EIo.X_MAIN_GPS2_MOTOR_POWER;          // = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
+                _ioX_PowerServo         = EIo.X_MAIN_GPS2_SERVO_POWER;          // = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
+                _ioX_PowerSpindleZ      = EIo.X_MAIN_GPS2_SPINDLEZ_POWER;       // = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)
+                _ioX_PowerSpindle       = EIo.X_MAIN_GPS2_SPINDLE_POWER;        // = 1492,     //X37C    [A] GPS2 Spindle Power On Check (G-MC600)
+                _ioX_PowerPump          = EIo.X_MAIN_GPS2_PUMP_POWER;           // = 1493,     //X37D    [A] GPS2 Pump Power On Check (G-MC700)
+
+                _ioX_PumpRun            = EIo.X_MAIN_PUMP2_RUN;                 // = 1516,     //X394    [A] PUMP#2 Run Check
+                _ioX_PumpFlowLow        = EIo.X_MAIN_PUMP2_FLOW_LOW;            // = 1517,     //X395    [B] PUMP#2 Flow Low Check
+                _ioX_PumpTempHigh       = EIo.X_MAIN_PUMP2_TEMP_HIGH;           // = 1518,     //X396    [B] PUMP#2 Temp. High Check
+                _ioX_PumpOverload       = EIo.X_MAIN_PUMP2_OVERLOAD;            // = 1519,     //X397    [B] PUMP#2 Overload Check
+
+
+                _ioX_VShutterL_Open     = EIo.X_STAGE2_VSHUTTER_L_OPEN;     // = 1384,     //[A] Stage-2 Vision Shutter-L Open Check
+                _ioX_VShutterL_Close    = EIo.X_STAGE2_VSHUTTER_L_CLOSE   ;     // = 1385,     //[A] Stage-2 Vision Shutter-L Close Check
+                _ioX_VShutterR_Open     = EIo.X_STAGE2_VSHUTTER_R_OPEN    ;     // = 1386,     //[A] Stage-2 Vision Shutter-R Open Check
+                _ioX_VShutterRClose     = EIo.X_STAGE2_VSHUTTER_R_CLOSE   ;     // = 1387,     //[A] Stage-2 Vision Shutter-R Close Check
+                _ioX_TopCleanUp         = EIo.X_STAGE2_TOP_CLEANER_UP     ;     // = 1392,     //[A] Stage-2 Top Cleaner Cylinder Up Check
+                _ioX_TopCleanDown       = EIo.X_STAGE2_TOP_CLEANER_DOWN   ;     // = 1393,     //[A] Stage-2 Top Cleaner Cylinder Down Check
+                
+                _ioX_WaterCoverOpen     = EIo.X_STAGE2_WATER_COVER_OPEN   ;     // = 1400,     //X320    [A] Stage-2 Water Cover Open Check
+                _ioX_TableVacuumValveOn = EIo.X_STAGE2_TABLE_VAC_VALVE_ON ;     // = 1404,     //X324    [A] Stage-2 Chuck Table Pilot Vacuum Valve On Check
+                _ioX_TableVacuumValveOff= EIo.X_STAGE2_TABLE_VAC_VALVE_OFF;     // = 1405,     //X325    [A] Stage-2 Chuck Table Pilot Vacuum Valve Off Check
+                _ioX_TableVacumm        = EIo.X_STAGE2_TABLE_VACUUM       ;     // = 1408,     //X328    [A] Stage-2 Chuck Table Vacuum Press Check
+                _ioX_TableTempAlarm     = EIo.X_STAGE2_TABLE_TEMP_ALARM   ;     // = 1414,     //X32E    [A] Stage-2 Table #1 Temp' Alarm
+                
+                _ioX_WheelCleanFlow     = EIo.X_STAGE2_WHEEL_CLEAN_WATER_FLOW ; // LOW   = 1416,//X330   [A] Stage-2 Wheel Clean Water Flow Check
+                _ioX_TopCleanFlow       = EIo.X_STAGE2_TOP_CLEANER_FLOW   ;     // = 1417,     //X331    [A] Stage-2 Top Cleaner Water Flow Check
+                _ioX_IPGCoolingFlow     = EIo.X_STAGE2_IPG_COOLING_FLOW   ;     // = 1418,     //X332    [A] Stage-2 IPG Cooling Water Flow Check
+                _ioX_GrindingWaterFlow  = EIo.X_STAGE2_GRINDING_WATER_FLOW;     // = 1419,     //X333    [A] Stage-2 Grinding Water Flow Check
+                _ioX_SpindleWaterFlow   = EIo.X_STAGE2_SPINDLE_WATER_FLOW ;     // = 1420,     //X334    [A] Stage-2 Spindle Water Flow Check
+                _ioX_TableCleanFlow     = EIo.X_STAGE2_TABLE_CLEAN_FLOW   ;     // = 1421,     //X335    [A] Stage-2 Chuck Table Cleaning Flow Check
+                _ioX_SpindlePCWFlow     = EIo.X_STAGE2_SPINDLE_PCW_FLOW   ;     // = 1422,     //X336    [A] Stage-2 Spindle PCW Water Out Flow Check
+                
+                _ioX_MainAir1           = EIo.X_STAGE2_MAIN_AIR1          ;     // = 1424,     //X338    [A] Stage-2 Main Air 1 Press Check
+                _ioX_MainAir2           = EIo.X_STAGE2_MAIN_AIR2          ;     // = 1425,     //X339    [A] Stage-2 Main Air 2 Press Check
+
+                _ioX_IPGAlarm           = EIo.X_STAGE2_IPG_AMP_ALARM      ;     // = 1432,     //X340    [A] Stage-2 IPG Gauge Amplifier Alarm
+                _ioX_ToolSetter         = EIo.X_STAGE2_TOOL_SETTER        ;     // = 1440,     //X348    [A] Stage-2 Right Tool Setter Check
+                _ioX_ToolSetterOver     = EIo.X_STAGE2_TOOL_SETTER_OVER   ;     // = 1441,     //X349    [A] Stage-2 Right Tool Setter OVER LOAD Check
+                
+                _ioX_ProbeLL            = EIo.X_STAGE2_PROBE_LL           ;     // = 1448,     //X350    [A] Stage-2 AMP - Probe AMP_LL
+                _ioX_ProbeHH            = EIo.X_STAGE2_PROBE_HH           ;     // = 1449,     //X351    [A] Stage-2 AMP - Probe AMP_HH
+                _ioX_BalancerHigh       = EIo.X_STAGE2_BALANCER_HIGH      ;     // = 1456,     //X358    [A] Stage-2 Weight Balancer Pressure_H
+                _ioX_BalancerLow        = EIo.X_STAGE2_BALANCER_LOW       ;     // = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
+
+                _ioX_JigDetect          = EIo.X_STAGE2_JIG_DETECT;              // = 1460,     //X26C	[A] Stage-2 Jig Detector Check
+                _ioX_WheelDetect        = EIo.X_STAGE2_WHEEL_DETECT;            // = 1461,     //X26E	[A] Stage-2 Spindle Wheel Detector Check
+
+                _ioX_LeftLeak           = EIo.X_STAGE2_LEFT_LEAK          ;     // = 1464,     //X360    [A] Stage-2 Grind Left Leak Check
+                _ioX_RightLeak          = EIo.X_STAGE2_RIGHT_LEAK         ;     // = 1465,     //X361    [A] Stage-2 Grind Right Leak Check
+                _ioX_WaterCoverLeak1    = EIo.X_STAGE2_WATER_COVER_LEAK1  ;     // = 1468,     //X364    [A] Stage-2 Water Cover#1 Leak Check
+                _ioX_WaterCoverLeak2    = EIo.X_STAGE2_WATER_COVER_LEAK2  ;     // = 1469,     //X365    [A] Stage-2 Water Cover#2 Leak Check
+                _ioX_WaterCoverLeak3    = EIo.X_STAGE2_WATER_COVER_LEAK3  ;     // = 1470,     //X366    [A] Stage-2 Water Cover#3 Leak Check
+                _ioX_SmokeDetect        = EIo.X_STAGE2_SMOKE_DETECT       ;     // = 1480,     //X370    [A] Grinder Box1 Smoke Detect Check
+                _ioX_BoxTemp            = EIo.X_STAGE2_BOX_TEMP           ;     // = 1481,     //X371    [A] Grinder Box1 Temp 40℃ Alarm Check
+                _ioX_BoxDoorOpen        = EIo.X_STAGE2_BOX_DOOR_OPEN      ;     // = 1482,     //X372    [A] Grinder Box1 Door Open Check
+
+                _ioY_LaserStorage       = EIo.Y_STAGE2_NCG_START;               // Y33A    [A] Stage-2 NCG1 Storage Start/Stop
+
+
+            }
+            else
+            {
+                _seq = ESequence.STAGE1; // Stage 시퀀스 index
+                _part = "Stage 1";
+            }
+
+
+
+
+
+
+            _data = Data.Grind[_number];                // Grinding Data
 
             _io = Io.Manager;
             _spl = Spindle.Manager.GetSpl(_number);
@@ -204,15 +334,18 @@ namespace SW25.Sequence
             _axes = new Dictionary<EAx, SwTools.Motion.IAxis>();
             _timerAxes = new Dictionary<EAx, SwTimer>();
             _pos = new Dictionary<EAx, double>();
-            foreach (EAx axis in SeqManager.Axes[stage])
+
+            // 기존에 정의된 축을 불러온다.
+            foreach (EAx axis in SeqManager.Axes[_seq])
             {
-                if (axis == EAx.NONE) continue; 
-                _axes.Add(axis, Motion.Manager.GetAxis((int)axis));
+                if (axis == EAx.NONE) continue;
+
+                _axes.Add(axis, Motion.GetAxis(axis));
                 _timerAxes.Add(axis, new SwTimer());
                 _pos.Add(axis, 0);
+                _axisReached.Add(axis, false);
             }
 
-            _part = "Stage 1";
 
             // 시퀀스 관련 초기화
             _Null();

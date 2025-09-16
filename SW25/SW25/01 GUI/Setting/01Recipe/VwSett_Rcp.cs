@@ -92,7 +92,9 @@ namespace SW25.GUI
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            Data.TempRecipe.Load(_vwList.Group, _vwList.Recipe);
+            Data.EditGroup = _vwList.Group;
+            Data.EditRecipeName = _vwList.Recipe;
+            Data.EditRecipe.Load(_vwList.Group, _vwList.Recipe);
             _view.Show(EView.EDIT);
             Set();
 
@@ -103,8 +105,15 @@ namespace SW25.GUI
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
-            Get();
-            Data.TempRecipe.Save();
+            EView view = _view.Current;
+            _view.Get(view);
+            Data.EditRecipe.Save();
+            // 수정한 레시피가 현재 로드된 레시피면 로드된 레시피 리로드
+            if (Data.EditGroup == Data.Grind[0].Recipe.Group &&
+                Data.EditRecipeName == Data.Grind[0].Recipe.Name)
+            {
+                Data.Grind[0].Recipe.Load();
+            }
 
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"RECIPE -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The recipe has been saved successfully.");

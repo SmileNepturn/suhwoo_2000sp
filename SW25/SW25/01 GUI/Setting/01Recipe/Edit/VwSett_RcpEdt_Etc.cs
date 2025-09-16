@@ -40,13 +40,16 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            Data.TempRecipe.IsProbe = rdb_Probe.Checked;
+            Data.EditRecipe.IsProbe = rdb_Probe.Checked;
+            Data.EditRecipe.IsWhlLoss = rdb_WhlLossEnable.Checked;
         }
 
         public void Set()
         {
-            rdb_Probe.Checked = Data.TempRecipe.IsProbe;
-            rdb_Laser.Checked = !Data.TempRecipe.IsProbe;
+            rdb_Probe.Checked = Data.EditRecipe.IsProbe;
+            rdb_Laser.Checked = !Data.EditRecipe.IsProbe;
+            rdb_WhlLossDisable.Checked = !Data.EditRecipe.IsWhlLoss;
+            rdb_WhlLossEnable.Checked = Data.EditRecipe.IsWhlLoss;
         }
     }
 }

@@ -41,6 +41,7 @@ namespace SW25.GUI
             this.btn_Master = new System.Windows.Forms.Button();
             this.btn_Error = new System.Windows.Forms.Button();
             this.btn_Table = new System.Windows.Forms.Button();
+            this.btn_Mitn = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btn_Recipe
@@ -228,10 +229,29 @@ namespace SW25.GUI
             this.btn_Table.UseVisualStyleBackColor = false;
             this.btn_Table.Click += new System.EventHandler(this.btn_Menu_Click);
             // 
+            // btn_Mitn
+            // 
+            this.btn_Mitn.BackColor = System.Drawing.Color.DarkOrange;
+            this.btn_Mitn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Mitn.FlatAppearance.BorderSize = 0;
+            this.btn_Mitn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Mitn.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
+            this.btn_Mitn.Location = new System.Drawing.Point(1600, 600);
+            this.btn_Mitn.Margin = new System.Windows.Forms.Padding(50, 50, 0, 0);
+            this.btn_Mitn.Name = "btn_Mitn";
+            this.btn_Mitn.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Mitn.Size = new System.Drawing.Size(200, 200);
+            this.btn_Mitn.TabIndex = 15;
+            this.btn_Mitn.Text = "MAINTENANCE";
+            this.btn_Mitn.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Mitn.UseVisualStyleBackColor = false;
+            this.btn_Mitn.Click += new System.EventHandler(this.btn_Menu_Click);
+            // 
             // VwSett
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.Controls.Add(this.btn_Mitn);
             this.Controls.Add(this.btn_Table);
             this.Controls.Add(this.btn_Error);
             this.Controls.Add(this.btn_Master);
@@ -261,5 +281,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Master;
         private System.Windows.Forms.Button btn_Error;
         private System.Windows.Forms.Button btn_Table;
+        private System.Windows.Forms.Button btn_Mitn;
     }
 }

@@ -32,7 +32,7 @@ namespace SwTools.Laser.Keyence
     public class KeyenceLaser : ILaser
     {
         // >B 230503 : Laser for IPG
-        private const int MaxRequestDataLengthEx = 4096000;
+        private const int MaxRequestDataLengthEx = 40960000;
         // Maximum number of acquired data per time
         private const int MaxMeasurementDataCountPerTimeEx = 400000; // LaserManager.MAX_LASER_DATA_NUM_EX 값과 일치시킴 (샘플링 주기 200 us 설정 시 80 초 분량)
 
@@ -424,56 +424,70 @@ namespace SwTools.Laser.Keyence
             byte[] buffer = new byte[MaxRequestDataLengthEx]; // 4MB
             uint nextIndex = 0;
             uint obtainedDataCount = 0;
-            CL3IF_OUTNO outTarget = 0;
-            using (PinnedObject pin = new PinnedObject(buffer))
+            CL3IF_OUTNO outTarget = CL3IF_OUTNO.CL3IF_OUTNO_ALL;
+            datas = new TLaserDataSingle[_setting.HeadCount, count];
+
+            uint remainCnt = count;
+            uint startIndex = begin;
+
+            List<int> outTargetList = _ConvertOutTargetList(outTarget);
+            if (outTargetList.Count != _setting.HeadCount) // Keyence Output 설정 => 0: OUT01, 1: OUT02, 2: OUT03, 3: OUT04
             {
-                int ret = NativeMethods.CL3IF_GetStorageData(ID, begin, count, out nextIndex, out obtainedDataCount, out outTarget, pin.Pointer);
-                if (ret != NativeMethods.CL3IF_RC_OK)
+                return _SetError($"Target list count invalid. OUTPUT count : {outTargetList.Count}");
+            }
+
+            // 데이터 개수가 많으면 한번에 읽어오는 양이 정해져있음 약 5000개
+            // 반복적으로 수행하며, 남은양이 없을때까지 데이터 취득
+            while (remainCnt > 0)
+            {
+                using (PinnedObject pin = new PinnedObject(buffer))
                 {
-                    return _SetError($"Get storage data fail.  Code : {ret}");
-                }
-
-                _SetLog("Get storage data success.");
-                _SetLog($">> Next index : {nextIndex}");
-                _SetLog($">> Obtained data count : {obtainedDataCount}");
-                _SetLog($">> OUT Target : {outTarget}");
-
-                List<int> outTargetList = _ConvertOutTargetList(outTarget);
-                if (outTargetList.Count != _setting.HeadCount) // Keyence Output 설정 => 0: OUT01, 1: OUT02, 2: OUT03, 3: OUT04
-                {
-                    return _SetError($"Target list count invalid. OUTPUT count : {outTargetList.Count}");
-                }
-
-                datas = new TLaserDataSingle[_setting.HeadCount, obtainedDataCount];
-                getCount = (int)obtainedDataCount;
-
-                int readPosition = 0;
-                for (int i = 0; i < obtainedDataCount; i++)
-                {
-                    CL3IF_MEASUREMENT_DATA meaData = new CL3IF_MEASUREMENT_DATA();
-                    meaData.outMeasurementData = new CL3IF_OUTMEASUREMENT_DATA[outTargetList.Count];
-                    meaData.addInfo = (CL3IF_ADD_INFO)Marshal.PtrToStructure(pin.Pointer + readPosition, typeof(CL3IF_ADD_INFO));
-                    readPosition += Marshal.SizeOf(typeof(CL3IF_ADD_INFO));
-
-                    // [SAMPLE]
-                    // 10187333               : meaData.addInfo.triggerCount
-                    // 0                      : meaData.addInfo.pulseCount
-                    // -7056                  : meaData.outMeasurementData[i].measurementValue
-                    // CL3IF_VALUE_INFO_VALID : meaData.outMeasurementData[i].valueInfo)
-                    // 2                      : meaData.outMeasurementData[i].judgeResult
-
-                    for (int j = 0; j < outTargetList.Count; j++)
+                    int ret = NativeMethods.CL3IF_GetStorageData(ID, startIndex, count, out nextIndex, out obtainedDataCount, out outTarget, pin.Pointer);
+                    if (ret != NativeMethods.CL3IF_RC_OK)
                     {
-                        meaData.outMeasurementData[j] = (CL3IF_OUTMEASUREMENT_DATA)Marshal.PtrToStructure(pin.Pointer + readPosition, typeof(CL3IF_OUTMEASUREMENT_DATA));
-                        readPosition += Marshal.SizeOf(typeof(CL3IF_OUTMEASUREMENT_DATA));
-
-                        datas[j, i].Value = _ToDouble(meaData.outMeasurementData[j].measurementValue);
-                        // High, Low 판정 => Invalid 취급
-                        datas[j, i].IsValid = ((CL3IF_VALUE_INFO)meaData.outMeasurementData[j].valueInfo == CL3IF_VALUE_INFO.CL3IF_VALUE_INFO_VALID) &&
-                                           ((CL3IF_JUDGE_RESULT)meaData.outMeasurementData[j].judgeResult == CL3IF_JUDGE_RESULT.CL3IF_JUDGE_RESULT_GO);
+                        return _SetError($"Get storage data fail.  Code : {ret}");
                     }
-                }
 
+                    getCount += (int)obtainedDataCount;
+                    remainCnt -= obtainedDataCount;
+
+                    _SetLog("Get storage data success.");
+                    _SetLog($">> Next index:{nextIndex}");
+                    _SetLog($">> Obtained data count:{obtainedDataCount}");
+                    _SetLog($">> OUT Target:{outTarget}");
+                    _SetLog($">> Remain count:{remainCnt}");
+
+                    int readPosition = 0;
+                    for (int i = 0; i < obtainedDataCount; i++)
+                    {
+                        CL3IF_MEASUREMENT_DATA meaData = new CL3IF_MEASUREMENT_DATA
+                        {
+                            outMeasurementData = new CL3IF_OUTMEASUREMENT_DATA[_setting.HeadCount],
+                            addInfo = (CL3IF_ADD_INFO)Marshal.PtrToStructure(pin.Pointer + readPosition, typeof(CL3IF_ADD_INFO))
+                        };
+                        readPosition += Marshal.SizeOf(typeof(CL3IF_ADD_INFO));
+
+                        // [SAMPLE]
+                        // 10187333               : meaData.addInfo.triggerCount
+                        // 0                      : meaData.addInfo.pulseCount
+                        // -7056                  : meaData.outMeasurementData[i].measurementValue
+                        // CL3IF_VALUE_INFO_VALID : meaData.outMeasurementData[i].valueInfo)
+                        // 2                      : meaData.outMeasurementData[i].judgeResult
+
+                        for (int j = 0; j < _setting.HeadCount; j++)
+                        {
+                            meaData.outMeasurementData[j] = (CL3IF_OUTMEASUREMENT_DATA)Marshal.PtrToStructure(pin.Pointer + readPosition, typeof(CL3IF_OUTMEASUREMENT_DATA));
+                            readPosition += Marshal.SizeOf(typeof(CL3IF_OUTMEASUREMENT_DATA));
+
+                            datas[j, startIndex + i].Value = _ToDouble(meaData.outMeasurementData[j].measurementValue);
+                            // High, Low 판정 => Invalid 취급
+                            datas[j, startIndex + i].IsValid = ((CL3IF_VALUE_INFO)meaData.outMeasurementData[j].valueInfo == CL3IF_VALUE_INFO.CL3IF_VALUE_INFO_VALID) &&
+                                                        ((CL3IF_JUDGE_RESULT)meaData.outMeasurementData[j].judgeResult == CL3IF_JUDGE_RESULT.CL3IF_JUDGE_RESULT_GO);
+                        }
+                    }
+
+                    startIndex = nextIndex;
+                }
             }
 
             IsStoraging = false;

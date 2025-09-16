@@ -181,13 +181,10 @@ namespace SwTools.Laser
         /// </summary>
         public TLaserPoint[] Datas;
         /// <summary>
-        /// 차트 그리는 용도의 테이블 데이터 배열
-        /// </summary>
-        public List<double> UiTable;
-        /// <summary>
         /// 차트 그리는 용도의 스트립 데이터 배열
         /// </summary>
         public List<double> UiStrip;
+        public List<double> UiFiltered;
         /// <summary>
         /// Value의 배열 크기 2. 0:Referenc  1:Strip
         /// </summary>
@@ -203,10 +200,10 @@ namespace SwTools.Laser
                 Array.Copy(Datas, arr, Datas.Length);
                 cloned.Datas = arr;
             }
-            if (UiTable != null)
-                cloned.UiTable = new List<double>(UiTable);
             if (UiStrip != null)
                 cloned.UiStrip = new List<double>(UiStrip);
+            if (UiFiltered != null)
+                cloned.UiFiltered = new List<double>(UiFiltered);
             if (Results != null)
             {
                 var r = new TCalcResult[Results.Length];

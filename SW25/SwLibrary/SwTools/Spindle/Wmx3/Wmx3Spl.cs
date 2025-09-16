@@ -118,7 +118,7 @@ namespace SwTools.Spindle.Wmx3
         public double GetLoad()
         {
             double val = _factory.Load[_number];
-            if (val >= ushort.MaxValue - 5)
+            if (val >= 60000)
                 val = 0;
             return Math.Round(val / 10, 1);
             //return _factory.Status.AxesStatus[AliasID].ActualTorque;
@@ -149,7 +149,7 @@ namespace SwTools.Spindle.Wmx3
             return true;
         }
 
-        public async Task<string> Run(int rpm)
+        public async Task<string> RunSync(int rpm)
         {
             int ret;
             CancellationToken ct = new CancellationToken();
@@ -159,6 +159,33 @@ namespace SwTools.Spindle.Wmx3
                 SetServo(true);
                 await Task.Delay(1000, ct);
             }
+
+            Velocity.VelCommand velCommand = new Velocity.VelCommand();
+            velCommand.Axis = AliasID;
+            velCommand.Profile.Type = ProfileType.TimeAccTrapezoidal;      // 시간에 의한 가감속 지정
+            velCommand.Profile.Velocity = rpm * 1000;
+            velCommand.Profile.Acc = 1000000;         // 1초 가감속 시간 ?
+            velCommand.Profile.Dec = 1000000;         // 1초 가감속 시간 ?
+
+            if (GetBusy())
+            {
+                ret = _factory.Core.Velocity.OverrideVel(velCommand);
+                if (ret != ErrorCode.None)
+                { return $"ERROR:Override velocity error.  Code:{ret}"; }
+            }
+            else
+            {
+                ret = _factory.Core.Velocity.StartVel(velCommand);
+                if (ret != ErrorCode.None)
+                { return $"ERROR:Start velocity error.  Code:{ret}"; }
+            }
+
+            return Define.SUCCESS;
+        }
+
+        public string Run(int rpm)
+        {
+            int ret;
 
             Velocity.VelCommand velCommand = new Velocity.VelCommand();
             velCommand.Axis = AliasID;

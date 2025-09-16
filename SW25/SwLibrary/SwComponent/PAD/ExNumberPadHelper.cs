@@ -9,10 +9,10 @@ namespace SwComponent.PAD
     {
         private readonly Control _parent;
         private ExNumberPad _pad;
-        private ExTextBox _activeTextBox;
+        private ExTextBox _activeTextBox; // 현재 사용중인 textbox
         private ExTextBox _padTextBox;
-        private bool _onecleared = true;
-        private bool _isSame;
+        private bool _onecleared = true; // 전체 선택 허용 플래그
+        private bool _isSame; // 직전과 같은 텍스트 박스를 다시 연 경우인지
 
         public ExNumberPadHelper(Control parent)
         {
@@ -51,6 +51,10 @@ namespace SwComponent.PAD
         {
             var clickedTextBox = sender as ExTextBox;
 
+            // STRING 타입이면 PAD 안뜨게 막기
+            if (clickedTextBox.ExType == ExTextBoxType.STRING)
+                return;
+
             _isSame = _activeTextBox == clickedTextBox;
 
             // 다른 텍스트박스를 클릭한 경우라면 전체 선택 허용
@@ -81,10 +85,10 @@ namespace SwComponent.PAD
                 _activeTextBox.Size
             );
 
-            // 클릭이 패드나 텍스트박스 내부가 아니면 Confirm 처리
+            // 클릭이 패드나 텍스트박스 내부가 아니면 그냥 닫기
             if (!padRect.Contains(clickedPoint) && !textBoxRect.Contains(clickedPoint))
             {
-                _pad.Confirm(); // OK 처리
+                Close();
             }
         }
 

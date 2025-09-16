@@ -131,7 +131,7 @@ namespace SW25.GUI.ToolUI
             this.panel1 = new System.Windows.Forms.Panel();
             this.lbl_Err = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.pnl_RelativeM = new System.Windows.Forms.Panel();
             this.txt_Cus = new SwComponent.ExTextBox();
             this.rdb_Cus = new System.Windows.Forms.RadioButton();
             this.btn_RelMvP = new System.Windows.Forms.Button();
@@ -154,7 +154,7 @@ namespace SW25.GUI.ToolUI
             this.pnl_Repeat.SuspendLayout();
             this.panel8.SuspendLayout();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
+            this.pnl_RelativeM.SuspendLayout();
             this.SuspendLayout();
             // 
             // label12
@@ -641,10 +641,10 @@ namespace SW25.GUI.ToolUI
             // 
             // txt_Pos
             // 
-            this.txt_Pos.ExMax = 1000D;
+            this.txt_Pos.ExMax = 9999D;
             this.txt_Pos.ExMin = 0D;
             this.txt_Pos.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Pos.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Pos.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_Pos.ExWaterMark = "0";
             this.txt_Pos.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Pos.ForeColor = System.Drawing.Color.Black;
@@ -1705,26 +1705,26 @@ namespace SW25.GUI.ToolUI
             this.label3.Text = "ERROR CODE";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel2
+            // pnl_RelativeM
             // 
-            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel2.Controls.Add(this.txt_Cus);
-            this.panel2.Controls.Add(this.rdb_Cus);
-            this.panel2.Controls.Add(this.btn_RelMvP);
-            this.panel2.Controls.Add(this.rdb_1000um);
-            this.panel2.Controls.Add(this.rdb_5um);
-            this.panel2.Controls.Add(this.rdb_50um);
-            this.panel2.Controls.Add(this.rdb_500um);
-            this.panel2.Controls.Add(this.rdb_1um);
-            this.panel2.Controls.Add(this.btn_RelMvN);
-            this.panel2.Controls.Add(this.label50);
-            this.panel2.Controls.Add(this.rdb_10um);
-            this.panel2.Controls.Add(this.rdb_100um);
-            this.panel2.Location = new System.Drawing.Point(775, 710);
-            this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(600, 190);
-            this.panel2.TabIndex = 330;
+            this.pnl_RelativeM.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.pnl_RelativeM.Controls.Add(this.txt_Cus);
+            this.pnl_RelativeM.Controls.Add(this.rdb_Cus);
+            this.pnl_RelativeM.Controls.Add(this.btn_RelMvP);
+            this.pnl_RelativeM.Controls.Add(this.rdb_1000um);
+            this.pnl_RelativeM.Controls.Add(this.rdb_5um);
+            this.pnl_RelativeM.Controls.Add(this.rdb_50um);
+            this.pnl_RelativeM.Controls.Add(this.rdb_500um);
+            this.pnl_RelativeM.Controls.Add(this.rdb_1um);
+            this.pnl_RelativeM.Controls.Add(this.btn_RelMvN);
+            this.pnl_RelativeM.Controls.Add(this.label50);
+            this.pnl_RelativeM.Controls.Add(this.rdb_10um);
+            this.pnl_RelativeM.Controls.Add(this.rdb_100um);
+            this.pnl_RelativeM.Location = new System.Drawing.Point(775, 710);
+            this.pnl_RelativeM.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.pnl_RelativeM.Name = "pnl_RelativeM";
+            this.pnl_RelativeM.Size = new System.Drawing.Size(600, 190);
+            this.pnl_RelativeM.TabIndex = 330;
             // 
             // txt_Cus
             // 
@@ -1943,7 +1943,7 @@ namespace SW25.GUI.ToolUI
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.pnl_RelativeM);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel8);
             this.Controls.Add(this.pnl_Repeat);
@@ -1970,8 +1970,8 @@ namespace SW25.GUI.ToolUI
             this.pnl_Repeat.PerformLayout();
             this.panel8.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.pnl_RelativeM.ResumeLayout(false);
+            this.pnl_RelativeM.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -2076,7 +2076,7 @@ namespace SW25.GUI.ToolUI
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label lbl_HighMax;
         private System.Windows.Forms.Label lbl_LowMax;
-        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel pnl_RelativeM;
         private System.Windows.Forms.Button btn_RelMvN;
         private System.Windows.Forms.Label label50;
         private SwComponent.ExTextBox txt_Cus;

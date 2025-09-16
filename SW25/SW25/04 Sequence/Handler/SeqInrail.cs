@@ -13,7 +13,7 @@ namespace SW25.Sequence
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
         /// 에러 발생시 자체적으로 에러 발생
         /// </summary>
-        protected override void _Check()
+        protected override void _ContinuousCheck()
         {
 
 

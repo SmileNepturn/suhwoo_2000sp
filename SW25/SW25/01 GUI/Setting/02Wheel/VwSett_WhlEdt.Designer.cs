@@ -32,10 +32,18 @@ namespace SW25.GUI.WheelUI
         private void InitializeComponent()
         {
             this.panel9 = new System.Windows.Forms.Panel();
+            this.label48 = new System.Windows.Forms.Label();
+            this.label49 = new System.Windows.Forms.Label();
+            this.txt_Outer = new SwComponent.ExTextBox();
+            this.label50 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.txt_Name = new SwComponent.ExTextBox();
             this.label46 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.label47 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label27 = new System.Windows.Forms.Label();
@@ -51,6 +59,7 @@ namespace SW25.GUI.WheelUI
             this.label1 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.txt_RefPos = new SwComponent.ExTextBox();
+            this.btn_Mea = new System.Windows.Forms.Button();
             this.label22 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
@@ -96,6 +105,9 @@ namespace SW25.GUI.WheelUI
             this.label42 = new System.Windows.Forms.Label();
             this.label44 = new System.Windows.Forms.Label();
             this.label45 = new System.Windows.Forms.Label();
+            this.pbx_PrdStep4 = new System.Windows.Forms.PictureBox();
+            this.pbx_PrdStep3 = new System.Windows.Forms.PictureBox();
+            this.pbx_PrdStep2 = new System.Windows.Forms.PictureBox();
             this.lbl_PrbUse2 = new System.Windows.Forms.Label();
             this.lbl_PrbUse3 = new System.Windows.Forms.Label();
             this.lbl_PrbUse4 = new System.Windows.Forms.Label();
@@ -137,27 +149,29 @@ namespace SW25.GUI.WheelUI
             this.label39 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
+            this.pbx_Step4 = new System.Windows.Forms.PictureBox();
+            this.pbx_Step3 = new System.Windows.Forms.PictureBox();
+            this.pbx_Step2 = new System.Windows.Forms.PictureBox();
             this.lbl_Use2 = new System.Windows.Forms.Label();
             this.lbl_Use3 = new System.Windows.Forms.Label();
             this.lbl_Use4 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.pbx_PrdStep4 = new System.Windows.Forms.PictureBox();
-            this.pbx_PrdStep3 = new System.Windows.Forms.PictureBox();
-            this.pbx_PrdStep2 = new System.Windows.Forms.PictureBox();
-            this.pbx_Step4 = new System.Windows.Forms.PictureBox();
-            this.pbx_Step3 = new System.Windows.Forms.PictureBox();
-            this.pbx_Step2 = new System.Windows.Forms.PictureBox();
-            this.btn_Mea = new System.Windows.Forms.Button();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label47 = new System.Windows.Forms.Label();
-            this.label48 = new System.Windows.Forms.Label();
-            this.label49 = new System.Windows.Forms.Label();
-            this.txt_Outer = new SwComponent.ExTextBox();
-            this.label50 = new System.Windows.Forms.Label();
+            this.lbl_StatusZ = new System.Windows.Forms.Label();
+            this.lbl_StatusX = new System.Windows.Forms.Label();
+            this.label51 = new System.Windows.Forms.Label();
+            this.label52 = new System.Windows.Forms.Label();
+            this.label53 = new System.Windows.Forms.Label();
+            this.lbl_PosZ = new System.Windows.Forms.Label();
+            this.lbl_PosX = new System.Windows.Forms.Label();
+            this.label54 = new System.Windows.Forms.Label();
+            this.lbl_SplVel = new System.Windows.Forms.Label();
+            this.label66 = new System.Windows.Forms.Label();
+            this.label68 = new System.Windows.Forms.Label();
+            this.txt_WhlList = new System.Windows.Forms.RichTextBox();
+            this.label55 = new System.Windows.Forms.Label();
             this.panel9.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.panel1.SuspendLayout();
             this.pnl_Para.SuspendLayout();
             this.pnl_Prd4.SuspendLayout();
@@ -165,18 +179,17 @@ namespace SW25.GUI.WheelUI
             this.pnl_Prd2.SuspendLayout();
             this.pnl_Prd1.SuspendLayout();
             this.pnl_Prd0.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep2)).BeginInit();
             this.pnl_4.SuspendLayout();
             this.pnl_3.SuspendLayout();
             this.pnl_2.SuspendLayout();
             this.pnl_1.SuspendLayout();
             this.pnl_0.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep4)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step2)).BeginInit();
-            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel9
@@ -206,6 +219,67 @@ namespace SW25.GUI.WheelUI
             this.panel9.Name = "panel9";
             this.panel9.Size = new System.Drawing.Size(445, 790);
             this.panel9.TabIndex = 329;
+            // 
+            // label48
+            // 
+            this.label48.BackColor = System.Drawing.Color.Transparent;
+            this.label48.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label48.ForeColor = System.Drawing.Color.DimGray;
+            this.label48.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label48.Location = new System.Drawing.Point(10, 170);
+            this.label48.Margin = new System.Windows.Forms.Padding(0);
+            this.label48.Name = "label48";
+            this.label48.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label48.Size = new System.Drawing.Size(420, 30);
+            this.label48.TabIndex = 334;
+            this.label48.Text = "Pad outer diameter. Refer to the image below.";
+            // 
+            // label49
+            // 
+            this.label49.BackColor = System.Drawing.Color.Transparent;
+            this.label49.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label49.ForeColor = System.Drawing.Color.DimGray;
+            this.label49.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label49.Location = new System.Drawing.Point(365, 140);
+            this.label49.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label49.Name = "label49";
+            this.label49.Size = new System.Drawing.Size(50, 30);
+            this.label49.TabIndex = 333;
+            this.label49.Text = "mm";
+            this.label49.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_Outer
+            // 
+            this.txt_Outer.ExMax = 600D;
+            this.txt_Outer.ExMin = 0D;
+            this.txt_Outer.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Outer.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Outer.ExWaterMark = "0";
+            this.txt_Outer.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Outer.ForeColor = System.Drawing.Color.Black;
+            this.txt_Outer.IsPadEditing = false;
+            this.txt_Outer.IsWaterMarkSuppressed = false;
+            this.txt_Outer.Location = new System.Drawing.Point(215, 140);
+            this.txt_Outer.Name = "txt_Outer";
+            this.txt_Outer.Size = new System.Drawing.Size(150, 30);
+            this.txt_Outer.TabIndex = 332;
+            this.txt_Outer.Text = "0";
+            this.txt_Outer.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label50
+            // 
+            this.label50.BackColor = System.Drawing.Color.Transparent;
+            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label50.ForeColor = System.Drawing.Color.Black;
+            this.label50.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label50.Location = new System.Drawing.Point(10, 140);
+            this.label50.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label50.Name = "label50";
+            this.label50.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label50.Size = new System.Drawing.Size(200, 30);
+            this.label50.TabIndex = 331;
+            this.label50.Text = "Outer Diameter";
+            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label12
             // 
@@ -267,6 +341,60 @@ namespace SW25.GUI.WheelUI
             this.panel3.Padding = new System.Windows.Forms.Padding(10);
             this.panel3.Size = new System.Drawing.Size(425, 425);
             this.panel3.TabIndex = 330;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.White;
+            this.panel4.BackgroundImage = global::SW25.Properties.Resources.Pad1;
+            this.panel4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.panel4.Controls.Add(this.label47);
+            this.panel4.Controls.Add(this.label2);
+            this.panel4.Controls.Add(this.label3);
+            this.panel4.Location = new System.Drawing.Point(10, 10);
+            this.panel4.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.panel4.Name = "panel4";
+            this.panel4.Padding = new System.Windows.Forms.Padding(10);
+            this.panel4.Size = new System.Drawing.Size(405, 405);
+            this.panel4.TabIndex = 319;
+            // 
+            // label47
+            // 
+            this.label47.BackColor = System.Drawing.Color.LightGray;
+            this.label47.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label47.ForeColor = System.Drawing.Color.Red;
+            this.label47.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label47.Location = new System.Drawing.Point(222, 211);
+            this.label47.Name = "label47";
+            this.label47.Size = new System.Drawing.Size(130, 30);
+            this.label47.TabIndex = 321;
+            this.label47.Text = "Outer Diameter";
+            this.label47.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.LightGray;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.Red;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(236, 92);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(100, 30);
+            this.label2.TabIndex = 319;
+            this.label2.Text = "Tip Width";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.LightGray;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(13, 77);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(130, 30);
+            this.label3.TabIndex = 320;
+            this.label3.Text = "Tip Thickness";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label33
             // 
@@ -365,7 +493,7 @@ namespace SW25.GUI.WheelUI
             this.txt_Width.ExMax = 60D;
             this.txt_Width.ExMin = 0D;
             this.txt_Width.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Width.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Width.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_Width.ExWaterMark = "0";
             this.txt_Width.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Width.ForeColor = System.Drawing.Color.Black;
@@ -443,6 +571,19 @@ namespace SW25.GUI.WheelUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.txt_WhlList);
+            this.panel1.Controls.Add(this.label55);
+            this.panel1.Controls.Add(this.lbl_SplVel);
+            this.panel1.Controls.Add(this.label66);
+            this.panel1.Controls.Add(this.label68);
+            this.panel1.Controls.Add(this.lbl_PosZ);
+            this.panel1.Controls.Add(this.lbl_PosX);
+            this.panel1.Controls.Add(this.label54);
+            this.panel1.Controls.Add(this.lbl_StatusZ);
+            this.panel1.Controls.Add(this.lbl_StatusX);
+            this.panel1.Controls.Add(this.label51);
+            this.panel1.Controls.Add(this.label52);
+            this.panel1.Controls.Add(this.label53);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.label15);
             this.panel1.Controls.Add(this.txt_RefPos);
@@ -456,7 +597,7 @@ namespace SW25.GUI.WheelUI
             this.panel1.Location = new System.Drawing.Point(455, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(445, 340);
+            this.panel1.Size = new System.Drawing.Size(445, 900);
             this.panel1.TabIndex = 331;
             // 
             // label1
@@ -506,6 +647,27 @@ namespace SW25.GUI.WheelUI
             this.txt_RefPos.TabIndex = 323;
             this.txt_RefPos.Text = "0";
             this.txt_RefPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // btn_Mea
+            // 
+            this.btn_Mea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Mea.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Mea.FlatAppearance.BorderSize = 0;
+            this.btn_Mea.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Mea.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Mea.ForeColor = System.Drawing.Color.White;
+            this.btn_Mea.Image = global::SW25.Properties.Resources.MEASURER;
+            this.btn_Mea.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Mea.Location = new System.Drawing.Point(15, 205);
+            this.btn_Mea.Margin = new System.Windows.Forms.Padding(10, 20, 0, 0);
+            this.btn_Mea.Name = "btn_Mea";
+            this.btn_Mea.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Mea.Size = new System.Drawing.Size(190, 120);
+            this.btn_Mea.TabIndex = 358;
+            this.btn_Mea.Text = "MEASURE PAD";
+            this.btn_Mea.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Mea.UseVisualStyleBackColor = false;
+            this.btn_Mea.Click += new System.EventHandler(this.btn_Mea_Click);
             // 
             // label22
             // 
@@ -572,7 +734,7 @@ namespace SW25.GUI.WheelUI
             this.txt_RefTip.ExMax = 60D;
             this.txt_RefTip.ExMin = 0D;
             this.txt_RefTip.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_RefTip.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_RefTip.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_RefTip.ExWaterMark = "0";
             this.txt_RefTip.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_RefTip.ForeColor = System.Drawing.Color.Black;
@@ -664,7 +826,7 @@ namespace SW25.GUI.WheelUI
             this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label23.ForeColor = System.Drawing.Color.Black;
             this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label23.Location = new System.Drawing.Point(10, 310);
+            this.label23.Location = new System.Drawing.Point(10, 303);
             this.label23.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label23.Name = "label23";
             this.label23.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -771,7 +933,7 @@ namespace SW25.GUI.WheelUI
             this.pnl_Prd3.Controls.Add(this.txt_PrdCyl3);
             this.pnl_Prd3.Controls.Add(this.txt_PrdTbl3);
             this.pnl_Prd3.Controls.Add(this.txt_PrdSpl3);
-            this.pnl_Prd3.Location = new System.Drawing.Point(254, 496);
+            this.pnl_Prd3.Location = new System.Drawing.Point(254, 495);
             this.pnl_Prd3.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.pnl_Prd3.Name = "pnl_Prd3";
             this.pnl_Prd3.Size = new System.Drawing.Size(486, 35);
@@ -1301,6 +1463,36 @@ namespace SW25.GUI.WheelUI
             this.label45.Size = new System.Drawing.Size(120, 35);
             this.label45.TabIndex = 537;
             this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pbx_PrdStep4
+            // 
+            this.pbx_PrdStep4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_PrdStep4.Location = new System.Drawing.Point(177, 534);
+            this.pbx_PrdStep4.Name = "pbx_PrdStep4";
+            this.pbx_PrdStep4.Size = new System.Drawing.Size(30, 30);
+            this.pbx_PrdStep4.TabIndex = 536;
+            this.pbx_PrdStep4.TabStop = false;
+            this.pbx_PrdStep4.Click += new System.EventHandler(this.pbx_PrdStep_Click);
+            // 
+            // pbx_PrdStep3
+            // 
+            this.pbx_PrdStep3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_PrdStep3.Location = new System.Drawing.Point(177, 497);
+            this.pbx_PrdStep3.Name = "pbx_PrdStep3";
+            this.pbx_PrdStep3.Size = new System.Drawing.Size(30, 30);
+            this.pbx_PrdStep3.TabIndex = 535;
+            this.pbx_PrdStep3.TabStop = false;
+            this.pbx_PrdStep3.Click += new System.EventHandler(this.pbx_PrdStep_Click);
+            // 
+            // pbx_PrdStep2
+            // 
+            this.pbx_PrdStep2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_PrdStep2.Location = new System.Drawing.Point(177, 460);
+            this.pbx_PrdStep2.Name = "pbx_PrdStep2";
+            this.pbx_PrdStep2.Size = new System.Drawing.Size(30, 30);
+            this.pbx_PrdStep2.TabIndex = 534;
+            this.pbx_PrdStep2.TabStop = false;
+            this.pbx_PrdStep2.Click += new System.EventHandler(this.pbx_PrdStep_Click);
             // 
             // lbl_PrbUse2
             // 
@@ -1982,6 +2174,36 @@ namespace SW25.GUI.WheelUI
             this.label13.TabIndex = 513;
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // pbx_Step4
+            // 
+            this.pbx_Step4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_Step4.Location = new System.Drawing.Point(177, 264);
+            this.pbx_Step4.Name = "pbx_Step4";
+            this.pbx_Step4.Size = new System.Drawing.Size(30, 30);
+            this.pbx_Step4.TabIndex = 512;
+            this.pbx_Step4.TabStop = false;
+            this.pbx_Step4.Click += new System.EventHandler(this.pbx_Step_Click);
+            // 
+            // pbx_Step3
+            // 
+            this.pbx_Step3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_Step3.Location = new System.Drawing.Point(177, 227);
+            this.pbx_Step3.Name = "pbx_Step3";
+            this.pbx_Step3.Size = new System.Drawing.Size(30, 30);
+            this.pbx_Step3.TabIndex = 511;
+            this.pbx_Step3.TabStop = false;
+            this.pbx_Step3.Click += new System.EventHandler(this.pbx_Step_Click);
+            // 
+            // pbx_Step2
+            // 
+            this.pbx_Step2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.pbx_Step2.Location = new System.Drawing.Point(177, 190);
+            this.pbx_Step2.Name = "pbx_Step2";
+            this.pbx_Step2.Size = new System.Drawing.Size(30, 30);
+            this.pbx_Step2.TabIndex = 510;
+            this.pbx_Step2.TabStop = false;
+            this.pbx_Step2.Click += new System.EventHandler(this.pbx_Step_Click);
+            // 
             // lbl_Use2
             // 
             this.lbl_Use2.BackColor = System.Drawing.Color.White;
@@ -2034,201 +2256,189 @@ namespace SW25.GUI.WheelUI
             this.label9.Text = "DRESSING PARAMETER";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // pbx_PrdStep4
+            // lbl_StatusZ
             // 
-            this.pbx_PrdStep4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_PrdStep4.Location = new System.Drawing.Point(177, 534);
-            this.pbx_PrdStep4.Name = "pbx_PrdStep4";
-            this.pbx_PrdStep4.Size = new System.Drawing.Size(30, 30);
-            this.pbx_PrdStep4.TabIndex = 536;
-            this.pbx_PrdStep4.TabStop = false;
-            this.pbx_PrdStep4.Click += new System.EventHandler(this.pbx_PrdStep_Click);
+            this.lbl_StatusZ.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_StatusZ.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_StatusZ.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StatusZ.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_StatusZ.Location = new System.Drawing.Point(188, 417);
+            this.lbl_StatusZ.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_StatusZ.Name = "lbl_StatusZ";
+            this.lbl_StatusZ.Size = new System.Drawing.Size(120, 30);
+            this.lbl_StatusZ.TabIndex = 365;
+            this.lbl_StatusZ.Text = "000.0000";
+            this.lbl_StatusZ.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // pbx_PrdStep3
+            // lbl_StatusX
             // 
-            this.pbx_PrdStep3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_PrdStep3.Location = new System.Drawing.Point(177, 497);
-            this.pbx_PrdStep3.Name = "pbx_PrdStep3";
-            this.pbx_PrdStep3.Size = new System.Drawing.Size(30, 30);
-            this.pbx_PrdStep3.TabIndex = 535;
-            this.pbx_PrdStep3.TabStop = false;
-            this.pbx_PrdStep3.Click += new System.EventHandler(this.pbx_PrdStep_Click);
+            this.lbl_StatusX.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_StatusX.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_StatusX.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StatusX.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_StatusX.Location = new System.Drawing.Point(188, 384);
+            this.lbl_StatusX.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_StatusX.Name = "lbl_StatusX";
+            this.lbl_StatusX.Size = new System.Drawing.Size(120, 30);
+            this.lbl_StatusX.TabIndex = 364;
+            this.lbl_StatusX.Text = "000.0000";
+            this.lbl_StatusX.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // pbx_PrdStep2
+            // label51
             // 
-            this.pbx_PrdStep2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_PrdStep2.Location = new System.Drawing.Point(177, 460);
-            this.pbx_PrdStep2.Name = "pbx_PrdStep2";
-            this.pbx_PrdStep2.Size = new System.Drawing.Size(30, 30);
-            this.pbx_PrdStep2.TabIndex = 534;
-            this.pbx_PrdStep2.TabStop = false;
-            this.pbx_PrdStep2.Click += new System.EventHandler(this.pbx_PrdStep_Click);
+            this.label51.BackColor = System.Drawing.Color.DarkGray;
+            this.label51.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label51.ForeColor = System.Drawing.Color.Black;
+            this.label51.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label51.Location = new System.Drawing.Point(10, 416);
+            this.label51.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label51.Name = "label51";
+            this.label51.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label51.Size = new System.Drawing.Size(176, 30);
+            this.label51.TabIndex = 363;
+            this.label51.Text = "Z-Axis";
+            this.label51.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // pbx_Step4
+            // label52
             // 
-            this.pbx_Step4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_Step4.Location = new System.Drawing.Point(177, 264);
-            this.pbx_Step4.Name = "pbx_Step4";
-            this.pbx_Step4.Size = new System.Drawing.Size(30, 30);
-            this.pbx_Step4.TabIndex = 512;
-            this.pbx_Step4.TabStop = false;
-            this.pbx_Step4.Click += new System.EventHandler(this.pbx_Step_Click);
+            this.label52.BackColor = System.Drawing.Color.DarkGray;
+            this.label52.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label52.ForeColor = System.Drawing.Color.Black;
+            this.label52.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label52.Location = new System.Drawing.Point(10, 384);
+            this.label52.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label52.Name = "label52";
+            this.label52.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label52.Size = new System.Drawing.Size(176, 30);
+            this.label52.TabIndex = 361;
+            this.label52.Text = "X-Axis";
+            this.label52.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // pbx_Step3
+            // label53
             // 
-            this.pbx_Step3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_Step3.Location = new System.Drawing.Point(177, 227);
-            this.pbx_Step3.Name = "pbx_Step3";
-            this.pbx_Step3.Size = new System.Drawing.Size(30, 30);
-            this.pbx_Step3.TabIndex = 511;
-            this.pbx_Step3.TabStop = false;
-            this.pbx_Step3.Click += new System.EventHandler(this.pbx_Step_Click);
+            this.label53.BackColor = System.Drawing.Color.DarkGray;
+            this.label53.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label53.ForeColor = System.Drawing.Color.Black;
+            this.label53.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label53.Location = new System.Drawing.Point(188, 351);
+            this.label53.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.label53.Name = "label53";
+            this.label53.Size = new System.Drawing.Size(120, 30);
+            this.label53.TabIndex = 362;
+            this.label53.Text = "Status";
+            this.label53.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // pbx_Step2
+            // lbl_PosZ
             // 
-            this.pbx_Step2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.pbx_Step2.Location = new System.Drawing.Point(177, 190);
-            this.pbx_Step2.Name = "pbx_Step2";
-            this.pbx_Step2.Size = new System.Drawing.Size(30, 30);
-            this.pbx_Step2.TabIndex = 510;
-            this.pbx_Step2.TabStop = false;
-            this.pbx_Step2.Click += new System.EventHandler(this.pbx_Step_Click);
+            this.lbl_PosZ.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_PosZ.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_PosZ.ForeColor = System.Drawing.Color.Black;
+            this.lbl_PosZ.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_PosZ.Location = new System.Drawing.Point(310, 416);
+            this.lbl_PosZ.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_PosZ.Name = "lbl_PosZ";
+            this.lbl_PosZ.Size = new System.Drawing.Size(120, 30);
+            this.lbl_PosZ.TabIndex = 368;
+            this.lbl_PosZ.Text = "000.0000";
+            this.lbl_PosZ.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btn_Mea
+            // lbl_PosX
             // 
-            this.btn_Mea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btn_Mea.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Mea.FlatAppearance.BorderSize = 0;
-            this.btn_Mea.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Mea.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Mea.ForeColor = System.Drawing.Color.White;
-            this.btn_Mea.Image = global::SW25.Properties.Resources.MEASURER;
-            this.btn_Mea.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Mea.Location = new System.Drawing.Point(13, 205);
-            this.btn_Mea.Margin = new System.Windows.Forms.Padding(10, 20, 0, 0);
-            this.btn_Mea.Name = "btn_Mea";
-            this.btn_Mea.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Mea.Size = new System.Drawing.Size(190, 120);
-            this.btn_Mea.TabIndex = 358;
-            this.btn_Mea.Text = "MEASURE PAD";
-            this.btn_Mea.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_Mea.UseVisualStyleBackColor = false;
-            this.btn_Mea.Click += new System.EventHandler(this.btn_Mea_Click);
+            this.lbl_PosX.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_PosX.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_PosX.ForeColor = System.Drawing.Color.Black;
+            this.lbl_PosX.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_PosX.Location = new System.Drawing.Point(310, 383);
+            this.lbl_PosX.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_PosX.Name = "lbl_PosX";
+            this.lbl_PosX.Size = new System.Drawing.Size(120, 30);
+            this.lbl_PosX.TabIndex = 366;
+            this.lbl_PosX.Text = "000.0000";
+            this.lbl_PosX.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel4
+            // label54
             // 
-            this.panel4.BackColor = System.Drawing.Color.White;
-            this.panel4.BackgroundImage = global::SW25.Properties.Resources.Pad1;
-            this.panel4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panel4.Controls.Add(this.label47);
-            this.panel4.Controls.Add(this.label2);
-            this.panel4.Controls.Add(this.label3);
-            this.panel4.Location = new System.Drawing.Point(10, 10);
-            this.panel4.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.panel4.Name = "panel4";
-            this.panel4.Padding = new System.Windows.Forms.Padding(10);
-            this.panel4.Size = new System.Drawing.Size(405, 405);
-            this.panel4.TabIndex = 319;
+            this.label54.BackColor = System.Drawing.Color.DarkGray;
+            this.label54.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label54.ForeColor = System.Drawing.Color.Black;
+            this.label54.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label54.Location = new System.Drawing.Point(310, 351);
+            this.label54.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.label54.Name = "label54";
+            this.label54.Size = new System.Drawing.Size(120, 30);
+            this.label54.TabIndex = 367;
+            this.label54.Text = "Position[mm]";
+            this.label54.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // lbl_SplVel
             // 
-            this.label2.BackColor = System.Drawing.Color.LightGray;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.Red;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(236, 92);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(100, 30);
-            this.label2.TabIndex = 319;
-            this.label2.Text = "Tip Width";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_SplVel.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_SplVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_SplVel.ForeColor = System.Drawing.Color.Black;
+            this.lbl_SplVel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_SplVel.Location = new System.Drawing.Point(188, 482);
+            this.lbl_SplVel.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_SplVel.Name = "lbl_SplVel";
+            this.lbl_SplVel.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplVel.TabIndex = 371;
+            this.lbl_SplVel.Text = "000.0000";
+            this.lbl_SplVel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label3
+            // label66
             // 
-            this.label3.BackColor = System.Drawing.Color.LightGray;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.Red;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(13, 77);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(130, 30);
-            this.label3.TabIndex = 320;
-            this.label3.Text = "Tip Thickness";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label66.BackColor = System.Drawing.Color.DarkGray;
+            this.label66.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label66.ForeColor = System.Drawing.Color.Black;
+            this.label66.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label66.Location = new System.Drawing.Point(10, 483);
+            this.label66.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label66.Name = "label66";
+            this.label66.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label66.Size = new System.Drawing.Size(176, 30);
+            this.label66.TabIndex = 369;
+            this.label66.Text = "Spindle";
+            this.label66.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label47
+            // label68
             // 
-            this.label47.BackColor = System.Drawing.Color.LightGray;
-            this.label47.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label47.ForeColor = System.Drawing.Color.Red;
-            this.label47.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label47.Location = new System.Drawing.Point(222, 211);
-            this.label47.Name = "label47";
-            this.label47.Size = new System.Drawing.Size(130, 30);
-            this.label47.TabIndex = 321;
-            this.label47.Text = "Outer Diameter";
-            this.label47.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label68.BackColor = System.Drawing.Color.DarkGray;
+            this.label68.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label68.ForeColor = System.Drawing.Color.Black;
+            this.label68.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label68.Location = new System.Drawing.Point(188, 449);
+            this.label68.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.label68.Name = "label68";
+            this.label68.Size = new System.Drawing.Size(120, 30);
+            this.label68.TabIndex = 370;
+            this.label68.Text = "Speed[rpm]";
+            this.label68.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label48
+            // txt_WhlList
             // 
-            this.label48.BackColor = System.Drawing.Color.Transparent;
-            this.label48.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label48.ForeColor = System.Drawing.Color.DimGray;
-            this.label48.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label48.Location = new System.Drawing.Point(10, 170);
-            this.label48.Margin = new System.Windows.Forms.Padding(0);
-            this.label48.Name = "label48";
-            this.label48.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label48.Size = new System.Drawing.Size(420, 30);
-            this.label48.TabIndex = 334;
-            this.label48.Text = "Pad outer diameter. Refer to the image below.";
+            this.txt_WhlList.BackColor = System.Drawing.Color.LightGray;
+            this.txt_WhlList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txt_WhlList.Location = new System.Drawing.Point(12, 605);
+            this.txt_WhlList.Name = "txt_WhlList";
+            this.txt_WhlList.ReadOnly = true;
+            this.txt_WhlList.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.ForcedVertical;
+            this.txt_WhlList.Size = new System.Drawing.Size(418, 285);
+            this.txt_WhlList.TabIndex = 525;
+            this.txt_WhlList.Text = "";
             // 
-            // label49
+            // label55
             // 
-            this.label49.BackColor = System.Drawing.Color.Transparent;
-            this.label49.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label49.ForeColor = System.Drawing.Color.DimGray;
-            this.label49.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label49.Location = new System.Drawing.Point(365, 140);
-            this.label49.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label49.Name = "label49";
-            this.label49.Size = new System.Drawing.Size(50, 30);
-            this.label49.TabIndex = 333;
-            this.label49.Text = "mm";
-            this.label49.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // txt_Outer
-            // 
-            this.txt_Outer.ExMax = 60D;
-            this.txt_Outer.ExMin = 0D;
-            this.txt_Outer.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Outer.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Outer.ExWaterMark = "0";
-            this.txt_Outer.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Outer.ForeColor = System.Drawing.Color.Black;
-            this.txt_Outer.IsPadEditing = false;
-            this.txt_Outer.IsWaterMarkSuppressed = false;
-            this.txt_Outer.Location = new System.Drawing.Point(215, 140);
-            this.txt_Outer.Name = "txt_Outer";
-            this.txt_Outer.Size = new System.Drawing.Size(150, 30);
-            this.txt_Outer.TabIndex = 332;
-            this.txt_Outer.Text = "0";
-            this.txt_Outer.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // label50
-            // 
-            this.label50.BackColor = System.Drawing.Color.Transparent;
-            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label50.ForeColor = System.Drawing.Color.Black;
-            this.label50.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label50.Location = new System.Drawing.Point(10, 140);
-            this.label50.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label50.Name = "label50";
-            this.label50.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label50.Size = new System.Drawing.Size(200, 30);
-            this.label50.TabIndex = 331;
-            this.label50.Text = "Outer Diameter";
-            this.label50.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.label55.BackColor = System.Drawing.Color.DarkGray;
+            this.label55.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label55.ForeColor = System.Drawing.Color.Black;
+            this.label55.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label55.Location = new System.Drawing.Point(12, 571);
+            this.label55.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label55.Name = "label55";
+            this.label55.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label55.Size = new System.Drawing.Size(418, 30);
+            this.label55.TabIndex = 524;
+            this.label55.Text = "Measure Position List";
+            this.label55.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwSett_WhlEdt
             // 
@@ -2244,6 +2454,7 @@ namespace SW25.GUI.WheelUI
             this.panel9.ResumeLayout(false);
             this.panel9.PerformLayout();
             this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.pnl_Para.ResumeLayout(false);
@@ -2257,6 +2468,9 @@ namespace SW25.GUI.WheelUI
             this.pnl_Prd1.PerformLayout();
             this.pnl_Prd0.ResumeLayout(false);
             this.pnl_Prd0.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep2)).EndInit();
             this.pnl_4.ResumeLayout(false);
             this.pnl_4.PerformLayout();
             this.pnl_3.ResumeLayout(false);
@@ -2267,13 +2481,9 @@ namespace SW25.GUI.WheelUI
             this.pnl_1.PerformLayout();
             this.pnl_0.ResumeLayout(false);
             this.pnl_0.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pbx_PrdStep2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbx_Step2)).EndInit();
-            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2404,5 +2614,18 @@ namespace SW25.GUI.WheelUI
         private System.Windows.Forms.Label label49;
         private SwComponent.ExTextBox txt_Outer;
         private System.Windows.Forms.Label label50;
+        private System.Windows.Forms.Label lbl_StatusZ;
+        private System.Windows.Forms.Label lbl_StatusX;
+        private System.Windows.Forms.Label label51;
+        private System.Windows.Forms.Label label52;
+        private System.Windows.Forms.Label label53;
+        private System.Windows.Forms.Label lbl_PosZ;
+        private System.Windows.Forms.Label lbl_PosX;
+        private System.Windows.Forms.Label label54;
+        private System.Windows.Forms.Label lbl_SplVel;
+        private System.Windows.Forms.Label label66;
+        private System.Windows.Forms.Label label68;
+        private System.Windows.Forms.RichTextBox txt_WhlList;
+        private System.Windows.Forms.Label label55;
     }
 }

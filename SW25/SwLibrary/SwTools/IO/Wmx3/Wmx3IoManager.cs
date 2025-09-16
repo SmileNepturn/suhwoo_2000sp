@@ -78,8 +78,8 @@ namespace SwTools.IO.WMX3
                 Array.Copy(array, setting.Addr, ret, 0, length);
 
             int val = BitConverter.ToInt16(ret, 0);
-            if (val <= setting.OffAnalog) return setting.OffDigital;
-            if (val >= setting.OnAnalog) return setting.OnDigital;
+            //if (val <= setting.OffAnalog) return setting.OffDigital;
+            //if (val >= setting.OnAnalog) return setting.OnDigital;
 
             double analog = setting.OffDigital + ((val - setting.OffAnalog) / (setting.OnAnalog - setting.OffAnalog)) * (setting.OnDigital - setting.OffDigital);            
             return Math.Round(analog, unit);

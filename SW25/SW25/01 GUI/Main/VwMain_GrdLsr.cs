@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using ScottPlot;
 using SwComponent;
 using SwTools.Laser;
+using SwUtil;
 
 namespace SW25.GUI
 {
@@ -20,9 +21,13 @@ namespace SW25.GUI
 
         private FormsPlot[] _plots;
 
+        private DataGrind _data;
+
         public VwMain_GrdLsr()
         {
             InitializeComponent();
+
+            _data = Data.Grind[0];
 
             _plots = new FormsPlot[] { plot_1, plot_2, plot_3};
             foreach (var plot in _plots)
@@ -52,8 +57,7 @@ namespace SW25.GUI
         public void OnTick()
         {
             btn_Lsr.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
-            label1.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_GRIND_LASER1_STORAGE)];
-            if (!_keys.SequenceEqual(Data.Grind[0].MeaKey))
+            if (!_keys.SequenceEqual(_data.MeaKey))
             {
                 _ListUpdate();
             }
@@ -75,6 +79,7 @@ namespace SW25.GUI
             _keys.Clear();
             foreach(string key in Data.Grind[0].MeaKey)
             {
+                if (!_data.LsrRaw.ContainsKey(key)) continue;
                 _keys.Add(key);
 
                 CheckBox ckb = new CheckBox();
@@ -87,7 +92,7 @@ namespace SW25.GUI
                 ckb.BackColor = Color.LightGray;
                 ckb.FlatAppearance.BorderColor = Color.Black;
                 ckb.FlatAppearance.BorderSize = 1;
-                ckb.FlatAppearance.CheckedBackColor = Color.Lime;
+                ckb.FlatAppearance.CheckedBackColor = Color.LightGreen;
                 ckb.Font = pnl_Key.Font;
                 ckb.Text = key;
                 ckb.Checked = false;
@@ -99,26 +104,80 @@ namespace SW25.GUI
 
         private void _DrawChart()
         {
-            if (_selectKey.Count <= 0) { return; }
-
             foreach(var plot in _plots)
             {
                 plot.Plot.Clear();
             }
 
-            foreach (string key in _selectKey)
+            if (_selectKey.Count <= 0) 
             {
-                for (int j = 0; j < Globals.LASER_HEAD_COUNT; j++)
-                {
-                    THeadData data = Data.Grind[0].LsrData[key][j];
-                    int dataCnt = data.UiStrip.Count;
-                    _plots[j].Plot.AddSignal(data.UiStrip.ToArray(), label: key);
-                }
+                plot_1.Refresh();
+                plot_2.Refresh();
+                plot_3.Refresh();
+                return; 
             }
 
-            plot_1.Refresh();
-            plot_2.Refresh();
-            plot_3.Refresh();
+            for (int j = 0; j < Globals.LASER_HEAD_COUNT; j++)
+            {
+                if (!Data.Grind[0].Recipe.LaserHead[j])
+                {
+                    _plots[j].Enabled = false;
+                    continue;
+                }
+
+                foreach (string key in _selectKey)
+                {
+                    THeadData data = _data.LsrRaw[key][j];
+                    int dataCnt = data.UiStrip.Count;
+                    double[] xs = Enumerable.Range(0, dataCnt).Select(i => (double)i).ToArray();
+
+                    var sp = new ScottPlot.Plottable.ScatterPlot(xs, data.UiStrip.ToArray());
+                    sp.OnNaN = ScottPlot.Plottable.ScatterPlot.NanBehavior.Gap;
+                    sp.MarkerSize = 2;
+                    sp.Label = key;
+
+                    _plots[j].Plot.Add(sp);
+
+                    if (_selectKey.Count == 1)
+                    {
+                        double val = data.UiStrip.Max();
+                        var maxLine = _plots[j].Plot.AddHorizontalLine(val);
+                        maxLine.LineWidth = 2;
+                        maxLine.Color = Color.Blue;
+                        maxLine.PositionLabel = true;
+                        maxLine.PositionLabelBackground = maxLine.Color;
+
+                        val = data.UiStrip.Min();
+                        var minLine = _plots[j].Plot.AddHorizontalLine(val);
+                        minLine.LineWidth = 2;
+                        minLine.Color = Color.Red;
+                        minLine.PositionLabel = true;
+                        minLine.PositionLabelBackground = maxLine.Color;
+                    }
+                }
+
+                _plots[j].Refresh();
+            }
+        }
+
+        private void _SetResult()
+        {
+            if (_selectKey.Count <= 0) return;
+
+            string key = _selectKey.Last();
+
+            if (_data.LsrResultArray.ContainsKey(key))
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    var result = _data.LsrResultArray[key][i];
+                    pnl_Result.Controls[$"lbl_H{i + 1}Min"].Text = result.Min.ToString();
+                    pnl_Result.Controls[$"lbl_H{i + 1}Max"].Text = result.Max.ToString();
+                    pnl_Result.Controls[$"lbl_H{i + 1}Avg"].Text = result.Avg.ToString();
+                    double ttv = SwMath.Sub(result.Max, result.Min);
+                    pnl_Result.Controls[$"lbl_H{i + 1}TTV"].Text = ttv.ToString();
+                }
+            }             
         }
 
         private void Ckb_CheckedChanged(object sender, EventArgs e)
@@ -140,14 +199,20 @@ namespace SW25.GUI
                 }
             }
             _DrawChart();
+            _SetResult();
         }
 
         private void btn_Lsr_Click(object sender, EventArgs e)
         {
-            if (Data.Grind[0].Recipe == null || Data.Grind[0].Recipe.Name == "")
+            if (_data.Recipe == null || _data.Recipe.Name == "")
             {
                 MessageManager.ShowNotice(EMessageType.ERROR, "ERROR:No recipe is loaded.");
                 return;
+            }
+
+            foreach (var ckb in pnl_Key.Controls)
+            {
+                (ckb as CheckBox).Checked = false;
             }
 
             SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_LASER);

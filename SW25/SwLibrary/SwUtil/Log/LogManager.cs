@@ -9,7 +9,8 @@ public enum ELogType
 {
     SYSTEM,
     UI,
-    SEQUENCE
+    SEQUENCE,
+    SPINDLE,
 }
 
 public enum ELogLevel
@@ -51,7 +52,7 @@ public class LogManager
 
     // 원하는 열 너비 (필요시 조절)
     private const int COL_STATE = 8;
-    private const int COL_SEQ = 16;
+    private const int COL_SEQ = 25;
     private const int COL_STEP = 6;   // D3 + 여백
     private const int COL_SUBSTEP = 6;   // D3 + 여백
     private const int COL_MSG = 60;

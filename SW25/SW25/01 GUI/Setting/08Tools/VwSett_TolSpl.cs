@@ -86,7 +86,7 @@ namespace SW25.GUI.ToolUI
             lbl_Servo.BackColor = Globals.COLOR_GL[Spindle.Manager.GetSpl(_spindleIndex).GetServo()];
             lbl_Alarm.BackColor = Globals.COLOR_GR[Spindle.Manager.GetSpl(_spindleIndex).GetAlarm()];
             lbl_Busy.BackColor = Globals.COLOR_GL[Spindle.Manager.GetSpl(_spindleIndex).GetBusy()];
-            lbl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_SPINDLE_COOLANT_FLOW)];
+            lbl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
 
             var spl = Spindle.Manager.GetSpl(_spindleIndex);
             lbl_Vel.Text = spl.GetVel().ToString();
@@ -179,7 +179,7 @@ namespace SW25.GUI.ToolUI
             }
             else
             {
-                await Spindle.Manager.GetSpl(_spindleIndex).Run(rpm);
+                await Spindle.Manager.GetSpl(_spindleIndex).RunSync(rpm);
             }
         }
     }

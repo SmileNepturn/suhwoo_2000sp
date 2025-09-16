@@ -1,15 +1,12 @@
-﻿using System;
+﻿using SwComponent;
+using SwComponent.PAD;
+using SwUtil;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using SwComponent;
-using SwComponent.PAD;
-using SwUtil;
 
 namespace SW25.GUI.TABLE
 {
@@ -17,10 +14,9 @@ namespace SW25.GUI.TABLE
     {
         private ExNumberPadHelper _padHelper;
 
-        private Label[] _lblMotName = new Label[6];
-        private Label[] _lblMotStat = new Label[6];
-        private Label[] _lblMotPos = new Label[6];
-        private Label[] _lblMotVel = new Label[6];
+        private Label[] _lblMotStat = new Label[5];
+        private Label[] _lblMotPos = new Label[5];
+        private Label[] _lblMotVel = new Label[5];
 
         private Panel[] _pnlGrd = new Panel[Globals.DRESSING_PARA_COUNT];
         private ExTextBox[] _txtDep = new ExTextBox[Globals.DRESSING_PARA_COUNT];
@@ -29,13 +25,19 @@ namespace SW25.GUI.TABLE
         private ExTextBox[] _txtSpl = new ExTextBox[Globals.DRESSING_PARA_COUNT];
         private Label[] _lblCnt = new Label[Globals.DRESSING_PARA_COUNT];
 
+        private ESequence _seg;
+        private List<Label> _inLbl = new List<Label>();
+
+        private double MaxC, MaxL = 0;
+
         public VwSett_Tbl_TbGrd()
         {
             InitializeComponent();
+            _seg = ESequence.STAGE1;
 
-            for (int i = 0; i < _lblMotStat.Length; i++)
+
+            for (int i = 0; i < 5; i++)
             {
-                _lblMotName[i] = pnl_Motion.Controls[$"lbl_AxisName{i}"] as Label;
                 _lblMotStat[i] = pnl_Motion.Controls[$"lbl_Status{i}"] as Label;
                 _lblMotPos[i] = pnl_Motion.Controls[$"lbl_Pos{i}"] as Label;
                 _lblMotVel[i] = pnl_Motion.Controls[$"lbl_Vel{i}"] as Label;
@@ -55,13 +57,25 @@ namespace SW25.GUI.TABLE
             pbx_Step3.Tag = 3;
             pbx_Step4.Tag = 4;
 
+            _DrawIO();
+
             if (Globals.PAD_OPTION == 1)
             {
                 _padHelper = new ExNumberPadHelper(this);
                 _padHelper.AttachAllExTextBoxes();
             }
         }
-   
+        private void BindPair(Dictionary<EMeasureTbl, double> src, EMeasureTbl topKey, EMeasureTbl bottomKey, Label lblTop, Label lblBottom, Label lblTtv)
+        {
+            double top = 0, bottom = 0;
+            bool hasTop = src != null && src.TryGetValue(topKey, out top);
+            bool hasBottom = src != null && src.TryGetValue(bottomKey, out bottom);
+
+            lblTop.Text = hasTop ? top.ToString() : "0";
+            lblBottom.Text = hasBottom ? bottom.ToString() : "0";
+            lblTtv.Text = (hasTop && hasBottom) ? SwMath.Sub(top, bottom).ToString() : "0";
+        }
+
         public void Open()
         {
             Set();
@@ -78,23 +92,16 @@ namespace SW25.GUI.TABLE
 
         public void OnTick()
         {
+            btn_Mea.Enabled = Data.State == EState.IDLE; // 동작이 시작되면 클릭 안되게 조정
             btn_Grd.Enabled = Data.IsEnable;
 
-            int nIdx = 0;
-            SwTools.Motion.IAxis pAxis;
             foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
-                pAxis = Motion.Manager.GetAxis((int)axis);
-
-                if (pAxis != null)
-                {
-                    _lblMotStat[nIdx].Text = pAxis.GetBusy() ? "Running" : "Idle";
-                    _lblMotStat[nIdx].BackColor = Globals.COLOR_GL[pAxis.GetBusy()];
-                    _lblMotPos[nIdx].Text = pAxis.GetEnc().ToString();
-                    _lblMotVel[nIdx].Text = pAxis.GetVel().ToString();
-                }
-
-                nIdx++;
+                int num = (int)axis;
+                _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
+                _lblMotStat[num].BackColor = Globals.COLOR_GL[Motion.Manager.GetAxis(num).GetBusy()];
+                _lblMotPos[num].Text = Motion.Manager.GetAxis(num).GetEnc().ToString();
+                _lblMotVel[num].Text = Motion.Manager.GetAxis(num).GetVel().ToString();
             }
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
@@ -105,49 +112,45 @@ namespace SW25.GUI.TABLE
             {
                 _lblCnt[i].Text = $"{Data.Table[0].GrdParm[i].Index}/{Data.Table[0].GrdParm[i].Count}";
             }
-            //BF 측정값
-            if (Data.Grind[0].TblValueBf.Keys.Count >= 10)
+            var bf = Data.Grind[0].TblValueBf;
+
+            BindPair(bf, EMeasureTbl.LEFT1_TOP, EMeasureTbl.LEFT1_BTM, lbl_TopBf_P1, lbl_BottomBf_P1, lbl_TTVBf_P1);
+            BindPair(bf, EMeasureTbl.LEFT2_TOP, EMeasureTbl.LEFT2_BTM, lbl_TopBf_P2, lbl_BottomBf_P2, lbl_TTVBf_P2);
+            BindPair(bf, EMeasureTbl.CENTER_TOP, EMeasureTbl.CENTER_BTM, lbl_TopBf_P3, lbl_BottomBf_P3, lbl_TTVBf_P3);
+            BindPair(bf, EMeasureTbl.RIGHT2_TOP, EMeasureTbl.RIGHT2_BTM, lbl_TopBf_P4, lbl_BottomBf_P4, lbl_TTVBf_P4);
+            BindPair(bf, EMeasureTbl.RIGHT1_TOP, EMeasureTbl.RIGHT1_BTM, lbl_TopBf_P5, lbl_BottomBf_P5, lbl_TTVBf_P5);
+
+            var af = Data.Grind[0].TblValueAf;
+
+            BindPair(af, EMeasureTbl.LEFT1_TOP, EMeasureTbl.LEFT1_BTM, lbl_TopCur_P1, lbl_BottomCur_P1, lbl_TTVCur_P1);
+            BindPair(af, EMeasureTbl.LEFT2_TOP, EMeasureTbl.LEFT2_BTM, lbl_TopCur_P2, lbl_BottomCur_P2, lbl_TTVCur_P2);
+            BindPair(af, EMeasureTbl.CENTER_TOP, EMeasureTbl.CENTER_BTM, lbl_TopCur_P3, lbl_BottomCur_P3, lbl_TTVCur_P3);
+            BindPair(af, EMeasureTbl.RIGHT2_TOP, EMeasureTbl.RIGHT2_BTM, lbl_TopCur_P4, lbl_BottomCur_P4, lbl_TTVCur_P4);
+            BindPair(af, EMeasureTbl.RIGHT1_TOP, EMeasureTbl.RIGHT1_BTM, lbl_TopCur_P5, lbl_BottomCur_P5, lbl_TTVCur_P5);
+
+            foreach (Label lbl in _inLbl)
             {
-                lbl_TopBf_P1.Text = Data.Grind[0].TblValueBf[EMeasureTbl.LEFT1_TOP].ToString();
-                lbl_TopBf_P2.Text = Data.Grind[0].TblValueBf[EMeasureTbl.LEFT2_TOP].ToString();
-                lbl_TopBf_P3.Text = Data.Grind[0].TblValueBf[EMeasureTbl.CENTER_TOP].ToString();
-                lbl_TopBf_P4.Text = Data.Grind[0].TblValueBf[EMeasureTbl.RIGHT2_TOP].ToString();
-                lbl_TopBf_P5.Text = Data.Grind[0].TblValueBf[EMeasureTbl.RIGHT1_TOP].ToString();
-
-                lbl_BottomBf_P1.Text = Data.Grind[0].TblValueBf[EMeasureTbl.RIGHT1_BTM].ToString();
-                lbl_BottomBf_P2.Text = Data.Grind[0].TblValueBf[EMeasureTbl.RIGHT2_BTM].ToString();
-                lbl_BottomBf_P3.Text = Data.Grind[0].TblValueBf[EMeasureTbl.CENTER_BTM].ToString();
-                lbl_BottomBf_P4.Text = Data.Grind[0].TblValueBf[EMeasureTbl.LEFT2_BTM].ToString();
-                lbl_BottomBf_P5.Text = Data.Grind[0].TblValueBf[EMeasureTbl.LEFT1_BTM].ToString();
-
-                lbl_TTVBf_P1.Text = SwMath.Sub(double.Parse(lbl_TopBf_P1.Text), double.Parse(lbl_BottomBf_P1.Text)).ToString();
-                lbl_TTVBf_P2.Text = SwMath.Sub(double.Parse(lbl_TopBf_P2.Text), double.Parse(lbl_BottomBf_P2.Text)).ToString();
-                lbl_TTVBf_P3.Text = SwMath.Sub(double.Parse(lbl_TopBf_P3.Text), double.Parse(lbl_BottomBf_P3.Text)).ToString();
-                lbl_TTVBf_P4.Text = SwMath.Sub(double.Parse(lbl_TopBf_P4.Text), double.Parse(lbl_BottomBf_P4.Text)).ToString();
-                lbl_TTVBf_P5.Text = SwMath.Sub(double.Parse(lbl_TopBf_P5.Text), double.Parse(lbl_BottomBf_P5.Text)).ToString();
+                lbl.BackColor = Globals.COLOR_GL[Io.Get((EIo)lbl.Tag)];
             }
 
-            if (Data.Grind[0].TblValueAf.Keys.Count >= 10)
+            lbl_WhlBf.Text = Data.Table[0].Wheel.TipThkPre.ToString();
+            lbl_WhlAf.Text = Data.Table[0].Wheel.TipThk.ToString();
+            lbl_WhlLoss.Text = Data.Table[0].Wheel.TipThkLoss.ToString();
+            lbl_DrsBf.Text = Data.Table[0].Wheel.DrsThkPre.ToString();
+            lbl_DrsAf.Text = Data.Table[0].Wheel.DrsThk.ToString();
+            lbl_DrsLoss.Text = Data.Table[0].Wheel.DrsThkLoss.ToString();
+
+            if (MaxC < Spindle.Manager.GetSpl(0).GetCurrent()) // 최대 값 찾기 위해
             {
-                //AF 측정값
-                lbl_TopCur_P1.Text = Data.Grind[0].TblValueAf[EMeasureTbl.LEFT1_TOP].ToString();
-                lbl_TopCur_P2.Text = Data.Grind[0].TblValueAf[EMeasureTbl.LEFT2_TOP].ToString();
-                lbl_TopCur_P3.Text = Data.Grind[0].TblValueAf[EMeasureTbl.CENTER_TOP].ToString();
-                lbl_TopCur_P4.Text = Data.Grind[0].TblValueAf[EMeasureTbl.RIGHT2_TOP].ToString();
-                lbl_TopCur_P5.Text = Data.Grind[0].TblValueAf[EMeasureTbl.RIGHT1_TOP].ToString();
-
-                lbl_BottomCur_P1.Text = Data.Grind[0].TblValueAf[EMeasureTbl.RIGHT1_BTM].ToString();
-                lbl_BottomCur_P2.Text = Data.Grind[0].TblValueAf[EMeasureTbl.RIGHT2_BTM].ToString();
-                lbl_BottomCur_P3.Text = Data.Grind[0].TblValueAf[EMeasureTbl.CENTER_BTM].ToString();
-                lbl_BottomCur_P4.Text = Data.Grind[0].TblValueAf[EMeasureTbl.LEFT2_BTM].ToString();
-                lbl_BottomCur_P5.Text = Data.Grind[0].TblValueAf[EMeasureTbl.LEFT1_BTM].ToString();
-
-                lbl_TTVCur_P1.Text = SwMath.Sub(double.Parse(lbl_TopCur_P1.Text), double.Parse(lbl_BottomCur_P1.Text)).ToString();
-                lbl_TTVCur_P2.Text = SwMath.Sub(double.Parse(lbl_TopCur_P2.Text), double.Parse(lbl_BottomCur_P2.Text)).ToString();
-                lbl_TTVCur_P3.Text = SwMath.Sub(double.Parse(lbl_TopCur_P3.Text), double.Parse(lbl_BottomCur_P3.Text)).ToString();
-                lbl_TTVCur_P4.Text = SwMath.Sub(double.Parse(lbl_TopCur_P4.Text), double.Parse(lbl_BottomCur_P4.Text)).ToString();
-                lbl_TTVCur_P5.Text = SwMath.Sub(double.Parse(lbl_TopCur_P5.Text), double.Parse(lbl_BottomCur_P5.Text)).ToString();
+                MaxC = Spindle.Manager.GetSpl(0).GetCurrent();
             }
+            lbl_CurMax.Text = MaxC.ToString();
+
+            if (MaxL < Spindle.Manager.GetSpl(0).GetLoad())
+            {
+                MaxL = Spindle.Manager.GetSpl(0).GetLoad();
+            }
+            lbl_LoadMax.Text = MaxL.ToString();
         }
 
         public void Get()
@@ -168,29 +171,15 @@ namespace SW25.GUI.TABLE
                 double.TryParse(_txtTbl[i].Text, out Data.Table[0].GrdParm[i].Table);
                 int.TryParse(_txtSpl[i].Text, out Data.Table[0].GrdParm[i].Spindle);
             }
+
+            double.TryParse(txt_Offset.Text, out double offset);
+            Data.Table[0].Offset = offset;
         }
 
 
         public void Set()
         {
             lbl_lmtime.Text = Data.Table[0].DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
-
-
-            // 각 축의 이름을 표기한다.
-            int nIdx = 0;
-            SwTools.Motion.IAxis pAxis;
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
-            {
-                pAxis = Motion.Manager.GetAxis((int)axis);
-
-                if (pAxis != null)
-                {
-                    _lblMotName[nIdx].Text = pAxis.GetName();
-                }
-
-                nIdx++;
-            }
-
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {
@@ -205,25 +194,98 @@ namespace SW25.GUI.TABLE
                 _txtTbl[i].Text = Data.Table[0].GrdParm[i].Table.ToString();
                 _txtSpl[i].Text = Data.Table[0].GrdParm[i].Spindle.ToString();
             }
+
+            txt_Offset.Text = Data.Table[0].Offset.ToString();
         }
+
+        private void _DrawIO()
+        {
+            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
+            foreach (var input in inList)
+            {
+                Label lbl = new Label
+                {
+                    Name = $"lbl_In{input.SwID}",
+                    Tag = (EIo)input.SwID,
+                    Width = pnl_In.Width - 10,
+                    Height = 50,
+                    Margin = new Padding(5, 5, 0, 0),
+                    BackColor = Color.LightGray,
+                    Text = input.UiName,
+                };
+                _inLbl.Add(lbl);
+                pnl_In.Controls.Add(lbl);
+            }
+        }
+        private void _pbx_Step_Off(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+
+            if (idx < 4)
+            {
+                for (int i = idx; i < 5; i++)
+                {
+                    var pbx = pnl_Para.Controls[$"pbx_Step{i}"] as PictureBox;
+
+                    if (pbx != null)
+                        pbx.BackColor = Color.WhiteSmoke;
+
+                    _pnlGrd[i].Enabled = false;
+                }
+            }
+        }
+        private void _pbx_Step_On(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+            var pbx = pnl_Para.Controls[$"pbx_Step{idx}"] as PictureBox;
+            pbx.BackColor = Color.Lime;
+            _pnlGrd[idx].Enabled = true;
+        }
+
         private void pbx_Step_Click(object sender, EventArgs e)
         {
-            PictureBox pbx = sender as PictureBox;
-            bool isUse = pbx.BackColor == Color.Lime;
-            int index = int.Parse(pbx.Tag.ToString());
+            var pbx = sender as PictureBox;
+            if (pbx == null) return;
 
-            pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
-            pnl_Para.Controls[$"pnl_{index}"].Enabled = !isUse;
+            bool isUse = pbx.BackColor == Color.Lime;
+            string tag = pbx.Tag?.ToString();
+
+            if (tag == "2")
+            {
+                if (isUse) _pbx_Step_Off(tag);
+                else _pbx_Step_On(tag);
+            }
+            else if (tag == "3")
+            {
+                if (pbx_Step2.BackColor == Color.Lime)
+                {
+                    if (isUse) _pbx_Step_Off(tag);
+                    else _pbx_Step_On(tag);
+                }
+                else
+                    return;
+            }
+            else if (tag == "4")
+            {
+                if (pbx_Step2.BackColor == Color.Lime && pbx_Step3.BackColor == Color.Lime)
+                {
+                    pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
+                    _pnlGrd[4].Enabled = !isUse ? true : false;
+                }
+                else
+                    return;
+            }
         }
+
 
         private void btn_stop_Click(object sender, EventArgs e)
         {
-
+            Data.IsButton[1] = true;
         }
 
         private void btn_Grd_Click(object sender, EventArgs e)
         {
-
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_TABLE_GRINDING);
         }
 
         private void btn_Mea_Click(object sender, EventArgs e)

@@ -54,19 +54,6 @@ namespace SW25
 
     public class OptGrind
     {
-        /// <summary>
-        /// 횔 측정시 측정 카운트 (최대 10)
-        /// </summary>
-        public int WheelMeasureCount;
-        /// <summary>
-        /// 휠 측정시 스핀들 속도 [rpm]
-        /// </summary>
-        public int WheelMeasureRPM;
-        /// <summary>
-        /// 횔 측정시 스핀들 동작 딜레이 [ms]
-        /// </summary>
-        public int WheelMeasureDelay;
-
         #region Table Cleaning
         public int CleanTbl_SpongeCount;
         public double CleanTbl_SpongeSpeed;
@@ -90,6 +77,19 @@ namespace SW25
     public class OptMeasure
     {
         public FilterOption Laser = new FilterOption();
+
+        /// <summary>
+        /// 횔 측정시 측정 카운트 (최대 10)
+        /// </summary>
+        public int WheelMeasureCount;
+        /// <summary>
+        /// 휠 측정시 스핀들 속도 [rpm]
+        /// </summary>
+        public int WheelMeasureRPM;
+        /// <summary>
+        /// 횔 측정시 스핀들 동작 딜레이 [ms]
+        /// </summary>
+        public int WheelMeasureDelay;
 
         /// <summary>
         /// 프로브 반복 체크 동작시 사용하는 테이블 속도 [mm/s]
@@ -126,7 +126,7 @@ namespace SW25
 
         public static void Initialize()
         {
-            for (int i = 0; i < Globals.GRIND_COUNT; i++)
+            for (int i = 0; i < Globals.STAGE_COUNT; i++)
             {
                 Grinds.Add(new OptGrind());
                 Measures.Add(new OptMeasure());

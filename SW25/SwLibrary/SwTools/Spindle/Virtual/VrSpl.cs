@@ -100,11 +100,18 @@ namespace SwTools.Spindle
             return true;
         }
 
-        public async Task<string> Run(int rpm)
+        public async Task<string> RunSync(int rpm)
         {
             _vel = rpm;
             _busy = true;
            return Define.SUCCESS;
+        }
+
+        public string Run(int rpm)
+        {
+            _vel = rpm;
+            _busy = true;
+            return Define.SUCCESS;
         }
 
         public string IsReady()

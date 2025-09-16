@@ -63,7 +63,7 @@ namespace SW25.GUI.ToolUI
         {
             btn_Lsr.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
 
-            if (Data.Grind[0].LsrData.ContainsKey(KEY))
+            if (Data.Grind[0].LsrRaw.ContainsKey(KEY))
             {
                 if (_isDraw)
                 {
@@ -73,20 +73,20 @@ namespace SW25.GUI.ToolUI
                 for (int i = 0; i < Globals.LASER_HEAD_COUNT; i++)
                 {
                     int num = i + 1;
-                    pnl_Result.Controls[$"lbl_NdMin{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].NDLvMin.ToString();
-                    pnl_Result.Controls[$"lbl_NdMax{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].NDLvMax.ToString();
-                    pnl_Result.Controls[$"lbl_Min{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].Min.ToString();
-                    pnl_Result.Controls[$"lbl_Max{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].Max.ToString();
-                    pnl_Result.Controls[$"lbl_Avg{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].Avg.ToString();
-                    pnl_Result.Controls[$"lbl_Cnt{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].Count.ToString();
-                    pnl_Result.Controls[$"lbl_Ret{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[0].Result.ToString();
-                    pnl_Result.Controls[$"lbl_SNdMin{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].NDLvMin.ToString();
-                    pnl_Result.Controls[$"lbl_SNdMax{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].NDLvMax.ToString();
-                    pnl_Result.Controls[$"lbl_SMin{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].Min.ToString();
-                    pnl_Result.Controls[$"lbl_SMax{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].Max.ToString();
-                    pnl_Result.Controls[$"lbl_SAvg{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].Avg.ToString();
-                    pnl_Result.Controls[$"lbl_SCnt{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].Count.ToString();
-                    pnl_Result.Controls[$"lbl_SRet{num}"].Text = Data.Grind[0].LsrData[KEY][i].Results[1].Result.ToString();
+                    pnl_Result.Controls[$"lbl_NdMin{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].NDLvMin.ToString();
+                    pnl_Result.Controls[$"lbl_NdMax{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].NDLvMax.ToString();
+                    pnl_Result.Controls[$"lbl_Min{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].Min.ToString();
+                    pnl_Result.Controls[$"lbl_Max{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].Max.ToString();
+                    pnl_Result.Controls[$"lbl_Avg{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].Avg.ToString();
+                    pnl_Result.Controls[$"lbl_Cnt{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].Count.ToString();
+                    pnl_Result.Controls[$"lbl_Ret{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[0].Result.ToString();
+                    pnl_Result.Controls[$"lbl_SNdMin{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].NDLvMin.ToString();
+                    pnl_Result.Controls[$"lbl_SNdMax{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].NDLvMax.ToString();
+                    pnl_Result.Controls[$"lbl_SMin{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].Min.ToString();
+                    pnl_Result.Controls[$"lbl_SMax{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].Max.ToString();
+                    pnl_Result.Controls[$"lbl_SAvg{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].Avg.ToString();
+                    pnl_Result.Controls[$"lbl_SCnt{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].Count.ToString();
+                    pnl_Result.Controls[$"lbl_SRet{num}"].Text = Data.Grind[0].LsrRaw[KEY][i].Results[1].Result.ToString();
                 }
             }
         }
@@ -103,7 +103,7 @@ namespace SW25.GUI.ToolUI
 
         private void _DrawChart()
         {
-            if (!Data.Grind[0].LsrData.ContainsKey(KEY)) { return; }
+            if (!Data.Grind[0].LsrRaw.ContainsKey(KEY)) { return; }
 
             foreach (var plot in _plots)
             {
@@ -112,7 +112,7 @@ namespace SW25.GUI.ToolUI
 
             for (int j = 0; j < Globals.LASER_HEAD_COUNT; j++)
             {
-                THeadData data = Data.Grind[0].LsrData[KEY][j];
+                THeadData data = Data.Grind[0].LsrRaw[KEY][j];
                 int dataCnt = data.UiStrip.Count;
                 _plots[j].Plot.AddSignal(data.UiStrip.ToArray(), label: KEY);
             }
@@ -161,7 +161,7 @@ namespace SW25.GUI.ToolUI
                 txt = txt.Replace("\r", "");
                 string[] arr = txt.Split("\n".ToCharArray());
                 cnt = arr.Length - 2;
-                Data.Grind[0].InitLaserData("MANUAL", arr.Length - 2);
+                Data.Grind[0].InitLsrData("MANUAL", arr.Length - 2);
                 for (int i = 2; i < arr.Length; i++)
                 {
                     if (i == arr.Length -1)
@@ -170,13 +170,13 @@ namespace SW25.GUI.ToolUI
                     string temp = arr[i];
                     string[] arr2 = temp.Split(',');
                     double val = SwMath.ToDouble(arr2[2]);
-                    Data.Grind[0].LsrData["MANUAL"][0].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
+                    Data.Grind[0].LsrRaw["MANUAL"][0].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
 
                     val = SwMath.ToDouble(arr2[6]);
-                    Data.Grind[0].LsrData["MANUAL"][1].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
+                    Data.Grind[0].LsrRaw["MANUAL"][1].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
 
                     val = SwMath.ToDouble(arr2[10]);
-                    Data.Grind[0].LsrData["MANUAL"][2].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
+                    Data.Grind[0].LsrRaw["MANUAL"][2].Datas[index] = new TLaserPoint { Index = index, Value = val, IsValid = true };
                 }
                 TSegment[] seg;
                 _Calc_Segment(out seg, cnt);

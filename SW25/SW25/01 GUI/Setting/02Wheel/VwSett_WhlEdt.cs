@@ -5,12 +5,19 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using SwComponent.PAD;
 using System.Drawing;
+using System.Linq;
 
 namespace SW25.GUI.WheelUI
 {
     public partial class VwSett_WhlEdt : UserControl, IViewControl
     {
         private ExNumberPadHelper _padHelper;
+        private Panel[] _pnl = new Panel[5];
+        private Panel[] _Prdpnl = new Panel[5];
+
+        private List<double> _whlListPre = new List<double>();
+        private List<double> _whlList = new List<double>();
+
         public VwSett_WhlEdt() 
         {
             InitializeComponent();
@@ -26,6 +33,11 @@ namespace SW25.GUI.WheelUI
             {
                 _padHelper = new ExNumberPadHelper(this);
                 _padHelper.AttachAllExTextBoxes();
+            }
+            for(int i = 0; i < 5; i++)
+            {
+                _pnl[i] = pnl_Para.Controls[$"pnl_{i}"] as Panel;
+                _Prdpnl[i] = pnl_Para.Controls[$"pnl_Prd{i}"] as Panel;
             }
         }
 
@@ -44,7 +56,37 @@ namespace SW25.GUI.WheelUI
 
         public void OnTick()
         {
-            
+            lbl_StatusX.Text = Motion.GetAxis(EAx.STAGE1_Y).GetBusy() ? "Running" : "Idle";
+            lbl_StatusX.BackColor = Globals.COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
+            lbl_PosX.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
+            lbl_StatusZ.Text = Motion.GetAxis(EAx.STAGE1_Z).GetBusy() ? "Running" : "Idle";
+            lbl_StatusZ.BackColor = Globals.COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
+            lbl_PosZ.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
+
+            lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
+
+            txt_RefPos.Text = Data.TempPad.RefPosition.ToString();
+            _whlList = new List<double>(Data.TempPad.TipPosList);
+
+            if (_whlList.Count > 0 && !_whlList.SequenceEqual(_whlListPre)) // min, max, ttv 값 구하기
+            {
+                _whlListPre = new List<double>(_whlList);
+                double max = _whlList[0];
+                double min = _whlList[0];
+
+                txt_WhlList.Clear();
+                for (int i = 0; i < _whlList.Count; i++)
+                {
+                    txt_WhlList.AppendText($"Index:{i + 1}  Thickness:{_whlList[i]:F3}mm\r\n");
+                    if (max < _whlList[i])
+                        max = _whlList[i];
+                    if (min > _whlList[i])
+                        min = _whlList[i];
+                }
+                txt_WhlList.AppendText($"Max:{max:F3}mm  Min:{min:F3}mm  TTV:{(max - min):F3}mm\r\n");
+            }
+            else if (_whlList.Count == 0)
+            { txt_WhlList.Clear(); }
         }
 
         public void Get()
@@ -133,27 +175,126 @@ namespace SW25.GUI.WheelUI
 
         private void btn_Mea_Click(object sender, EventArgs e)
         {
-            
+            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_PAD_REF);
+        }
+
+        private void _pbx_Step_Off(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+
+            if (idx < 4)
+            {
+                for (int i = idx; i < 5; i++)
+                {
+                    var pbx = pnl_Para.Controls[$"pbx_Step{i}"] as PictureBox;
+
+                    if (pbx != null)
+                        pbx.BackColor = Color.WhiteSmoke;
+
+                    _pnl[i].Enabled = false;
+                }
+            }
+        }
+        private void _pbx_Step_On(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+            var pbx = pnl_Para.Controls[$"pbx_Step{idx}"] as PictureBox;
+            pbx.BackColor = Color.Lime;
+            _pnl[idx].Enabled = true;
         }
 
         private void pbx_Step_Click(object sender, EventArgs e)
         {
-            PictureBox pbx = sender as PictureBox;
-            bool isUse = pbx.BackColor == Color.Lime;
-            int index = int.Parse(pbx.Tag.ToString());
+            var pbx = sender as PictureBox;
+            if (pbx == null) return;
 
-            pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
-            pnl_Para.Controls[$"pnl_{index}"].Enabled = !isUse;
+            bool isUse = pbx.BackColor == Color.Lime;
+            string tag = pbx.Tag?.ToString();
+
+            if (tag == "2")
+            {
+                if (isUse) _pbx_Step_Off(tag);
+                else _pbx_Step_On(tag);
+            }
+            else if (tag == "3")
+            {
+                if (pbx_Step2.BackColor == Color.Lime)
+                {
+                    if (isUse) _pbx_Step_Off(tag);
+                    else _pbx_Step_On(tag);
+                }
+                else
+                    return;
+            }
+            else if (tag == "4")
+            {
+                if (pbx_Step2.BackColor == Color.Lime && pbx_Step3.BackColor == Color.Lime)
+                {
+                    pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
+                    _pnl[4].Enabled = !isUse ? true : false;
+                }
+                else
+                    return;
+            }
+        }
+        private void _pbx_PrdStep_Off(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+
+            if (idx < 4)
+            {
+                for (int i = idx; i < 5; i++)
+                {
+                    var pbx = pnl_Para.Controls[$"pbx_PrdStep{i}"] as PictureBox;
+
+                    if (pbx != null)
+                        pbx.BackColor = Color.WhiteSmoke;
+
+                    _Prdpnl[i].Enabled = false;
+                }
+            }
+        }
+        private void _pbx_PrdStep_On(string tag)
+        {
+            if (!int.TryParse(tag, out int idx)) return; //예외 처리
+            var pbx = pnl_Para.Controls[$"pbx_PrdStep{idx}"] as PictureBox;
+            pbx.BackColor = Color.Lime;
+            _Prdpnl[idx].Enabled = true;
         }
 
         private void pbx_PrdStep_Click(object sender, EventArgs e)
         {
-            PictureBox pbx = sender as PictureBox;
-            bool isUse = pbx.BackColor == Color.Lime;
-            int index = int.Parse(pbx.Tag.ToString());
+            var pbx = sender as PictureBox;
+            if (pbx == null) return;
 
-            pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
-            pnl_Para.Controls[$"pnl_Prd{index}"].Enabled = !isUse;
+            bool isUse = pbx.BackColor == Color.Lime;
+            string tag = pbx.Tag?.ToString();
+
+            if (tag == "2")
+            {
+                if (isUse) _pbx_PrdStep_Off(tag);
+                else _pbx_PrdStep_On(tag);
+            }
+            else if (tag == "3")
+            {
+                if (pbx_PrdStep2.BackColor == Color.Lime)
+                {
+                    if (isUse) _pbx_PrdStep_Off(tag);
+                    else _pbx_PrdStep_On(tag);
+                }
+                else
+                    return;
+            }
+            else if (tag == "4")
+            {
+                if (pbx_PrdStep2.BackColor == Color.Lime && pbx_PrdStep3.BackColor == Color.Lime)
+                {
+                    pbx.BackColor = isUse ? Color.WhiteSmoke : Color.Lime;
+                    _Prdpnl[4].Enabled = !isUse ? true : false;
+                }
+                else
+                    return;
+            }
         }
     }
 }

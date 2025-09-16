@@ -13,6 +13,8 @@ namespace SW25.Files
 
         public double Thickness { get; set; }
 
+        public double Offset { get; set; }
+
         /// <summary>
         /// 테이블 그라인딩 파라메터 5스탭
         /// 0:에어컷  1~:드레싱 스탭
@@ -20,10 +22,6 @@ namespace SW25.Files
         public GrindParm[] GrdParm = new GrindParm[Globals.TGRINDING_PARA_COUNT];
 
         public Wheel Wheel = new Wheel();
-        public double DrsThickness;
-        public double DrsWidth;
-        public double Startpos;
-        public double Endpos;
 
         public DateTime DateLastDrs;
         public DateTime DateLastGrd;

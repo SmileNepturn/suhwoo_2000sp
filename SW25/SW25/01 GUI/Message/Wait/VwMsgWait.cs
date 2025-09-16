@@ -23,6 +23,7 @@ namespace SW25.MessageUI
         }
         public event EventHandler CloseRequested;
         private readonly ViewManager<EView> _view;
+        private readonly VwMsgWait_Main _viewMain = new VwMsgWait_Main();
 
         public VwMsgWait() : base()
         {
@@ -30,13 +31,20 @@ namespace SW25.MessageUI
 
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
-            _view.Register(EView.MAIN, new VwMsgWait_Main());
+            _view.Register(EView.MAIN, _viewMain);
             _view.Register(EView.PROBE, new VwMsgWait_Probe());
             _view.Register(EView.LASER, new VwMsgWait_Laser());
+
+            _viewMain.CloseRequested += _viewMain_CloseRequested;
 
             rdb_Main.Tag = EView.MAIN;
             rdb_Probe.Tag = EView.PROBE;
             rdb_Laser.Tag = EView.LASER;
+        }
+
+        private void _viewMain_CloseRequested(object sender, EventArgs e)
+        {
+            CloseRequested?.Invoke(this, EventArgs.Empty);
         }
 
         public void Open()

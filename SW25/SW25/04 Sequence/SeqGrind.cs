@@ -9,34 +9,198 @@ namespace SW25.Sequence
 {
     public partial class SeqStage : ISequence
     {
+        public EErr PreCheck(EManual manual)
+        {
+            EErr err = EErr.NONE;
+
+            switch (manual)
+            {
+                case EManual.GRD_WARMUP:
+                    {
+                        break;
+                    }
+
+                case EManual.GRD_CLEAN_TABLE:
+                    {
+                        if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
+                        { err = EErr.GRIND_STRIP_DETECT; }
+                        break;
+                    }
+
+                case EManual.GRD_CLEAN_STRIP:
+                    {
+                        if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
+                        { err = EErr.GRIND_STRIP_NOT_DETECT; }
+                        break;
+                    }
+
+                case EManual.GRD_GRINDING:
+                    {
+                        if (Io.Get(_ioX_WheelDetect))
+                        { 
+                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                        }
+                        else if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
+                        { 
+                            err = EErr.GRIND_STRIP_NOT_DETECT; 
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_DRESSING:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        { 
+                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_DRESSING_TBL:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        {
+                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_TABLE_GRINDING:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        { 
+                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_PROBE:
+                    {
+                        if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
+                        { 
+                            err = EErr.GRIND_STRIP_NOT_DETECT; 
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_PROBE_REPEAT:
+                    {
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_PAD:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        {
+                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_WHEEL:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        {
+                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_WHEEL_TBL:
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        {
+                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_DRESSER:
+                    {
+                        if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
+                        {
+                            err = EErr.GRIND_STRIP_DETECT;
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_DRESSER_TBL:
+                    {
+                        if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
+                        {
+                            err = EErr.GRIND_STRIP_DETECT;
+                        }
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_TABLE:
+                    {
+                        break;
+                    }
+
+                case EManual.GRD_MEASURE_LASER:
+                    {
+                        if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
+                        {
+                            err = EErr.GRIND_STRIP_NOT_DETECT;
+                        }
+                        break;
+                    }
+                case EManual.GRD_MEASURE_ORIGIN:
+                    {
+                        break;
+                    }
+            }
+
+            return err;
+        }
+
         /// <summary>
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
         /// 에러 발생시 자체적으로 에러 발생
         /// </summary>
-        protected override void _Check()
+        protected override void _ContinuousCheck()
         {
+            if (Data.State == EState.ERROR) { return; }
 
+            if (Io.Get(_ioX_LeftLeak))
+            {
+                _Error(EErr.GRIND_LEAK_SENSOR_ERROR, "Grind table Left leak sensor.");
+            }
+            else if (Io.Get(_ioX_RightLeak))
+            {
+                _Error(EErr.GRIND_LEAK_SENSOR_ERROR, "Grind table Right leak sensor.");
+            }
         }
+
 
         protected override void _Error(EAx axis, string txt)
         {
             EErr err = EErr.NONE;
             switch (axis)
             {
-                case EAx.STAGE1_PX:
-                    err = EErr.GRIND_X_AXIS_ERROR;
-                    break;
                 case EAx.STAGE1_Y:
                     err = EErr.GRIND_Y_AXIS_ERROR;
                     break;
+
                 case EAx.STAGE1_Z:
                     err = EErr.GRIND_Z_AXIS_ERROR;
                     break;
+
+                case EAx.STAGE1_PX:
+                    err = EErr.GRIND_PX_AXIS_ERROR;
+                    break;
+
                 case EAx.STAGE1_PZ:
                     err = EErr.GRIND_PZ_AXIS_ERROR;
                     break;
+
                 case EAx.STAGE1_DZ:
                     err = EErr.GRIND_DZ_AXIS_ERROR;
+                    break;
+
+                case EAx.STAGE1_VX:
+                    err = EErr.GRIND_VX_AXIS_ERROR;
                     break;
             }
 
@@ -75,10 +239,12 @@ namespace SW25.Sequence
         protected override void _EStop()
         {
             // 모든축 긴급정지
-            foreach(var axis in _axes.Values)
+            foreach (var axis in _axes.Values)
             {
-                axis.EStop();
+                axis.Stop();
             }
+
+            _spl.Stop();
 
             _Null();
         }
@@ -107,7 +273,7 @@ namespace SW25.Sequence
                 if (State == EState.MANUAL && (_seqSet == EManual.GRD_SERVO_ON || _seqSet == EManual.GRD_SERVO_OFF))
                 {
                     _Log("[WORK] Init Servo End.");
-                    _Null(); 
+                    _Null();
                 }
                 else
                 {
@@ -133,7 +299,7 @@ namespace SW25.Sequence
                 if (State == EState.MANUAL && _seqSet == EManual.GRD_INITIAL)
                 {
                     _Log("[WORK] Init Initial end.");
-                    _Null(); 
+                    _Null();
                 }
                 else
                 {
@@ -180,6 +346,7 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
             switch (_seqSet)
             {
                 case EManual.GRD_WAIT:
@@ -220,9 +387,11 @@ namespace SW25.Sequence
                     _work = _Work_MeasureProbeRepeat;
                     break;
                 case EManual.GRD_MEASURE_PAD:
+                case EManual.GRD_MEASURE_PAD_REF:
                 case EManual.GRD_MEASURE_WHEEL:
                 case EManual.GRD_MEASURE_WHEEL_TBL:
                     _isTable = _seqSet == EManual.GRD_MEASURE_WHEEL_TBL;
+                    _isPadRef = _seqSet == EManual.GRD_MEASURE_PAD_REF;
                     _work = _Work_MeasureWheel;
                     break;
 
@@ -238,8 +407,13 @@ namespace SW25.Sequence
                     _meaKey = MENUAL;
                     _work = _Work_MeasureLaser;
                     break;
-                case EManual.GRD_MEASURE_MECA:
-                    _work = _Work_MeasureMeca;
+                case EManual.GRD_MEASURE_ORIGIN:
+                    _work = _Work_MeasureOrigin;
+                    break;
+                case EManual.GRD_REPLACE_WHEEL:
+                case EManual.GRD_REPLACE_DRESSER:
+                    _replaceType = _seqSet == EManual.GRD_REPLACE_WHEEL ? EReplaceType.WHEEL : EReplaceType.DRESSER;
+                    _work = _Work_Replace;
                     break;
 
                 default:
@@ -254,9 +428,25 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _grdType = EGrdType.NONE;
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                if (_workReturn == null)
+                {
+                    _grdType = EGrdType.NONE;
+                    _Log("[WORK] Wait -> Stop");
+                    Stop();
+                }
+                else
+                {
+                    _workStep++;
+                    _Log("[WORK] Wait -> Work Return");
+                    _work = _workReturn;
+                }
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -285,7 +475,7 @@ namespace SW25.Sequence
         private void _Work_CleanTable()
         {
             Data.CurSequence[_seq] = EManual.GRD_CLEAN_TABLE;
-            Cycle_Clean(EStageClean.TABLE);
+            Cycle_Clean(ECleanType.TABLE);
             if (_done == EDone.Finish)
             {
                 if (State == EState.ToSTOP)
@@ -295,22 +485,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.DRESSING)
-                {
-                    _workStep++;
-                    _Log("[WORK] Clean Table -> Dressing Post");
-                    _work = _Work_DressingPost;
-                }
-                else if (_grdType == EGrdType.TABLEGRD)
-                {
-                    _workStep++;
-                    _Log("[WORK] Clean Table -> Table Post");
-                    _work = _Work_TableGrindPost;
-                }
-                else
+                if (_workReturn == null)
                 {
                     _Log("[WORK] Clean Table -> Wait");
                     _work = _Work_Wait;
+                }
+                else
+                {
+                    _workStep++;
+                    _Log("[WORK] Clean Table -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -320,7 +504,7 @@ namespace SW25.Sequence
         private void _Work_CleanStrip()
         {
             Data.CurSequence[_seq] = EManual.GRD_CLEAN_STRIP;
-            Cycle_Clean(EStageClean.STRIP);
+            Cycle_Clean(ECleanType.STRIP);
             if (_done == EDone.Finish)
             {
                 if (State == EState.ToSTOP)
@@ -330,16 +514,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.GRINDING)
-                {
-                    _workStep++;
-                    _Log("[WORK] Clean Table -> Grind Post");
-                    _work = _Work_GrindPost;
-                }
-                else
+                if (_workReturn == null)
                 {
                     _Log("[WORK] Clean Strip -> Wait");
                     _work = _Work_Wait;
+                }
+                else
+                {
+                    _workStep++;
+                    _Log("[WORK] Clean Strip -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -352,46 +536,55 @@ namespace SW25.Sequence
             {
                 case 0: // 초기화
                     {
+                        _workReturn = _Work_GrindPre;
                         _grdType = EGrdType.GRINDING;
                         _meaKey = BEFORE;
                         _data.MeaKey.Clear();
                         _meaNumbr = 0;
                         // 레시피 복사
-                        _padParm = _data.Recipe.PadPara;
+                        _data.Para = _data.Recipe.Parm[1].Clone();
                         _data.PadGrindCount = 1;
                         _data.PadLoopIndex = 1;
-                        _data.PadLoopCount = _padParm.LoopCnt;
-                        _workStep++; 
+                        _workStep++;
                         break;
                     }
                 case 1: // 메카측정
                     {
                         if (!_data.IsMeca)
                         {
-                            _Log("[WORK] Dressing Pre -> Measure Meca");
-                            _work = _Work_MeasureMeca;
+                            _Log("[WORK] Grinding Pre -> Measure Meca");
+                            _work = _Work_MeasureOrigin;
                         }
-                        else
-                        { _workStep++; }
+                        else { _workStep++; }
                         break;
                     }
-                case 2: // 자재측정
+                case 2: // 휠 측정
                     {
-                        _Log("[WORK] Grind Pre -> Measure Probe Before");
+                        if (_data.Recipe.IsWhlLoss)
+                        {
+                            _Log("[WORK] Grinding Pre -> Measure Pad");
+                            _work = _Work_MeasureWheel;
+                        }
+                        else{ _workStep++; }
+                        break;
+                    }
+                case 3: // 자재측정
+                    {
+                        _Log("[WORK] Grinding Pre -> Measure Probe Before");
                         _work = _Work_MeasureProbe;
                         break;
                     }
-                case 3: // 레이저측정
+                case 4: // 레이저측정
                     {
-                        _Log("[WORK] Grind Pre -> Measure Laser Before");
+                        _Log("[WORK] Grinding Pre -> Measure Laser Before");
                         _work = _Work_MeasureLaser;
                         break;
                     }
-                case 4: // 그라인딩
+                case 5: // 그라인딩
                     {
-                        _Calc_StandardThickness(_meaKey, _data.Recipe.IsProbe);
+                        _data.WheelLoss = 0;
                         _data.CurrentStep = 0;
-                        _Log("[WORK] Grind Pre -> Grind");
+                        _Log("[WORK] Grinding Pre -> Grind");
                         _work = _Work_Grind;
                         break;
                     }
@@ -412,7 +605,7 @@ namespace SW25.Sequence
                 }
 
                 _workStep = 0;
-                _Log("[WORK] Grind -> Grind Wait");
+                _Log("[WORK] Grinding -> Grind Wait");
                 _work = _Work_GrindWait;
             }
             else if (_done == EDone.Error)
@@ -425,30 +618,63 @@ namespace SW25.Sequence
             {
                 case 0: // 초기화
                     {
+                        _workReturn = _Work_GrindWait;
                         _data.PadLoopIndex++;
                         _meaNumbr++;
                         _meaKey = $"{MEASURE}{_meaNumbr:D2}";
+                        _workStep++;
                         break;
                     }
-                case 1: // 레이저측정
+                case 1: // 휠 측정
                     {
-                        _Log("[WORK] Grind Wait -> Measure Probe");
+                        if (_data.Recipe.IsWhlLoss)
+                        {
+                            _Log("[WORK] Grinding Wait -> Measure Pad");
+                            _work = _Work_MeasureWheel;
+                        }
+                        else { _workStep++; }
+                        break;
+                    }
+                case 2: // 스트립 크리닝
+                    {
+                        if (Option.Grinds[_number].CleanStr_WKnifeCount == 0 &&
+                            Option.Grinds[_number].CleanStr_AKnifeCount == 0)
+                        { _workStep++; }
+                        else
+                        {
+                            _Log("[WORK] Grinding Wait -> Clean Strip");
+                            _work = _Work_CleanStrip;
+                        }
+                        break;
+                    }
+                case 3: // 프로브측정
+                    {
+                        _Log("[WORK] Grinding Wait -> Measure Probe");
                         _work = _Work_MeasureProbe;
                         break;
                     }
-                case 2: // 레이저측정
+                case 4: // 레이저측정
                     {
-                        _Log("[WORK] Grind Wait -> Measure Laser");
+                        _Log("[WORK] Grinding Wait -> Measure Laser");
                         _work = _Work_MeasureLaser;
                         break;
                     }
-                case 3: // 횟수 분기
+                case 5: // 횟수 분기
                     {
-                        if (_data.PadLoopIndex > _data.PadLoopCount)
-                        { _workStep = 6; }
+                        // 횟수 남았으면반복 동작
+                        // 횟수 완료 하였으면 창 띄우고 대기
+                        if (_data.PadLoopIndex < _data.Para.LoopCnt)
+                        { _workStep = 100; }
+                        else { _workStep++; }
                         break;
                     }
-                case 4: // 대기 창 출력
+                case 6: // 대기위치
+                    {
+                        _Log("[WORK] Grinding Wait -> Move Wait");
+                        _work = _Work_Wait;
+                        break;
+                    }                
+                case 7: // 대기 창 출력
                     {
                         _data.IsContinue = false;
                         _data.IsFinish = false;
@@ -456,35 +682,33 @@ namespace SW25.Sequence
                         _workStep++;
                         break;
                     }
-                case 5: // 대기 결과값 획득
+                case 8: // 대기 결과값 획득
                     {
                         if (_data.IsFinish)
                         {
                             // 마침
-                            _workStep = 9;
+                            _workStep = 999;
                         }
                         else if (_data.IsContinue)
                         {
                             // 다시 그라인딩
                             _data.PadLoopIndex = 1;
-                            _data.PadLoopCount = _padParm.LoopCnt;
-                            _workStep++;
+                            _workStep = 100;
                         }
                         break;
                     }
-                case 6:
+                case 100:
                     {
-                        _Calc_StandardThickness(_meaKey, _data.Recipe.IsProbe);
                         _workStep = 0;
-                        _Log("[WORK] Grind Wait -> Grind");
+                        _Log("[WORK] Grinding Wait -> Grind");
                         _work = _Work_Grind;
                         break;
                     }
 
-                case 9:
+                case 999:
                     {
                         _workStep = 0;
-                        _Log("[WORK] Grind Wait -> Grind Post");
+                        _Log("[WORK] Grinding Wait -> Grind Post");
                         _work = _Work_GrindPost;
                         break;
                     }
@@ -497,26 +721,28 @@ namespace SW25.Sequence
             {
                 case 0:
                     {
+                        _workReturn = _Work_GrindPost;
                         _meaKey = AFTER;
                         _workStep++;
                         break;
                     }
                 case 1:
                     {
-                        _Log("[WORK] Grind Post -> Measure Probe After");
+                        _Log("[WORK] Grinding Post -> Measure Probe After");
                         _work = _Work_MeasureProbe;
                         break;
                     }
                 case 2:
                     {
-                        _Log("[WORK] Grind Post -> Measure Laser After");
+                        _Log("[WORK] Grinding Post -> Measure Laser After");
                         _work = _Work_MeasureLaser;
                         break;
                     }
                 case 3:
                     {
+                        _workReturn = null;
                         _data.CurrentStep = 0;
-                        _Log("[WORK] Grind Post -> Wait");
+                        _Log("[WORK] Grinding Post -> Wait");
                         _work = _Work_Wait;
                         break;
                     }
@@ -529,6 +755,7 @@ namespace SW25.Sequence
             {
                 case 0:
                     {
+                        _workReturn = _Work_DressingPre;
                         _grdType = EGrdType.DRESSING;
                         _meaKey = BEFORE;
                         _workStep++;
@@ -539,10 +766,10 @@ namespace SW25.Sequence
                         if (!_data.IsMeca)
                         {
                             _Log("[WORK] Dressing Pre -> Measure Meca");
-                            _work = _Work_MeasureMeca;
+                            _work = _Work_MeasureOrigin;
                         }
                         else
-                        { _workStep++; }                        
+                        { _workStep++; }
                         break;
                     }
                 case 2:
@@ -559,7 +786,6 @@ namespace SW25.Sequence
                     }
                 case 4:
                     {
-                        _data.CurrentStep = 0;
                         _Log("[WORK] Dressing Pre -> Dressing");
                         _work = _Work_Dressing;
                         break;
@@ -594,6 +820,7 @@ namespace SW25.Sequence
             {
                 case 0:
                     {
+                        _workReturn = _Work_DressingPost;
                         _meaKey = AFTER;
                         _workStep++;
                         break;
@@ -618,6 +845,7 @@ namespace SW25.Sequence
                     }
                 case 4:
                     {
+                        _workReturn = null;
                         _Log("[WORK] Dressing Post -> Wait");
                         _work = _Work_Wait;
                         break;
@@ -631,9 +859,11 @@ namespace SW25.Sequence
             {
                 case 0:
                     {
+                        _workReturn = _Work_TableGrindPre;
                         _isTable = true;
                         _grdType = EGrdType.TABLEGRD;
                         _meaKey = BEFORE;
+                        _data.IsMeca = false;
                         _workStep++;
                         break;
                     }
@@ -642,7 +872,7 @@ namespace SW25.Sequence
                         if (!_data.IsMeca)
                         {
                             _Log("[WORK] Dressing Pre -> Measure Meca");
-                            _work = _Work_MeasureMeca;
+                            _work = _Work_MeasureOrigin;
                         }
                         else
                         { _workStep++; }
@@ -650,19 +880,18 @@ namespace SW25.Sequence
                     }
                 case 2:
                     {
-                        _Log("[WORK] Table Pre -> Measure Wheel");
-                        _work = _Work_MeasureWheel;
-                        break;
-                    }
-                case 3:
-                    {
                         _Log("[WORK] Table Pre -> Measure Table");
                         _work = _Work_MeasureTable;
                         break;
                     }
+                case 3:
+                    {
+                        _Log("[WORK] Table Pre -> Measure Wheel");
+                        _work = _Work_MeasureWheel;
+                        break;
+                    }
                 case 4:
                     {
-                        _data.CurrentStep = 0;
                         _Log("[WORK] Table Pre -> Table Grinding");
                         _work = _Work_TableGrind;
                         break;
@@ -697,7 +926,9 @@ namespace SW25.Sequence
             {
                 case 0:
                     {
+                        _workReturn = _Work_TableGrindPost;
                         _meaKey = AFTER;
+                        _data.IsMeca = false;
                         _workStep++;
                         break;
                     }
@@ -709,24 +940,37 @@ namespace SW25.Sequence
                     }
                 case 2:
                     {
+                        if (!_data.IsMeca)
+                        {
+                            _Log("[WORK] Dressing Pre -> Measure Meca");
+                            _work = _Work_MeasureOrigin;
+                        }
+                        else
+                        { _workStep++; }
+                        break;
+                    }
+                case 3:
+                    {
                         _Log("[WORK] Table Post -> Measure Table");
                         _work = _Work_MeasureTable;
                         break;
                     }
-                case 3:
+                case 4:
                     {
                         _Log("[WORK] Table Post -> Clean Table");
                         _work = _Work_CleanTable;
                         break;
                     }
-                case 4:
+                case 5:
                     {
+                        _workReturn = null;
                         _Log("[WORK] Table Post -> Wait");
                         _work = _Work_Wait;
                         break;
                     }
             }
         }
+
         private void _Work_MeasureProbe()
         {
             Data.CurSequence[_seq] = EManual.GRD_MEASURE_PROBE;
@@ -740,29 +984,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.GRINDING)
+                if (_workReturn == null)
                 {
-                    _workStep++;
-                    if (_meaKey == BEFORE)
-                    {
-                        _work = _Work_GrindPre;
-                        _Log("[WORK] Measure Probe -> Grind Pre");
-                    }
-                    else if (_meaKey == AFTER)
-                    {
-                        _work = _Work_GrindPost;
-                        _Log("[WORK] Measure Probe -> Grind Post");
-                    }
-                    else
-                    {
-                        _work = _Work_GrindWait;
-                        _Log("[WORK] Measure Probe -> Grind Wait");
-                    }
+                    _Log("[WORK] Measure Origin -> Wait");
+                    _work = _Work_Wait;
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Probe -> Wait");
+                    _workStep++;
+                    _Log("[WORK] Measure Origin -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -804,38 +1035,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.DRESSING)
+                if (_workReturn == null)
                 {
-                    _workStep++;
-                    if (_meaKey == AFTER)
-                    {
-                        _work = _Work_DressingPost;
-                        _Log("[WORK] Measure Wheel -> Dressing Post");
-                    }
-                    else
-                    {
-                        _work = _Work_DressingPre;
-                        _Log("[WORK] Measure Wheel -> Dressing Pre");
-                    }
-                }
-                else if (_grdType == EGrdType.TABLEGRD)
-                {
-                    _workStep++;
-                    if (_meaKey == AFTER)
-                    {
-                        _work = _Work_TableGrindPost;
-                        _Log("[WORK] Measure Wheel -> Tabe Post");
-                    }
-                    else
-                    {
-                        _work = _Work_TableGrindPre;
-                        _Log("[WORK] Measure Wheel -> Tabe Pre");
-                    }
+                    _Log("[WORK] Measure Wheel -> Wait");
+                    _work = _Work_Wait;
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Wheel -> Wait");
+                    _workStep++;
+                    _Log("[WORK] Measure Wheel -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -855,24 +1064,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.DRESSING)
+                if (_workReturn == null)
                 {
-                    _workStep++;
-                    if (_meaKey == AFTER)
-                    {
-                        _work = _Work_DressingPost;
-                        _Log("[WORK] Measure Dresser -> Dressing Post");
-                    }
-                    else
-                    {
-                        _work = _Work_DressingPre;
-                        _Log("[WORK] Measure Dresser -> Dressing Pre");
-                    }
+                    _Log("[WORK] Measure Dresser -> Wait");
+                    _work = _Work_Wait;
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Dresser -> Wait");
+                    _workStep++;
+                    _Log("[WORK] Measure Dresser -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -892,24 +1093,16 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.TABLEGRD)
+                if (_workReturn == null)
                 {
-                    _workStep++;
-                    if (_meaKey == AFTER)
-                    {
-                        _work = _Work_TableGrindPost;
-                        _Log("[WORK] Measure Table -> Table Post");
-                    }
-                    else
-                    {
-                        _work = _Work_TableGrindPre;
-                        _Log("[WORK] Measure Table -> Table Pre");
-                    }
+                    _Log("[WORK] Measure Table -> Wait");
+                    _work = _Work_Wait;
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Table -> Wait");
+                    _workStep++;
+                    _Log("[WORK] Measure Table -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
@@ -929,41 +1122,25 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.GRINDING)
+                if (_workReturn == null)
                 {
-                    _workStep++;
-                    if (_meaKey == AFTER)
-                    {
-                        _work = _Work_GrindPost;
-                        _Log("[WORK] Measure Laser -> Grinding Post");
-                    }
-                    else
-                    {
-                        if (_meaKey == BEFORE)
-                        {
-                            _work = _Work_GrindPre;
-                            _Log("[WORK] Measure Laser -> Grinding Pre");
-                        }
-                        else
-                        {
-                            _work = _Work_GrindWait;
-                            _Log("[WORK] Measure Laser -> Grinding Wait");
-                        }
-                    }
+                    _Log("[WORK] Measure Laser -> Wait");
+                    _work = _Work_Wait;
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Table -> Wait");
+                    _workStep++;
+                    _Log("[WORK] Measure Laser -> Work Return");
+                    _work = _workReturn;
                 }
             }
             else if (_done == EDone.Error)
             { _work = null; }
         }
 
-        private void _Work_MeasureMeca()
+        private void _Work_MeasureOrigin()
         {
-            Data.CurSequence[_seq] = EManual.GRD_MEASURE_MECA;
+            Data.CurSequence[_seq] = EManual.GRD_MEASURE_ORIGIN;
             Cycle_MeasureMeca();
             if (_done == EDone.Finish)
             {
@@ -974,29 +1151,37 @@ namespace SW25.Sequence
                     return;
                 }
 
-                if (_grdType == EGrdType.GRINDING)
+                if (_workReturn == null)
                 {
-                    _work = _Work_GrindPre;
-                    _Log("[WORK] Measure Meca -> Grinding Pre");
-
-                }
-                else if (_grdType == EGrdType.DRESSING)
-                {
-                    _work = _Work_GrindPre;
-                    _Log("[WORK] Measure Meca -> Dressing Pre");
-
-                }
-                else if (_grdType == EGrdType.TABLEGRD)
-                {
-                    _work = _Work_GrindPre;
-                    _Log("[WORK] Measure Meca -> Table Grinding Pre");
-
+                    _Log("[WORK] Measure Origin -> Wait");
+                    _work = _Work_Wait; 
                 }
                 else
                 {
-                    _work = _Work_Wait;
-                    _Log("[WORK] Measure Meca -> Wait");
+                    _Log("[WORK] Measure Origin -> Work Return");
+                    _work = _workReturn; 
                 }
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+        private void _Work_Replace()
+        {
+            Data.CurSequence[_seq] = _replaceType == EReplaceType.WHEEL ? EManual.GRD_REPLACE_WHEEL :
+                                                                          EManual.GRD_REPLACE_DRESSER;
+            Cycle_Replace(_replaceType);
+            if (_done == EDone.Finish)
+            {
+                if (State == EState.ToSTOP)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                _Log("[WORK] Replace -> Wait");
+                _work = _Work_Wait;
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -1041,6 +1226,22 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:
                     {
+                        _spl.SetServo(true);
+                        IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Init();
+                        _Log("Spindle servo on.");
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 3:
+                    {
+                        if (_Func_SplCoolantOn(true))
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_START + 4:
+                    {
                         if (_Check_Servo(val))
                         {
                             _Log($"Already all axes servo : {val}");
@@ -1055,7 +1256,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 3:
+                case STEP_START + 5:
                     {
                         if (_Servo(val))
                         {
@@ -1100,7 +1301,18 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step = STEP_FINISH; }
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_START + 2:  // 축 점검
+                    {
+                        foreach (var key in IoUnitManager.Keys)
+                        {
+                            IoUnitManager.Get(key).Init();
+                            _Log("Io unit initialize.");
+                        }
+                        _step = STEP_FINISH;
                         break;
                     }
 
@@ -1146,16 +1358,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:  // 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:  // Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
-                        _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Wait);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axSpl, PosBase.Grinds[_number].SplZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -1173,8 +1389,8 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:
                     {
-                        _MoveF(_axTbl, PosSystem.Grinds[_number].Tbl_Wait);
-                        _MoveF(_axPrb, PosSystem.Grinds[_number].Prb_Wait);
+                        _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_Wait);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;
                     }
@@ -1186,41 +1402,6 @@ namespace SW25.Sequence
                         { _step = STEP_FINISH; }
                         break;
                     }
-
-                //case STEP_FINAL:   // [정리] 시작
-                //    {
-                //        _stepSub = STEP_START;
-                //        _step++;
-                //        break;
-                //    }
-
-                //case STEP_FINAL + 1:   // [정리] 서브시퀀스 런
-                //    {
-                //        EErr err = EErr.NONE;
-                //        EDone done = Sub_Final(out err);
-                //        if (done == EDone.Finish)
-                //        {
-                //            _step++;
-                //        }
-                //        else if (done == EDone.Error)
-                //        {
-                //            _Error(err);
-                //            break;
-                //        }
-                //        break;
-                //    }
-
-                //case STEP_FINAL + 2:   // [정리] 에러 확인
-                //    {
-                //        if (_err != EErr.NONE)
-                //        {
-                //            _Error(_err);
-                //            break;
-                //        }
-                //        else
-                //        { _step = STEP_FINISH; }
-                //        break;
-                //    }
 
                 case STEP_FINISH:
                     {
@@ -1264,19 +1445,19 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            _Func_TCleanSpongeOn(false) &&
-                            _Func_TCleanWKnifeOn(false) &&
-                            _Func_TCleanAKnifeOn(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_TCleanSpongeOn(true);
+                        result &= _Func_TCleanAKnifeOn(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -1295,7 +1476,7 @@ namespace SW25.Sequence
                 case STEP_READY + 2:    // [준비] 테이블, 프로브 축 대기위치 이동
                     {
                         _MoveF(_axTbl, PosSystem.Grinds[_number].Tbl_GrdS);
-                        _MoveF(_axPrb, PosSystem.Grinds[_number].Prb_Wait);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;
                     }
@@ -1310,10 +1491,11 @@ namespace SW25.Sequence
 
                 case STEP_READY + 4:    // [준비] 워터 온
                     {
-                        if (_Func_SplWaterOn(true) &&
-                            _Func_GrdWaterOn(true) &&
-                            _Func_WCleanerOn(true))
-                        { _step++; }
+                        bool result = _Func_SplWaterOn(true);
+                        result &= _Func_GrdWaterOn(true);
+                        result &= _Func_WCleanerOn(true);
+                        if (result)
+                            _step++;
                         break;
                     }
 
@@ -1362,7 +1544,7 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 1:    // [반복] 테이블 이동
                     {
-                        _pos[_axTbl] = _warmDirection ? PosSystem.Grinds[_number].Tbl_GrdS 
+                        _pos[_axTbl] = _warmDirection ? PosSystem.Grinds[_number].Tbl_GrdS
                                                       : PosSystem.Grinds[_number].Tbl_GrdE;
                         _MoveF(_axTbl, _pos[_axTbl]);
                         _step++;
@@ -1427,7 +1609,7 @@ namespace SW25.Sequence
             }
         }
 
-        public void Cycle_Clean(EStageClean type)
+        public void Cycle_Clean(ECleanType type)
         {
             switch (_step)
             {
@@ -1439,7 +1621,7 @@ namespace SW25.Sequence
 
                 case STEP_START:    // [공통] 시작
                     {
-                        _Log($"===== CLEANING {(type == EStageClean.TABLE ? "TABLE" : "STRIP")} START =====");
+                        _Log($"===== CLEANING {(type == ECleanType.TABLE ? "TABLE" : "STRIP")} START =====");
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -1457,19 +1639,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:  // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            _Func_TCleanSpongeOn(false) &&
-                            _Func_TCleanWKnifeOn(false) &&
-                            _Func_TCleanAKnifeOn(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -1496,9 +1679,9 @@ namespace SW25.Sequence
 
                 case STEP_LOOP:    // [준비] 동작 구분 (스폰지, 워터나이프, 에어나이프), 종료 체크
                     {
-                        int sponge = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_SpongeCount : 0;
-                        int wknife = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeCount : Option.Grinds[_number].CleanStr_WKnifeCount;
-                        int aknife = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeCount : Option.Grinds[_number].CleanStr_AKnifeCount;
+                        int sponge = (type == ECleanType.TABLE) ? Option.Grinds[_number].CleanTbl_SpongeCount : 0;
+                        int wknife = (type == ECleanType.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeCount : Option.Grinds[_number].CleanStr_WKnifeCount;
+                        int aknife = (type == ECleanType.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeCount : Option.Grinds[_number].CleanStr_AKnifeCount;
                         if (sponge > 0 && _cleanSponge == 0)
                         {
                             _cleanCnt = sponge;
@@ -1511,7 +1694,7 @@ namespace SW25.Sequence
                         else if (wknife > 0 && _cleanWKnife == 0)
                         {
                             _cleanCnt = wknife;
-                            _cleanVel = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeSpeed : Option.Grinds[_number].CleanStr_WKnifeSpeed;
+                            _cleanVel = (type == ECleanType.TABLE) ? Option.Grinds[_number].CleanTbl_WKnifeSpeed : Option.Grinds[_number].CleanStr_WKnifeSpeed;
                             _cleanPosS = PosSystem.Grinds[_number].Tbl_CleanS;
                             _cleanPosE = PosSystem.Grinds[_number].Tbl_CleanE;
                             _Log($"Water Knife cleaning start.  Count : {wknife}");
@@ -1520,7 +1703,7 @@ namespace SW25.Sequence
                         else if (aknife > 0 && _cleanAKnife == 0)
                         {
                             _cleanCnt = aknife;
-                            _cleanVel = (type == EStageClean.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeSpeed : Option.Grinds[_number].CleanStr_AKnifeSpeed;
+                            _cleanVel = (type == ECleanType.TABLE) ? Option.Grinds[_number].CleanTbl_AKnifeSpeed : Option.Grinds[_number].CleanStr_AKnifeSpeed;
                             _cleanPosS = PosSystem.Grinds[_number].Tbl_CleanS;
                             _cleanPosE = PosSystem.Grinds[_number].Tbl_CleanE;
                             _Log($"Air knife cleaning start.  Count : {aknife}");
@@ -1535,33 +1718,33 @@ namespace SW25.Sequence
                     }
 
                 #region Sponge cleaning
-                case STEP_ACTION1:    // [Sponge] 스펀지 다운 및 워터 온
-                    {
-                        if (_Func_TCleanDown(true) &&
-                            _Func_TCleanSpongeOn(true) &&
-                            _Func_TableWaterOn(true))
-                        { _step++; }
-                        break;
-                    }
-
-                case STEP_ACTION1 + 1:    // [Sponge] 테이블 시작위치 이동
+                case STEP_ACTION1:    // [Sponge] 테이블 시작위치 이동
                     {
                         _MoveF(_axTbl, _cleanPosS);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION1 + 2:    // [Sponge] 테이블 이동 확인
+                case STEP_ACTION1 + 1:    // [Sponge] 테이블 이동 확인
                     {
                         if (_IsReach(_axTbl))
                         { _step++; }
                         break;
                     }
 
+                case STEP_ACTION1 + 2:    // [Sponge] 스펀지 다운 및 워터 온
+                    {
+                        bool result = _Func_TCleanDown(true);
+                        result &= _Func_TCleanSpongeOn(true);
+                        if (result)
+                            _step++;
+                        break;
+                    }
+
                 case STEP_ACTION1 + 3:    // [Sponge 반복] 테이블 이동 명령
                     {
                         _pos[_axTbl] = (_cleanSponge % 2 == 0) ? _cleanPosE : _cleanPosS;
-                        _MoveF(_axTbl, _pos[_axTbl]);
+                        _MoveV(_axTbl, _pos[_axTbl], _cleanVel);
                         _step++;
                         break;
                     }
@@ -1592,10 +1775,10 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 6:    // [Sponge] 완료 후 유틸리디 종료
                     {
-                        if (_Func_TCleanDown(false) &&
-                            _Func_TCleanSpongeOn(false) &&
-                            _Func_TableWaterOn(false))
-                        { _step = STEP_LOOP; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_TCleanSpongeOn(false);
+                        if (result)
+                            _step = STEP_LOOP;
                         break;
                     }
                 #endregion
@@ -1624,7 +1807,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2 + 3:    // [WKnife 반복] 테이블 이동 명령
                     {
-                        _pos[_axTbl] = (_cleanSponge % 2 == 0) ? _cleanPosE : _cleanPosS;
+                        _pos[_axTbl] = (_cleanWKnife % 2 == 0) ? _cleanPosE : _cleanPosS;
                         _MoveV(_axTbl, _pos[_axTbl], _cleanVel);
                         _step++;
                         break;
@@ -1641,7 +1824,7 @@ namespace SW25.Sequence
                     {
                         _cleanWKnife++;
                         string log = $"Count : {_cleanWKnife}/{_cleanCnt}";
-                        if (_cleanSponge >= _cleanCnt)
+                        if (_cleanWKnife >= _cleanCnt)
                         {
                             _Log($"Water knife cleaning finish.  {log}");
                             _step++;
@@ -1686,7 +1869,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION3 + 3:   // [AKnife 반복] 테이블 이동 명령
                     {
-                        _pos[_axTbl] = (_cleanSponge % 2 == 0) ? _cleanPosE : _cleanPosS;
+                        _pos[_axTbl] = (_cleanAKnife % 2 == 0) ? _cleanPosE : _cleanPosS;
                         _MoveV(_axTbl, _pos[_axTbl], _cleanVel);
                         _step++;
                         break;
@@ -1703,7 +1886,7 @@ namespace SW25.Sequence
                     {
                         _cleanAKnife++;
                         string log = $"Count : {_cleanAKnife}/{_cleanCnt}";
-                        if (_cleanSponge >= _cleanCnt)
+                        if (_cleanAKnife >= _cleanCnt)
                         {
                             _Log($"Air knife cleaning finish.  {log}");
                             _step++;
@@ -1718,7 +1901,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION3 + 6:   // [AKnife] 완료 후 유틸리티 종료
                     {
-                        if (_Func_TCleanWKnifeOn(false))
+                        if (_Func_TCleanAKnifeOn(false))
                         { _step = STEP_LOOP; }
                         break;
                     }
@@ -1792,7 +1975,25 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 1:  // 축 점검
+                case STEP_START + 1:  // 사전 점검
+                    {
+                        if (!Io.Get(_ioX_WheelDetect))
+                        {
+                            _Error(EErr.GRIND_WHEEL_NOT_DETECT, "Wheel is not installed.");
+                        }
+                        else if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
+                        {
+                            _Error(EErr.GRIND_STRIP_NOT_DETECT, "No material loaded.");
+                        }
+                        else
+                        {
+                            _Log("Pre-check completed.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 2:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
                         {
@@ -1802,7 +2003,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                case STEP_START + 3:  // 실린더 및 유틸리티 초기화
                     {
                         if (_Func_TCleanDown(false))
                         {
@@ -1834,6 +2035,42 @@ namespace SW25.Sequence
 
         public void Cycle_GrindPad()
         {
+            // 동작중 실시간 체크
+            if (!Data.Mst.IsVirtualGrinding && STEP_ACTION1 <= _step && _step < STEP_FINAL)
+            {
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the spindle water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the grinding water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
+                }
+
+                if (!IoUnitManager.Get(EIoUnitID.TABLE_VACCUM1).Check(true) )
+                    //|| !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
+                {
+                    _err = EErr.GRIND_TABLE_VACUUM_ERROR;
+                    _errTxt = "A problem has occurred with the table vacuum during grinding.";
+                    _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
+                }
+
+                if (_err != EErr.NONE)
+                {
+                    _step = STEP_FINAL;
+                }
+            }
+
             switch (_step)
             {
                 default:
@@ -1848,6 +2085,7 @@ namespace SW25.Sequence
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
+                        _errTxt = "";
                         _done = EDone.Run;
                         _step++;
                         break;
@@ -1862,17 +2100,18 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -1891,32 +2130,44 @@ namespace SW25.Sequence
                 case STEP_READY + 2:    // [준비] 테이블 시작위치 이동
                     {
                         _MoveF(_axTbl, PosSystem.Grinds[_number].Tbl_GrdS);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;
                     }
 
                 case STEP_READY + 3:    // [준비] 테이블 시작위치 이동 확인
                     {
-                        if (_IsReach(_axTbl))
+                        if (_IsReach(_axTbl) &&
+                            _IsReach(_axPrb))
                         { _step++; }
                         break;
                     }
 
                 case STEP_READY + 4:    // [준비] 워터 온
                     {
-                        if (_Func_SplWaterOn(true) &&
-                            _Func_GrdWaterOn(true) &&
-                            _Func_WCleanerOn(true))
-                        { _step++; }
+                        // 가상모드면 워터 끄고 진행
+                        bool result = _Func_SplWaterOn(!Data.Mst.IsVirtualGrinding);
+                        result &= _Func_GrdWaterOn(!Data.Mst.IsVirtualGrinding);
+                        result &= _Func_WCleanerOn(!Data.Mst.IsVirtualGrinding);
+                        if (result)
+                            _step++;
                         break;
                     }
 
                 case STEP_READY + 5:    // [그라인딩 준비] 시작위치 계산
                     {
+                        _data.SplCurrPeak = 0;
+                        _data.SplLoadPeak = 0;
+                        _data.SparkIndex = 0;
+                        _data.Para.StartPos = PosSystem.Grinds[_number].Tbl_GrdS;
+                        _data.Para.EndPos = PosSystem.Grinds[_number].Tbl_GrdE;
                         _padContactPos = _Calc_StartPos(EGrdType.GRINDING);
                         if (Data.Mst.IsSplLoadContact && _data.PadGrindCount == 1)
                         {
                             _Log($"Spindle load contact start.");
+                            _parm = _data.Recipe.Parm[0].Clone();   // 에어컷 파라 복사
+                            _parm.StartPos = PosSystem.Grinds[_number].Tbl_GrdS;
+                            _parm.EndPos = PosSystem.Grinds[_number].Tbl_GrdE;
                             _step = STEP_ACTION1;
                         }
                         else
@@ -1929,7 +2180,8 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:    // [시작위치 검출] 스핀들 시작위치 이동
                     {
-                        _pos[_axSpl] = SwMath.Sub(_padContactPos, _padParm.AirDepth);
+                        // 계산된 시작높이에서 Air-cut 두께만큼 빼줌
+                        _pos[_axSpl] = SwMath.Sub(_padContactPos, _parm.Depth);
                         _MoveF(_axSpl, _pos[_axSpl]);
                         _step++;
                         break;
@@ -1944,14 +2196,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:    // [시작위치 검출] 파라메터 셋팅
                     {
-                        _parm = new GrindParm
-                        {
-                            Spindle = _padParm.Spindle,
-                            Table = _padParm.Table,
-                            Cycle = _padParm.AirCycle,
-                            StartPos = PosSystem.Grinds[_number].Tbl_GrdS,
-                            EndPos = PosSystem.Grinds[_number].Tbl_GrdE,
-                        };
                         _padContactPos = 0;
                         _stepSub = STEP_START;
                         _step++;
@@ -1961,7 +2205,7 @@ namespace SW25.Sequence
                 case STEP_ACTION1 + 3:    // [시작위치 검출] 부하량 위치 검색
                     {
                         _err = EErr.NONE;
-                        EDone done = Sub_Contact(out _err, _parm, _padParm.SplLoad, ref _padContactPos);
+                        EDone done = Sub_Contact(out _err, _parm, ref _padContactPos);
                         if (done == EDone.Finish)
                         {
                             _step++;
@@ -1983,20 +2227,18 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2:    // [그라인딩 준비] 준비
                     {
-                        _parm = new GrindParm
-                        {
-                            Spindle = _padParm.Spindle,
-                            Table = _padParm.Table,
-                            StartPos = PosSystem.Grinds[_number].Tbl_GrdS,
-                            EndPos = PosSystem.Grinds[_number].Tbl_GrdE,
-                        };
+                        _Log("Start position calculate.");
+                        double loss = (_data.Recipe.IsWhlLoss) ? _data.WheelLoss : 0;
+                        double offset = 0;
+
+                        // 대표 두께 산출
+                        _Calc_StandardThickness(_meaKey, _data.Recipe.IsProbe);
 
                         // 타겟 기준에 따른 타겟 조정
                         if (_data.PadGrindCount == 1)
-                        {                            
-                            double offset = 0;
-                            TMesureResult result = _data.GetLaserThickness(BEFORE);
-                            switch (_padParm.TargetType)
+                        {
+                            TMesureResult result = _data.Recipe.IsProbe ? _data.PrbResult[BEFORE] : _data.LsrResult[BEFORE];
+                            switch (_data.Para.TargetType)
                             {
                                 // 타겟계산 방식에 따라 내려갈 양이 더 추가됨
                                 // 기본값은 Max값을 기준으로 하며, Avg/Min에 따라 내려갈 양이 늘어남
@@ -2007,30 +2249,38 @@ namespace SW25.Sequence
                                     offset = SwMath.Sub(result.Max, result.Min);
                                     break;
                             }
-                            _Log($"Target type:{_padParm.TargetType}  Offset:{offset}mm");
-                            _parm.Cycle = SwMath.Add(_padParm.Depth, offset);
-                            _padFinalPos = SwMath.Add(_padContactPos, _parm.Cycle);
-                            _Log($"Target position:{_padFinalPos}mm");
+                            
+                            _data.Para.Cycle = SwMath.Add(_data.Para.Depth, offset);
+                            _padFinalPos = SwMath.Add(_padContactPos, _data.Para.Cycle);
+                            _padFinalPos = SwMath.Add(_padFinalPos, loss);
+                            _Log($">> Target type:{_data.Para.TargetType}");
                         }
                         else
                         {
-                            double offset = SwMath.Sub(_data.StdThicknessPre, _data.StdThickness);
-                            _padFinalPos = SwMath.Sub(_padFinalPos, offset);
-                            _Log($"Target position:{_padFinalPos}mm  Offset:{offset}");
+                            offset = SwMath.Sub(_data.StdThicknessPre, _data.StdThickness);
+                            _data.StripLoss = offset;
+                            _padFinalPos = SwMath.Add(_padFinalPos, offset);
+                            _padFinalPos = SwMath.Add(_padFinalPos, loss);
+
                         }
 
+                        _Log($">> Thickness:{_data.StdThickness}mm  Pre:{_data.StdThicknessPre}");
+                        _Log($">> Offset:{offset}mm");
+                        _Log($">> Wheel loss :{loss}mm");
+                        _Log($">> Final position:{_padFinalPos}mm");
+
                         // 진행 방향에 따른 진행 방향 설정
-                        if (_padParm.Direction == Files.EDirection.BACKWARD)
+                        if (_data.Para.Direction == Files.EDirection.BACKWARD)
                         {
-                            _parm.StartPos = PosSystem.Grinds[_number].Tbl_GrdE;
-                            _parm.EndPos = PosSystem.Grinds[_number].Tbl_GrdS;
+                            _data.Para.StartPos = PosSystem.Grinds[_number].Tbl_GrdE;
+                            _data.Para.EndPos = PosSystem.Grinds[_number].Tbl_GrdS;
                             _step++;
                         }
                         else
                         {
                             _step = STEP_ACTION3;
                         }
-                        _Log($"Direction:{_padParm.Direction}");
+                        _Log($"Direction:{_data.Para.Direction}");
                         break;
                     }
 
@@ -2051,7 +2301,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2 + 3:    // [그라인딩 준비] 테이블 시작위치 이동
                     {
-                        _MoveF(_axTbl, _parm.StartPos);
+                        _MoveF(_axTbl, _data.Para.StartPos);
                         _step++;
                         break;
                     }
@@ -2059,36 +2309,68 @@ namespace SW25.Sequence
                 case STEP_ACTION2 + 4:    // [그라인딩 준비] 테이블 시작위치 이동 확인
                     {
                         if (_IsReach(_axTbl))
-                        { _step++; }
+                        { _step = STEP_ACTION3; }
                         break;
                     }
 
-                case STEP_ACTION3:    // [그라인딩] 스핀들 타겟위치 이동
+                case STEP_ACTION3:    // [그라인딩] 스핀들 런
+                    {
+                        _SplRun(_data.Para.Spindle);
+                        _stepSub++;
+                        break;
+                    }
+
+                case STEP_ACTION3 + 1:    // [그라인딩] 스핀들 런 확인
+                    {
+                        if (_IsSplReach(_data.Para.Spindle))
+                        {
+                            _Log($"Spindle stabilization time:{SPL_DELAY}ms");
+                            _timerSpl.Restart(SPL_DELAY);
+                            _stepSub++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION3 + 2:    // [그라인딩] 스핀들 안정화
+                    {
+                        if (_timerSpl.Check())
+                        {
+                            _Log("Spindle stabilization complete.");
+                            _stepSub = STEP_LOOP;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION3 + 3:    // [그라인딩] 스핀들 타겟위치 이동
                     {
                         _MoveF(_axSpl, _padFinalPos);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION3 + 1:    // [그라인딩] 스핀들 타겟위치 이동 확인
+                case STEP_ACTION3 + 4:    // [그라인딩] 스핀들 타겟위치 이동 확인
                     {
                         if (_IsReach(_axSpl))
                         { _step++; }
                         break;
                     }
 
-                case STEP_ACTION3 + 2:    // [그라인딩] 테이블 종료위치 이동
+                case STEP_ACTION3 + 5:    // [그라인딩] 테이블 종료위치 이동
                     {
-                        _MoveF(_axTbl, _parm.EndPos);
+                        _data.IsSplLog = true;
+                        _MoveV(_axTbl, _data.Para.EndPos, _data.Para.Table);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION3 + 3:    // [그라인딩] 테이블 종료위치 이동 확인
+                case STEP_ACTION3 + 6:    // [그라인딩] 테이블 종료위치 이동 확인
                     {
+                        if (_spl.GetCurrent() > _data.SplCurrPeak) _data.SplCurrPeak = _spl.GetCurrent();
+                        if (_spl.GetLoad() > _data.SplLoadPeak) _data.SplLoadPeak = _spl.GetLoad();
+
                         if (_IsReach(_axTbl))
                         {
-                            if (_padParm.Direction == Files.EDirection.BOTH)
+                            if (_data.Para.Direction == Files.EDirection.BOTH)
                             { _step++; }
                             else
                             { _step = STEP_ACTION4; }
@@ -2096,18 +2378,17 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION3 + 4:    // [그라인딩] 테이블 시작위치 이동
+                case STEP_ACTION3 + 7:    // [그라인딩] 테이블 시작위치 이동
                     {
-                        _MoveF(_axTbl, _parm.StartPos);
+                        _MoveF(_axTbl, _data.Para.StartPos);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION3 + 5:    // [그라인딩] 테이블 시작위치 이동 확인
+                case STEP_ACTION3 + 8:    // [그라인딩] 테이블 시작위치 이동 확인
                     {
                         if (_IsReach(_axTbl))
                         {
-                            _data.SparkIndex = 0;
                             _step = STEP_ACTION4;
                         }
                         break;
@@ -2115,31 +2396,31 @@ namespace SW25.Sequence
 
                 case STEP_ACTION4:    // [스파크] 준비
                     {
-                        if (_data.SparkIndex < _padParm.Spark)
+                        if (_data.SparkIndex < _data.Para.Spark)
                         {
-                            _Log($"Spark.  Count:{_padParm.Spark}/{_padParm.Spark}");
-                            _step++; 
+                            _Log($"Spark.  Count:{_data.SparkIndex}/{_data.Para.Spark}");
+                            _step++;
                         }
                         else
                         {
-                            _Log($"Spark finish.  Count:{_padParm.Spark}/{_padParm.Spark}");
-                            _step = STEP_FINAL; 
+                            _Log($"Spark finish.  Count:{_data.SparkIndex}/{_data.Para.Spark}");
+                            _step = STEP_FINAL;
                         }
                         break;
                     }
 
                 case STEP_ACTION4 + 1:    // [스파크] 테이블 이동방향 선정
                     {
-                        _isForward = _axes[_axTbl].GetEncRange(PosSystem.Grinds[_number].Tbl_GrdE, 0.1);
+                        _isForward = _axes[_axTbl].GetEncRange(_data.Para.StartPos, 0.1);
                         _step++;
                         break;
                     }
 
                 case STEP_ACTION4 + 2:    // [스파크] 테이블 왕복이동
                     {
-                        double pos = _isForward ? PosSystem.Grinds[_number].Tbl_GrdS 
-                                                : PosSystem.Grinds[_number].Tbl_GrdE;
-                        _MoveF(_axTbl, pos);
+                        double pos = _isForward ? _data.Para.EndPos
+                                                : _data.Para.StartPos;
+                        _MoveV(_axTbl, pos, _data.Para.Table);
                         _step++;
                         break;
                     }
@@ -2156,6 +2437,7 @@ namespace SW25.Sequence
 
                 case STEP_FINAL:   // [정리] 시작
                     {
+                        _data.IsSplLog = false;
                         _data.PadGrindCount++;
                         _stepSub = STEP_START;
                         _step++;
@@ -2182,7 +2464,7 @@ namespace SW25.Sequence
                     {
                         if (_err != EErr.NONE)
                         {
-                            _Error(_err);
+                            _Error(_err, _errTxt);
                             break;
                         }
                         else
@@ -2204,6 +2486,34 @@ namespace SW25.Sequence
 
         public void Cycle_Dressing(bool isTable)
         {
+            // 동작중 실시간 체크
+            if (STEP_ACTION1 <= _step && _step < STEP_FINAL)
+            {
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the spindle water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the grinding water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
+                }
+
+                if (_err != EErr.NONE)
+                {
+                    _step = STEP_FINAL;
+                }
+            }
+
             switch (_step)
             {
                 default:
@@ -2218,6 +2528,7 @@ namespace SW25.Sequence
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
+                        _errTxt = "";
                         _done = EDone.Run;
                         _step++;
                         break;
@@ -2232,17 +2543,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -2260,14 +2574,17 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:    // [준비] 테이블 시작위치 이동
                     {
-                        _MoveF(_axTbl, PosSystem.Grinds[_number].Tbl_DrsS);
+                        double pos = isTable ? PosSystem.Grinds[_number].Tbl_DrsWhlS : PosSystem.Grinds[_number].Tbl_DrsPadS;
+                        _MoveF(_axTbl, pos);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;
                     }
 
                 case STEP_READY + 3:    // [준비] 테이블 시작위치 이동 확인
                     {
-                        if (_IsReach(_axTbl))
+                        if (_IsReach(_axTbl) &&
+                            _IsReach(_axPrb))
                         { _step++; }
                         break;
                     }
@@ -2282,21 +2599,24 @@ namespace SW25.Sequence
                         {
                             _parmArr = _data.IsInitDrs ? _data.Pad.ParmInit : _data.Pad.ParmPrd;
                         }
-                        
-                        _step++; 
+
+                        foreach (var p in _parmArr)
+                        { p.Index = 0; }
+
+                        _step++;
                         break;
                     }
 
                 case STEP_READY + 5:    // [준비] Z축, 드레셔 Z축 시작위치 이동
                     {
-                        double air = _parmArr[0].Depth ;
+                        double air = _parmArr[0].Depth;
                         double pos = _Calc_StartPos(EGrdType.DRESSING, isTable);
                         pos = SwMath.Sub(pos, air); // 최종 위치에서 에어컷 두께만큼 뺌
 
-                        _Log($"Air cut depth:{air}mm");                        
+                        _Log($"Air cut depth:{air}mm");
                         _Log($"Start position:{pos}mm");
                         _MoveF(_axSpl, pos);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Up);
+                        _MoveF(_axDZ, isTable ? PosBase.Grinds[_number].DrsZ_Wait : PosBase.Grinds[_number].DrsZ_Up);
                         _step++;
                         break;
                     }
@@ -2311,17 +2631,19 @@ namespace SW25.Sequence
 
                 case STEP_READY + 7:    // [준비] 워터 온
                     {
-                        if (_Func_SplWaterOn(true) &&
-                            _Func_GrdWaterOn(true) &&
-                            _Func_WCleanerOn(true) &&
-                            _Func_TableWaterOn(true))
-                        { _step++; }
+                        bool result = _Func_SplWaterOn(true);
+                        result &= _Func_GrdWaterOn(true);
+                        result &= _Func_WCleanerOn(true);
+                        if (result)
+                            _step++;
                         break;
                     }
 
                 case STEP_READY + 8:    // [준비] 스탭 반복 준비
                     {
                         _data.CurrentStep = 0;
+                        _data.SplCurrPeak = 0;
+                        _data.SplLoadPeak = 0;
                         _step = STEP_LOOP;
                         break;
                     }
@@ -2336,8 +2658,8 @@ namespace SW25.Sequence
                         }
                         else
                         {
-                            _parm = _parmArr[_data.CurrentStep];                            
-                            _parm.Index = 0;                            
+                            _parm = _parmArr[_data.CurrentStep];
+                            _parm.Index = 0;
 
                             if (!_parm.Use)
                             {
@@ -2349,8 +2671,8 @@ namespace SW25.Sequence
                             }
                             else
                             {
-                                _parm.StartPos = PosSystem.Grinds[_number].Tbl_DrsS;  // 드레싱 시작 위치 등록
-                                _parm.EndPos = PosSystem.Grinds[_number].Tbl_DrsE;    // 드레싱 종료 위치 등록
+                                _parm.StartPos = isTable ? PosSystem.Grinds[_number].Tbl_DrsWhlS : PosSystem.Grinds[_number].Tbl_DrsPadS;  // 드레싱 시작 위치 등록
+                                _parm.EndPos = isTable ? PosSystem.Grinds[_number].Tbl_DrsWhlE : PosSystem.Grinds[_number].Tbl_DrsPadE;    // 드레싱 종료 위치 등록
                                 _parm.Count = (int)SwMath.Div(_parm.Depth, _parm.Cycle);// 드레싱 카운트 등록
 
                                 _Log($"{_data.CurrentStep} Step start.");
@@ -2444,7 +2766,7 @@ namespace SW25.Sequence
                     {
                         if (_err != EErr.NONE)
                         {
-                            _Error(_err);
+                            _Error(_err, _errTxt);
                             break;
                         }
                         else
@@ -2467,6 +2789,34 @@ namespace SW25.Sequence
 
         public void Cycle_GrindingTable()
         {
+            // 동작중 실시간 체크
+            if (STEP_ACTION1 <= _step && _step < STEP_FINAL)
+            {
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the spindle water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the grinding water flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
+                }
+                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                {
+                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
+                    _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
+                }
+
+                if (_err != EErr.NONE)
+                {
+                    _step = STEP_FINAL;
+                }
+            }
+
             switch (_step)
             {
                 default:
@@ -2481,6 +2831,7 @@ namespace SW25.Sequence
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
+                        _errTxt = "";
                         _done = EDone.Run;
                         _step++;
                         break;
@@ -2495,17 +2846,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -2523,24 +2877,35 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:    // [준비] 테이블 시작위치 이동
                     {
-                        _MoveF(_axTbl, Data.Table[_number].Startpos);
+                        _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_TblGrdStart);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;
                     }
 
                 case STEP_READY + 3:    // [준비] 테이블 시작위치 이동 확인
                     {
-                        if (_IsReach(_axTbl))
+                        if (_IsReach(_axTbl) &&
+                            _IsReach(_axPrb))
                         { _step++; }
                         break;
                     }
 
-                case STEP_READY + 4:    // [준비] Z축 시작위치 이동
+                case STEP_READY + 4:    // [준비] 파라메터 준비
                     {
                         _parmArr = Data.Table[_number].GrdParm;
+                        foreach (var p in _parmArr)
+                        { p.Index = 0; }
+                        _step++;
+                        break;
+                    }
+
+                case STEP_READY + 5:    // [준비] Z축 시작위치 이동
+                    {
                         double contact = Data.Table[_number].Wheel.TipPosList.Min();  // 휠 툴세터 컨텍 위치
                         double pos = _Calc_StartPos(EGrdType.TABLEGRD);
                         pos = SwMath.Sub(pos, _parmArr[0].Depth); // 최종 위치에서 에어컷 두께만큼 뺌
+                        pos = SwMath.Add(pos, Data.Table[_number].Offset);
 
                         _Log($"Air cut depth:{ _parmArr[0].Depth}mm");
                         _Log($"Pad contact tool setter position:{contact}mm");
@@ -2551,14 +2916,14 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_READY + 5:    // [준비] Z축 시작위치 이동 확인
+                case STEP_READY + 6:    // [준비] Z축 시작위치 이동 확인
                     {
                         if (_IsReach(_axSpl))
                         { _step++; }
                         break;
                     }
 
-                case STEP_READY + 6:    // [준비] 워터 온
+                case STEP_READY + 7:    // [준비] 워터 온
                     {
                         if (_Func_SplWaterOn(true) &&
                             _Func_GrdWaterOn(true) &&
@@ -2568,9 +2933,11 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_READY + 7:    // [준비] 스탭 반복 준비
+                case STEP_READY + 8:    // [준비] 스탭 반복 준비
                     {
                         _data.CurrentStep = 0;
+                        _data.SplCurrPeak = 0;
+                        _data.SplLoadPeak = 0;
                         _step = STEP_LOOP;
                         break;
                     }
@@ -2584,9 +2951,9 @@ namespace SW25.Sequence
                         }
                         else
                         {
-                            _parm = _parmArr[_data.CurrentStep];                            
+                            _parm = _parmArr[_data.CurrentStep];
                             _parm.Index = 0;
-                           
+
                             if (!_parm.Use)
                             {
                                 _parm.Count = 0;
@@ -2596,8 +2963,8 @@ namespace SW25.Sequence
                             }
                             else
                             {
-                                _parm.StartPos = Data.Table[_number].Startpos;  // 테이블 시작 위치 등록
-                                _parm.EndPos = Data.Table[_number].Endpos;    // 테이블 종료 위치 등록
+                                _parm.StartPos = PosBase.Grinds[_number].Tbl_TblGrdStart;  // 테이블 시작 위치 등록
+                                _parm.EndPos = PosBase.Grinds[_number].Tbl_TblGrdEnd;    // 테이블 종료 위치 등록
                                 _parm.Count = (int)SwMath.Div(_parm.Depth, _parm.Cycle);// 테이블 카운트 등록
 
                                 _Log($"{_data.CurrentStep} Step start.");
@@ -2665,7 +3032,7 @@ namespace SW25.Sequence
                     {
                         if (_err != EErr.NONE)
                         {
-                            _Error(_err);
+                            _Error(_err, _errTxt);
                             break;
                         }
                         else
@@ -2713,19 +3080,36 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
+                case STEP_START + 2:    // [공통] 장치 점검
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        if (!_prb.IsOpen)
+                        {
+                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                        }
+                        else
+                        {
+                            _Log("The probe device is ready.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 3:    // [공통] 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -2743,18 +3127,31 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:    // [준비] 측정 포인트 복사
                     {
+                        // Before 측정시 최초이므로 기존 나머지 데이터 모두 삭제
+                        if (key == BEFORE)
+                        {
+                            _data.InitPrbData();
+                        }
+
                         // 측정 포인트 복사
-                        _tempPoints = new SortedDictionary<double, List<SwComponent.MeaPoint>>(); 
+                        _tempPoints = new SortedDictionary<double, List<SwComponent.MeaPoint>>();
                         if (key == AFTER)
                         {
                             _tempPoints = _data.Recipe.AfPoints;
                         }
-                        else
+                        else if (key == BEFORE)
                         {
                             _tempPoints = _data.Recipe.BfPoints;
                         }
+                        else
+                        {
+                            _tempPoints = _data.Recipe.StepPoints;
+                            // 만약 스탭 포인트가 없다면 Before 포인트로 대체
+                            if (_tempPoints == null || _tempPoints.Count == 0)
+                            { _tempPoints = _data.Recipe.BfPoints; }
+                        }
 
-                        _data.InitProbeData(key);
+                        _data.InitPrbData(key);
                         _meaColIndex = 0;
                         _meaRowIndex = 0;
 
@@ -2768,9 +3165,20 @@ namespace SW25.Sequence
                         {
                             // 측정 종료
                             _Log("Measure result");
-                            _Log($">> Min:{_data.PrbData[key].Min}mm");
-                            _Log($">> Max:{_data.PrbData[key].Max}mm");
-                            _Log($">> Avg:{_data.PrbData[key].Avg}mm");
+                            _Log($">> Min:{_data.PrbResult[key].Min}mm");
+                            _Log($">> Max:{_data.PrbResult[key].Max}mm");
+                            _Log($">> Avg:{_data.PrbResult[key].Avg}mm");
+
+                            if (key == BEFORE)
+                            {
+                                _data.Recipe.CalcStepPoints();
+                                _Log(">> Calculate step points.");
+                            }
+
+                            // 파일저장
+                            string id = key == MENUAL ? $"manual{DateTime.Now:HHmmss}" : _data.StripID;
+                            _data.SaveProbeCSV(id, _meaKey, _tempPoints);
+
                             _step = STEP_FINAL;
                         }
                         else
@@ -2834,7 +3242,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 3:    // [측정 - 테이블] 테이블 레퍼런스 저장
                     {
-                        _data.SetMeaRef(key, _meaTblRefPos, _prbValue);
+                        _data.SetPrbRef(key, _meaTblRefPos, _prbValue);
                         _Log($"{_meaColIndex} Column table reference:{_prbValue}mm");
                         _step = STEP_ACTION2;
                         break;
@@ -2876,9 +3284,9 @@ namespace SW25.Sequence
                 case STEP_ACTION2 + 3:    // [측정 - 자재] 자재 측정 저장
                     {
                         string id = _tempPoints.ElementAt(_meaColIndex).Value[_meaRowIndex].ID;
-                        _data.SetMeaVal(key, _meaTblRefPos, id, _prbValue);
+                        _data.SetPrbVal(key, _meaTblRefPos, _pos[_axTbl], id, _prbValue);
                         _Log($"{_meaRowIndex} Row probe value:{_prbValue}mm");
-                        _Log($"{_meaRowIndex} Row thickness:{_data.GetProbeThickness(key, id)}mm");
+                        _Log($"{_meaRowIndex} Row thickness:{_data.GetPrbThickness(key, id)}mm");
 
                         _meaRowIndex++;
                         if (_meaRowIndex >= _tempPoints.ElementAt(_meaColIndex).Value.Count)
@@ -2968,19 +3376,36 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
+                case STEP_START + 2:    // [공통] 장치 점검
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        if (!_prb.IsOpen)
+                        {
+                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                        }
+                        else
+                        {
+                            _Log("The probe device is ready.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 3:    // [공통] 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -3036,8 +3461,8 @@ namespace SW25.Sequence
                         }
                         else
                         {
-                                _Log($"Index {_index:D2}/{_count:D2} measure start.");
-                                _step = STEP_ACTION1;
+                            _Log($"Index {_index:D2}/{_count:D2} measure start.");
+                            _step = STEP_ACTION1;
                         }
                         break;
                     }
@@ -3215,17 +3640,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -3269,7 +3697,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:    // [측정] 카운트 체크
                     {
-                        int count = Option.Grinds[_number].WheelMeasureCount;
+                        int count = Option.Measures[_number].WheelMeasureCount;
                         _whlIndex = 0;
                         if (_whlCount >= count)
                         {
@@ -3294,15 +3722,29 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 1:    // [측정] 휠 턴
+                case STEP_ACTION1 + 1:    // [측정] 스핀들축 상승 10mm
                     {
-                        _SplRun(Option.Grinds[_number].WheelMeasureRPM);
-                        _tmrStepDelay.Start(Option.Grinds[_number].WheelMeasureDelay);
+                        _MoveFI(_axSpl, -10);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION1 + 2:    // [측정] 휠 대기시간 감지
+                case STEP_ACTION1 + 2:    // [측정] 스핀들축 상승 10mm 확인
+                    {
+                        if (_IsReach(_axSpl))
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:    // [측정] 휠 턴
+                    {
+                        _SplRun(Option.Measures[_number].WheelMeasureRPM);
+                        _tmrStepDelay.Start(Option.Measures[_number].WheelMeasureDelay);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 4:    // [측정] 휠 대기시간 감지
                     {
                         if (_tmrStepDelay.Check())
                         {
@@ -3312,7 +3754,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 3:    // [측정] 휠 정지 확인
+                case STEP_ACTION1 + 5:    // [측정] 휠 정지 확인
                     {
                         if (_IsSplReach())
                         { _step = STEP_LOOP; }
@@ -3326,7 +3768,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_LOOP  +1:    // [측정 루프] 하강 확인
+                case STEP_LOOP + 1:    // [측정 루프] 하강 확인
                     {
                         if (_IsReach(_axSpl))
                         {
@@ -3470,17 +3912,20 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -3513,19 +3958,32 @@ namespace SW25.Sequence
                 case STEP_READY + 4:    // [측정 준비] 데이터 초기화
                     {
                         _whlCount = 0;
-                        _data.Pad.Initial();
+                        if (_isPadRef)
+                        { Data.TempPad.Initial(); }
+                        else
+                        { _data.Pad.Initial(); }
                         _step = STEP_ACTION1;
                         break;
                     }
 
                 case STEP_ACTION1:    // [측정] 카운트 체크
                     {
-                        int count = Option.Grinds[_number].WheelMeasureCount;
+                        int count = Option.Measures[_number].WheelMeasureCount;
                         _whlIndex = 0;
                         if (_whlCount >= count)
                         {
-                            _data.Pad.Save();
-                            _Log($"Pad thickness:{_data.Pad.TipThk}mm");
+                            if (_isPadRef)
+                            {
+                                Data.TempPad.RefPosition = Data.TempPad.TipPosList.Min();
+                                _Log($"Pad reference position:{Data.TempPad.RefPosition}mm");
+                                Data.TempPad.Save();
+                            }
+                            else
+                            {
+                                _data.Pad.Save();
+                                _Log($"Pad thickness:{_data.Pad.TipThk}mm");
+                            }
+                            
                             _Log($"Pad measure count full.  Count:{count}");
                             _step = STEP_FINAL;
                         }
@@ -3537,15 +3995,29 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 1:    // [측정] 휠 턴
+                case STEP_ACTION1 + 1:    // [측정] 스핀들축 상승 10mm
                     {
-                        _SplRun(Option.Grinds[_number].WheelMeasureRPM);
-                        _tmrStepDelay.Start(Option.Grinds[_number].WheelMeasureDelay);
+                        _MoveFI(_axSpl, -10);
                         _step++;
                         break;
                     }
 
-                case STEP_ACTION1 + 2:    // [측정] 휠 대기시간 감지
+                case STEP_ACTION1 + 2:    // [측정] 스핀들축 상승 10mm 확인
+                    {
+                        if (_IsReach(_axSpl))
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:    // [측정] 휠 턴
+                    {
+                        _SplRun(Option.Measures[_number].WheelMeasureRPM);
+                        _tmrStepDelay.Start(Option.Measures[_number].WheelMeasureDelay);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 4:    // [측정] 휠 대기시간 감지
                     {
                         if (_tmrStepDelay.Check())
                         {
@@ -3555,7 +4027,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 3:    // [측정] 휠 정지 확인
+                case STEP_ACTION1 + 5:    // [측정] 휠 정지 확인
                     {
                         if (_IsSplReach())
                         { _step = STEP_LOOP; }
@@ -3581,8 +4053,16 @@ namespace SW25.Sequence
                                 {
                                     // 포지션과 두께 등록
                                     double pos = _axes[_axSpl].GetEnc();
-                                    _data.Pad.AddPad(pos);
-                                    _Log($"Index:{_whlCount}  Position:{pos}mm  Thickness:{_data.Pad.TipThk}mm");
+                                    if (_isPadRef)
+                                    {
+                                        Data.TempPad.TipPosList.Add(pos);
+                                        _Log($"Index:{_whlCount}  Position:{pos}mm");
+                                    }
+                                    else
+                                    {
+                                        _data.Pad.AddPad(pos);
+                                        _Log($"Index:{_whlCount}  Position:{pos}mm  Thickness:{_data.Pad.TipThk}mm");
+                                    }
                                     _whlCount++;
                                     _step = STEP_ACTION1;
                                 }
@@ -3694,19 +4174,36 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
+                case STEP_START + 2:    // [공통] 장치 점검
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        if (!_prb.IsOpen)
+                        {
+                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                        }
+                        else
+                        {
+                            _Log("The probe device is ready.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 3:    // [공통] 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -3734,20 +4231,6 @@ namespace SW25.Sequence
                     {
                         if (_IsReach(_axPZ) &&
                             _IsReach(_axTbl))
-                        { _step++; }
-                        break;
-                    }
-
-                case STEP_ACTION1 + 2:    // [측정] 드레셔Z축 상승위치 이동
-                    {
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Up);
-                        _step++;
-                        break;
-                    }
-
-                case STEP_ACTION1 + 3:    // [측정] 축 이동확인
-                    {
-                        if (_IsReach(_axDZ))
                         {
                             _stepSub = STEP_START;
                             _step++;
@@ -3755,7 +4238,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 4:    // [측정] 프로브 측정 시퀀스 수행
+                case STEP_ACTION1 + 2:    // [측정] 프로브 측정 시퀀스 수행
                     {
                         _err = EErr.NONE;
                         EDone done = Sub_Probe(out _err, ref _prbValue);
@@ -3770,7 +4253,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 5:    // [측정] 측정값 반영
+                case STEP_ACTION1 + 3:    // [측정] 측정값 반영
                     {
                         // 드레셔 프로브 측정 값
                         _Log($"Dresser contact value:{_prbValue}mm");
@@ -3778,6 +4261,7 @@ namespace SW25.Sequence
                         if (isTable)
                         {
                             Data.Table[_number].Wheel.AddWhlDrs(_prbValue, PosBase.Grinds[_number].Val_DrsBase2Prb, PosBase.Grinds[_number].Dim_DrsCover);
+                            Data.Table[_number].Save();
                             _Log($"Thickness:{Data.Table[_number].Wheel.DrsThk}mm");
                             _Log($"Loss:{Data.Table[_number].Wheel.DrsThkLoss}mm");
                         }
@@ -3869,19 +4353,36 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
+                case STEP_START + 2:    // [공통] 장치 점검
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        if (!_prb.IsOpen)
+                        {
+                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                        }
+                        else
+                        {
+                            _Log("The probe device is ready.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 3:    // [공통] 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -3959,7 +4460,7 @@ namespace SW25.Sequence
                         _Log($"Probe measure table complete. Index:{_meaTblIndex} Value:{_prbValue}mm");
                         _meaTblIndex++;
 
-                         _step = STEP_LOOP; 
+                        _step = STEP_LOOP;
                         break;
                     }
 
@@ -4012,6 +4513,20 @@ namespace SW25.Sequence
 
         public void Cycle_MeasureLaser(string key)
         {
+            // 동작중 실시간 체크
+            if (!IoUnitManager.Get(EIoUnitID.TABLE_VACCUM1).Check(true) )
+                // || !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
+            {
+                _err = EErr.GRIND_TABLE_VACUUM_ERROR;
+                _errTxt = "A problem has occurred with the table vacuum during grinding.";
+                _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
+            }
+
+            if (_err != EErr.NONE)
+            {
+                _step = STEP_FINAL;
+            }
+
             switch (_step)
             {
                 default:
@@ -4040,12 +4555,12 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false) &&
-                            _Func_LaserPurgeOn(0, true) &&
-                            _Func_LaserPurgeOn(1, true) &&
-                            _Func_LaserPurgeOn(2, true))
-                        { _step++; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step++;
                         break;
                     }
 
@@ -4063,7 +4578,7 @@ namespace SW25.Sequence
                 case STEP_START + 4:    // [공통] 레이저 스토리지 스탑
                     {
                         // 스토리지 스탑
-                        Io.Set(EIo.Y_GRIND_LASER1_STORAGE, false);
+                        Io.Set(_ioY_LaserStorage, false);
                         _step++;
                         break;
                     }
@@ -4086,8 +4601,8 @@ namespace SW25.Sequence
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -4108,7 +4623,7 @@ namespace SW25.Sequence
                         // Before 측정시 최초이므로 기존 나머지 데이터 모두 삭제
                         if (key == BEFORE)
                         {
-                            _data.InitLaserData();                    
+                            _data.InitLsrData();
                         }
 
                         _lsrStartPosition = PosSystem.GetTblPos_LsrStart(_number);
@@ -4120,9 +4635,7 @@ namespace SW25.Sequence
 
                 case STEP_READY + 3:    // [측정 준비] 에어 블로우 온
                     {
-                        if (_Func_LaserAirOn(0, true)
-                            && _Func_LaserAirOn(1, true)
-                            && _Func_LaserAirOn(2, true))
+                        if (_Func_LaserAirAllOn(true))
                         { _step = STEP_ACTION1; }
                         break;
                     }
@@ -4149,8 +4662,8 @@ namespace SW25.Sequence
                                                  (int)_axTbl,
                                                  _lsrStartPosition,
                                                  _lsrEndPosition,
-                                                 _io.IoMap[(int)EIo.Y_GRIND_LASER1_STORAGE].Addr,
-                                                 _io.IoMap[(int)EIo.Y_GRIND_LASER1_STORAGE].Bit,
+                                                 _io.IoMap[(int)_ioY_LaserStorage].Addr,
+                                                 _io.IoMap[(int)_ioY_LaserStorage].Bit,
                                                  true);
                         _Log($"Event on.");
                         _step++;
@@ -4172,7 +4685,7 @@ namespace SW25.Sequence
                         {
                             Motion.Manager.NCG_End(_number);
                             _Log($"Event off.");
-                            _step++; 
+                            _step++;
                         }
                         break;
                     }
@@ -4191,7 +4704,7 @@ namespace SW25.Sequence
                         if (!_lsr.IsStoraging)
                         {
                             _Log($"Storage finish.");
-                            _step++; 
+                            _step++;
                         }
                         else if (_tmrStepDelay.Check())
                         {
@@ -4203,14 +4716,14 @@ namespace SW25.Sequence
                 case STEP_ACTION1 + 7:    // [측정] 스토리지 데이터 획득
                     {
                         int cnt = _lsr.AsyncData.GetLength(1);
-                        _data.InitLaserData(key, cnt);                      
+                        _data.InitLsrData(key, cnt);
                         for (int i = 0; i < cnt; i++)
                         {
                             for (int j = 0; j < Globals.LASER_HEAD_COUNT; j++)
                             {
-                                bool isUse = _data.LsrData[key][j].IsUse;
+                                bool isUse = _data.LsrRaw[key][j].IsUse;
                                 // 사용하는 헤더의 값만 획득
-                                _data.LsrData[key][j].Datas[i] = new TLaserPoint
+                                _data.LsrRaw[key][j].Datas[i] = new TLaserPoint
                                 {
                                     Index = i,
                                     Value = isUse ? _lsr.AsyncData[j, i].Value : 0,
@@ -4235,28 +4748,50 @@ namespace SW25.Sequence
                     {
                         for (int i = 0; i < Globals.LASER_HEAD_COUNT; i++)
                         {
-                            TLaserPoint[] temp = _data.LsrData[key][i].Datas;
-                            TCalcResult[] result = _data.LsrData[key][i].Results;
+                            if (!_data.LsrRaw[key][i].IsUse) continue;
+
+                            TLaserPoint[] temp = _data.LsrRaw[key][i].Datas;
+                            TCalcResult[] result = _data.LsrRaw[key][i].Results;
                             _data.LsrFilter.Process(ref temp, ref result,
                                                      _segment, Option.Measures[_number].Laser);
 
-                            if (!_data.LsrData[key][i].IsUse) continue;
-                            _data.LsrData[key][i].CopyDatas(temp);
-                            _data.LsrData[key][i].CopyResult(result);
+                            _data.LsrRaw[key][i].CopyDatas(temp);
+                            _data.LsrRaw[key][i].CopyResult(result);
                             _Log($"Out{i} result");
-                            _Log($">> Ref. Min:{_data.LsrData[key][i].Results[0].Min}");
-                            _Log($">> Ref. Max:{_data.LsrData[key][i].Results[0].Max}");
-                            _Log($">> Ref. Avg:{_data.LsrData[key][i].Results[0].Avg}");
-                            _Log($">> Ref. Count:{_data.LsrData[key][i].Results[0].Count}");
-                            _Log($">> Ref. Result:{_data.LsrData[key][i].Results[0].Result}");
-                            _Log($">> Str. Min:{_data.LsrData[key][i].Results[1].Min}");
-                            _Log($">> Str. Max:{_data.LsrData[key][i].Results[1].Max}");
-                            _Log($">> Str. Avg:{_data.LsrData[key][i].Results[1].Avg}");
-                            _Log($">> Str. Count:{_data.LsrData[key][i].Results[1].Count}");
-                            _Log($">> Str. Result:{_data.LsrData[key][i].Results[1].Result}");
+                            _Log($">> Ref. Min:{_data.LsrRaw[key][i].Results[0].Min}");
+                            _Log($">> Ref. Max:{_data.LsrRaw[key][i].Results[0].Max}");
+                            _Log($">> Ref. Avg:{_data.LsrRaw[key][i].Results[0].Avg}");
+                            _Log($">> Ref. Count:{_data.LsrRaw[key][i].Results[0].Count}");
+                            _Log($">> Ref. Result:{_data.LsrRaw[key][i].Results[0].Result}");
+                            _Log($">> Str. Min:{_data.LsrRaw[key][i].Results[1].Min}");
+                            _Log($">> Str. Max:{_data.LsrRaw[key][i].Results[1].Max}");
+                            _Log($">> Str. Avg:{_data.LsrRaw[key][i].Results[1].Avg}");
+                            _Log($">> Str. Count:{_data.LsrRaw[key][i].Results[1].Count}");
+                            _Log($">> Str. Result:{_data.LsrRaw[key][i].Results[1].Result}");
                         }
                         _Log($"Data filtering complete.");
-                        _step = STEP_LOOP;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 10:    // [측정] UI데이터 산출
+                    {
+                        for (int i = 0; i < Globals.LASER_HEAD_COUNT; i++)
+                        {
+                            if (!_data.LsrRaw[key][i].IsUse) continue;
+
+                            int cnt = _data.LsrRaw[key][i].Datas.Length;
+                            for (int j = 0; j < cnt; j++)
+                            {
+                                TLaserPoint lsr = _data.LsrRaw[key][i].Datas[j];
+                                //if (lsr.Area == 1)
+                                {
+                                    _data.LsrRaw[key][i].UiStrip.Add(lsr.IsValid ? lsr.Value : double.NaN);
+                                    _data.LsrRaw[key][i].UiFiltered.Add(lsr.IsFilter ? lsr.Value : double.NaN);
+                                }
+                            }
+                        }
+                        _step = STEP_SAVE;
                         break;
                     }
 
@@ -4266,7 +4801,7 @@ namespace SW25.Sequence
                         { _step = STEP_SAVE; }
                         else
                         {
-                            if (_data.LsrData[key][_lsrHeadIndex].IsUse)
+                            if (_data.LsrRaw[key][_lsrHeadIndex].IsUse)
                             { _step++; }
                             else
                             { _lsrHeadIndex++; }
@@ -4276,7 +4811,7 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 1:    // [측정-프로브] Ref 위치로 이동
                     {
-                        int index = _data.LsrData[key][_lsrHeadIndex].Results[0].MaxIndex;
+                        int index = _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxIndex;
                         double pos = _Calc_LsrTablePos(_lsr.AsyncData.GetLength(1), index);
 
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Head[_lsrHeadIndex]);
@@ -4322,7 +4857,7 @@ namespace SW25.Sequence
                             break;
                         }
 
-                        _data.LsrData[key][_lsrHeadIndex].Results[0].MinPrb = _prbValue;
+                        _data.LsrRaw[key][_lsrHeadIndex].Results[0].MinPrb = _prbValue;
                         _Log($"Reference measure value:{_prbValue}mm");
                         _step++;
                         break;
@@ -4330,7 +4865,7 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 5:    // [측정-프로브] Min 위치로 이동
                     {
-                        int index = _data.LsrData[key][_lsrHeadIndex].Results[1].MinIndex;
+                        int index = _data.LsrRaw[key][_lsrHeadIndex].Results[1].MinIndex;
                         double pos = _Calc_LsrTablePos(_lsr.AsyncData.GetLength(1), index);
 
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Head[_lsrHeadIndex]);
@@ -4376,8 +4911,8 @@ namespace SW25.Sequence
                             break;
                         }
 
-                        _data.LsrData[key][_lsrHeadIndex].Results[1].MinPrb = SwMath.Sub(
-                                                             _prbValue,_data.LsrData[key][_lsrHeadIndex].Results[0].MaxPrb);
+                        _data.LsrRaw[key][_lsrHeadIndex].Results[1].MinPrb = SwMath.Sub(
+                                                             _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxPrb);
                         _Log($"Min measure value:{_prbValue}mm");
                         _step++;
                         break;
@@ -4385,7 +4920,7 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 9:    // [측정-프로브] Max 위치로 이동
                     {
-                        int index = _data.LsrData[key][_lsrHeadIndex].Results[1].MaxIndex;
+                        int index = _data.LsrRaw[key][_lsrHeadIndex].Results[1].MaxIndex;
                         double pos = _Calc_LsrTablePos(_lsr.AsyncData.GetLength(1), index);
 
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Head[_lsrHeadIndex]);
@@ -4431,8 +4966,8 @@ namespace SW25.Sequence
                             break;
                         }
 
-                        _data.LsrData[key][_lsrHeadIndex].Results[1].MaxPrb = SwMath.Sub(
-                                                        _prbValue, _data.LsrData[key][_lsrHeadIndex].Results[0].MaxPrb);
+                        _data.LsrRaw[key][_lsrHeadIndex].Results[1].MaxPrb = SwMath.Sub(
+                                                        _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxPrb);
                         _Log($"Max measure value:{_prbValue}mm");
                         _step++;
                         break;
@@ -4441,7 +4976,7 @@ namespace SW25.Sequence
                 case STEP_LOOP + 13:    // [측정-프로브] 마무리
                     {
                         _Log($"Head {_lsrHeadIndex} finish.");
-                        _lsrHeadIndex++;                       
+                        _lsrHeadIndex++;
                         _step = STEP_LOOP;
                         break;
                     }
@@ -4450,18 +4985,9 @@ namespace SW25.Sequence
                     {
                         string id = key == MENUAL ? $"manual{DateTime.Now:HHmmss}" : _data.StripID;
 
-                        // Raw데이터 및 필터링 데이터 배열 저장
-                        string path = Path.Combine(Paths.SPC,
-                                                       Paths.GetDatePath(DateTime.Now),
-                                                       id,
-                                                       $"{key}_Data.csv");
-                        _data.LsrFilter.SaveData(path, _data.LsrData[key]);
+                        _data.SaveLaserRaw(id, _meaKey);
                         // 필터 완료후 결과 데이터 저장
-                        path = Path.Combine(Paths.SPC,
-                                            Paths.GetDatePath(DateTime.Now),
-                                            id,
-                                            $"{key}_Result.csv");
-                        _data.LsrFilter.SaveResult(path, _data.LsrData[key]);
+                        _data.SaveLaserResult(id, _meaKey);
                         _Log($"Data save complete.");
                         _step++;
                         break;
@@ -4471,8 +4997,10 @@ namespace SW25.Sequence
                     {
                         _data.SetLaserThickness(key);
 
-                        //_Log($"Pre thickness:{_data.GetLaserThicknessPre().Max}mm");
-                        _Log($"Final thickness:{_data.GetLaserThickness().Max}mm");
+                        _Log($"Final thickness");
+                        _Log($">> Min:{_data.LsrResult[key].Min}mm");
+                        _Log($">> Max:{_data.LsrResult[key].Max}mm");
+                        _Log($">> Avg:{_data.LsrResult[key].Avg}mm");
                         _step = STEP_FINAL;
                         break;
                     }
@@ -4500,19 +5028,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_FINAL + 2:   // [정리] IoUnit 정리
-                    {
-                        if (_Func_LaserAirOn(0, false)
-                            && _Func_LaserAirOn(1, false)
-                            && _Func_LaserAirOn(2, false)
-                            && _Func_LaserPurgeOn(0, false)
-                            && _Func_LaserPurgeOn(1, false)
-                            && _Func_LaserPurgeOn(2, false))
-                        { _step++; }
-                        break;
-                    }
-
-                case STEP_FINAL + 3:   // [정리] 에러 확인
+                case STEP_FINAL + 2:   // [정리] 에러 확인
                     {
                         if (_err != EErr.NONE)
                         {
@@ -4571,11 +5087,12 @@ namespace SW25.Sequence
 
                 case STEP_START + 2:  // 실린더 및 유틸리티 초기화
                     {
-                        if (_Func_TCleanDown(false))
-                        {
-                            _Log("Cylinder, Utility initialize.");
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
                             _step = STEP_READY;
-                        }
 
                         break;
                     }
@@ -4639,19 +5156,35 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_START + 2:    // [공통] 실린더 및 유틸리티 초기화
+                case STEP_START + 2:    // [공통] 장치 점검
                     {
-                        if (_Func_TCleanDown(false) &&
-                            Func_AllWater(false))
-                        { _step = STEP_READY; }
+                        if (!_prb.IsOpen)
+                        {
+                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                        }
+                        else
+                        {
+                            _Log("The probe device is ready.");
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_START + 3:    // [공통] 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result) _step = STEP_READY;
                         break;
                     }
 
                 case STEP_READY:    // [준비] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _step++;
                         break;
@@ -4677,7 +5210,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 1:    // [툴세터측정] 축 이동확인
                     {
-                        if (_IsReach(_axPZ) &&
+                        if (_IsReach(_axPrb) &&
                             _IsReach(_axTbl))
                         {
                             _stepSub = STEP_START;
@@ -4758,7 +5291,8 @@ namespace SW25.Sequence
                         _data.IsMeca = true;
                         PosBase.Grinds[_number].Val_Tbl2Prb = _prbValue;
                         PosBase.Save();
-                        _data.GapTs2Tbl = PosBase.GetVal_Tbl2Pin(_number);
+                        // 테이블과 핀의 높이차
+                        _data.GapTs2Tbl = SwMath.Sub(_prbValue, PosBase.Grinds[_number].Val_Pin2Prb);
                         _Log($"Height difference between toolsetter and table:{_data.GapTs2Tbl}mm");
                         _step = STEP_FINAL;
                         break;
@@ -4811,6 +5345,93 @@ namespace SW25.Sequence
             }
         }
 
+        public void Cycle_Replace(EReplaceType type)
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log($"===== {(type == EReplaceType.WHEEL ? "WHEEL" : "DRESSER")} REPLACE START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                    {
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_AllWater(false);
+                        if (result)
+                            _step = STEP_READY;
+                        break;
+                    }
+
+                case STEP_READY:  // Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
+                    {
+                        _MoveF(_axSpl, PosBase.Grinds[_number].SplZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
+                        _SplStop();
+                        _step++;
+                        break;
+                    }
+
+                case STEP_READY + 1:
+                    {
+                        if (_IsReach(_axSpl) &&
+                            _IsReach(_axPZ) &&
+                            _IsReach(_axDZ) &&
+                            _IsSplReach())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_READY + 2:
+                    {
+                        _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_Wait);
+                        _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_READY + 3:
+                    {
+                        if (_IsReach(_axTbl) &&
+                            _IsReach(_axPrb))
+                        { _step = STEP_FINISH; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
         /// <summary>
         /// 사이클 함수내에서 프로브 다운해서 값을 취득
         /// </summary>
@@ -4840,15 +5461,15 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [동작] 프로브 셔터 오픈, 블로우 온
                     {
-                        if (_Func_PrbShutterOpen(true)
-                            && _Func_PrbBlowerOn(true))
-                        { _stepSub++; }
+                        bool result = _Func_PrbShutterOpen(true);
+                        result &= _Func_PrbBlowerOn(true);
+                        if (result) _stepSub++;
                         return EDone.Run;
                     }
 
                 case STEP_START + 2:    // [동작] 프로브축 다운
                     {
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Down);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Down);
                         _stepSub++;
                         return EDone.Run;
                     }
@@ -4879,13 +5500,13 @@ namespace SW25.Sequence
                         else if (err != EErr.NONE)
                         {
                             return EDone.Error;
-                        }                        
+                        }
                         return EDone.Run;
                     }
 
                 case STEP_FINAL:    // [종료] 프로브축 업
                     {
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
                         _stepSub++;
                         return EDone.Run;
                     }
@@ -4899,9 +5520,9 @@ namespace SW25.Sequence
 
                 case STEP_FINAL + 2:    // [종료] 프로브 셔터 클로즈, 블로우 오프
                     {
-                        if (_Func_PrbShutterOpen(false)
-                            && _Func_PrbBlowerOn(false))
-                        { _stepSub = STEP_FINISH; }
+                        bool result = _Func_PrbShutterOpen(false);
+                        result &= _Func_PrbBlowerOn(false);
+                        if (result) _stepSub = STEP_FINISH;
                         return EDone.Run;
                     }
 
@@ -4926,6 +5547,7 @@ namespace SW25.Sequence
         /// <returns></returns>
         public EDone Sub_Grind(out EErr err, GrindParm parm)
         {
+                _data.IsSplLog = STEP_LOOP <= _stepSub && _stepSub < STEP_FINAL;
             err = EErr.NONE;
             switch (_stepSub)
             {
@@ -4938,8 +5560,8 @@ namespace SW25.Sequence
                 case STEP_START:    // [공통] 시작
                     {
                         _Log("===== GRIND LOOP START =====");
-                        _data.CycleCount = 1;
-                        _data.CycleTotalCount = parm.Count;
+                        _Log($"Z axis start position:{_axes[_axSpl].GetEnc()}mm");
+                        parm.Index = 0;
                         _isForward = true;
                         // 타이머 시작
                         _timerSub.Restart();
@@ -4949,15 +5571,29 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [공통] 스핀들 런
                     {
-                        _SplRun(_parm.Spindle);
+                        _SplRun(parm.Spindle);
                         _stepSub++;
                         return EDone.Run;
                     }
 
                 case STEP_START + 2:    // [공통] 스핀들 런 확인
                     {
-                        if (_IsSplReach(_parm.Spindle))
-                        { _stepSub = STEP_LOOP; }
+                        if (_IsSplReach(parm.Spindle))
+                        {
+                            _Log($"Spindle stabilization time:{SPL_DELAY}ms");
+                            _timerSpl.Restart(SPL_DELAY);
+                            _stepSub++;
+                        }
+                        return EDone.Run;
+                    }
+
+                case STEP_START + 3:    // [공통] 스핀들 안정화
+                    {
+                        if (_timerSpl.Check())
+                        {
+                            _Log("Spindle stabilization complete.");
+                            _stepSub = STEP_LOOP;
+                        }
                         return EDone.Run;
                     }
 
@@ -4971,6 +5607,9 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 1:    // [동작] 테이블 이동 확인
                     {
+                        if (_spl.GetCurrent() > _data.SplCurrPeak) _data.SplCurrPeak = _spl.GetCurrent();
+                        if (_spl.GetLoad() > _data.SplLoadPeak) _data.SplLoadPeak = _spl.GetLoad();
+
                         if (_IsReach(_axTbl))
                         { _stepSub++; }
                         return EDone.Run;
@@ -4978,14 +5617,14 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 2:    // [동작] 카운트 체크
                     {
-                        if (_data.CycleCount >= _data.CycleTotalCount)
+                        if (parm.Index >= parm.Count)
                         {
                             _Log("Grinding count finish.");
-                            _stepSub = STEP_FINAL; 
+                            _stepSub = STEP_FINAL;
                         }
                         else
                         {
-                            _Log($"Grinding.  Count:{_data.CycleCount}/{_data.CycleTotalCount}");
+                            _Log($"Grinding.  Count:{parm.Index}/{parm.Count}");
                             _stepSub++;
                         }
                         return EDone.Run;
@@ -5002,7 +5641,7 @@ namespace SW25.Sequence
                     {
                         if (_IsReach(_axSpl))
                         {
-                            _data.CycleCount++;
+                            parm.Index++;
                             _isForward = !_isForward;
                             _stepSub = STEP_LOOP;
                         }
@@ -5026,6 +5665,7 @@ namespace SW25.Sequence
                 case STEP_FINISH:   // [공통] 마무리
                     {
                         _timerSub.Stop();
+                        _Log($"Z axis end position:{_axes[_axSpl].GetEnc()}mm");
                         _Log($"Tact time : {_Get_TactTime(true)}");
                         _Log("===== FINISH =====");
                         _stepSub = 0;
@@ -5040,8 +5680,9 @@ namespace SW25.Sequence
         /// <param name="err"></param>
         /// <param name="parm"></param> 
         /// <returns></returns>
-        public EDone Sub_Contact(out EErr err, GrindParm parm, double current, ref double contactPos)
+        public EDone Sub_Contact(out EErr err, GrindParm parm, ref double contactPos)
         {
+            _data.IsSplLog = STEP_LOOP <= _stepSub && _stepSub < STEP_FINAL;
             err = EErr.NONE;
             switch (_stepSub)
             {
@@ -5072,7 +5713,21 @@ namespace SW25.Sequence
                 case STEP_START + 2:    // [공통] 스핀들 런 확인
                     {
                         if (_IsSplReach(parm.Spindle))
-                        { _stepSub = STEP_LOOP; }
+                        {
+                            _Log($"Spindle stabilization time:{SPL_DELAY}ms");
+                            _tmrStepDelay.Restart(SPL_DELAY);
+                            _stepSub++;
+                        }
+                        return EDone.Run;
+                    }
+
+                case STEP_START + 3:    // [공통] 딜레이 확인
+                    {
+                        if (_tmrStepDelay.Check())
+                        {
+                            _Log("Spindle stabilization complete.");
+                            _stepSub = STEP_LOOP;
+                        }
                         return EDone.Run;
                     }
 
@@ -5098,15 +5753,15 @@ namespace SW25.Sequence
 
                 case STEP_LOOP + 2:    // [동작] 카운트 체크
                     {
-                        if (_currentMax >= current)
+                        if (_currentMax >= parm.AirSplLoad)
                         {
-                            _Log($"The current value has reached the reference value.  {_currentMax}/{current}");
+                            _Log($"The current value has reached the reference value.  {_currentMax}/{parm.AirSplLoad}");
                             contactPos = _axes[_axSpl].GetEnc();
                             _stepSub = STEP_FINAL;
                         }
                         else
                         {
-                            _Log($"Looking up where to reach.  Current:{_currentMax}/{current}");
+                            _Log($"Looking up where to reach.  Current:{_currentMax}/{parm.AirSplLoad}");
                             _stepSub++;
                         }
                         return EDone.Run;
@@ -5196,7 +5851,7 @@ namespace SW25.Sequence
 
                 case STEP_START + 3:    // [동작] 워터 오프
                     {
-                        if (Func_AllWater(false))
+                        if (_Func_AllWater(false))
                         { _stepSub++; }
                         return EDone.Run;
                     }
@@ -5204,8 +5859,8 @@ namespace SW25.Sequence
                 case STEP_START + 4:    // [동작] Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
                         _MoveF(_axSpl, PosSystem.Grinds[_number].SplZ_Able);
-                        _MoveF(_axPZ, PosSystem.Grinds[_number].PrbZ_Wait);
-                        _MoveF(_axDZ, PosSystem.Grinds[_number].DrsZ_Wait);
+                        _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
+                        _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
                         _stepSub++;
                         return EDone.Run;
@@ -5223,8 +5878,10 @@ namespace SW25.Sequence
 
                 case STEP_START + 6:    // [동작] 탑크리너 업
                     {
-                        if (_Func_TCleanDown(false))
-                        { _stepSub = STEP_FINISH; }
+                        bool result = _Func_TCleanDown(false);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
+                        if (result) _stepSub = STEP_FINISH;
                         return EDone.Run;
                     }
 

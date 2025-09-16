@@ -51,6 +51,8 @@ namespace SW25.GUI.MasterUI
         {
             Data.Mst.IsVirtualGrinding = rdb_VgrdEnable.Checked;
             double.TryParse(txt_VgrdDep.Text, out Data.Mst.VirtualGrindingDepth);
+
+            Data.Grind[0].IsSplLog = rdb_SplLogEn.Checked;
         }
 
         public void Set()
@@ -58,6 +60,9 @@ namespace SW25.GUI.MasterUI
             rdb_VgrdEnable.Checked = Data.Mst.IsVirtualGrinding;
             rdb_VgrdDisable.Checked = !Data.Mst.IsVirtualGrinding;
             txt_VgrdDep.Text = Data.Mst.VirtualGrindingDepth.ToString();
+
+            rdb_SplLogEn.Checked = Data.Grind[0].IsSplLog;
+            rdb_SplLogDn.Checked = !Data.Grind[0].IsSplLog;
         }
     }
 }

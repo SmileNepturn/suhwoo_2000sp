@@ -11,7 +11,5 @@ namespace SW25.Files
         public string Name = "";
         public DateTime StartTime;
         public DateTime FinishTime;
-
-        public List<TPadGrdParameter> PadParas = new List<TPadGrdParameter>();
     }
 }

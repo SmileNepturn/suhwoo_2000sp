@@ -15,9 +15,19 @@ namespace SW25
         public static readonly string NONE = "NONE";
 
         /// <summary>
-        /// 장비의 그라인더 갯수
+        /// 장비의 Stage 갯수
         /// </summary>
-        public static readonly int GRIND_COUNT = 1;
+        public static readonly int STAGE_COUNT = 2;
+
+        // Stage 상수값 정의
+        public static readonly int STAGE_1 = 0;         // Stage 1
+        public static readonly int STAGE_2 = 0;         // Stage 2
+
+
+        /// <summary>
+        /// 그라인딩 파라메터 갯수 (0은 에어컷)
+        /// </summary>
+        public static readonly int GRINDING_PARA_COUNT = 2;
         /// <summary>
         /// 드레싱 파라메터 갯수 (0은 에어컷)
         /// </summary>
@@ -37,6 +47,10 @@ namespace SW25
         //public static Color[] COLOR_GR = new Color[2] { Color.LightGray, Color.Red };
         public static Color[] COLOR_POINT = new Color[3] { Color.Red, Color.Orange, Color.Purple };
         public static Color[] COLOR_LEVEL = new Color[3] { Color.White, Color.Orange, Color.Firebrick };
+
+
+
+
 
         public static Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
         {

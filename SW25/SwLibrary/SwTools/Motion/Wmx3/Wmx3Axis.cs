@@ -215,9 +215,9 @@ namespace SwTools.Motion.WMX3
             block.Target = pos * _setting.Init.PP1;
             block.Profile.Velocity = vel * _setting.Init.PP1;
             block.Profile.Type = WMX3ApiCLR.ProfileType.TimeAccTrapezoidal;
-            block.Profile.Acc = acc;
+            //block.Profile.Acc = acc;
             block.Profile.AccTimeMilliseconds = acc;
-            block.Profile.Dec = dec;
+            //block.Profile.Dec = dec;
             block.Profile.DecTimeMilliseconds = dec;
 
             int ret = _factory.Core.Motion.StartPos(block);
@@ -257,9 +257,9 @@ namespace SwTools.Motion.WMX3
             block.Target = step * _setting.Init.PP1;
             block.Profile.Velocity = vel * _setting.Init.PP1;
             block.Profile.Type = WMX3ApiCLR.ProfileType.TimeAccTrapezoidal;
-            block.Profile.Acc = acc;
+            //block.Profile.Acc = acc;
             block.Profile.AccTimeMilliseconds = acc;
-            block.Profile.Dec = dec;
+            //block.Profile.Dec = dec;
             block.Profile.DecTimeMilliseconds = dec;
 
             int ret = _factory.Core.Motion.StartMov(block);
@@ -305,9 +305,9 @@ namespace SwTools.Motion.WMX3
             block.Axis = AliasID;
             block.Profile.Velocity = vel * _setting.Init.PP1;
             block.Profile.Type = WMX3ApiCLR.ProfileType.TimeAccTrapezoidal;
-            block.Profile.Acc = acc;
+            //block.Profile.Acc = acc;
             block.Profile.AccTimeMilliseconds = acc;
-            block.Profile.Dec = acc;
+            //block.Profile.Dec = acc;
             block.Profile.DecTimeMilliseconds = acc;
 
             int ret = _factory.Core.Motion.StartJog(block);

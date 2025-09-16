@@ -24,7 +24,8 @@ namespace SW25.GUI
         POSITION = 22, 
         TABLE = 23,
         TOOLS = 24,
-        IO = 25,        
+        IO = 25,
+        MAINTENANCE = 26,
 
         MASTER = 40,
     }
@@ -48,6 +49,7 @@ namespace SW25.GUI
             btn_Table.Tag = EViewSetting.TABLE;
             btn_Tool.Tag = EViewSetting.TOOLS;
             btn_Io.Tag = EViewSetting.IO;
+            btn_Mitn.Tag = EViewSetting.MAINTENANCE;
 
             btn_Master.Tag = EViewSetting.MASTER;
         }

@@ -20,15 +20,18 @@ namespace SW25
         MAIN_POWER_SPINDLE_Z_OFF,
         MAIN_POWER_SPINDLE_OFF,
         MAIN_POWER_PUMP_OFF,
+        MAIN_ELECTRICAL_BOX_SMOKE_DETECT,
 
-        GRIND_X_AXIS_ERROR,
         GRIND_Y_AXIS_ERROR,
         GRIND_Z_AXIS_ERROR,
+        GRIND_PX_AXIS_ERROR,
         GRIND_PZ_AXIS_ERROR,
         GRIND_DZ_AXIS_ERROR,
+        GRIND_VX_AXIS_ERROR,
 
         GRIND_INVALID_SEQUENCE_NUMBER,
         GRIND_SPINDLE_RUN_TIMEOUT,
+        GRIND_PROBE_NOT_OPEN,
         GRIND_PROBE_READ_TIMEOUT,
         GRIND_PROBE_READ_VALUE_FAIL,
         GRIND_PROBE_BLOWER_TIMEOUT,
@@ -40,16 +43,23 @@ namespace SW25
         GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT,
         GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT,
         GRIND_SPINDLE_COOLANT_TIMEOUT,
-        GRIND_SPINDLE_PURGE_TIMEOUT,
         GRIND_SPINDLE_WATER_TIMEOUT,
+        GRIND_SPINDLE_WATER_FLOW_ERROR,
         GRIND_WHEEL_CLEANER_TIMEOUT,
+        GRIND_WHEEL_CLEANER_FLOW_ERROR,
         GRIND_GRINDING_WATER_TIMEOUT,
+        GRIND_GRINDING_WATER_FLOW_ERROR,
         GRIND_TABLE_VACUUM_TIMEOUT,
+        GRIND_TABLE_VACUUM_ERROR,
         GRIND_TABLE_EJECT_TIMEOUT,
         GRIND_TABLE_WATER_TIMEOUT,
         GRIND_PUMP_ERROR,
         GRIND_TOOLSETTER_OVERLOAD,
         GRIND_LASER_ERROR,
+        GRIND_LEAK_SENSOR_ERROR,
+        GRIND_WHEEL_NOT_DETECT,
+        GRIND_STRIP_NOT_DETECT,
+        GRIND_STRIP_DETECT,
 
         LASER_ERROR,
     }
@@ -67,6 +77,7 @@ namespace SW25
         private static ErrorDB _errDB = new ErrorDB(Paths.ERR_DB);
         public static ErrorDB ErrDB => _errDB;
         private static Dictionary<EErr, ErrData> _errMap = new Dictionary<EErr, ErrData>();
+        public static Dictionary<EErr, ErrData> ErrMap => _errMap;
 
         public static EErr CurError = EErr.NONE;
         public static string Curtext = "";

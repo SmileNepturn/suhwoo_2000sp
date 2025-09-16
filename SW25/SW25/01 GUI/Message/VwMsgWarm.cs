@@ -1,4 +1,5 @@
-﻿using SwUtil;
+﻿using SwComponent.PAD;
+using SwUtil;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -8,6 +9,8 @@ namespace SW25.MessageUI
     public partial class VwMsgWarm : UserControl, ICloseRequestable
     {
         public event EventHandler CloseRequested;
+
+        private ExNumberPadHelper _padHelper;
 
         private Timer _timer;
         private DateTime _dtTime;
@@ -29,6 +32,12 @@ namespace SW25.MessageUI
             txt_Vel.Text = Option.General.WarmUp_Vel.ToString();
             txt_Time.Text = Option.General.WarmUp_Time.ToString();
             txt_Inter.Text = Option.General.WarmUp_Interval.ToString();
+
+            if (Globals.PAD_OPTION == 1)
+            {
+                _padHelper = new ExNumberPadHelper(this);
+                _padHelper.AttachAllExTextBoxes();
+            }
         }
 
         private void _timer_Tick(object sender, EventArgs e)
@@ -45,10 +54,11 @@ namespace SW25.MessageUI
             else
             { lbl_Elp.Text = $"{Option.General.WarmUp_Interval}/{Option.General.WarmUp_Interval}"; }
 
+            TimeSpan remain = Data.Grind[0].WarmUpTarget - DateTime.Now;
             if (Data.State == EState.MANUAL 
                 && Data.CurSequence[ESequence.STAGE1] == EManual.GRD_WARMUP 
                 && Data.Grind[0].WarmUpTarget != DateTime.MinValue)
-            { lbl_Rem.Text = $"{(Data.Grind[0].WarmUpTarget - DateTime.Now).TotalMinutes}/{Option.General.WarmUp_Time}"; }
+            { lbl_Rem.Text = $"{(int)remain.TotalMinutes:D2}:{remain.Seconds:D2}";}
             else
             { lbl_Rem.Text = $"-/{Option.General.WarmUp_Time}"; }
 

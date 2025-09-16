@@ -35,18 +35,18 @@ namespace SW25.GUI.RecipeUI
             this.btn_RDel = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_Apply = new System.Windows.Forms.Button();
-            this.lbx_Recipe = new SwComponent.ExListBox();
             this.label3 = new System.Windows.Forms.Label();
             this.btn_RCopy = new System.Windows.Forms.Button();
             this.btn_GNew = new System.Windows.Forms.Button();
             this.btn_GDel = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.lbx_Group = new SwComponent.ExListBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btn_GCopy = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
             this.pnl_Summary = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lbx_Recipe = new SwComponent.ExListBox();
+            this.lbx_Group = new SwComponent.ExListBox();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -118,30 +118,11 @@ namespace SW25.GUI.RecipeUI
             this.btn_Apply.UseVisualStyleBackColor = false;
             this.btn_Apply.Click += new System.EventHandler(this.btn_Apply_Click);
             // 
-            // lbx_Recipe
-            // 
-            this.lbx_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbx_Recipe.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lbx_Recipe.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbx_Recipe.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lbx_Recipe.ExBorderColor = System.Drawing.Color.Gray;
-            this.lbx_Recipe.ExSelectedBackColor = System.Drawing.Color.Lime;
-            this.lbx_Recipe.ExSelectedForeColor = System.Drawing.Color.Black;
-            this.lbx_Recipe.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbx_Recipe.FormattingEnabled = true;
-            this.lbx_Recipe.IntegralHeight = false;
-            this.lbx_Recipe.ItemHeight = 50;
-            this.lbx_Recipe.Location = new System.Drawing.Point(0, 30);
-            this.lbx_Recipe.Name = "lbx_Recipe";
-            this.lbx_Recipe.Size = new System.Drawing.Size(467, 610);
-            this.lbx_Recipe.TabIndex = 311;
-            this.lbx_Recipe.SelectedIndexChanged += new System.EventHandler(this.lbx_Recipe_SelectedIndexChanged);
-            // 
             // label3
             // 
             this.label3.BackColor = System.Drawing.Color.DimGray;
             this.label3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.White;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label3.Location = new System.Drawing.Point(0, 0);
@@ -149,7 +130,7 @@ namespace SW25.GUI.RecipeUI
             this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label3.Size = new System.Drawing.Size(650, 30);
             this.label3.TabIndex = 309;
-            this.label3.Text = "Recipe";
+            this.label3.Text = "RECIPE";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_RCopy
@@ -217,30 +198,11 @@ namespace SW25.GUI.RecipeUI
             this.panel2.Size = new System.Drawing.Size(650, 250);
             this.panel2.TabIndex = 355;
             // 
-            // lbx_Group
-            // 
-            this.lbx_Group.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbx_Group.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lbx_Group.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbx_Group.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lbx_Group.ExBorderColor = System.Drawing.Color.Gray;
-            this.lbx_Group.ExSelectedBackColor = System.Drawing.Color.Lime;
-            this.lbx_Group.ExSelectedForeColor = System.Drawing.Color.Black;
-            this.lbx_Group.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbx_Group.FormattingEnabled = true;
-            this.lbx_Group.IntegralHeight = false;
-            this.lbx_Group.ItemHeight = 50;
-            this.lbx_Group.Location = new System.Drawing.Point(0, 30);
-            this.lbx_Group.Name = "lbx_Group";
-            this.lbx_Group.Size = new System.Drawing.Size(467, 220);
-            this.lbx_Group.TabIndex = 310;
-            this.lbx_Group.SelectedIndexChanged += new System.EventHandler(this.lbx_Group_SelectedIndexChanged);
-            // 
             // label1
             // 
             this.label1.BackColor = System.Drawing.Color.DimGray;
             this.label1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label1.Location = new System.Drawing.Point(0, 0);
@@ -248,7 +210,7 @@ namespace SW25.GUI.RecipeUI
             this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label1.Size = new System.Drawing.Size(650, 30);
             this.label1.TabIndex = 309;
-            this.label1.Text = "Group";
+            this.label1.Text = "GROUP";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_GCopy
@@ -279,21 +241,6 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Size = new System.Drawing.Size(1000, 900);
             this.panel1.TabIndex = 354;
             // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.DimGray;
-            this.label2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(1000, 30);
-            this.label2.TabIndex = 309;
-            this.label2.Text = "Summary";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // pnl_Summary
             // 
             this.pnl_Summary.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -301,6 +248,59 @@ namespace SW25.GUI.RecipeUI
             this.pnl_Summary.Name = "pnl_Summary";
             this.pnl_Summary.Size = new System.Drawing.Size(1000, 870);
             this.pnl_Summary.TabIndex = 311;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.DimGray;
+            this.label2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(0, 0);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label2.Size = new System.Drawing.Size(1000, 30);
+            this.label2.TabIndex = 309;
+            this.label2.Text = "SUMMARY";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbx_Recipe
+            // 
+            this.lbx_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbx_Recipe.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lbx_Recipe.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbx_Recipe.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.lbx_Recipe.ExBorderColor = System.Drawing.Color.Gray;
+            this.lbx_Recipe.ExSelectedBackColor = System.Drawing.Color.Lime;
+            this.lbx_Recipe.ExSelectedForeColor = System.Drawing.Color.Black;
+            this.lbx_Recipe.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbx_Recipe.FormattingEnabled = true;
+            this.lbx_Recipe.IntegralHeight = false;
+            this.lbx_Recipe.ItemHeight = 50;
+            this.lbx_Recipe.Location = new System.Drawing.Point(0, 30);
+            this.lbx_Recipe.Name = "lbx_Recipe";
+            this.lbx_Recipe.Size = new System.Drawing.Size(467, 610);
+            this.lbx_Recipe.TabIndex = 311;
+            this.lbx_Recipe.SelectedIndexChanged += new System.EventHandler(this.lbx_Recipe_SelectedIndexChanged);
+            // 
+            // lbx_Group
+            // 
+            this.lbx_Group.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbx_Group.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lbx_Group.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbx_Group.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.lbx_Group.ExBorderColor = System.Drawing.Color.Gray;
+            this.lbx_Group.ExSelectedBackColor = System.Drawing.Color.Lime;
+            this.lbx_Group.ExSelectedForeColor = System.Drawing.Color.Black;
+            this.lbx_Group.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbx_Group.FormattingEnabled = true;
+            this.lbx_Group.IntegralHeight = false;
+            this.lbx_Group.ItemHeight = 50;
+            this.lbx_Group.Location = new System.Drawing.Point(0, 30);
+            this.lbx_Group.Name = "lbx_Group";
+            this.lbx_Group.Size = new System.Drawing.Size(467, 220);
+            this.lbx_Group.TabIndex = 310;
+            this.lbx_Group.SelectedIndexChanged += new System.EventHandler(this.lbx_Group_SelectedIndexChanged);
             // 
             // VwSett_RcpLst
             // 

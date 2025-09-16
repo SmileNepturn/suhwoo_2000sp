@@ -43,8 +43,8 @@ namespace SW25.GUI.RecipeUI
         {
             _view.Show(EView.GENERAL);
             rdb_Gen.Checked = true;
-            lbl_Group.Text = Data.TempRecipe.Group;
-            lbl_Recipe.Text = Data.TempRecipe.Name;
+            lbl_Group.Text = Data.EditRecipe.Group;
+            lbl_Recipe.Text = Data.EditRecipe.Name;
         }
 
         public void Close()

@@ -112,7 +112,7 @@ namespace SW25.MessageUI
             this.lbl_How.Size = new System.Drawing.Size(600, 340);
             this.lbl_How.TabIndex = 329;
             this.lbl_How.Text = "-";
-            this.lbl_How.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_How.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label8
             // 

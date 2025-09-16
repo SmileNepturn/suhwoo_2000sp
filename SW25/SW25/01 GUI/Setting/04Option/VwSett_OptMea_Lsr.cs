@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SwComponent.PAD;
+using SwUtil;
 
 namespace SW25.GUI.OptionUI
 {
@@ -71,6 +72,7 @@ namespace SW25.GUI.OptionUI
             Option.Measures[0].Laser.IsDoublePreFilter = rdb_Enable.Checked;
 
             double.TryParse(txt_TblSpeed.Text, out Option.Measures[0].TblSpeed);
+            Option.Measures[0].Laser.RefArea = SwMath.ToDouble(txt_RefArea.Text);
         }
 
         public void Set()
@@ -98,6 +100,7 @@ namespace SW25.GUI.OptionUI
             rdb_Disable.Checked = !Option.Measures[0].Laser.IsDoublePreFilter;
 
             txt_TblSpeed.Text = Option.Measures[0].TblSpeed.ToString();
+            txt_RefArea.Text = Option.Measures[0].Laser.RefArea.ToString();
         }
     }
 }

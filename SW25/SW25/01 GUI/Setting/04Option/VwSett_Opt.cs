@@ -37,10 +37,10 @@ namespace SW25.GUI
 
         public void Open()
         {
-            btn_Save.Visible = Data.State == EState.IDLE;
-
             _view.Show(EView.GENERAL);
             rdb_Gen.Checked = true;
+
+            OnTick();
         }
 
         public void Close()

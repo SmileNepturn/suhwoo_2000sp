@@ -152,6 +152,10 @@ namespace SW25.GUI
             this.label4 = new System.Windows.Forms.Label();
             this.btn_Init = new System.Windows.Forms.Button();
             this.btn_Grd = new System.Windows.Forms.Button();
+            this.lbl_AirSpl = new System.Windows.Forms.Label();
+            this.lbl_AirTbl = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.pnl_Pump1.SuspendLayout();
             this.pnl_Pump2.SuspendLayout();
@@ -690,7 +694,7 @@ namespace SW25.GUI
             this.label26.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.label26.Size = new System.Drawing.Size(33, 48);
             this.label26.TabIndex = 354;
-            this.label26.Text = "mm/s";
+            this.label26.Text = "MPa";
             this.label26.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // lbl_Vac1
@@ -749,7 +753,7 @@ namespace SW25.GUI
             this.label73.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
             this.label73.Size = new System.Drawing.Size(33, 48);
             this.label73.TabIndex = 354;
-            this.label73.Text = "mm/s";
+            this.label73.Text = "MPa";
             this.label73.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             // 
             // lbl_Vac2
@@ -1530,6 +1534,10 @@ namespace SW25.GUI
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.White;
+            this.panel3.Controls.Add(this.lbl_AirSpl);
+            this.panel3.Controls.Add(this.lbl_AirTbl);
+            this.panel3.Controls.Add(this.label5);
+            this.panel3.Controls.Add(this.label8);
             this.panel3.Controls.Add(this.lbl_Seq);
             this.panel3.Controls.Add(this.label30);
             this.panel3.Controls.Add(this.lbl_Pad);
@@ -2005,6 +2013,66 @@ namespace SW25.GUI
             this.btn_Grd.UseVisualStyleBackColor = false;
             this.btn_Grd.Click += new System.EventHandler(this.btn_Grd_Click);
             // 
+            // lbl_AirSpl
+            // 
+            this.lbl_AirSpl.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_AirSpl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_AirSpl.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AirSpl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AirSpl.Location = new System.Drawing.Point(240, 250);
+            this.lbl_AirSpl.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_AirSpl.Name = "lbl_AirSpl";
+            this.lbl_AirSpl.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.lbl_AirSpl.Size = new System.Drawing.Size(150, 30);
+            this.lbl_AirSpl.TabIndex = 338;
+            this.lbl_AirSpl.Text = "-";
+            this.lbl_AirSpl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_AirTbl
+            // 
+            this.lbl_AirTbl.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_AirTbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_AirTbl.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AirTbl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AirTbl.Location = new System.Drawing.Point(240, 285);
+            this.lbl_AirTbl.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_AirTbl.Name = "lbl_AirTbl";
+            this.lbl_AirTbl.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.lbl_AirTbl.Size = new System.Drawing.Size(150, 30);
+            this.lbl_AirTbl.TabIndex = 340;
+            this.lbl_AirTbl.Text = "-";
+            this.lbl_AirTbl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(5, 285);
+            this.label5.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label5.Size = new System.Drawing.Size(230, 30);
+            this.label5.TabIndex = 339;
+            this.label5.Text = "Air-cut Table Speed [mm/s]";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label8.ForeColor = System.Drawing.Color.Black;
+            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label8.Location = new System.Drawing.Point(5, 250);
+            this.label8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label8.Name = "label8";
+            this.label8.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label8.Size = new System.Drawing.Size(230, 30);
+            this.label8.TabIndex = 337;
+            this.label8.Text = "Air-cut Spindle Speed [rpm]";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // VwMain_GrdMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2164,5 +2232,9 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Pump2;
         private System.Windows.Forms.Label label36;
         private System.Windows.Forms.CheckBox ckb_Lamp;
+        private System.Windows.Forms.Label lbl_AirSpl;
+        private System.Windows.Forms.Label lbl_AirTbl;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label8;
     }
 }

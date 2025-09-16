@@ -106,11 +106,11 @@ namespace SW25
         private static void _SetLamp(TLamp lamp)
         {
             bool val = lamp.Red == ELamp.BLINK ? _blinkState : lamp.Red == ELamp.ON;
-            Io.Set(EIo.Y_MAIN_TLAMP_RED_ON, val);
+            Io.Set(EIo.Y_MAIN_TOWER_LAMP_RED, val);
             val = lamp.Yellow == ELamp.BLINK ? _blinkState : lamp.Yellow == ELamp.ON;
-            Io.Set(EIo.Y_MAIN_TLAMP_YELLOW_ON, val);
+            Io.Set(EIo.Y_MAIN_TOWER_LAMP_YELLOW, val);
             val = lamp.Green == ELamp.BLINK ? _blinkState : lamp.Green == ELamp.ON;
-            Io.Set(EIo.Y_MAIN_TLAMP_GREEN_ON, val);
+            Io.Set(EIo.Y_MAIN_TOWER_LAMP_GREEN, val);
         }
 
         private static void _SetBuzzer(EBuzz buzzer)
@@ -118,24 +118,27 @@ namespace SW25
             switch (buzzer)
             {
                 case EBuzz.BUZZ1:
-                    Io.Set(EIo.Y_MAIN_BUZZER_K1_ON, true);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K2_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K3_ON, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K1, true);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K2, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K3, false);
                     break;
+
                 case EBuzz.BUZZ2:
-                    Io.Set(EIo.Y_MAIN_BUZZER_K1_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K2_ON, true);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K3_ON, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K1, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K2, true);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K3, false);
                     break;
+
                 case EBuzz.BUZZ3:
-                    Io.Set(EIo.Y_MAIN_BUZZER_K1_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K2_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K3_ON, true);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K1, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K2, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K3, true);
                     break;
+
                 case EBuzz.OFF:
-                    Io.Set(EIo.Y_MAIN_BUZZER_K1_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K2_ON, false);
-                    Io.Set(EIo.Y_MAIN_BUZZER_K3_ON, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K1, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K2, false);
+                    Io.Set(EIo.Y_MAIN_BUZZER_K3, false);
                     break;
             }
         }

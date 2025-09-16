@@ -39,7 +39,7 @@ namespace SwUtil.Files
                 if (!System.IO.File.Exists(filePath)) return new T();
 
                 var json = System.IO.File.ReadAllText(filePath);
-                return JsonConvert.DeserializeObject<T>(json) ?? new T();
+                return JsonConvert.DeserializeObject<T>(json);//?? new T();
             }
             catch (Exception ex)
             {

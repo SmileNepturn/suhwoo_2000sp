@@ -7,26 +7,21 @@ namespace SW25
 {
     public class TSPosStage
     {
-        public double Tbl_Wait;
+       
         public double Tbl_CleanS;
         public double Tbl_CleanE;
         public double Tbl_GrdS;
         public double Tbl_GrdE;
-        public double Tbl_DrsS;
-        public double Tbl_DrsE;
+        public double Tbl_DrsWhlS;
+        public double Tbl_DrsWhlE;
+        public double Tbl_DrsPadS;
+        public double Tbl_DrsPadE;
+        public double Tbl_DrsChange;
 
         //public double Tbl_OriginIpg;
 
-        public double Prb_Wait;
-
-        public double SplZ_Wait;
         public double SplZ_Able;
-
-        public double PrbZ_Wait;
-        public double PrbZ_Down;
-
-        public double DrsZ_Wait;
-        public double DrsZ_Up;
+        public double SplZ_WhlChange;
     }
 
     public static class PosSystem
@@ -38,7 +33,7 @@ namespace SW25
 
         public static void Initialize()
         {
-            for (int i = 0; i < Globals.GRIND_COUNT; i++)
+            for (int i = 0; i < Globals.STAGE_COUNT; i++)
             {
                 Grinds.Add(new TSPosStage());
             }
@@ -118,7 +113,7 @@ namespace SW25
         /// <returns></returns>
         public static double GetTblPos_DrsInsp(int grind)
         {
-            return SwMath.Add(PosBase.Grinds[grind].Tbl_Ts2Prb, PosBase.Grinds[grind].Dim_Ts2DrsCenter);
+            return SwMath.Sub(PosBase.Grinds[grind].Tbl_Ts2Prb, PosBase.Grinds[grind].Dim_Ts2DrsCenter);
         }
 
         /// <summary>
@@ -128,7 +123,7 @@ namespace SW25
         /// <returns></returns>
         public static double GetTblPos_WhlInsp(int grind, bool isPad = false)
         {
-            var whl = isPad ? Data.Grind[grind].Pad : Data.Grind[grind].Wheel;
+            var whl = isPad ? Data.Grind[grind].Pad : Data.Table[grind].Wheel;
             double halfOut = SwMath.Div(whl.Outer, 2);  // 휠의 반지름
             double halfTip = SwMath.Div(whl.TipWidth, 2);   // 팁 의 중앙
             double dist = SwMath.Sub(halfOut, halfTip); // 휠의 중앙에서 측정위치까지의 거리

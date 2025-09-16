@@ -32,6 +32,16 @@ namespace SW25.GUI.RecipeUI
         private void InitializeComponent()
         {
             this.pnl_Type = new System.Windows.Forms.Panel();
+            this.cmb_Src = new System.Windows.Forms.ComboBox();
+            this.txt_Bottom = new SwComponent.ExTextBox();
+            this.label16 = new System.Windows.Forms.Label();
+            this.txt_Top = new SwComponent.ExTextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.btn_ImgLoad = new System.Windows.Forms.Button();
+            this.btn_Copy = new System.Windows.Forms.Button();
+            this.cmb_Dst = new System.Windows.Forms.ComboBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.rdb_Af = new System.Windows.Forms.RadioButton();
             this.rdb_Bf = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
@@ -52,6 +62,7 @@ namespace SW25.GUI.RecipeUI
             this.label14 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label4 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -68,14 +79,174 @@ namespace SW25.GUI.RecipeUI
             // 
             // pnl_Type
             // 
-            this.pnl_Type.BackColor = System.Drawing.Color.White;
+            this.pnl_Type.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.pnl_Type.Controls.Add(this.cmb_Src);
+            this.pnl_Type.Controls.Add(this.txt_Bottom);
+            this.pnl_Type.Controls.Add(this.label16);
+            this.pnl_Type.Controls.Add(this.txt_Top);
+            this.pnl_Type.Controls.Add(this.label5);
+            this.pnl_Type.Controls.Add(this.btn_ImgLoad);
+            this.pnl_Type.Controls.Add(this.btn_Copy);
+            this.pnl_Type.Controls.Add(this.cmb_Dst);
+            this.pnl_Type.Controls.Add(this.label12);
+            this.pnl_Type.Controls.Add(this.label6);
             this.pnl_Type.Controls.Add(this.rdb_Af);
             this.pnl_Type.Controls.Add(this.rdb_Bf);
             this.pnl_Type.Controls.Add(this.label3);
             this.pnl_Type.Location = new System.Drawing.Point(0, 0);
             this.pnl_Type.Name = "pnl_Type";
-            this.pnl_Type.Size = new System.Drawing.Size(300, 245);
+            this.pnl_Type.Size = new System.Drawing.Size(300, 815);
             this.pnl_Type.TabIndex = 328;
+            // 
+            // cmb_Src
+            // 
+            this.cmb_Src.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_Src.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.cmb_Src.FormattingEnabled = true;
+            this.cmb_Src.Items.AddRange(new object[] {
+            "Forward",
+            "Backward",
+            "Both"});
+            this.cmb_Src.Location = new System.Drawing.Point(15, 490);
+            this.cmb_Src.Name = "cmb_Src";
+            this.cmb_Src.Size = new System.Drawing.Size(270, 32);
+            this.cmb_Src.TabIndex = 323;
+            // 
+            // txt_Bottom
+            // 
+            this.txt_Bottom.ExMax = 9999D;
+            this.txt_Bottom.ExMin = 0D;
+            this.txt_Bottom.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Bottom.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Bottom.ExWaterMark = null;
+            this.txt_Bottom.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.txt_Bottom.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Bottom.IsPadEditing = false;
+            this.txt_Bottom.IsWaterMarkSuppressed = false;
+            this.txt_Bottom.Location = new System.Drawing.Point(15, 345);
+            this.txt_Bottom.Name = "txt_Bottom";
+            this.txt_Bottom.Size = new System.Drawing.Size(270, 29);
+            this.txt_Bottom.TabIndex = 356;
+            // 
+            // label16
+            // 
+            this.label16.BackColor = System.Drawing.Color.Transparent;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label16.ForeColor = System.Drawing.Color.Black;
+            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label16.Location = new System.Drawing.Point(15, 310);
+            this.label16.Name = "label16";
+            this.label16.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label16.Size = new System.Drawing.Size(270, 30);
+            this.label16.TabIndex = 357;
+            this.label16.Text = "Bottom Count";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_Top
+            // 
+            this.txt_Top.ExMax = 9999D;
+            this.txt_Top.ExMin = 0D;
+            this.txt_Top.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Top.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Top.ExWaterMark = null;
+            this.txt_Top.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.txt_Top.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Top.IsPadEditing = false;
+            this.txt_Top.IsWaterMarkSuppressed = false;
+            this.txt_Top.Location = new System.Drawing.Point(15, 280);
+            this.txt_Top.Name = "txt_Top";
+            this.txt_Top.Size = new System.Drawing.Size(270, 29);
+            this.txt_Top.TabIndex = 0;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(15, 245);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label5.Size = new System.Drawing.Size(270, 30);
+            this.label5.TabIndex = 355;
+            this.label5.Text = "Top Count";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // btn_ImgLoad
+            // 
+            this.btn_ImgLoad.BackColor = System.Drawing.Color.LightGray;
+            this.btn_ImgLoad.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_ImgLoad.FlatAppearance.BorderSize = 2;
+            this.btn_ImgLoad.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ImgLoad.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_ImgLoad.ForeColor = System.Drawing.Color.Black;
+            this.btn_ImgLoad.Location = new System.Drawing.Point(15, 715);
+            this.btn_ImgLoad.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_ImgLoad.Name = "btn_ImgLoad";
+            this.btn_ImgLoad.Size = new System.Drawing.Size(270, 80);
+            this.btn_ImgLoad.TabIndex = 353;
+            this.btn_ImgLoad.Text = "IMAGE LOAD";
+            this.btn_ImgLoad.UseVisualStyleBackColor = false;
+            this.btn_ImgLoad.Click += new System.EventHandler(this.btn_ImgLoad_Click);
+            // 
+            // btn_Copy
+            // 
+            this.btn_Copy.BackColor = System.Drawing.Color.LightGray;
+            this.btn_Copy.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Copy.FlatAppearance.BorderSize = 2;
+            this.btn_Copy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Copy.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Copy.ForeColor = System.Drawing.Color.Black;
+            this.btn_Copy.Location = new System.Drawing.Point(15, 605);
+            this.btn_Copy.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_Copy.Name = "btn_Copy";
+            this.btn_Copy.Size = new System.Drawing.Size(270, 80);
+            this.btn_Copy.TabIndex = 354;
+            this.btn_Copy.Text = "COPY";
+            this.btn_Copy.UseVisualStyleBackColor = false;
+            this.btn_Copy.Click += new System.EventHandler(this.btn_Copy_Click);
+            // 
+            // cmb_Dst
+            // 
+            this.cmb_Dst.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_Dst.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.cmb_Dst.FormattingEnabled = true;
+            this.cmb_Dst.Items.AddRange(new object[] {
+            "Forward",
+            "Backward",
+            "Both"});
+            this.cmb_Dst.Location = new System.Drawing.Point(15, 555);
+            this.cmb_Dst.Name = "cmb_Dst";
+            this.cmb_Dst.Size = new System.Drawing.Size(270, 32);
+            this.cmb_Dst.TabIndex = 325;
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label12.ForeColor = System.Drawing.Color.Black;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(15, 520);
+            this.label12.Name = "label12";
+            this.label12.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label12.Size = new System.Drawing.Size(270, 30);
+            this.label12.TabIndex = 324;
+            this.label12.Text = "Copy Destination";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label6
+            // 
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label6.Location = new System.Drawing.Point(15, 455);
+            this.label6.Name = "label6";
+            this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label6.Size = new System.Drawing.Size(270, 30);
+            this.label6.TabIndex = 322;
+            this.label6.Text = "Copy Source";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             // 
             // rdb_Af
             // 
@@ -117,7 +288,7 @@ namespace SW25.GUI.RecipeUI
             // 
             this.label3.BackColor = System.Drawing.Color.DimGray;
             this.label3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.White;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label3.Location = new System.Drawing.Point(0, 0);
@@ -126,20 +297,20 @@ namespace SW25.GUI.RecipeUI
             this.label3.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.label3.Size = new System.Drawing.Size(300, 30);
             this.label3.TabIndex = 320;
-            this.label3.Text = "TYPE";
+            this.label3.Text = "SETTING";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnl_Align
             // 
-            this.pnl_Align.BackColor = System.Drawing.Color.White;
+            this.pnl_Align.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_Align.Controls.Add(this.btn_AlignY);
             this.pnl_Align.Controls.Add(this.btn_AlignX);
             this.pnl_Align.Controls.Add(this.lbl_Count);
             this.pnl_Align.Controls.Add(this.label28);
             this.pnl_Align.Controls.Add(this.label29);
-            this.pnl_Align.Location = new System.Drawing.Point(1145, 455);
+            this.pnl_Align.Location = new System.Drawing.Point(1145, 460);
             this.pnl_Align.Name = "pnl_Align";
-            this.pnl_Align.Size = new System.Drawing.Size(375, 180);
+            this.pnl_Align.Size = new System.Drawing.Size(375, 190);
             this.pnl_Align.TabIndex = 333;
             // 
             // btn_AlignY
@@ -153,10 +324,11 @@ namespace SW25.GUI.RecipeUI
             this.btn_AlignY.Location = new System.Drawing.Point(196, 100);
             this.btn_AlignY.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_AlignY.Name = "btn_AlignY";
-            this.btn_AlignY.Size = new System.Drawing.Size(160, 60);
+            this.btn_AlignY.Size = new System.Drawing.Size(160, 70);
             this.btn_AlignY.TabIndex = 353;
-            this.btn_AlignY.Text = "ALIGN Y";
+            this.btn_AlignY.Text = "VERTICAL\r\nALIGNMENT";
             this.btn_AlignY.UseVisualStyleBackColor = false;
+            this.btn_AlignY.Click += new System.EventHandler(this.btn_AlignY_Click);
             // 
             // btn_AlignX
             // 
@@ -169,10 +341,11 @@ namespace SW25.GUI.RecipeUI
             this.btn_AlignX.Location = new System.Drawing.Point(20, 100);
             this.btn_AlignX.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_AlignX.Name = "btn_AlignX";
-            this.btn_AlignX.Size = new System.Drawing.Size(160, 60);
+            this.btn_AlignX.Size = new System.Drawing.Size(160, 70);
             this.btn_AlignX.TabIndex = 352;
-            this.btn_AlignX.Text = "ALIGN X";
+            this.btn_AlignX.Text = "HORIZONTAL\r\nALIGNMENT";
             this.btn_AlignX.UseVisualStyleBackColor = false;
+            this.btn_AlignX.Click += new System.EventHandler(this.btn_AlignX_Click);
             // 
             // lbl_Count
             // 
@@ -207,7 +380,7 @@ namespace SW25.GUI.RecipeUI
             // 
             this.label29.BackColor = System.Drawing.Color.DimGray;
             this.label29.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label29.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label29.ForeColor = System.Drawing.Color.White;
             this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label29.Location = new System.Drawing.Point(0, 0);
@@ -216,12 +389,12 @@ namespace SW25.GUI.RecipeUI
             this.label29.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.label29.Size = new System.Drawing.Size(375, 30);
             this.label29.TabIndex = 319;
-            this.label29.Text = "POINTS ALIGN";
+            this.label29.Text = "POINTS ALIGNMENT";
             this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnl_1st
             // 
-            this.pnl_1st.BackColor = System.Drawing.Color.White;
+            this.pnl_1st.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_1st.Controls.Add(this.lbl_1stYpos);
             this.pnl_1st.Controls.Add(this.lbl_1stXpos);
             this.pnl_1st.Controls.Add(this.label22);
@@ -231,9 +404,9 @@ namespace SW25.GUI.RecipeUI
             this.pnl_1st.Controls.Add(this.label15);
             this.pnl_1st.Controls.Add(this.label14);
             this.pnl_1st.Controls.Add(this.label11);
-            this.pnl_1st.Location = new System.Drawing.Point(1145, 155);
+            this.pnl_1st.Location = new System.Drawing.Point(1145, 245);
             this.pnl_1st.Name = "pnl_1st";
-            this.pnl_1st.Size = new System.Drawing.Size(375, 284);
+            this.pnl_1st.Size = new System.Drawing.Size(375, 200);
             this.pnl_1st.TabIndex = 332;
             // 
             // lbl_1stYpos
@@ -356,7 +529,7 @@ namespace SW25.GUI.RecipeUI
             // 
             this.label11.BackColor = System.Drawing.Color.DimGray;
             this.label11.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label11.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label11.ForeColor = System.Drawing.Color.White;
             this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label11.Location = new System.Drawing.Point(0, 0);
@@ -370,7 +543,8 @@ namespace SW25.GUI.RecipeUI
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label13);
             this.panel1.Controls.Add(this.label9);
             this.panel1.Controls.Add(this.label10);
@@ -380,14 +554,26 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(1145, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(375, 140);
+            this.panel1.Size = new System.Drawing.Size(375, 230);
             this.panel1.TabIndex = 331;
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label4.Location = new System.Drawing.Point(15, 120);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(340, 95);
+            this.label4.TabIndex = 321;
+            this.label4.Text = "LEFT Click : Create Point\r\nRIGHT Click : Remove Point\r\nDrag : Area Selection\r\nSHI" +
+    "FT + Click/Drag : Toggle Selected Point\r\nCTRL + Click : Set Reference Point";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label13
             // 
             this.label13.BackColor = System.Drawing.Color.DimGray;
             this.label13.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label13.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label13.ForeColor = System.Drawing.Color.White;
             this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label13.Location = new System.Drawing.Point(0, 0);
@@ -396,7 +582,7 @@ namespace SW25.GUI.RecipeUI
             this.label13.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.label13.Size = new System.Drawing.Size(375, 30);
             this.label13.TabIndex = 320;
-            this.label13.Text = "COLOR TYPE";
+            this.label13.Text = "OPERATION DESCRIPTION";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label9
@@ -407,7 +593,7 @@ namespace SW25.GUI.RecipeUI
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(131, 20);
             this.label9.TabIndex = 9;
-            this.label9.Text = "Other selected point";
+            this.label9.Text = "Selected Points";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label10
@@ -426,7 +612,7 @@ namespace SW25.GUI.RecipeUI
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(131, 20);
             this.label7.TabIndex = 7;
-            this.label7.Text = "1st selected point";
+            this.label7.Text = "Reference Point";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label8
@@ -478,6 +664,7 @@ namespace SW25.GUI.RecipeUI
             this.Name = "VwSett_RcpEdt_Prb";
             this.Size = new System.Drawing.Size(1520, 830);
             this.pnl_Type.ResumeLayout(false);
+            this.pnl_Type.PerformLayout();
             this.pnl_Align.ResumeLayout(false);
             this.pnl_1st.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
@@ -515,5 +702,16 @@ namespace SW25.GUI.RecipeUI
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel pnl_Base;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Button btn_ImgLoad;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button btn_Copy;
+        private System.Windows.Forms.ComboBox cmb_Dst;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.ComboBox cmb_Src;
+        private SwComponent.ExTextBox txt_Top;
+        private System.Windows.Forms.Label label5;
+        private SwComponent.ExTextBox txt_Bottom;
+        private System.Windows.Forms.Label label16;
     }
 }

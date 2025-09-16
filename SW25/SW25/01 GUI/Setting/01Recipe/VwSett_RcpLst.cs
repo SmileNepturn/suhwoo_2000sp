@@ -47,7 +47,7 @@ namespace SW25.GUI.RecipeUI
 
         public void OnTick()
         {
-
+            GoEdit(lbx_Recipe.SelectedIndex >= 0);
         }
 
         public void Get()
@@ -103,8 +103,9 @@ namespace SW25.GUI.RecipeUI
         {            
             lbx_Recipe.Items.Clear();
 
-            string[] dirs = Directory.GetFiles(Paths.RECIPE + $"\\{Group}\\");
-            foreach (string dir in dirs)
+            // .rcp 파일만 가져오기
+            string[] files = Directory.GetFiles(Path.Combine(Paths.RECIPE, Group), "*.rcp");
+            foreach (string dir in files)
             {
                 lbx_Recipe.Items.Add(Path.GetFileNameWithoutExtension(dir));
             }
@@ -142,7 +143,7 @@ namespace SW25.GUI.RecipeUI
         {
             int index = lbx_Recipe.SelectedIndex;
             bool isSelect = index >= 0;
-            GoEdit(isSelect);
+            
             _RecipeSelected(isSelect);
         }
 
@@ -278,6 +279,12 @@ namespace SW25.GUI.RecipeUI
                 string dst = $"{Paths.RECIPE}{Group}\\{value2}.rcp";
 
                 File.Copy(src, dst);
+                string srcImg = $"{Paths.RECIPE}{Group}\\{Recipe}.png";
+                if (File.Exists(srcImg))
+                {
+                    string dstImg = $"{Paths.RECIPE}{Group}\\{value2}.png";
+                    File.Copy(srcImg, dstImg, true);
+                }
                 _RecipeListUpdate();
             }
         }

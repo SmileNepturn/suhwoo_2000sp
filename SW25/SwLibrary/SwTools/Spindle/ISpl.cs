@@ -41,7 +41,9 @@ namespace SwTools.Spindle
 
         bool SetClear();
 
-        Task<string> Run(int rpm);
+        Task<string> RunSync(int rpm);
+
+        string Run(int rpm);
 
         string IsReady();
 

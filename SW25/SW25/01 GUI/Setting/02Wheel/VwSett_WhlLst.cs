@@ -117,8 +117,8 @@ namespace SW25.GUI.WheelUI
                 }
                 else
                 {
-                    Data.Grind[0].Pad = new Files.Wheel();
-                    Data.Grind[0].Pad.New(value1);
+                    Files.Wheel whl = new Files.Wheel();
+                    whl.New(value1);
                     _ListUpdate();
                 }
             }
@@ -144,8 +144,8 @@ namespace SW25.GUI.WheelUI
 
             if (isOk)
             {
-                string src = $"{Paths.WHEEL}{WheelName}.pad";
-                string dst = $"{Paths.WHEEL}{value2}.pad";
+                string src = $"{Paths.WHEEL}{WheelName}.whl";
+                string dst = $"{Paths.WHEEL}{value2}.whl";
 
                 File.Copy(src, dst);
                 _ListUpdate();
@@ -180,6 +180,7 @@ namespace SW25.GUI.WheelUI
         {
             Data.Grind[0].Pad.Load(WheelName);
             LastConfig.Data.Wheel[0] = WheelName;
+            LastConfig.Save();
         }
     }
 }

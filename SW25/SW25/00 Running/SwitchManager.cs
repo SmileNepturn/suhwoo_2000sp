@@ -77,33 +77,33 @@ namespace SW25
             switch (Data.State)
             {
                 case EState.IDLE:
-                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP_ON,
+                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP,
                             Io.Get(EIo.X_MAIN_START_BUTTON));
-                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP_ON,
+                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP,
                             Io.Get(EIo.X_MAIN_STOP_BUTTON));
-                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP_ON,
+                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP,
                             Io.Get(EIo.X_MAIN_RESET_BUTTON));
                     break;
                 case EState.AUTO:
                 case EState.MANUAL:
-                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP_ON, true);
-                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP_ON, false);
-                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP_ON, false);
+                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP, true);
+                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP, false);
+                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP, false);
                     break;
                 case EState.INITIAL:
-                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP_ON, _blinkState);
-                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP_ON, false);
-                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP_ON, false);
+                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP, _blinkState);
+                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP, false);
+                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP, false);
                     break;
                 case EState.ERROR:
-                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP_ON, false);
-                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP_ON, false);
-                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP_ON, true);
+                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP, false);
+                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP, false);
+                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP, true);
                     break;
                 case EState.ToSTOP:
-                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP_ON, true);
-                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP_ON, _blinkState);
-                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP_ON, false);
+                    Io.Set(EIo.Y_MAIN_START_BUTTON_LAMP, true);
+                    Io.Set(EIo.Y_MAIN_STOP_BUTTON_LAMP, _blinkState);
+                    Io.Set(EIo.Y_MAIN_RESET_BUTTON_LAMP, false);
                     break;
             }
 

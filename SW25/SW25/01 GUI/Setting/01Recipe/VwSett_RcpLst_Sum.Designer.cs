@@ -419,7 +419,7 @@ namespace SW25.GUI.RecipeUI
             this.label28.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label28.Size = new System.Drawing.Size(200, 30);
             this.label28.TabIndex = 343;
-            this.label28.Text = "Start Table Position";
+            this.label28.Text = "1st Segment Offset";
             this.label28.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_LsrMeaRange

@@ -1,13 +1,6 @@
 ﻿using SW25.GUI.MasterUI;
 using SwComponent;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace SW25.GUI
@@ -54,7 +47,7 @@ namespace SW25.GUI
 
         public void Get()
         {
-
+            _view.Get();
         }
 
         public void Set()

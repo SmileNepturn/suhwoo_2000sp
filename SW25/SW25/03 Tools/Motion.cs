@@ -93,11 +93,11 @@ namespace SW25
             }
 
             //{
-            //    (int)EAx.GRIND_X,
+            //    (int)EAx.STAGE1_Y,
             //    (int)EAx.GRIND_Y,
-            //    (int)EAx.GRIND_Z,
-            //    (int)EAx.GRIND_PZ,
-            //    (int)EAx.GRIND_DZ
+            //    (int)EAx.STAGE1_Z,
+            //    (int)EAx.STAGE1_PZ,
+            //    (int)EAx.STAGE1_DZ
             //};
 
             if (Data.IsVirtual)
@@ -135,15 +135,15 @@ namespace SW25
 
             switch (axis)
             {
-                //case EAx.GRIND_X:
+                //case EAx.STAGE1_Y:
                 //    {
-                //        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                //        if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
                 //            return "ERROR:The probe Z-axis is not in the wait position.";
                 //        break;
                 //    }
                 //case EAx.GRIND_Y:
                 //    {
-                //        if (!GetAxis(EAx.GRIND_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                //        if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
                 //            return "ERROR:The probe Z-axis is not in the wait position.";
                 //        break;
                 //    }
@@ -179,7 +179,7 @@ namespace SW25
                     break;
 
                 case EAx.STAGE1_Y:           // Stage 1 Y축 (Table) 
-                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosBase.Grinds[0].PrbZ_Wait))
                     {
                         return "ERROR:The probe Z-axis is not in the wait position.";
                     }
@@ -189,7 +189,7 @@ namespace SW25
                     break;
 
                 case EAx.STAGE1_PX:          // Stage 1 Probe X축
-                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosSystem.Grinds[0].PrbZ_Wait))
+                    if (!GetAxis(EAx.STAGE1_PZ).IsStop(PosBase.Grinds[0].PrbZ_Wait))
                     {
                         return "ERROR:The probe Z-axis is not in the wait position.";
                     }

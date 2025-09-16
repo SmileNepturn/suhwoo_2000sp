@@ -1,4 +1,5 @@
 ﻿using SwComponent;
+using SwComponent.PAD;
 using SwUtil;
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,16 @@ namespace SW25.GUI.RecipeUI
 {
     public partial class VwSett_RcpEdt_Gen : UserControl, IViewControl
     {
+        private ExNumberPadHelper _padHelper;
         public VwSett_RcpEdt_Gen()
         {
             InitializeComponent();
+
+            if (Globals.PAD_OPTION == 1)
+            {
+                _padHelper = new ExNumberPadHelper(this);
+                _padHelper.AttachAllExTextBoxes();
+            }
         }
 
         public void Open()
@@ -41,14 +49,14 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            Data.TempRecipe.Width = SwMath.ToDouble(txt_Width.Text);
-            Data.TempRecipe.Height = SwMath.ToDouble(txt_Heigth.Text);
+            Data.EditRecipe.Width = SwMath.ToDouble(txt_Width.Text);
+            Data.EditRecipe.Height = SwMath.ToDouble(txt_Heigth.Text);
         }
 
         public void Set()
         {
-            txt_Width.Text = Data.TempRecipe.Width.ToString();
-            txt_Heigth.Text = Data.TempRecipe.Height.ToString();
+            txt_Width.Text = Data.EditRecipe.Width.ToString();
+            txt_Heigth.Text = Data.EditRecipe.Height.ToString();
         }
     }
 }

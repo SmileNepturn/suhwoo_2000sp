@@ -96,6 +96,7 @@ namespace SW25.GUI.ToolUI
             if (pnl_Jog.Enabled != Data.IsEnable) pnl_Jog.Enabled = Data.IsEnable;
             if (pnl_Move.Enabled != Data.IsEnable) pnl_Move.Enabled = Data.IsEnable;
             if (pnl_Repeat.Enabled != isEnable) pnl_Repeat.Enabled = isEnable;
+            if (pnl_RelativeM.Enabled != isEnable) pnl_RelativeM.Enabled = isEnable; 
 
             var axis = Motion.Manager.GetAxis(_axis);
             lbl_Servo.BackColor = Globals.COLOR_GL[axis.GetServo()];

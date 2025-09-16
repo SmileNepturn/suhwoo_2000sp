@@ -93,8 +93,8 @@ namespace SW25.GUI
             // pnl_Menu
             // 
             this.pnl_Menu.BackColor = System.Drawing.Color.Bisque;
-            this.pnl_Menu.Controls.Add(this.rdb_Grd);
             this.pnl_Menu.Controls.Add(this.rdb_Drs);
+            this.pnl_Menu.Controls.Add(this.rdb_Grd);
             this.pnl_Menu.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.pnl_Menu.Location = new System.Drawing.Point(0, 60);
             this.pnl_Menu.Name = "pnl_Menu";
@@ -113,7 +113,7 @@ namespace SW25.GUI
             this.rdb_Grd.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Grd.ForeColor = System.Drawing.Color.Black;
             this.rdb_Grd.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Grd.Location = new System.Drawing.Point(20, 20);
+            this.rdb_Grd.Location = new System.Drawing.Point(20, 125);
             this.rdb_Grd.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.rdb_Grd.Name = "rdb_Grd";
             this.rdb_Grd.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -137,7 +137,7 @@ namespace SW25.GUI
             this.rdb_Drs.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Drs.ForeColor = System.Drawing.Color.Black;
             this.rdb_Drs.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Drs.Location = new System.Drawing.Point(20, 125);
+            this.rdb_Drs.Location = new System.Drawing.Point(20, 20);
             this.rdb_Drs.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.rdb_Drs.Name = "rdb_Drs";
             this.rdb_Drs.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);

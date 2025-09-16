@@ -11,7 +11,6 @@ namespace SW25.MessageUI
         public VwMsgDialog(string text)
         {
             InitializeComponent();
-
             lbl_Note.Text = text;
         }
 

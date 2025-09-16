@@ -42,6 +42,10 @@ namespace SW25.Sequence
         protected FuncPointer _work = null;
 
         protected FuncPointer _workPre = null;
+        /// <summary>
+        /// 그라인딩/드레싱/테이블그라인딩 등 복합 동작인경우 동작 끝내고 다시 되돌아 갈곳을 저장하는 변수
+        /// </summary>
+        protected FuncPointer _workReturn = null;
 
         protected ESequence _seq;
 
@@ -66,6 +70,8 @@ namespace SW25.Sequence
         /// </summary>
         protected EErr _err = EErr.NONE;
 
+        protected string _errTxt = "";
+
         /// <summary>
         /// 스탭간 타임아웃 체크용
         /// </summary>
@@ -83,8 +89,14 @@ namespace SW25.Sequence
         /// 축별로 이동 포지션 맵
         /// </summary>
         protected Dictionary<EAx, double> _pos;
-
+        /// <summary>
+        /// 해당 시퀀스에서 사용하는 축
+        /// </summary>
         protected Dictionary<EAx, IAxis> _axes;
+        /// <summary>
+        /// 축 도달 판단시 로그 1회만 남기기 위한 플레그
+        /// </summary>
+        protected Dictionary<EAx, bool> _axisReached = new Dictionary<EAx, bool>();
 
         protected IIoManager _io;
 
@@ -181,7 +193,7 @@ namespace SW25.Sequence
         {
             _Set_InitCycle();
 
-            _Check();
+            _ContinuousCheck();
 
             switch (State)
             {
@@ -226,7 +238,10 @@ namespace SW25.Sequence
             }
         }
 
-        protected abstract void _Check();
+        /// <summary>
+        /// 상시 체크. 시퀀스에서 계속 체크하며 해당 파트의 특정에러를 감지함
+        /// </summary>
+        protected abstract void _ContinuousCheck();
 
         protected abstract void _Error(EAx axis, string txt);
 
@@ -433,14 +448,14 @@ namespace SW25.Sequence
             }
             else
             {
-                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _timerAxes[axis].Restart(TIMEOUT_MOVE * 10);
                 _Log($"{axis} axis move position.  Position:{pos}mm  Velocity:{vel}mm/s");
             }
         }
 
         protected void _MoveFI(EAx axis, double step)
         {
-            _pos[axis] = SwMath.Add(_axes[axis].GetEnc(), step);
+            _pos[axis] = SwMath.Add(_axes[axis].GetCmd(), step, 6);
 
             string txt = _axes[axis].MoveRelF(step);
             if (txt != Define.SUCCESS)
@@ -456,7 +471,7 @@ namespace SW25.Sequence
 
         protected void _MoveSI(EAx axis, double step)
         {
-            _pos[axis] = SwMath.Add(_axes[axis].GetEnc(), step);
+            _pos[axis] = SwMath.Add(_axes[axis].GetCmd(), step, 6);
 
             string txt = _axes[axis].MoveRelS(step);
             if (txt != Define.SUCCESS)
@@ -508,15 +523,22 @@ namespace SW25.Sequence
             if (_timerAxes[axis].Check())
             {
                 _Error(axis, "ERROR : Move timeout.");
+                _axisReached[axis] = false; // 실패 시 초기화
                 return false;
             }
 
             if (_axes[axis].IsStop(pos))
             {
-                _Log($"{axis} axis move complete.  Encoder:{_axes[axis].GetEnc()}mm");
+                if (!_axisReached.ContainsKey(axis) || !_axisReached[axis])
+                {
+                    _Log($"{axis} axis move complete.  Encoder:{_axes[axis].GetEnc()}mm");
+                    _axisReached[axis] = true;
+                }
                 return true;
             }
 
+            // 아직 도달 전이면 false
+            _axisReached[axis] = false;
             return false;
         }
 

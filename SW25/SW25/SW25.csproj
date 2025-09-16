@@ -117,22 +117,28 @@
     <Compile Include="00 Running\EtcManager.cs" />
     <Compile Include="00 Running\SwitchManager.cs" />
     <Compile Include="00 Running\LampManager.cs" />
-    <Compile Include="01 GUI\Message\VwMsgWait_Laser.cs">
+    <Compile Include="01 GUI\Message\VwMsgDrs.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait_Laser.Designer.cs">
+    <Compile Include="01 GUI\Message\VwMsgDrs.Designer.cs">
+      <DependentUpon>VwMsgDrs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Laser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Laser.Designer.cs">
       <DependentUpon>VwMsgWait_Laser.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait_Probe.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Probe.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait_Probe.Designer.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Probe.Designer.cs">
       <DependentUpon>VwMsgWait_Probe.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait_Main.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Main.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait_Main.Designer.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait_Main.Designer.cs">
       <DependentUpon>VwMsgWait_Main.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\00Master\VwSett_Mst1.cs">
@@ -141,6 +147,13 @@
     <Compile Include="01 GUI\Setting\00Master\VwSett_Mst1.Designer.cs">
       <DependentUpon>VwSett_Mst1.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\Setting\10Maintenance\VwSett_Mitn.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\Setting\10Maintenance\VwSett_Mitn.Designer.cs">
+      <DependentUpon>VwSett_Mitn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="03 Tools\IoUnitManager.cs" />
     <Compile Include="04 Sequence\Handler\SeqInrail.cs" />
     <Compile Include="04 Sequence\Handler\SeqInrailH.cs" />
     <Compile Include="04 Sequence\Handler\SeqLElevatorH.cs" />
@@ -170,10 +183,10 @@
     <Compile Include="01 GUI\Message\VwMsgLogin.Designer.cs">
       <DependentUpon>VwMsgLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Message\VwMsgWait.Designer.cs">
+    <Compile Include="01 GUI\Message\Wait\VwMsgWait.Designer.cs">
       <DependentUpon>VwMsgWait.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Main\VwMain_GrdLsr.cs">
@@ -537,19 +550,22 @@
     <Compile Include="03 Tools\Motion.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">
+      <DependentUpon>VwMsgDrs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgError.resx">
       <DependentUpon>VwMsgError.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgGreen.resx">
       <DependentUpon>VwMsgGreen.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Laser.resx">
+    <EmbeddedResource Include="01 GUI\Message\Wait\VwMsgWait_Laser.resx">
       <DependentUpon>VwMsgWait_Laser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Probe.resx">
+    <EmbeddedResource Include="01 GUI\Message\Wait\VwMsgWait_Probe.resx">
       <DependentUpon>VwMsgWait_Probe.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Message\VwMsgWait_Main.resx">
+    <EmbeddedResource Include="01 GUI\Message\Wait\VwMsgWait_Main.resx">
       <DependentUpon>VwMsgWait_Main.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgWarm.resx">
@@ -558,7 +574,7 @@
     <EmbeddedResource Include="01 GUI\Message\VwMsgLogin.resx">
       <DependentUpon>VwMsgLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Message\VwMsgWait.resx">
+    <EmbeddedResource Include="01 GUI\Message\Wait\VwMsgWait.resx">
       <DependentUpon>VwMsgWait.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Main\VwMain_GrdLsr.resx">
@@ -575,6 +591,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\00Master\VwSett_Mst1.resx">
       <DependentUpon>VwSett_Mst1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\Setting\10Maintenance\VwSett_Mitn.resx">
+      <DependentUpon>VwSett_Mitn.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="06 Position\VwPosItem.resx">
       <DependentUpon>VwPosItem.cs</DependentUpon>
@@ -866,6 +885,7 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\123.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />
     <None Include="Resources\black_logo1.png" />

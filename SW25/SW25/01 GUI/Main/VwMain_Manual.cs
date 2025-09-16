@@ -29,6 +29,9 @@ namespace SW25.GUI
 
         private DataGrind _data;
 
+        private List<double> _whlListPre = new List<double>();
+        private List<double> _whlList = new List<double>();
+
         public VwMain_Manual()
         {
             InitializeComponent();
@@ -87,7 +90,8 @@ namespace SW25.GUI
             _TickSafty();
             _TickIo();
             _TickMotion();
-            _TickDrs();            
+            _TickDrs();
+            _TickWhl();
         }
 
         public void Get()
@@ -113,18 +117,22 @@ namespace SW25.GUI
 
         private void _TickIo()
         {
-            lbl_Pump1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_PUMP1_RUN)];
-            lbl_Pump2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_PUMP2_RUN)];
-            lbl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_CLEANER_FLOW)];
-            lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_GRINDING_WATER_FLOW)];
-            lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_SPINDLE_WATER_FLOW)];
-            lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_SPINDLE_COOLANT_FLOW)];
-            lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_DETECT)];
-            lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_LEFT_CLOSE)];
-            lbl_CoverR.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_RIGHT_CLOSE)];
-            lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_TCLEANER_UP)];
-            lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_TCLEANER_DOWN)];
-            lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_TCLEANER_FLOW)];
+            lbl_Pump1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP1_RUN)];
+            lbl_Pump2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP2_RUN)];
+            lbl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE1_WHEEL_CLEAN_WATER)];
+            lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
+            lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
+            lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
+
+            // lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_DETECT)];
+
+            lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_WATER_COVER_OPEN)];
+
+            // lbl_CoverR.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_RIGHT_CLOSE)];
+
+            lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
+            lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
+            lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
 
             _UpdateIoCheckBox(ckb_TcDown);
             _UpdateIoCheckBox(ckb_TcAKnife);
@@ -180,6 +188,37 @@ namespace SW25.GUI
             }
         }
 
+        private void _TickWhl()
+        {
+            if (_data.Pad == null || _data.Pad.Name == "") return;
+
+            lbl_WhlBf.Text = _data.Pad.TipThkPre.ToString();
+            lbl_WhlAf.Text = _data.Pad.TipThk.ToString();
+            lbl_WhlLoss.Text = _data.Pad.TipThkLoss.ToString();
+
+            _whlList = new List<double>(_data.Pad.TipThkList);
+
+            if (_whlList.Count > 0 && !_whlList.SequenceEqual(_whlListPre)) // min, max, ttv 값 구하기
+            {
+                _whlListPre = new List<double>(_whlList);
+                double max = _whlList[0];
+                double min = _whlList[0];
+
+                txt_WhlList.Clear();
+                for (int i = 0; i < _whlList.Count; i++)
+                {
+                    txt_WhlList.AppendText($"Index:{i + 1}  Thickness:{_whlList[i]:F3}mm\r\n");
+                    if (max < _whlList[i])
+                        max = _whlList[i];
+                    if (min > _whlList[i])
+                        min = _whlList[i];
+                }
+                txt_WhlList.AppendText($"Max:{max:F3}mm  Min:{min:F3}mm  TTV:{(max - min):F3}mm\r\n");
+            }
+            else if (_whlList.Count == 0)
+            { txt_WhlList.Clear(); }
+        }
+
         private void _UpdateIoCheckBox(CheckBox ckb)
         {
             EIoUnitID id = (EIoUnitID)ckb.Tag;
@@ -188,10 +227,18 @@ namespace SW25.GUI
                 ckb.Checked = newState;
         }
 
-        private void btn_Manual_Click(object sender, EventArgs e)
+        private async void btn_Manual_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             EManual manual = (EManual)btn.Tag;
+
+            if (manual == EManual.GRD_DRESSING)
+            {
+                int ret = await MessageManager.ShowDialogDrsAsync();
+                if (ret == 0) { return; }
+                else { Data.Grind[0].IsInitDrs = ret == 1; }
+            }
+
             SeqManager.Manual(ESequence.STAGE1, manual);
         }
 

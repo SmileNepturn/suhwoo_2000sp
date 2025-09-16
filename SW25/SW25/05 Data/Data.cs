@@ -52,11 +52,13 @@ namespace SW25
         public static string Group { get; private set; }
         public static string Recipe { get; private set; }
 
+        public static string EditGroup{ get; set; }
+        public static string EditRecipeName{ get; set; }
         /// <summary>
         /// 레시피 수정 화면에서 쓰이는 변수 
         /// 절대 시퀀스에서 사용하면 안됨
         /// </summary>
-        public static Recipe TempRecipe = new Recipe();
+        public static Recipe EditRecipe = new Recipe();
         /// <summary>
         /// 패드 수정 화면에서 쓰이는 변수 
         /// 절대 시퀀스에서 사용하면 안됨
@@ -64,15 +66,26 @@ namespace SW25
         public static Wheel TempPad = new Wheel();
 
         #endregion
-        public static DataGrind[] Grind = new DataGrind[Globals.GRIND_COUNT];
+        public static DataGrind[] Grind = new DataGrind[Globals.STAGE_COUNT];
 
-        public static Table[] Table = new Table[Globals.GRIND_COUNT];
+        public static Table[] Table = new Table[Globals.STAGE_COUNT];
 
         public static Master Mst = new Master();
 
         public static void Initialize()
         {
-            for (int i = 0; i < Globals.GRIND_COUNT; i++)
+
+            // 각 Sequence에 맞는 Manual 초기화
+            foreach (ESequence nSeq in Enum.GetValues(typeof(ESequence)))
+            {
+                if (!CurSequence.ContainsKey(nSeq))
+                {
+                    CurSequence.Add(nSeq, EManual.NONE);
+                }
+            }
+
+
+            for (int i = 0; i < Globals.STAGE_COUNT; i++)
             {
                 Grind[i] = new DataGrind();
                 Table[i] = new Table();
@@ -87,14 +100,17 @@ namespace SW25
 
                 if (LastConfig.Data.Wheel[i] == "" || LastConfig.Data.Wheel[i] == null)
                 {
-                    Grind[i].Wheel.New($"Temp_{i}");
+                    Grind[i].Pad.New($"Temp_{i}");
                     LastConfig.Data.Wheel[i] = $"Temp_{i}";
                     LastConfig.Save();
                 }
                 else
                 {
-                    Grind[i].Wheel.Load(LastConfig.Data.Wheel[i]);
+                    //Grind[i].Wheel.Load(LastConfig.Data.Wheel[i]);
+                    Grind[i].Pad.Load(LastConfig.Data.Wheel[i]);
                 }
+
+                Table[i].Load();
             }
 
             Mst.Load();

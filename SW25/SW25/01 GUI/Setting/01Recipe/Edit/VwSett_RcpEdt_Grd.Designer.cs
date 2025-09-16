@@ -60,18 +60,36 @@ namespace SW25.GUI.RecipeUI
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.txt_AirTbl = new SwComponent.ExTextBox();
+            this.label42 = new System.Windows.Forms.Label();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label44 = new System.Windows.Forms.Label();
+            this.txt_AirSpl = new SwComponent.ExTextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label34 = new System.Windows.Forms.Label();
+            this.label40 = new System.Windows.Forms.Label();
             this.label46 = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
+            this.txt_AirCurr = new SwComponent.ExTextBox();
             this.label32 = new System.Windows.Forms.Label();
+            this.txt_AirDepth = new SwComponent.ExTextBox();
+            this.txt_AirCycle = new SwComponent.ExTextBox();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.txt_Loop = new SwComponent.ExTextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txt_Spark = new SwComponent.ExTextBox();
             this.label39 = new System.Windows.Forms.Label();
             this.label41 = new System.Windows.Forms.Label();
+            this.txt_Depth = new SwComponent.ExTextBox();
             this.label36 = new System.Windows.Forms.Label();
             this.label37 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
+            this.txt_Tbl = new SwComponent.ExTextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
+            this.txt_Spl = new SwComponent.ExTextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
             this.label30 = new System.Windows.Forms.Label();
@@ -80,16 +98,6 @@ namespace SW25.GUI.RecipeUI
             this.label51 = new System.Windows.Forms.Label();
             this.label52 = new System.Windows.Forms.Label();
             this.label53 = new System.Windows.Forms.Label();
-            this.txt_Spark = new SwComponent.ExTextBox();
-            this.txt_Depth = new SwComponent.ExTextBox();
-            this.txt_Tbl = new SwComponent.ExTextBox();
-            this.txt_Spl = new SwComponent.ExTextBox();
-            this.txt_AirCurr = new SwComponent.ExTextBox();
-            this.txt_AirDepth = new SwComponent.ExTextBox();
-            this.txt_AirCycle = new SwComponent.ExTextBox();
-            this.txt_Loop = new SwComponent.ExTextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.panel5.SuspendLayout();
             this.panel9.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -175,7 +183,7 @@ namespace SW25.GUI.RecipeUI
             this.label27.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label27.ForeColor = System.Drawing.Color.DimGray;
             this.label27.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label27.Location = new System.Drawing.Point(365, 180);
+            this.label27.Location = new System.Drawing.Point(365, 320);
             this.label27.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(50, 30);
@@ -189,7 +197,7 @@ namespace SW25.GUI.RecipeUI
             this.label31.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label31.ForeColor = System.Drawing.Color.Black;
             this.label31.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label31.Location = new System.Drawing.Point(10, 180);
+            this.label31.Location = new System.Drawing.Point(10, 320);
             this.label31.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label31.Name = "label31";
             this.label31.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -501,6 +509,14 @@ namespace SW25.GUI.RecipeUI
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.Controls.Add(this.txt_AirTbl);
+            this.panel3.Controls.Add(this.label42);
+            this.panel3.Controls.Add(this.label43);
+            this.panel3.Controls.Add(this.label44);
+            this.panel3.Controls.Add(this.txt_AirSpl);
+            this.panel3.Controls.Add(this.label5);
+            this.panel3.Controls.Add(this.label34);
+            this.panel3.Controls.Add(this.label40);
             this.panel3.Controls.Add(this.label46);
             this.panel3.Controls.Add(this.label33);
             this.panel3.Controls.Add(this.label14);
@@ -517,8 +533,129 @@ namespace SW25.GUI.RecipeUI
             this.panel3.Location = new System.Drawing.Point(0, 0);
             this.panel3.Margin = new System.Windows.Forms.Padding(0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(445, 480);
+            this.panel3.Size = new System.Drawing.Size(445, 560);
             this.panel3.TabIndex = 328;
+            // 
+            // txt_AirTbl
+            // 
+            this.txt_AirTbl.ExMax = 9999D;
+            this.txt_AirTbl.ExMin = 0D;
+            this.txt_AirTbl.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_AirTbl.ExWaterMark = "0";
+            this.txt_AirTbl.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_AirTbl.ForeColor = System.Drawing.Color.Black;
+            this.txt_AirTbl.IsPadEditing = false;
+            this.txt_AirTbl.IsWaterMarkSuppressed = false;
+            this.txt_AirTbl.Location = new System.Drawing.Point(215, 250);
+            this.txt_AirTbl.Name = "txt_AirTbl";
+            this.txt_AirTbl.Size = new System.Drawing.Size(150, 30);
+            this.txt_AirTbl.TabIndex = 327;
+            this.txt_AirTbl.Text = "0";
+            this.txt_AirTbl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label42
+            // 
+            this.label42.BackColor = System.Drawing.Color.Transparent;
+            this.label42.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label42.ForeColor = System.Drawing.Color.DimGray;
+            this.label42.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label42.Location = new System.Drawing.Point(10, 280);
+            this.label42.Margin = new System.Windows.Forms.Padding(0);
+            this.label42.Name = "label42";
+            this.label42.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label42.Size = new System.Drawing.Size(420, 30);
+            this.label42.TabIndex = 329;
+            this.label42.Text = "Table speed on grinding.\r\nMax : 150mm/s";
+            // 
+            // label43
+            // 
+            this.label43.BackColor = System.Drawing.Color.Transparent;
+            this.label43.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label43.ForeColor = System.Drawing.Color.DimGray;
+            this.label43.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label43.Location = new System.Drawing.Point(365, 250);
+            this.label43.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(50, 30);
+            this.label43.TabIndex = 328;
+            this.label43.Text = "mm/s";
+            this.label43.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label44
+            // 
+            this.label44.BackColor = System.Drawing.Color.Transparent;
+            this.label44.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label44.ForeColor = System.Drawing.Color.Black;
+            this.label44.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label44.Location = new System.Drawing.Point(10, 250);
+            this.label44.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label44.Name = "label44";
+            this.label44.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label44.Size = new System.Drawing.Size(200, 30);
+            this.label44.TabIndex = 326;
+            this.label44.Text = "Table Speed";
+            this.label44.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_AirSpl
+            // 
+            this.txt_AirSpl.ExMax = 3000D;
+            this.txt_AirSpl.ExMin = 0D;
+            this.txt_AirSpl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_AirSpl.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_AirSpl.ExWaterMark = "0";
+            this.txt_AirSpl.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_AirSpl.ForeColor = System.Drawing.Color.Black;
+            this.txt_AirSpl.IsPadEditing = false;
+            this.txt_AirSpl.IsWaterMarkSuppressed = false;
+            this.txt_AirSpl.Location = new System.Drawing.Point(215, 180);
+            this.txt_AirSpl.Name = "txt_AirSpl";
+            this.txt_AirSpl.Size = new System.Drawing.Size(150, 30);
+            this.txt_AirSpl.TabIndex = 323;
+            this.txt_AirSpl.Text = "0";
+            this.txt_AirSpl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.DimGray;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(10, 210);
+            this.label5.Margin = new System.Windows.Forms.Padding(0);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label5.Size = new System.Drawing.Size(420, 30);
+            this.label5.TabIndex = 325;
+            this.label5.Text = "Spindle speed on grinding.\r\nMax : 3000rpm";
+            // 
+            // label34
+            // 
+            this.label34.BackColor = System.Drawing.Color.Transparent;
+            this.label34.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label34.ForeColor = System.Drawing.Color.DimGray;
+            this.label34.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label34.Location = new System.Drawing.Point(365, 180);
+            this.label34.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label34.Name = "label34";
+            this.label34.Size = new System.Drawing.Size(50, 30);
+            this.label34.TabIndex = 324;
+            this.label34.Text = "rpm";
+            this.label34.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label40
+            // 
+            this.label40.BackColor = System.Drawing.Color.Transparent;
+            this.label40.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label40.ForeColor = System.Drawing.Color.Black;
+            this.label40.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label40.Location = new System.Drawing.Point(10, 180);
+            this.label40.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label40.Name = "label40";
+            this.label40.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label40.Size = new System.Drawing.Size(200, 30);
+            this.label40.TabIndex = 322;
+            this.label40.Text = "Spindle Speed";
+            this.label40.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label46
             // 
@@ -526,7 +663,7 @@ namespace SW25.GUI.RecipeUI
             this.label46.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label46.ForeColor = System.Drawing.Color.DimGray;
             this.label46.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label46.Location = new System.Drawing.Point(10, 210);
+            this.label46.Location = new System.Drawing.Point(10, 350);
             this.label46.Margin = new System.Windows.Forms.Padding(0);
             this.label46.Name = "label46";
             this.label46.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -548,6 +685,23 @@ namespace SW25.GUI.RecipeUI
             this.label33.TabIndex = 320;
             this.label33.Text = "The total spindle axis descent amount during air-cut operation.";
             // 
+            // txt_AirCurr
+            // 
+            this.txt_AirCurr.ExMax = 9999D;
+            this.txt_AirCurr.ExMin = 0D;
+            this.txt_AirCurr.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_AirCurr.ExWaterMark = "0";
+            this.txt_AirCurr.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_AirCurr.ForeColor = System.Drawing.Color.Black;
+            this.txt_AirCurr.IsPadEditing = false;
+            this.txt_AirCurr.IsWaterMarkSuppressed = false;
+            this.txt_AirCurr.Location = new System.Drawing.Point(215, 320);
+            this.txt_AirCurr.Name = "txt_AirCurr";
+            this.txt_AirCurr.Size = new System.Drawing.Size(150, 30);
+            this.txt_AirCurr.TabIndex = 311;
+            this.txt_AirCurr.Text = "0";
+            this.txt_AirCurr.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label32
             // 
             this.label32.BackColor = System.Drawing.Color.DimGray;
@@ -563,6 +717,40 @@ namespace SW25.GUI.RecipeUI
             this.label32.TabIndex = 319;
             this.label32.Text = "START HEIGHT DETECTION";
             this.label32.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txt_AirDepth
+            // 
+            this.txt_AirDepth.ExMax = 9999D;
+            this.txt_AirDepth.ExMin = 0D;
+            this.txt_AirDepth.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_AirDepth.ExWaterMark = "0";
+            this.txt_AirDepth.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_AirDepth.ForeColor = System.Drawing.Color.Black;
+            this.txt_AirDepth.IsPadEditing = false;
+            this.txt_AirDepth.IsWaterMarkSuppressed = false;
+            this.txt_AirDepth.Location = new System.Drawing.Point(215, 110);
+            this.txt_AirDepth.Name = "txt_AirDepth";
+            this.txt_AirDepth.Size = new System.Drawing.Size(150, 30);
+            this.txt_AirDepth.TabIndex = 311;
+            this.txt_AirDepth.Text = "0";
+            this.txt_AirDepth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_AirCycle
+            // 
+            this.txt_AirCycle.ExMax = 9999D;
+            this.txt_AirCycle.ExMin = 0D;
+            this.txt_AirCycle.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_AirCycle.ExWaterMark = "0";
+            this.txt_AirCycle.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_AirCycle.ForeColor = System.Drawing.Color.Black;
+            this.txt_AirCycle.IsPadEditing = false;
+            this.txt_AirCycle.IsWaterMarkSuppressed = false;
+            this.txt_AirCycle.Location = new System.Drawing.Point(215, 40);
+            this.txt_AirCycle.Name = "txt_AirCycle";
+            this.txt_AirCycle.Size = new System.Drawing.Size(150, 30);
+            this.txt_AirCycle.TabIndex = 311;
+            this.txt_AirCycle.Text = "0";
+            this.txt_AirCycle.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // panel6
             // 
@@ -598,6 +786,74 @@ namespace SW25.GUI.RecipeUI
             this.panel6.Size = new System.Drawing.Size(445, 560);
             this.panel6.TabIndex = 329;
             // 
+            // txt_Loop
+            // 
+            this.txt_Loop.ExMax = 9999D;
+            this.txt_Loop.ExMin = 1D;
+            this.txt_Loop.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Loop.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Loop.ExWaterMark = "1";
+            this.txt_Loop.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Loop.ForeColor = System.Drawing.Color.Black;
+            this.txt_Loop.IsPadEditing = false;
+            this.txt_Loop.IsWaterMarkSuppressed = false;
+            this.txt_Loop.Location = new System.Drawing.Point(215, 475);
+            this.txt_Loop.Name = "txt_Loop";
+            this.txt_Loop.Size = new System.Drawing.Size(150, 30);
+            this.txt_Loop.TabIndex = 335;
+            this.txt_Loop.Text = "0";
+            this.txt_Loop.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txt_Loop.Visible = false;
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.DimGray;
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(10, 505);
+            this.label1.Margin = new System.Windows.Forms.Padding(0);
+            this.label1.Name = "label1";
+            this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label1.Size = new System.Drawing.Size(420, 45);
+            this.label1.TabIndex = 336;
+            this.label1.Text = "Number of repetitions for the entire grinding operation.\r\nMin : 1";
+            this.label1.Visible = false;
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label4.ForeColor = System.Drawing.Color.Black;
+            this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label4.Location = new System.Drawing.Point(10, 475);
+            this.label4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label4.Name = "label4";
+            this.label4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label4.Size = new System.Drawing.Size(200, 30);
+            this.label4.TabIndex = 334;
+            this.label4.Text = "Loop Count";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.label4.Visible = false;
+            // 
+            // txt_Spark
+            // 
+            this.txt_Spark.ExMax = 100D;
+            this.txt_Spark.ExMin = 0D;
+            this.txt_Spark.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spark.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Spark.ExWaterMark = "0";
+            this.txt_Spark.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Spark.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spark.IsPadEditing = false;
+            this.txt_Spark.IsWaterMarkSuppressed = false;
+            this.txt_Spark.Location = new System.Drawing.Point(215, 390);
+            this.txt_Spark.Name = "txt_Spark";
+            this.txt_Spark.Size = new System.Drawing.Size(150, 30);
+            this.txt_Spark.TabIndex = 331;
+            this.txt_Spark.Text = "0";
+            this.txt_Spark.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label39
             // 
             this.label39.BackColor = System.Drawing.Color.Transparent;
@@ -627,6 +883,24 @@ namespace SW25.GUI.RecipeUI
             this.label41.TabIndex = 330;
             this.label41.Text = "Spark Out Count";
             this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_Depth
+            // 
+            this.txt_Depth.ExMax = 150D;
+            this.txt_Depth.ExMin = 0D;
+            this.txt_Depth.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Depth.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Depth.ExWaterMark = "0";
+            this.txt_Depth.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Depth.ForeColor = System.Drawing.Color.Black;
+            this.txt_Depth.IsPadEditing = false;
+            this.txt_Depth.IsWaterMarkSuppressed = false;
+            this.txt_Depth.Location = new System.Drawing.Point(215, 320);
+            this.txt_Depth.Name = "txt_Depth";
+            this.txt_Depth.Size = new System.Drawing.Size(150, 30);
+            this.txt_Depth.TabIndex = 327;
+            this.txt_Depth.Text = "0";
+            this.txt_Depth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label36
             // 
@@ -671,6 +945,24 @@ namespace SW25.GUI.RecipeUI
             this.label38.Text = "Grinding Depth";
             this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // txt_Tbl
+            // 
+            this.txt_Tbl.ExMax = 150D;
+            this.txt_Tbl.ExMin = 0D;
+            this.txt_Tbl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl.ExWaterMark = "0";
+            this.txt_Tbl.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Tbl.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl.IsPadEditing = false;
+            this.txt_Tbl.IsWaterMarkSuppressed = false;
+            this.txt_Tbl.Location = new System.Drawing.Point(215, 250);
+            this.txt_Tbl.Name = "txt_Tbl";
+            this.txt_Tbl.Size = new System.Drawing.Size(150, 30);
+            this.txt_Tbl.TabIndex = 323;
+            this.txt_Tbl.Text = "0";
+            this.txt_Tbl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label11
             // 
             this.label11.BackColor = System.Drawing.Color.Transparent;
@@ -713,6 +1005,24 @@ namespace SW25.GUI.RecipeUI
             this.label35.TabIndex = 322;
             this.label35.Text = "Table Speed";
             this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_Spl
+            // 
+            this.txt_Spl.ExMax = 3000D;
+            this.txt_Spl.ExMin = 0D;
+            this.txt_Spl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Spl.ExWaterMark = "0";
+            this.txt_Spl.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Spl.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl.IsPadEditing = false;
+            this.txt_Spl.IsWaterMarkSuppressed = false;
+            this.txt_Spl.Location = new System.Drawing.Point(215, 180);
+            this.txt_Spl.Name = "txt_Spl";
+            this.txt_Spl.Size = new System.Drawing.Size(150, 30);
+            this.txt_Spl.TabIndex = 311;
+            this.txt_Spl.Text = "0";
+            this.txt_Spl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label16
             // 
@@ -831,171 +1141,6 @@ namespace SW25.GUI.RecipeUI
             this.label53.Text = "Direction";
             this.label53.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // txt_Spark
-            // 
-            this.txt_Spark.ExMax = 100D;
-            this.txt_Spark.ExMin = 0D;
-            this.txt_Spark.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spark.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Spark.ExWaterMark = "0";
-            this.txt_Spark.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Spark.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spark.IsWaterMarkSuppressed = false;
-            this.txt_Spark.Location = new System.Drawing.Point(215, 390);
-            this.txt_Spark.Name = "txt_Spark";
-            this.txt_Spark.Size = new System.Drawing.Size(150, 30);
-            this.txt_Spark.TabIndex = 331;
-            this.txt_Spark.Text = "0";
-            this.txt_Spark.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_Depth
-            // 
-            this.txt_Depth.ExMax = 150D;
-            this.txt_Depth.ExMin = 0D;
-            this.txt_Depth.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Depth.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Depth.ExWaterMark = "0";
-            this.txt_Depth.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Depth.ForeColor = System.Drawing.Color.Black;
-            this.txt_Depth.IsWaterMarkSuppressed = false;
-            this.txt_Depth.Location = new System.Drawing.Point(215, 320);
-            this.txt_Depth.Name = "txt_Depth";
-            this.txt_Depth.Size = new System.Drawing.Size(150, 30);
-            this.txt_Depth.TabIndex = 327;
-            this.txt_Depth.Text = "0";
-            this.txt_Depth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_Tbl
-            // 
-            this.txt_Tbl.ExMax = 150D;
-            this.txt_Tbl.ExMin = 0D;
-            this.txt_Tbl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl.ExWaterMark = "0";
-            this.txt_Tbl.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Tbl.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl.IsWaterMarkSuppressed = false;
-            this.txt_Tbl.Location = new System.Drawing.Point(215, 250);
-            this.txt_Tbl.Name = "txt_Tbl";
-            this.txt_Tbl.Size = new System.Drawing.Size(150, 30);
-            this.txt_Tbl.TabIndex = 323;
-            this.txt_Tbl.Text = "0";
-            this.txt_Tbl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_Spl
-            // 
-            this.txt_Spl.ExMax = 3000D;
-            this.txt_Spl.ExMin = 0D;
-            this.txt_Spl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Spl.ExWaterMark = "0";
-            this.txt_Spl.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Spl.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl.IsWaterMarkSuppressed = false;
-            this.txt_Spl.Location = new System.Drawing.Point(215, 180);
-            this.txt_Spl.Name = "txt_Spl";
-            this.txt_Spl.Size = new System.Drawing.Size(150, 30);
-            this.txt_Spl.TabIndex = 311;
-            this.txt_Spl.Text = "0";
-            this.txt_Spl.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_AirCurr
-            // 
-            this.txt_AirCurr.ExMax = 60D;
-            this.txt_AirCurr.ExMin = 0D;
-            this.txt_AirCurr.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_AirCurr.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_AirCurr.ExWaterMark = "0";
-            this.txt_AirCurr.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_AirCurr.ForeColor = System.Drawing.Color.Black;
-            this.txt_AirCurr.IsWaterMarkSuppressed = false;
-            this.txt_AirCurr.Location = new System.Drawing.Point(215, 180);
-            this.txt_AirCurr.Name = "txt_AirCurr";
-            this.txt_AirCurr.Size = new System.Drawing.Size(150, 30);
-            this.txt_AirCurr.TabIndex = 311;
-            this.txt_AirCurr.Text = "0";
-            this.txt_AirCurr.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_AirDepth
-            // 
-            this.txt_AirDepth.ExMax = 60D;
-            this.txt_AirDepth.ExMin = 0D;
-            this.txt_AirDepth.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_AirDepth.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_AirDepth.ExWaterMark = "0";
-            this.txt_AirDepth.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_AirDepth.ForeColor = System.Drawing.Color.Black;
-            this.txt_AirDepth.IsWaterMarkSuppressed = false;
-            this.txt_AirDepth.Location = new System.Drawing.Point(215, 110);
-            this.txt_AirDepth.Name = "txt_AirDepth";
-            this.txt_AirDepth.Size = new System.Drawing.Size(150, 30);
-            this.txt_AirDepth.TabIndex = 311;
-            this.txt_AirDepth.Text = "0";
-            this.txt_AirDepth.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_AirCycle
-            // 
-            this.txt_AirCycle.ExMax = 60D;
-            this.txt_AirCycle.ExMin = 0D;
-            this.txt_AirCycle.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_AirCycle.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_AirCycle.ExWaterMark = "0";
-            this.txt_AirCycle.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_AirCycle.ForeColor = System.Drawing.Color.Black;
-            this.txt_AirCycle.IsWaterMarkSuppressed = false;
-            this.txt_AirCycle.Location = new System.Drawing.Point(215, 40);
-            this.txt_AirCycle.Name = "txt_AirCycle";
-            this.txt_AirCycle.Size = new System.Drawing.Size(150, 30);
-            this.txt_AirCycle.TabIndex = 311;
-            this.txt_AirCycle.Text = "0";
-            this.txt_AirCycle.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_Loop
-            // 
-            this.txt_Loop.ExMax = 9999D;
-            this.txt_Loop.ExMin = 1D;
-            this.txt_Loop.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Loop.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Loop.ExWaterMark = "1";
-            this.txt_Loop.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Loop.ForeColor = System.Drawing.Color.Black;
-            this.txt_Loop.IsWaterMarkSuppressed = false;
-            this.txt_Loop.Location = new System.Drawing.Point(215, 475);
-            this.txt_Loop.Name = "txt_Loop";
-            this.txt_Loop.Size = new System.Drawing.Size(150, 30);
-            this.txt_Loop.TabIndex = 335;
-            this.txt_Loop.Text = "0";
-            this.txt_Loop.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.DimGray;
-            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(10, 505);
-            this.label1.Margin = new System.Windows.Forms.Padding(0);
-            this.label1.Name = "label1";
-            this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label1.Size = new System.Drawing.Size(420, 45);
-            this.label1.TabIndex = 336;
-            this.label1.Text = "Number of repetitions for the entire grinding operation.\r\nMin : 1";
-            // 
-            // label4
-            // 
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(10, 475);
-            this.label4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label4.Name = "label4";
-            this.label4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label4.Size = new System.Drawing.Size(200, 30);
-            this.label4.TabIndex = 334;
-            this.label4.Text = "Loop Count";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // VwSett_RcpEdt_Grd
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1083,5 +1228,13 @@ namespace SW25.GUI.RecipeUI
         private SwComponent.ExTextBox txt_Loop;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label4;
+        private SwComponent.ExTextBox txt_AirSpl;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label34;
+        private System.Windows.Forms.Label label40;
+        private SwComponent.ExTextBox txt_AirTbl;
+        private System.Windows.Forms.Label label42;
+        private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.Label label44;
     }
 }

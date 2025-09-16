@@ -31,36 +31,36 @@ namespace SW25.MessageUI
         {
             this.lbl_Title = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lbl_Text = new System.Windows.Forms.Label();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.btn_Stop = new System.Windows.Forms.Button();
             this.btn_Warm = new System.Windows.Forms.Button();
-            this.lbl_Rem = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.lbl_Elp = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.btn_Save = new System.Windows.Forms.Button();
-            this.btn_Ok = new System.Windows.Forms.Button();
-            this.pnl_Standby = new System.Windows.Forms.Panel();
-            this.label8 = new System.Windows.Forms.Label();
-            this.txt_Vel = new SwComponent.ExTextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label7 = new System.Windows.Forms.Label();
-            this.txt_Time = new SwComponent.ExTextBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.lbl_Rem = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label11 = new System.Windows.Forms.Label();
             this.txt_Inter = new SwComponent.ExTextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.btn_Stop = new System.Windows.Forms.Button();
-            this.lbl_Text = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label7 = new System.Windows.Forms.Label();
+            this.txt_Time = new SwComponent.ExTextBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.pnl_Standby = new System.Windows.Forms.Panel();
+            this.label8 = new System.Windows.Forms.Label();
+            this.txt_Vel = new SwComponent.ExTextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.btn_Save = new System.Windows.Forms.Button();
+            this.btn_Ok = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
-            this.pnl_Standby.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.panel3.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.pnl_Standby.SuspendLayout();
             this.SuspendLayout();
             // 
             // lbl_Title
@@ -90,6 +90,55 @@ namespace SW25.MessageUI
             this.panel1.Size = new System.Drawing.Size(780, 570);
             this.panel1.TabIndex = 314;
             // 
+            // lbl_Text
+            // 
+            this.lbl_Text.BackColor = System.Drawing.Color.Lime;
+            this.lbl_Text.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Text.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Text.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Text.Location = new System.Drawing.Point(10, 525);
+            this.lbl_Text.Name = "lbl_Text";
+            this.lbl_Text.Size = new System.Drawing.Size(760, 30);
+            this.lbl_Text.TabIndex = 369;
+            this.lbl_Text.Text = "New Passward";
+            this.lbl_Text.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Text.Visible = false;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Controls.Add(this.btn_Stop);
+            this.panel4.Controls.Add(this.btn_Warm);
+            this.panel4.Controls.Add(this.lbl_Elp);
+            this.panel4.Controls.Add(this.label3);
+            this.panel4.Controls.Add(this.lbl_Rem);
+            this.panel4.Controls.Add(this.label6);
+            this.panel4.Location = new System.Drawing.Point(10, 340);
+            this.panel4.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(760, 170);
+            this.panel4.TabIndex = 368;
+            // 
+            // btn_Stop
+            // 
+            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop.FlatAppearance.BorderSize = 0;
+            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop.Location = new System.Drawing.Point(340, 30);
+            this.btn_Stop.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Stop.Name = "btn_Stop";
+            this.btn_Stop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Stop.Size = new System.Drawing.Size(190, 120);
+            this.btn_Stop.TabIndex = 362;
+            this.btn_Stop.Text = "STOP";
+            this.btn_Stop.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Stop.UseVisualStyleBackColor = false;
+            this.btn_Stop.Click += new System.EventHandler(this.btn_Stop_Click);
+            // 
             // btn_Warm
             // 
             this.btn_Warm.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
@@ -109,37 +158,6 @@ namespace SW25.MessageUI
             this.btn_Warm.UseVisualStyleBackColor = false;
             this.btn_Warm.Click += new System.EventHandler(this.btn_Warm_Click);
             // 
-            // lbl_Rem
-            // 
-            this.lbl_Rem.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_Rem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_Rem.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Rem.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Rem.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Rem.Location = new System.Drawing.Point(20, 120);
-            this.lbl_Rem.Name = "lbl_Rem";
-            this.lbl_Rem.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.lbl_Rem.Size = new System.Drawing.Size(120, 30);
-            this.lbl_Rem.TabIndex = 358;
-            this.lbl_Rem.Text = "00/00";
-            this.lbl_Rem.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_Rem.Visible = false;
-            // 
-            // label6
-            // 
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(10, 90);
-            this.label6.Name = "label6";
-            this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label6.Size = new System.Drawing.Size(190, 30);
-            this.label6.TabIndex = 357;
-            this.label6.Text = "Remaining Time [min]";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label6.Visible = false;
-            // 
             // lbl_Elp
             // 
             this.lbl_Elp.BackColor = System.Drawing.Color.LightGray;
@@ -154,7 +172,6 @@ namespace SW25.MessageUI
             this.lbl_Elp.TabIndex = 356;
             this.lbl_Elp.Text = "00/00";
             this.lbl_Elp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_Elp.Visible = false;
             // 
             // label3
             // 
@@ -169,41 +186,184 @@ namespace SW25.MessageUI
             this.label3.TabIndex = 355;
             this.label3.Text = "Elapsed Time [min]";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label3.Visible = false;
             // 
-            // btn_Save
+            // lbl_Rem
             // 
-            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
-            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btn_Save.FlatAppearance.BorderSize = 2;
-            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Save.ForeColor = System.Drawing.Color.White;
-            this.btn_Save.Location = new System.Drawing.Point(10, 670);
-            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(150, 90);
-            this.btn_Save.TabIndex = 352;
-            this.btn_Save.Text = "SAVE";
-            this.btn_Save.UseVisualStyleBackColor = false;
-            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
+            this.lbl_Rem.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Rem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_Rem.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Rem.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Rem.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Rem.Location = new System.Drawing.Point(20, 120);
+            this.lbl_Rem.Name = "lbl_Rem";
+            this.lbl_Rem.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.lbl_Rem.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Rem.TabIndex = 358;
+            this.lbl_Rem.Text = "00/00";
+            this.lbl_Rem.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btn_Ok
+            // label6
             // 
-            this.btn_Ok.BackColor = System.Drawing.Color.DimGray;
-            this.btn_Ok.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btn_Ok.FlatAppearance.BorderSize = 2;
-            this.btn_Ok.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Ok.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Ok.ForeColor = System.Drawing.Color.White;
-            this.btn_Ok.Location = new System.Drawing.Point(640, 670);
-            this.btn_Ok.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btn_Ok.Name = "btn_Ok";
-            this.btn_Ok.Size = new System.Drawing.Size(150, 90);
-            this.btn_Ok.TabIndex = 313;
-            this.btn_Ok.Text = "CLOSE";
-            this.btn_Ok.UseVisualStyleBackColor = false;
-            this.btn_Ok.Click += new System.EventHandler(this.btn_Close_Click);
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label6.Location = new System.Drawing.Point(10, 90);
+            this.label6.Name = "label6";
+            this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label6.Size = new System.Drawing.Size(190, 30);
+            this.label6.TabIndex = 357;
+            this.label6.Text = "Remaining Time [min]";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel3.Controls.Add(this.label11);
+            this.panel3.Controls.Add(this.txt_Inter);
+            this.panel3.Controls.Add(this.label12);
+            this.panel3.Controls.Add(this.label13);
+            this.panel3.Location = new System.Drawing.Point(10, 230);
+            this.panel3.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(760, 100);
+            this.panel3.TabIndex = 367;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label11.ForeColor = System.Drawing.Color.DimGray;
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(700, 60);
+            this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(50, 30);
+            this.label11.TabIndex = 353;
+            this.label11.Text = "min";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_Inter
+            // 
+            this.txt_Inter.ExMax = 60D;
+            this.txt_Inter.ExMin = 20D;
+            this.txt_Inter.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Inter.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Inter.ExWaterMark = "0";
+            this.txt_Inter.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_Inter.ForeColor = System.Drawing.Color.Black;
+            this.txt_Inter.IsPadEditing = false;
+            this.txt_Inter.IsWaterMarkSuppressed = false;
+            this.txt_Inter.Location = new System.Drawing.Point(550, 50);
+            this.txt_Inter.Name = "txt_Inter";
+            this.txt_Inter.Size = new System.Drawing.Size(150, 40);
+            this.txt_Inter.TabIndex = 313;
+            this.txt_Inter.Text = "0";
+            this.txt_Inter.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.DimGray;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(10, 40);
+            this.label12.Name = "label12";
+            this.label12.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label12.Size = new System.Drawing.Size(535, 52);
+            this.label12.TabIndex = 312;
+            this.label12.Text = "Warm-up is required after a specified time has passed since entering the Idle sta" +
+    "te.\r\nMin:20min  Max:60min";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label13
+            // 
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label13.ForeColor = System.Drawing.Color.Black;
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(10, 10);
+            this.label13.Name = "label13";
+            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label13.Size = new System.Drawing.Size(450, 30);
+            this.label13.TabIndex = 310;
+            this.label13.Text = "Warm-up Interval";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Controls.Add(this.txt_Time);
+            this.panel2.Controls.Add(this.label9);
+            this.panel2.Controls.Add(this.label10);
+            this.panel2.Location = new System.Drawing.Point(10, 120);
+            this.panel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(760, 100);
+            this.panel2.TabIndex = 366;
+            // 
+            // label7
+            // 
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label7.ForeColor = System.Drawing.Color.DimGray;
+            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label7.Location = new System.Drawing.Point(700, 60);
+            this.label7.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(50, 30);
+            this.label7.TabIndex = 353;
+            this.label7.Text = "min";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_Time
+            // 
+            this.txt_Time.ExMax = 60D;
+            this.txt_Time.ExMin = 20D;
+            this.txt_Time.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Time.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_Time.ExWaterMark = "0";
+            this.txt_Time.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_Time.ForeColor = System.Drawing.Color.Black;
+            this.txt_Time.IsPadEditing = false;
+            this.txt_Time.IsWaterMarkSuppressed = false;
+            this.txt_Time.Location = new System.Drawing.Point(550, 50);
+            this.txt_Time.Name = "txt_Time";
+            this.txt_Time.Size = new System.Drawing.Size(150, 40);
+            this.txt_Time.TabIndex = 313;
+            this.txt_Time.Text = "0";
+            this.txt_Time.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.DimGray;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(10, 40);
+            this.label9.Name = "label9";
+            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label9.Size = new System.Drawing.Size(535, 50);
+            this.label9.TabIndex = 312;
+            this.label9.Text = "Warm-up operation time.\r\nMin:20min  Max:60min";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label10.Location = new System.Drawing.Point(10, 10);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label10.Size = new System.Drawing.Size(450, 30);
+            this.label10.TabIndex = 310;
+            this.label10.Text = "Warm-up Time";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnl_Standby
             // 
@@ -242,6 +402,7 @@ namespace SW25.MessageUI
             this.txt_Vel.ExWaterMark = "0";
             this.txt_Vel.Font = new System.Drawing.Font("Arial", 21F);
             this.txt_Vel.ForeColor = System.Drawing.Color.Black;
+            this.txt_Vel.IsPadEditing = false;
             this.txt_Vel.IsWaterMarkSuppressed = false;
             this.txt_Vel.Location = new System.Drawing.Point(550, 50);
             this.txt_Vel.Name = "txt_Vel";
@@ -278,201 +439,39 @@ namespace SW25.MessageUI
             this.label5.Text = "Spindle Speed";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // panel2
+            // btn_Save
             // 
-            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.txt_Time);
-            this.panel2.Controls.Add(this.label9);
-            this.panel2.Controls.Add(this.label10);
-            this.panel2.Location = new System.Drawing.Point(10, 120);
-            this.panel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(760, 100);
-            this.panel2.TabIndex = 366;
+            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btn_Save.FlatAppearance.BorderSize = 2;
+            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Save.ForeColor = System.Drawing.Color.White;
+            this.btn_Save.Location = new System.Drawing.Point(10, 670);
+            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(150, 90);
+            this.btn_Save.TabIndex = 352;
+            this.btn_Save.Text = "SAVE";
+            this.btn_Save.UseVisualStyleBackColor = false;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
             // 
-            // label7
+            // btn_Ok
             // 
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label7.ForeColor = System.Drawing.Color.DimGray;
-            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(700, 60);
-            this.label7.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(50, 30);
-            this.label7.TabIndex = 353;
-            this.label7.Text = "min";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // txt_Time
-            // 
-            this.txt_Time.ExMax = 1000D;
-            this.txt_Time.ExMin = 100D;
-            this.txt_Time.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Time.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Time.ExWaterMark = "0";
-            this.txt_Time.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_Time.ForeColor = System.Drawing.Color.Black;
-            this.txt_Time.IsWaterMarkSuppressed = false;
-            this.txt_Time.Location = new System.Drawing.Point(550, 50);
-            this.txt_Time.Name = "txt_Time";
-            this.txt_Time.Size = new System.Drawing.Size(150, 40);
-            this.txt_Time.TabIndex = 313;
-            this.txt_Time.Text = "0";
-            this.txt_Time.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.DimGray;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(10, 40);
-            this.label9.Name = "label9";
-            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label9.Size = new System.Drawing.Size(535, 50);
-            this.label9.TabIndex = 312;
-            this.label9.Text = "Warm-up operation time.\r\nMin:20min  Max:60min";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label10
-            // 
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(10, 10);
-            this.label10.Name = "label10";
-            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label10.Size = new System.Drawing.Size(450, 30);
-            this.label10.TabIndex = 310;
-            this.label10.Text = "Warm-up Time";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Controls.Add(this.label11);
-            this.panel3.Controls.Add(this.txt_Inter);
-            this.panel3.Controls.Add(this.label12);
-            this.panel3.Controls.Add(this.label13);
-            this.panel3.Location = new System.Drawing.Point(10, 230);
-            this.panel3.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(760, 100);
-            this.panel3.TabIndex = 367;
-            // 
-            // label11
-            // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label11.ForeColor = System.Drawing.Color.DimGray;
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(700, 60);
-            this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(50, 30);
-            this.label11.TabIndex = 353;
-            this.label11.Text = "min";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // txt_Inter
-            // 
-            this.txt_Inter.ExMax = 1000D;
-            this.txt_Inter.ExMin = 100D;
-            this.txt_Inter.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Inter.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_Inter.ExWaterMark = "0";
-            this.txt_Inter.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_Inter.ForeColor = System.Drawing.Color.Black;
-            this.txt_Inter.IsWaterMarkSuppressed = false;
-            this.txt_Inter.Location = new System.Drawing.Point(550, 50);
-            this.txt_Inter.Name = "txt_Inter";
-            this.txt_Inter.Size = new System.Drawing.Size(150, 40);
-            this.txt_Inter.TabIndex = 313;
-            this.txt_Inter.Text = "0";
-            this.txt_Inter.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // label12
-            // 
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label12.ForeColor = System.Drawing.Color.DimGray;
-            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label12.Location = new System.Drawing.Point(10, 40);
-            this.label12.Name = "label12";
-            this.label12.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label12.Size = new System.Drawing.Size(535, 52);
-            this.label12.TabIndex = 312;
-            this.label12.Text = "Warm-up is required after a specified time has passed since entering the Idle sta" +
-    "te.\r\nMin:20min  Max:60min";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label13
-            // 
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(10, 10);
-            this.label13.Name = "label13";
-            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label13.Size = new System.Drawing.Size(450, 30);
-            this.label13.TabIndex = 310;
-            this.label13.Text = "Warm-up Interval";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.btn_Stop);
-            this.panel4.Controls.Add(this.btn_Warm);
-            this.panel4.Controls.Add(this.lbl_Elp);
-            this.panel4.Controls.Add(this.label3);
-            this.panel4.Controls.Add(this.lbl_Rem);
-            this.panel4.Controls.Add(this.label6);
-            this.panel4.Location = new System.Drawing.Point(10, 340);
-            this.panel4.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(760, 170);
-            this.panel4.TabIndex = 368;
-            // 
-            // btn_Stop
-            // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
-            this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop.FlatAppearance.BorderSize = 0;
-            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Stop.ForeColor = System.Drawing.Color.White;
-            this.btn_Stop.Location = new System.Drawing.Point(340, 30);
-            this.btn_Stop.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Stop.Name = "btn_Stop";
-            this.btn_Stop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Stop.Size = new System.Drawing.Size(190, 120);
-            this.btn_Stop.TabIndex = 362;
-            this.btn_Stop.Text = "STOP";
-            this.btn_Stop.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_Stop.UseVisualStyleBackColor = false;
-            this.btn_Stop.Click += new System.EventHandler(this.btn_Stop_Click);
-            // 
-            // lbl_Text
-            // 
-            this.lbl_Text.BackColor = System.Drawing.Color.Lime;
-            this.lbl_Text.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Text.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Text.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Text.Location = new System.Drawing.Point(10, 525);
-            this.lbl_Text.Name = "lbl_Text";
-            this.lbl_Text.Size = new System.Drawing.Size(760, 30);
-            this.lbl_Text.TabIndex = 369;
-            this.lbl_Text.Text = "New Passward";
-            this.lbl_Text.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbl_Text.Visible = false;
+            this.btn_Ok.BackColor = System.Drawing.Color.DimGray;
+            this.btn_Ok.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btn_Ok.FlatAppearance.BorderSize = 2;
+            this.btn_Ok.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Ok.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Ok.ForeColor = System.Drawing.Color.White;
+            this.btn_Ok.Location = new System.Drawing.Point(640, 670);
+            this.btn_Ok.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_Ok.Name = "btn_Ok";
+            this.btn_Ok.Size = new System.Drawing.Size(150, 90);
+            this.btn_Ok.TabIndex = 313;
+            this.btn_Ok.Text = "CLOSE";
+            this.btn_Ok.UseVisualStyleBackColor = false;
+            this.btn_Ok.Click += new System.EventHandler(this.btn_Close_Click);
             // 
             // VwMsgWarm
             // 
@@ -486,13 +485,13 @@ namespace SW25.MessageUI
             this.Name = "VwMsgWarm";
             this.Size = new System.Drawing.Size(800, 770);
             this.panel1.ResumeLayout(false);
-            this.pnl_Standby.ResumeLayout(false);
-            this.pnl_Standby.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.panel4.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            this.panel4.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            this.pnl_Standby.ResumeLayout(false);
+            this.pnl_Standby.PerformLayout();
             this.ResumeLayout(false);
 
         }

@@ -40,7 +40,7 @@ namespace SwTools.Laser
         }
 
         public void Load()
-        {
+            {
             if (!File.Exists(_path))
             {
                 Save();

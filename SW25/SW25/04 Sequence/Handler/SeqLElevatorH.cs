@@ -17,6 +17,11 @@ namespace SW25.Sequence
             _seq = seq;
         }
 
+        public EErr PreCheck(EManual manual)
+        {
+            return EErr.NONE;
+        }
+
         protected override void _Log(string msg, ELogLevel level = ELogLevel.INFO)
         {
             string text = $"{State}\t{Data.CurSequence[_seq]}\tStep:{_step:D3}\tSubStep:{_stepSub:D3}\t{msg}";

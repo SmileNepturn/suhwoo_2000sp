@@ -29,29 +29,69 @@ namespace SW25
         public double Dim_DrsCover;
 
         /// <summary>
-        /// 툴세터와 프로브가 만나는 테이블축 포지션값 [mm]
+        /// 테이블축 대기위치 [mm]
+        /// </summary>
+        public double Tbl_Wait;
+        /// <summary>
+        /// 테이블축 툴세터와 프로브가 만나는 포지션값 [mm]
         /// </summary>
         public double Tbl_Ts2Prb;
         /// <summary>
-        /// 툴세터와 스핀들 센터가 만나는 테이블축 포지션값 [mm]
+        /// 테이블축 툴세터와 스핀들 센터가 만나는 포지션값 [mm]
         /// </summary>
         public double Tbl_Ts2Spl;
         /// <summary>
-        /// 툴세터와 레이저가 만나는 테이블축 포지션값 [mm]
+        /// 테이블축 툴세터와 레이저가 만나는 포지션값 [mm]
         /// </summary>
         public double Tbl_Ts2Lsr;
         /// <summary>
-        /// 툴세터와 프로브가 만나는 프로브축 포지션값 [mm]
+        /// 테이블축 테이블 그라인딩 시작 포지션 [mm]
+        /// </summary>
+        public double Tbl_TblGrdStart;
+        /// <summary>
+        /// 테이블축 테이블 그라인딩 종료 포지션 [mm]
+        /// </summary>
+        public double Tbl_TblGrdEnd;
+
+        /// <summary>
+        /// 프로브축 대기위치 [mm]
+        /// </summary>
+        public double Prb_Wait;
+        /// <summary>
+        /// 프로브축 툴세터와 프로브가 만나는 포지션값 [mm]
         /// </summary>
         public double Prb_Ts2Prb;
         /// <summary>
-        /// 프로브 축이 레이저 헤드에 위치하는 포지션값 [mm]
+        /// 프로브축 레이저 헤드에 위치하는 포지션값 [mm]
         /// </summary>
         public double[] Prb_Head = new double[10];
+
         /// <summary>
-        /// 휠 베이스로 툴세터 감지되는 Z축 값 [mm]
+        /// 스핀들축 대기위치 [mm]
+        /// </summary>
+        public double SplZ_Wait;
+        /// <summary>
+        /// 스핀들축 휠 베이스로 툴세터 감지되는 포지션값 [mm]
         /// </summary>
         public double Spl_WhlBaseValue;
+
+        /// <summary>
+        /// 프로브 Z축 대기위치 (업위치) [mm]
+        /// </summary>
+        public double PrbZ_Wait;
+        /// <summary>
+        /// 프로브 Z축 다운위치 (측정위치) [mm]
+        /// </summary>
+        public double PrbZ_Down;
+
+        /// <summary>
+        /// 드레셔 Z축 대기위치 (다운위치/측정위치) [mm]
+        /// </summary>
+        public double DrsZ_Wait;
+        /// <summary>
+        /// 드레셔 Z축 상승위치 (드레싱위치) [mm]
+        /// </summary>
+        public double DrsZ_Up;
         /// <summary>
         /// 프로브로 핀 측정한 측정값 [mm]
         /// </summary>
@@ -74,7 +114,7 @@ namespace SW25
 
         public static void Initialize()
         {
-            for (int i = 0; i < Globals.GRIND_COUNT; i++)
+            for (int i = 0; i < Globals.STAGE_COUNT; i++)
             {
                 Grinds.Add(new BaseSetup());
             }
@@ -134,16 +174,6 @@ namespace SW25
         public static double GetPos_Tbl2Lsr(int num)
         {
             return SwMath.Add(Grinds[num].Tbl_Ts2Lsr, Grinds[num].Dim_Ts2TblCenter);
-        }
-
-        /// <summary>
-        /// 테이블과 핀의 높이차 [mm]
-        /// </summary>
-        /// <param name="num"></param>
-        /// <returns></returns>
-        public static double GetVal_Tbl2Pin(int num)
-        {
-            return SwMath.Sub(Grinds[num].Val_Tbl2Prb, Grinds[num].Val_Pin2Prb);
         }
     }
 }

@@ -40,12 +40,14 @@ namespace SW25
             this.label1 = new System.Windows.Forms.Label();
             this.lbl_State = new System.Windows.Forms.Label();
             this.pnl_Base = new System.Windows.Forms.Panel();
+            this.lbl_Sub = new System.Windows.Forms.Label();
             this.pnl_Top.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Top
             // 
             this.pnl_Top.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.pnl_Top.Controls.Add(this.lbl_Sub);
             this.pnl_Top.Controls.Add(this.rdb_Sett);
             this.pnl_Top.Controls.Add(this.rdb_Main);
             this.pnl_Top.Controls.Add(this.btn_Exit);
@@ -169,7 +171,7 @@ namespace SW25
             // 
             this.label1.BackColor = System.Drawing.Color.White;
             this.label1.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.label1.Image = global::SW25.Properties.Resources.black_logo1;
+            this.label1.Image = global::SW25.Properties.Resources._123;
             this.label1.Location = new System.Drawing.Point(10, 10);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(200, 90);
@@ -179,11 +181,11 @@ namespace SW25
             // lbl_State
             // 
             this.lbl_State.BackColor = System.Drawing.Color.Gray;
-            this.lbl_State.Font = new System.Drawing.Font("Arial Black", 48F, System.Drawing.FontStyle.Bold);
+            this.lbl_State.Font = new System.Drawing.Font("Arial Black", 40F, System.Drawing.FontStyle.Bold);
             this.lbl_State.ForeColor = System.Drawing.Color.White;
             this.lbl_State.Location = new System.Drawing.Point(710, 10);
             this.lbl_State.Name = "lbl_State";
-            this.lbl_State.Size = new System.Drawing.Size(500, 90);
+            this.lbl_State.Size = new System.Drawing.Size(500, 70);
             this.lbl_State.TabIndex = 0;
             this.lbl_State.Text = "IDLE";
             this.lbl_State.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -196,6 +198,18 @@ namespace SW25
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(1900, 940);
             this.pnl_Base.TabIndex = 2;
+            // 
+            // lbl_Sub
+            // 
+            this.lbl_Sub.BackColor = System.Drawing.Color.Orange;
+            this.lbl_Sub.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_Sub.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Sub.Location = new System.Drawing.Point(710, 80);
+            this.lbl_Sub.Name = "lbl_Sub";
+            this.lbl_Sub.Size = new System.Drawing.Size(500, 20);
+            this.lbl_Sub.TabIndex = 7;
+            this.lbl_Sub.Text = "IDLE";
+            this.lbl_Sub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FmMain
             // 
@@ -230,6 +244,7 @@ namespace SW25
         private System.Windows.Forms.Button btn_Exit;
         private System.Windows.Forms.RadioButton rdb_Sett;
         private System.Windows.Forms.RadioButton rdb_Main;
+        private System.Windows.Forms.Label lbl_Sub;
     }
 }
 

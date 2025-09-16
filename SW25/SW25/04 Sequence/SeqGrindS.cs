@@ -111,20 +111,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_TCleanDown(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TCLEANER_DOWN).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TOPCLEANER_MOVE_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Top cleaner {(act ? "down" : "up")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Top cleaner {(act ? "down" : "up")} ";
+            return _ExecIoUnit(EIoUnitID.TCLEANER_DOWN, act, EErr.GRIND_TOPCLEANER_MOVE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -134,20 +122,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_TCleanSpongeOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TCLEANER_SPONGE).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TOPCLEANER_SPONGE_WATER_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Top cleaner sponge water {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Top cleaner sponge water {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.TCLEANER_SPONGE, act, EErr.GRIND_TOPCLEANER_SPONGE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -157,20 +133,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_TCleanWKnifeOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TCLEANER_WKNIFE).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Top cleaner water knife {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Top cleaner water knife {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.TCLEANER_WKNIFE, act, EErr.GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -180,20 +144,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_TCleanAKnifeOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TCLEANER_AKNIFE).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Top cleaner air knife {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Top cleaner air knife {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.TCLEANER_AKNIFE, act, EErr.GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -203,20 +155,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_SplCoolantOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_SPINDLE_COOLANT_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Spindle coolant {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Spindle coolant {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.SPINDLE_COOLANT, act, EErr.GRIND_SPINDLE_COOLANT_TIMEOUT, text);
         }
 
         /// <summary>
@@ -226,20 +166,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_SplWaterOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_SPINDLE_WATER_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Spindle water {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Spindle water {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.SPINDLE_WATER, act, EErr.GRIND_SPINDLE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -249,20 +177,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_WCleanerOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_WHEEL_CLEANER_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Wheel cleaner {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Wheel cleaner {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.WHEEL_CLEANER, act, EErr.GRIND_WHEEL_CLEANER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -272,20 +188,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_GrdWaterOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_GRINDING_WATER_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Grinding water {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Grinding water {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.GRINDING_WATER, act, EErr.GRIND_GRINDING_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -297,56 +201,19 @@ namespace SW25.Sequence
         private bool _Func_TableVacuum1On(int num, bool act)
         {
             string text = $"Table vacuum {num + 1} {(act ? "on" : "off")} ";
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TABLE_VACCUM1 + num).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TABLE_VACUUM_TIMEOUT, text + "timeout");
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log(text + "complete.");
-                return true;
-            }
-
-            return false;
+            return _ExecIoUnit(EIoUnitID.TABLE_VACCUM1 + num, act, EErr.GRIND_TABLE_VACUUM_TIMEOUT, text);
         }
 
         private bool _Func_TableEjectOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TABLE_EJECT).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TABLE_EJECT_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Table eject {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Table eject {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.TABLE_EJECT, act, EErr.GRIND_TABLE_EJECT_TIMEOUT, text);
         }
 
         private bool _Func_TableWaterOn(bool act)
         {
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.TABLE_WATER).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_TABLE_WATER_TIMEOUT);
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log($"Table water {(act ? "on" : "off")} complete.");
-                return true;
-            }
-
-            return false;
+            string text = $"Table water {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.TABLE_WATER, act, EErr.GRIND_TABLE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -358,20 +225,7 @@ namespace SW25.Sequence
         private bool _Func_PumpRun(int num, bool act)
         {
             string text = $"Pump {num + 1} {(act ? "run" : "stop")} ";
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.PUMP1_RUN + num).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_PUMP_ERROR, text + "timeout");
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log(text + "complete.");
-                return true;
-            }
-
-            return false;
+            return _ExecIoUnit(EIoUnitID.PUMP1_RUN, act, EErr.GRIND_PUMP_ERROR, text);
         }
 
         /// <summary>
@@ -382,20 +236,15 @@ namespace SW25.Sequence
         private bool _Func_LaserAirOn(int head, bool act)
         {
             string text = $"Laser head {head + 1} air blower {(act ? "on" : "off")} ";
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.LASER1_AIR + head).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_LASER_ERROR, text + "timeout");
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log(text + "complete.");
-                return true;
-            }
+            return _ExecIoUnit(EIoUnitID.LASER1_AIR + head, act, EErr.GRIND_LASER_ERROR, text);
+        }
 
-            return false;
+        private bool _Func_LaserAirAllOn(bool act)
+        {
+            bool result = _Func_LaserAirOn(0, act);
+            result &= _Func_LaserAirOn(1, act);
+            result &= _Func_LaserAirOn(2, act);
+            return result;
         }
 
         /// <summary>
@@ -405,21 +254,20 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_LaserPurgeOn(int head, bool act)
         {
-            string text = $"Laser head {head + 1} purge {(act ? "on" : "off")} ";
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.LASER1_PURGE + head).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_LASER_ERROR, text + "timeout");
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log(text + "complete.");
-                return true;
-            }
+            // Purge가 있는가 ?
+
+            // string text = $"Laser head {head + 1} purge {(act ? "on" : "off")} ";
+            // return _ExecIoUnit(EIoUnitID.LASER1_PURGE + head, act, EErr.GRIND_LASER_ERROR, text);
 
             return false;
+        }
+
+        private bool _Func_LaserPurgeAllOn(bool act)
+        {
+            bool result = _Func_LaserPurgeOn(0, act);
+            result &= _Func_LaserPurgeOn(1, act);
+            result &= _Func_LaserPurgeOn(2, act);
+            return result;
         }
 
         /// <summary>
@@ -430,20 +278,7 @@ namespace SW25.Sequence
         private bool _Func_PrbBlowerOn(bool act)
         {
             string text = $"Probe blower {(act ? "on" : "off")} ";
-            EIoUnitStatus stat = IoUnitManager.Get(EIoUnitID.PROBE_BLOWER).Set(act);
-            if (stat == EIoUnitStatus.ERROR)
-            {
-                // 에러발생
-                _Error(EErr.GRIND_PROBE_BLOWER_TIMEOUT, text + "timeout");
-                return false;
-            }
-            else if (stat == EIoUnitStatus.DONE)
-            {
-                _Log(text + "complete.");
-                return true;
-            }
-
-            return false;
+            return _ExecIoUnit(EIoUnitID.PROBE_BLOWER, act, EErr.GRIND_PROBE_BLOWER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -472,17 +307,45 @@ namespace SW25.Sequence
             //return false;
         }
 
-        public bool Func_AllWater(bool act)
+        private bool _Func_AllWater(bool act)
         {
-            bool result = false;
-            if (_Func_TCleanSpongeOn(act) &&
-                _Func_TCleanWKnifeOn(act) &&
-                _Func_TableWaterOn(act) &&
-                _Func_SplWaterOn(act) &&
-                _Func_GrdWaterOn(act) &&
-                _Func_WCleanerOn(act))
-            { result = true; }
+            bool result = _Func_TCleanSpongeOn(act);
+            result &= _Func_TCleanWKnifeOn(act);
+            result &= _Func_TableWaterOn(act);
+            result &= _Func_SplWaterOn(act);
+            result &= _Func_GrdWaterOn(act);
+            result &= _Func_WCleanerOn(act);
             return result;
+        }
+
+        private bool _ExecIoUnit(EIoUnitID id, bool act, EErr timeoutErr, string label)
+        {
+            // 동작 지시 + 상태 읽기
+            var stat = IoUnitManager.Get(id).Set(act);
+
+            // 상태가 바뀔 때만 로그/에러 남김
+            EIoUnitStatus prev;
+            if (!_ioLast.TryGetValue(id, out prev) || prev != stat)
+            {
+                switch (stat)
+                {
+                    case EIoUnitStatus.RUN:
+                        _Log($"{label}running...");
+                        break;
+
+                    case EIoUnitStatus.DONE:
+                        _Log($"{label}complete.");
+                        break;
+
+                    case EIoUnitStatus.ERROR:
+                        _Error(timeoutErr, $"ERROR:{label}timeout.");
+                        break;
+                }
+                _ioLast[id] = stat;
+            }
+
+            // 완료일 때만 true, 그 외(false)면 계속 호출하여 진행/감시
+            return stat == EIoUnitStatus.DONE;
         }
 
         #region Check
@@ -491,14 +354,14 @@ namespace SW25.Sequence
         {
             if (Data.IsVirtual) { return false; }
 
-            return !_io.Get((int)EIo.X_GRIND_TOOLSETTER_DETECT);
+            return !_io.Get((int)_ioX_ToolSetter);
         }
 
         public bool Check_TSetterOverloadDetect()
         {
             if (Data.IsVirtual) { return false; }
 
-            return !_io.Get((int)EIo.X_GRIND_TOOLSETTER_OVERLOAD);
+            return !_io.Get((int)_ioX_ToolSetterOver);
         }
 
         #endregion
@@ -512,19 +375,15 @@ namespace SW25.Sequence
             double startTotal = PosSystem.GetTblPos_LsrStart(_number);
             double endTotal = PosSystem.GetTblPos_LsrEnd(_number);
             double distance = SwMath.Sub(endTotal, startTotal, 4);
-            distance = SwMath.Mul(distance, 1000);
-            // 1um 당 카운트 개수
-            double cpu = SwMath.Div(dataCount, distance);  // count per um
+            // 1mm 당 카운트 개수
+            double cpm = SwMath.Div(dataCount, distance);  // count per mm
 
             // 레퍼런스 시작 위치선정
-            double temp =  SwMath.Add(PosBase.Grinds[_number].Dim_Ts2TblCenter, PosBase.Grinds[_number].Dim_TblCenter2Insp);
-            temp = SwMath.Add(PosBase.Grinds[_number].Tbl_Ts2Lsr, temp);
+            double start = startTotal;
+            double end = SwMath.Add(start, Option.Measures[_number].Laser.RefArea);
 
-            double start = SwMath.Sub(temp, Option.Measures[_number].Laser.RefArea);
-            double end = SwMath.Add(temp, Option.Measures[_number].Laser.RefArea);
-
-            segs[0].Begin = (int)Math.Ceiling(start * cpu);  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
-            segs[0].End = (int)Math.Floor(end * cpu);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
+            segs[0].Begin = 0;  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
+            segs[0].End = (int)Math.Floor(SwMath.Sub( end,start) * cpm);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
             segs[0].Count = segs[0].End - segs[0].Begin + 1;
 
             for (int i = 1; i < cnt; i++)
@@ -535,8 +394,8 @@ namespace SW25.Sequence
                     start = _data.Recipe.Segment.Segments[index].Start;
                     end = _data.Recipe.Segment.Segments[index].End;
 
-                    segs[i].Begin = (int)Math.Ceiling(start * cpu);  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
-                    segs[i].End = (int)Math.Floor(end * cpu);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
+                    segs[i].Begin = (int)Math.Ceiling(start * cpm);  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
+                    segs[i].End = (int)Math.Floor(end * cpm);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
                     segs[i].Count = segs[i].End - segs[i].Begin + 1;
                 }
             }
@@ -574,6 +433,14 @@ namespace SW25.Sequence
         {
             double pos = 0;
             double contact = 0;
+
+            if (Data.Mst.IsVirtualGrinding)
+            {
+                pos = Data.Mst.VirtualGrindingDepth;
+                _Log($"Virtual grinding.  Depth:{Data.Mst.VirtualGrindingDepth}mm");
+                return pos;
+            }
+
             switch (type)
             {
                 case EGrdType.GRINDING:
@@ -582,7 +449,7 @@ namespace SW25.Sequence
                         contact = _data.Pad.TipPosList.Min();
                         // 툴세터와 테이블의 차이값만큼 이동
                         pos = SwMath.Sub(contact, _data.GapTs2Tbl); // 휠이 테이블에 닿는 위치 게산
-                        SwMath.Sub(pos, _data.PrbData[BEFORE].Max); // 휠이 테이블에 닿는 위치에서 자재 두꼐만큼 뺌
+                        SwMath.Sub(pos, _data.PrbResult[BEFORE].Max); // 휠이 테이블에 닿는 위치에서 자재 두꼐만큼 뺌
                         break;
                     }
                 case EGrdType.DRESSING:
@@ -590,6 +457,12 @@ namespace SW25.Sequence
                         contact = isTable ? Data.Table[_number].Wheel.TipPosList.Min()
                                                         : _data.Pad.TipPosList.Min();  // 휠 툴세터 컨텍 위치
                         pos = SwMath.Sub(contact, _data.GapTs2Drs); // 휠 툴세터 컨텍 위치에서 툴세터와 드레셔와의 차이값 뺌
+                        if (!isTable)
+                        {
+                            // 드레셔 측정시 다운상태에서 측정하기때문에 드레싱 시작위치에서는 Up 포지션 값만큼 들어줘야함
+                            double dist = SwMath.Sub(PosBase.Grinds[_number].DrsZ_Up, PosBase.Grinds[_number].DrsZ_Wait);
+                            pos = SwMath.Sub(pos, dist);
+                        }
                         break;
                     }
                 case EGrdType.TABLEGRD:
@@ -599,11 +472,7 @@ namespace SW25.Sequence
                         break;
                     }
             }
-            if (Data.Mst.IsVirtualGrinding && pos > Data.Mst.VirtualGrindingDepth)
-            {
-                pos = SwMath.Sub(pos, Data.Mst.VirtualGrindingDepth);
-                _Log($"Virtual grinding.  Depth:{Data.Mst.VirtualGrindingDepth}mm");
-            }
+            
             _Log($"Pad contact tool setter position:{contact}mm");
             _Log($"Start position:{pos}mm");
 
@@ -617,7 +486,8 @@ namespace SW25.Sequence
         /// <param name="isPrb"></param>
         private void _Calc_StandardThickness(string key, bool isPrb)
         {
-            double val = isPrb ? _data.PrbData[key].Max : _data.LsrThickness[key].Max;
+            TMesureResult result = isPrb ? _data.PrbResult[key] : _data.LsrResult[key];
+            double val = result.Max;
             if (key == BEFORE)
             { _data.StdThicknessPre = val; }
             else

@@ -9,6 +9,8 @@ namespace SW25.Sequence
     interface ISequence
     {
         EState State { get; }
+
+        EErr PreCheck(EManual manual);
         void Start(EManual seq = EManual.NONE);
         /// <summary>
         /// 동작을 정지하는 함수.

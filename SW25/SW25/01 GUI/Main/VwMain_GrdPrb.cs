@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using ScottPlot;
 using SW25.Files;
 using SwComponent;
+using SwUtil;
 
 namespace SW25.GUI
 {
@@ -23,16 +24,21 @@ namespace SW25.GUI
         private double _width;
         private double _height;
 
+        private DataGrind _data;
+
         public VwMain_GrdPrb()
         {
             InitializeComponent();
+
+            _data = Data.Grind[0];
         }
 
         public void Open()
         {
-            _width = Data.Grind[0].Recipe.Width;
-            _height = Data.Grind[0].Recipe.Height;
+            _width = _data.Recipe.Width;
+            _height = _data.Recipe.Height;
             _timer.Restart();
+            pnl_Point.Set(_width, _height, _data.Recipe.BfPoints);
 
             Set();
             OnTick();            
@@ -40,35 +46,52 @@ namespace SW25.GUI
 
         public void Close()
         {
-            
+            _timer.Stop();
         }
 
         public void Release()
         {
-
+            pnl_Point.Dispose();
         }
 
         public void OnTick()
         {
             btn_Mea.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
 
-            if (!_keys.SequenceEqual(Data.Grind[0].MeaKey))
+            if (!_keys.SequenceEqual(_data.MeaKey))
             {
                 _ListUpdate();
             }
 
-            if (_timer.ElapsedMilliseconds > 2000)
+            if (_timer.ElapsedMilliseconds > 1000)
             {
+                if (_list == null || _selectKey == null || _selectKey == "")
+                {
+                    _timer.Restart();
+                    return;
+                }
+
                 foreach (var item in _list)
                 {
                     foreach (var list in item.Value)
                     {
-                        if (Data.Grind[0].PrbData[_selectKey].Thickness.ContainsKey(list.ID))
-                            list.Value = Data.Grind[0].PrbData[_selectKey].Thickness[list.ID];
+                        if (_data.PrbRaw[_selectKey].Thickness.ContainsKey(list.ID))
+                            list.Value = _data.PrbRaw[_selectKey].Thickness[list.ID];
+                        else
+                            list.Value = 0;
                     }
                 }
 
                 pnl_Point.Set(_width, _height, _list);
+
+                if (_selectKey != null && _data.PrbRaw.ContainsKey(_selectKey))
+                {
+                    lbl_Min.Text = _data.PrbResult[_selectKey].Min.ToString();
+                    lbl_Max.Text = _data.PrbResult[_selectKey].Max.ToString();
+                    lbl_Avg.Text = _data.PrbResult[_selectKey].Avg.ToString();
+                    lbl_Ttv.Text = SwMath.Sub(_data.PrbResult[_selectKey].Max, _data.PrbResult[_selectKey].Min).ToString();
+                }
+
                 _timer.Restart();
             }
         }
@@ -80,18 +103,24 @@ namespace SW25.GUI
 
         public void Set()
         {
-            if (Data.Grind[0].Recipe == null || Data.Grind[0].Recipe.Name == "") return;            
+            if (_data.Recipe == null || _data.Recipe.Name == "") return;  
+            
+            if (_data.Recipe.ExistImage())
+            {
+                pnl_Point.SetBackgroundImageFromFile(_data.Recipe.GetImagePath());
+            }
         }
 
         private void _ListUpdate()
         {
             pnl_Key.Controls.Clear();
             _keys.Clear();
-            foreach (string key in Data.Grind[0].MeaKey)
+            foreach (string key in _data.MeaKey)
             {
+                if (!_data.PrbRaw.ContainsKey(key)) continue;
                 _keys.Add(key);
 
-                if (!Data.Grind[0].PrbData.ContainsKey(key)) continue;
+                if (!_data.PrbRaw.ContainsKey(key)) continue;
 
                 RadioButton rdb = new RadioButton();
                 rdb.Name = "rdb_" + key;
@@ -103,7 +132,7 @@ namespace SW25.GUI
                 rdb.BackColor = Color.LightGray;
                 rdb.FlatAppearance.BorderColor = Color.Black;
                 rdb.FlatAppearance.BorderSize = 1;
-                rdb.FlatAppearance.CheckedBackColor = Color.Lime;
+                rdb.FlatAppearance.CheckedBackColor = Color.LightGreen;
                 rdb.Font = pnl_Key.Font;
                 rdb.Text = key;
                 rdb.Checked = false;
@@ -123,14 +152,14 @@ namespace SW25.GUI
                 _list = new SortedDictionary<double, List<MeaPoint>>();
                 if (_selectKey == "AFTER")
                 {
-                    foreach(var item in Data.Grind[0].Recipe.AfPoints)
+                    foreach(var item in _data.Recipe.AfPoints)
                     {
                         _list.Add(item.Key, new List<MeaPoint>(item.Value));
                     }
                 }
                 else
                 {
-                    foreach (var item in Data.Grind[0].Recipe.BfPoints)
+                    foreach (var item in _data.Recipe.BfPoints)
                     {
                         _list.Add(item.Key, new List<MeaPoint>(item.Value));
                     }
@@ -141,7 +170,7 @@ namespace SW25.GUI
 
         private void btn_Mea_Click(object sender, EventArgs e)
         {
-            if (Data.Grind[0].Recipe == null || Data.Grind[0].Recipe.Name == "")
+            if (_data.Recipe == null || _data.Recipe.Name == "")
             {
                 MessageManager.ShowNotice(EMessageType.ERROR, "ERROR:No recipe is loaded.");
                 return;

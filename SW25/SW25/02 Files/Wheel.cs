@@ -13,7 +13,7 @@ namespace SW25.Files
         /// <summary>
         /// 휠의 이름
         /// </summary>
-        public string Name{ get; private set; }
+        public string Name{ get; set; }
         /// <summary>
         /// 휠의 시리얼 번호
         /// </summary>
@@ -41,35 +41,35 @@ namespace SW25.Files
         /// <summary>
         /// 휠 팁의 두께 이전값 [mm]
         /// </summary>
-        public double TipThkPre { get; private set; } = 0;
+        public double TipThkPre { get; set; } = 0;
         /// <summary>
         /// 휠 팁의 두께 이전값 - 현재값 [mm]
         /// </summary>
-        public double TipThkLoss { get; private set; } = 0;
+        public double TipThkLoss { get; set; } = 0;
         /// <summary>
         /// 휠 측정시 측정된 포지션(Z축)들의 리스트 [mm]
         /// </summary>
-        public List<double> TipPosList { get; private set; } = new List<double>();
+        public List<double> TipPosList { get; set; } = new List<double>();
         /// <summary>
         /// 휠 측정시 포지션 기준으로 계산된 팁 두께의 리스트 [mm]
         /// </summary>
-        public List<double> TipThkList { get; private set; } = new List<double>();
+        public List<double> TipThkList { get; set; } = new List<double>();
         /// <summary>
         /// 드레셔 외경 크기 [mm]
         /// </summary>
-        public double DrsOuter { get; private set; }
+        public double DrsOuter { get; set; }
         /// <summary>
         /// 드레셔 두께 현재값 [mm]
         /// </summary>
-        public double DrsThk { get; private set; }
+        public double DrsThk { get; set; }
         /// <summary>
         /// 드레셔 두께 이전값 [mm]
         /// </summary>
-        public double DrsThkPre { get; private set; }
+        public double DrsThkPre { get; set; }
         /// <summary>
         /// 드레셔 두께 이전값 - 현재값 [mm]
         /// </summary>
-        public double DrsThkLoss{ get; private set; }
+        public double DrsThkLoss{ get; set; }
 
         /// <summary>
         /// 초기 드레싱 파라메터
@@ -106,7 +106,7 @@ namespace SW25.Files
         /// </summary>
         public void Save()
         {
-            string path = $"{Paths.WHEEL}\\{Name}.whl";
+            string path = $"{Paths.WHEEL}{Name}.whl";
             var json = new JsonFileSerializer<Wheel>();
             json.Save(path, this);
         }
@@ -117,7 +117,7 @@ namespace SW25.Files
         /// <param name="name"></param>
         public void Load(string name)
         {
-            string path = $"{Paths.WHEEL}\\{name}.whl";
+            string path = $"{Paths.WHEEL}{name}.whl";
             var serializer = new JsonFileSerializer<Wheel>();
             var loaded = serializer.Load(path);
             this.CopyFieldsAndPropertiesFrom(loaded); // 자동 복사
@@ -142,7 +142,7 @@ namespace SW25.Files
         {
             TipPosList.Add(pos);
             // 테이블 그라인딩용 휠은 휠 베이스에 서 빼서 팁 두꼐 관리
-            double tip = SwMath.Sub(pos, whlBase);
+            double tip = SwMath.Sub(whlBase, pos);
             TipThkList.Add(tip);
             TipThkLoss = SwMath.Sub(TipThkPre, TipThk);
         }

@@ -77,6 +77,7 @@ namespace SW25.PosUI
             this.lbl_Stat5 = new System.Windows.Forms.Label();
             this.lbl_Pos5 = new System.Windows.Forms.Label();
             this.lbl_AxisName5 = new System.Windows.Forms.Label();
+			
             this.panel3.SuspendLayout();
             this.pnl_Base.SuspendLayout();
             this.panel2.SuspendLayout();

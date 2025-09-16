@@ -24,7 +24,7 @@ namespace SwUtil
         }
 
         /// <summary>
-        /// 타이머 시작
+        /// 타이머 시작. 이미동작중이면 재시작 안함.
         /// </summary>
         /// <param name="msec">밀리세컨드로 대기시간 입력 [ms]</param>
         public void Start(int msec)

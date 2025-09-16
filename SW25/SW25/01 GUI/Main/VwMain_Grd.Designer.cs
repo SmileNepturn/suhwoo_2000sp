@@ -144,6 +144,7 @@ namespace SW25.GUI
             this.btn_Grren.Text = "GREEN";
             this.btn_Grren.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Grren.UseVisualStyleBackColor = false;
+            this.btn_Grren.Visible = false;
             this.btn_Grren.Click += new System.EventHandler(this.btn_Grren_Click);
             // 
             // btn_Warm

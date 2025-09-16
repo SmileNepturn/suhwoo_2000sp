@@ -33,23 +33,30 @@ namespace SW25.GUI.MasterUI
         {
             this.pnl_Base = new System.Windows.Forms.FlowLayoutPanel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.rdb_VgrdEnable = new System.Windows.Forms.RadioButton();
-            this.rdb_VgrdDisable = new System.Windows.Forms.RadioButton();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.label7 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.txt_VgrdDep = new SwComponent.ExTextBox();
+            this.rdb_VgrdEnable = new System.Windows.Forms.RadioButton();
+            this.rdb_VgrdDisable = new System.Windows.Forms.RadioButton();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.rdb_SplLogEn = new System.Windows.Forms.RadioButton();
+            this.rdb_SplLogDn = new System.Windows.Forms.RadioButton();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.pnl_Base.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
             // 
             this.pnl_Base.BackColor = System.Drawing.Color.Transparent;
             this.pnl_Base.Controls.Add(this.panel2);
+            this.pnl_Base.Controls.Add(this.panel1);
             this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(830, 900);
@@ -72,7 +79,65 @@ namespace SW25.GUI.MasterUI
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(820, 216);
             this.panel2.TabIndex = 315;
-            this.panel2.Visible = false;
+            // 
+            // label7
+            // 
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label7.ForeColor = System.Drawing.Color.Red;
+            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label7.Location = new System.Drawing.Point(600, 130);
+            this.label7.Name = "label7";
+            this.label7.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label7.Size = new System.Drawing.Size(150, 20);
+            this.label7.TabIndex = 319;
+            this.label7.Text = "max:70";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.DimGray;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(750, 160);
+            this.label9.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(50, 30);
+            this.label9.TabIndex = 318;
+            this.label9.Text = "mm";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label13
+            // 
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label13.ForeColor = System.Drawing.Color.DimGray;
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(10, 120);
+            this.label13.Name = "label13";
+            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label13.Size = new System.Drawing.Size(570, 70);
+            this.label13.TabIndex = 317;
+            this.label13.Text = "가상모드로 그라인딩시 상승 시킬 Z축 양";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_VgrdDep
+            // 
+            this.txt_VgrdDep.ExMax = 70D;
+            this.txt_VgrdDep.ExMin = 0D;
+            this.txt_VgrdDep.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_VgrdDep.ExWaterMark = "0";
+            this.txt_VgrdDep.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_VgrdDep.ForeColor = System.Drawing.Color.Black;
+            this.txt_VgrdDep.IsPadEditing = false;
+            this.txt_VgrdDep.IsWaterMarkSuppressed = false;
+            this.txt_VgrdDep.Location = new System.Drawing.Point(600, 150);
+            this.txt_VgrdDep.Name = "txt_VgrdDep";
+            this.txt_VgrdDep.Size = new System.Drawing.Size(150, 40);
+            this.txt_VgrdDep.TabIndex = 316;
+            this.txt_VgrdDep.Text = "0";
+            this.txt_VgrdDep.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // rdb_VgrdEnable
             // 
@@ -80,7 +145,7 @@ namespace SW25.GUI.MasterUI
             this.rdb_VgrdEnable.BackColor = System.Drawing.Color.LightGray;
             this.rdb_VgrdEnable.Checked = true;
             this.rdb_VgrdEnable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_VgrdEnable.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.rdb_VgrdEnable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
             this.rdb_VgrdEnable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_VgrdEnable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.rdb_VgrdEnable.Location = new System.Drawing.Point(705, 60);
@@ -97,7 +162,7 @@ namespace SW25.GUI.MasterUI
             this.rdb_VgrdDisable.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_VgrdDisable.BackColor = System.Drawing.Color.LightGray;
             this.rdb_VgrdDisable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_VgrdDisable.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.rdb_VgrdDisable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightCoral;
             this.rdb_VgrdDisable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_VgrdDisable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.rdb_VgrdDisable.Location = new System.Drawing.Point(600, 60);
@@ -136,6 +201,82 @@ namespace SW25.GUI.MasterUI
             this.label11.Text = "Virtual Grinding";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.rdb_SplLogEn);
+            this.panel1.Controls.Add(this.rdb_SplLogDn);
+            this.panel1.Controls.Add(this.label4);
+            this.panel1.Controls.Add(this.label5);
+            this.panel1.Location = new System.Drawing.Point(0, 226);
+            this.panel1.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(820, 130);
+            this.panel1.TabIndex = 320;
+            // 
+            // rdb_SplLogEn
+            // 
+            this.rdb_SplLogEn.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_SplLogEn.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_SplLogEn.Checked = true;
+            this.rdb_SplLogEn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_SplLogEn.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
+            this.rdb_SplLogEn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_SplLogEn.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_SplLogEn.Location = new System.Drawing.Point(705, 60);
+            this.rdb_SplLogEn.Name = "rdb_SplLogEn";
+            this.rdb_SplLogEn.Size = new System.Drawing.Size(95, 50);
+            this.rdb_SplLogEn.TabIndex = 314;
+            this.rdb_SplLogEn.TabStop = true;
+            this.rdb_SplLogEn.Text = "Enable";
+            this.rdb_SplLogEn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_SplLogEn.UseVisualStyleBackColor = false;
+            // 
+            // rdb_SplLogDn
+            // 
+            this.rdb_SplLogDn.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_SplLogDn.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_SplLogDn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_SplLogDn.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightCoral;
+            this.rdb_SplLogDn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_SplLogDn.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_SplLogDn.Location = new System.Drawing.Point(600, 60);
+            this.rdb_SplLogDn.Name = "rdb_SplLogDn";
+            this.rdb_SplLogDn.Size = new System.Drawing.Size(95, 50);
+            this.rdb_SplLogDn.TabIndex = 313;
+            this.rdb_SplLogDn.Text = "Disable";
+            this.rdb_SplLogDn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_SplLogDn.UseVisualStyleBackColor = false;
+            // 
+            // label4
+            // 
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label4.ForeColor = System.Drawing.Color.DimGray;
+            this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label4.Location = new System.Drawing.Point(10, 40);
+            this.label4.Name = "label4";
+            this.label4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label4.Size = new System.Drawing.Size(570, 70);
+            this.label4.TabIndex = 312;
+            this.label4.Text = "스핀들 로그 강제로 저장";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(10, 10);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label5.Size = new System.Drawing.Size(450, 30);
+            this.label5.TabIndex = 310;
+            this.label5.Text = "Spindle Log";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
@@ -143,65 +284,6 @@ namespace SW25.GUI.MasterUI
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
             this.flowLayoutPanel1.TabIndex = 1;
-            // 
-            // label7
-            // 
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label7.ForeColor = System.Drawing.Color.Red;
-            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(600, 130);
-            this.label7.Name = "label7";
-            this.label7.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label7.Size = new System.Drawing.Size(150, 20);
-            this.label7.TabIndex = 319;
-            this.label7.Text = "max:60";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.DimGray;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(750, 160);
-            this.label9.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(50, 30);
-            this.label9.TabIndex = 318;
-            this.label9.Text = "mm";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label13
-            // 
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label13.ForeColor = System.Drawing.Color.DimGray;
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(10, 120);
-            this.label13.Name = "label13";
-            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label13.Size = new System.Drawing.Size(570, 70);
-            this.label13.TabIndex = 317;
-            this.label13.Text = "가상모드로 그라인딩시 상승 시킬 Z축 양";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // txt_VgrdDep
-            // 
-            this.txt_VgrdDep.ExMax = 60D;
-            this.txt_VgrdDep.ExMin = 0D;
-            this.txt_VgrdDep.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_VgrdDep.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_VgrdDep.ExWaterMark = "0";
-            this.txt_VgrdDep.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_VgrdDep.ForeColor = System.Drawing.Color.Black;
-            this.txt_VgrdDep.IsWaterMarkSuppressed = false;
-            this.txt_VgrdDep.Location = new System.Drawing.Point(600, 150);
-            this.txt_VgrdDep.Name = "txt_VgrdDep";
-            this.txt_VgrdDep.Size = new System.Drawing.Size(150, 40);
-            this.txt_VgrdDep.TabIndex = 316;
-            this.txt_VgrdDep.Text = "0";
-            this.txt_VgrdDep.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // VwSett_Mst1
             // 
@@ -215,6 +297,7 @@ namespace SW25.GUI.MasterUI
             this.pnl_Base.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -232,5 +315,10 @@ namespace SW25.GUI.MasterUI
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label13;
         private SwComponent.ExTextBox txt_VgrdDep;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.RadioButton rdb_SplLogEn;
+        private System.Windows.Forms.RadioButton rdb_SplLogDn;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label5;
     }
 }

@@ -55,6 +55,13 @@ namespace SW25
         event Action NoRequested;
     }
 
+    public interface IDialogDrs
+    {
+        event Action InitRequested;
+        event Action PeriRequested;
+        event Action NoRequested;
+    }
+
     public interface ICloseRequestable
     {
         event EventHandler CloseRequested;
@@ -152,6 +159,37 @@ namespace SW25
             dialog.NoRequested += () =>
             {
                 tcs.TrySetResult(false);
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            FmMain.Instance.ShowMessageOverlay(dialog);
+            return tcs.Task;
+        }
+
+        /// <summary>
+        /// 드레싱 시작시 선택화면
+        /// </summary>
+        /// <returns>0:취소  1:Init  2:Peri</returns>
+        public static Task<int> ShowDialogDrsAsync()
+        {
+            var dialog = new VwMsgDrs();
+            var tcs = new TaskCompletionSource<int>();
+
+            dialog.InitRequested += () =>
+            {
+                tcs.TrySetResult(1);
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            dialog.PeriRequested += () =>
+            {
+                tcs.TrySetResult(2);
+                FmMain.Instance.HideMessageOverlay();
+            };
+
+            dialog.NoRequested += () =>
+            {
+                tcs.TrySetResult(0);
                 FmMain.Instance.HideMessageOverlay();
             };
 

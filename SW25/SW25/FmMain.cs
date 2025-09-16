@@ -33,10 +33,11 @@ namespace SW25
             ST_TBL = 23,
             ST_TOL = 24,
             ST_IO = 25,
+            ST_MITN = 26,
             ST_MST = 40,
         }
 
-        private ViewManager<EView> _viewManager;
+        private ViewManager<EView> _view;
         private VwSett _vwSett = new VwSett();
 
         #endregion
@@ -78,10 +79,8 @@ namespace SW25
 
         private void _Initialize()
         {
-            lbl_Ver.Text = Globals.SWVERSION;                   // 프로그램 버전 표시
-
             LogManager.Instance.SetDirectory(Paths.LOG);
-            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000SP PROGRAM START ■■■■■");
+            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000MW PROGRAM START ■■■■■");
 
             // Tool 폴더에 virtual 폴더 존재지 가상모드로 진행
             if (Directory.Exists(Paths.TOOLS + "virtual"))
@@ -121,7 +120,8 @@ namespace SW25
         {
             Io.Initialize();
             Io.Manager.Open();
-            
+            IoUnitManager.Initialize();
+
             Motion.Initiailize();
             Motion.Manager.Open();
 
@@ -134,26 +134,27 @@ namespace SW25
 
             TowerLamp.Initialize();
 
-            IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Set(true);
+            Io.Set(EIo.Y_MAIN_ROOM_LAMP, true);
         }
 
         private void _InitGUI()
         {
             PositionManager.Initialize();
 
-            _viewManager = new ViewManager<EView>(pnl_Base);
-            _viewManager.Register(EView.MAIN, new VwMain());
-            _viewManager.Register(EView.SETTING, _vwSett);
-            _viewManager.Register(EView.ST_RCP, new VwSett_Rcp());
-            _viewManager.Register(EView.ST_WHL, new VwSett_Whl());
-            _viewManager.Register(EView.ST_SPC, new VwSett_Spc());
-            _viewManager.Register(EView.ST_OPT, new VwSett_Opt());
-            _viewManager.Register(EView.ST_ERR, new VwSett_Err());
-            _viewManager.Register(EView.ST_POS, new VwSett_Pos());
-            _viewManager.Register(EView.ST_TBL, new VwSett_Tbl());
-            _viewManager.Register(EView.ST_TOL, new VwSett_Tol());
-            _viewManager.Register(EView.ST_IO, new VwSett_Io());
-            _viewManager.Register(EView.ST_MST, new VwSett_Mst());
+            _view = new ViewManager<EView>(pnl_Base);
+            _view.Register(EView.MAIN, new VwMain());
+            _view.Register(EView.SETTING, _vwSett);
+            _view.Register(EView.ST_RCP, new VwSett_Rcp());
+            _view.Register(EView.ST_WHL, new VwSett_Whl());
+            _view.Register(EView.ST_SPC, new VwSett_Spc());
+            _view.Register(EView.ST_OPT, new VwSett_Opt());
+            _view.Register(EView.ST_ERR, new VwSett_Err());
+            _view.Register(EView.ST_POS, new VwSett_Pos());
+            _view.Register(EView.ST_TBL, new VwSett_Tbl());
+            _view.Register(EView.ST_TOL, new VwSett_Tol());
+            _view.Register(EView.ST_IO, new VwSett_Io());
+            _view.Register(EView.ST_MITN, new VwSett_Mitn());
+            _view.Register(EView.ST_MST, new VwSett_Mst());
 
             _vwSett.DrawView += _DrawSett_Sub;
 
@@ -164,6 +165,7 @@ namespace SW25
         private void _timer_Tick(object sender, EventArgs e)
         {
             lbl_State.Text = Data.State.ToString();
+            lbl_Sub.Text = SeqManager.GetManualName(Data.CurSequence[ESequence.STAGE1]);
             lbl_Date.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
@@ -180,7 +182,7 @@ namespace SW25
                 if (time.TotalMinutes >= Option.General.AutoLevelMin)
                 {
                     Data.Level = ELevel.OPERATOR;
-                    _viewManager.Show(EView.MAIN);
+                    _view.Show(EView.MAIN);
                     rdb_Main.Checked = true;
                 }
             }
@@ -203,7 +205,7 @@ namespace SW25
 
         private void _DrawSett_Sub(EViewSetting page)
         {
-            _viewManager.Show((EView)page);
+            _view.Show((EView)page);
         }
 
         public void ShowMessageOverlay(UserControl content)
@@ -283,13 +285,13 @@ namespace SW25
         private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
         {
             if (sender is RadioButton rdb && rdb.Checked)
-                _viewManager.Show((EView)rdb.Tag);
+                _view.Show((EView)rdb.Tag);
         }
 
         private void rdb_Menu_Click(object sender, EventArgs e)
         {
             RadioButton rdb = sender as RadioButton;
-            _viewManager.Show((EView)rdb.Tag);
+            _view.Show((EView)rdb.Tag);
         }
 
         private void btn_Login_Click(object sender, EventArgs e)
@@ -316,7 +318,7 @@ namespace SW25
 
             safe(() => { _timer?.Stop(); _timer?.Dispose(); })();
 
-            safe(() => _viewManager.Dispose())();
+            safe(() => _view.Dispose())();
 
             safe(() => LogManager.Instance.Stop())();
 

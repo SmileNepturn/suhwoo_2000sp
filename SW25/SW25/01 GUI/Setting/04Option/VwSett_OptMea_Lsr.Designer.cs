@@ -42,22 +42,8 @@ namespace SW25.GUI.OptionUI
             this.cmb_strNdBinSelect = new System.Windows.Forms.ComboBox();
             this.cmb_NdReference = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.txt_strMinData = new SwComponent.ExTextBox();
-            this.txt_strPreNum2 = new SwComponent.ExTextBox();
-            this.txt_strPreNum1 = new SwComponent.ExTextBox();
-            this.txt_strPreRange2 = new SwComponent.ExTextBox();
-            this.txt_strPreRange1 = new SwComponent.ExTextBox();
-            this.txt_str2ndRate = new SwComponent.ExTextBox();
-            this.txt_strNdBinRange = new SwComponent.ExTextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.lbl_Separator22 = new System.Windows.Forms.Label();
-            this.txt_refMinData = new SwComponent.ExTextBox();
-            this.txt_refPreNum2 = new SwComponent.ExTextBox();
-            this.txt_refPreNum1 = new SwComponent.ExTextBox();
-            this.txt_refPreRange2 = new SwComponent.ExTextBox();
-            this.txt_refPreRange1 = new SwComponent.ExTextBox();
-            this.txt_ref2ndRate = new SwComponent.ExTextBox();
-            this.txt_refNdBinRange = new SwComponent.ExTextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
@@ -72,11 +58,32 @@ namespace SW25.GUI.OptionUI
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
-            this.txt_TblSpeed = new SwComponent.ExTextBox();
             this.label18 = new System.Windows.Forms.Label();
+            this.txt_TblSpeed = new SwComponent.ExTextBox();
+            this.txt_strMinData = new SwComponent.ExTextBox();
+            this.txt_strPreNum2 = new SwComponent.ExTextBox();
+            this.txt_strPreNum1 = new SwComponent.ExTextBox();
+            this.txt_strPreRange2 = new SwComponent.ExTextBox();
+            this.txt_strPreRange1 = new SwComponent.ExTextBox();
+            this.txt_str2ndRate = new SwComponent.ExTextBox();
+            this.txt_strNdBinRange = new SwComponent.ExTextBox();
+            this.txt_refMinData = new SwComponent.ExTextBox();
+            this.txt_refPreNum2 = new SwComponent.ExTextBox();
+            this.txt_refPreNum1 = new SwComponent.ExTextBox();
+            this.txt_refPreRange2 = new SwComponent.ExTextBox();
+            this.txt_refPreRange1 = new SwComponent.ExTextBox();
+            this.txt_ref2ndRate = new SwComponent.ExTextBox();
+            this.txt_refNdBinRange = new SwComponent.ExTextBox();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.label19 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.txt_RefArea = new SwComponent.ExTextBox();
+            this.label22 = new System.Windows.Forms.Label();
             this.pnl_AutoLevel.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_AutoLevel
@@ -268,132 +275,6 @@ namespace SW25.GUI.OptionUI
             this.label2.Text = "ND Filter Reference >";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // txt_strMinData
-            // 
-            this.txt_strMinData.ExMax = 60D;
-            this.txt_strMinData.ExMin = 0D;
-            this.txt_strMinData.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strMinData.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strMinData.ExWaterMark = "0";
-            this.txt_strMinData.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strMinData.ForeColor = System.Drawing.Color.Black;
-            this.txt_strMinData.IsPadEditing = false;
-            this.txt_strMinData.IsWaterMarkSuppressed = false;
-            this.txt_strMinData.Location = new System.Drawing.Point(1110, 180);
-            this.txt_strMinData.Name = "txt_strMinData";
-            this.txt_strMinData.Size = new System.Drawing.Size(150, 30);
-            this.txt_strMinData.TabIndex = 465;
-            this.txt_strMinData.Text = "0";
-            this.txt_strMinData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_strPreNum2
-            // 
-            this.txt_strPreNum2.ExMax = 60D;
-            this.txt_strPreNum2.ExMin = 0D;
-            this.txt_strPreNum2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strPreNum2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strPreNum2.ExWaterMark = "0";
-            this.txt_strPreNum2.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strPreNum2.ForeColor = System.Drawing.Color.Black;
-            this.txt_strPreNum2.IsPadEditing = false;
-            this.txt_strPreNum2.IsWaterMarkSuppressed = false;
-            this.txt_strPreNum2.Location = new System.Drawing.Point(926, 220);
-            this.txt_strPreNum2.Name = "txt_strPreNum2";
-            this.txt_strPreNum2.Size = new System.Drawing.Size(150, 30);
-            this.txt_strPreNum2.TabIndex = 464;
-            this.txt_strPreNum2.Text = "0";
-            this.txt_strPreNum2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_strPreNum1
-            // 
-            this.txt_strPreNum1.ExMax = 60D;
-            this.txt_strPreNum1.ExMin = 0D;
-            this.txt_strPreNum1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strPreNum1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strPreNum1.ExWaterMark = "0";
-            this.txt_strPreNum1.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strPreNum1.ForeColor = System.Drawing.Color.Black;
-            this.txt_strPreNum1.IsPadEditing = false;
-            this.txt_strPreNum1.IsWaterMarkSuppressed = false;
-            this.txt_strPreNum1.Location = new System.Drawing.Point(926, 180);
-            this.txt_strPreNum1.Name = "txt_strPreNum1";
-            this.txt_strPreNum1.Size = new System.Drawing.Size(150, 30);
-            this.txt_strPreNum1.TabIndex = 463;
-            this.txt_strPreNum1.Text = "0";
-            this.txt_strPreNum1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_strPreRange2
-            // 
-            this.txt_strPreRange2.ExMax = 60D;
-            this.txt_strPreRange2.ExMin = 0D;
-            this.txt_strPreRange2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strPreRange2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strPreRange2.ExWaterMark = "0";
-            this.txt_strPreRange2.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strPreRange2.ForeColor = System.Drawing.Color.Black;
-            this.txt_strPreRange2.IsPadEditing = false;
-            this.txt_strPreRange2.IsWaterMarkSuppressed = false;
-            this.txt_strPreRange2.Location = new System.Drawing.Point(725, 220);
-            this.txt_strPreRange2.Name = "txt_strPreRange2";
-            this.txt_strPreRange2.Size = new System.Drawing.Size(150, 30);
-            this.txt_strPreRange2.TabIndex = 462;
-            this.txt_strPreRange2.Text = "0";
-            this.txt_strPreRange2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_strPreRange1
-            // 
-            this.txt_strPreRange1.ExMax = 60D;
-            this.txt_strPreRange1.ExMin = 0D;
-            this.txt_strPreRange1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strPreRange1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strPreRange1.ExWaterMark = "0";
-            this.txt_strPreRange1.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strPreRange1.ForeColor = System.Drawing.Color.Black;
-            this.txt_strPreRange1.IsPadEditing = false;
-            this.txt_strPreRange1.IsWaterMarkSuppressed = false;
-            this.txt_strPreRange1.Location = new System.Drawing.Point(725, 180);
-            this.txt_strPreRange1.Name = "txt_strPreRange1";
-            this.txt_strPreRange1.Size = new System.Drawing.Size(150, 30);
-            this.txt_strPreRange1.TabIndex = 461;
-            this.txt_strPreRange1.Text = "0";
-            this.txt_strPreRange1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_str2ndRate
-            // 
-            this.txt_str2ndRate.ExMax = 60D;
-            this.txt_str2ndRate.ExMin = 0D;
-            this.txt_str2ndRate.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_str2ndRate.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_str2ndRate.ExWaterMark = "0";
-            this.txt_str2ndRate.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_str2ndRate.ForeColor = System.Drawing.Color.Black;
-            this.txt_str2ndRate.IsPadEditing = false;
-            this.txt_str2ndRate.IsWaterMarkSuppressed = false;
-            this.txt_str2ndRate.Location = new System.Drawing.Point(540, 180);
-            this.txt_str2ndRate.Name = "txt_str2ndRate";
-            this.txt_str2ndRate.Size = new System.Drawing.Size(150, 30);
-            this.txt_str2ndRate.TabIndex = 460;
-            this.txt_str2ndRate.Text = "0";
-            this.txt_str2ndRate.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_strNdBinRange
-            // 
-            this.txt_strNdBinRange.ExMax = 60D;
-            this.txt_strNdBinRange.ExMin = 0D;
-            this.txt_strNdBinRange.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_strNdBinRange.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_strNdBinRange.ExWaterMark = "0";
-            this.txt_strNdBinRange.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_strNdBinRange.ForeColor = System.Drawing.Color.Black;
-            this.txt_strNdBinRange.IsPadEditing = false;
-            this.txt_strNdBinRange.IsWaterMarkSuppressed = false;
-            this.txt_strNdBinRange.Location = new System.Drawing.Point(200, 180);
-            this.txt_strNdBinRange.Name = "txt_strNdBinRange";
-            this.txt_strNdBinRange.Size = new System.Drawing.Size(150, 30);
-            this.txt_strNdBinRange.TabIndex = 458;
-            this.txt_strNdBinRange.Text = "0";
-            this.txt_strNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
             // label10
             // 
             this.label10.BackColor = System.Drawing.Color.Transparent;
@@ -420,132 +301,6 @@ namespace SW25.GUI.OptionUI
             this.lbl_Separator22.Size = new System.Drawing.Size(1440, 2);
             this.lbl_Separator22.TabIndex = 455;
             this.lbl_Separator22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txt_refMinData
-            // 
-            this.txt_refMinData.ExMax = 60D;
-            this.txt_refMinData.ExMin = 0D;
-            this.txt_refMinData.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refMinData.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refMinData.ExWaterMark = "0";
-            this.txt_refMinData.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refMinData.ForeColor = System.Drawing.Color.Black;
-            this.txt_refMinData.IsPadEditing = false;
-            this.txt_refMinData.IsWaterMarkSuppressed = false;
-            this.txt_refMinData.Location = new System.Drawing.Point(1110, 65);
-            this.txt_refMinData.Name = "txt_refMinData";
-            this.txt_refMinData.Size = new System.Drawing.Size(150, 30);
-            this.txt_refMinData.TabIndex = 454;
-            this.txt_refMinData.Text = "0";
-            this.txt_refMinData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_refPreNum2
-            // 
-            this.txt_refPreNum2.ExMax = 60D;
-            this.txt_refPreNum2.ExMin = 0D;
-            this.txt_refPreNum2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refPreNum2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refPreNum2.ExWaterMark = "0";
-            this.txt_refPreNum2.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refPreNum2.ForeColor = System.Drawing.Color.Black;
-            this.txt_refPreNum2.IsPadEditing = false;
-            this.txt_refPreNum2.IsWaterMarkSuppressed = false;
-            this.txt_refPreNum2.Location = new System.Drawing.Point(926, 105);
-            this.txt_refPreNum2.Name = "txt_refPreNum2";
-            this.txt_refPreNum2.Size = new System.Drawing.Size(150, 30);
-            this.txt_refPreNum2.TabIndex = 453;
-            this.txt_refPreNum2.Text = "0";
-            this.txt_refPreNum2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_refPreNum1
-            // 
-            this.txt_refPreNum1.ExMax = 60D;
-            this.txt_refPreNum1.ExMin = 0D;
-            this.txt_refPreNum1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refPreNum1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refPreNum1.ExWaterMark = "0";
-            this.txt_refPreNum1.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refPreNum1.ForeColor = System.Drawing.Color.Black;
-            this.txt_refPreNum1.IsPadEditing = false;
-            this.txt_refPreNum1.IsWaterMarkSuppressed = false;
-            this.txt_refPreNum1.Location = new System.Drawing.Point(926, 65);
-            this.txt_refPreNum1.Name = "txt_refPreNum1";
-            this.txt_refPreNum1.Size = new System.Drawing.Size(150, 30);
-            this.txt_refPreNum1.TabIndex = 452;
-            this.txt_refPreNum1.Text = "0";
-            this.txt_refPreNum1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_refPreRange2
-            // 
-            this.txt_refPreRange2.ExMax = 60D;
-            this.txt_refPreRange2.ExMin = 0D;
-            this.txt_refPreRange2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refPreRange2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refPreRange2.ExWaterMark = "0";
-            this.txt_refPreRange2.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refPreRange2.ForeColor = System.Drawing.Color.Black;
-            this.txt_refPreRange2.IsPadEditing = false;
-            this.txt_refPreRange2.IsWaterMarkSuppressed = false;
-            this.txt_refPreRange2.Location = new System.Drawing.Point(725, 105);
-            this.txt_refPreRange2.Name = "txt_refPreRange2";
-            this.txt_refPreRange2.Size = new System.Drawing.Size(150, 30);
-            this.txt_refPreRange2.TabIndex = 451;
-            this.txt_refPreRange2.Text = "0";
-            this.txt_refPreRange2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_refPreRange1
-            // 
-            this.txt_refPreRange1.ExMax = 60D;
-            this.txt_refPreRange1.ExMin = 0D;
-            this.txt_refPreRange1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refPreRange1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refPreRange1.ExWaterMark = "0";
-            this.txt_refPreRange1.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refPreRange1.ForeColor = System.Drawing.Color.Black;
-            this.txt_refPreRange1.IsPadEditing = false;
-            this.txt_refPreRange1.IsWaterMarkSuppressed = false;
-            this.txt_refPreRange1.Location = new System.Drawing.Point(725, 65);
-            this.txt_refPreRange1.Name = "txt_refPreRange1";
-            this.txt_refPreRange1.Size = new System.Drawing.Size(150, 30);
-            this.txt_refPreRange1.TabIndex = 450;
-            this.txt_refPreRange1.Text = "0";
-            this.txt_refPreRange1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_ref2ndRate
-            // 
-            this.txt_ref2ndRate.ExMax = 60D;
-            this.txt_ref2ndRate.ExMin = 0D;
-            this.txt_ref2ndRate.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_ref2ndRate.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_ref2ndRate.ExWaterMark = "0";
-            this.txt_ref2ndRate.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_ref2ndRate.ForeColor = System.Drawing.Color.Black;
-            this.txt_ref2ndRate.IsPadEditing = false;
-            this.txt_ref2ndRate.IsWaterMarkSuppressed = false;
-            this.txt_ref2ndRate.Location = new System.Drawing.Point(540, 65);
-            this.txt_ref2ndRate.Name = "txt_ref2ndRate";
-            this.txt_ref2ndRate.Size = new System.Drawing.Size(150, 30);
-            this.txt_ref2ndRate.TabIndex = 449;
-            this.txt_ref2ndRate.Text = "0";
-            this.txt_ref2ndRate.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_refNdBinRange
-            // 
-            this.txt_refNdBinRange.ExMax = 60D;
-            this.txt_refNdBinRange.ExMin = 0D;
-            this.txt_refNdBinRange.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_refNdBinRange.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_refNdBinRange.ExWaterMark = "0";
-            this.txt_refNdBinRange.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_refNdBinRange.ForeColor = System.Drawing.Color.Black;
-            this.txt_refNdBinRange.IsPadEditing = false;
-            this.txt_refNdBinRange.IsWaterMarkSuppressed = false;
-            this.txt_refNdBinRange.Location = new System.Drawing.Point(200, 65);
-            this.txt_refNdBinRange.Name = "txt_refNdBinRange";
-            this.txt_refNdBinRange.Size = new System.Drawing.Size(150, 30);
-            this.txt_refNdBinRange.TabIndex = 322;
-            this.txt_refNdBinRange.Text = "0";
-            this.txt_refNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label13
             // 
@@ -730,6 +485,20 @@ namespace SW25.GUI.OptionUI
             this.label17.Text = "The table speed used during laser measurement in the manual.";
             this.label17.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             // 
+            // label18
+            // 
+            this.label18.BackColor = System.Drawing.Color.Transparent;
+            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label18.ForeColor = System.Drawing.Color.Black;
+            this.label18.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label18.Location = new System.Drawing.Point(10, 10);
+            this.label18.Name = "label18";
+            this.label18.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label18.Size = new System.Drawing.Size(450, 30);
+            this.label18.TabIndex = 310;
+            this.label18.Text = "Manual Measure Table Speed";
+            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // txt_TblSpeed
             // 
             this.txt_TblSpeed.ExMax = 60D;
@@ -748,24 +517,352 @@ namespace SW25.GUI.OptionUI
             this.txt_TblSpeed.Text = "0";
             this.txt_TblSpeed.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
-            // label18
+            // txt_strMinData
             // 
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label18.ForeColor = System.Drawing.Color.Black;
-            this.label18.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label18.Location = new System.Drawing.Point(10, 10);
-            this.label18.Name = "label18";
-            this.label18.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label18.Size = new System.Drawing.Size(450, 30);
-            this.label18.TabIndex = 310;
-            this.label18.Text = "Manual Measure Table Speed";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txt_strMinData.ExMax = 60D;
+            this.txt_strMinData.ExMin = 0D;
+            this.txt_strMinData.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strMinData.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strMinData.ExWaterMark = "0";
+            this.txt_strMinData.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strMinData.ForeColor = System.Drawing.Color.Black;
+            this.txt_strMinData.IsPadEditing = false;
+            this.txt_strMinData.IsWaterMarkSuppressed = false;
+            this.txt_strMinData.Location = new System.Drawing.Point(1110, 180);
+            this.txt_strMinData.Name = "txt_strMinData";
+            this.txt_strMinData.Size = new System.Drawing.Size(150, 30);
+            this.txt_strMinData.TabIndex = 465;
+            this.txt_strMinData.Text = "0";
+            this.txt_strMinData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_strPreNum2
+            // 
+            this.txt_strPreNum2.ExMax = 60D;
+            this.txt_strPreNum2.ExMin = 0D;
+            this.txt_strPreNum2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strPreNum2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strPreNum2.ExWaterMark = "0";
+            this.txt_strPreNum2.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strPreNum2.ForeColor = System.Drawing.Color.Black;
+            this.txt_strPreNum2.IsPadEditing = false;
+            this.txt_strPreNum2.IsWaterMarkSuppressed = false;
+            this.txt_strPreNum2.Location = new System.Drawing.Point(926, 220);
+            this.txt_strPreNum2.Name = "txt_strPreNum2";
+            this.txt_strPreNum2.Size = new System.Drawing.Size(150, 30);
+            this.txt_strPreNum2.TabIndex = 464;
+            this.txt_strPreNum2.Text = "0";
+            this.txt_strPreNum2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_strPreNum1
+            // 
+            this.txt_strPreNum1.ExMax = 60D;
+            this.txt_strPreNum1.ExMin = 0D;
+            this.txt_strPreNum1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strPreNum1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strPreNum1.ExWaterMark = "0";
+            this.txt_strPreNum1.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strPreNum1.ForeColor = System.Drawing.Color.Black;
+            this.txt_strPreNum1.IsPadEditing = false;
+            this.txt_strPreNum1.IsWaterMarkSuppressed = false;
+            this.txt_strPreNum1.Location = new System.Drawing.Point(926, 180);
+            this.txt_strPreNum1.Name = "txt_strPreNum1";
+            this.txt_strPreNum1.Size = new System.Drawing.Size(150, 30);
+            this.txt_strPreNum1.TabIndex = 463;
+            this.txt_strPreNum1.Text = "0";
+            this.txt_strPreNum1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_strPreRange2
+            // 
+            this.txt_strPreRange2.ExMax = 60D;
+            this.txt_strPreRange2.ExMin = 0D;
+            this.txt_strPreRange2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strPreRange2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strPreRange2.ExWaterMark = "0";
+            this.txt_strPreRange2.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strPreRange2.ForeColor = System.Drawing.Color.Black;
+            this.txt_strPreRange2.IsPadEditing = false;
+            this.txt_strPreRange2.IsWaterMarkSuppressed = false;
+            this.txt_strPreRange2.Location = new System.Drawing.Point(725, 220);
+            this.txt_strPreRange2.Name = "txt_strPreRange2";
+            this.txt_strPreRange2.Size = new System.Drawing.Size(150, 30);
+            this.txt_strPreRange2.TabIndex = 462;
+            this.txt_strPreRange2.Text = "0";
+            this.txt_strPreRange2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_strPreRange1
+            // 
+            this.txt_strPreRange1.ExMax = 60D;
+            this.txt_strPreRange1.ExMin = 0D;
+            this.txt_strPreRange1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strPreRange1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strPreRange1.ExWaterMark = "0";
+            this.txt_strPreRange1.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strPreRange1.ForeColor = System.Drawing.Color.Black;
+            this.txt_strPreRange1.IsPadEditing = false;
+            this.txt_strPreRange1.IsWaterMarkSuppressed = false;
+            this.txt_strPreRange1.Location = new System.Drawing.Point(725, 180);
+            this.txt_strPreRange1.Name = "txt_strPreRange1";
+            this.txt_strPreRange1.Size = new System.Drawing.Size(150, 30);
+            this.txt_strPreRange1.TabIndex = 461;
+            this.txt_strPreRange1.Text = "0";
+            this.txt_strPreRange1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_str2ndRate
+            // 
+            this.txt_str2ndRate.ExMax = 60D;
+            this.txt_str2ndRate.ExMin = 0D;
+            this.txt_str2ndRate.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_str2ndRate.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_str2ndRate.ExWaterMark = "0";
+            this.txt_str2ndRate.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_str2ndRate.ForeColor = System.Drawing.Color.Black;
+            this.txt_str2ndRate.IsPadEditing = false;
+            this.txt_str2ndRate.IsWaterMarkSuppressed = false;
+            this.txt_str2ndRate.Location = new System.Drawing.Point(540, 180);
+            this.txt_str2ndRate.Name = "txt_str2ndRate";
+            this.txt_str2ndRate.Size = new System.Drawing.Size(150, 30);
+            this.txt_str2ndRate.TabIndex = 460;
+            this.txt_str2ndRate.Text = "0";
+            this.txt_str2ndRate.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_strNdBinRange
+            // 
+            this.txt_strNdBinRange.ExMax = 60D;
+            this.txt_strNdBinRange.ExMin = 0D;
+            this.txt_strNdBinRange.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_strNdBinRange.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_strNdBinRange.ExWaterMark = "0";
+            this.txt_strNdBinRange.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_strNdBinRange.ForeColor = System.Drawing.Color.Black;
+            this.txt_strNdBinRange.IsPadEditing = false;
+            this.txt_strNdBinRange.IsWaterMarkSuppressed = false;
+            this.txt_strNdBinRange.Location = new System.Drawing.Point(200, 180);
+            this.txt_strNdBinRange.Name = "txt_strNdBinRange";
+            this.txt_strNdBinRange.Size = new System.Drawing.Size(150, 30);
+            this.txt_strNdBinRange.TabIndex = 458;
+            this.txt_strNdBinRange.Text = "0";
+            this.txt_strNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refMinData
+            // 
+            this.txt_refMinData.ExMax = 60D;
+            this.txt_refMinData.ExMin = 0D;
+            this.txt_refMinData.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refMinData.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refMinData.ExWaterMark = "0";
+            this.txt_refMinData.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refMinData.ForeColor = System.Drawing.Color.Black;
+            this.txt_refMinData.IsPadEditing = false;
+            this.txt_refMinData.IsWaterMarkSuppressed = false;
+            this.txt_refMinData.Location = new System.Drawing.Point(1110, 65);
+            this.txt_refMinData.Name = "txt_refMinData";
+            this.txt_refMinData.Size = new System.Drawing.Size(150, 30);
+            this.txt_refMinData.TabIndex = 454;
+            this.txt_refMinData.Text = "0";
+            this.txt_refMinData.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refPreNum2
+            // 
+            this.txt_refPreNum2.ExMax = 60D;
+            this.txt_refPreNum2.ExMin = 0D;
+            this.txt_refPreNum2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refPreNum2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refPreNum2.ExWaterMark = "0";
+            this.txt_refPreNum2.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refPreNum2.ForeColor = System.Drawing.Color.Black;
+            this.txt_refPreNum2.IsPadEditing = false;
+            this.txt_refPreNum2.IsWaterMarkSuppressed = false;
+            this.txt_refPreNum2.Location = new System.Drawing.Point(926, 105);
+            this.txt_refPreNum2.Name = "txt_refPreNum2";
+            this.txt_refPreNum2.Size = new System.Drawing.Size(150, 30);
+            this.txt_refPreNum2.TabIndex = 453;
+            this.txt_refPreNum2.Text = "0";
+            this.txt_refPreNum2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refPreNum1
+            // 
+            this.txt_refPreNum1.ExMax = 60D;
+            this.txt_refPreNum1.ExMin = 0D;
+            this.txt_refPreNum1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refPreNum1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refPreNum1.ExWaterMark = "0";
+            this.txt_refPreNum1.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refPreNum1.ForeColor = System.Drawing.Color.Black;
+            this.txt_refPreNum1.IsPadEditing = false;
+            this.txt_refPreNum1.IsWaterMarkSuppressed = false;
+            this.txt_refPreNum1.Location = new System.Drawing.Point(926, 65);
+            this.txt_refPreNum1.Name = "txt_refPreNum1";
+            this.txt_refPreNum1.Size = new System.Drawing.Size(150, 30);
+            this.txt_refPreNum1.TabIndex = 452;
+            this.txt_refPreNum1.Text = "0";
+            this.txt_refPreNum1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refPreRange2
+            // 
+            this.txt_refPreRange2.ExMax = 60D;
+            this.txt_refPreRange2.ExMin = 0D;
+            this.txt_refPreRange2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refPreRange2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refPreRange2.ExWaterMark = "0";
+            this.txt_refPreRange2.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refPreRange2.ForeColor = System.Drawing.Color.Black;
+            this.txt_refPreRange2.IsPadEditing = false;
+            this.txt_refPreRange2.IsWaterMarkSuppressed = false;
+            this.txt_refPreRange2.Location = new System.Drawing.Point(725, 105);
+            this.txt_refPreRange2.Name = "txt_refPreRange2";
+            this.txt_refPreRange2.Size = new System.Drawing.Size(150, 30);
+            this.txt_refPreRange2.TabIndex = 451;
+            this.txt_refPreRange2.Text = "0";
+            this.txt_refPreRange2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refPreRange1
+            // 
+            this.txt_refPreRange1.ExMax = 60D;
+            this.txt_refPreRange1.ExMin = 0D;
+            this.txt_refPreRange1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refPreRange1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refPreRange1.ExWaterMark = "0";
+            this.txt_refPreRange1.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refPreRange1.ForeColor = System.Drawing.Color.Black;
+            this.txt_refPreRange1.IsPadEditing = false;
+            this.txt_refPreRange1.IsWaterMarkSuppressed = false;
+            this.txt_refPreRange1.Location = new System.Drawing.Point(725, 65);
+            this.txt_refPreRange1.Name = "txt_refPreRange1";
+            this.txt_refPreRange1.Size = new System.Drawing.Size(150, 30);
+            this.txt_refPreRange1.TabIndex = 450;
+            this.txt_refPreRange1.Text = "0";
+            this.txt_refPreRange1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_ref2ndRate
+            // 
+            this.txt_ref2ndRate.ExMax = 60D;
+            this.txt_ref2ndRate.ExMin = 0D;
+            this.txt_ref2ndRate.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_ref2ndRate.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_ref2ndRate.ExWaterMark = "0";
+            this.txt_ref2ndRate.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_ref2ndRate.ForeColor = System.Drawing.Color.Black;
+            this.txt_ref2ndRate.IsPadEditing = false;
+            this.txt_ref2ndRate.IsWaterMarkSuppressed = false;
+            this.txt_ref2ndRate.Location = new System.Drawing.Point(540, 65);
+            this.txt_ref2ndRate.Name = "txt_ref2ndRate";
+            this.txt_ref2ndRate.Size = new System.Drawing.Size(150, 30);
+            this.txt_ref2ndRate.TabIndex = 449;
+            this.txt_ref2ndRate.Text = "0";
+            this.txt_ref2ndRate.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txt_refNdBinRange
+            // 
+            this.txt_refNdBinRange.ExMax = 60D;
+            this.txt_refNdBinRange.ExMin = 0D;
+            this.txt_refNdBinRange.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_refNdBinRange.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_refNdBinRange.ExWaterMark = "0";
+            this.txt_refNdBinRange.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_refNdBinRange.ForeColor = System.Drawing.Color.Black;
+            this.txt_refNdBinRange.IsPadEditing = false;
+            this.txt_refNdBinRange.IsWaterMarkSuppressed = false;
+            this.txt_refNdBinRange.Location = new System.Drawing.Point(200, 65);
+            this.txt_refNdBinRange.Name = "txt_refNdBinRange";
+            this.txt_refNdBinRange.Size = new System.Drawing.Size(150, 30);
+            this.txt_refNdBinRange.TabIndex = 322;
+            this.txt_refNdBinRange.Text = "0";
+            this.txt_refNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel3.Controls.Add(this.label19);
+            this.panel3.Controls.Add(this.label20);
+            this.panel3.Controls.Add(this.label21);
+            this.panel3.Controls.Add(this.txt_RefArea);
+            this.panel3.Controls.Add(this.label22);
+            this.panel3.Location = new System.Drawing.Point(0, 530);
+            this.panel3.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(750, 105);
+            this.panel3.TabIndex = 317;
+            // 
+            // label19
+            // 
+            this.label19.BackColor = System.Drawing.Color.Transparent;
+            this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label19.ForeColor = System.Drawing.Color.Red;
+            this.label19.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label19.Location = new System.Drawing.Point(530, 35);
+            this.label19.Name = "label19";
+            this.label19.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label19.Size = new System.Drawing.Size(150, 20);
+            this.label19.TabIndex = 315;
+            this.label19.Text = "max:30";
+            this.label19.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            // 
+            // label20
+            // 
+            this.label20.BackColor = System.Drawing.Color.Transparent;
+            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label20.ForeColor = System.Drawing.Color.DimGray;
+            this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label20.Location = new System.Drawing.Point(680, 65);
+            this.label20.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(50, 30);
+            this.label20.TabIndex = 313;
+            this.label20.Text = "mm";
+            this.label20.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label21
+            // 
+            this.label21.BackColor = System.Drawing.Color.Transparent;
+            this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label21.ForeColor = System.Drawing.Color.DimGray;
+            this.label21.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label21.Location = new System.Drawing.Point(10, 40);
+            this.label21.Name = "label21";
+            this.label21.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label21.Size = new System.Drawing.Size(500, 55);
+            this.label21.TabIndex = 312;
+            this.label21.Text = "Reference area length setting.\r\nThe reference area is defined as the length set f" +
+    "rom the starting position.";
+            this.label21.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_RefArea
+            // 
+            this.txt_RefArea.ExMax = 30D;
+            this.txt_RefArea.ExMin = 0D;
+            this.txt_RefArea.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_RefArea.ExWaterMark = "0";
+            this.txt_RefArea.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_RefArea.ForeColor = System.Drawing.Color.Black;
+            this.txt_RefArea.IsPadEditing = false;
+            this.txt_RefArea.IsWaterMarkSuppressed = false;
+            this.txt_RefArea.Location = new System.Drawing.Point(530, 55);
+            this.txt_RefArea.Name = "txt_RefArea";
+            this.txt_RefArea.Size = new System.Drawing.Size(150, 40);
+            this.txt_RefArea.TabIndex = 311;
+            this.txt_RefArea.Text = "0";
+            this.txt_RefArea.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label22
+            // 
+            this.label22.BackColor = System.Drawing.Color.Transparent;
+            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label22.ForeColor = System.Drawing.Color.Black;
+            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label22.Location = new System.Drawing.Point(10, 10);
+            this.label22.Name = "label22";
+            this.label22.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label22.Size = new System.Drawing.Size(450, 30);
+            this.label22.TabIndex = 310;
+            this.label22.Text = "Reference Area Distance";
+            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // VwSett_OptMea_Lsr
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
+            this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pnl_AutoLevel);
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -776,6 +873,8 @@ namespace SW25.GUI.OptionUI
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -825,5 +924,11 @@ namespace SW25.GUI.OptionUI
         private System.Windows.Forms.Label label17;
         private SwComponent.ExTextBox txt_TblSpeed;
         private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label label21;
+        private SwComponent.ExTextBox txt_RefArea;
+        private System.Windows.Forms.Label label22;
     }
 }

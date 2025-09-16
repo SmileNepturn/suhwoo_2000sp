@@ -38,7 +38,6 @@ namespace SW25.PosUI
         private bool _isJog;
         private double _step = 0;
 
-        private Label[] _lblName;
         private Label[] _lblPos;
         private Label[] _lblStat;
         private RadioButton[] _rdbCtrl;
@@ -52,8 +51,7 @@ namespace SW25.PosUI
             _list = PositionManager.List[seq]
                     .Select(item => new VwPosItem(item))
                     .ToList();
-
-            _lblName = new Label[6] { lbl_AxisName0, lbl_AxisName1, lbl_AxisName2, lbl_AxisName3, lbl_AxisName4, lbl_AxisName5 };
+    
             _lblPos = new Label[6] { lbl_Pos0, lbl_Pos1, lbl_Pos2, lbl_Pos3, lbl_Pos4, lbl_Pos5 };
             _lblStat = new Label[6] { lbl_Stat0, lbl_Stat1, lbl_Stat2, lbl_Stat3, lbl_Stat4, lbl_Stat5 };
             _rdbCtrl = new RadioButton[8] { rdb_100um, rdb_10um, rdb_1um, rdb_500um, rdb_50um, rdb_5um, rdb_Abs, rdb_Cus };
@@ -83,8 +81,9 @@ namespace SW25.PosUI
         public void Open()
         {
             cmb_Axis.SelectedIndex = 0;
-            Axis = EAx.IN_CONV_R1;
+            Axis = EAx.STAGE1_Y;
 
+            rdb_Jog.Checked = true;
             _isJog = true;
 
             Set();
@@ -104,7 +103,10 @@ namespace SW25.PosUI
         public void OnTick()
         {
             if (this.Enabled != Data.IsEnable)
+            {
                 this.Enabled = Data.IsEnable;
+            }
+
             if (Data.IsEnable)
             {
                 foreach (var ctrl in _list)
@@ -125,12 +127,19 @@ namespace SW25.PosUI
             }
 
             int nIdx = 0;
+            SwTools.Motion.IAxis pAxis;
+
             foreach (EAx axis in SeqManager.Axes[_seg])
             {
-                _lblPos[nIdx].Text = Motion.GetAxis(axis).GetEnc().ToString();
-                _lblStat[nIdx].Text = Motion.GetAxis(axis).GetBusy() ? "Running" : "Idle";
-
-                nIdx++;
+                if (axis != EAx.NONE)
+                {
+                    pAxis = Motion.GetAxis(axis);
+                    if (pAxis != null)
+                    {
+                        _lblPos[nIdx].Text = pAxis.GetEnc().ToString();
+                        _lblStat[nIdx].Text = pAxis.GetBusy() ? "Running" : "Idle";
+                    }
+                }
             }
 
             foreach (Label lbl in _inLbl)
@@ -263,13 +272,13 @@ namespace SW25.PosUI
             if (!rdb.Checked) return;
 
             _step = 0;
-            if (rdb == rdb_Jog) { _isJog = rdb.Checked; }
-            else if (rdb == rdb_Cus) { txt_Cus.Enabled = rdb.Checked; }
+            _isJog = rdb_Jog.Checked;
+            if (rdb == rdb_Cus) { txt_Cus.Enabled = rdb.Checked; }
             else if (rdb == rdb_Abs) 
             {
                 txt_Abs.Enabled = rdb.Checked; 
             }
-            else
+            else if (rdb != rdb_Jog)
             {
                 _step = SwMath.ToDouble(rdb.Tag.ToString());
             }
@@ -288,7 +297,7 @@ namespace SW25.PosUI
                     MessageManager.ShowNotice(EMessageType.ERROR, ret);
                     return;
                 }
-                Motion.Manager.GetAxis((int)_axis).MoveAbsF(pos);
+                Motion.GetAxis(_axis).MoveAbsF(pos);
             }
             else
             {
@@ -296,7 +305,7 @@ namespace SW25.PosUI
                 if (rdb_Cus.Checked)
                 { _step = SwMath.ToDouble(txt_Cus.Text); }
                 double step = (tag == 1) ? _step : -_step;
-                Motion.Manager.GetAxis((int)_axis).MoveRelS(step);
+                Motion.GetAxis(_axis).MoveRelS(step);
             }
         }
 
@@ -326,7 +335,7 @@ namespace SW25.PosUI
 
         private void btn_MeaMeca_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(_seg, EManual.GRD_MEASURE_MECA);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_ORIGIN);
         }
 
         private void btn_Stop_Click_1(object sender, EventArgs e)

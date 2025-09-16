@@ -47,13 +47,16 @@ namespace SW25
         GRD_MEASURE_PROBE,
         GRD_MEASURE_PROBE_REPEAT,
         GRD_MEASURE_PAD,
+        GRD_MEASURE_PAD_REF,
         GRD_MEASURE_WHEEL,
         GRD_MEASURE_WHEEL_TBL,
         GRD_MEASURE_DRESSER,
         GRD_MEASURE_DRESSER_TBL,
         GRD_MEASURE_TABLE,
         GRD_MEASURE_LASER,
-        GRD_MEASURE_MECA,
+        GRD_MEASURE_ORIGIN,
+        GRD_REPLACE_WHEEL,
+        GRD_REPLACE_DRESSER,
     }
 
     public static class SeqManager
@@ -148,7 +151,10 @@ namespace SW25
 
 
 
-            _seqMap[ESequence.STAGE1] = new SeqStage(ESequence.STAGE1, 0);
+
+
+            _seqMap[ESequence.STAGE1] = new SeqStage(Globals.STAGE_1);
+            _seqMap[ESequence.STAGE2] = new SeqStage(Globals.STAGE_2);
 
             //_seqMap[ESequence.LOADER] = new SeqLoader(ESequence.LOADER);
             //_seqMap[ESequence.INRAIL] = new SeqInrail(ESequence.INRAIL);
@@ -191,32 +197,73 @@ namespace SW25
             if (Data.State != EState.IDLE)
             { return; }
 
+            EErr err = _seqMap[seq].PreCheck(manual);
+            if (err != EErr.NONE)
+            {
+                Error.Set(err, "");
+                return;
+            }
+
             _seqMap[seq].Start(manual);
             _isChekcFinish = true;
             _preManual = manual;
             _manSeq = seq;
         }
 
-        private async static void _Start()
+        public static string GetManualName()
+        {
+            return GetManualName(_preManual);
+        }
+
+        public static string GetManualName(EManual seg)
+        {
+            if (Data.State == EState.AUTO) return "RUNNING";
+            else if (Data.State == EState.MANUAL)
+            {
+                switch (seg)
+                {
+                    case EManual.GRD_SERVO_ON: return "SERVO ON";
+                    case EManual.GRD_INITIAL: return "INITIAL";
+                    case EManual.GRD_WAIT: return "MOVE WAIT";
+                    case EManual.GRD_WARMUP: return "WARM UP";
+                    case EManual.GRD_CLEAN_TABLE: return "TABLE CLEANING";
+                    case EManual.GRD_CLEAN_STRIP: return "STRIP CLEANING";
+                    case EManual.GRD_GRINDING: return "GRINDING";
+                    case EManual.GRD_DRESSING: return "PAD DRESSING";
+                    case EManual.GRD_DRESSING_TBL: return "TABLE WHEEL DRESSING";
+                    case EManual.GRD_TABLE_GRINDING: return "TABLE GRINDING";
+                    case EManual.GRD_MEASURE_PROBE: return "MEASURE PROBE";
+                    case EManual.GRD_MEASURE_PROBE_REPEAT: return "REPEAT MEASURE PROBE";
+                    case EManual.GRD_MEASURE_PAD: return "MEASURE PAD";
+                    case EManual.GRD_MEASURE_WHEEL: return "MEASURE WHEEL";
+                    case EManual.GRD_MEASURE_WHEEL_TBL: return "MEASURE TABLE WHEEL";
+                    case EManual.GRD_MEASURE_DRESSER: return "MEASURE DRESSER";
+                    case EManual.GRD_MEASURE_DRESSER_TBL: return "MEASURE TABLE DRESSER";
+                    case EManual.GRD_MEASURE_TABLE: return "MEASURE TABLE";
+                    case EManual.GRD_MEASURE_LASER: return "MEASURE LASER";
+                    case EManual.GRD_MEASURE_ORIGIN: return "MEASURE ORIGIN";
+                    default: return seg.ToString();
+                }
+            }
+            else
+            { return ""; }
+        }
+
+        private static void _Start()
         {
             if (Data.State != EState.IDLE)
             { return; }
 
-            if (Data.IsButton[0] && !_isShow)
+            if (Data.IsButton[0])
             {
-                _isShow = true;
-                TInputMessage parm = new TInputMessage
+                EErr err = _seqMap[ESequence.STAGE1].PreCheck(EManual.GRD_GRINDING);
+                if (err != EErr.NONE)
                 {
-                    IsVisible2 = false,
-                    Title1 = "Strip ID"
-                };
-                var (isOk, value1, value2) = await MessageManager.ShowInputAsync(parm);
-                if (isOk)
-                {
-                    Data.Grind[0].StripID = value1;
-                    _seqMap[ESequence.STAGE1].Start(EManual.GRD_GRINDING);
+                    Error.Set(err, "");
+                    return;
                 }
-                _isShow = false;
+
+                _seqMap[ESequence.STAGE1].Start(EManual.GRD_GRINDING);
             }
             Data.IsButton[0] = false;
         }
@@ -233,6 +280,18 @@ namespace SW25
                     }
                 }
                 Data.IsButton[1] = false;
+            }
+            else
+            {
+                // 스탑버튼이 안눌린상태에서 메인상태가 에러면 남은 시퀀스도 스탑으로 조정
+                if (Data.State == EState.ERROR)
+                {
+                    foreach (var seq in _seqMap.Values)
+                    {
+                        if (seq.State == EState.AUTO || seq.State == EState.MANUAL)
+                        { seq.Stop(); }
+                    }
+                }
             }
         }
 
@@ -302,35 +361,35 @@ namespace SW25
 
             if (Data.State == EState.ERROR) { return; }
 
-            if (!Io.Get(EIo.X_MAIN_AIR1))
+            if (!Io.Get(EIo.X_STAGE1_MAIN_AIR1))
             {
                 Error.Set(EErr.MAIN_PRESSURE1_ERROR, "Air pressure #1 is low.");
             }
-            else if (!Io.Get(EIo.X_MAIN_AIR2))
+            else if (!Io.Get(EIo.X_STAGE1_MAIN_AIR2))
             {
                 Error.Set(EErr.MAIN_PRESSURE2_ERROR, "Air pressure #2 is low.");
             }
-            else if (!Io.Get(EIo.X_MAIN_CONTROL_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS1_CONTROL_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_CONTROL_OFF, "The main control unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_MAIN_SERVO_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS1_MOTOR_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_SERVO_OFF, "The servo unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_MAIN_SERVO_CONTROL_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS1_SERVO_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_SERVO_CONTROL_OFF, "The servo control unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_MAIN_SPINDLE_Z_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS1_SPINDLEZ_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_SPINDLE_Z_OFF, "The spindle Z-axis unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_MAIN_SPINDLE_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS2_SPINDLE_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_SPINDLE_OFF, "The spindle unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_MAIN_PUMP_POWER_ON))
+            else if (!Io.Get(EIo.X_MAIN_GPS2_PUMP_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_PUMP_OFF, "The pump unit is not receiving power.");
             }

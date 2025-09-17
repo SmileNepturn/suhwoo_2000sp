@@ -562,9 +562,9 @@ namespace SW25
         Y_STAGE1_NCG3_AIR1_OFF      = 10217,        //Y229    [A] Stage-1 NCG-3 Air Blower-1 Off Sol
         Y_STAGE1_NCG3_AIR2_ON       = 10218,        //Y22A    [A] Stage-1 NCG-3 Air Blower-2 On Sol
         Y_STAGE1_NCG3_AIR2_OFF      = 10219,        //Y22B    [A] Stage-1 NCG-3 Air Blower-2 Off Sol
-        Y_STAGE1_NCG1_AIR3_ON       = 10220,        //Y22C    [A] Stage-1 NCG-1 Air Blower-3 On Sol
-        Y_STAGE1_NCG2_AIR3_ON       = 10221,        //Y22D    [A] Stage-1 NCG-2 Air Blower-3 On Sol
-        Y_STAGE1_NCG3_AIR3_ON       = 10222,        //Y22E    [A] Stage-1 NCG-3 Air Blower-3 On Sol
+        Y_STAGE1_NCG1_LENZ_AIR_ON   = 10220,        //Y22C    [A] Stage-1 NCG-1 Lenz Air Blower-3 On Sol
+        Y_STAGE1_NCG2_LENZ_AIR_ON   = 10221,        //Y22D    [A] Stage-1 NCG-2 Lenz Air Blower-3 On Sol
+        Y_STAGE1_NCG3_LENZ_AIR_ON   = 10222,        //Y22E    [A] Stage-1 NCG-3 Lenz Air Blower-3 On Sol
 
         Y_STAGE1_NCG_START         = 10234,        //Y23A    [A] Stage-1 NCG Storage Start/Stop
 
@@ -621,9 +621,9 @@ namespace SW25
         Y_STAGE2_NCG3_AIR1_OFF      = 10345,        //Y329    [A] Stage-1 NCG-3 Air Blower-1 Off Sol
         Y_STAGE2_NCG3_AIR2_ON       = 10346,        //Y32A    [A] Stage-1 NCG-3 Air Blower-2 On Sol
         Y_STAGE2_NCG3_AIR2_OFF      = 10347,        //Y32B    [A] Stage-1 NCG-3 Air Blower-2 Off Sol
-        Y_STAGE2_NCG1_AIR3_ON       = 10348,        //Y32C    [A] Stage-1 NCG-1 Air Blower-3 On Sol
-        Y_STAGE2_NCG2_AIR3_ON       = 10349,        //Y32D    [A] Stage-1 NCG-2 Air Blower-3 On Sol
-        Y_STAGE2_NCG3_AIR3_ON       = 10350,        //Y32E    [A] Stage-1 NCG-3 Air Blower-3 On Sol
+        Y_STAGE2_NCG1_LENZ_AIR_ON   = 10348,        //Y32C    [A] Stage-1 NCG-1 Air Blower-3 On Sol
+        Y_STAGE2_NCG2_LENZ_AIR_ON   = 10349,        //Y32D    [A] Stage-1 NCG-2 Lenz Air Blower-3 On Sol
+        Y_STAGE2_NCG3_LENZ_AIR_ON   = 10350,        //Y32E    [A] Stage-1 NCG-3 Lenz Air Blower-3 On Sol
                                         
         Y_STAGE2_NCG_START          = 10362,        //Y33A    [A] Stage-2 NCG1 Storage Start/Stop
 

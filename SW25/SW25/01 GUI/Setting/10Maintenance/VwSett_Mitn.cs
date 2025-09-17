@@ -59,11 +59,11 @@ namespace SW25.GUI
         {
             bool isAct = ckb_AllWater.Checked;
 
-            IoUnitManager.Get(EIoUnitID.TCLEANER_WKNIFE).Set(isAct);
-            IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Set(isAct);
-            IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Set(isAct);
-            IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Set(isAct);
-            IoUnitManager.Get(EIoUnitID.TABLE_WATER).Set(isAct);
+            IoUnitManager.Get(EIoUnitID.TCLEANER1_WKNIFE).Set(isAct);
+            IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Set(isAct);
+            IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Set(isAct);
+            IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Set(isAct);
+            IoUnitManager.Get(EIoUnitID.TABLE1_WATER).Set(isAct);
         }
 
         private async void ckb_AirPurge_Click(object sender, EventArgs e)

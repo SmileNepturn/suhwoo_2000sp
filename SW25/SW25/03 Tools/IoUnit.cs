@@ -12,34 +12,61 @@ namespace SW25
     {
         NONE,
 
-        TCLEANER_DOWN,
-        TCLEANER_SPONGE,
-        TCLEANER_WKNIFE,
-        TCLEANER_AKNIFE,
+        TCLEANER1_DOWN,
+        TCLEANER1_SPONGE,
+        TCLEANER1_WKNIFE,
+        TCLEANER1_AKNIFE,
 
-        SPINDLE_COOLANT,
-        //SPINDLE_PURGE,
-        SPINDLE_WATER,
-        GRINDING_WATER,
-        WHEEL_CLEANER,
+        TCLEANER2_DOWN,
+        TCLEANER2_SPONGE,
+        TCLEANER2_WKNIFE,
+        TCLEANER2_AKNIFE,
 
-        TABLE_WATER,
-        TABLE_EJECT,
-        TABLE_VACCUM1,
-        // TABLE_VACCUM2,
+
+        SPINDLE1_COOLANT,
+        SPINDLE1_WATER,
+        GRINDING1_WATER,
+        WHEEL1_CLEANER,
+
+        SPINDLE2_COOLANT,
+        SPINDLE2_WATER,
+        GRINDING2_WATER,
+        WHEEL2_CLEANER,
+
+
+        TABLE1_WATER,
+        TABLE1_EJECT,
+        TABLE1_VACCUM,
+
+        TABLE2_WATER,
+        TABLE2_EJECT,
+        TABLE2_VACCUM,
 
         PUMP1_RUN,
         PUMP2_RUN,
 
-        LASER1_AIR,
-        LASER2_AIR,
-        LASER3_AIR,
+        LASER1_AIR1,
+        LASER1_AIR2,
+        LASER1_AIR3,
 
-        //LASER1_PURGE,
-        //LASER2_PURGE,
-        //LASER3_PURGE,
+        LASER2_AIR1,
+        LASER2_AIR2,
+        LASER2_AIR3,
 
-        PROBE_BLOWER,
+
+        LASER1_PURGE1,
+        LASER1_PURGE2,
+        LASER1_PURGE3,
+
+        LASER2_PURGE1,
+        LASER2_PURGE2,
+        LASER2_PURGE3,
+
+        PROBE1_BLOWER,
+        PROBE2_BLOWER,
+
+        VISION1_SHUTTER,            // Vision 영역 셔터 동작
+
         //PROBE_SHUTTER_OPEN,
     }
 

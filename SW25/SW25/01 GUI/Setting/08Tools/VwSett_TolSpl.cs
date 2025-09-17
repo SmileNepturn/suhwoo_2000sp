@@ -148,7 +148,7 @@ namespace SW25.GUI.ToolUI
         {
             Spindle.Manager.GetSpl(_spindleIndex).SetServo(true);
 
-            IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Set(true);
+            IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Set(true);
         }
 
         private void btn_SrvOff_Click(object sender, EventArgs e)

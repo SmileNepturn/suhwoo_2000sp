@@ -1227,7 +1227,7 @@ namespace SW25.Sequence
                 case STEP_START + 2:
                     {
                         _spl.SetServo(true);
-                        IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Init();
+                        IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Init();
                         _Log("Spindle servo on.");
                         _step++;
                         break;
@@ -2038,26 +2038,26 @@ namespace SW25.Sequence
             // 동작중 실시간 체크
             if (!Data.Mst.IsVirtualGrinding && STEP_ACTION1 <= _step && _step < STEP_FINAL)
             {
-                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
 
-                if (!IoUnitManager.Get(EIoUnitID.TABLE_VACCUM1).Check(true) )
+                if (!IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Check(true) )
                     //|| !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
                 {
                     _err = EErr.GRIND_TABLE_VACUUM_ERROR;
@@ -2489,19 +2489,19 @@ namespace SW25.Sequence
             // 동작중 실시간 체크
             if (STEP_ACTION1 <= _step && _step < STEP_FINAL)
             {
-                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
@@ -2792,19 +2792,19 @@ namespace SW25.Sequence
             // 동작중 실시간 체크
             if (STEP_ACTION1 <= _step && _step < STEP_FINAL)
             {
-                if (IoUnitManager.Get(EIoUnitID.SPINDLE_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.GRINDING_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
-                if (IoUnitManager.Get(EIoUnitID.WHEEL_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
+                if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
                     _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
@@ -4514,7 +4514,7 @@ namespace SW25.Sequence
         public void Cycle_MeasureLaser(string key)
         {
             // 동작중 실시간 체크
-            if (!IoUnitManager.Get(EIoUnitID.TABLE_VACCUM1).Check(true) )
+            if (!IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Check(true) )
                 // || !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
             {
                 _err = EErr.GRIND_TABLE_VACUUM_ERROR;

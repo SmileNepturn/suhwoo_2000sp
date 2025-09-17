@@ -71,6 +71,7 @@
     <Compile Include="ExDoubleBufferPanel.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="ExEnum.cs" />
     <Compile Include="ExFlowLayoutPanel.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -80,6 +81,8 @@
     <Compile Include="ExGauge.Designer.cs">
       <DependentUpon>ExGauge.cs</DependentUpon>
     </Compile>
+    <Compile Include="ExButton.cs" />
+    <Compile Include="ExPanel.cs" />
     <Compile Include="ExListBox.cs">
       <SubType>Component</SubType>
     </Compile>

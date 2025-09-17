@@ -38,8 +38,8 @@ namespace SW25.Sequence
         private void _SplRun(int rpm)
         {
             _timerSpl.Restart(TIMEOUT_SPL);
-            if (IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Check(false))
-            { IoUnitManager.Get(EIoUnitID.SPINDLE_COOLANT).Set(true); }
+            if (IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Check(false))
+            { IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Set(true); }
             _spl.Run(rpm);
             _Log($"Spindle run.  RPM:{rpm}");
         }
@@ -112,7 +112,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanDown(bool act)
         {
             string text = $"Top cleaner {(act ? "down" : "up")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER_DOWN, act, EErr.GRIND_TOPCLEANER_MOVE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_DOWN, act, EErr.GRIND_TOPCLEANER_MOVE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanSpongeOn(bool act)
         {
             string text = $"Top cleaner sponge water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER_SPONGE, act, EErr.GRIND_TOPCLEANER_SPONGE_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_SPONGE, act, EErr.GRIND_TOPCLEANER_SPONGE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanWKnifeOn(bool act)
         {
             string text = $"Top cleaner water knife {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER_WKNIFE, act, EErr.GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_WKNIFE, act, EErr.GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanAKnifeOn(bool act)
         {
             string text = $"Top cleaner air knife {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER_AKNIFE, act, EErr.GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_AKNIFE, act, EErr.GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT, text);
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace SW25.Sequence
         private bool _Func_SplCoolantOn(bool act)
         {
             string text = $"Spindle coolant {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.SPINDLE_COOLANT, act, EErr.GRIND_SPINDLE_COOLANT_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.SPINDLE1_COOLANT, act, EErr.GRIND_SPINDLE_COOLANT_TIMEOUT, text);
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace SW25.Sequence
         private bool _Func_SplWaterOn(bool act)
         {
             string text = $"Spindle water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.SPINDLE_WATER, act, EErr.GRIND_SPINDLE_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.SPINDLE1_WATER, act, EErr.GRIND_SPINDLE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace SW25.Sequence
         private bool _Func_WCleanerOn(bool act)
         {
             string text = $"Wheel cleaner {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.WHEEL_CLEANER, act, EErr.GRIND_WHEEL_CLEANER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.WHEEL1_CLEANER, act, EErr.GRIND_WHEEL_CLEANER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -189,7 +189,7 @@ namespace SW25.Sequence
         private bool _Func_GrdWaterOn(bool act)
         {
             string text = $"Grinding water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.GRINDING_WATER, act, EErr.GRIND_GRINDING_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.GRINDING1_WATER, act, EErr.GRIND_GRINDING_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -198,22 +198,22 @@ namespace SW25.Sequence
         /// <param name="num">0:1번테이블  1:2번테이블</param>
         /// <param name="act">ON/OFF</param>
         /// <returns></returns>
-        private bool _Func_TableVacuum1On(int num, bool act)
+        private bool _Func_TableVacuumOn(int num, bool act)
         {
             string text = $"Table vacuum {num + 1} {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TABLE_VACCUM1 + num, act, EErr.GRIND_TABLE_VACUUM_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TABLE1_VACCUM + num, act, EErr.GRIND_TABLE_VACUUM_TIMEOUT, text);
         }
 
         private bool _Func_TableEjectOn(bool act)
         {
             string text = $"Table eject {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TABLE_EJECT, act, EErr.GRIND_TABLE_EJECT_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TABLE1_EJECT, act, EErr.GRIND_TABLE_EJECT_TIMEOUT, text);
         }
 
         private bool _Func_TableWaterOn(bool act)
         {
             string text = $"Table water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TABLE_WATER, act, EErr.GRIND_TABLE_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TABLE1_WATER, act, EErr.GRIND_TABLE_WATER_TIMEOUT, text);
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace SW25.Sequence
         private bool _Func_LaserAirOn(int head, bool act)
         {
             string text = $"Laser head {head + 1} air blower {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.LASER1_AIR + head, act, EErr.GRIND_LASER_ERROR, text);
+            return _ExecIoUnit(EIoUnitID.LASER1_AIR1 + head, act, EErr.GRIND_LASER_ERROR, text);
         }
 
         private bool _Func_LaserAirAllOn(bool act)
@@ -278,7 +278,7 @@ namespace SW25.Sequence
         private bool _Func_PrbBlowerOn(bool act)
         {
             string text = $"Probe blower {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.PROBE_BLOWER, act, EErr.GRIND_PROBE_BLOWER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.PROBE1_BLOWER, act, EErr.GRIND_PROBE_BLOWER_TIMEOUT, text);
         }
 
         /// <summary>

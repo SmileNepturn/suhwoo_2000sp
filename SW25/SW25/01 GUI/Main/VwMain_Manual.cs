@@ -63,11 +63,11 @@ namespace SW25.GUI
             btn_MeaDrs.Tag = EManual.GRD_MEASURE_DRESSER;
             btn_Drs.Tag = EManual.GRD_DRESSING;
 
-            ckb_TcDown.Tag = EIoUnitID.TCLEANER_DOWN;
-            ckb_TcAKnife.Tag = EIoUnitID.TCLEANER_AKNIFE;
-            ckb_TcWKnife.Tag = EIoUnitID.TCLEANER_WKNIFE;
-            ckb_TcSponge.Tag = EIoUnitID.TCLEANER_SPONGE;
-            ckb_PrbBlow.Tag = EIoUnitID.PROBE_BLOWER;
+            ckb_TcDown.Tag = EIoUnitID.TCLEANER1_DOWN;
+            ckb_TcAKnife.Tag = EIoUnitID.TCLEANER1_AKNIFE;
+            ckb_TcWKnife.Tag = EIoUnitID.TCLEANER1_WKNIFE;
+            ckb_TcSponge.Tag = EIoUnitID.TCLEANER1_SPONGE;
+            ckb_PrbBlow.Tag = EIoUnitID.PROBE1_BLOWER;
         }
 
         public void Open()

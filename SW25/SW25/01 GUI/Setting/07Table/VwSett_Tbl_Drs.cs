@@ -1,6 +1,7 @@
 ﻿using SW25.Files;
 using SwComponent;
 using SwComponent.PAD;
+using SwTools.Motion;
 using SwUtil;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ namespace SW25.GUI.TABLE
     {
         private ExNumberPadHelper _padHelper; // pad 가져오기 위해
 
+        private Label[] _lblMotName = new Label[6];
         private Label[] _lblMotStat = new Label[6];
         private Label[] _lblMotPos = new Label[6];
         private Label[] _lblMotVel = new Label[6];
@@ -49,13 +51,14 @@ namespace SW25.GUI.TABLE
             _table = Data.Table[_nStage];
             _data.CurrentStep = -1; // 프로그램 시작시 0번째 lbl의 색이 lime으로 설정되는 것을 방지
 
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < _lblMotName.Length; i++)
             {
+                _lblMotName[i] = pnl_Motion.Controls[$"lbl_AxisName{i}"] as Label;
                 _lblMotStat[i] = pnl_Motion.Controls[$"lbl_Status{i}"] as Label;
                 _lblMotPos[i] = pnl_Motion.Controls[$"lbl_Pos{i}"] as Label;
                 _lblMotVel[i] = pnl_Motion.Controls[$"lbl_Vel{i}"] as Label;
-                _lblCnt[i] = pnl_Para.Controls[$"lbl_Count{i}"] as Label;
             }
+
             for (int i = 0; i < 3; i++) 
             {
                 _pbx[i] = pnl_Para.Controls[$"pbx_Step{i + 2}"] as PictureBox;
@@ -105,14 +108,19 @@ namespace SW25.GUI.TABLE
             btn_MeaDrs.Enabled = Data.IsEnable;
             btn_MeaWhl.Enabled = Data.IsEnable;
 
-            
+            int num = 0;
+            IAxis pAxis;
+
             foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
-                int num = (int)axis;
-                _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
-                _lblMotStat[num].BackColor = Globals.COLOR_GL[Motion.Manager.GetAxis(num).GetBusy()];
-                _lblMotPos[num].Text = Motion.Manager.GetAxis(num).GetEnc().ToString();
-                _lblMotVel[num].Text = Motion.Manager.GetAxis(num).GetVel().ToString();
+                pAxis = Motion.Manager.GetAxis((int)axis);
+               
+                _lblMotStat[num].Text = pAxis.GetBusy() ? "Running" : "Idle";
+                _lblMotStat[num].BackColor = Globals.COLOR_GL[pAxis.GetBusy()];
+                _lblMotPos[num].Text = pAxis.GetEnc().ToString();
+                _lblMotVel[num].Text = pAxis.GetVel().ToString();
+
+                num++;
             }
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();

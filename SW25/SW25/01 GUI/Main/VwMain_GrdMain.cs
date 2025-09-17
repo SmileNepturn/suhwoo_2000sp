@@ -21,10 +21,10 @@ namespace SW25.GUI
         {
             InitializeComponent();
 
-            ckb_Vac1.Tag = EIoUnitID.TABLE_VACCUM1;
-            ckb_Vac2.Tag = EIoUnitID.TABLE_VACCUM1;  // ?? EIoUnitID.TABLE_VACCUM2;
-            ckb_Ejt.Tag = EIoUnitID.TABLE_EJECT;
-            ckb_Wtr.Tag = EIoUnitID.TABLE_WATER;
+            ckb_Vac1.Tag = EIoUnitID.TABLE1_VACCUM;
+            ckb_Vac2.Tag = EIoUnitID.TABLE1_VACCUM;  // ?? EIoUnitID.TABLE_VACCUM2;
+            ckb_Ejt.Tag = EIoUnitID.TABLE1_EJECT;
+            ckb_Wtr.Tag = EIoUnitID.TABLE1_WATER;
         }
 
         public void Open()
@@ -60,10 +60,10 @@ namespace SW25.GUI
             lbl_GrdDep.Text = Data.Grind[0].Para.Depth.ToString();
             lbl_GrdSpk.Text = Data.Grind[0].Para.Spark.ToString();
 
-            _UpdateIoCheckBox(ckb_Vac1, EIoUnitID.TABLE_VACCUM1);
-            _UpdateIoCheckBox(ckb_Vac2, EIoUnitID.TABLE_VACCUM1);  // ?? EIoUnitID.TABLE_VACCUM2);
-            _UpdateIoCheckBox(ckb_Ejt, EIoUnitID.TABLE_EJECT);
-            _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE_WATER);
+            _UpdateIoCheckBox(ckb_Vac1, EIoUnitID.TABLE1_VACCUM);
+            _UpdateIoCheckBox(ckb_Vac2, EIoUnitID.TABLE1_VACCUM);  // ?? EIoUnitID.TABLE_VACCUM2);
+            _UpdateIoCheckBox(ckb_Ejt, EIoUnitID.TABLE1_EJECT);
+            _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE1_WATER);
             ckb_Lamp.Checked = Io.Get(EIo.Y_MAIN_ROOM_LAMP);
 
             lbl_YPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Y).GetEnc().ToString();

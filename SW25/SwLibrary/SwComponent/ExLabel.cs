@@ -17,8 +17,6 @@ namespace SwComponent
     using System.Drawing.Drawing2D;
     using System.Windows.Forms;
 
-    namespace CustomControls
-    {
         [DesignerCategory("Code")]
         public class ExLabel : Label
         {
@@ -85,26 +83,30 @@ namespace SwComponent
                 g.SmoothingMode = SmoothingMode.AntiAlias;
 
                 Rectangle rect = ClientRectangle;
-                float halfBorder = borderWidth / 2f;
-                RectangleF inner = new RectangleF(rect.X + halfBorder, rect.Y + halfBorder,
-                                                  Math.Max(0, rect.Width - borderWidth),
-                                                  Math.Max(0, rect.Height - borderWidth));
+                RectangleF inner = new RectangleF(rect.X, rect.Y, rect.Width - 1, rect.Height - 1);
 
                 using (GraphicsPath path = CreatePath(inner, cornerMode, cornerRadius, cornerOption))
                 {
-                    // 디자인 타임에서도 보이게 강제 채움
+                    // 배경 채우기
                     if (drawFill || DesignMode)
                     {
                         using (Brush b = new SolidBrush(BackColor))
                             g.FillPath(b, path);
                     }
 
+                    // 외곽선 그리기
                     if (borderWidth > 0)
                     {
                         using (Pen p = new Pen(borderColor, borderWidth))
+                        {
+                            p.LineJoin = LineJoin.Round;   // 꺾임 부드럽게
+                            p.StartCap = LineCap.Round;    // 시작점 둥글게
+                            p.EndCap = LineCap.Round;      // 끝점 둥글게
                             g.DrawPath(p, path);
+                        }
                     }
 
+                    // 텍스트 출력
                     DrawLabelText(g, rect);
                 }
             }
@@ -157,13 +159,21 @@ namespace SwComponent
 
                 if (mode == CornerMode.Round)
                 {
-                    if (tl) path.AddArc(left, top, 2 * rr, 2 * rr, 180, 90); else path.AddLine(left, top, left, top);
-                    if (tr) path.AddArc(right - 2 * rr, top, 2 * rr, 2 * rr, 270, 90); else path.AddLine(right, top, right, top);
-                    if (br) path.AddArc(right - 2 * rr, bottom - 2 * rr, 2 * rr, 2 * rr, 0, 90); else path.AddLine(right, bottom, right, bottom);
-                    if (bl) path.AddArc(left, bottom - 2 * rr, 2 * rr, 2 * rr, 90, 90); else path.AddLine(left, bottom, left, bottom);
+                    if (tl) path.AddArc(left, top, 2 * rr, 2 * rr, 180, 90);
+                    else path.AddLine(left, top, left, top);
+
+                    if (tr) path.AddArc(right - 2 * rr, top, 2 * rr, 2 * rr, 270, 90);
+                    else path.AddLine(right, top, right, top);
+
+                    if (br) path.AddArc(right - 2 * rr, bottom - 2 * rr, 2 * rr, 2 * rr, 0, 90);
+                    else path.AddLine(right, bottom, right, bottom);
+
+                    if (bl) path.AddArc(left, bottom - 2 * rr, 2 * rr, 2 * rr, 90, 90);
+                    else path.AddLine(left, bottom, left, bottom);
+
                     path.CloseFigure();
                 }
-                else
+                else if (mode == CornerMode.Bevel)
                 {
                     PointF p1 = new PointF(left + (tl ? rr : 0), top);
                     PointF p2 = new PointF(right - (tr ? rr : 0), top);
@@ -182,26 +192,30 @@ namespace SwComponent
             }
         }
 
-        [Flags]
-        public enum CornerOption
-        {
-            None = 0,
-            TopLeft = 1,
-            TopRight = 2,
-            BottomRight = 4,
-            BottomLeft = 8,
-            All = TopLeft | TopRight | BottomRight | BottomLeft,
-            Left = TopLeft | BottomLeft,
-            Right = TopRight | BottomRight
-        }
+        //[Flags]
+        //public enum CornerOption
+        //{
+        //    None = 0,
+        //    TopLeft = 1,
+        //    TopRight = 2,
+        //    BottomRight = 4,
+        //    BottomLeft = 8,
+        //    All = TopLeft | TopRight | BottomRight | BottomLeft,
+        //    Left = TopLeft | BottomLeft,
+        //    Right = TopRight | BottomRight,
+        //    Top = TopLeft | TopRight,
+        //    Bottom = BottomLeft | BottomRight,
+        //    TLeft_BRight = TopLeft | BottomRight,
+        //    TRight_BLeft = TopRight | BottomLeft,
+        //}
 
-        public enum CornerMode
-        {
-            None,
-            Round,
-            Bevel
-        }
-    }
+        //public enum CornerMode
+        //{
+        //    None,
+        //    Round,
+        //    Bevel
+        //}
+   // }
 
 
 

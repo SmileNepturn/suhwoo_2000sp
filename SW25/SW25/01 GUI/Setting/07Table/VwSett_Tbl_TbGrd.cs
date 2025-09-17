@@ -1,5 +1,6 @@
 ﻿using SwComponent;
 using SwComponent.PAD;
+using SwTools.Motion;
 using SwUtil;
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,10 @@ namespace SW25.GUI.TABLE
     {
         private ExNumberPadHelper _padHelper;
 
-        private Label[] _lblMotStat = new Label[5];
-        private Label[] _lblMotPos = new Label[5];
-        private Label[] _lblMotVel = new Label[5];
+        private Label[] _lblMotName = new Label[6];
+        private Label[] _lblMotStat = new Label[6];
+        private Label[] _lblMotPos = new Label[6];
+        private Label[] _lblMotVel = new Label[6];
 
         private Panel[] _pnlGrd = new Panel[Globals.DRESSING_PARA_COUNT];
         private ExTextBox[] _txtDep = new ExTextBox[Globals.DRESSING_PARA_COUNT];
@@ -36,8 +38,9 @@ namespace SW25.GUI.TABLE
             _seg = ESequence.STAGE1;
 
 
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < _lblMotName.Length; i++)
             {
+                _lblMotName[i] = pnl_Motion.Controls[$"lbl_AxisName{i}"] as Label;
                 _lblMotStat[i] = pnl_Motion.Controls[$"lbl_Status{i}"] as Label;
                 _lblMotPos[i] = pnl_Motion.Controls[$"lbl_Pos{i}"] as Label;
                 _lblMotVel[i] = pnl_Motion.Controls[$"lbl_Vel{i}"] as Label;
@@ -95,13 +98,20 @@ namespace SW25.GUI.TABLE
             btn_Mea.Enabled = Data.State == EState.IDLE; // 동작이 시작되면 클릭 안되게 조정
             btn_Grd.Enabled = Data.IsEnable;
 
+
+            int num = 0;
+            IAxis pAxis;
+
             foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
             {
-                int num = (int)axis;
-                _lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
-                _lblMotStat[num].BackColor = Globals.COLOR_GL[Motion.Manager.GetAxis(num).GetBusy()];
-                _lblMotPos[num].Text = Motion.Manager.GetAxis(num).GetEnc().ToString();
-                _lblMotVel[num].Text = Motion.Manager.GetAxis(num).GetVel().ToString();
+                pAxis = Motion.Manager.GetAxis((int)axis);
+
+                _lblMotStat[num].Text = pAxis.GetBusy() ? "Running" : "Idle";
+                _lblMotStat[num].BackColor = Globals.COLOR_GL[pAxis.GetBusy()];
+                _lblMotPos[num].Text = pAxis.GetEnc().ToString();
+                _lblMotVel[num].Text = pAxis.GetVel().ToString();
+
+                num++;
             }
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
@@ -179,6 +189,17 @@ namespace SW25.GUI.TABLE
 
         public void Set()
         {
+            int num = 0;
+            IAxis pAxis;
+
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+                _lblMotName[num].Text = pAxis.GetName();
+                num++;
+            }
+
+
             lbl_lmtime.Text = Data.Table[0].DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)

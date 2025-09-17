@@ -89,6 +89,10 @@ namespace SW25.GUI.TABLE
             this.label67 = new System.Windows.Forms.Label();
             this.label68 = new System.Windows.Forms.Label();
             this.pnl_Motion = new System.Windows.Forms.Panel();
+            this.lbl_Vel5 = new System.Windows.Forms.Label();
+            this.lbl_Pos5 = new System.Windows.Forms.Label();
+            this.lbl_Status5 = new System.Windows.Forms.Label();
+            this.lbl_AxisName5 = new System.Windows.Forms.Label();
             this.lbl_Vel4 = new System.Windows.Forms.Label();
             this.lbl_Vel3 = new System.Windows.Forms.Label();
             this.lbl_Vel2 = new System.Windows.Forms.Label();
@@ -102,15 +106,15 @@ namespace SW25.GUI.TABLE
             this.lbl_Pos2 = new System.Windows.Forms.Label();
             this.lbl_Pos1 = new System.Windows.Forms.Label();
             this.lbl_Status2 = new System.Windows.Forms.Label();
-            this.label29 = new System.Windows.Forms.Label();
-            this.label35 = new System.Windows.Forms.Label();
+            this.lbl_AxisName4 = new System.Windows.Forms.Label();
+            this.lbl_AxisName3 = new System.Windows.Forms.Label();
             this.lbl_Status1 = new System.Windows.Forms.Label();
-            this.label36 = new System.Windows.Forms.Label();
+            this.lbl_AxisName2 = new System.Windows.Forms.Label();
             this.lbl_Pos0 = new System.Windows.Forms.Label();
             this.lbl_Status0 = new System.Windows.Forms.Label();
-            this.label37 = new System.Windows.Forms.Label();
+            this.lbl_AxisName1 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
-            this.label39 = new System.Windows.Forms.Label();
+            this.lbl_AxisName0 = new System.Windows.Forms.Label();
             this.label40 = new System.Windows.Forms.Label();
             this.label41 = new System.Windows.Forms.Label();
             this.pnl_Para = new System.Windows.Forms.Panel();
@@ -118,35 +122,14 @@ namespace SW25.GUI.TABLE
             this.btn_Mea = new System.Windows.Forms.Button();
             this.btn_Grd = new System.Windows.Forms.Button();
             this.lbl_PTime = new System.Windows.Forms.Label();
-            this.txt_Offset = new SwComponent.ExTextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.lbl_lmtime = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.pnl_4 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_Dep4 = new SwComponent.ExTextBox();
-            this.txt_Cyl4 = new SwComponent.ExTextBox();
-            this.txt_Tbl4 = new SwComponent.ExTextBox();
-            this.txt_Spl4 = new SwComponent.ExTextBox();
             this.pnl_3 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_Dep3 = new SwComponent.ExTextBox();
-            this.txt_Cyl3 = new SwComponent.ExTextBox();
-            this.txt_Tbl3 = new SwComponent.ExTextBox();
-            this.txt_Spl3 = new SwComponent.ExTextBox();
             this.pnl_2 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_Dep2 = new SwComponent.ExTextBox();
-            this.txt_Cyl2 = new SwComponent.ExTextBox();
-            this.txt_Tbl2 = new SwComponent.ExTextBox();
-            this.txt_Spl2 = new SwComponent.ExTextBox();
             this.pnl_1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_Dep1 = new SwComponent.ExTextBox();
-            this.txt_Cyl1 = new SwComponent.ExTextBox();
-            this.txt_Tbl1 = new SwComponent.ExTextBox();
-            this.txt_Spl1 = new SwComponent.ExTextBox();
             this.pnl_0 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_Dep0 = new SwComponent.ExTextBox();
-            this.txt_Cyl0 = new SwComponent.ExTextBox();
-            this.txt_Tbl0 = new SwComponent.ExTextBox();
-            this.txt_Spl0 = new SwComponent.ExTextBox();
             this.btn_stop = new System.Windows.Forms.Button();
             this.label47 = new System.Windows.Forms.Label();
             this.label46 = new System.Windows.Forms.Label();
@@ -191,6 +174,28 @@ namespace SW25.GUI.TABLE
             this.lbl_DrsLoss = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label70 = new System.Windows.Forms.Label();
+            this.txt_Offset = new SwComponent.ExTextBox();
+            this.txt_Dep4 = new SwComponent.ExTextBox();
+            this.txt_Cyl4 = new SwComponent.ExTextBox();
+            this.txt_Tbl4 = new SwComponent.ExTextBox();
+            this.txt_Spl4 = new SwComponent.ExTextBox();
+            this.txt_Dep3 = new SwComponent.ExTextBox();
+            this.txt_Cyl3 = new SwComponent.ExTextBox();
+            this.txt_Tbl3 = new SwComponent.ExTextBox();
+            this.txt_Spl3 = new SwComponent.ExTextBox();
+            this.txt_Dep2 = new SwComponent.ExTextBox();
+            this.txt_Cyl2 = new SwComponent.ExTextBox();
+            this.txt_Tbl2 = new SwComponent.ExTextBox();
+            this.txt_Spl2 = new SwComponent.ExTextBox();
+            this.txt_Dep1 = new SwComponent.ExTextBox();
+            this.txt_Cyl1 = new SwComponent.ExTextBox();
+            this.txt_Tbl1 = new SwComponent.ExTextBox();
+            this.txt_Spl1 = new SwComponent.ExTextBox();
+            this.txt_Dep0 = new SwComponent.ExTextBox();
+            this.txt_Cyl0 = new SwComponent.ExTextBox();
+            this.txt_Tbl0 = new SwComponent.ExTextBox();
+            this.txt_Spl0 = new SwComponent.ExTextBox();
+            this.exLabel1 = new SwComponent.ExLabel();
             this.panel8.SuspendLayout();
             this.panel17.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -920,7 +925,7 @@ namespace SW25.GUI.TABLE
             this.panel1.Controls.Add(this.label66);
             this.panel1.Controls.Add(this.label67);
             this.panel1.Controls.Add(this.label68);
-            this.panel1.Location = new System.Drawing.Point(270, 250);
+            this.panel1.Location = new System.Drawing.Point(270, 295);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(505, 152);
@@ -1086,6 +1091,10 @@ namespace SW25.GUI.TABLE
             // pnl_Motion
             // 
             this.pnl_Motion.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.pnl_Motion.Controls.Add(this.lbl_Vel5);
+            this.pnl_Motion.Controls.Add(this.lbl_Pos5);
+            this.pnl_Motion.Controls.Add(this.lbl_Status5);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName5);
             this.pnl_Motion.Controls.Add(this.lbl_Vel4);
             this.pnl_Motion.Controls.Add(this.lbl_Vel3);
             this.pnl_Motion.Controls.Add(this.lbl_Vel2);
@@ -1099,22 +1108,79 @@ namespace SW25.GUI.TABLE
             this.pnl_Motion.Controls.Add(this.lbl_Pos2);
             this.pnl_Motion.Controls.Add(this.lbl_Pos1);
             this.pnl_Motion.Controls.Add(this.lbl_Status2);
-            this.pnl_Motion.Controls.Add(this.label29);
-            this.pnl_Motion.Controls.Add(this.label35);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName4);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName3);
             this.pnl_Motion.Controls.Add(this.lbl_Status1);
-            this.pnl_Motion.Controls.Add(this.label36);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName2);
             this.pnl_Motion.Controls.Add(this.lbl_Pos0);
             this.pnl_Motion.Controls.Add(this.lbl_Status0);
-            this.pnl_Motion.Controls.Add(this.label37);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName1);
             this.pnl_Motion.Controls.Add(this.label38);
-            this.pnl_Motion.Controls.Add(this.label39);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName0);
             this.pnl_Motion.Controls.Add(this.label40);
             this.pnl_Motion.Controls.Add(this.label41);
             this.pnl_Motion.Location = new System.Drawing.Point(270, 0);
             this.pnl_Motion.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Motion.Name = "pnl_Motion";
-            this.pnl_Motion.Size = new System.Drawing.Size(505, 240);
+            this.pnl_Motion.Size = new System.Drawing.Size(505, 276);
             this.pnl_Motion.TabIndex = 467;
+            // 
+            // lbl_Vel5
+            // 
+            this.lbl_Vel5.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Vel5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_Vel5.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Vel5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Vel5.Location = new System.Drawing.Point(376, 232);
+            this.lbl_Vel5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_Vel5.Name = "lbl_Vel5";
+            this.lbl_Vel5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel5.TabIndex = 415;
+            this.lbl_Vel5.Text = "000.0000";
+            this.lbl_Vel5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Pos5
+            // 
+            this.lbl_Pos5.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Pos5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_Pos5.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Pos5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Pos5.Location = new System.Drawing.Point(254, 232);
+            this.lbl_Pos5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_Pos5.Name = "lbl_Pos5";
+            this.lbl_Pos5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos5.TabIndex = 414;
+            this.lbl_Pos5.Text = "000.0000";
+            this.lbl_Pos5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Status5
+            // 
+            this.lbl_Status5.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Status5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_Status5.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Status5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Status5.Location = new System.Drawing.Point(158, 232);
+            this.lbl_Status5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
+            this.lbl_Status5.Name = "lbl_Status5";
+            this.lbl_Status5.Size = new System.Drawing.Size(94, 30);
+            this.lbl_Status5.TabIndex = 413;
+            this.lbl_Status5.Text = "000.0000";
+            this.lbl_Status5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_AxisName5
+            // 
+            this.lbl_AxisName5.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName5.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName5.Location = new System.Drawing.Point(10, 232);
+            this.lbl_AxisName5.Margin = new System.Windows.Forms.Padding(10, 2, 3, 0);
+            this.lbl_AxisName5.Name = "lbl_AxisName5";
+            this.lbl_AxisName5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName5.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName5.TabIndex = 412;
+            this.lbl_AxisName5.Text = "Vision X-Axis";
+            this.lbl_AxisName5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Vel4
             // 
@@ -1206,10 +1272,10 @@ namespace SW25.GUI.TABLE
             this.lbl_Status4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status4.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status4.Location = new System.Drawing.Point(132, 200);
+            this.lbl_Status4.Location = new System.Drawing.Point(158, 200);
             this.lbl_Status4.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status4.Name = "lbl_Status4";
-            this.lbl_Status4.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status4.Size = new System.Drawing.Size(94, 30);
             this.lbl_Status4.TabIndex = 363;
             this.lbl_Status4.Text = "000.0000";
             this.lbl_Status4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1248,10 +1314,10 @@ namespace SW25.GUI.TABLE
             this.lbl_Status3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status3.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status3.Location = new System.Drawing.Point(132, 168);
+            this.lbl_Status3.Location = new System.Drawing.Point(158, 168);
             this.lbl_Status3.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status3.Name = "lbl_Status3";
-            this.lbl_Status3.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status3.Size = new System.Drawing.Size(94, 30);
             this.lbl_Status3.TabIndex = 362;
             this.lbl_Status3.Text = "000.0000";
             this.lbl_Status3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1290,43 +1356,43 @@ namespace SW25.GUI.TABLE
             this.lbl_Status2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status2.Location = new System.Drawing.Point(132, 136);
+            this.lbl_Status2.Location = new System.Drawing.Point(158, 136);
             this.lbl_Status2.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status2.Name = "lbl_Status2";
-            this.lbl_Status2.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status2.Size = new System.Drawing.Size(94, 30);
             this.lbl_Status2.TabIndex = 361;
             this.lbl_Status2.Text = "000.0000";
             this.lbl_Status2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label29
+            // lbl_AxisName4
             // 
-            this.label29.BackColor = System.Drawing.Color.DarkGray;
-            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label29.ForeColor = System.Drawing.Color.Black;
-            this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label29.Location = new System.Drawing.Point(10, 200);
-            this.label29.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label29.Name = "label29";
-            this.label29.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label29.Size = new System.Drawing.Size(120, 30);
-            this.label29.TabIndex = 354;
-            this.label29.Text = "DrsZ-Axis";
-            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName4.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName4.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName4.Location = new System.Drawing.Point(10, 200);
+            this.lbl_AxisName4.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName4.Name = "lbl_AxisName4";
+            this.lbl_AxisName4.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName4.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName4.TabIndex = 354;
+            this.lbl_AxisName4.Text = "DrsZ-Axis";
+            this.lbl_AxisName4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label35
+            // lbl_AxisName3
             // 
-            this.label35.BackColor = System.Drawing.Color.DarkGray;
-            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label35.ForeColor = System.Drawing.Color.Black;
-            this.label35.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label35.Location = new System.Drawing.Point(10, 168);
-            this.label35.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label35.Name = "label35";
-            this.label35.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label35.Size = new System.Drawing.Size(120, 30);
-            this.label35.TabIndex = 353;
-            this.label35.Text = "PrbZ-Axis";
-            this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName3.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName3.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName3.Location = new System.Drawing.Point(10, 168);
+            this.lbl_AxisName3.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName3.Name = "lbl_AxisName3";
+            this.lbl_AxisName3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName3.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName3.TabIndex = 353;
+            this.lbl_AxisName3.Text = "PrbZ-Axis";
+            this.lbl_AxisName3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Status1
             // 
@@ -1334,28 +1400,28 @@ namespace SW25.GUI.TABLE
             this.lbl_Status1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status1.Location = new System.Drawing.Point(132, 104);
+            this.lbl_Status1.Location = new System.Drawing.Point(158, 104);
             this.lbl_Status1.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status1.Name = "lbl_Status1";
-            this.lbl_Status1.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status1.Size = new System.Drawing.Size(94, 30);
             this.lbl_Status1.TabIndex = 360;
             this.lbl_Status1.Text = "000.0000";
             this.lbl_Status1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label36
+            // lbl_AxisName2
             // 
-            this.label36.BackColor = System.Drawing.Color.DarkGray;
-            this.label36.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label36.ForeColor = System.Drawing.Color.Black;
-            this.label36.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label36.Location = new System.Drawing.Point(10, 136);
-            this.label36.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label36.Name = "label36";
-            this.label36.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label36.Size = new System.Drawing.Size(120, 30);
-            this.label36.TabIndex = 352;
-            this.label36.Text = "Z-Axis";
-            this.label36.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName2.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName2.Location = new System.Drawing.Point(10, 136);
+            this.lbl_AxisName2.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName2.Name = "lbl_AxisName2";
+            this.lbl_AxisName2.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName2.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName2.TabIndex = 352;
+            this.lbl_AxisName2.Text = "Z-Axis";
+            this.lbl_AxisName2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Pos0
             // 
@@ -1377,28 +1443,28 @@ namespace SW25.GUI.TABLE
             this.lbl_Status0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status0.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status0.Location = new System.Drawing.Point(132, 72);
+            this.lbl_Status0.Location = new System.Drawing.Point(158, 72);
             this.lbl_Status0.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status0.Name = "lbl_Status0";
-            this.lbl_Status0.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status0.Size = new System.Drawing.Size(94, 30);
             this.lbl_Status0.TabIndex = 359;
             this.lbl_Status0.Text = "000.0000";
             this.lbl_Status0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label37
+            // lbl_AxisName1
             // 
-            this.label37.BackColor = System.Drawing.Color.DarkGray;
-            this.label37.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label37.ForeColor = System.Drawing.Color.Black;
-            this.label37.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label37.Location = new System.Drawing.Point(10, 104);
-            this.label37.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label37.Name = "label37";
-            this.label37.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label37.Size = new System.Drawing.Size(120, 30);
-            this.label37.TabIndex = 351;
-            this.label37.Text = "Y-Axis";
-            this.label37.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName1.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName1.Location = new System.Drawing.Point(10, 104);
+            this.lbl_AxisName1.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName1.Name = "lbl_AxisName1";
+            this.lbl_AxisName1.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName1.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName1.TabIndex = 351;
+            this.lbl_AxisName1.Text = "Y-Axis";
+            this.lbl_AxisName1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label38
             // 
@@ -1414,20 +1480,20 @@ namespace SW25.GUI.TABLE
             this.label38.Text = "Position[mm]";
             this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label39
+            // lbl_AxisName0
             // 
-            this.label39.BackColor = System.Drawing.Color.DarkGray;
-            this.label39.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label39.ForeColor = System.Drawing.Color.Black;
-            this.label39.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label39.Location = new System.Drawing.Point(10, 72);
-            this.label39.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label39.Name = "label39";
-            this.label39.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label39.Size = new System.Drawing.Size(120, 30);
-            this.label39.TabIndex = 347;
-            this.label39.Text = "X-Axis";
-            this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName0.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName0.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName0.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName0.Location = new System.Drawing.Point(10, 72);
+            this.lbl_AxisName0.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName0.Name = "lbl_AxisName0";
+            this.lbl_AxisName0.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName0.Size = new System.Drawing.Size(145, 30);
+            this.lbl_AxisName0.TabIndex = 347;
+            this.lbl_AxisName0.Text = "X-Axis";
+            this.lbl_AxisName0.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label40
             // 
@@ -1450,10 +1516,10 @@ namespace SW25.GUI.TABLE
             this.label41.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label41.ForeColor = System.Drawing.Color.Black;
             this.label41.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label41.Location = new System.Drawing.Point(132, 40);
+            this.label41.Location = new System.Drawing.Point(158, 40);
             this.label41.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label41.Name = "label41";
-            this.label41.Size = new System.Drawing.Size(120, 30);
+            this.label41.Size = new System.Drawing.Size(94, 30);
             this.label41.TabIndex = 350;
             this.label41.Text = "Status";
             this.label41.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1577,26 +1643,6 @@ namespace SW25.GUI.TABLE
             this.lbl_PTime.Text = "000.0000";
             this.lbl_PTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // txt_Offset
-            // 
-            this.txt_Offset.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Offset.ExMax = 9999D;
-            this.txt_Offset.ExMin = 0D;
-            this.txt_Offset.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Offset.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Offset.ExWaterMark = null;
-            this.txt_Offset.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Offset.ForeColor = System.Drawing.Color.Black;
-            this.txt_Offset.IsPadEditing = false;
-            this.txt_Offset.IsWaterMarkSuppressed = false;
-            this.txt_Offset.Location = new System.Drawing.Point(132, 287);
-            this.txt_Offset.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Offset.Name = "txt_Offset";
-            this.txt_Offset.Size = new System.Drawing.Size(120, 35);
-            this.txt_Offset.TabIndex = 444;
-            this.txt_Offset.Text = "000";
-            this.txt_Offset.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // label16
             // 
             this.label16.BackColor = System.Drawing.Color.DarkGray;
@@ -1653,86 +1699,6 @@ namespace SW25.GUI.TABLE
             this.pnl_4.Size = new System.Drawing.Size(486, 35);
             this.pnl_4.TabIndex = 509;
             // 
-            // txt_Dep4
-            // 
-            this.txt_Dep4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Dep4.ExMax = 9999D;
-            this.txt_Dep4.ExMin = 0D;
-            this.txt_Dep4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Dep4.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Dep4.ExWaterMark = null;
-            this.txt_Dep4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Dep4.ForeColor = System.Drawing.Color.Black;
-            this.txt_Dep4.IsPadEditing = false;
-            this.txt_Dep4.IsWaterMarkSuppressed = false;
-            this.txt_Dep4.Location = new System.Drawing.Point(0, 0);
-            this.txt_Dep4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Dep4.Name = "txt_Dep4";
-            this.txt_Dep4.Size = new System.Drawing.Size(120, 35);
-            this.txt_Dep4.TabIndex = 439;
-            this.txt_Dep4.Text = "000";
-            this.txt_Dep4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Cyl4
-            // 
-            this.txt_Cyl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Cyl4.ExMax = 9999D;
-            this.txt_Cyl4.ExMin = 0D;
-            this.txt_Cyl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cyl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cyl4.ExWaterMark = null;
-            this.txt_Cyl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Cyl4.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cyl4.IsPadEditing = false;
-            this.txt_Cyl4.IsWaterMarkSuppressed = false;
-            this.txt_Cyl4.Location = new System.Drawing.Point(122, 0);
-            this.txt_Cyl4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Cyl4.Name = "txt_Cyl4";
-            this.txt_Cyl4.Size = new System.Drawing.Size(120, 35);
-            this.txt_Cyl4.TabIndex = 440;
-            this.txt_Cyl4.Text = "000";
-            this.txt_Cyl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Tbl4
-            // 
-            this.txt_Tbl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Tbl4.ExMax = 9999D;
-            this.txt_Tbl4.ExMin = 0D;
-            this.txt_Tbl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl4.ExWaterMark = null;
-            this.txt_Tbl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Tbl4.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl4.IsPadEditing = false;
-            this.txt_Tbl4.IsWaterMarkSuppressed = false;
-            this.txt_Tbl4.Location = new System.Drawing.Point(244, 0);
-            this.txt_Tbl4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Tbl4.Name = "txt_Tbl4";
-            this.txt_Tbl4.Size = new System.Drawing.Size(120, 35);
-            this.txt_Tbl4.TabIndex = 441;
-            this.txt_Tbl4.Text = "000";
-            this.txt_Tbl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Spl4
-            // 
-            this.txt_Spl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Spl4.ExMax = 9999D;
-            this.txt_Spl4.ExMin = 0D;
-            this.txt_Spl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Spl4.ExWaterMark = null;
-            this.txt_Spl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Spl4.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl4.IsPadEditing = false;
-            this.txt_Spl4.IsWaterMarkSuppressed = false;
-            this.txt_Spl4.Location = new System.Drawing.Point(366, 0);
-            this.txt_Spl4.Margin = new System.Windows.Forms.Padding(0);
-            this.txt_Spl4.Name = "txt_Spl4";
-            this.txt_Spl4.Size = new System.Drawing.Size(120, 35);
-            this.txt_Spl4.TabIndex = 443;
-            this.txt_Spl4.Text = "000";
-            this.txt_Spl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // pnl_3
             // 
             this.pnl_3.Controls.Add(this.txt_Dep3);
@@ -1744,86 +1710,6 @@ namespace SW25.GUI.TABLE
             this.pnl_3.Name = "pnl_3";
             this.pnl_3.Size = new System.Drawing.Size(486, 35);
             this.pnl_3.TabIndex = 509;
-            // 
-            // txt_Dep3
-            // 
-            this.txt_Dep3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Dep3.ExMax = 9999D;
-            this.txt_Dep3.ExMin = 0D;
-            this.txt_Dep3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Dep3.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Dep3.ExWaterMark = null;
-            this.txt_Dep3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Dep3.ForeColor = System.Drawing.Color.Black;
-            this.txt_Dep3.IsPadEditing = false;
-            this.txt_Dep3.IsWaterMarkSuppressed = false;
-            this.txt_Dep3.Location = new System.Drawing.Point(0, 0);
-            this.txt_Dep3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Dep3.Name = "txt_Dep3";
-            this.txt_Dep3.Size = new System.Drawing.Size(120, 35);
-            this.txt_Dep3.TabIndex = 432;
-            this.txt_Dep3.Text = "000";
-            this.txt_Dep3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Cyl3
-            // 
-            this.txt_Cyl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Cyl3.ExMax = 9999D;
-            this.txt_Cyl3.ExMin = 0D;
-            this.txt_Cyl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cyl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cyl3.ExWaterMark = null;
-            this.txt_Cyl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Cyl3.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cyl3.IsPadEditing = false;
-            this.txt_Cyl3.IsWaterMarkSuppressed = false;
-            this.txt_Cyl3.Location = new System.Drawing.Point(122, 0);
-            this.txt_Cyl3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Cyl3.Name = "txt_Cyl3";
-            this.txt_Cyl3.Size = new System.Drawing.Size(120, 35);
-            this.txt_Cyl3.TabIndex = 433;
-            this.txt_Cyl3.Text = "000";
-            this.txt_Cyl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Tbl3
-            // 
-            this.txt_Tbl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Tbl3.ExMax = 9999D;
-            this.txt_Tbl3.ExMin = 0D;
-            this.txt_Tbl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl3.ExWaterMark = null;
-            this.txt_Tbl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Tbl3.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl3.IsPadEditing = false;
-            this.txt_Tbl3.IsWaterMarkSuppressed = false;
-            this.txt_Tbl3.Location = new System.Drawing.Point(244, 0);
-            this.txt_Tbl3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Tbl3.Name = "txt_Tbl3";
-            this.txt_Tbl3.Size = new System.Drawing.Size(120, 35);
-            this.txt_Tbl3.TabIndex = 434;
-            this.txt_Tbl3.Text = "000";
-            this.txt_Tbl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Spl3
-            // 
-            this.txt_Spl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Spl3.ExMax = 9999D;
-            this.txt_Spl3.ExMin = 0D;
-            this.txt_Spl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Spl3.ExWaterMark = null;
-            this.txt_Spl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Spl3.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl3.IsPadEditing = false;
-            this.txt_Spl3.IsWaterMarkSuppressed = false;
-            this.txt_Spl3.Location = new System.Drawing.Point(366, 0);
-            this.txt_Spl3.Margin = new System.Windows.Forms.Padding(0);
-            this.txt_Spl3.Name = "txt_Spl3";
-            this.txt_Spl3.Size = new System.Drawing.Size(120, 35);
-            this.txt_Spl3.TabIndex = 436;
-            this.txt_Spl3.Text = "000";
-            this.txt_Spl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // pnl_2
             // 
@@ -1837,86 +1723,6 @@ namespace SW25.GUI.TABLE
             this.pnl_2.Size = new System.Drawing.Size(486, 35);
             this.pnl_2.TabIndex = 508;
             // 
-            // txt_Dep2
-            // 
-            this.txt_Dep2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Dep2.ExMax = 9999D;
-            this.txt_Dep2.ExMin = 0D;
-            this.txt_Dep2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Dep2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Dep2.ExWaterMark = null;
-            this.txt_Dep2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Dep2.ForeColor = System.Drawing.Color.Black;
-            this.txt_Dep2.IsPadEditing = false;
-            this.txt_Dep2.IsWaterMarkSuppressed = false;
-            this.txt_Dep2.Location = new System.Drawing.Point(0, 0);
-            this.txt_Dep2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Dep2.Name = "txt_Dep2";
-            this.txt_Dep2.Size = new System.Drawing.Size(120, 35);
-            this.txt_Dep2.TabIndex = 425;
-            this.txt_Dep2.Text = "000";
-            this.txt_Dep2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Cyl2
-            // 
-            this.txt_Cyl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Cyl2.ExMax = 9999D;
-            this.txt_Cyl2.ExMin = 0D;
-            this.txt_Cyl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cyl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cyl2.ExWaterMark = null;
-            this.txt_Cyl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Cyl2.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cyl2.IsPadEditing = false;
-            this.txt_Cyl2.IsWaterMarkSuppressed = false;
-            this.txt_Cyl2.Location = new System.Drawing.Point(122, 0);
-            this.txt_Cyl2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Cyl2.Name = "txt_Cyl2";
-            this.txt_Cyl2.Size = new System.Drawing.Size(120, 35);
-            this.txt_Cyl2.TabIndex = 426;
-            this.txt_Cyl2.Text = "000";
-            this.txt_Cyl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Tbl2
-            // 
-            this.txt_Tbl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Tbl2.ExMax = 9999D;
-            this.txt_Tbl2.ExMin = 0D;
-            this.txt_Tbl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl2.ExWaterMark = null;
-            this.txt_Tbl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Tbl2.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl2.IsPadEditing = false;
-            this.txt_Tbl2.IsWaterMarkSuppressed = false;
-            this.txt_Tbl2.Location = new System.Drawing.Point(244, 0);
-            this.txt_Tbl2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Tbl2.Name = "txt_Tbl2";
-            this.txt_Tbl2.Size = new System.Drawing.Size(120, 35);
-            this.txt_Tbl2.TabIndex = 427;
-            this.txt_Tbl2.Text = "000";
-            this.txt_Tbl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Spl2
-            // 
-            this.txt_Spl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Spl2.ExMax = 9999D;
-            this.txt_Spl2.ExMin = 0D;
-            this.txt_Spl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Spl2.ExWaterMark = null;
-            this.txt_Spl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Spl2.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl2.IsPadEditing = false;
-            this.txt_Spl2.IsWaterMarkSuppressed = false;
-            this.txt_Spl2.Location = new System.Drawing.Point(366, 0);
-            this.txt_Spl2.Margin = new System.Windows.Forms.Padding(0);
-            this.txt_Spl2.Name = "txt_Spl2";
-            this.txt_Spl2.Size = new System.Drawing.Size(120, 35);
-            this.txt_Spl2.TabIndex = 429;
-            this.txt_Spl2.Text = "000";
-            this.txt_Spl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // pnl_1
             // 
             this.pnl_1.Controls.Add(this.txt_Dep1);
@@ -1929,86 +1735,6 @@ namespace SW25.GUI.TABLE
             this.pnl_1.Size = new System.Drawing.Size(486, 35);
             this.pnl_1.TabIndex = 508;
             // 
-            // txt_Dep1
-            // 
-            this.txt_Dep1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Dep1.ExMax = 9999D;
-            this.txt_Dep1.ExMin = 0D;
-            this.txt_Dep1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Dep1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Dep1.ExWaterMark = null;
-            this.txt_Dep1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Dep1.ForeColor = System.Drawing.Color.Black;
-            this.txt_Dep1.IsPadEditing = false;
-            this.txt_Dep1.IsWaterMarkSuppressed = false;
-            this.txt_Dep1.Location = new System.Drawing.Point(0, 0);
-            this.txt_Dep1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Dep1.Name = "txt_Dep1";
-            this.txt_Dep1.Size = new System.Drawing.Size(120, 35);
-            this.txt_Dep1.TabIndex = 418;
-            this.txt_Dep1.Text = "000";
-            this.txt_Dep1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Cyl1
-            // 
-            this.txt_Cyl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Cyl1.ExMax = 9999D;
-            this.txt_Cyl1.ExMin = 0D;
-            this.txt_Cyl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cyl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cyl1.ExWaterMark = null;
-            this.txt_Cyl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Cyl1.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cyl1.IsPadEditing = false;
-            this.txt_Cyl1.IsWaterMarkSuppressed = false;
-            this.txt_Cyl1.Location = new System.Drawing.Point(122, 0);
-            this.txt_Cyl1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Cyl1.Name = "txt_Cyl1";
-            this.txt_Cyl1.Size = new System.Drawing.Size(120, 35);
-            this.txt_Cyl1.TabIndex = 419;
-            this.txt_Cyl1.Text = "000";
-            this.txt_Cyl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Tbl1
-            // 
-            this.txt_Tbl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Tbl1.ExMax = 9999D;
-            this.txt_Tbl1.ExMin = 0D;
-            this.txt_Tbl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl1.ExWaterMark = null;
-            this.txt_Tbl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Tbl1.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl1.IsPadEditing = false;
-            this.txt_Tbl1.IsWaterMarkSuppressed = false;
-            this.txt_Tbl1.Location = new System.Drawing.Point(244, 0);
-            this.txt_Tbl1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Tbl1.Name = "txt_Tbl1";
-            this.txt_Tbl1.Size = new System.Drawing.Size(120, 35);
-            this.txt_Tbl1.TabIndex = 420;
-            this.txt_Tbl1.Text = "000";
-            this.txt_Tbl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Spl1
-            // 
-            this.txt_Spl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Spl1.ExMax = 9999D;
-            this.txt_Spl1.ExMin = 0D;
-            this.txt_Spl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Spl1.ExWaterMark = null;
-            this.txt_Spl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Spl1.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl1.IsPadEditing = false;
-            this.txt_Spl1.IsWaterMarkSuppressed = false;
-            this.txt_Spl1.Location = new System.Drawing.Point(366, 0);
-            this.txt_Spl1.Margin = new System.Windows.Forms.Padding(0);
-            this.txt_Spl1.Name = "txt_Spl1";
-            this.txt_Spl1.Size = new System.Drawing.Size(120, 35);
-            this.txt_Spl1.TabIndex = 422;
-            this.txt_Spl1.Text = "000";
-            this.txt_Spl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // pnl_0
             // 
             this.pnl_0.Controls.Add(this.txt_Dep0);
@@ -2020,86 +1746,6 @@ namespace SW25.GUI.TABLE
             this.pnl_0.Name = "pnl_0";
             this.pnl_0.Size = new System.Drawing.Size(486, 35);
             this.pnl_0.TabIndex = 507;
-            // 
-            // txt_Dep0
-            // 
-            this.txt_Dep0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Dep0.ExMax = 9999D;
-            this.txt_Dep0.ExMin = 0D;
-            this.txt_Dep0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Dep0.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Dep0.ExWaterMark = null;
-            this.txt_Dep0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Dep0.ForeColor = System.Drawing.Color.Black;
-            this.txt_Dep0.IsPadEditing = false;
-            this.txt_Dep0.IsWaterMarkSuppressed = false;
-            this.txt_Dep0.Location = new System.Drawing.Point(0, 0);
-            this.txt_Dep0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Dep0.Name = "txt_Dep0";
-            this.txt_Dep0.Size = new System.Drawing.Size(120, 35);
-            this.txt_Dep0.TabIndex = 490;
-            this.txt_Dep0.Text = "000";
-            this.txt_Dep0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Cyl0
-            // 
-            this.txt_Cyl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Cyl0.ExMax = 9999D;
-            this.txt_Cyl0.ExMin = 0D;
-            this.txt_Cyl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cyl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cyl0.ExWaterMark = null;
-            this.txt_Cyl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Cyl0.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cyl0.IsPadEditing = false;
-            this.txt_Cyl0.IsWaterMarkSuppressed = false;
-            this.txt_Cyl0.Location = new System.Drawing.Point(122, 0);
-            this.txt_Cyl0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Cyl0.Name = "txt_Cyl0";
-            this.txt_Cyl0.Size = new System.Drawing.Size(120, 35);
-            this.txt_Cyl0.TabIndex = 491;
-            this.txt_Cyl0.Text = "000";
-            this.txt_Cyl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Tbl0
-            // 
-            this.txt_Tbl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Tbl0.ExMax = 9999D;
-            this.txt_Tbl0.ExMin = 0D;
-            this.txt_Tbl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Tbl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Tbl0.ExWaterMark = null;
-            this.txt_Tbl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Tbl0.ForeColor = System.Drawing.Color.Black;
-            this.txt_Tbl0.IsPadEditing = false;
-            this.txt_Tbl0.IsWaterMarkSuppressed = false;
-            this.txt_Tbl0.Location = new System.Drawing.Point(244, 0);
-            this.txt_Tbl0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.txt_Tbl0.Name = "txt_Tbl0";
-            this.txt_Tbl0.Size = new System.Drawing.Size(120, 35);
-            this.txt_Tbl0.TabIndex = 492;
-            this.txt_Tbl0.Text = "000";
-            this.txt_Tbl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // txt_Spl0
-            // 
-            this.txt_Spl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txt_Spl0.ExMax = 9999D;
-            this.txt_Spl0.ExMin = 0D;
-            this.txt_Spl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Spl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Spl0.ExWaterMark = null;
-            this.txt_Spl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txt_Spl0.ForeColor = System.Drawing.Color.Black;
-            this.txt_Spl0.IsPadEditing = false;
-            this.txt_Spl0.IsWaterMarkSuppressed = false;
-            this.txt_Spl0.Location = new System.Drawing.Point(366, 0);
-            this.txt_Spl0.Margin = new System.Windows.Forms.Padding(0);
-            this.txt_Spl0.Name = "txt_Spl0";
-            this.txt_Spl0.Size = new System.Drawing.Size(120, 35);
-            this.txt_Spl0.TabIndex = 494;
-            this.txt_Spl0.Text = "000";
-            this.txt_Spl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btn_stop
             // 
@@ -2452,6 +2098,7 @@ namespace SW25.GUI.TABLE
             // pnl_Pad
             // 
             this.pnl_Pad.BackColor = System.Drawing.Color.White;
+            this.pnl_Pad.Controls.Add(this.exLabel1);
             this.pnl_Pad.Controls.Add(this.lbl_WhlLoss);
             this.pnl_Pad.Controls.Add(this.lbl_WhlAf);
             this.pnl_Pad.Controls.Add(this.lbl_WhlBf);
@@ -2711,6 +2358,445 @@ namespace SW25.GUI.TABLE
             this.label70.Text = "DRESSER";
             this.label70.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // txt_Offset
+            // 
+            this.txt_Offset.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Offset.ExMax = 9999D;
+            this.txt_Offset.ExMin = 0D;
+            this.txt_Offset.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Offset.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Offset.ExWaterMark = null;
+            this.txt_Offset.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Offset.ForeColor = System.Drawing.Color.Black;
+            this.txt_Offset.IsPadEditing = false;
+            this.txt_Offset.IsWaterMarkSuppressed = false;
+            this.txt_Offset.Location = new System.Drawing.Point(132, 287);
+            this.txt_Offset.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Offset.Name = "txt_Offset";
+            this.txt_Offset.Size = new System.Drawing.Size(120, 35);
+            this.txt_Offset.TabIndex = 444;
+            this.txt_Offset.Text = "000";
+            this.txt_Offset.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Dep4
+            // 
+            this.txt_Dep4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Dep4.ExMax = 9999D;
+            this.txt_Dep4.ExMin = 0D;
+            this.txt_Dep4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Dep4.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Dep4.ExWaterMark = null;
+            this.txt_Dep4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Dep4.ForeColor = System.Drawing.Color.Black;
+            this.txt_Dep4.IsPadEditing = false;
+            this.txt_Dep4.IsWaterMarkSuppressed = false;
+            this.txt_Dep4.Location = new System.Drawing.Point(0, 0);
+            this.txt_Dep4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Dep4.Name = "txt_Dep4";
+            this.txt_Dep4.Size = new System.Drawing.Size(120, 35);
+            this.txt_Dep4.TabIndex = 439;
+            this.txt_Dep4.Text = "000";
+            this.txt_Dep4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Cyl4
+            // 
+            this.txt_Cyl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Cyl4.ExMax = 9999D;
+            this.txt_Cyl4.ExMin = 0D;
+            this.txt_Cyl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cyl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cyl4.ExWaterMark = null;
+            this.txt_Cyl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Cyl4.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cyl4.IsPadEditing = false;
+            this.txt_Cyl4.IsWaterMarkSuppressed = false;
+            this.txt_Cyl4.Location = new System.Drawing.Point(122, 0);
+            this.txt_Cyl4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Cyl4.Name = "txt_Cyl4";
+            this.txt_Cyl4.Size = new System.Drawing.Size(120, 35);
+            this.txt_Cyl4.TabIndex = 440;
+            this.txt_Cyl4.Text = "000";
+            this.txt_Cyl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Tbl4
+            // 
+            this.txt_Tbl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Tbl4.ExMax = 9999D;
+            this.txt_Tbl4.ExMin = 0D;
+            this.txt_Tbl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl4.ExWaterMark = null;
+            this.txt_Tbl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Tbl4.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl4.IsPadEditing = false;
+            this.txt_Tbl4.IsWaterMarkSuppressed = false;
+            this.txt_Tbl4.Location = new System.Drawing.Point(244, 0);
+            this.txt_Tbl4.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Tbl4.Name = "txt_Tbl4";
+            this.txt_Tbl4.Size = new System.Drawing.Size(120, 35);
+            this.txt_Tbl4.TabIndex = 441;
+            this.txt_Tbl4.Text = "000";
+            this.txt_Tbl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Spl4
+            // 
+            this.txt_Spl4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Spl4.ExMax = 9999D;
+            this.txt_Spl4.ExMin = 0D;
+            this.txt_Spl4.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl4.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Spl4.ExWaterMark = null;
+            this.txt_Spl4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Spl4.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl4.IsPadEditing = false;
+            this.txt_Spl4.IsWaterMarkSuppressed = false;
+            this.txt_Spl4.Location = new System.Drawing.Point(366, 0);
+            this.txt_Spl4.Margin = new System.Windows.Forms.Padding(0);
+            this.txt_Spl4.Name = "txt_Spl4";
+            this.txt_Spl4.Size = new System.Drawing.Size(120, 35);
+            this.txt_Spl4.TabIndex = 443;
+            this.txt_Spl4.Text = "000";
+            this.txt_Spl4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Dep3
+            // 
+            this.txt_Dep3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Dep3.ExMax = 9999D;
+            this.txt_Dep3.ExMin = 0D;
+            this.txt_Dep3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Dep3.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Dep3.ExWaterMark = null;
+            this.txt_Dep3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Dep3.ForeColor = System.Drawing.Color.Black;
+            this.txt_Dep3.IsPadEditing = false;
+            this.txt_Dep3.IsWaterMarkSuppressed = false;
+            this.txt_Dep3.Location = new System.Drawing.Point(0, 0);
+            this.txt_Dep3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Dep3.Name = "txt_Dep3";
+            this.txt_Dep3.Size = new System.Drawing.Size(120, 35);
+            this.txt_Dep3.TabIndex = 432;
+            this.txt_Dep3.Text = "000";
+            this.txt_Dep3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Cyl3
+            // 
+            this.txt_Cyl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Cyl3.ExMax = 9999D;
+            this.txt_Cyl3.ExMin = 0D;
+            this.txt_Cyl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cyl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cyl3.ExWaterMark = null;
+            this.txt_Cyl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Cyl3.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cyl3.IsPadEditing = false;
+            this.txt_Cyl3.IsWaterMarkSuppressed = false;
+            this.txt_Cyl3.Location = new System.Drawing.Point(122, 0);
+            this.txt_Cyl3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Cyl3.Name = "txt_Cyl3";
+            this.txt_Cyl3.Size = new System.Drawing.Size(120, 35);
+            this.txt_Cyl3.TabIndex = 433;
+            this.txt_Cyl3.Text = "000";
+            this.txt_Cyl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Tbl3
+            // 
+            this.txt_Tbl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Tbl3.ExMax = 9999D;
+            this.txt_Tbl3.ExMin = 0D;
+            this.txt_Tbl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl3.ExWaterMark = null;
+            this.txt_Tbl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Tbl3.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl3.IsPadEditing = false;
+            this.txt_Tbl3.IsWaterMarkSuppressed = false;
+            this.txt_Tbl3.Location = new System.Drawing.Point(244, 0);
+            this.txt_Tbl3.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Tbl3.Name = "txt_Tbl3";
+            this.txt_Tbl3.Size = new System.Drawing.Size(120, 35);
+            this.txt_Tbl3.TabIndex = 434;
+            this.txt_Tbl3.Text = "000";
+            this.txt_Tbl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Spl3
+            // 
+            this.txt_Spl3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Spl3.ExMax = 9999D;
+            this.txt_Spl3.ExMin = 0D;
+            this.txt_Spl3.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl3.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Spl3.ExWaterMark = null;
+            this.txt_Spl3.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Spl3.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl3.IsPadEditing = false;
+            this.txt_Spl3.IsWaterMarkSuppressed = false;
+            this.txt_Spl3.Location = new System.Drawing.Point(366, 0);
+            this.txt_Spl3.Margin = new System.Windows.Forms.Padding(0);
+            this.txt_Spl3.Name = "txt_Spl3";
+            this.txt_Spl3.Size = new System.Drawing.Size(120, 35);
+            this.txt_Spl3.TabIndex = 436;
+            this.txt_Spl3.Text = "000";
+            this.txt_Spl3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Dep2
+            // 
+            this.txt_Dep2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Dep2.ExMax = 9999D;
+            this.txt_Dep2.ExMin = 0D;
+            this.txt_Dep2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Dep2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Dep2.ExWaterMark = null;
+            this.txt_Dep2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Dep2.ForeColor = System.Drawing.Color.Black;
+            this.txt_Dep2.IsPadEditing = false;
+            this.txt_Dep2.IsWaterMarkSuppressed = false;
+            this.txt_Dep2.Location = new System.Drawing.Point(0, 0);
+            this.txt_Dep2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Dep2.Name = "txt_Dep2";
+            this.txt_Dep2.Size = new System.Drawing.Size(120, 35);
+            this.txt_Dep2.TabIndex = 425;
+            this.txt_Dep2.Text = "000";
+            this.txt_Dep2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Cyl2
+            // 
+            this.txt_Cyl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Cyl2.ExMax = 9999D;
+            this.txt_Cyl2.ExMin = 0D;
+            this.txt_Cyl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cyl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cyl2.ExWaterMark = null;
+            this.txt_Cyl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Cyl2.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cyl2.IsPadEditing = false;
+            this.txt_Cyl2.IsWaterMarkSuppressed = false;
+            this.txt_Cyl2.Location = new System.Drawing.Point(122, 0);
+            this.txt_Cyl2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Cyl2.Name = "txt_Cyl2";
+            this.txt_Cyl2.Size = new System.Drawing.Size(120, 35);
+            this.txt_Cyl2.TabIndex = 426;
+            this.txt_Cyl2.Text = "000";
+            this.txt_Cyl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Tbl2
+            // 
+            this.txt_Tbl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Tbl2.ExMax = 9999D;
+            this.txt_Tbl2.ExMin = 0D;
+            this.txt_Tbl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl2.ExWaterMark = null;
+            this.txt_Tbl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Tbl2.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl2.IsPadEditing = false;
+            this.txt_Tbl2.IsWaterMarkSuppressed = false;
+            this.txt_Tbl2.Location = new System.Drawing.Point(244, 0);
+            this.txt_Tbl2.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Tbl2.Name = "txt_Tbl2";
+            this.txt_Tbl2.Size = new System.Drawing.Size(120, 35);
+            this.txt_Tbl2.TabIndex = 427;
+            this.txt_Tbl2.Text = "000";
+            this.txt_Tbl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Spl2
+            // 
+            this.txt_Spl2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Spl2.ExMax = 9999D;
+            this.txt_Spl2.ExMin = 0D;
+            this.txt_Spl2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl2.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Spl2.ExWaterMark = null;
+            this.txt_Spl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Spl2.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl2.IsPadEditing = false;
+            this.txt_Spl2.IsWaterMarkSuppressed = false;
+            this.txt_Spl2.Location = new System.Drawing.Point(366, 0);
+            this.txt_Spl2.Margin = new System.Windows.Forms.Padding(0);
+            this.txt_Spl2.Name = "txt_Spl2";
+            this.txt_Spl2.Size = new System.Drawing.Size(120, 35);
+            this.txt_Spl2.TabIndex = 429;
+            this.txt_Spl2.Text = "000";
+            this.txt_Spl2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Dep1
+            // 
+            this.txt_Dep1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Dep1.ExMax = 9999D;
+            this.txt_Dep1.ExMin = 0D;
+            this.txt_Dep1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Dep1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Dep1.ExWaterMark = null;
+            this.txt_Dep1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Dep1.ForeColor = System.Drawing.Color.Black;
+            this.txt_Dep1.IsPadEditing = false;
+            this.txt_Dep1.IsWaterMarkSuppressed = false;
+            this.txt_Dep1.Location = new System.Drawing.Point(0, 0);
+            this.txt_Dep1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Dep1.Name = "txt_Dep1";
+            this.txt_Dep1.Size = new System.Drawing.Size(120, 35);
+            this.txt_Dep1.TabIndex = 418;
+            this.txt_Dep1.Text = "000";
+            this.txt_Dep1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Cyl1
+            // 
+            this.txt_Cyl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Cyl1.ExMax = 9999D;
+            this.txt_Cyl1.ExMin = 0D;
+            this.txt_Cyl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cyl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cyl1.ExWaterMark = null;
+            this.txt_Cyl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Cyl1.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cyl1.IsPadEditing = false;
+            this.txt_Cyl1.IsWaterMarkSuppressed = false;
+            this.txt_Cyl1.Location = new System.Drawing.Point(122, 0);
+            this.txt_Cyl1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Cyl1.Name = "txt_Cyl1";
+            this.txt_Cyl1.Size = new System.Drawing.Size(120, 35);
+            this.txt_Cyl1.TabIndex = 419;
+            this.txt_Cyl1.Text = "000";
+            this.txt_Cyl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Tbl1
+            // 
+            this.txt_Tbl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Tbl1.ExMax = 9999D;
+            this.txt_Tbl1.ExMin = 0D;
+            this.txt_Tbl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl1.ExWaterMark = null;
+            this.txt_Tbl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Tbl1.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl1.IsPadEditing = false;
+            this.txt_Tbl1.IsWaterMarkSuppressed = false;
+            this.txt_Tbl1.Location = new System.Drawing.Point(244, 0);
+            this.txt_Tbl1.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Tbl1.Name = "txt_Tbl1";
+            this.txt_Tbl1.Size = new System.Drawing.Size(120, 35);
+            this.txt_Tbl1.TabIndex = 420;
+            this.txt_Tbl1.Text = "000";
+            this.txt_Tbl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Spl1
+            // 
+            this.txt_Spl1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Spl1.ExMax = 9999D;
+            this.txt_Spl1.ExMin = 0D;
+            this.txt_Spl1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl1.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Spl1.ExWaterMark = null;
+            this.txt_Spl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Spl1.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl1.IsPadEditing = false;
+            this.txt_Spl1.IsWaterMarkSuppressed = false;
+            this.txt_Spl1.Location = new System.Drawing.Point(366, 0);
+            this.txt_Spl1.Margin = new System.Windows.Forms.Padding(0);
+            this.txt_Spl1.Name = "txt_Spl1";
+            this.txt_Spl1.Size = new System.Drawing.Size(120, 35);
+            this.txt_Spl1.TabIndex = 422;
+            this.txt_Spl1.Text = "000";
+            this.txt_Spl1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Dep0
+            // 
+            this.txt_Dep0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Dep0.ExMax = 9999D;
+            this.txt_Dep0.ExMin = 0D;
+            this.txt_Dep0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Dep0.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Dep0.ExWaterMark = null;
+            this.txt_Dep0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Dep0.ForeColor = System.Drawing.Color.Black;
+            this.txt_Dep0.IsPadEditing = false;
+            this.txt_Dep0.IsWaterMarkSuppressed = false;
+            this.txt_Dep0.Location = new System.Drawing.Point(0, 0);
+            this.txt_Dep0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Dep0.Name = "txt_Dep0";
+            this.txt_Dep0.Size = new System.Drawing.Size(120, 35);
+            this.txt_Dep0.TabIndex = 490;
+            this.txt_Dep0.Text = "000";
+            this.txt_Dep0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Cyl0
+            // 
+            this.txt_Cyl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Cyl0.ExMax = 9999D;
+            this.txt_Cyl0.ExMin = 0D;
+            this.txt_Cyl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cyl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cyl0.ExWaterMark = null;
+            this.txt_Cyl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Cyl0.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cyl0.IsPadEditing = false;
+            this.txt_Cyl0.IsWaterMarkSuppressed = false;
+            this.txt_Cyl0.Location = new System.Drawing.Point(122, 0);
+            this.txt_Cyl0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Cyl0.Name = "txt_Cyl0";
+            this.txt_Cyl0.Size = new System.Drawing.Size(120, 35);
+            this.txt_Cyl0.TabIndex = 491;
+            this.txt_Cyl0.Text = "000";
+            this.txt_Cyl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Tbl0
+            // 
+            this.txt_Tbl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Tbl0.ExMax = 9999D;
+            this.txt_Tbl0.ExMin = 0D;
+            this.txt_Tbl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Tbl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Tbl0.ExWaterMark = null;
+            this.txt_Tbl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Tbl0.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl0.IsPadEditing = false;
+            this.txt_Tbl0.IsWaterMarkSuppressed = false;
+            this.txt_Tbl0.Location = new System.Drawing.Point(244, 0);
+            this.txt_Tbl0.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.txt_Tbl0.Name = "txt_Tbl0";
+            this.txt_Tbl0.Size = new System.Drawing.Size(120, 35);
+            this.txt_Tbl0.TabIndex = 492;
+            this.txt_Tbl0.Text = "000";
+            this.txt_Tbl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // txt_Spl0
+            // 
+            this.txt_Spl0.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_Spl0.ExMax = 9999D;
+            this.txt_Spl0.ExMin = 0D;
+            this.txt_Spl0.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Spl0.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Spl0.ExWaterMark = null;
+            this.txt_Spl0.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_Spl0.ForeColor = System.Drawing.Color.Black;
+            this.txt_Spl0.IsPadEditing = false;
+            this.txt_Spl0.IsWaterMarkSuppressed = false;
+            this.txt_Spl0.Location = new System.Drawing.Point(366, 0);
+            this.txt_Spl0.Margin = new System.Windows.Forms.Padding(0);
+            this.txt_Spl0.Name = "txt_Spl0";
+            this.txt_Spl0.Size = new System.Drawing.Size(120, 35);
+            this.txt_Spl0.TabIndex = 494;
+            this.txt_Spl0.Text = "000";
+            this.txt_Spl0.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // exLabel1
+            // 
+            this.exLabel1.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel1.BorderColor = System.Drawing.Color.Silver;
+            this.exLabel1.BorderWidth = 1;
+            this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel1.CornerRadius = 12;
+            this.exLabel1.DrawFill = true;
+            this.exLabel1.ForeColor = System.Drawing.Color.Black;
+            this.exLabel1.Location = new System.Drawing.Point(290, 63);
+            this.exLabel1.Name = "exLabel1";
+            this.exLabel1.Size = new System.Drawing.Size(176, 102);
+            this.exLabel1.TabIndex = 417;
+            this.exLabel1.Text = "exLabel1";
+            this.exLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // VwSett_Tbl_TbGrd
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2819,15 +2905,15 @@ namespace SW25.GUI.TABLE
         private System.Windows.Forms.Label lbl_Pos2;
         private System.Windows.Forms.Label lbl_Pos1;
         private System.Windows.Forms.Label lbl_Status2;
-        private System.Windows.Forms.Label label29;
-        private System.Windows.Forms.Label label35;
+        private System.Windows.Forms.Label lbl_AxisName4;
+        private System.Windows.Forms.Label lbl_AxisName3;
         private System.Windows.Forms.Label lbl_Status1;
-        private System.Windows.Forms.Label label36;
+        private System.Windows.Forms.Label lbl_AxisName2;
         private System.Windows.Forms.Label lbl_Pos0;
         private System.Windows.Forms.Label lbl_Status0;
-        private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.Label lbl_AxisName1;
         private System.Windows.Forms.Label label38;
-        private System.Windows.Forms.Label label39;
+        private System.Windows.Forms.Label lbl_AxisName0;
         private System.Windows.Forms.Label label40;
         private System.Windows.Forms.Label label41;
         private System.Windows.Forms.Panel pnl_Para;
@@ -2912,5 +2998,10 @@ namespace SW25.GUI.TABLE
         private System.Windows.Forms.Label label50;
         private System.Windows.Forms.Label label51;
         private SwComponent.ExTextBox txt_Offset;
+        private System.Windows.Forms.Label lbl_Vel5;
+        private System.Windows.Forms.Label lbl_Pos5;
+        private System.Windows.Forms.Label lbl_Status5;
+        private System.Windows.Forms.Label lbl_AxisName5;
+        private SwComponent.ExLabel exLabel1;
     }
 }

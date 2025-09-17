@@ -38,6 +38,7 @@ namespace SW25.PosUI
         private bool _isJog;
         private double _step = 0;
 
+        private Label[] _lblName;
         private Label[] _lblPos;
         private Label[] _lblStat;
         private RadioButton[] _rdbCtrl;
@@ -51,7 +52,8 @@ namespace SW25.PosUI
             _list = PositionManager.List[seq]
                     .Select(item => new VwPosItem(item))
                     .ToList();
-    
+
+            _lblName = new Label[6] { lbl_AxisName0, lbl_AxisName1, lbl_AxisName2, lbl_AxisName3, lbl_AxisName4, lbl_AxisName5 };
             _lblPos = new Label[6] { lbl_Pos0, lbl_Pos1, lbl_Pos2, lbl_Pos3, lbl_Pos4, lbl_Pos5 };
             _lblStat = new Label[6] { lbl_Stat0, lbl_Stat1, lbl_Stat2, lbl_Stat3, lbl_Stat4, lbl_Stat5 };
             _rdbCtrl = new RadioButton[8] { rdb_100um, rdb_10um, rdb_1um, rdb_500um, rdb_50um, rdb_5um, rdb_Abs, rdb_Cus };
@@ -167,8 +169,12 @@ namespace SW25.PosUI
 
         public void Set()
         {
+
+
             foreach (var ctrl in _list)
-            { ctrl.LoadFromData(); }
+            { 
+                ctrl.LoadFromData(); 
+            }
         }
 
         private void _DrawIO()

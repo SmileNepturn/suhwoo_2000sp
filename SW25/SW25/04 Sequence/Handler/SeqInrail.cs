@@ -5,9 +5,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+
+// In Rail Handler class
+
 namespace SW25.Sequence
 {
-    public partial class SeqInrail
+    public partial class SeqInRail
     {
         /// <summary>
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사

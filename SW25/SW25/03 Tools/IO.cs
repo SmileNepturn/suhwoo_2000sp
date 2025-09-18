@@ -129,18 +129,18 @@ namespace SW25
         // In Rail
         X_INRAIL_IN_CHECK           = 1064,     // [A] Inrail In Check
         X_INRAIL_GRIP_IN            = 1065,     // [A] Inrail Gripper In Check
-        X_INRAIL_GRIP_LCLMAP_ON     = 1066,     // [A] Inrail Gripper-L Clamp On Check
+        X_INRAIL_GRIP_LCLAMP_ON     = 1066,     // [A] Inrail Gripper-L Clamp On Check
         X_INRAIL_GRIP_LCLAMP_OFF    = 1067,     // [A] Inrail Gripper-L Clamp Off Check
         X_INRAIL_GRIP_RCLAMP_ON     = 1068,     // [A] Inrail Gripper-R Clamp On Check
         X_INRAIL_GRIP_RCLAMP_OFF    = 1069,     // [A] Inrail Gripper-R Clamp Off Check
         X_INRAIL_ON_CHECK           = 1070,     // [A] Inrail On Check
 
-        X_INRAIL_AIR                = 1071,     // [A] Inrail Air Press Check
-        X_INRAIL_VACUUM             = 1072,     // [A] Inrail Vacuum Press Check
-        X_INRAIL_VACBREAK           = 1073,     // [A] Inrail Vacuum Break Press Check
+        X_INRAIL_AIR                = 1072,     // [A] Inrail Air Press Check
+        X_INRAIL_VACUUM             = 1073,     // [A] Inrail Vacuum Press Check
+        X_INRAIL_VACBREAK           = 1074,     // [A] Inrail Vacuum Break Press Check
 
 
-
+ 
 
 
         // Picker 1
@@ -737,8 +737,6 @@ namespace SW25
             {
                 _manager = new VrIoManager(Paths.TOOLS_IO, Paths.TOOLS_ANALOG);
 
-
-
                 // B접점 초기화
 
                 Set(EIo.X_MAIN_EMO_LD_FRONT1, true);
@@ -784,10 +782,43 @@ namespace SW25
                 Set(EIo.X_STAGE2_TOOL_SETTER_OVER,  true);
 
 
+                // A접점 초기화
+                Set(EIo.X_STAGE1_MAIN_AIR1, true);
+                Set(EIo.X_STAGE1_MAIN_AIR2, true);
+
+                Set(EIo.X_STAGE2_MAIN_AIR1, true);
+                Set(EIo.X_STAGE2_MAIN_AIR2, true);
+
+                Set(EIo.X_STAGE1_MAIN_AIR1, true);
+                Set(EIo.X_STAGE1_MAIN_AIR2, true);
+
+                Set(EIo.X_MAIN_GPS1_CONTROL_POWER, true);       // = 1344,     //X278    [A] GPS1 Control Power On Check (G-MC01)
+                Set(EIo.X_MAIN_GPS1_MOTOR_POWER, true);         // = 1345,     //X279    [A] GPS1 Servo Motor Power On Check (G-MC100)
+                Set(EIo.X_MAIN_GPS1_SERVO_POWER, true);         // = 1346,     //X27A    [A] GPS1 Servo Control Power On Check (G-MC200)
+                Set(EIo.X_MAIN_GPS1_SPINDLEZ_POWER, true);      // = 1347,     //X27B    [A] GPS1 Spindle-Z Power On Check (G-MC300)
+                Set(EIo.X_MAIN_GPS1_LOADER_POWER, true);        // = 1348,     //X27C    [A] GPS1 Loader Power On Check (G-MC400)
+                Set(EIo.X_MAIN_GPS1_LDCONTROL_POWER, true);     // = 1349,     //X27D    [A] GPS1 Loader Control Power On Check (G-MC500)
+
+
+                Set(EIo.X_MAIN_GPS2_CONTROL_POWER, true);       // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+                Set(EIo.X_MAIN_GPS2_MOTOR_POWER, true);         // = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
+                Set(EIo.X_MAIN_GPS2_SERVO_POWER, true);         // = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
+                Set(EIo.X_MAIN_GPS2_SPINDLEZ_POWER, true);      // = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)
+                Set(EIo.X_MAIN_GPS2_SPINDLE_POWER, true);       // = 1492,     //X37C    [A] GPS2 Spindle Power On Check (G-MC600)
+                Set(EIo.X_MAIN_GPS2_PUMP_POWER, true);          // = 1493,     //X37D    [A] GPS2 Pump Power On Che
+
+
+                Set(EIo.X_INRAIL_AIR, true);                    // = 1071,     // [A] Inrail Air Press Check
+                Set(EIo.X_PICKER1_AIR, true);                   // = 1080,     // [A] Picker-L Air Press Check
+                Set(EIo.X_PICKER2_AIR, true);                   // = 1088,     // [A] Picker-R Air Press Check
+
             }
             else
-            { _manager = new Wmx3IoManager(Paths.TOOLS_IO, Paths.TOOLS_ANALOG); }
+            { 
+                _manager = new Wmx3IoManager(Paths.TOOLS_IO, Paths.TOOLS_ANALOG); 
+            }
         }
+
 
         public static bool Get(EIo io)
         {

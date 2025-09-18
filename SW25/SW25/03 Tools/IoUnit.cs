@@ -12,6 +12,38 @@ namespace SW25
     {
         NONE,
 
+
+        // InRail 부분
+        INRAIL_VACUUM,          // In Rail Plate Vacuum
+        INRAIL_EJECT,           // In Rail Plate Vacuum break and Eject
+        INRAIL_GRIPPER,         // In Rail Gripper cylinder
+        INRAIL_CLEAN,           // In Rail Clean Suction
+
+        // Picker 1
+        PICKER1_VACUUM,         // Picker 1 Vacuum
+        PICKER1_EJECT,          // Picker 1 Vacuum break and Eject
+
+        // Picker 2
+        PICKER2_VACUUM,         // Picker 2 Vacuum
+        PICKER2_EJECT,          // Picker 2 Vacuum break and Eject
+        PICKER2_BTM_AIR,        // Picker 2 Bottom Cleaning Air
+        PICKER2_BTM_WATER,      // Picker 2 Bottom Cleaning Swing Water
+        PICKER2_BTM_SWING,      // Picker 2 Bottom Cleaner Swing Cylinder
+        PICKER2_BTM_SPONGE,     // Picker 2 Bottom Clean Sponge Water
+
+
+        // Dryer
+        DRYER_SWING_BLOWER,     // Dryer Swing Blower
+        DRYER_SWING_WATER,      // Dryer Swing Water
+        DRYER_BTM_BLOWER,       // Dryer Bottom Blower
+
+        DRYER_GUIDE,            // Dryer Pickup Guide 
+        DRYER_SHUTTER,          // Dryer Shutter Close/Open
+
+
+
+        // Stage 부분
+
         TCLEANER1_DOWN,
         TCLEANER1_SPONGE,
         TCLEANER1_WKNIFE,
@@ -281,6 +313,7 @@ namespace SW25
             return EIoUnitStatus.ERROR;
         }
     }
+
 /*    
     public static class IoUnitManager
     {

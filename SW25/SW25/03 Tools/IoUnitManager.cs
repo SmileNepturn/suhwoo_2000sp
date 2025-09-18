@@ -18,6 +18,265 @@ namespace SW25
         public static void Initialize()
         {
 
+            // InRail 부분
+
+            // In Rail Plate Vacuum
+            _map[EIoUnitID.INRAIL_VACUUM] = new IoUnit(EIoUnitID.INRAIL_VACUUM);
+            _map[EIoUnitID.INRAIL_VACUUM].Name = "InRail Plate Vacuum";
+            _map[EIoUnitID.INRAIL_VACUUM].InOn[EIo.X_INRAIL_AIR] = true;
+            _map[EIoUnitID.INRAIL_VACUUM].InOn[EIo.X_INRAIL_VACUUM] = true;
+            _map[EIoUnitID.INRAIL_VACUUM].InOn[EIo.X_INRAIL_VACBREAK] = false;
+            _map[EIoUnitID.INRAIL_VACUUM].InOff[EIo.X_INRAIL_VACUUM] = false;
+
+            _map[EIoUnitID.INRAIL_VACUUM].OutOn[EIo.Y_INRAIL_AIR_ON] = true;
+            _map[EIoUnitID.INRAIL_VACUUM].OutOn[EIo.Y_INRAIL_PLATE_VACUUM_ON] = true;
+            _map[EIoUnitID.INRAIL_VACUUM].OutOn[EIo.Y_INRAIL_PLATE_VACUUM_BREAK] = false;
+            _map[EIoUnitID.INRAIL_VACUUM].OutOff[EIo.Y_INRAIL_PLATE_VACUUM_ON] = false;
+            _map[EIoUnitID.INRAIL_VACUUM].Set(false);
+
+
+            // In Rail Plate Vacuum break and Eject
+            _map[EIoUnitID.INRAIL_EJECT] = new IoUnit(EIoUnitID.INRAIL_EJECT);
+            _map[EIoUnitID.INRAIL_EJECT].Name = "InRail Plate Eject";
+            _map[EIoUnitID.INRAIL_EJECT].InOn[EIo.X_INRAIL_VACBREAK] = true;
+            _map[EIoUnitID.INRAIL_EJECT].InOn[EIo.X_INRAIL_VACUUM] = false;
+            _map[EIoUnitID.INRAIL_EJECT].InOff[EIo.X_INRAIL_VACBREAK] = false;
+            _map[EIoUnitID.INRAIL_EJECT].InOff[EIo.X_INRAIL_VACUUM] = false;
+                  
+            _map[EIoUnitID.INRAIL_EJECT].OutOn[EIo.Y_INRAIL_AIR_ON] = true;
+            _map[EIoUnitID.INRAIL_EJECT].OutOn[EIo.Y_INRAIL_PLATE_VACUUM_ON] = false;
+            _map[EIoUnitID.INRAIL_EJECT].OutOn[EIo.Y_INRAIL_PLATE_VACUUM_BREAK] = true;
+            _map[EIoUnitID.INRAIL_EJECT].OutOff[EIo.Y_INRAIL_PLATE_VACUUM_ON] = false;
+            _map[EIoUnitID.INRAIL_EJECT].OutOff[EIo.Y_INRAIL_PLATE_VACUUM_BREAK] = false;
+            _map[EIoUnitID.INRAIL_EJECT].Set(false);
+
+
+            // In Rail Gripper cylinder
+            _map[EIoUnitID.INRAIL_GRIPPER] = new IoUnit(EIoUnitID.INRAIL_GRIPPER);
+            _map[EIoUnitID.INRAIL_GRIPPER].Name = "InRail Gripper Clamp";
+            _map[EIoUnitID.INRAIL_GRIPPER].InOn[EIo.X_INRAIL_GRIP_LCLAMP_ON] = true;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOn[EIo.X_INRAIL_GRIP_LCLAMP_OFF] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOn[EIo.X_INRAIL_GRIP_RCLAMP_ON] = true;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOn[EIo.X_INRAIL_GRIP_RCLAMP_OFF] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOff[EIo.X_INRAIL_GRIP_LCLAMP_ON] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOff[EIo.X_INRAIL_GRIP_LCLAMP_OFF] = true;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOff[EIo.X_INRAIL_GRIP_RCLAMP_ON] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].InOff[EIo.X_INRAIL_GRIP_RCLAMP_OFF] = true;
+
+            _map[EIoUnitID.INRAIL_GRIPPER].OutOn[EIo.Y_INRAIL_GRIP_CYLINDER_ON] = true;
+            _map[EIoUnitID.INRAIL_GRIPPER].OutOn[EIo.Y_INRAIL_GRIP_CYLINDER_OFF] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].OutOff[EIo.Y_INRAIL_GRIP_CYLINDER_ON] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].OutOff[EIo.Y_INRAIL_GRIP_CYLINDER_OFF] = true;
+            _map[EIoUnitID.INRAIL_GRIPPER].Set(false);
+
+
+            // In Rail Clean Suction
+            _map[EIoUnitID.INRAIL_CLEAN] = new IoUnit(EIoUnitID.INRAIL_CLEAN);
+            _map[EIoUnitID.INRAIL_CLEAN].Name = "InRail Clean Scution";
+            _map[EIoUnitID.INRAIL_CLEAN].InOn[EIo.X_INRAIL_AIR] = true;
+            _map[EIoUnitID.INRAIL_CLEAN].InOn[EIo.Y_INRAIL_PLATE_SUCTION_ON] = true;
+            _map[EIoUnitID.INRAIL_CLEAN].InOff[EIo.Y_INRAIL_PLATE_SUCTION_ON] = false;
+
+            _map[EIoUnitID.INRAIL_CLEAN].OutOn[EIo.X_INRAIL_AIR] = true;
+            _map[EIoUnitID.INRAIL_CLEAN].OutOn[EIo.Y_INRAIL_PLATE_SUCTION_ON] = true;
+            _map[EIoUnitID.INRAIL_CLEAN].OutOff[EIo.Y_INRAIL_PLATE_SUCTION_ON] = false;
+            _map[EIoUnitID.INRAIL_GRIPPER].Set(false);
+
+
+            // Picker 1 Vacuum
+            _map[EIoUnitID.PICKER1_VACUUM] = new IoUnit(EIoUnitID.PICKER1_VACUUM);
+            _map[EIoUnitID.PICKER1_VACUUM].Name = "Picker 1 Vacuum";
+            _map[EIoUnitID.PICKER1_VACUUM].InOn[EIo.X_PICKER1_AIR] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].InOn[EIo.X_PICKER1_VACUUM] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].InOff[EIo.X_PICKER1_VACUUM] = false;
+                    
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VAC_PUMP_AIR_ON] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VACUMM_ON] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VACUUM_BREAK] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOff[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].Set(false);
+
+
+            // Picker 1 Vacuum break eject
+            _map[EIoUnitID.PICKER1_VACUUM] = new IoUnit(EIoUnitID.PICKER1_EJECT);
+            _map[EIoUnitID.PICKER1_VACUUM].Name = "Picker 1 Eject";
+            _map[EIoUnitID.PICKER1_VACUUM].InOn[EIo.X_PICKER1_AIR] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].InOn[EIo.X_PICKER1_VACUUM] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].InOff[EIo.X_PICKER1_VACUUM] = false;
+
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VAC_PUMP_AIR_ON] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOn[EIo.Y_PICKER1_VACUUM_BREAK] = true;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOff[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].OutOff[EIo.Y_PICKER1_VACUUM_BREAK] = false;
+            _map[EIoUnitID.PICKER1_VACUUM].Set(false);
+
+
+
+            // Picker 2 Vacuum
+            _map[EIoUnitID.PICKER2_VACUUM] = new IoUnit(EIoUnitID.PICKER2_VACUUM);
+            _map[EIoUnitID.PICKER2_VACUUM].Name = "Picker 2 Vacuum";
+            _map[EIoUnitID.PICKER2_VACUUM].InOn[EIo.X_PICKER1_AIR] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].InOn[EIo.X_PICKER1_VACUUM] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].InOff[EIo.X_PICKER1_VACUUM] = false;
+                              
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VAC_PUMP_AIR_ON] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VACUMM_ON] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VACUUM_BREAK] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOff[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].Set(false);
+
+
+            // Picker 1 Vacuum break eject
+            _map[EIoUnitID.PICKER2_VACUUM] = new IoUnit(EIoUnitID.PICKER1_EJECT);
+            _map[EIoUnitID.PICKER2_VACUUM].Name = "Picker 2 Eject";
+            _map[EIoUnitID.PICKER2_VACUUM].InOn[EIo.X_PICKER1_AIR] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].InOn[EIo.X_PICKER1_VACUUM] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].InOff[EIo.X_PICKER1_VACUUM] = false;
+                                 
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VAC_PUMP_AIR_ON] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOn[EIo.Y_PICKER1_VACUUM_BREAK] = true;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOff[EIo.Y_PICKER1_VACUMM_ON] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].OutOff[EIo.Y_PICKER1_VACUUM_BREAK] = false;
+            _map[EIoUnitID.PICKER2_VACUUM].Set(false);
+
+
+
+            // Picker 2 Bottom Cleaning Air
+            _map[EIoUnitID.PICKER2_BTM_AIR] = new IoUnit(EIoUnitID.PICKER2_BTM_AIR);
+            _map[EIoUnitID.PICKER2_BTM_AIR].Name = "Picker 2 Bottom Clean Air Blower";
+            _map[EIoUnitID.PICKER2_BTM_AIR].InOn[EIo.Y_DRY_BTM_CLEANER_BLOWER] = true;
+            _map[EIoUnitID.PICKER2_BTM_AIR].InOff[EIo.Y_DRY_BTM_CLEANER_BLOWER] = false;
+                    
+            _map[EIoUnitID.PICKER2_BTM_AIR].OutOn[EIo.Y_DRY_BTM_CLEANER_BLOWER] = true;
+            _map[EIoUnitID.PICKER2_BTM_AIR].OutOff[EIo.Y_DRY_BTM_CLEANER_BLOWER] = false;
+            _map[EIoUnitID.PICKER2_BTM_AIR].Set(false);
+
+
+            // Picker 2 Bottom Clean Sponge Water
+            _map[EIoUnitID.PICKER2_BTM_SPONGE] = new IoUnit(EIoUnitID.PICKER2_BTM_SPONGE);
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].Name = "Picker 2 Bottom Clean Sponge Water";
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].InOn[EIo.Y_DRY_BTM_CLEANER_SPONGE] = true;
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].InOff[EIo.Y_DRY_BTM_CLEANER_SPONGE] = false;
+                       
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].OutOn[EIo.Y_DRY_BTM_CLEANER_SPONGE] = true;
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].OutOff[EIo.Y_DRY_BTM_CLEANER_SPONGE] = false;
+            _map[EIoUnitID.PICKER2_BTM_SPONGE].Set(false);
+
+
+            // Picker 2 Bottom Cleaner Swing
+            // Bottom Clean swing 은 별도의 위치 감지 센서없이 시간으로 스위칭 한다.
+            _map[EIoUnitID.PICKER2_BTM_SWING] = new IoUnit(EIoUnitID.PICKER2_BTM_SWING);
+            _map[EIoUnitID.PICKER2_BTM_SWING].Name = "Picker 2 Bottom Clean Swing Cylinder";
+            _map[EIoUnitID.PICKER2_BTM_SWING].InOn[EIo.Y_DRY_BTM_CLEANER_SWING_ON] = true;
+            _map[EIoUnitID.PICKER2_BTM_SWING].InOn[EIo.Y_DRY_BTM_CLEANER_SWING_OFF] = false;
+            _map[EIoUnitID.PICKER2_BTM_SWING].InOff[EIo.Y_DRY_BTM_CLEANER_SWING_ON] = false;
+            _map[EIoUnitID.PICKER2_BTM_SWING].InOff[EIo.Y_DRY_BTM_CLEANER_SWING_OFF] = true;
+
+            _map[EIoUnitID.PICKER2_BTM_SWING].OutOn[EIo.Y_DRY_BTM_CLEANER_SWING_ON] = true;
+            _map[EIoUnitID.PICKER2_BTM_SWING].OutOn[EIo.Y_DRY_BTM_CLEANER_SWING_OFF] = false;
+            _map[EIoUnitID.PICKER2_BTM_SWING].OutOff[EIo.Y_DRY_BTM_CLEANER_SWING_ON] = false;
+            _map[EIoUnitID.PICKER2_BTM_SWING].OutOff[EIo.Y_DRY_BTM_CLEANER_SWING_OFF] = true;
+            _map[EIoUnitID.PICKER2_BTM_SWING].Set(false);
+
+
+            // Picker 2 Bottom Cleaning Swing Water
+            _map[EIoUnitID.PICKER2_BTM_WATER] = new IoUnit(EIoUnitID.PICKER2_BTM_WATER);
+            _map[EIoUnitID.PICKER2_BTM_WATER].Name = "Picker 2 Bottom Clean Swing Water";
+            _map[EIoUnitID.PICKER2_BTM_WATER].InOn[EIo.Y_DRY_BTM_CLEANER_WATER] = true;
+            _map[EIoUnitID.PICKER2_BTM_WATER].InOff[EIo.Y_DRY_BTM_CLEANER_WATER] = false;
+                          
+            _map[EIoUnitID.PICKER2_BTM_WATER].OutOn[EIo.Y_DRY_BTM_CLEANER_WATER] = true;
+            _map[EIoUnitID.PICKER2_BTM_WATER].OutOff[EIo.Y_DRY_BTM_CLEANER_WATER] = false;
+            _map[EIoUnitID.PICKER2_BTM_WATER].Set(false);
+
+
+            
+            // Dryer Swing Blower
+            _map[EIoUnitID.DRYER_SWING_BLOWER] = new IoUnit(EIoUnitID.DRYER_SWING_BLOWER);
+            _map[EIoUnitID.DRYER_SWING_BLOWER].Name = "Dryer Swing Blower";
+            _map[EIoUnitID.DRYER_SWING_BLOWER].InOn[EIo.Y_DRY_SWING_BLOWER_ON] = true;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].InOn[EIo.Y_DRY_SWING_BLOWER_OFF] = false;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].InOff[EIo.Y_DRY_SWING_BLOWER_ON] = false;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].InOff[EIo.Y_DRY_SWING_BLOWER_OFF] = true;
+
+            _map[EIoUnitID.DRYER_SWING_BLOWER].OutOn[EIo.Y_DRY_SWING_BLOWER_ON] = true;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].OutOn[EIo.Y_DRY_SWING_BLOWER_OFF] = false;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].OutOff[EIo.Y_DRY_SWING_BLOWER_ON] = false;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].OutOff[EIo.Y_DRY_SWING_BLOWER_OFF] = true;
+            _map[EIoUnitID.DRYER_SWING_BLOWER].Set(false);
+
+
+            // Dryer Swing Water
+            // Water Flow sensor는 없다.
+            _map[EIoUnitID.DRYER_SWING_WATER] = new IoUnit(EIoUnitID.DRYER_SWING_WATER);
+            _map[EIoUnitID.DRYER_SWING_WATER].Name = "Dryer Swing Water";
+            _map[EIoUnitID.DRYER_SWING_WATER].InOn[EIo.Y_DRY_SWING_WATER_ON] = true;
+            _map[EIoUnitID.DRYER_SWING_WATER].InOff[EIo.Y_DRY_SWING_WATER_ON] = false;
+                  
+            _map[EIoUnitID.DRYER_SWING_WATER].OutOn[EIo.Y_DRY_SWING_WATER_ON] = true;
+            _map[EIoUnitID.DRYER_SWING_WATER].OutOff[EIo.Y_DRY_SWING_WATER_ON] = false;
+            _map[EIoUnitID.DRYER_SWING_WATER].Set(false);
+
+
+            // Dryer Bottom Blower
+            _map[EIoUnitID.DRYER_BTM_BLOWER] = new IoUnit(EIoUnitID.DRYER_BTM_BLOWER);
+            _map[EIoUnitID.DRYER_BTM_BLOWER].Name = "Dryer Bottom Blower";
+            _map[EIoUnitID.DRYER_BTM_BLOWER].InOn[EIo.Y_DRY_BTM_AIR_CLEANING_ON] = true;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].InOn[EIo.Y_DRY_BTM_AIR_CLEANING_OFF] = false;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].InOff[EIo.Y_DRY_BTM_AIR_CLEANING_ON] = false;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].InOff[EIo.Y_DRY_BTM_AIR_CLEANING_OFF] = true;
+
+            _map[EIoUnitID.DRYER_BTM_BLOWER].OutOn[EIo.Y_DRY_BTM_AIR_CLEANING_ON] = true;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].OutOn[EIo.Y_DRY_BTM_AIR_CLEANING_OFF] = false;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].OutOff[EIo.Y_DRY_BTM_AIR_CLEANING_ON] = false;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].OutOff[EIo.Y_DRY_BTM_AIR_CLEANING_OFF] = true;
+            _map[EIoUnitID.DRYER_BTM_BLOWER].Set(false);
+
+
+            // Dryer Pickup Guide 
+            _map[EIoUnitID.DRYER_GUIDE] = new IoUnit(EIoUnitID.DRYER_GUIDE);
+            _map[EIoUnitID.DRYER_GUIDE].Name = "Dryer Pickup Guide Open";
+            _map[EIoUnitID.DRYER_GUIDE].InOn[EIo.X_DRY_GUIDE_L_OPEN] = true;
+            _map[EIoUnitID.DRYER_GUIDE].InOn[EIo.X_DRY_GUIDE_L_CLOSE] = false;
+            _map[EIoUnitID.DRYER_GUIDE].InOn[EIo.X_DRY_GUIDE_R_OPEN] = true;
+            _map[EIoUnitID.DRYER_GUIDE].InOn[EIo.X_DRY_GUIDE_R_CLOSE] = false;
+            _map[EIoUnitID.DRYER_GUIDE].InOff[EIo.X_DRY_GUIDE_L_OPEN] = false;
+            _map[EIoUnitID.DRYER_GUIDE].InOff[EIo.X_DRY_GUIDE_L_CLOSE] = true;
+            _map[EIoUnitID.DRYER_GUIDE].InOff[EIo.X_DRY_GUIDE_R_OPEN] = false;
+            _map[EIoUnitID.DRYER_GUIDE].InOff[EIo.X_DRY_GUIDE_R_CLOSE] = true;
+
+            _map[EIoUnitID.DRYER_GUIDE].OutOn[EIo.Y_DRY_PICKUP_GUIDE_ON] = true;
+            _map[EIoUnitID.DRYER_GUIDE].OutOn[EIo.Y_DRY_PICKUP_GUIDE_OFF] = false;
+            _map[EIoUnitID.DRYER_GUIDE].OutOff[EIo.Y_DRY_PICKUP_GUIDE_ON] = false;
+            _map[EIoUnitID.DRYER_GUIDE].OutOff[EIo.Y_DRY_PICKUP_GUIDE_OFF] = true;
+            _map[EIoUnitID.DRYER_GUIDE].Set(false);
+
+
+            // Dryer Shutter Close/ Open
+            _map[EIoUnitID.DRYER_SHUTTER] = new IoUnit(EIoUnitID.DRYER_SHUTTER);
+            _map[EIoUnitID.DRYER_SHUTTER].Name = "Dryer Pickup Guide Open";
+            _map[EIoUnitID.DRYER_SHUTTER].InOn[EIo.X_DRY_SHUTTER_L_OPEN] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].InOn[EIo.X_DRY_SHUTTER_L_CLOSE] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].InOn[EIo.X_DRY_SHUTTER_R_OPEN] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].InOn[EIo.X_DRY_SHUTTER_R_CLOSE] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].InOff[EIo.X_DRY_SHUTTER_L_OPEN] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].InOff[EIo.X_DRY_SHUTTER_L_CLOSE] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].InOff[EIo.X_DRY_SHUTTER_R_OPEN] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].InOff[EIo.X_DRY_SHUTTER_R_CLOSE] = true;
+
+            _map[EIoUnitID.DRYER_SHUTTER].OutOn[EIo.Y_DRY_SHUTTER_L_ON] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOn[EIo.Y_DRY_SHUTTER_L_OFF] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOn[EIo.Y_DRY_SHUTTER_R_ON] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOn[EIo.Y_DRY_SHUTTER_R_OFF] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOff[EIo.Y_DRY_SHUTTER_L_ON] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOff[EIo.Y_DRY_SHUTTER_L_OFF] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOff[EIo.Y_DRY_SHUTTER_R_ON] = false;
+            _map[EIoUnitID.DRYER_SHUTTER].OutOff[EIo.Y_DRY_SHUTTER_R_OFF] = true;
+            _map[EIoUnitID.DRYER_SHUTTER].Set(false);
+
+
             // Stage 1 탑크리너 다운
             _map[EIoUnitID.TCLEANER1_DOWN] = new IoUnit(EIoUnitID.TCLEANER1_DOWN);
             _map[EIoUnitID.TCLEANER1_DOWN].Name = "Stage 1 Top Cleaner Down";
@@ -30,6 +289,7 @@ namespace SW25
             _map[EIoUnitID.TCLEANER1_DOWN].OutOff[EIo.Y_STAGE1_TOP_CLEAN_DOWN] = false;
             _map[EIoUnitID.TCLEANER1_DOWN].OutOff[EIo.Y_STAGE1_TOP_CLEAN_UP] = true;
             _map[EIoUnitID.TCLEANER1_DOWN].Set(false);
+
 
             // Stage 2 탑크리너 다운
             _map[EIoUnitID.TCLEANER2_DOWN] = new IoUnit(EIoUnitID.TCLEANER2_DOWN);

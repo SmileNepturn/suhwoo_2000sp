@@ -150,18 +150,19 @@ namespace SW25
             };
 
 
+            // 각 Sequence들의 instance를 생성한다.
 
+            _seqMap[ESequence.INCONV]   = new SeqInConv(ESequence.INCONV);      // 0,         // In Conveyor
+            _seqMap[ESequence.INRAIL]   = new SeqInRail(ESequence.INRAIL);      // 1,         // In Rail
+            _seqMap[ESequence.PICKER1]  = new SeqPicker1(ESequence.PICKER1);    // 2,        // Picker 1
 
+            _seqMap[ESequence.STAGE1] = new SeqStage(Globals.STAGE_1);  // 3, Stage 1
+            _seqMap[ESequence.STAGE2] = new SeqStage(Globals.STAGE_2);  // 4, Stage 2
 
-            _seqMap[ESequence.STAGE1] = new SeqStage(Globals.STAGE_1);
-            _seqMap[ESequence.STAGE2] = new SeqStage(Globals.STAGE_2);
+            _seqMap[ESequence.PICKER2]  = new SeqPicker2(ESequence.PICKER2);    // 5,        // Picker 2
+            _seqMap[ESequence.DRYER]    = new SeqDryer(ESequence.DRYER);        // 6,          // Dryer
+            _seqMap[ESequence.OUTCONV]  = new SeqOutConv(ESequence.OUTCONV);    // 7,        // Cout Conveyor
 
-            //_seqMap[ESequence.LOADER] = new SeqLoader(ESequence.LOADER);
-            //_seqMap[ESequence.INRAIL] = new SeqInrail(ESequence.INRAIL);
-            //_seqMap[ESequence.PICKER1] = new SeqInrail(ESequence.PICKER1);
-            //_seqMap[ESequence.PICKER2] = new SeqInrail(ESequence.PICKER2);
-            //_seqMap[ESequence.DRYER] = new SeqInrail(ESequence.DRYER);
-            //_seqMap[ESequence.UNLOADER] = new SeqInrail(ESequence.UNLOADER);
 
             _thread = new Thread(new ThreadStart(_Loop));
             _thread.IsBackground = true;

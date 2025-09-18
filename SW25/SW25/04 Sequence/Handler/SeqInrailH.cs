@@ -5,11 +5,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+
+// In Rail Handler class
+
 namespace SW25.Sequence
 {
-    public partial class SeqInrail : SeqBase, ISequence
+    public partial class SeqInRail : SeqBase, ISequence
     {
-        public SeqInrail(ESequence seq)
+        public SeqInRail(ESequence seq)
         {
             _seq = seq;
         }

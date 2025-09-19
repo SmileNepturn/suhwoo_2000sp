@@ -16,12 +16,8 @@ namespace SW25
         public double Tbl_DrsWhlE;
         public double Tbl_DrsPadS;
         public double Tbl_DrsPadE;
-        public double Tbl_DrsChange;
-
-        //public double Tbl_OriginIpg;
 
         public double SplZ_Able;
-        public double SplZ_WhlChange;
     }
 
     public static class PosSystem

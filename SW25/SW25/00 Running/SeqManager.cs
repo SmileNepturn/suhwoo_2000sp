@@ -255,8 +255,42 @@ namespace SW25
             if (Data.State != EState.IDLE)
             { return; }
 
-            if (Data.IsButton[0])
+            if (!Data.IsButton[0])
+                return;
+
+            try
             {
+                TInputMessage parm = new TInputMessage
+                {
+                    IsVisible2 = false,
+                    Title1 = "Strip ID"
+                };
+
+                // 입력 루프: 취소하거나 유효값이 나올 때까지
+                string stripId = "";
+                while (true)
+                {
+                    var (ok, v1, _) = MessageManager.ShowInputBlocking(parm);
+                    if (!ok)
+                    {
+                        MessageManager.ShowNotice(EMessageType.NOTICE, "시작이 취소되었습니다.");
+                        return; // 시작 중단
+                    }
+
+                    if (string.IsNullOrWhiteSpace(v1))
+                    {
+                        MessageManager.ShowNotice(EMessageType.ERROR, "The strip ID has not been assigned.");
+                        return;
+                    }
+                    else
+                    {
+                        stripId = v1;
+                        break;
+                    }
+                }
+
+                Data.Grind[0].StripID = stripId;
+
                 EErr err = _seqMap[ESequence.STAGE1].PreCheck(EManual.GRD_GRINDING);
                 if (err != EErr.NONE)
                 {
@@ -266,7 +300,10 @@ namespace SW25
 
                 _seqMap[ESequence.STAGE1].Start(EManual.GRD_GRINDING);
             }
-            Data.IsButton[0] = false;
+            finally
+            { 
+                Data.IsButton[0] = false; 
+            }
         }
 
         private static void _Stop()

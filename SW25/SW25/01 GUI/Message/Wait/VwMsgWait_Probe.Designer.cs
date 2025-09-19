@@ -56,8 +56,8 @@ namespace SW25.MessageUI.Wait
             this.panel3.Controls.Add(this.lbl_Avg);
             this.panel3.Controls.Add(this.lbl_Max);
             this.panel3.Controls.Add(this.label14);
-            this.panel3.Controls.Add(this.label12);
             this.panel3.Controls.Add(this.label11);
+            this.panel3.Controls.Add(this.label12);
             this.panel3.Controls.Add(this.lbl_Min);
             this.panel3.Controls.Add(this.label9);
             this.panel3.Controls.Add(this.label38);
@@ -100,7 +100,7 @@ namespace SW25.MessageUI.Wait
             this.lbl_Max.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Max.ForeColor = System.Drawing.Color.Black;
             this.lbl_Max.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Max.Location = new System.Drawing.Point(220, 75);
+            this.lbl_Max.Location = new System.Drawing.Point(220, 40);
             this.lbl_Max.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Max.Name = "lbl_Max";
             this.lbl_Max.Size = new System.Drawing.Size(135, 30);
@@ -140,11 +140,11 @@ namespace SW25.MessageUI.Wait
             // 
             // label11
             // 
-            this.label11.BackColor = System.Drawing.Color.LightGray;
+            this.label11.BackColor = System.Drawing.Color.LightGreen;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label11.ForeColor = System.Drawing.Color.Black;
             this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(10, 75);
+            this.label11.Location = new System.Drawing.Point(10, 40);
             this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label11.Name = "label11";
             this.label11.Padding = new System.Windows.Forms.Padding(0, 0, 10, 0);
@@ -159,7 +159,7 @@ namespace SW25.MessageUI.Wait
             this.lbl_Min.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Min.ForeColor = System.Drawing.Color.Black;
             this.lbl_Min.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Min.Location = new System.Drawing.Point(220, 40);
+            this.lbl_Min.Location = new System.Drawing.Point(220, 75);
             this.lbl_Min.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Min.Name = "lbl_Min";
             this.lbl_Min.Size = new System.Drawing.Size(135, 30);
@@ -169,11 +169,11 @@ namespace SW25.MessageUI.Wait
             // 
             // label9
             // 
-            this.label9.BackColor = System.Drawing.Color.LightGray;
+            this.label9.BackColor = System.Drawing.Color.Orange;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(10, 40);
+            this.label9.Location = new System.Drawing.Point(10, 75);
             this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label9.Name = "label9";
             this.label9.Padding = new System.Windows.Forms.Padding(0, 0, 10, 0);

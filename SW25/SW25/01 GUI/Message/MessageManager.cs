@@ -145,6 +145,18 @@ namespace SW25
             return tcs.Task;
         }
 
+        /// <summary>
+        /// 입력 오버레이를 동기적으로 호출 (백그라운드에서 안전하게 호출 가능)
+        /// </summary>
+        public static (bool ok, string v1, string v2) ShowInputBlocking(TInputMessage parm)
+        {
+            // 1) UI 스레드에서 Task 생성 (오버레이 띄우기)
+            var task = _InvokeOnUI(() => ShowInputAsync(parm));
+
+            // 2) 백그라운드 스레드는 결과가 셋될 때까지 대기 (UI는 자유롭게 이벤트 처리)
+            return task.GetAwaiter().GetResult();
+        }
+
         public static Task<bool> ShowDialogAsync(string text)
         {
             var dialog = new VwMsgDialog(text);
@@ -164,6 +176,15 @@ namespace SW25
 
             FmMain.Instance.ShowMessageOverlay(dialog);
             return tcs.Task;
+        }
+
+        /// <summary>
+        /// 예/아니오 다이얼로그를 동기적으로 호출 
+        /// </summary>
+        public static bool ShowDialogBlocking(string text)
+        {
+            var task = _InvokeOnUI(() => ShowDialogAsync(text));
+            return task.GetAwaiter().GetResult();
         }
 
         /// <summary>
@@ -196,5 +217,17 @@ namespace SW25
             FmMain.Instance.ShowMessageOverlay(dialog);
             return tcs.Task;
         }
+
+
+        /// <summary>
+        /// UI 스레드에서 수행할 동작을 보장하는 Invoke 헬퍼
+        /// </summary>
+        private static T _InvokeOnUI<T>(Func<T> func)
+        {
+            if (FmMain.Instance.InvokeRequired)
+                return (T)FmMain.Instance.Invoke(func);
+            return func();
+        }
+
     }
 }

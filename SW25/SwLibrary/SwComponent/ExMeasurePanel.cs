@@ -301,14 +301,14 @@ namespace SwComponent
                       .ToList();
         }
 
-        private void _DrawLabel(Graphics g, string text, float x, float y, Font font)
+        private void _DrawLabel(Graphics g, string text, float x, float y, Font font, Color color)
         {
             var size = g.MeasureString(text, font);
             var rect = new RectangleF(x, y - size.Height, size.Width, size.Height);
 
-            using (var bg = new SolidBrush(Color.FromArgb(220, 30, 30, 30))) // 어두운 반투명 배경
+            using (var bg = new SolidBrush(color)) 
             using (var border = new Pen(Color.Gainsboro))
-            using (var txt = new SolidBrush(Color.White))
+            using (var txt = new SolidBrush((color == Color.Orange || color == Color.LightGreen) ? Color.Black : Color.White))
             {
                 // padding
                 rect.Inflate(4, 2);
@@ -563,8 +563,9 @@ namespace SwComponent
             // 포인트 & 라벨
             using (var font = new Font("Segoe UI", 8f))
             {
+                Color color = Color.FromArgb(220, 30, 30, 30);
                 foreach (var pt in snapshot)
-                {
+                {                    
                     bool isOrigin = _refPt != null && ReferenceEquals(pt, _refPt);
                     Brush brush = pt.IsSelected
                     ? (_selectedPoints.Count > 0 && isOrigin ? _selFirstBrush : _selOtherBrush)
@@ -580,8 +581,42 @@ namespace SwComponent
                     g.FillEllipse(brush, x, y, size, size);
                     // 라벨
                     if (ExShowLabels)
+                    {
                         _DrawLabel(g, string.Format(ExLabelFormat, pt.Value),
-                                  pt.Pt.X + ExLabelOffsetX, pt.Pt.Y + ExLabelOffsetY, font);
+                                  pt.Pt.X + ExLabelOffsetX, pt.Pt.Y + ExLabelOffsetY, font, color);
+                    }
+                }
+
+                if (ExShowLabels)
+                {
+                    // 0이 아닌 값만 필터링
+                    var validPoints = snapshot.Where(p => p.Value != 0).ToList();
+                    if (validPoints.Count > 0)
+                    {
+                        // 최소/최대 Value 찾기
+                        double min = validPoints.Min(p => p.Value);
+                        double max = validPoints.Max(p => p.Value);
+
+                        // 해당 값을 가진 객체들 모두 추출
+                        List<MeaPoint> minPoints = validPoints.Where(p => p.Value == min).ToList();
+                        List<MeaPoint> maxPoints = validPoints.Where(p => p.Value == max).ToList();
+
+                        // 최소값 드로잉
+                        color = Color.Orange;
+                        foreach (var pt in minPoints)
+                        {
+                            _DrawLabel(g, string.Format(ExLabelFormat, pt.Value),
+                                         pt.Pt.X + ExLabelOffsetX, pt.Pt.Y + ExLabelOffsetY, font, color);
+                        }
+
+                        // 최대값 드로잉
+                        color = Color.LightGreen;
+                        foreach (var pt in maxPoints)
+                        {
+                            _DrawLabel(g, string.Format(ExLabelFormat, pt.Value),
+                                         pt.Pt.X + ExLabelOffsetX, pt.Pt.Y + ExLabelOffsetY, font, color);
+                        }
+                    }
                 }
             }
 

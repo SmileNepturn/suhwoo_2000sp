@@ -47,9 +47,14 @@ namespace SW25.GUI.MasterUI
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.rdb_Csv = new System.Windows.Forms.RadioButton();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.pnl_Base.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
@@ -57,6 +62,7 @@ namespace SW25.GUI.MasterUI
             this.pnl_Base.BackColor = System.Drawing.Color.Transparent;
             this.pnl_Base.Controls.Add(this.panel2);
             this.pnl_Base.Controls.Add(this.panel1);
+            this.pnl_Base.Controls.Add(this.panel3);
             this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(830, 900);
@@ -126,6 +132,7 @@ namespace SW25.GUI.MasterUI
             // 
             this.txt_VgrdDep.ExMax = 70D;
             this.txt_VgrdDep.ExMin = 0D;
+            this.txt_VgrdDep.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_VgrdDep.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_VgrdDep.ExWaterMark = "0";
             this.txt_VgrdDep.Font = new System.Drawing.Font("Arial", 21F);
@@ -285,6 +292,66 @@ namespace SW25.GUI.MasterUI
             this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel3.Controls.Add(this.rdb_Csv);
+            this.panel3.Controls.Add(this.label1);
+            this.panel3.Controls.Add(this.label2);
+            this.panel3.Location = new System.Drawing.Point(0, 366);
+            this.panel3.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(820, 130);
+            this.panel3.TabIndex = 321;
+            // 
+            // rdb_Csv
+            // 
+            this.rdb_Csv.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Csv.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_Csv.Checked = true;
+            this.rdb_Csv.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Csv.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
+            this.rdb_Csv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Csv.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_Csv.Location = new System.Drawing.Point(600, 60);
+            this.rdb_Csv.Name = "rdb_Csv";
+            this.rdb_Csv.Size = new System.Drawing.Size(200, 50);
+            this.rdb_Csv.TabIndex = 314;
+            this.rdb_Csv.TabStop = true;
+            this.rdb_Csv.Text = "Enable";
+            this.rdb_Csv.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Csv.UseVisualStyleBackColor = false;
+            this.rdb_Csv.CheckedChanged += new System.EventHandler(this.rdb_CheckedChanged);
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.DimGray;
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(10, 40);
+            this.label1.Name = "label1";
+            this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label1.Size = new System.Drawing.Size(570, 70);
+            this.label1.TabIndex = 312;
+            this.label1.Text = "CSV저장시 좌측부터 1번열 사용여부\r\n활성화 되면 좌측부터 1번열 값을 저장\r\n기본값은 비활성화";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(10, 10);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label2.Size = new System.Drawing.Size(450, 30);
+            this.label2.TabIndex = 310;
+            this.label2.Text = "Probe CSV Column Reverse";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // VwSett_Mst1
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -298,6 +365,7 @@ namespace SW25.GUI.MasterUI
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
+            this.panel3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -320,5 +388,9 @@ namespace SW25.GUI.MasterUI
         private System.Windows.Forms.RadioButton rdb_SplLogDn;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.RadioButton rdb_Csv;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
     }
 }

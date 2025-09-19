@@ -169,6 +169,8 @@ namespace SW25.GUI
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
             lbl_SplCur.Text = Spindle.Manager.GetSpl(0).GetCurrent().ToString();
             lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
+            lbl_SplCurPeak.Text = Data.Grind[0].SplCurrPeak.ToString();
+            lbl_SplLoadPeak.Text = Data.Grind[0].SplLoadPeak.ToString();
         }
 
         private void _TickDrs()

@@ -54,6 +54,11 @@ namespace SW25
         public double Tbl_TblGrdEnd;
 
         /// <summary>
+        /// 테이블축 드레셔 교체 포지션 [mm]
+        /// </summary>
+        public double Tbl_DrsChange;
+
+        /// <summary>
         /// 프로브축 대기위치 [mm]
         /// </summary>
         public double Prb_Wait;
@@ -74,6 +79,11 @@ namespace SW25
         /// 스핀들축 휠 베이스로 툴세터 감지되는 포지션값 [mm]
         /// </summary>
         public double Spl_WhlBaseValue;
+
+        /// <summary>
+        /// 스핀들축 휠 교체 포지션 [mm]
+        /// </summary>
+        public double SplZ_WhlChange;
 
         /// <summary>
         /// 프로브 Z축 대기위치 (업위치) [mm]

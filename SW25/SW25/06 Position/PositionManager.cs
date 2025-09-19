@@ -85,13 +85,6 @@ namespace SW25
                 (val) => PosSystem.Grinds[num].Tbl_DrsPadE = val
             ));
             List[seq].Add(new VwPosItem(
-                EPosType.SYSTEM,
-                "Dresser Change",
-                EAx.STAGE1_Y,
-                () => PosSystem.Grinds[num].Tbl_DrsChange,
-                (val) => PosSystem.Grinds[num].Tbl_DrsChange = val
-            ));
-            List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Probe Meets Tool Setter",
                 EAx.STAGE1_Y,
@@ -126,6 +119,15 @@ namespace SW25
                () => PosBase.Grinds[num].Tbl_TblGrdEnd,
                (val) => PosBase.Grinds[num].Tbl_TblGrdEnd = val
            ));
+
+            List[seq].Add(new VwPosItem(
+                EPosType.BASE,
+                "Dresser Change",
+                EAx.STAGE1_Y,
+                () => PosBase.Grinds[num].Tbl_DrsChange,
+                (val) => PosBase.Grinds[num].Tbl_DrsChange = val
+            ));
+
             // Probe Axis ////////////////////////////////////////////////////////////
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
@@ -178,18 +180,18 @@ namespace SW25
                 (val) => PosSystem.Grinds[num].SplZ_Able = val
             ));
             List[seq].Add(new VwPosItem(
-                EPosType.SYSTEM,
-                "Wheel Change",
-                EAx.STAGE1_Z,
-                () => PosSystem.Grinds[num].SplZ_WhlChange,
-                (val) => PosSystem.Grinds[num].SplZ_WhlChange = val
-            ));
-            List[seq].Add(new VwPosItem(
                 EPosType.BASE,
                 "Wheel Base Contact Tool Setter",
                 EAx.STAGE1_Z,
                 () => PosBase.Grinds[num].Spl_WhlBaseValue,
                 (val) => PosBase.Grinds[num].Spl_WhlBaseValue = val
+            ));
+            List[seq].Add(new VwPosItem(
+                EPosType.BASE,
+                "Wheel Change",
+                EAx.STAGE1_Z,
+                () => PosBase.Grinds[num].SplZ_WhlChange,
+                (val) => PosBase.Grinds[num].SplZ_WhlChange = val
             ));
             // Probe-Z Axis ////////////////////////////////////////////////////////////
             List[seq].Add(new VwPosItem(

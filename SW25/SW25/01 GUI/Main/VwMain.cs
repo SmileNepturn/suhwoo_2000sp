@@ -30,7 +30,7 @@ namespace SW25.GUI
             _viewManager.Register(EViewMain.MAIN, new VwMain_Grd());
             _viewManager.Register(EViewMain.GRIND, new VwMain_Manual());
 
-            rdb_Grind.Tag = EViewMain.MAIN;
+            rdb_Main.Tag = EViewMain.MAIN;
             rdb_Manual.Tag = EViewMain.GRIND;
         }
 
@@ -38,7 +38,7 @@ namespace SW25.GUI
         {
             _Level();
             _viewManager.Show(EViewMain.MAIN);
-            rdb_Grind.Checked = true;
+            rdb_Main.Checked = true;
         }
 
         public void Close()
@@ -76,7 +76,7 @@ namespace SW25.GUI
                 {
                     // 메뉴얼 화면보는 중에 권한 변경시 탭이동 필요
                     _viewManager.Show(EViewMain.MAIN);
-                    rdb_Grind.Checked = true;
+                    rdb_Main.Checked = true;
                 }
             }
         }

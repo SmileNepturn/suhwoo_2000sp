@@ -64,7 +64,7 @@ namespace SwTools.Probe.Keyence
                 string[] temp = Raw.Split(',');
                 if (temp.Length > 3 && double.TryParse(temp[3], out data))
                 {
-                    Value = data;
+                    Value = Math.Round(data, 3);
                 }
 
                 _isMeasure = false;

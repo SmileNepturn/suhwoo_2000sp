@@ -142,8 +142,6 @@ namespace SW25.GUI.ToolUI
                         _TTV[i].Text = "0";
                     }
                 }
-
-
             }
         }
 

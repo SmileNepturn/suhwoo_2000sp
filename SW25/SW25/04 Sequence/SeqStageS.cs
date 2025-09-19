@@ -55,7 +55,7 @@ namespace SW25.Sequence
         {
             if (_timerSpl.Check())
             {
-                _Error(EErr.GRIND_SPINDLE_RUN_TIMEOUT);
+                _Error(EErr.GRIND_SPINDLE_ERROR, "Spindle run timeout.");
                 return false;
             }
 
@@ -87,7 +87,7 @@ namespace SW25.Sequence
             err = EErr.NONE;
             if (_timerPrb.Check())
             {
-                err = EErr.GRIND_PROBE_READ_TIMEOUT;
+                err = EErr.GRIND_PROBE_ERROR;
                 _Log("ERROR : Probe measure timeout.");
                 return false;
             }
@@ -112,7 +112,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanDown(bool act)
         {
             string text = $"Top cleaner {(act ? "down" : "up")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER1_DOWN, act, EErr.GRIND_TOPCLEANER_MOVE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_DOWN, act, EErr.GRIND_TOPCLEANER_ERROR, text);
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanSpongeOn(bool act)
         {
             string text = $"Top cleaner sponge water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER1_SPONGE, act, EErr.GRIND_TOPCLEANER_SPONGE_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_SPONGE, act, EErr.GRIND_TOPCLEANER_SPONGE_WATER_ERROR, text);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanWKnifeOn(bool act)
         {
             string text = $"Top cleaner water knife {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER1_WKNIFE, act, EErr.GRIND_TOPCLEANER_WATER_KNIFE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_WKNIFE, act, EErr.GRIND_TOPCLEANER_WATER_KNIFE_ERROR, text);
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace SW25.Sequence
         private bool _Func_TCleanAKnifeOn(bool act)
         {
             string text = $"Top cleaner air knife {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.TCLEANER1_AKNIFE, act, EErr.GRIND_TOPCLEANER_AIR_KNIFE_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.TCLEANER1_AKNIFE, act, EErr.GRIND_TOPCLEANER_AIR_KNIFE_ERROR, text);
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace SW25.Sequence
         private bool _Func_SplCoolantOn(bool act)
         {
             string text = $"Spindle coolant {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.SPINDLE1_COOLANT, act, EErr.GRIND_SPINDLE_COOLANT_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.SPINDLE1_COOLANT, act, EErr.GRIND_SPINDLE_COOLANT_ERROR, text);
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace SW25.Sequence
         private bool _Func_SplWaterOn(bool act)
         {
             string text = $"Spindle water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.SPINDLE1_WATER, act, EErr.GRIND_SPINDLE_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.SPINDLE1_WATER, act, EErr.GRIND_SPINDLE_WATER_ERROR, text);
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace SW25.Sequence
         private bool _Func_WCleanerOn(bool act)
         {
             string text = $"Wheel cleaner {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.WHEEL1_CLEANER, act, EErr.GRIND_WHEEL_CLEANER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.WHEEL1_CLEANER, act, EErr.GRIND_WHEEL_CLEANER_ERROR, text);
         }
 
         /// <summary>
@@ -189,7 +189,7 @@ namespace SW25.Sequence
         private bool _Func_GrdWaterOn(bool act)
         {
             string text = $"Grinding water {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.GRINDING1_WATER, act, EErr.GRIND_GRINDING_WATER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.GRINDING1_WATER, act, EErr.GRIND_GRINDING_WATER_ERROR, text);
         }
 
         /// <summary>
@@ -278,7 +278,7 @@ namespace SW25.Sequence
         private bool _Func_PrbBlowerOn(bool act)
         {
             string text = $"Probe blower {(act ? "on" : "off")} ";
-            return _ExecIoUnit(EIoUnitID.PROBE1_BLOWER, act, EErr.GRIND_PROBE_BLOWER_TIMEOUT, text);
+            return _ExecIoUnit(EIoUnitID.PROBE1_BLOWER, act, EErr.GRIND_PROBE_ERROR, text);
         }
 
         /// <summary>
@@ -338,7 +338,7 @@ namespace SW25.Sequence
                         break;
 
                     case EIoUnitStatus.ERROR:
-                        _Error(timeoutErr, $"ERROR:{label}timeout.");
+                        _Error(timeoutErr, $"{label} timeout.");
                         break;
                 }
                 _ioLast[id] = stat;

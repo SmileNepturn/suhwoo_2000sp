@@ -1,17 +1,11 @@
-﻿using System;
+﻿using SwComponent;
+using SwUtil;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using ScottPlot;
-using SW25.Files;
-using SwComponent;
-using SwUtil;
 
 namespace SW25.GUI
 {
@@ -92,6 +86,7 @@ namespace SW25.GUI
                     lbl_Ttv.Text = SwMath.Sub(_data.PrbResult[_selectKey].Max, _data.PrbResult[_selectKey].Min).ToString();
                 }
 
+                lbl_Tact.Text = _data.PrbTactTime;
                 _timer.Restart();
             }
         }
@@ -119,8 +114,6 @@ namespace SW25.GUI
             {
                 if (!_data.PrbRaw.ContainsKey(key)) continue;
                 _keys.Add(key);
-
-                if (!_data.PrbRaw.ContainsKey(key)) continue;
 
                 RadioButton rdb = new RadioButton();
                 rdb.Name = "rdb_" + key;

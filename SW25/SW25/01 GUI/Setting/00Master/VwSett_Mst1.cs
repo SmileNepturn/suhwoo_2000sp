@@ -53,6 +53,8 @@ namespace SW25.GUI.MasterUI
             double.TryParse(txt_VgrdDep.Text, out Data.Mst.VirtualGrindingDepth);
 
             Data.Grind[0].IsSplLog = rdb_SplLogEn.Checked;
+
+            Data.Mst.IsProbeCsvReverse = rdb_Csv.Checked;
         }
 
         public void Set()
@@ -63,6 +65,14 @@ namespace SW25.GUI.MasterUI
 
             rdb_SplLogEn.Checked = Data.Grind[0].IsSplLog;
             rdb_SplLogDn.Checked = !Data.Grind[0].IsSplLog;
+
+            rdb_Csv.Checked = Data.Mst.IsProbeCsvReverse;
+        }
+
+        private void rdb_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton rdb = sender as RadioButton;
+            rdb.Text = rdb.Checked ? "Enable" : "Disable";
         }
     }
 }

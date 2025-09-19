@@ -728,17 +728,23 @@ namespace SW25.Sequence
                     }
                 case 1:
                     {
+                        _Log("[WORK] Grinding Post -> Clean Strip");
+                        _work = _Work_CleanStrip;
+                        break;
+                    }
+                case 2:
+                    {
                         _Log("[WORK] Grinding Post -> Measure Probe After");
                         _work = _Work_MeasureProbe;
                         break;
                     }
-                case 2:
+                case 3:
                     {
                         _Log("[WORK] Grinding Post -> Measure Laser After");
                         _work = _Work_MeasureLaser;
                         break;
                     }
-                case 3:
+                case 4:
                     {
                         _workReturn = null;
                         _data.CurrentStep = 0;
@@ -2040,19 +2046,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -2491,19 +2497,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -2794,19 +2800,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_GRINDING_WATER_FLOW_ERROR;
+                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_FLOW_ERROR;
+                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -3067,6 +3073,7 @@ namespace SW25.Sequence
                         _Log($"===== {key} MEASURE STRIP START =====");
                         // 타이머 시작
                         _timer.Restart();
+                        _data.PrbTactTime = "-";
                         _err = EErr.NONE;
                         _done = EDone.Run;
                         _step++;
@@ -3084,7 +3091,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -3341,6 +3348,8 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
+                        _data.PrbTactTime = _Get_TactTime();
+                        _Log($"Tact time : {_data.PrbTactTime}");
                         _Log("===== FINISH =====");
                         _step = 0;
                         break;
@@ -3380,7 +3389,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -4178,7 +4187,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -4248,6 +4257,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4357,7 +4367,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -4449,6 +4459,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4568,7 +4579,7 @@ namespace SW25.Sequence
                     {
                         if (!_lsr.IsOpen)
                         {
-                            _Error(EErr.LASER_ERROR, "Laser not open.");
+                            _Error(EErr.GRIND_LASER_ERROR, "Laser not open.");
                         }
                         else
                         { _step++; }
@@ -4589,7 +4600,7 @@ namespace SW25.Sequence
                         string ret = _lsr.Clear();
                         if (ret != SwTools.Define.SUCCESS)
                         {
-                            _Error(EErr.LASER_ERROR, ret);
+                            _Error(EErr.GRIND_LASER_ERROR, ret);
                         }
                         else
                         {
@@ -4708,7 +4719,7 @@ namespace SW25.Sequence
                         }
                         else if (_tmrStepDelay.Check())
                         {
-                            _Error(EErr.LASER_ERROR, "Get storage timeout.");
+                            _Error(EErr.GRIND_LASER_ERROR, "Get storage timeout.");
                         }
                         break;
                     }
@@ -4842,6 +4853,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4852,7 +4864,7 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_READ_VALUE_FAIL;
+                            _err = EErr.GRIND_PROBE_ERROR;
                             _step = STEP_FINAL;
                             break;
                         }
@@ -4896,6 +4908,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4906,7 +4919,8 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_READ_VALUE_FAIL;
+                            _errTxt = "Probe read value fail.";
+                            _err = EErr.GRIND_PROBE_ERROR;
                             _step = STEP_FINAL;
                             break;
                         }
@@ -4951,6 +4965,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4961,7 +4976,8 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_READ_VALUE_FAIL;
+                            _err = EErr.GRIND_PROBE_ERROR;
+                            _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
                         }
@@ -5032,7 +5048,7 @@ namespace SW25.Sequence
                     {
                         if (_err != EErr.NONE)
                         {
-                            _Error(_err);
+                            _Error(_err, _errTxt);
                             break;
                         }
                         else
@@ -5160,7 +5176,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_NOT_OPEN, "The probe device is not ready.");
+                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -5229,6 +5245,8 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -5239,7 +5257,8 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_READ_VALUE_FAIL;
+                            _err = EErr.GRIND_PROBE_ERROR;
+                            _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
                         }
@@ -5281,6 +5300,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -5386,7 +5406,10 @@ namespace SW25.Sequence
 
                 case STEP_READY:  // Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
-                        _MoveF(_axSpl, PosBase.Grinds[_number].SplZ_Wait);
+                        //old _MoveF(_axSpl, PosBase.Grinds[_number].SplZ_Wait);
+                        double pos = type == EReplaceType.WHEEL ? PosBase.Grinds[_number].SplZ_WhlChange
+                                                                   : PosBase.Grinds[_number].SplZ_Wait;
+                        _MoveF(_axSpl, pos);
                         _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
                         _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
                         _SplStop();
@@ -5406,7 +5429,10 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:
                     {
-                        _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_Wait);
+                        //old _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_Wait);
+                        double pos = type == EReplaceType.WHEEL ? PosBase.Grinds[_number].Tbl_Wait
+                                                                                       : PosBase.Grinds[_number].Tbl_DrsChange;
+                        _MoveF(_axTbl, pos);
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;
                         break;

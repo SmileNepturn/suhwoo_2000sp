@@ -73,6 +73,8 @@ namespace SW25.GUI
             {
                 
             }
+            else
+            { ckb_AirPurge.Checked = false; }
         }
 
         private void btn_WhlReplace_Click(object sender, EventArgs e)

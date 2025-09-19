@@ -139,8 +139,7 @@ namespace SW25
                 {
                     if (!_isSplLogPre) LogManager.Instance.Log(ELogType.SPINDLE, ELogLevel.INFO, ">>>>> START");
                     _isSplLogPre = true;
-                    string msg = $"Tbl Pos:{Motion.GetAxis(EAx.STAGE1_Y).GetEnc()}mm  Velocity:{_spl.GetVel()}rpm  Current:{_spl.GetCurrent()}A  Load:{_spl.GetLoad()}%";
-                    LogManager.Instance.Log(ELogType.SPINDLE, ELogLevel.INFO, msg);
+                    string msg = $"Tbl Pos:{Motion.GetAxis(EAx.STAGE1_Y).GetEnc()}mm  Z Pos:{Motion.GetAxis(EAx.STAGE1_Z).GetEnc()}mm  Velocity:{_spl.GetVel()}rpm  Current:{_spl.GetCurrent()}A  Load:{_spl.GetLoad()}%";
                 }
                 else
                 {

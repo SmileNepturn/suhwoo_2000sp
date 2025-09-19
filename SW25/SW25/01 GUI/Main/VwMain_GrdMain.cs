@@ -16,10 +16,12 @@ namespace SW25.GUI
     {
         private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
+        private DataGrind _data;
 
         public VwMain_GrdMain()
         {
             InitializeComponent();
+            _data = Data.Grind[0];
 
             ckb_Vac1.Tag = EIoUnitID.TABLE1_VACCUM;
             ckb_Vac2.Tag = EIoUnitID.TABLE1_VACCUM;  // ?? EIoUnitID.TABLE_VACCUM2;
@@ -45,20 +47,20 @@ namespace SW25.GUI
         public void OnTick()
         {
             lbl_Seq.Text = Data.CurSequence[ESequence.STAGE1].ToString();
-            lbl_Strip.Text = "-";
-            lbl_Pad.Text = Data.Grind[0].Pad.Name;
-            lbl_Recipe.Text = Data.Grind[0].Recipe.Name;
-            lbl_AirDep.Text = Data.Grind[0].Recipe.Parm[0].Depth.ToString();
-            lbl_AirCyl.Text = Data.Grind[0].Recipe.Parm[0].Cycle.ToString();
-            lbl_AirSpl.Text = Data.Grind[0].Recipe.Parm[0].Spindle.ToString();
-            lbl_AirTbl.Text = Data.Grind[0].Recipe.Parm[0].Table.ToString();
-            lbl_AirCurr.Text = Data.Grind[0].Recipe.Parm[0].AirSplLoad.ToString();
-            lbl_GrdTar.Text = Data.Grind[0].Para.TargetType.ToString();
-            lbl_GrdDir.Text = Data.Grind[0].Para.Direction.ToString();
-            lbl_GrdSpl.Text = Data.Grind[0].Para.Spindle.ToString();
-            lbl_GrdTbl.Text = Data.Grind[0].Para.Table.ToString();
-            lbl_GrdDep.Text = Data.Grind[0].Para.Depth.ToString();
-            lbl_GrdSpk.Text = Data.Grind[0].Para.Spark.ToString();
+            lbl_Strip.Text = _data.StripID;
+            lbl_Pad.Text = _data.Pad.Name;
+            lbl_Recipe.Text = _data.Recipe.Name;
+            lbl_AirDep.Text = _data.Recipe.Parm[0].Depth.ToString();
+            lbl_AirCyl.Text = _data.Recipe.Parm[0].Cycle.ToString();
+            lbl_AirSpl.Text = _data.Recipe.Parm[0].Spindle.ToString();
+            lbl_AirTbl.Text = _data.Recipe.Parm[0].Table.ToString();
+            lbl_AirCurr.Text = _data.Recipe.Parm[0].AirSplLoad.ToString();
+            lbl_GrdTar.Text = _data.Para.TargetType.ToString();
+            lbl_GrdDir.Text = _data.Para.Direction.ToString();
+            lbl_GrdSpl.Text = _data.Para.Spindle.ToString();
+            lbl_GrdTbl.Text = _data.Para.Table.ToString();
+            lbl_GrdDep.Text = _data.Para.Depth.ToString();
+            lbl_GrdSpk.Text = _data.Para.Spark.ToString();
 
             _UpdateIoCheckBox(ckb_Vac1, EIoUnitID.TABLE1_VACCUM);
             _UpdateIoCheckBox(ckb_Vac2, EIoUnitID.TABLE1_VACCUM);  // ?? EIoUnitID.TABLE_VACCUM2);
@@ -66,16 +68,16 @@ namespace SW25.GUI
             _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE1_WATER);
             ckb_Lamp.Checked = Io.Get(EIo.Y_MAIN_ROOM_LAMP);
 
-            lbl_YPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Y).GetEnc().ToString();
-            lbl_YVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Y).GetVel().ToString();
-            lbl_PXPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PX).GetEnc().ToString();
-            lbl_PXVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PX).GetVel().ToString();
-            lbl_ZPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Z).GetEnc().ToString();
-            lbl_ZVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_Z).GetVel().ToString();
-            lbl_PzPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PZ).GetEnc().ToString();
-            lbl_PzVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_PZ).GetVel().ToString();
-            lbl_DzPos.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_DZ).GetEnc().ToString();
-            lbl_DzVel.Text = Motion.Manager.GetAxis((int)EAx.STAGE1_DZ).GetVel().ToString();
+            lbl_YPos.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
+            lbl_YVel.Text = Motion.GetAxis(EAx.STAGE1_Y).GetVel().ToString();
+            lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
+            lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
+            lbl_ZPos.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
+            lbl_ZVel.Text = Motion.GetAxis(EAx.STAGE1_Z).GetVel().ToString();
+            lbl_PzPos.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetEnc().ToString();
+            lbl_PzVel.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetVel().ToString();
+            lbl_DzPos.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetEnc().ToString();
+            lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
 
             lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
@@ -176,19 +178,9 @@ namespace SW25.GUI
             SeqManager.Manual(ESequence.STAGE1, EManual.GRD_INITIAL);
         }
 
-        private async void btn_Grd_Click(object sender, EventArgs e)
+        private void btn_Grd_Click(object sender, EventArgs e)
         {
-            TInputMessage parm = new TInputMessage
-            {
-                IsVisible2 = false,
-                Title1 = "Strip ID"
-            };
-            var (isOk, value1, value2) = await MessageManager.ShowInputAsync(parm);
-            if (isOk)
-            {
-                Data.Grind[0].StripID = value1;
-                Data.IsButton[0] = true;
-            }            
+            Data.IsButton[0] = true;
         }
 
         private void ckb_Lamp_Click(object sender, EventArgs e)

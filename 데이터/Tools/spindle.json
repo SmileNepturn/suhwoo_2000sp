@@ -1,0 +1,15 @@
+{
+  "0": {
+    "Init": {
+      "SwID": 0,
+      "HwID": 0,
+      "SlaveID": 5,
+      "Name": "GRIND1",
+      "Use": true
+    },
+    "Runtime": {
+      "MaxVel": 20.0,
+      "MinVel": 0.0
+    }
+  }
+}

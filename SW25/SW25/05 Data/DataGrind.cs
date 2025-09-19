@@ -233,6 +233,15 @@ namespace SW25
         /// 테이블 10포인트 현재 프로브값
         /// </summary>
         public Dictionary<EMeasureTbl, double> TblValueAf;
+
+        /// <summary>
+        /// 측정 값들의 키값
+        /// </summary>
+        public List<string> MeaKey = new List<string>();
+
+        #region Probe
+        public string PrbTactTime;
+
         /// <summary>
         /// 프로브 측정 데이터  키:측정키  값:Raw 데이터
         /// </summary>
@@ -241,10 +250,8 @@ namespace SW25
         /// 프로브 측정 결과  키:측정키  값:결과 데이터
         /// </summary>
         public Dictionary<string, TMesureResult> PrbResult;
-        /// <summary>
-        /// 측정 값들의 키값
-        /// </summary>
-        public List<string> MeaKey = new List<string>();
+     
+        #endregion
 
         #region Laser
         /// <summary>
@@ -385,7 +392,7 @@ namespace SW25
             {
                 Min = min,
                 Max = max,
-                Avg = SwMath.Div(sum, count),
+                Avg = Math.Round(SwMath.Div(sum, count), 3),
             };
 
         }
@@ -524,27 +531,50 @@ namespace SW25
             colList.Sort(); // 오름차순정렬
             colList.Reverse(); // 내림차순정렬을 위해 반전
 
+            if (!Data.Mst.IsProbeCsvReverse)
+            {
+                colList.Reverse(); // 내림차순정렬을 위해 반전
+            }
+
             string line = "";
             line += $"Min:{PrbResult[key].Min}mm\r\n";
             line += $"Max:{PrbResult[key].Max}mm\r\n";
             line += $"Avg:{PrbResult[key].Avg}mm\r\n";
             line += $"TTV:{SwMath.Sub(PrbResult[key].Max, PrbResult[key].Min)}mm\r\n";
+
+            // 열 숫자 표시 
+            // 장비에 놓인 자재로 표시하기에 우측부터 시작임
+            int cnt = colList.Count;
+            line += ",";
+            for (int i = cnt; i > 0; i--)
+            {
+                int idx = Data.Mst.IsProbeCsvReverse ? (cnt - i + 1) : i;
+                line += $"{idx},";
+            }
+            line += "\r\n";
+
+            int index = 1;  // 행 숫자 표시
+
             foreach (var row in points.Values)
-            {                
-                foreach (var colRef in colList)
+            {
                 {
-                    foreach(var val in row)
+                    line += $"{index},";
+                    foreach (var colRef in colList)
                     {
-                        if (val.Offset.X == colRef)
+                        foreach (var val in row)
                         {
-                            line += PrbRaw[key].Thickness[val.ID];
-                            break;
-                        }                        
+                            if (val.Offset.X == colRef)
+                            {
+                                line += PrbRaw[key].Thickness[val.ID];
+                                break;
+                            }
+                        }
+                        line += ",";
                     }
-                    line += ",";
+                    line += "\r\n";
+                    index++;
                 }
-                line += "\r\n";
-            }            
+            }
 
             // Raw데이터 저장 경로
             string path = Path.Combine(Paths.SPC,

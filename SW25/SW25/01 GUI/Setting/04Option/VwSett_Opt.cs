@@ -22,35 +22,35 @@ namespace SW25.GUI
         {
             InitializeComponent();
 
-            // Panel 바인딩
-            _view = new ViewManager<EView>(pnl_View);
-            _view.Register(EView.GENERAL, new VwSett_OptGen());
-            _view.Register(EView.GRIND, new VwSett_OptGrd(0));
-            _view.Register(EView.MEASURE, new VwSett_OptMea());
-            _view.Register(EView.LEVEL, new VwSett_OptLv());
+            //// Panel 바인딩
+            //_view = new ViewManager<EView>(pnl_View);
+            //_view.Register(EView.GENERAL, new VwSett_OptGen());
+            //_view.Register(EView.GRIND, new VwSett_OptGrd(0));
+            //_view.Register(EView.MEASURE, new VwSett_OptMea());
+            //_view.Register(EView.LEVEL, new VwSett_OptLv());
 
-            rdb_Gen.Tag = EView.GENERAL;
-            rdb_Grd.Tag = EView.GRIND;
-            rdb_Mea.Tag = EView.MEASURE;
-            rdb_Lv.Tag = EView.LEVEL;
+            //rdb_Gen.Tag = EView.GENERAL;
+            //rdb_Grd.Tag = EView.GRIND;
+            //rdb_Mea.Tag = EView.MEASURE;
+            //rdb_Lv.Tag = EView.LEVEL;
         }
 
         public void Open()
         {
-            _view.Show(EView.GENERAL);
-            rdb_Gen.Checked = true;
+            //_view.Show(EView.GENERAL);
+            //rdb_Gen.Checked = true;
 
-            OnTick();
+            //OnTick();
         }
 
         public void Close()
         {
-            _view.Stop();
+            // _view.Stop();
         }
 
         public void Release()
         {
-            _view.Dispose();
+            // _view.Dispose();
         }
 
         public void OnTick()
@@ -70,8 +70,8 @@ namespace SW25.GUI
 
         private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
         {
-            RadioButton rdb = sender as RadioButton;
-            _view.Show((EView)rdb.Tag);
+           // RadioButton rdb = sender as RadioButton;
+           // _view.Show((EView)rdb.Tag);
         }
 
         private void btn_Save_Click(object sender, EventArgs e)

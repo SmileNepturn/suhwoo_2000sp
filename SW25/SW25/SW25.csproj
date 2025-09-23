@@ -117,6 +117,102 @@
     <Compile Include="00 Running\EtcManager.cs" />
     <Compile Include="00 Running\SwitchManager.cs" />
     <Compile Include="00 Running\LampManager.cs" />
+    <Compile Include="01 GUI\02 Manual\VwManual_Table.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Table.Designer.cs">
+      <DependentUpon>VwManual_Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Picker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Picker.Designer.cs">
+      <DependentUpon>VwManual_Picker.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Dryer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Dryer.Designer.cs">
+      <DependentUpon>VwManual_Dryer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Dressing.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Dressing.Designer.cs">
+      <DependentUpon>VwManual_Dressing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Loader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Loader.Designer.cs">
+      <DependentUpon>VwManual_Loader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Stage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_Stage.Designer.cs">
+      <DependentUpon>VwManual_Stage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual.Designer.cs">
+      <DependentUpon>VwManual.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_General.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\VwManual_General.Designer.cs">
+      <DependentUpon>VwManual_General.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice.Designer.cs">
+      <DependentUpon>VwDevice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_List.Designer.cs">
+      <DependentUpon>VwDevice_List.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_Recipe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_Recipe.Designer.cs">
+      <DependentUpon>VwDevice_Recipe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport_SPC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport_SPC.Designer.cs">
+      <DependentUpon>VwReport_SPC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport.Designer.cs">
+      <DependentUpon>VwReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport_Alarm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\04 Report\VwReport_Alarm.Designer.cs">
+      <DependentUpon>VwReport_Alarm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\05 Option\VwOption.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\05 Option\VwOption.Designer.cs">
+      <DependentUpon>VwOption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem.Designer.cs">
+      <DependentUpon>VwSystem.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\Message\VwMsgDrs.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -199,22 +295,22 @@
     <Compile Include="01 GUI\Message\Wait\VwMsgWait.Designer.cs">
       <DependentUpon>VwMsgWait.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdLsr.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdLsr.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdLsr.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdLsr.Designer.cs">
       <DependentUpon>VwMain_GrdLsr.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdPrb.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdPrb.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdPrb.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdPrb.Designer.cs">
       <DependentUpon>VwMain_GrdPrb.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdMain.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdMain.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_GrdMain.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_GrdMain.Designer.cs">
       <DependentUpon>VwMain_GrdMain.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Message\VwMsgSafty.cs">
@@ -259,23 +355,23 @@
     <Compile Include="01 GUI\Setting\09IO\VwSett_IoIO.Designer.cs">
       <DependentUpon>VwSett_IoIO.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptLv.cs">
+    <Compile Include="01 GUI\05 Option\VwOption_Level.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptLv.Designer.cs">
-      <DependentUpon>VwSett_OptLv.cs</DependentUpon>
+    <Compile Include="01 GUI\05 Option\VwOption_Level.Designer.cs">
+      <DependentUpon>VwOption_Level.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.cs">
+    <Compile Include="01 GUI\05 Option\VwOption_Laser.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.Designer.cs">
-      <DependentUpon>VwSett_OptMea_Lsr.cs</DependentUpon>
+    <Compile Include="01 GUI\05 Option\VwOption_Laser.Designer.cs">
+      <DependentUpon>VwOption_Laser.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.cs">
+    <Compile Include="01 GUI\05 Option\VwOption_Measure.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.Designer.cs">
-      <DependentUpon>VwSett_OptMea_Gen.cs</DependentUpon>
+    <Compile Include="01 GUI\05 Option\VwOption_Measure.Designer.cs">
+      <DependentUpon>VwOption_Measure.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea.cs">
       <SubType>UserControl</SubType>
@@ -283,11 +379,11 @@
     <Compile Include="01 GUI\Setting\04Option\VwSett_OptMea.Designer.cs">
       <DependentUpon>VwSett_OptMea.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGrd.cs">
+    <Compile Include="01 GUI\05 Option\VwOption_Grind.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGrd.Designer.cs">
-      <DependentUpon>VwSett_OptGrd.cs</DependentUpon>
+    <Compile Include="01 GUI\05 Option\VwOption_Grind.Designer.cs">
+      <DependentUpon>VwOption_Grind.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\06Position\VwSett_PosSys.cs">
       <SubType>UserControl</SubType>
@@ -403,11 +499,11 @@
     <Compile Include="01 GUI\Setting\09IO\VwSett_IoVal.Designer.cs">
       <DependentUpon>VwSett_IoVal.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGen.cs">
+    <Compile Include="01 GUI\05 Option\VwOption_General.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Setting\04Option\VwSett_OptGen.Designer.cs">
-      <DependentUpon>VwSett_OptGen.cs</DependentUpon>
+    <Compile Include="01 GUI\05 Option\VwOption_General.Designer.cs">
+      <DependentUpon>VwOption_General.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Etc.cs">
       <SubType>UserControl</SubType>
@@ -511,22 +607,22 @@
     <Compile Include="01 GUI\Setting\04Option\VwSett_Opt.Designer.cs">
       <DependentUpon>VwSett_Opt.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_Manual.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Manual.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_Manual.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Manual.Designer.cs">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_Grd.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Grd.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain_Grd.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Grd.Designer.cs">
       <DependentUpon>VwMain_Grd.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain.cs">
+    <Compile Include="01 GUI\01 Main\VwMain.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\Main\VwMain.Designer.cs">
+    <Compile Include="01 GUI\01 Main\VwMain.Designer.cs">
       <DependentUpon>VwMain.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\03SPC\VwSett_Spc.cs">
@@ -560,6 +656,54 @@
     <Compile Include="03 Tools\Motion.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Table.resx">
+      <DependentUpon>VwManual_Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Picker.resx">
+      <DependentUpon>VwManual_Picker.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Dryer.resx">
+      <DependentUpon>VwManual_Dryer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Dressing.resx">
+      <DependentUpon>VwManual_Dressing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Loader.resx">
+      <DependentUpon>VwManual_Loader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Stage.resx">
+      <DependentUpon>VwManual_Stage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual.resx">
+      <DependentUpon>VwManual.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_General.resx">
+      <DependentUpon>VwManual_General.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\VwDevice.resx">
+      <DependentUpon>VwDevice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\VwDevice_List.resx">
+      <DependentUpon>VwDevice_List.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\VwDevice_Recipe.resx">
+      <DependentUpon>VwDevice_Recipe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\04 Report\VwReport_SPC.resx">
+      <DependentUpon>VwReport_SPC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\04 Report\VwReport.resx">
+      <DependentUpon>VwReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\04 Report\VwReport_Alarm.resx">
+      <DependentUpon>VwReport_Alarm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption.resx">
+      <DependentUpon>VwOption.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem.resx">
+      <DependentUpon>VwSystem.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">
       <DependentUpon>VwMsgDrs.cs</DependentUpon>
     </EmbeddedResource>
@@ -587,13 +731,13 @@
     <EmbeddedResource Include="01 GUI\Message\Wait\VwMsgWait.resx">
       <DependentUpon>VwMsgWait.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdLsr.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_GrdLsr.resx">
       <DependentUpon>VwMain_GrdLsr.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdPrb.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_GrdPrb.resx">
       <DependentUpon>VwMain_GrdPrb.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain_GrdMain.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_GrdMain.resx">
       <DependentUpon>VwMain_GrdMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgSafty.resx">
@@ -623,20 +767,20 @@
     <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_IoIO.resx">
       <DependentUpon>VwSett_IoIO.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptLv.resx">
-      <DependentUpon>VwSett_OptLv.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_Level.resx">
+      <DependentUpon>VwOption_Level.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea_Lsr.resx">
-      <DependentUpon>VwSett_OptMea_Lsr.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_Laser.resx">
+      <DependentUpon>VwOption_Laser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea_Gen.resx">
-      <DependentUpon>VwSett_OptMea_Gen.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_Measure.resx">
+      <DependentUpon>VwOption_Measure.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptMea.resx">
       <DependentUpon>VwSett_OptMea.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptGrd.resx">
-      <DependentUpon>VwSett_OptGrd.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_Grind.resx">
+      <DependentUpon>VwOption_Grind.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\06Position\VwSett_PosSys.resx">
       <DependentUpon>VwSett_PosSys.cs</DependentUpon>
@@ -671,13 +815,13 @@
     <EmbeddedResource Include="FmMain.resx">
       <DependentUpon>FmMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain_Manual.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Manual.resx">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain_Grd.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Grd.resx">
       <DependentUpon>VwMain_Grd.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Main\VwMain.resx">
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain.resx">
       <DependentUpon>VwMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDialog.resx">
@@ -692,8 +836,8 @@
     <EmbeddedResource Include="01 GUI\Setting\09IO\VwSett_IoVal.resx">
       <DependentUpon>VwSett_IoVal.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\Setting\04Option\VwSett_OptGen.resx">
-      <DependentUpon>VwSett_OptGen.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_General.resx">
+      <DependentUpon>VwOption_General.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\01Recipe\Edit\VwSett_RcpEdt_Etc.resx">
       <DependentUpon>VwSett_RcpEdt_Etc.cs</DependentUpon>
@@ -913,6 +1057,7 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

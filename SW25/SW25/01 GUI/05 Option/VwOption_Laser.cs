@@ -14,10 +14,10 @@ using SwUtil;
 
 namespace SW25.GUI.OptionUI
 {
-    public partial class VwSett_OptMea_Lsr : UserControl, IViewControl
+    public partial class VwOption_Laser : UserControl, IViewControl
     {
         private ExNumberPadHelper _padHelper;
-        public VwSett_OptMea_Lsr() 
+        public VwOption_Laser() 
         {
             InitializeComponent();
 

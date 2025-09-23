@@ -1,7 +1,7 @@
 ﻿
 namespace SW25.GUI.OptionUI
 {
-    partial class VwSett_OptMea_Lsr
+    partial class VwOption_Laser
     {
         /// <summary> 
         /// 필수 디자이너 변수입니다.

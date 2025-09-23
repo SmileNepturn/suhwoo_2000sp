@@ -65,10 +65,15 @@ namespace SwComponent
                 // 투명하게 처리하는 대신 부모 배경을 채우기
                 if (Parent != null)
                 {
-                    using (var bmp = new Bitmap(Parent.Width, Parent.Height))
+                    //using (var bmp = new Bitmap(Parent.Width, Parent.Height))
+                    //{
+                    //    Parent.DrawToBitmap(bmp, Parent.ClientRectangle);
+                    //    pevent.Graphics.DrawImage(bmp, -Left, -Top);
+                    //}
+
+                    using (SolidBrush brush = new SolidBrush(Parent.BackColor))
                     {
-                        Parent.DrawToBitmap(bmp, Parent.ClientRectangle);
-                        pevent.Graphics.DrawImage(bmp, -Left, -Top);
+                        pevent.Graphics.FillRectangle(brush, this.ClientRectangle);
                     }
                 }
                 else

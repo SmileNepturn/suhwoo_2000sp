@@ -1,7 +1,7 @@
 ﻿
 namespace SW25.GUI.OptionUI
 {
-    partial class VwSett_OptGrd
+    partial class VwOption_Grind
     {
         /// <summary> 
         /// 필수 디자이너 변수입니다.

@@ -1,7 +1,7 @@
 ﻿
 namespace SW25.GUI.OptionUI
 {
-    partial class VwSett_OptLv
+    partial class VwOption_Level
     {
         /// <summary> 
         /// 필수 디자이너 변수입니다.

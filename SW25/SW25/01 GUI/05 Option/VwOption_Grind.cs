@@ -12,13 +12,13 @@ using SwComponent.PAD;
 
 namespace SW25.GUI.OptionUI
 {
-    public partial class VwSett_OptGrd : UserControl, IViewControl
+    public partial class VwOption_Grind : UserControl, IViewControl
     {
         private int _num;
 
         private ExNumberPadHelper _padHelper;
 
-        public VwSett_OptGrd(int num)
+        public VwOption_Grind(int num)
         {
             InitializeComponent();
 

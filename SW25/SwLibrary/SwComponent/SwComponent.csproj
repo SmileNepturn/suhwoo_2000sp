@@ -82,6 +82,7 @@
       <DependentUpon>ExGauge.cs</DependentUpon>
     </Compile>
     <Compile Include="ExButton.cs" />
+    <Compile Include="ExRadioButton.cs" />
     <Compile Include="ExPanel.cs" />
     <Compile Include="ExListBox.cs">
       <SubType>Component</SubType>

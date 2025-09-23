@@ -12,9 +12,9 @@ using System.Windows.Forms;
 
 namespace SW25.GUI.OptionUI
 {
-    public partial class VwSett_OptMea_Gen : UserControl, IViewControl
+    public partial class VwOption_Measure : UserControl, IViewControl
     { 
-        public VwSett_OptMea_Gen() 
+        public VwOption_Measure() 
         {
             InitializeComponent();
         }

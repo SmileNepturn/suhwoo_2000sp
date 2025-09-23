@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace SW25.GUI.OptionUI
 {
-    public partial class VwSett_OptLv : UserControl, IViewControl
+    public partial class VwOption_Level : UserControl, IViewControl
     {
-        public VwSett_OptLv()
+        public VwOption_Level()
         {
             InitializeComponent();
 

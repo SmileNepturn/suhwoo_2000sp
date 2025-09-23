@@ -27,17 +27,17 @@ namespace SW25.GUI.OptionUI
             InitializeComponent();
 
             _view = new ViewManager<EView>(pnl_View);
-            _view.Register(EView.GENERAL, new VwSett_OptMea_Gen());
-            _view.Register(EView.LASER, new VwSett_OptMea_Lsr());
+            //_view.Register(EView.GENERAL, new VwSett_OptMea_Gen());
+            //_view.Register(EView.LASER, new VwSett_OptMea_Lsr());
 
-            rdb_Gen.Tag = EView.GENERAL;
-            rdb_Lsr.Tag = EView.LASER;
+            //rdb_Gen.Tag = EView.GENERAL;
+            //rdb_Lsr.Tag = EView.LASER;
         }
 
         public void Open()
         {
-            _view.Show(EView.GENERAL);
-            rdb_Gen.Checked = true;
+            //_view.Show(EView.GENERAL);
+            //rdb_Gen.Checked = true;
         }
 
         public void Close()
@@ -67,10 +67,10 @@ namespace SW25.GUI.OptionUI
 
         private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
         {
-            if (sender is RadioButton rdb && rdb.Checked)
-            {
-                _view.Show((EView)rdb.Tag);
-            }
+            //if (sender is RadioButton rdb && rdb.Checked)
+            //{
+            //    _view.Show((EView)rdb.Tag);
+            //}
         }
     }
 }

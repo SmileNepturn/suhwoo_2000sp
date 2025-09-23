@@ -42,6 +42,7 @@ namespace SW25.GUI
             this.btn_Safty = new System.Windows.Forms.Button();
             this.btn_Stop = new System.Windows.Forms.Button();
             this.btn_Reset = new System.Windows.Forms.Button();
+            this.exButton1 = new SwComponent.ExButton();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -115,6 +116,7 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.exButton1);
             this.panel1.Controls.Add(this.btn_Grren);
             this.panel1.Controls.Add(this.btn_Warm);
             this.panel1.Controls.Add(this.btn_Safty);
@@ -223,6 +225,26 @@ namespace SW25.GUI
             this.btn_Reset.UseVisualStyleBackColor = false;
             this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
             // 
+            // exButton1
+            // 
+            this.exButton1.BackColor = System.Drawing.Color.LightGray;
+            this.exButton1.BorderColor = System.Drawing.Color.DarkGray;
+            this.exButton1.BorderWidth = 1;
+            this.exButton1.CornerMode = SwComponent.CornerMode.Round;
+            this.exButton1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exButton1.CornerRadius = 5;
+            this.exButton1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.exButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.exButton1.Location = new System.Drawing.Point(7, 408);
+            this.exButton1.Name = "exButton1";
+            this.exButton1.PressColor = System.Drawing.Color.Lime;
+            this.exButton1.Size = new System.Drawing.Size(127, 73);
+            this.exButton1.TabIndex = 362;
+            this.exButton1.Text = "exButton1";
+            this.exButton1.UseVisualStyleBackColor = false;
+            // 
             // VwMain_Grd
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -251,5 +273,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Warm;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btn_Grren;
+        private SwComponent.ExButton exButton1;
     }
 }

@@ -17,7 +17,12 @@ namespace SW25.GUI
         {
             NONE,
             MAIN,
-            GRIND,
+            MANUAL,
+            DEVICE,
+            REPORT,
+            OPTION,
+            SYSTEM,
+
         }
 
         private readonly ViewManager<EViewMain> _viewManager;
@@ -28,10 +33,21 @@ namespace SW25.GUI
 
             _viewManager = new ViewManager<EViewMain>(pnl_View);
             _viewManager.Register(EViewMain.MAIN, new VwMain_Grd());
-            _viewManager.Register(EViewMain.GRIND, new VwMain_Manual());
+            // _viewManager.Register(EViewMain.GRIND, new VwMain_Manual());
+            _viewManager.Register(EViewMain.MANUAL, new VwManual());
+            _viewManager.Register(EViewMain.DEVICE, new VwDevice());
+            _viewManager.Register(EViewMain.REPORT, new VwReport());
+            _viewManager.Register(EViewMain.OPTION, new VwOption());
+            _viewManager.Register(EViewMain.SYSTEM, new VwSystem());
 
             rdb_Main.Tag = EViewMain.MAIN;
-            rdb_Manual.Tag = EViewMain.GRIND;
+            rdb_Manual.Tag = EViewMain.MANUAL;
+            rdb_Device.Tag = EViewMain.DEVICE;
+            rdb_Report.Tag = EViewMain.REPORT;
+            rdb_Option.Tag = EViewMain.OPTION;
+            rdb_System.Tag = EViewMain.SYSTEM;
+
+
         }
 
         public void Open()

@@ -21,7 +21,7 @@ namespace SwComponent
         public class ExLabel : Label
         {
             // --- 기존 필드/속성 그대로 ---
-            private int cornerRadius = 12;
+            private int cornerRadius = 7;
             private CornerMode cornerMode = CornerMode.Round;
             private CornerOption cornerOption = CornerOption.All;
             private Color borderColor = Color.Black;
@@ -46,31 +46,46 @@ namespace SwComponent
             [Category("Appearance")]
             public bool DrawFill { get => drawFill; set { drawFill = value; Invalidate(); } }
 
-            public ExLabel()
-            {
-                SetStyle(ControlStyles.UserPaint |
-                         ControlStyles.AllPaintingInWmPaint |
-                         ControlStyles.OptimizedDoubleBuffer |
-                         ControlStyles.ResizeRedraw |
-                         ControlStyles.SupportsTransparentBackColor, true);
 
-                // 디자인 타임에서 잘 보이도록 기본 BackColor 설정
-                BackColor = SystemColors.Control;
-                ForeColor = Color.Black;
-                AutoSize = false;
+            [DefaultValue(false)]  // 디자이너가 기본값을 false로 인식
+            public override bool AutoSize
+            {
+                get => base.AutoSize;
+                set => base.AutoSize = value;
             }
+
+            public ExLabel()
+                {
+                    SetStyle(ControlStyles.UserPaint |
+                             ControlStyles.AllPaintingInWmPaint |
+                             ControlStyles.OptimizedDoubleBuffer |
+                             ControlStyles.ResizeRedraw |
+                             ControlStyles.SupportsTransparentBackColor, true);
+
+                    // 디자인 타임에서 잘 보이도록 기본 BackColor 설정
+                    BackColor = SystemColors.Control;
+                    ForeColor = Color.Black;
+                AutoSize = false; // 기본값 강제
+            }
+
 
             protected override void OnPaintBackground(PaintEventArgs pevent)
             {
                 // 투명하게 처리하는 대신 부모 배경을 채우기
                 if (Parent != null)
                 {
-                    using (var bmp = new Bitmap(Parent.Width, Parent.Height))
+
+                    using (SolidBrush brush = new SolidBrush(Parent.BackColor))
                     {
-                        Parent.DrawToBitmap(bmp, Parent.ClientRectangle);
-                        pevent.Graphics.DrawImage(bmp, -Left, -Top);
+                        pevent.Graphics.FillRectangle(brush, this.ClientRectangle);
                     }
-                }
+
+                //    using (var bmp = new Bitmap(Parent.Width, Parent.Height))
+                //    {
+                //        Parent.DrawToBitmap(bmp, Parent.ClientRectangle);
+                //        pevent.Graphics.DrawImage(bmp, -Left, -Top);
+                //    }
+            }
                 else
                 {
                     base.OnPaintBackground(pevent);

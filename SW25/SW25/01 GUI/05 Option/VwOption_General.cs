@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using SwComponent.PAD;
 
-namespace SW25.GUI.OptionUI
+namespace SW25.GUI
 {
     public partial class VwOption_General : UserControl, IViewControl
     {

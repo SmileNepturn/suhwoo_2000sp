@@ -12,7 +12,7 @@ using System.Windows.Forms;
 using SwComponent.PAD;
 using SwUtil;
 
-namespace SW25.GUI.OptionUI
+namespace SW25.GUI
 {
     public partial class VwOption_Laser : UserControl, IViewControl
     {

@@ -102,5 +102,13 @@ namespace SW25.GUI
             RadioButton rdb = sender as RadioButton;
             _viewManager.Show((EViewMain)rdb.Tag);
         }
+
+       
+        // 프로그램 종료
+        private async void rdb_Exit_Click(object sender, EventArgs e)
+        {
+            bool ret = await MessageManager.ShowDialogAsync("Would you like to exit the program?");
+            if (!ret) return;
+        }
     }
 }

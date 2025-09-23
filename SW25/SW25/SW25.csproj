@@ -207,6 +207,72 @@
     <Compile Include="01 GUI\05 Option\VwOption.Designer.cs">
       <DependentUpon>VwOption.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\05 Option\VwOption_Handler.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\05 Option\VwOption_Handler.Designer.cs">
+      <DependentUpon>VwOption_Handler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Master.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Master.Designer.cs">
+      <DependentUpon>VwSystem_Master.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_IO.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_IO.Designer.cs">
+      <DependentUpon>VwSystem_IO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOAnalog.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOAnalog.Designer.cs">
+      <DependentUpon>VwSystem_IOAnalog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IODigital.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IODigital.Designer.cs">
+      <DependentUpon>VwSystem_IODigital.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOValue.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOValue.Designer.cs">
+      <DependentUpon>VwSystem_IOValue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Tower.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Tower.Designer.cs">
+      <DependentUpon>VwSystem_Tower.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Laser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Laser.Designer.cs">
+      <DependentUpon>VwSystem_Laser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Motion.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Motion.Designer.cs">
+      <DependentUpon>VwSystem_Motion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Probe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Probe.Designer.cs">
+      <DependentUpon>VwSystem_Probe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Spindle.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\VwSystem_Spindle.Designer.cs">
+      <DependentUpon>VwSystem_Spindle.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\06 System\VwSystem.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -700,6 +766,39 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\05 Option\VwOption.resx">
       <DependentUpon>VwOption.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\05 Option\VwOption_Handler.resx">
+      <DependentUpon>VwOption_Handler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Master.resx">
+      <DependentUpon>VwSystem_Master.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_IO.resx">
+      <DependentUpon>VwSystem_IO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\IO\VwSystem_IOAnalog.resx">
+      <DependentUpon>VwSystem_IOAnalog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\IO\VwSystem_IODigital.resx">
+      <DependentUpon>VwSystem_IODigital.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\IO\VwSystem_IOValue.resx">
+      <DependentUpon>VwSystem_IOValue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Tower.resx">
+      <DependentUpon>VwSystem_Tower.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Laser.resx">
+      <DependentUpon>VwSystem_Laser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Motion.resx">
+      <DependentUpon>VwSystem_Motion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Probe.resx">
+      <DependentUpon>VwSystem_Probe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\VwSystem_Spindle.resx">
+      <DependentUpon>VwSystem_Spindle.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\06 System\VwSystem.resx">
       <DependentUpon>VwSystem.cs</DependentUpon>

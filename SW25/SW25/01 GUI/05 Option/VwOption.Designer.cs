@@ -39,6 +39,7 @@ namespace SW25.GUI
             this.rdb_Handler = new SwComponent.ExRadioButton();
             this.rdb_Measure = new SwComponent.ExRadioButton();
             this.rdb_Level = new SwComponent.ExRadioButton();
+            this.rdb_Laser = new SwComponent.ExRadioButton();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -58,6 +59,7 @@ namespace SW25.GUI
             this.pnl_SubMenu.Controls.Add(this.rdb_Grind);
             this.pnl_SubMenu.Controls.Add(this.rdb_Handler);
             this.pnl_SubMenu.Controls.Add(this.rdb_Measure);
+            this.pnl_SubMenu.Controls.Add(this.rdb_Laser);
             this.pnl_SubMenu.Controls.Add(this.rdb_Level);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
@@ -199,7 +201,7 @@ namespace SW25.GUI
             this.rdb_Level.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Level.ForeColor = System.Drawing.Color.Black;
             this.rdb_Level.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Level.Location = new System.Drawing.Point(0, 330);
+            this.rdb_Level.Location = new System.Drawing.Point(0, 400);
             this.rdb_Level.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Level.Name = "rdb_Level";
             this.rdb_Level.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -210,6 +212,33 @@ namespace SW25.GUI
             this.rdb_Level.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Level.UseVisualStyleBackColor = false;
             this.rdb_Level.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
+            // rdb_Laser
+            // 
+            this.rdb_Laser.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Laser.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Laser.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Laser.BorderWidth = 0;
+            this.rdb_Laser.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_Laser.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_Laser.CornerRadius = 5;
+            this.rdb_Laser.FlatAppearance.BorderSize = 0;
+            this.rdb_Laser.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Laser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Laser.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Laser.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Laser.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Laser.Location = new System.Drawing.Point(0, 330);
+            this.rdb_Laser.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_Laser.Name = "rdb_Laser";
+            this.rdb_Laser.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Laser.Size = new System.Drawing.Size(150, 60);
+            this.rdb_Laser.TabIndex = 457;
+            this.rdb_Laser.TabStop = true;
+            this.rdb_Laser.Text = "LASER";
+            this.rdb_Laser.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Laser.UseVisualStyleBackColor = false;
+            this.rdb_Laser.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // VwOption
             // 
@@ -235,5 +264,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_Handler;
         private SwComponent.ExRadioButton rdb_Measure;
         private SwComponent.ExRadioButton rdb_Level;
+        private SwComponent.ExRadioButton rdb_Laser;
     }
 }

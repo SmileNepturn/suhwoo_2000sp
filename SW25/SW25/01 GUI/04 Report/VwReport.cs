@@ -30,8 +30,8 @@ namespace SW25.GUI
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
-            _view.Register(EView.ALARM, new VwManual_General());
-            _view.Register(EView.SPC, new VwManual_General());
+            _view.Register(EView.ALARM, new VwReport_Alarm());
+            _view.Register(EView.SPC, new VwReport_SPC());
 
             rdb_Alarm.Tag = EView.ALARM;
             rdb_SPC.Tag = EView.SPC;

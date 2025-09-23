@@ -1,5 +1,5 @@
 ﻿
-namespace SW25.GUI.ErrUI
+namespace SW25.GUI
 {
     partial class VwReport_Alarm
     {

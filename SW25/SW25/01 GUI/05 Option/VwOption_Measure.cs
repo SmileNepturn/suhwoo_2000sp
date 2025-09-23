@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace SW25.GUI.OptionUI
+namespace SW25.GUI
 {
     public partial class VwOption_Measure : UserControl, IViewControl
     { 

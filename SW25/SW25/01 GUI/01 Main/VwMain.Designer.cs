@@ -38,7 +38,7 @@ namespace SW25.GUI
             this.rdb_Report = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
             this.rdb_System = new System.Windows.Forms.RadioButton();
-            this.exRadioButton1 = new SwComponent.ExRadioButton();
+            this.rdb_Exit = new SwComponent.ExRadioButton();
             this.pnl_View = new System.Windows.Forms.Panel();
             this.flowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -52,7 +52,7 @@ namespace SW25.GUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Report);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Option);
             this.flowLayoutPanel1.Controls.Add(this.rdb_System);
-            this.flowLayoutPanel1.Controls.Add(this.exRadioButton1);
+            this.flowLayoutPanel1.Controls.Add(this.rdb_Exit);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(10, 10);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(150, 920);
@@ -192,31 +192,34 @@ namespace SW25.GUI
             this.rdb_System.UseVisualStyleBackColor = false;
             this.rdb_System.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
-            // exRadioButton1
+            // rdb_Exit
             // 
-            this.exRadioButton1.Appearance = System.Windows.Forms.Appearance.Button;
-            this.exRadioButton1.BackColor = System.Drawing.Color.Gray;
-            this.exRadioButton1.BorderColor = System.Drawing.Color.Black;
-            this.exRadioButton1.BorderWidth = 0;
-            this.exRadioButton1.CornerMode = SwComponent.CornerMode.Round;
-            this.exRadioButton1.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exRadioButton1.CornerRadius = 5;
-            this.exRadioButton1.FlatAppearance.BorderSize = 0;
-            this.exRadioButton1.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.exRadioButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.exRadioButton1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.exRadioButton1.ForeColor = System.Drawing.Color.Black;
-            this.exRadioButton1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.exRadioButton1.Location = new System.Drawing.Point(0, 430);
-            this.exRadioButton1.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.exRadioButton1.Name = "exRadioButton1";
-            this.exRadioButton1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.exRadioButton1.Size = new System.Drawing.Size(150, 60);
-            this.exRadioButton1.TabIndex = 187;
-            this.exRadioButton1.TabStop = true;
-            this.exRadioButton1.Text = "MASTER";
-            this.exRadioButton1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.exRadioButton1.UseVisualStyleBackColor = false;
+            this.rdb_Exit.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Exit.BackColor = System.Drawing.Color.Sienna;
+            this.rdb_Exit.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Exit.BorderWidth = 0;
+            this.rdb_Exit.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_Exit.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_Exit.CornerRadius = 5;
+            this.rdb_Exit.FlatAppearance.BorderSize = 0;
+            this.rdb_Exit.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Exit.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Exit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Exit.Location = new System.Drawing.Point(0, 850);
+            this.rdb_Exit.Margin = new System.Windows.Forms.Padding(0, 430, 0, 0);
+            this.rdb_Exit.Name = "rdb_Exit";
+            this.rdb_Exit.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Exit.Size = new System.Drawing.Size(145, 60);
+            this.rdb_Exit.TabIndex = 187;
+            this.rdb_Exit.TabStop = true;
+            this.rdb_Exit.Text = "EXIT";
+            this.rdb_Exit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Exit.UseVisualStyleBackColor = false;
+            this.rdb_Exit.Click += new System.EventHandler(this.rdb_Exit_Click);
             // 
             // pnl_View
             // 
@@ -249,6 +252,6 @@ namespace SW25.GUI
         private System.Windows.Forms.RadioButton rdb_Report;
         private System.Windows.Forms.RadioButton rdb_Option;
         private System.Windows.Forms.RadioButton rdb_System;
-        private SwComponent.ExRadioButton exRadioButton1;
+        private SwComponent.ExRadioButton rdb_Exit;
     }
 }

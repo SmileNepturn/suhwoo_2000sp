@@ -12,8 +12,8 @@ using SwUtil;
 using SwData;
 using ScottPlot;
 
-namespace SW25.GUI.ErrUI
-{
+namespace SW25.GUI
+{ 
     public partial class VwReport_Alarm : UserControl, IViewControl
     {
         public VwReport_Alarm()

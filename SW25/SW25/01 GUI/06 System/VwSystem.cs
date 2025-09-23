@@ -35,13 +35,13 @@ namespace SW25.GUI
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
-            _view.Register(EView.IO, new VwManual_General());
-            _view.Register(EView.MOTION, new VwManual_General());
-            _view.Register(EView.SPINDLE, new VwManual_General());
-            _view.Register(EView.PROBE, new VwManual_General());
-            _view.Register(EView.LASER, new VwManual_General());
-            _view.Register(EView.TOWER, new VwManual_General());
-            _view.Register(EView.MASTER, new VwManual_General());
+            _view.Register(EView.IO, new VwSystem_IO());
+            _view.Register(EView.MOTION, new VwSystem_Motion());
+            _view.Register(EView.SPINDLE, new VwSystem_Spindle());
+            _view.Register(EView.PROBE, new VwSystem_Probe());
+            _view.Register(EView.LASER, new VwSystem_Laser());
+            _view.Register(EView.TOWER, new VwSystem_Tower());
+            _view.Register(EView.MASTER, new VwSystem_Master());
 
             rdb_IO.Tag = EView.IO;
             rdb_Motion.Tag = EView.MOTION;

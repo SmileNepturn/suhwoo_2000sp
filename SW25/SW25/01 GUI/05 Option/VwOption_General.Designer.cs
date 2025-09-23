@@ -1,5 +1,5 @@
 ﻿
-namespace SW25.GUI.OptionUI
+namespace SW25.GUI
 {
     partial class VwOption_General
     {

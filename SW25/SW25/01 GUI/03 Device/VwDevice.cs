@@ -32,8 +32,8 @@ namespace SW25.GUI
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
-            _view.Register(EView.RECIPE, new VwManual_General());
-            _view.Register(EView.PAD, new VwManual_General());
+            _view.Register(EView.RECIPE, new VwDevice_Recipe());
+            _view.Register(EView.PAD, new VwDevice_PADList());
             _view.Register(EView.SYSTEMPOS, new VwManual_General());
             _view.Register(EView.BASEPOS, new VwManual_General());
 

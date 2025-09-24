@@ -126,7 +126,7 @@ namespace SW25.GUI
             this.rdb_Pad.Text = "PAD";
             this.rdb_Pad.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Pad.UseVisualStyleBackColor = false;
-            this.rdb_Pad.AppearanceChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_Pad.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_SystemPos
             // 
@@ -153,7 +153,7 @@ namespace SW25.GUI
             this.rdb_SystemPos.Text = "SYSTEM POS";
             this.rdb_SystemPos.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_SystemPos.UseVisualStyleBackColor = false;
-            this.rdb_SystemPos.AppearanceChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_SystemPos.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_BasePos
             // 
@@ -180,7 +180,7 @@ namespace SW25.GUI
             this.rdb_BasePos.Text = "BASE POS";
             this.rdb_BasePos.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_BasePos.UseVisualStyleBackColor = false;
-            this.rdb_BasePos.AppearanceChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_BasePos.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // VwDevice
             // 

@@ -26,6 +26,7 @@ namespace SW25.GUI
         }
 
         private readonly ViewManager<EViewMain> _viewManager;
+        private Timer _pTmrShutdown;
 
         public VwMain() : base()
         {
@@ -48,6 +49,13 @@ namespace SW25.GUI
             rdb_System.Tag = EViewMain.SYSTEM;
 
 
+        }
+
+
+        // 종료를 위한 Shutdown timer 대입
+        public void SetShutdownTimer(Timer pTmr)
+        {
+            _pTmrShutdown = pTmr;
         }
 
         public void Open()
@@ -104,11 +112,14 @@ namespace SW25.GUI
         }
 
        
-        // 프로그램 종료
+        // 프로그램 종료 지령
         private async void rdb_Exit_Click(object sender, EventArgs e)
         {
             bool ret = await MessageManager.ShowDialogAsync("Would you like to exit the program?");
             if (!ret) return;
+
+            _pTmrShutdown?.Start();     // 종료용 Timer가 할당되었다면 실행시킨다.
+
         }
     }
 }

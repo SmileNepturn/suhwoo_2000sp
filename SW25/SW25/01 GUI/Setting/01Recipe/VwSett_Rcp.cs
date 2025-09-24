@@ -29,7 +29,7 @@ namespace SW25.GUI
         {
             InitializeComponent();
 
-            // Panel 바인딩
+            // Panel 바인딩 
             _view = new ViewManager<EView>(pnl_View);
 
             _view.Register(EView.LIST, _vwList);

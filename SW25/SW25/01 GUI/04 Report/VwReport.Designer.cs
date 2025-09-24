@@ -36,6 +36,7 @@ namespace SW25.GUI
             this.lbl_Name = new System.Windows.Forms.Label();
             this.rdb_Alarm = new SwComponent.ExRadioButton();
             this.rdb_SPC = new SwComponent.ExRadioButton();
+            this.rdb_ErrorList = new SwComponent.ExRadioButton();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -53,6 +54,7 @@ namespace SW25.GUI
             this.pnl_SubMenu.Controls.Add(this.lbl_Name);
             this.pnl_SubMenu.Controls.Add(this.rdb_Alarm);
             this.pnl_SubMenu.Controls.Add(this.rdb_SPC);
+            this.pnl_SubMenu.Controls.Add(this.rdb_ErrorList);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
             this.pnl_SubMenu.Size = new System.Drawing.Size(150, 920);
@@ -124,6 +126,33 @@ namespace SW25.GUI
             this.rdb_SPC.UseVisualStyleBackColor = false;
             this.rdb_SPC.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // rdb_ErrorList
+            // 
+            this.rdb_ErrorList.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_ErrorList.BackColor = System.Drawing.Color.Gray;
+            this.rdb_ErrorList.BorderColor = System.Drawing.Color.Black;
+            this.rdb_ErrorList.BorderWidth = 0;
+            this.rdb_ErrorList.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_ErrorList.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_ErrorList.CornerRadius = 5;
+            this.rdb_ErrorList.FlatAppearance.BorderSize = 0;
+            this.rdb_ErrorList.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_ErrorList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_ErrorList.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_ErrorList.ForeColor = System.Drawing.Color.Black;
+            this.rdb_ErrorList.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_ErrorList.Location = new System.Drawing.Point(0, 190);
+            this.rdb_ErrorList.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_ErrorList.Name = "rdb_ErrorList";
+            this.rdb_ErrorList.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_ErrorList.Size = new System.Drawing.Size(150, 60);
+            this.rdb_ErrorList.TabIndex = 454;
+            this.rdb_ErrorList.TabStop = true;
+            this.rdb_ErrorList.Text = "ERROR LIST";
+            this.rdb_ErrorList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_ErrorList.UseVisualStyleBackColor = false;
+            this.rdb_ErrorList.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
             // VwReport
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -145,5 +174,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_Alarm;
         private SwComponent.ExRadioButton rdb_SPC;
         private System.Windows.Forms.Label lbl_Name;
+        private SwComponent.ExRadioButton rdb_ErrorList;
     }
 }

@@ -4,9 +4,9 @@ using System;
 using System.IO;
 using System.Windows.Forms;
 
-namespace SW25.GUI.RecipeUI
+namespace SW25.GUI
 {
-    public partial class VwDevice_List : UserControl, IViewControl
+    public partial class VwDevice_RecipeList : UserControl, IViewControl
     {
         public delegate void EvtEdit(bool isSelect);
         public event EvtEdit GoEdit;
@@ -20,9 +20,9 @@ namespace SW25.GUI.RecipeUI
         /// </summary>
         public string Recipe { get; private set; }
 
-        private VwSett_RcpLst_Sum _vwSumm = new VwSett_RcpLst_Sum();
+        private VwDevice_RecipeSum _vwSumm = new VwDevice_RecipeSum();
 
-        public VwDevice_List() : base()
+        public VwDevice_RecipeList() : base()
         {
             InitializeComponent();
 

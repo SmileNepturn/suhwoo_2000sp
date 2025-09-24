@@ -66,7 +66,8 @@ namespace SW25
 
     public static class Error
     {
-        private static string PATH = Paths.ERR + "err.csv";
+        private static string PATH = Paths.ERR_CSV + "err.csv";
+
         private static ErrorDB _errDB = new ErrorDB(Paths.ERR_DB);
         public static ErrorDB ErrDB => _errDB;
         private static Dictionary<EErr, ErrData> _errMap = new Dictionary<EErr, ErrData>();

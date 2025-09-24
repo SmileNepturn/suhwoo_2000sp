@@ -17,6 +17,9 @@ namespace SW25
         private Panel pnl_OverlayMessage;
         private Panel pnl_OverlayError;
 
+        private bool _bCloseFlag = false;           // 종료할지 여부
+
+
         #region GUI
         private enum EView
         {
@@ -142,7 +145,9 @@ namespace SW25
             PositionManager.Initialize();
 
             _view = new ViewManager<EView>(pnl_Base);
-            _view.Register(EView.MAIN, new VwMain());
+
+            VwMain pMainView = new VwMain();            // Main menu bar
+            _view.Register(EView.MAIN, pMainView);
             _view.Register(EView.SETTING, _vwSett);
             _view.Register(EView.ST_RCP, new VwSett_Rcp());
             _view.Register(EView.ST_WHL, new VwSett_Whl());
@@ -160,6 +165,9 @@ namespace SW25
 
             rdb_Main.Checked = true;
             rdb_Sett.Checked = false;
+
+
+            pMainView.SetShutdownTimer(tmrShutdown);            // 종료용 타이머 대입
         }
 
         private void _timer_Tick(object sender, EventArgs e)
@@ -301,8 +309,61 @@ namespace SW25
 
         private async void btn_Exit_Click(object sender, EventArgs e)
         {
+            //_bCloseFlag = false;
+            //this.Close();
+
             bool ret = await MessageManager.ShowDialogAsync("Would you like to exit the program?");
             if (!ret) return;
+
+
+            tmrShutdown.Enabled = true;
+            return;
+        
+
+            //Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
+
+            //safe(() => SeqManager.Dispose())();
+            //safe(() => LampManager.Dispose())();
+            //safe(() => SwitchManager.Dispose())();
+            //safe(() => EtcManager.Dispose())();
+
+            //safe(() => Motion.Manager.Close())();
+            //safe(() => Io.Manager.Close())();
+            //safe(() => Spindle.Manager.Close())();
+            //safe(() => Laser.Manager.GetLaser(0).Close())();
+
+            //safe(() => { _timer?.Stop(); _timer?.Dispose(); })();
+
+            //safe(() => _view.Dispose())();
+
+            //safe(() => LogManager.Instance.Stop())();
+
+            //Close();
+        }
+
+        private void _Log(string msg)
+        {
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, msg);
+        }
+
+
+        // 프로그램이 종료되는 시점에 종료 여부를 물어본다.
+        private void FmMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            // 정식적인 종료 처리가 아니라면 종료를 취소한다.
+            if (_bCloseFlag == false)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+        }
+
+
+        // 프로그램을 종료 시킨다.
+        private void tmrShutdown_Tick(object sender, EventArgs e)
+        {
+            (sender as Timer).Enabled = false;
 
             Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
 
@@ -322,12 +383,8 @@ namespace SW25
 
             safe(() => LogManager.Instance.Stop())();
 
+            _bCloseFlag = true;
             Close();
-        }
-
-        private void _Log(string msg)
-        {
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, msg);
         }
     }
 }

@@ -29,6 +29,7 @@ namespace SW25
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FmMain));
             this.pnl_Top = new System.Windows.Forms.Panel();
             this.lbl_Sub = new System.Windows.Forms.Label();
@@ -42,6 +43,7 @@ namespace SW25
             this.lbl_MainLogo = new System.Windows.Forms.Label();
             this.lbl_State = new System.Windows.Forms.Label();
             this.pnl_Base = new System.Windows.Forms.Panel();
+            this.tmrShutdown = new System.Windows.Forms.Timer(this.components);
             this.pnl_Top.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -212,6 +214,10 @@ namespace SW25
             this.pnl_Base.Size = new System.Drawing.Size(1900, 940);
             this.pnl_Base.TabIndex = 2;
             // 
+            // tmrShutdown
+            // 
+            this.tmrShutdown.Tick += new System.EventHandler(this.tmrShutdown_Tick);
+            // 
             // FmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -227,6 +233,7 @@ namespace SW25
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FmMain_FormClosing);
             this.pnl_Top.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -246,6 +253,7 @@ namespace SW25
         private System.Windows.Forms.RadioButton rdb_Sett;
         private System.Windows.Forms.RadioButton rdb_Main;
         private System.Windows.Forms.Label lbl_Sub;
+        private System.Windows.Forms.Timer tmrShutdown;
     }
 }
 

@@ -19,6 +19,7 @@ namespace SW25.GUI
             NONE,
             ALARM,
             SPC,
+            ERROR_LIST
         }
 
         private readonly ViewManager<EView> _view;
@@ -32,9 +33,11 @@ namespace SW25.GUI
 
             _view.Register(EView.ALARM, new VwReport_Alarm());
             _view.Register(EView.SPC, new VwReport_SPC());
+            _view.Register(EView.ERROR_LIST, new VwReport_ErrorList());
 
             rdb_Alarm.Tag = EView.ALARM;
             rdb_SPC.Tag = EView.SPC;
+            rdb_ErrorList.Tag = EView.ERROR_LIST;
         }
 
         public void Open()

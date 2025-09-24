@@ -34,13 +34,14 @@ namespace SW25.GUI
             this.pnl_View = new System.Windows.Forms.Panel();
             this.pnl_SubMenu = new System.Windows.Forms.FlowLayoutPanel();
             this.lbl_Name = new System.Windows.Forms.Label();
-            this.rdb_IO = new SwComponent.ExRadioButton();
+            this.rdb_DIO = new SwComponent.ExRadioButton();
             this.rdb_Motion = new SwComponent.ExRadioButton();
             this.rdb_Spindle = new SwComponent.ExRadioButton();
             this.rdb_Probe = new SwComponent.ExRadioButton();
             this.rdb_Laser = new SwComponent.ExRadioButton();
             this.rdb_Tower = new SwComponent.ExRadioButton();
             this.rdb_Master = new SwComponent.ExRadioButton();
+            this.rdb_AIO = new SwComponent.ExRadioButton();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -56,13 +57,14 @@ namespace SW25.GUI
             // 
             this.pnl_SubMenu.BackColor = System.Drawing.Color.Transparent;
             this.pnl_SubMenu.Controls.Add(this.lbl_Name);
-            this.pnl_SubMenu.Controls.Add(this.rdb_IO);
+            this.pnl_SubMenu.Controls.Add(this.rdb_DIO);
             this.pnl_SubMenu.Controls.Add(this.rdb_Motion);
             this.pnl_SubMenu.Controls.Add(this.rdb_Spindle);
             this.pnl_SubMenu.Controls.Add(this.rdb_Probe);
             this.pnl_SubMenu.Controls.Add(this.rdb_Laser);
             this.pnl_SubMenu.Controls.Add(this.rdb_Tower);
             this.pnl_SubMenu.Controls.Add(this.rdb_Master);
+            this.pnl_SubMenu.Controls.Add(this.rdb_AIO);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
             this.pnl_SubMenu.Size = new System.Drawing.Size(150, 920);
@@ -80,32 +82,32 @@ namespace SW25.GUI
             this.lbl_Name.Text = "SYSTEM";
             this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // rdb_IO
+            // rdb_DIO
             // 
-            this.rdb_IO.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_IO.BackColor = System.Drawing.Color.Gray;
-            this.rdb_IO.BorderColor = System.Drawing.Color.Black;
-            this.rdb_IO.BorderWidth = 0;
-            this.rdb_IO.CornerMode = SwComponent.CornerMode.Round;
-            this.rdb_IO.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.rdb_IO.CornerRadius = 5;
-            this.rdb_IO.FlatAppearance.BorderSize = 0;
-            this.rdb_IO.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.rdb_IO.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_IO.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_IO.ForeColor = System.Drawing.Color.Black;
-            this.rdb_IO.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_IO.Location = new System.Drawing.Point(0, 50);
-            this.rdb_IO.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.rdb_IO.Name = "rdb_IO";
-            this.rdb_IO.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_IO.Size = new System.Drawing.Size(150, 60);
-            this.rdb_IO.TabIndex = 187;
-            this.rdb_IO.TabStop = true;
-            this.rdb_IO.Text = "I/O";
-            this.rdb_IO.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_IO.UseVisualStyleBackColor = false;
-            this.rdb_IO.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_DIO.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_DIO.BackColor = System.Drawing.Color.Gray;
+            this.rdb_DIO.BorderColor = System.Drawing.Color.Black;
+            this.rdb_DIO.BorderWidth = 0;
+            this.rdb_DIO.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_DIO.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_DIO.CornerRadius = 5;
+            this.rdb_DIO.FlatAppearance.BorderSize = 0;
+            this.rdb_DIO.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_DIO.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_DIO.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_DIO.ForeColor = System.Drawing.Color.Black;
+            this.rdb_DIO.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_DIO.Location = new System.Drawing.Point(0, 50);
+            this.rdb_DIO.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_DIO.Name = "rdb_DIO";
+            this.rdb_DIO.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_DIO.Size = new System.Drawing.Size(150, 60);
+            this.rdb_DIO.TabIndex = 187;
+            this.rdb_DIO.TabStop = true;
+            this.rdb_DIO.Text = "DIGITAL I/O";
+            this.rdb_DIO.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_DIO.UseVisualStyleBackColor = false;
+            this.rdb_DIO.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_Motion
             // 
@@ -269,6 +271,33 @@ namespace SW25.GUI
             this.rdb_Master.UseVisualStyleBackColor = false;
             this.rdb_Master.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // rdb_AIO
+            // 
+            this.rdb_AIO.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_AIO.BackColor = System.Drawing.Color.Gray;
+            this.rdb_AIO.BorderColor = System.Drawing.Color.Black;
+            this.rdb_AIO.BorderWidth = 0;
+            this.rdb_AIO.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_AIO.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_AIO.CornerRadius = 5;
+            this.rdb_AIO.FlatAppearance.BorderSize = 0;
+            this.rdb_AIO.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_AIO.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_AIO.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_AIO.ForeColor = System.Drawing.Color.Black;
+            this.rdb_AIO.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_AIO.Location = new System.Drawing.Point(0, 540);
+            this.rdb_AIO.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_AIO.Name = "rdb_AIO";
+            this.rdb_AIO.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_AIO.Size = new System.Drawing.Size(150, 60);
+            this.rdb_AIO.TabIndex = 459;
+            this.rdb_AIO.TabStop = true;
+            this.rdb_AIO.Text = "ANALOG I/O";
+            this.rdb_AIO.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_AIO.UseVisualStyleBackColor = false;
+            this.rdb_AIO.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
             // VwSystem
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -287,7 +316,7 @@ namespace SW25.GUI
 
         private System.Windows.Forms.Panel pnl_View;
         private System.Windows.Forms.FlowLayoutPanel pnl_SubMenu;
-        private SwComponent.ExRadioButton rdb_IO;
+        private SwComponent.ExRadioButton rdb_DIO;
         private SwComponent.ExRadioButton rdb_Motion;
         private System.Windows.Forms.Label lbl_Name;
         private SwComponent.ExRadioButton rdb_Spindle;
@@ -295,5 +324,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_Laser;
         private SwComponent.ExRadioButton rdb_Tower;
         private SwComponent.ExRadioButton rdb_Master;
+        private SwComponent.ExRadioButton rdb_AIO;
     }
 }

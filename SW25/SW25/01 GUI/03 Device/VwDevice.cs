@@ -33,9 +33,9 @@ namespace SW25.GUI
             _view = new ViewManager<EView>(pnl_View);
 
             _view.Register(EView.RECIPE, new VwDevice_Recipe());
-            _view.Register(EView.PAD, new VwDevice_PADList());
-            _view.Register(EView.SYSTEMPOS, new VwManual_General());
-            _view.Register(EView.BASEPOS, new VwManual_General());
+            _view.Register(EView.PAD, new VwDevice_PAD());
+            _view.Register(EView.SYSTEMPOS, new VwDevice_PosSystem());
+            _view.Register(EView.BASEPOS, new VwDevice_PosBase());
 
             rdb_Recipe.Tag = EView.RECIPE;
             rdb_Pad.Tag = EView.PAD;

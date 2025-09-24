@@ -165,40 +165,64 @@
     <Compile Include="01 GUI\02 Manual\VwManual_Table.Designer.cs">
       <DependentUpon>VwManual_Table.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_Edit.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_Pos.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_Edit.Designer.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_Pos.Designer.cs">
+      <DependentUpon>VwDevice_Pos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosBase.Designer.cs">
+      <DependentUpon>VwDevice_PosBase.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosBaseDim.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosBaseDim.Designer.cs">
+      <DependentUpon>VwDevice_PosBaseDim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosSystem.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\Position\VwDevice_PosSystem.Designer.cs">
+      <DependentUpon>VwDevice_PosSystem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_Edit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_Edit.Designer.cs">
       <DependentUpon>VwRecipe_Edit.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditEtc.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditEtc.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditEtc.Designer.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditEtc.Designer.cs">
       <DependentUpon>VwRecipe_EditEtc.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditGeneral.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGeneral.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditGeneral.Designer.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGeneral.Designer.cs">
       <DependentUpon>VwRecipe_EditGeneral.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditGrind.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGrind.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditGrind.Designer.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGrind.Designer.cs">
       <DependentUpon>VwRecipe_EditGrind.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditLaser.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditLaser.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditLaser.Designer.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditLaser.Designer.cs">
       <DependentUpon>VwRecipe_EditLaser.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditProbe.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditProbe.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\03 Device\Edit\VwRecipe_EditProbe.Designer.cs">
+    <Compile Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditProbe.Designer.cs">
       <DependentUpon>VwRecipe_EditProbe.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\03 Device\VwDevice.cs">
@@ -236,6 +260,12 @@
     </Compile>
     <Compile Include="01 GUI\03 Device\VwDevice_Recipe.Designer.cs">
       <DependentUpon>VwDevice_Recipe.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_PAD.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\03 Device\VwDevice_PAD.Designer.cs">
+      <DependentUpon>VwDevice_PAD.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\04 Report\VwReport_SPC.cs">
       <SubType>UserControl</SubType>
@@ -806,22 +836,34 @@
     <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Table.resx">
       <DependentUpon>VwManual_Table.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_Edit.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwDevice_Pos.resx">
+      <DependentUpon>VwDevice_Pos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwDevice_PosBase.resx">
+      <DependentUpon>VwDevice_PosBase.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwDevice_PosBaseDim.resx">
+      <DependentUpon>VwDevice_PosBaseDim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwDevice_PosSystem.resx">
+      <DependentUpon>VwDevice_PosSystem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_Edit.resx">
       <DependentUpon>VwRecipe_Edit.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_EditEtc.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditEtc.resx">
       <DependentUpon>VwRecipe_EditEtc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_EditGeneral.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGeneral.resx">
       <DependentUpon>VwRecipe_EditGeneral.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_EditGrind.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditGrind.resx">
       <DependentUpon>VwRecipe_EditGrind.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_EditLaser.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditLaser.resx">
       <DependentUpon>VwRecipe_EditLaser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\03 Device\Edit\VwRecipe_EditProbe.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\RecipeEdit\VwRecipe_EditProbe.resx">
       <DependentUpon>VwRecipe_EditProbe.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\03 Device\VwDevice.resx">
@@ -841,6 +883,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\03 Device\VwDevice_Recipe.resx">
       <DependentUpon>VwDevice_Recipe.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\03 Device\VwDevice_PAD.resx">
+      <DependentUpon>VwDevice_PAD.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\04 Report\VwReport_SPC.resx">
       <DependentUpon>VwReport_SPC.cs</DependentUpon>

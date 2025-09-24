@@ -17,7 +17,8 @@ namespace SW25.GUI
         private enum EView
         {
             NONE,
-            IO,
+            DIO,
+            AIO,
             MOTION,
             SPINDLE,
             PROBE,
@@ -35,7 +36,8 @@ namespace SW25.GUI
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
-            _view.Register(EView.IO, new VwSystem_IO());
+            _view.Register(EView.DIO, new VwSystem_IODigital());
+            _view.Register(EView.AIO, new VwSystem_IOAnalog());
             _view.Register(EView.MOTION, new VwSystem_Motion());
             _view.Register(EView.SPINDLE, new VwSystem_Spindle());
             _view.Register(EView.PROBE, new VwSystem_Probe());
@@ -43,7 +45,8 @@ namespace SW25.GUI
             _view.Register(EView.TOWER, new VwSystem_Tower());
             _view.Register(EView.MASTER, new VwSystem_Master());
 
-            rdb_IO.Tag = EView.IO;
+            rdb_DIO.Tag = EView.DIO;
+            rdb_AIO.Tag = EView.AIO;
             rdb_Motion.Tag = EView.MOTION;
             rdb_Spindle.Tag = EView.SPINDLE;
             rdb_Probe.Tag = EView.PROBE;
@@ -54,8 +57,8 @@ namespace SW25.GUI
 
         public void Open()
         {
-            rdb_IO.Checked = true;
-            _view.Show(EView.IO);
+            rdb_DIO.Checked = true;
+            _view.Show(EView.DIO);
         }
 
         public void Close()

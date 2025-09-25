@@ -25,7 +25,8 @@ public class SingleTone<T> where T : class
             {
                 Type type = typeof(T);
 
-                ConstructorInfo[] ctors = type.GetConstructors();
+                //ConstructorInfo[] ctors = type.GetConstructors();
+                ConstructorInfo[] ctors = type.GetConstructors(BindingFlags.Instance | BindingFlags.Public);
                 if (ctors.Length > 0)
                 {
                     throw new InvalidOperationException(string.Format("{0} has at least one accesible ctor making it impossible to enforce singleton behaviour", type.Name));

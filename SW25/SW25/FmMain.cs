@@ -99,6 +99,9 @@ namespace SW25
             _timer.Interval = 100;
             _timer.Tick += _timer_Tick;
             _timer.Start();
+
+            //if (CLicense.isSGEM)
+                CSecsGem.Instance.Start_GEM();
         }
 
         private void _InitConfig()
@@ -317,10 +320,10 @@ namespace SW25
 
 
             tmrShutdown.Enabled = true;
-            return;
-        
+            //return;
 
-            //Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
+
+            Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
 
             //safe(() => SeqManager.Dispose())();
             //safe(() => LampManager.Dispose())();
@@ -339,6 +342,13 @@ namespace SW25
             //safe(() => LogManager.Instance.Stop())();
 
             //Close();
+
+            //if (CLicense.isSGEM)
+            {
+                safe(() => CSecsGem.Instance.IsLoop = false)();           // Loop 중지
+                safe(() => CSecsGem.Instance.Stop_GEM())();
+                safe(() => CSecsGem.Instance.StopSender())();
+            }
         }
 
         private void _Log(string msg)

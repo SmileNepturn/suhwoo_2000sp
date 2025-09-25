@@ -11,6 +11,7 @@ public enum ELogType
     UI,
     SEQUENCE,
     SPINDLE,
+    SECSGEM,
 }
 
 public enum ELogLevel

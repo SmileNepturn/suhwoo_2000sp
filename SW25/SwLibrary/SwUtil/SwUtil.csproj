@@ -69,6 +69,7 @@
     <Compile Include="File\ObjectCopyHelper.cs" />
     <Compile Include="File\XmlFileSerializer.cs" />
     <Compile Include="File\JsonFileSerializer.cs" />
+    <Compile Include="IniFile.cs" />
     <Compile Include="Log\LogManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SingleTone.cs" />

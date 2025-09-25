@@ -16,6 +16,37 @@ namespace SW25
         INITIAL,
     }
 
+    public enum EDataShift
+    {
+        EQ_READY = 0,    // 설비 가동 전
+        ONL_MGZ_PICK = 1,    // On-Loader MGZ Pick Data
+        ONL_STRIP_PUSH = 2,    // In-Rail Load Strip Data (Strip Push -> Backward)
+        INR_DF_MEAS = 3,    // In-Rail DF Measure Data
+        INR_BCR_READ = 4,    // In-Rail BCR Data
+        ONP_STRIP_PICK = 5,    // On-Picker Strip Pick Data (Strip Pick -> Vacuum Sensor On 후)
+        GRL_TBL_CHUCK = 6,    // Left Table Data(ONP -> Left Table)
+        GRL_BF_MEAS = 7,    // Left Table Before Measure Data
+        GRL_ONE_MEAS = 8,    // Left Table One-Point Measure Data
+        GRL_2ND_MEAS = 9,    // Left Table 2'nd-Point Measure Data
+        GRL_AF_MEAS = 10,   // Left Table After Measure Data
+        OFP_LT_PICK = 11,   // Off-Picker Data (Left Table Strip -> OFP Pick)
+        GRR_TBL_CHUCK = 12,   // Right Table Data(ONP -> Right Table)
+        GRR_BF_MEAS = 13,   // Right Table Before Measure Data
+        GRR_ONE_MEAS = 14,   // Right Table One-Point Measure Data
+        GRR_2ND_MEAS = 15,   // Right Table 2'nd-Point Measure Data
+        GRR_AF_MEAS = 16,   // Right Table After Measure Data
+        OFP_RT_PICK = 17,   // Off-Picker Data (Right Table Strip -> OFP Pick)
+        OFP_CLEAN = 19,   // Off-Picker Strip Cleaning Data
+        OFP_PLACE = 20,   // Off-Picker Place Data (OFP -> DRY)
+        DRY_WORK = 21,   // Dry Working Data
+        QC_JUDGE = 22,   // QC-Vision Inspection Data (GOOD or NG), AGV Type일때는 UDTR
+        OFL_STRIP_OUT = 23,   // Off-Loader Strip Out Data (Dry or QC-Vision -> OFL MGZ)
+        OFL_MGZ_PLACE = 24,   // Off-Loader MGZ Place Data
+        LOT_END = 25,   // Off-Loader Data
+
+        MAX_COUNT = 26,     // Enum item count
+    };
+
     public static class Data
     {
         public static bool IsVirtual = false;
@@ -48,6 +79,13 @@ namespace SW25
         public static ELevel Level { get; set; } = ELevel.MASTER;
         public static DateTime AutoLevel = DateTime.MinValue;
 
+        /// <summary>
+        /// 현재 사용중인 디바이스 파일의 경로
+        /// </summary>
+        public static string DevCur = "";
+
+        public static string DevGr = "";
+
         #region Recipe
         public static string Group { get; private set; }
         public static string Recipe { get; private set; }
@@ -71,6 +109,11 @@ namespace SW25
         public static Table[] Table = new Table[Globals.STAGE_COUNT];
 
         public static Master Mst = new Master();
+
+        public static TLotInfo LotInfo = new TLotInfo();
+        public const int Strip_Max_Cnt = (int)EDataShift.MAX_COUNT;
+        public static SECSGEM_STRIP_DATA[,] Gem_Strip_Data = new SECSGEM_STRIP_DATA[Strip_Max_Cnt, 5]; // GV.UNIT_MAX];
+        public static TSecsgem_Data SecsGem_Data = new TSecsgem_Data();
 
         public static void Initialize()
         {

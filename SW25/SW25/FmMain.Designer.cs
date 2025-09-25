@@ -186,7 +186,7 @@ namespace SW25
             // 
             this.lbl_MainLogo.BackColor = System.Drawing.Color.White;
             this.lbl_MainLogo.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.lbl_MainLogo.Image = ((System.Drawing.Image)(resources.GetObject("lbl_MainLogo.Image")));
+            //this.lbl_MainLogo.Image = ((System.Drawing.Image)(resources.GetObject("lbl_MainLogo.Image")));
             this.lbl_MainLogo.Location = new System.Drawing.Point(10, 10);
             this.lbl_MainLogo.Name = "lbl_MainLogo";
             this.lbl_MainLogo.Size = new System.Drawing.Size(200, 90);

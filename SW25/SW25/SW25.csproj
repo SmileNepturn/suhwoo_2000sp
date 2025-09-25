@@ -81,7 +81,7 @@
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="EZGemPlusCS_64">
-      <HintPath>..\..\..\..\..\Suhwoo\SG2000SP\Program\_dll\EZGemPlusCS_64.dll</HintPath>
+      <HintPath>D:\Suhwoo\SG2000SP\Program\_dll\EZGemPlusCS_64.dll</HintPath>
     </Reference>
     <Reference Include="ScottPlot, Version=4.1.74.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
       <HintPath>..\packages\ScottPlot.4.1.74\lib\net472\ScottPlot.dll</HintPath>

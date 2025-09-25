@@ -121,28 +121,36 @@ namespace SW25.GUI
 
         private void _TickIo()
         {
-            lbl_Pump1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP1_RUN)];
-            lbl_Pump2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP2_RUN)];
-            lbl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE1_WHEEL_CLEAN_WATER)];
-            lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
-            lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
-            lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
+            // Stage 별로 표시해주는 내용을 달리한다.
+            if (_nStage == Globals.STAGE_1)
+            {
+                lbl_Pump1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP1_RUN)];
+                lbl_Pump2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP2_RUN)];
+                lbl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE1_WHEEL_CLEAN_WATER)];
+                lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
+                lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
+                lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
 
-            // lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_DETECT)];
+                // lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_DETECT)];
 
-            lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_WATER_COVER_OPEN)];
+                lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_WATER_COVER_OPEN)];
 
-            // lbl_CoverR.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_RIGHT_CLOSE)];
+                // lbl_CoverR.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_RIGHT_CLOSE)];
 
-            lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
-            lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
-            lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
+                lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
+                lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
+                lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
 
-            _UpdateIoCheckBox(ckb_TcDown);
-            _UpdateIoCheckBox(ckb_TcAKnife);
-            _UpdateIoCheckBox(ckb_TcWKnife);
-            _UpdateIoCheckBox(ckb_TcSponge);
-            _UpdateIoCheckBox(ckb_PrbBlow);
+                _UpdateIoCheckBox(ckb_TcDown);
+                _UpdateIoCheckBox(ckb_TcAKnife);
+                _UpdateIoCheckBox(ckb_TcWKnife);
+                _UpdateIoCheckBox(ckb_TcSponge);
+                _UpdateIoCheckBox(ckb_PrbBlow);
+            }
+            else
+            {
+
+            }
         }
 
         private void _TickMotion()

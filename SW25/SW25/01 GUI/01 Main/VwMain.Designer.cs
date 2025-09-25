@@ -47,9 +47,9 @@ namespace SW25.GUI
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
             this.flowLayoutPanel1.Controls.Add(this.rdb_Main);
+            this.flowLayoutPanel1.Controls.Add(this.rdb_Report);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Manual);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Device);
-            this.flowLayoutPanel1.Controls.Add(this.rdb_Report);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Option);
             this.flowLayoutPanel1.Controls.Add(this.rdb_System);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Exit);
@@ -92,7 +92,7 @@ namespace SW25.GUI
             this.rdb_Manual.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Manual.ForeColor = System.Drawing.Color.Black;
             this.rdb_Manual.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Manual.Location = new System.Drawing.Point(0, 80);
+            this.rdb_Manual.Location = new System.Drawing.Point(0, 150);
             this.rdb_Manual.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Manual.Name = "rdb_Manual";
             this.rdb_Manual.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -114,7 +114,7 @@ namespace SW25.GUI
             this.rdb_Device.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Device.ForeColor = System.Drawing.Color.Black;
             this.rdb_Device.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Device.Location = new System.Drawing.Point(0, 150);
+            this.rdb_Device.Location = new System.Drawing.Point(0, 220);
             this.rdb_Device.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Device.Name = "rdb_Device";
             this.rdb_Device.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -136,7 +136,7 @@ namespace SW25.GUI
             this.rdb_Report.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Report.ForeColor = System.Drawing.Color.Black;
             this.rdb_Report.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Report.Location = new System.Drawing.Point(0, 220);
+            this.rdb_Report.Location = new System.Drawing.Point(0, 80);
             this.rdb_Report.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Report.Name = "rdb_Report";
             this.rdb_Report.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);

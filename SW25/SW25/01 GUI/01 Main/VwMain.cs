@@ -90,6 +90,27 @@ namespace SW25.GUI
 
         }
 
+
+        // Login한 level별로 표시해준다.
+        public void SetUserLevel(ELevel nlevel)
+        {
+
+            //bool isVisible = Data.Level >= Option.Level.Setting;
+            //if (rdb_Sett.Visible != isVisible)
+            //{
+            //    rdb_Sett.Visible = isVisible;
+            //    if (!isVisible && rdb_Sett.Checked)
+            //    {
+            //        // 세팅 화면보는 중에 권한 변경시 탭이동 필요
+            //        rdb_Main.Checked = true;
+            //    }
+            //}
+
+            // 종료 가능 Level 인가 ?
+            rdb_Exit.Visible = Data.Level >= Option.Level.Exit;
+
+        }
+
         private void _Level()
         {
             bool isVisible = Data.Level >= Option.Level.Manual;

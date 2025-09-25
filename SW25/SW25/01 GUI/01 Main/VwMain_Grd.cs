@@ -103,5 +103,17 @@ namespace SW25.GUI
         {
             MessageManager.ShowGreen();
         }
+
+        private void btn_GEM_Click(object sender, EventArgs e)
+        {
+            if (CSecsGem.Instance.formGEM.Visible == true)
+            {
+                CSecsGem.Instance.formGEM.Display_Hide();
+            }
+            else
+            {
+                CSecsGem.Instance.formGEM.Display();
+            }
+        }
     }
 }

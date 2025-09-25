@@ -1792,7 +1792,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label68);
             this.panel1.Controls.Add(this.lbl_SplCur);
             this.panel1.Controls.Add(this.label65);
-            this.panel1.Location = new System.Drawing.Point(279, 318);
+            this.panel1.Location = new System.Drawing.Point(280, 297);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 152);

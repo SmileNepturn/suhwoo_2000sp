@@ -262,7 +262,7 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.label1);
             this.pnl_Base.Controls.Add(this.label5);
             this.pnl_Base.Controls.Add(this.label39);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(1375, 900);
             this.pnl_Base.TabIndex = 360;
@@ -374,6 +374,7 @@ namespace SW25.GUI
             this.txt_On14.ExWaterMark = null;
             this.txt_On14.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On14.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On14.IsPadEditing = false;
             this.txt_On14.IsWaterMarkSuppressed = false;
             this.txt_On14.Location = new System.Drawing.Point(740, 9);
             this.txt_On14.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -432,6 +433,7 @@ namespace SW25.GUI
             this.txt_Off14.ExWaterMark = null;
             this.txt_Off14.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off14.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off14.IsPadEditing = false;
             this.txt_Off14.IsWaterMarkSuppressed = false;
             this.txt_Off14.Location = new System.Drawing.Point(305, 9);
             this.txt_Off14.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -497,6 +499,7 @@ namespace SW25.GUI
             this.txt_On13.ExWaterMark = null;
             this.txt_On13.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On13.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On13.IsPadEditing = false;
             this.txt_On13.IsWaterMarkSuppressed = false;
             this.txt_On13.Location = new System.Drawing.Point(740, 9);
             this.txt_On13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -555,6 +558,7 @@ namespace SW25.GUI
             this.txt_Off13.ExWaterMark = null;
             this.txt_Off13.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off13.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off13.IsPadEditing = false;
             this.txt_Off13.IsWaterMarkSuppressed = false;
             this.txt_Off13.Location = new System.Drawing.Point(305, 9);
             this.txt_Off13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -670,6 +674,7 @@ namespace SW25.GUI
             this.txt_On12.ExWaterMark = null;
             this.txt_On12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On12.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On12.IsPadEditing = false;
             this.txt_On12.IsWaterMarkSuppressed = false;
             this.txt_On12.Location = new System.Drawing.Point(740, 9);
             this.txt_On12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -728,6 +733,7 @@ namespace SW25.GUI
             this.txt_Off12.ExWaterMark = null;
             this.txt_Off12.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off12.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off12.IsPadEditing = false;
             this.txt_Off12.IsWaterMarkSuppressed = false;
             this.txt_Off12.Location = new System.Drawing.Point(305, 9);
             this.txt_Off12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -793,6 +799,7 @@ namespace SW25.GUI
             this.txt_On11.ExWaterMark = null;
             this.txt_On11.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On11.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On11.IsPadEditing = false;
             this.txt_On11.IsWaterMarkSuppressed = false;
             this.txt_On11.Location = new System.Drawing.Point(740, 9);
             this.txt_On11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -851,6 +858,7 @@ namespace SW25.GUI
             this.txt_Off11.ExWaterMark = null;
             this.txt_Off11.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off11.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off11.IsPadEditing = false;
             this.txt_Off11.IsWaterMarkSuppressed = false;
             this.txt_Off11.Location = new System.Drawing.Point(305, 9);
             this.txt_Off11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -941,6 +949,7 @@ namespace SW25.GUI
             this.txt_On10.ExWaterMark = null;
             this.txt_On10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On10.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On10.IsPadEditing = false;
             this.txt_On10.IsWaterMarkSuppressed = false;
             this.txt_On10.Location = new System.Drawing.Point(740, 9);
             this.txt_On10.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -999,6 +1008,7 @@ namespace SW25.GUI
             this.txt_Off10.ExWaterMark = null;
             this.txt_Off10.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off10.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off10.IsPadEditing = false;
             this.txt_Off10.IsWaterMarkSuppressed = false;
             this.txt_Off10.Location = new System.Drawing.Point(305, 9);
             this.txt_Off10.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1089,6 +1099,7 @@ namespace SW25.GUI
             this.txt_On9.ExWaterMark = null;
             this.txt_On9.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On9.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On9.IsPadEditing = false;
             this.txt_On9.IsWaterMarkSuppressed = false;
             this.txt_On9.Location = new System.Drawing.Point(740, 9);
             this.txt_On9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1147,6 +1158,7 @@ namespace SW25.GUI
             this.txt_Off9.ExWaterMark = null;
             this.txt_Off9.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off9.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off9.IsPadEditing = false;
             this.txt_Off9.IsWaterMarkSuppressed = false;
             this.txt_Off9.Location = new System.Drawing.Point(305, 9);
             this.txt_Off9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1262,6 +1274,7 @@ namespace SW25.GUI
             this.txt_On8.ExWaterMark = null;
             this.txt_On8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On8.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On8.IsPadEditing = false;
             this.txt_On8.IsWaterMarkSuppressed = false;
             this.txt_On8.Location = new System.Drawing.Point(740, 9);
             this.txt_On8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1320,6 +1333,7 @@ namespace SW25.GUI
             this.txt_Off8.ExWaterMark = null;
             this.txt_Off8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off8.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off8.IsPadEditing = false;
             this.txt_Off8.IsWaterMarkSuppressed = false;
             this.txt_Off8.Location = new System.Drawing.Point(305, 9);
             this.txt_Off8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1385,6 +1399,7 @@ namespace SW25.GUI
             this.txt_On7.ExWaterMark = null;
             this.txt_On7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On7.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On7.IsPadEditing = false;
             this.txt_On7.IsWaterMarkSuppressed = false;
             this.txt_On7.Location = new System.Drawing.Point(740, 9);
             this.txt_On7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1443,6 +1458,7 @@ namespace SW25.GUI
             this.txt_Off7.ExWaterMark = null;
             this.txt_Off7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off7.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off7.IsPadEditing = false;
             this.txt_Off7.IsWaterMarkSuppressed = false;
             this.txt_Off7.Location = new System.Drawing.Point(305, 9);
             this.txt_Off7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1558,6 +1574,7 @@ namespace SW25.GUI
             this.txt_On6.ExWaterMark = null;
             this.txt_On6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On6.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On6.IsPadEditing = false;
             this.txt_On6.IsWaterMarkSuppressed = false;
             this.txt_On6.Location = new System.Drawing.Point(740, 9);
             this.txt_On6.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1616,6 +1633,7 @@ namespace SW25.GUI
             this.txt_Off6.ExWaterMark = null;
             this.txt_Off6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off6.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off6.IsPadEditing = false;
             this.txt_Off6.IsWaterMarkSuppressed = false;
             this.txt_Off6.Location = new System.Drawing.Point(305, 9);
             this.txt_Off6.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1681,6 +1699,7 @@ namespace SW25.GUI
             this.txt_On5.ExWaterMark = null;
             this.txt_On5.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On5.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On5.IsPadEditing = false;
             this.txt_On5.IsWaterMarkSuppressed = false;
             this.txt_On5.Location = new System.Drawing.Point(740, 9);
             this.txt_On5.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1739,6 +1758,7 @@ namespace SW25.GUI
             this.txt_Off5.ExWaterMark = null;
             this.txt_Off5.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off5.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off5.IsPadEditing = false;
             this.txt_Off5.IsWaterMarkSuppressed = false;
             this.txt_Off5.Location = new System.Drawing.Point(305, 9);
             this.txt_Off5.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1829,6 +1849,7 @@ namespace SW25.GUI
             this.txt_On4.ExWaterMark = null;
             this.txt_On4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On4.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On4.IsPadEditing = false;
             this.txt_On4.IsWaterMarkSuppressed = false;
             this.txt_On4.Location = new System.Drawing.Point(740, 9);
             this.txt_On4.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1887,6 +1908,7 @@ namespace SW25.GUI
             this.txt_Off4.ExWaterMark = null;
             this.txt_Off4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off4.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off4.IsPadEditing = false;
             this.txt_Off4.IsWaterMarkSuppressed = false;
             this.txt_Off4.Location = new System.Drawing.Point(305, 9);
             this.txt_Off4.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -1977,6 +1999,7 @@ namespace SW25.GUI
             this.txt_On3.ExWaterMark = null;
             this.txt_On3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On3.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On3.IsPadEditing = false;
             this.txt_On3.IsWaterMarkSuppressed = false;
             this.txt_On3.Location = new System.Drawing.Point(740, 9);
             this.txt_On3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2035,6 +2058,7 @@ namespace SW25.GUI
             this.txt_Off3.ExWaterMark = null;
             this.txt_Off3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off3.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off3.IsPadEditing = false;
             this.txt_Off3.IsWaterMarkSuppressed = false;
             this.txt_Off3.Location = new System.Drawing.Point(305, 9);
             this.txt_Off3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2125,6 +2149,7 @@ namespace SW25.GUI
             this.txt_On2.ExWaterMark = null;
             this.txt_On2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On2.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On2.IsPadEditing = false;
             this.txt_On2.IsWaterMarkSuppressed = false;
             this.txt_On2.Location = new System.Drawing.Point(740, 9);
             this.txt_On2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2183,6 +2208,7 @@ namespace SW25.GUI
             this.txt_Off2.ExWaterMark = null;
             this.txt_Off2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off2.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off2.IsPadEditing = false;
             this.txt_Off2.IsWaterMarkSuppressed = false;
             this.txt_Off2.Location = new System.Drawing.Point(305, 9);
             this.txt_Off2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2298,6 +2324,7 @@ namespace SW25.GUI
             this.txt_On1.ExWaterMark = null;
             this.txt_On1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On1.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On1.IsPadEditing = false;
             this.txt_On1.IsWaterMarkSuppressed = false;
             this.txt_On1.Location = new System.Drawing.Point(740, 9);
             this.txt_On1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2356,6 +2383,7 @@ namespace SW25.GUI
             this.txt_Off1.ExWaterMark = null;
             this.txt_Off1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off1.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off1.IsPadEditing = false;
             this.txt_Off1.IsWaterMarkSuppressed = false;
             this.txt_Off1.Location = new System.Drawing.Point(305, 9);
             this.txt_Off1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2477,6 +2505,7 @@ namespace SW25.GUI
             this.txt_On0.ExWaterMark = null;
             this.txt_On0.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_On0.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_On0.IsPadEditing = false;
             this.txt_On0.IsWaterMarkSuppressed = false;
             this.txt_On0.Location = new System.Drawing.Point(740, 9);
             this.txt_On0.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2535,6 +2564,7 @@ namespace SW25.GUI
             this.txt_Off0.ExWaterMark = null;
             this.txt_Off0.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F);
             this.txt_Off0.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.txt_Off0.IsPadEditing = false;
             this.txt_Off0.IsWaterMarkSuppressed = false;
             this.txt_Off0.Location = new System.Drawing.Point(305, 9);
             this.txt_Off0.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
@@ -2579,6 +2609,7 @@ namespace SW25.GUI
             this.label39.ForeColor = System.Drawing.Color.White;
             this.label39.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label39.Location = new System.Drawing.Point(0, 0);
+            this.label39.Margin = new System.Windows.Forms.Padding(10, 10, 3, 0);
             this.label39.Name = "label39";
             this.label39.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.label39.Size = new System.Drawing.Size(1375, 30);
@@ -2586,14 +2617,14 @@ namespace SW25.GUI
             this.label39.Text = "LIST";
             this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_IoAnl
+            // VwSystem_IOAnalog
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.pnl_Base);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_IoAnl";
+            this.Name = "VwSystem_IOAnalog";
             this.Size = new System.Drawing.Size(1660, 900);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_Cur14.ResumeLayout(false);

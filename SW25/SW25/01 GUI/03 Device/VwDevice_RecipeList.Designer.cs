@@ -35,18 +35,18 @@ namespace SW25.GUI
             this.btn_RDel = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_Apply = new System.Windows.Forms.Button();
+            this.lbx_Recipe = new SwComponent.ExListBox();
             this.label3 = new System.Windows.Forms.Label();
             this.btn_RCopy = new System.Windows.Forms.Button();
             this.btn_GNew = new System.Windows.Forms.Button();
             this.btn_GDel = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.lbx_Group = new SwComponent.ExListBox();
             this.label1 = new System.Windows.Forms.Label();
             this.btn_GCopy = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pnl_Summary = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
-            this.lbx_Recipe = new SwComponent.ExListBox();
-            this.lbx_Group = new SwComponent.ExListBox();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -95,10 +95,10 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.btn_RDel);
             this.panel3.Controls.Add(this.label3);
             this.panel3.Controls.Add(this.btn_RCopy);
-            this.panel3.Location = new System.Drawing.Point(1010, 260);
+            this.panel3.Location = new System.Drawing.Point(690, 408);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(650, 640);
+            this.panel3.Size = new System.Drawing.Size(650, 482);
             this.panel3.TabIndex = 359;
             // 
             // btn_Apply
@@ -109,7 +109,7 @@ namespace SW25.GUI
             this.btn_Apply.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Apply.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Apply.ForeColor = System.Drawing.Color.Black;
-            this.btn_Apply.Location = new System.Drawing.Point(480, 420);
+            this.btn_Apply.Location = new System.Drawing.Point(480, 407);
             this.btn_Apply.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_Apply.Name = "btn_Apply";
             this.btn_Apply.Size = new System.Drawing.Size(160, 60);
@@ -117,6 +117,25 @@ namespace SW25.GUI
             this.btn_Apply.Text = "APPLY";
             this.btn_Apply.UseVisualStyleBackColor = false;
             this.btn_Apply.Click += new System.EventHandler(this.btn_Apply_Click);
+            // 
+            // lbx_Recipe
+            // 
+            this.lbx_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbx_Recipe.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lbx_Recipe.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbx_Recipe.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.lbx_Recipe.ExBorderColor = System.Drawing.Color.Gray;
+            this.lbx_Recipe.ExSelectedBackColor = System.Drawing.Color.Lime;
+            this.lbx_Recipe.ExSelectedForeColor = System.Drawing.Color.Black;
+            this.lbx_Recipe.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbx_Recipe.FormattingEnabled = true;
+            this.lbx_Recipe.IntegralHeight = false;
+            this.lbx_Recipe.ItemHeight = 50;
+            this.lbx_Recipe.Location = new System.Drawing.Point(0, 30);
+            this.lbx_Recipe.Name = "lbx_Recipe";
+            this.lbx_Recipe.Size = new System.Drawing.Size(467, 452);
+            this.lbx_Recipe.TabIndex = 311;
+            this.lbx_Recipe.SelectedIndexChanged += new System.EventHandler(this.lbx_Recipe_SelectedIndexChanged);
             // 
             // label3
             // 
@@ -192,11 +211,30 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.btn_GNew);
             this.panel2.Controls.Add(this.btn_GCopy);
             this.panel2.Controls.Add(this.btn_GDel);
-            this.panel2.Location = new System.Drawing.Point(1010, 0);
+            this.panel2.Location = new System.Drawing.Point(690, 0);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(650, 250);
+            this.panel2.Size = new System.Drawing.Size(650, 398);
             this.panel2.TabIndex = 355;
+            // 
+            // lbx_Group
+            // 
+            this.lbx_Group.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbx_Group.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lbx_Group.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbx_Group.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.lbx_Group.ExBorderColor = System.Drawing.Color.Gray;
+            this.lbx_Group.ExSelectedBackColor = System.Drawing.Color.Lime;
+            this.lbx_Group.ExSelectedForeColor = System.Drawing.Color.Black;
+            this.lbx_Group.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbx_Group.FormattingEnabled = true;
+            this.lbx_Group.IntegralHeight = false;
+            this.lbx_Group.ItemHeight = 50;
+            this.lbx_Group.Location = new System.Drawing.Point(0, 30);
+            this.lbx_Group.Name = "lbx_Group";
+            this.lbx_Group.Size = new System.Drawing.Size(467, 368);
+            this.lbx_Group.TabIndex = 310;
+            this.lbx_Group.SelectedIndexChanged += new System.EventHandler(this.lbx_Group_SelectedIndexChanged);
             // 
             // label1
             // 
@@ -238,7 +276,7 @@ namespace SW25.GUI
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1000, 900);
+            this.panel1.Size = new System.Drawing.Size(680, 890);
             this.panel1.TabIndex = 354;
             // 
             // pnl_Summary
@@ -246,7 +284,7 @@ namespace SW25.GUI
             this.pnl_Summary.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnl_Summary.Location = new System.Drawing.Point(0, 30);
             this.pnl_Summary.Name = "pnl_Summary";
-            this.pnl_Summary.Size = new System.Drawing.Size(1000, 870);
+            this.pnl_Summary.Size = new System.Drawing.Size(680, 860);
             this.pnl_Summary.TabIndex = 311;
             // 
             // label2
@@ -259,50 +297,12 @@ namespace SW25.GUI
             this.label2.Location = new System.Drawing.Point(0, 0);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(1000, 30);
+            this.label2.Size = new System.Drawing.Size(680, 30);
             this.label2.TabIndex = 309;
             this.label2.Text = "SUMMARY";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbx_Recipe
-            // 
-            this.lbx_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbx_Recipe.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lbx_Recipe.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbx_Recipe.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lbx_Recipe.ExBorderColor = System.Drawing.Color.Gray;
-            this.lbx_Recipe.ExSelectedBackColor = System.Drawing.Color.Lime;
-            this.lbx_Recipe.ExSelectedForeColor = System.Drawing.Color.Black;
-            this.lbx_Recipe.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbx_Recipe.FormattingEnabled = true;
-            this.lbx_Recipe.IntegralHeight = false;
-            this.lbx_Recipe.ItemHeight = 50;
-            this.lbx_Recipe.Location = new System.Drawing.Point(0, 30);
-            this.lbx_Recipe.Name = "lbx_Recipe";
-            this.lbx_Recipe.Size = new System.Drawing.Size(467, 610);
-            this.lbx_Recipe.TabIndex = 311;
-            this.lbx_Recipe.SelectedIndexChanged += new System.EventHandler(this.lbx_Recipe_SelectedIndexChanged);
-            // 
-            // lbx_Group
-            // 
-            this.lbx_Group.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbx_Group.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lbx_Group.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbx_Group.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.lbx_Group.ExBorderColor = System.Drawing.Color.Gray;
-            this.lbx_Group.ExSelectedBackColor = System.Drawing.Color.Lime;
-            this.lbx_Group.ExSelectedForeColor = System.Drawing.Color.Black;
-            this.lbx_Group.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbx_Group.FormattingEnabled = true;
-            this.lbx_Group.IntegralHeight = false;
-            this.lbx_Group.ItemHeight = 50;
-            this.lbx_Group.Location = new System.Drawing.Point(0, 30);
-            this.lbx_Group.Name = "lbx_Group";
-            this.lbx_Group.Size = new System.Drawing.Size(467, 220);
-            this.lbx_Group.TabIndex = 310;
-            this.lbx_Group.SelectedIndexChanged += new System.EventHandler(this.lbx_Group_SelectedIndexChanged);
-            // 
-            // VwSett_RcpLst
+            // VwDevice_RecipeList
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Azure;
@@ -311,8 +311,8 @@ namespace SW25.GUI
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_RcpLst";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwDevice_RecipeList";
+            this.Size = new System.Drawing.Size(1340, 890);
             this.panel3.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);

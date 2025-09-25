@@ -50,7 +50,7 @@ namespace SW25.GUI
             this.pnl_View.BackColor = System.Drawing.Color.White;
             this.pnl_View.Location = new System.Drawing.Point(160, 0);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1700, 920);
+            this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 195;
             // 
             // pnl_SubMenu

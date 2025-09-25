@@ -57,7 +57,7 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.pnl_View);
             this.panel1.Location = new System.Drawing.Point(120, 50);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1540, 850);
+            this.panel1.Size = new System.Drawing.Size(1217, 850);
             this.panel1.TabIndex = 191;
             // 
             // pnl_View
@@ -65,7 +65,7 @@ namespace SW25.GUI.RecipeUI
             this.pnl_View.BackColor = System.Drawing.Color.Transparent;
             this.pnl_View.Location = new System.Drawing.Point(10, 10);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1520, 830);
+            this.pnl_View.Size = new System.Drawing.Size(1200, 830);
             this.pnl_View.TabIndex = 192;
             // 
             // rdb_Gen
@@ -168,9 +168,9 @@ namespace SW25.GUI.RecipeUI
             this.panel2.BackColor = System.Drawing.Color.LightGray;
             this.panel2.Controls.Add(this.lbl_Recipe);
             this.panel2.Controls.Add(this.label1);
-            this.panel2.Location = new System.Drawing.Point(960, 0);
+            this.panel2.Location = new System.Drawing.Point(780, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(700, 50);
+            this.panel2.Size = new System.Drawing.Size(557, 50);
             this.panel2.TabIndex = 192;
             // 
             // lbl_Recipe
@@ -178,9 +178,9 @@ namespace SW25.GUI.RecipeUI
             this.lbl_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
             this.lbl_Recipe.Font = new System.Drawing.Font("Arial", 12F);
             this.lbl_Recipe.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Recipe.Location = new System.Drawing.Point(110, 5);
+            this.lbl_Recipe.Location = new System.Drawing.Point(106, 5);
             this.lbl_Recipe.Name = "lbl_Recipe";
-            this.lbl_Recipe.Size = new System.Drawing.Size(580, 40);
+            this.lbl_Recipe.Size = new System.Drawing.Size(442, 40);
             this.lbl_Recipe.TabIndex = 1;
             this.lbl_Recipe.Text = "Recipe";
             this.lbl_Recipe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -201,7 +201,7 @@ namespace SW25.GUI.RecipeUI
             this.panel3.BackColor = System.Drawing.Color.LightGray;
             this.panel3.Controls.Add(this.lbl_Group);
             this.panel3.Controls.Add(this.label4);
-            this.panel3.Location = new System.Drawing.Point(430, 0);
+            this.panel3.Location = new System.Drawing.Point(241, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(520, 50);
             this.panel3.TabIndex = 193;
@@ -264,7 +264,7 @@ namespace SW25.GUI.RecipeUI
             this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 850);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
-            // VwSett_RcpEdt
+            // VwRecipe_Edit
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Azure;
@@ -274,8 +274,8 @@ namespace SW25.GUI.RecipeUI
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_RcpEdt";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwRecipe_Edit";
+            this.Size = new System.Drawing.Size(1340, 890);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);

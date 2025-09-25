@@ -96,7 +96,7 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.pnl_Standby);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(400, 0);
+            this.panel1.Location = new System.Drawing.Point(310, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(890, 830);
@@ -624,7 +624,7 @@ namespace SW25.GUI.RecipeUI
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(380, 280);
+            this.panel2.Size = new System.Drawing.Size(300, 280);
             this.panel2.TabIndex = 358;
             // 
             // ckb_Head3
@@ -639,7 +639,7 @@ namespace SW25.GUI.RecipeUI
             this.ckb_Head3.Location = new System.Drawing.Point(10, 204);
             this.ckb_Head3.Margin = new System.Windows.Forms.Padding(10, 20, 10, 0);
             this.ckb_Head3.Name = "ckb_Head3";
-            this.ckb_Head3.Size = new System.Drawing.Size(360, 62);
+            this.ckb_Head3.Size = new System.Drawing.Size(280, 62);
             this.ckb_Head3.TabIndex = 312;
             this.ckb_Head3.Text = "HEAD #3";
             this.ckb_Head3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -657,7 +657,7 @@ namespace SW25.GUI.RecipeUI
             this.ckb_Head2.Location = new System.Drawing.Point(10, 122);
             this.ckb_Head2.Margin = new System.Windows.Forms.Padding(10, 20, 10, 0);
             this.ckb_Head2.Name = "ckb_Head2";
-            this.ckb_Head2.Size = new System.Drawing.Size(360, 62);
+            this.ckb_Head2.Size = new System.Drawing.Size(280, 62);
             this.ckb_Head2.TabIndex = 311;
             this.ckb_Head2.Text = "HEAD #2";
             this.ckb_Head2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -675,7 +675,7 @@ namespace SW25.GUI.RecipeUI
             this.ckb_Head1.Location = new System.Drawing.Point(10, 40);
             this.ckb_Head1.Margin = new System.Windows.Forms.Padding(10, 10, 10, 0);
             this.ckb_Head1.Name = "ckb_Head1";
-            this.ckb_Head1.Size = new System.Drawing.Size(360, 62);
+            this.ckb_Head1.Size = new System.Drawing.Size(280, 62);
             this.ckb_Head1.TabIndex = 310;
             this.ckb_Head1.Text = "HEAD #1";
             this.ckb_Head1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -691,12 +691,12 @@ namespace SW25.GUI.RecipeUI
             this.label13.Location = new System.Drawing.Point(0, 0);
             this.label13.Name = "label13";
             this.label13.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label13.Size = new System.Drawing.Size(380, 30);
+            this.label13.Size = new System.Drawing.Size(300, 30);
             this.label13.TabIndex = 309;
             this.label13.Text = "LASER HEAD SETTING";
             this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_RcpEdt_Lsr
+            // VwRecipe_EditLaser
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
@@ -704,8 +704,8 @@ namespace SW25.GUI.RecipeUI
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.Name = "VwSett_RcpEdt_Lsr";
-            this.Size = new System.Drawing.Size(1520, 830);
+            this.Name = "VwRecipe_EditLaser";
+            this.Size = new System.Drawing.Size(1200, 830);
             this.panel1.ResumeLayout(false);
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();

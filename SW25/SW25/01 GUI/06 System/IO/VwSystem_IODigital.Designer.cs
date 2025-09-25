@@ -31,43 +31,19 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.pnl_Out = new System.Windows.Forms.Panel();
             this.pnl_In = new System.Windows.Forms.Panel();
+            this.exLabel1 = new SwComponent.ExLabel();
+            this.exLabel2 = new SwComponent.ExLabel();
             this.SuspendLayout();
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.Red;
-            this.label2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(1450, 10);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(200, 30);
-            this.label2.TabIndex = 191;
-            this.label2.Text = "OUTPUT";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.Color.Lime;
-            this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(620, 10);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(200, 30);
-            this.label1.TabIndex = 190;
-            this.label1.Text = "INPUT";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pnl_Out
             // 
             this.pnl_Out.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_Out.Location = new System.Drawing.Point(840, 40);
+            this.pnl_Out.Location = new System.Drawing.Point(790, 40);
             this.pnl_Out.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_Out.Name = "pnl_Out";
-            this.pnl_Out.Size = new System.Drawing.Size(810, 850);
+            this.pnl_Out.Size = new System.Drawing.Size(760, 850);
             this.pnl_Out.TabIndex = 189;
             // 
             // pnl_In
@@ -76,29 +52,68 @@ namespace SW25.GUI
             this.pnl_In.Location = new System.Drawing.Point(10, 40);
             this.pnl_In.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_In.Name = "pnl_In";
-            this.pnl_In.Size = new System.Drawing.Size(810, 850);
+            this.pnl_In.Size = new System.Drawing.Size(760, 850);
             this.pnl_In.TabIndex = 188;
             // 
-            // VwSett_IoIO
+            // exLabel1
+            // 
+            this.exLabel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.exLabel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.exLabel1.BorderWidth = 1;
+            this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel1.CornerRadius = 7;
+            this.exLabel1.DrawFill = true;
+            this.exLabel1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.exLabel1.ForeColor = System.Drawing.Color.Black;
+            this.exLabel1.Location = new System.Drawing.Point(10, 10);
+            this.exLabel1.Name = "exLabel1";
+            this.exLabel1.Size = new System.Drawing.Size(636, 30);
+            this.exLabel1.TabIndex = 192;
+            this.exLabel1.Text = "INPUT";
+            this.exLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel2
+            // 
+            this.exLabel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.exLabel2.BorderColor = System.Drawing.Color.Red;
+            this.exLabel2.BorderWidth = 1;
+            this.exLabel2.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel2.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel2.CornerRadius = 7;
+            this.exLabel2.DrawFill = true;
+            this.exLabel2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.exLabel2.ForeColor = System.Drawing.Color.Black;
+            this.exLabel2.Location = new System.Drawing.Point(790, 10);
+            this.exLabel2.Name = "exLabel2";
+            this.exLabel2.Size = new System.Drawing.Size(636, 30);
+            this.exLabel2.TabIndex = 193;
+            this.exLabel2.Text = "OUTPUT";
+            this.exLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // VwSystem_IODigital
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.exLabel2);
+            this.Controls.Add(this.exLabel1);
             this.Controls.Add(this.pnl_Out);
             this.Controls.Add(this.pnl_In);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_IoIO";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwSystem_IODigital";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel pnl_Out;
         private System.Windows.Forms.Panel pnl_In;
+        private SwComponent.ExLabel exLabel1;
+        private SwComponent.ExLabel exLabel2;
     }
 }

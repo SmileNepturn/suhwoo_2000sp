@@ -141,7 +141,7 @@ namespace SW25.GUI
             this.pnl_List.Location = new System.Drawing.Point(0, 0);
             this.pnl_List.Margin = new System.Windows.Forms.Padding(0);
             this.pnl_List.Name = "pnl_List";
-            this.pnl_List.Size = new System.Drawing.Size(705, 850);
+            this.pnl_List.Size = new System.Drawing.Size(646, 850);
             this.pnl_List.TabIndex = 2;
             // 
             // pnl_0
@@ -153,14 +153,14 @@ namespace SW25.GUI
             this.pnl_0.Location = new System.Drawing.Point(0, 10);
             this.pnl_0.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.pnl_0.Name = "pnl_0";
-            this.pnl_0.Size = new System.Drawing.Size(705, 35);
+            this.pnl_0.Size = new System.Drawing.Size(636, 35);
             this.pnl_0.TabIndex = 15;
             // 
             // lbl_Val0
             // 
             this.lbl_Val0.BackColor = System.Drawing.Color.Lime;
             this.lbl_Val0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val0.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val0.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val0.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Val0.Name = "lbl_Val0";
             this.lbl_Val0.Size = new System.Drawing.Size(80, 35);
@@ -177,7 +177,7 @@ namespace SW25.GUI
             this.lbl_Note0.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note0.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note0.Name = "lbl_Note0";
-            this.lbl_Note0.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note0.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note0.TabIndex = 7;
             this.lbl_Note0.Text = "Notice 1";
             this.lbl_Note0.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -202,7 +202,7 @@ namespace SW25.GUI
             this.pnl_1.Location = new System.Drawing.Point(0, 63);
             this.pnl_1.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_1.Name = "pnl_1";
-            this.pnl_1.Size = new System.Drawing.Size(705, 35);
+            this.pnl_1.Size = new System.Drawing.Size(636, 35);
             this.pnl_1.TabIndex = 16;
             // 
             // lbl_Note1
@@ -211,7 +211,7 @@ namespace SW25.GUI
             this.lbl_Note1.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note1.Name = "lbl_Note1";
-            this.lbl_Note1.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note1.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note1.TabIndex = 9;
             this.lbl_Note1.Text = "Notice 1";
             this.lbl_Note1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -220,7 +220,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val1.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val1.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val1.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Val1.Name = "lbl_Val1";
             this.lbl_Val1.Size = new System.Drawing.Size(80, 35);
@@ -251,7 +251,7 @@ namespace SW25.GUI
             this.pnl_2.Location = new System.Drawing.Point(0, 116);
             this.pnl_2.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_2.Name = "pnl_2";
-            this.pnl_2.Size = new System.Drawing.Size(705, 35);
+            this.pnl_2.Size = new System.Drawing.Size(636, 35);
             this.pnl_2.TabIndex = 16;
             // 
             // lbl_Note2
@@ -260,7 +260,7 @@ namespace SW25.GUI
             this.lbl_Note2.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note2.Name = "lbl_Note2";
-            this.lbl_Note2.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note2.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note2.TabIndex = 10;
             this.lbl_Note2.Text = "Notice 1";
             this.lbl_Note2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -269,7 +269,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val2.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val2.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val2.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val2.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val2.Name = "lbl_Val2";
             this.lbl_Val2.Size = new System.Drawing.Size(80, 35);
@@ -300,7 +300,7 @@ namespace SW25.GUI
             this.pnl_3.Location = new System.Drawing.Point(0, 169);
             this.pnl_3.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_3.Name = "pnl_3";
-            this.pnl_3.Size = new System.Drawing.Size(705, 35);
+            this.pnl_3.Size = new System.Drawing.Size(636, 35);
             this.pnl_3.TabIndex = 17;
             // 
             // lbl_Note3
@@ -309,7 +309,7 @@ namespace SW25.GUI
             this.lbl_Note3.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note3.Name = "lbl_Note3";
-            this.lbl_Note3.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note3.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note3.TabIndex = 11;
             this.lbl_Note3.Text = "Notice 1";
             this.lbl_Note3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -318,7 +318,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val3.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val3.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val3.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val3.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val3.Name = "lbl_Val3";
             this.lbl_Val3.Size = new System.Drawing.Size(80, 35);
@@ -349,7 +349,7 @@ namespace SW25.GUI
             this.pnl_4.Location = new System.Drawing.Point(0, 222);
             this.pnl_4.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_4.Name = "pnl_4";
-            this.pnl_4.Size = new System.Drawing.Size(705, 35);
+            this.pnl_4.Size = new System.Drawing.Size(636, 35);
             this.pnl_4.TabIndex = 18;
             // 
             // lbl_Note4
@@ -358,7 +358,7 @@ namespace SW25.GUI
             this.lbl_Note4.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note4.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note4.Name = "lbl_Note4";
-            this.lbl_Note4.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note4.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note4.TabIndex = 12;
             this.lbl_Note4.Text = "Notice 1";
             this.lbl_Note4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -367,7 +367,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val4.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val4.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val4.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val4.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val4.Name = "lbl_Val4";
             this.lbl_Val4.Size = new System.Drawing.Size(80, 35);
@@ -398,7 +398,7 @@ namespace SW25.GUI
             this.pnl_5.Location = new System.Drawing.Point(0, 275);
             this.pnl_5.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_5.Name = "pnl_5";
-            this.pnl_5.Size = new System.Drawing.Size(705, 35);
+            this.pnl_5.Size = new System.Drawing.Size(636, 35);
             this.pnl_5.TabIndex = 19;
             // 
             // lbl_Note5
@@ -407,7 +407,7 @@ namespace SW25.GUI
             this.lbl_Note5.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note5.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note5.Name = "lbl_Note5";
-            this.lbl_Note5.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note5.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note5.TabIndex = 13;
             this.lbl_Note5.Text = "Notice 1";
             this.lbl_Note5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -416,7 +416,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val5.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val5.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val5.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val5.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val5.Name = "lbl_Val5";
             this.lbl_Val5.Size = new System.Drawing.Size(80, 35);
@@ -447,7 +447,7 @@ namespace SW25.GUI
             this.pnl_6.Location = new System.Drawing.Point(0, 328);
             this.pnl_6.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_6.Name = "pnl_6";
-            this.pnl_6.Size = new System.Drawing.Size(705, 35);
+            this.pnl_6.Size = new System.Drawing.Size(636, 35);
             this.pnl_6.TabIndex = 20;
             // 
             // lbl_Note6
@@ -456,7 +456,7 @@ namespace SW25.GUI
             this.lbl_Note6.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note6.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note6.Name = "lbl_Note6";
-            this.lbl_Note6.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note6.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note6.TabIndex = 14;
             this.lbl_Note6.Text = "Notice 1";
             this.lbl_Note6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -465,7 +465,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val6.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val6.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val6.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val6.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val6.Name = "lbl_Val6";
             this.lbl_Val6.Size = new System.Drawing.Size(80, 35);
@@ -496,7 +496,7 @@ namespace SW25.GUI
             this.pnl_7.Location = new System.Drawing.Point(0, 381);
             this.pnl_7.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_7.Name = "pnl_7";
-            this.pnl_7.Size = new System.Drawing.Size(705, 35);
+            this.pnl_7.Size = new System.Drawing.Size(636, 35);
             this.pnl_7.TabIndex = 21;
             // 
             // lbl_Note7
@@ -505,7 +505,7 @@ namespace SW25.GUI
             this.lbl_Note7.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note7.Name = "lbl_Note7";
-            this.lbl_Note7.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note7.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note7.TabIndex = 15;
             this.lbl_Note7.Text = "Notice 1";
             this.lbl_Note7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -514,7 +514,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val7.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val7.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val7.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val7.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val7.Name = "lbl_Val7";
             this.lbl_Val7.Size = new System.Drawing.Size(80, 35);
@@ -545,7 +545,7 @@ namespace SW25.GUI
             this.pnl_8.Location = new System.Drawing.Point(0, 434);
             this.pnl_8.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_8.Name = "pnl_8";
-            this.pnl_8.Size = new System.Drawing.Size(705, 35);
+            this.pnl_8.Size = new System.Drawing.Size(636, 35);
             this.pnl_8.TabIndex = 22;
             // 
             // lbl_Note8
@@ -554,7 +554,7 @@ namespace SW25.GUI
             this.lbl_Note8.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note8.Name = "lbl_Note8";
-            this.lbl_Note8.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note8.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note8.TabIndex = 9;
             this.lbl_Note8.Text = "Notice 1";
             this.lbl_Note8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -563,7 +563,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val8.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val8.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val8.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Val8.Name = "lbl_Val8";
             this.lbl_Val8.Size = new System.Drawing.Size(80, 35);
@@ -594,7 +594,7 @@ namespace SW25.GUI
             this.pnl_9.Location = new System.Drawing.Point(0, 487);
             this.pnl_9.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_9.Name = "pnl_9";
-            this.pnl_9.Size = new System.Drawing.Size(705, 35);
+            this.pnl_9.Size = new System.Drawing.Size(636, 35);
             this.pnl_9.TabIndex = 23;
             // 
             // lbl_Note9
@@ -603,7 +603,7 @@ namespace SW25.GUI
             this.lbl_Note9.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note9.Name = "lbl_Note9";
-            this.lbl_Note9.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note9.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note9.TabIndex = 10;
             this.lbl_Note9.Text = "Notice 1";
             this.lbl_Note9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -612,7 +612,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val9.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val9.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val9.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val9.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val9.Name = "lbl_Val9";
             this.lbl_Val9.Size = new System.Drawing.Size(80, 35);
@@ -643,7 +643,7 @@ namespace SW25.GUI
             this.pnl_10.Location = new System.Drawing.Point(0, 540);
             this.pnl_10.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_10.Name = "pnl_10";
-            this.pnl_10.Size = new System.Drawing.Size(705, 35);
+            this.pnl_10.Size = new System.Drawing.Size(636, 35);
             this.pnl_10.TabIndex = 24;
             // 
             // lbl_Note10
@@ -652,7 +652,7 @@ namespace SW25.GUI
             this.lbl_Note10.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note10.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note10.Name = "lbl_Note10";
-            this.lbl_Note10.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note10.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note10.TabIndex = 11;
             this.lbl_Note10.Text = "Notice 1";
             this.lbl_Note10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -661,7 +661,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val10.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val10.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val10.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val10.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val10.Name = "lbl_Val10";
             this.lbl_Val10.Size = new System.Drawing.Size(80, 35);
@@ -692,7 +692,7 @@ namespace SW25.GUI
             this.pnl_11.Location = new System.Drawing.Point(0, 593);
             this.pnl_11.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_11.Name = "pnl_11";
-            this.pnl_11.Size = new System.Drawing.Size(705, 35);
+            this.pnl_11.Size = new System.Drawing.Size(636, 35);
             this.pnl_11.TabIndex = 25;
             // 
             // lbl_Note11
@@ -701,7 +701,7 @@ namespace SW25.GUI
             this.lbl_Note11.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note11.Name = "lbl_Note11";
-            this.lbl_Note11.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note11.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note11.TabIndex = 12;
             this.lbl_Note11.Text = "Notice 1";
             this.lbl_Note11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -710,7 +710,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val11.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val11.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val11.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val11.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val11.Name = "lbl_Val11";
             this.lbl_Val11.Size = new System.Drawing.Size(80, 35);
@@ -741,7 +741,7 @@ namespace SW25.GUI
             this.pnl_12.Location = new System.Drawing.Point(0, 646);
             this.pnl_12.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_12.Name = "pnl_12";
-            this.pnl_12.Size = new System.Drawing.Size(705, 35);
+            this.pnl_12.Size = new System.Drawing.Size(636, 35);
             this.pnl_12.TabIndex = 26;
             // 
             // lbl_Note12
@@ -750,7 +750,7 @@ namespace SW25.GUI
             this.lbl_Note12.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note12.Name = "lbl_Note12";
-            this.lbl_Note12.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note12.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note12.TabIndex = 13;
             this.lbl_Note12.Text = "Notice 1";
             this.lbl_Note12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -759,7 +759,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val12.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val12.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val12.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val12.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val12.Name = "lbl_Val12";
             this.lbl_Val12.Size = new System.Drawing.Size(80, 35);
@@ -790,7 +790,7 @@ namespace SW25.GUI
             this.pnl_13.Location = new System.Drawing.Point(0, 699);
             this.pnl_13.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_13.Name = "pnl_13";
-            this.pnl_13.Size = new System.Drawing.Size(705, 35);
+            this.pnl_13.Size = new System.Drawing.Size(636, 35);
             this.pnl_13.TabIndex = 27;
             // 
             // lbl_Note13
@@ -799,7 +799,7 @@ namespace SW25.GUI
             this.lbl_Note13.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note13.Name = "lbl_Note13";
-            this.lbl_Note13.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note13.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note13.TabIndex = 14;
             this.lbl_Note13.Text = "Notice 1";
             this.lbl_Note13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -808,7 +808,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val13.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val13.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val13.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val13.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val13.Name = "lbl_Val13";
             this.lbl_Val13.Size = new System.Drawing.Size(80, 35);
@@ -839,7 +839,7 @@ namespace SW25.GUI
             this.pnl_14.Location = new System.Drawing.Point(0, 752);
             this.pnl_14.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_14.Name = "pnl_14";
-            this.pnl_14.Size = new System.Drawing.Size(705, 35);
+            this.pnl_14.Size = new System.Drawing.Size(636, 35);
             this.pnl_14.TabIndex = 28;
             // 
             // lbl_Note14
@@ -848,7 +848,7 @@ namespace SW25.GUI
             this.lbl_Note14.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note14.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note14.Name = "lbl_Note14";
-            this.lbl_Note14.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note14.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note14.TabIndex = 15;
             this.lbl_Note14.Text = "Notice 1";
             this.lbl_Note14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -857,7 +857,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val14.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val14.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val14.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val14.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val14.Name = "lbl_Val14";
             this.lbl_Val14.Size = new System.Drawing.Size(80, 35);
@@ -888,7 +888,7 @@ namespace SW25.GUI
             this.pnl_15.Location = new System.Drawing.Point(0, 805);
             this.pnl_15.Margin = new System.Windows.Forms.Padding(0, 18, 0, 0);
             this.pnl_15.Name = "pnl_15";
-            this.pnl_15.Size = new System.Drawing.Size(705, 35);
+            this.pnl_15.Size = new System.Drawing.Size(636, 35);
             this.pnl_15.TabIndex = 29;
             // 
             // lbl_Note15
@@ -897,7 +897,7 @@ namespace SW25.GUI
             this.lbl_Note15.Location = new System.Drawing.Point(72, 0);
             this.lbl_Note15.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.lbl_Note15.Name = "lbl_Note15";
-            this.lbl_Note15.Size = new System.Drawing.Size(500, 35);
+            this.lbl_Note15.Size = new System.Drawing.Size(454, 35);
             this.lbl_Note15.TabIndex = 15;
             this.lbl_Note15.Text = "Notice 1";
             this.lbl_Note15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -906,7 +906,7 @@ namespace SW25.GUI
             // 
             this.lbl_Val15.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Val15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Val15.Location = new System.Drawing.Point(610, 0);
+            this.lbl_Val15.Location = new System.Drawing.Point(544, 0);
             this.lbl_Val15.Margin = new System.Windows.Forms.Padding(5, 10, 0, 0);
             this.lbl_Val15.Name = "lbl_Val15";
             this.lbl_Val15.Size = new System.Drawing.Size(80, 35);
@@ -936,7 +936,7 @@ namespace SW25.GUI
             this.btn_Prev.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Prev.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Prev.ForeColor = System.Drawing.Color.White;
-            this.btn_Prev.Location = new System.Drawing.Point(715, 10);
+            this.btn_Prev.Location = new System.Drawing.Point(656, 8);
             this.btn_Prev.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Prev.Name = "btn_Prev";
             this.btn_Prev.Size = new System.Drawing.Size(95, 90);
@@ -953,7 +953,7 @@ namespace SW25.GUI
             this.btn_Next.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Next.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Next.ForeColor = System.Drawing.Color.White;
-            this.btn_Next.Location = new System.Drawing.Point(715, 750);
+            this.btn_Next.Location = new System.Drawing.Point(656, 750);
             this.btn_Next.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Next.Name = "btn_Next";
             this.btn_Next.Size = new System.Drawing.Size(95, 90);
@@ -965,14 +965,14 @@ namespace SW25.GUI
             // lbl_Count
             // 
             this.lbl_Count.Font = new System.Drawing.Font("Arial", 13F);
-            this.lbl_Count.Location = new System.Drawing.Point(715, 409);
+            this.lbl_Count.Location = new System.Drawing.Point(657, 406);
             this.lbl_Count.Name = "lbl_Count";
             this.lbl_Count.Size = new System.Drawing.Size(95, 32);
             this.lbl_Count.TabIndex = 5;
             this.lbl_Count.Text = "00/00";
             this.lbl_Count.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // VwSett_IoVal
+            // VwSystem_IOValue
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
@@ -981,8 +981,8 @@ namespace SW25.GUI
             this.Controls.Add(this.btn_Prev);
             this.Controls.Add(this.pnl_List);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_IoVal";
-            this.Size = new System.Drawing.Size(810, 850);
+            this.Name = "VwSystem_IOValue";
+            this.Size = new System.Drawing.Size(760, 850);
             this.pnl_List.ResumeLayout(false);
             this.pnl_0.ResumeLayout(false);
             this.pnl_1.ResumeLayout(false);

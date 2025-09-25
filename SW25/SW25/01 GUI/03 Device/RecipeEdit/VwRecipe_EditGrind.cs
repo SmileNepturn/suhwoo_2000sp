@@ -64,6 +64,7 @@ namespace SW25.GUI.RecipeUI
                 Table = SwMath.ToDouble(txt_AirTbl.Text),
                 AirSplLoad = SwMath.ToDouble(txt_AirCurr.Text),                
             };
+            Data.EditRecipe.IsContactFirst = rdb_ContactFirst.Checked;
 
             Data.EditRecipe.Parm[1] = new GrindParm
             {
@@ -75,16 +76,19 @@ namespace SW25.GUI.RecipeUI
                 Spark = SwMath.ToInt(txt_Spark.Text),
                 LoopCnt = 1, //SwMath.ToInt(txt_Loop.Text),
             };
+            Data.EditRecipe.IsContactStep = rdb_ContactStep.Checked;
         }
 
         public void Set()
         {
+            rdb_ContactFirst.Checked = Data.EditRecipe.IsContactFirst;
             txt_AirCycle.Text = Data.EditRecipe.Parm[0].Cycle.ToString();
             txt_AirDepth.Text = Data.EditRecipe.Parm[0].Depth.ToString();
             txt_AirSpl.Text = Data.EditRecipe.Parm[0].Spindle.ToString();
             txt_AirTbl.Text = Data.EditRecipe.Parm[0].Table.ToString();
-            txt_AirCurr.Text = Data.EditRecipe.Parm[0].AirSplLoad.ToString();            
+            txt_AirCurr.Text = Data.EditRecipe.Parm[0].AirSplLoad.ToString();
 
+            rdb_ContactStep.Checked = Data.EditRecipe.IsContactStep;
             cmb_Target.SelectedIndex = (int)Data.EditRecipe.Parm[1].TargetType;
             cmb_Dir.SelectedIndex = (int)Data.EditRecipe.Parm[1].Direction;
             txt_Spl.Text = Data.EditRecipe.Parm[1].Spindle.ToString();
@@ -92,6 +96,12 @@ namespace SW25.GUI.RecipeUI
             txt_Depth.Text = Data.EditRecipe.Parm[1].Depth.ToString();
             txt_Spark.Text = Data.EditRecipe.Parm[1].Spark.ToString();
             txt_Loop.Text = Data.EditRecipe.Parm[1].LoopCnt.ToString();
+        }
+
+        private void rdb_Contact_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton rdb = sender as RadioButton;
+            rdb.Text = rdb.Checked ? "Enable" : "Disable";
         }
     }
 }

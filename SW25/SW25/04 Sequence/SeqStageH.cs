@@ -57,6 +57,10 @@ namespace SW25.Sequence
         /// 해당 동작 수행중이면 동작 사전/사후 사이클 수행후 진행 파악을 위해 사용
         /// </summary>
         private EGrdType _grdType;
+        /// <summary>
+        /// PAD 그라인딩시 Contact 시퀀스를 수행할지 여부 
+        /// </summary>
+        private bool _isContact = false;
 
         /// <summary>
         /// 그라인딩 진행시 진행 방향
@@ -70,7 +74,14 @@ namespace SW25.Sequence
         private GrindParm[] _parmArr = new GrindParm[Globals.DRESSING_PARA_COUNT];
         private GrindParm _parm = new GrindParm();
 
+        /// <summary>
+        /// 찾은 패드 닿는높이 [mm]
+        /// </summary>
         private double _padContactPos = 0;
+        /// <summary>
+        /// 
+        /// </summary>
+        private double _padStartPos = 0;
         private double _padFinalPos = 0;
         private double _currentMax = 0;
         #endregion

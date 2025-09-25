@@ -94,6 +94,9 @@ namespace SW25.Files
         public SortedDictionary<double, List<MeaPoint>> AfPoints { get; set; }
 
         public SortedDictionary<double, List<MeaPoint>> StepPoints { get; set; }
+
+        #region Laser
+
         /// <summary>
         /// Before 측정값에서 상위 선택한 갯수
         /// 해당 개수만큼 Step에 적용
@@ -114,6 +117,9 @@ namespace SW25.Files
         /// </summary>
         public bool[] LaserHead = new bool[Globals.LASER_HEAD_COUNT];
 
+        #endregion
+
+
         /// <summary>
         /// 그라인딩시 시작높이 계산에 사용되는 측정기  true:프로브  false:레이저
         /// </summary>
@@ -122,6 +128,18 @@ namespace SW25.Files
         /// 그라인딩 이후 휠로스를 시작높이에 적용할지 판단
         /// </summary>
         public bool IsWhlLoss { get; set; } = false;
+
+        /// <summary>
+        /// 첫번째 그라인딩시 휠 닿는 높이 검출 사용여부
+        /// </summary>
+        public bool IsContactFirst { get; set; } = false;
+        /// <summary>
+        /// 스탭마다 휠 닿는 높이 검출 사용여부
+        /// </summary>
+        public bool IsContactStep { get; set; } = false;
+
+
+
 
         public Recipe()
         {

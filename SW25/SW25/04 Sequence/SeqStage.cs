@@ -543,6 +543,7 @@ namespace SW25.Sequence
                         _meaNumbr = 0;
                         // 레시피 복사
                         _data.Para = _data.Recipe.Parm[1].Clone();
+                        _isContact = _data.Recipe.IsContactFirst;
                         _data.PadGrindCount = 1;
                         _data.PadLoopIndex = 1;
                         _workStep++;
@@ -699,6 +700,7 @@ namespace SW25.Sequence
                     }
                 case 100:
                     {
+                        _isContact = _data.Recipe.IsContactStep;
                         _workStep = 0;
                         _Log("[WORK] Grinding Wait -> Grind");
                         _work = _Work_Grind;
@@ -2167,10 +2169,16 @@ namespace SW25.Sequence
                         _data.SparkIndex = 0;
                         _data.Para.StartPos = PosSystem.Grinds[_number].Tbl_GrdS;
                         _data.Para.EndPos = PosSystem.Grinds[_number].Tbl_GrdE;
-                        _padContactPos = _Calc_StartPos(EGrdType.GRINDING);
-                        if (Data.Mst.IsSplLoadContact && _data.PadGrindCount == 1)
+                        
+                        if (_isContact)
                         {
-                            _Log($"Spindle load contact start.");
+                            // 첫번째 일때는 시작높이를 계산
+                            // 두번째부터는 직전 시작 높이 사용
+                            if (_data.PadGrindCount == 1)
+                            {
+                                _padStartPos = _Calc_StartPos(EGrdType.GRINDING);
+                            }
+                            _Log($"Spindle load contact start.  Start position:{_padStartPos}mm");
                             _parm = _data.Recipe.Parm[0].Clone();   // 에어컷 파라 복사
                             _parm.StartPos = PosSystem.Grinds[_number].Tbl_GrdS;
                             _parm.EndPos = PosSystem.Grinds[_number].Tbl_GrdE;
@@ -2178,6 +2186,8 @@ namespace SW25.Sequence
                         }
                         else
                         {
+                            _padStartPos = _Calc_StartPos(EGrdType.GRINDING);
+                            _padContactPos = _padStartPos;
                             _Log($"Wheel strip contact position:{_padContactPos}mm(Calc)");
                             _step = STEP_ACTION2;
                         }
@@ -2187,8 +2197,9 @@ namespace SW25.Sequence
                 case STEP_ACTION1:    // [시작위치 검출] 스핀들 시작위치 이동
                     {
                         // 계산된 시작높이에서 Air-cut 두께만큼 빼줌
-                        _pos[_axSpl] = SwMath.Sub(_padContactPos, _parm.Depth);
-                        _MoveF(_axSpl, _pos[_axSpl]);
+                        // 두번째부터는 직전 시작높이
+                        _padStartPos = SwMath.Sub(_padStartPos, _parm.Depth);
+                        _MoveF(_axSpl, _padStartPos);
                         _step++;
                         break;
                     }
@@ -2238,12 +2249,18 @@ namespace SW25.Sequence
                         double offset = 0;
 
                         // 대표 두께 산출
-                        _Calc_StandardThickness(_meaKey, _data.Recipe.IsProbe);
+                        TMesureResult result = _data.Recipe.IsProbe ? _data.PrbResult[BEFORE] : _data.LsrResult[BEFORE];
+                        double val = result.Max;
+                        if (_data.PadGrindCount == 1)
+                        { _data.StdThicknessPre = val; }
+                        else
+                        { _data.StdThicknessPre = _data.StdThickness; }
+                        _data.StdThickness = val;
+                        _Log($"{(_data.Recipe.IsProbe ? "Probe" : "Laser")} standard data.  Thickness-> Pre:{_data.StdThicknessPre}mm  Now:{val}mm");
 
                         // 타겟 기준에 따른 타겟 조정
                         if (_data.PadGrindCount == 1)
-                        {
-                            TMesureResult result = _data.Recipe.IsProbe ? _data.PrbResult[BEFORE] : _data.LsrResult[BEFORE];
+                        {                            
                             switch (_data.Para.TargetType)
                             {
                                 // 타겟계산 방식에 따라 내려갈 양이 더 추가됨
@@ -3241,7 +3258,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
-                            _Error(err);
+                            _Error(err, "Probe read timeout.");
                             break;
                         }
                         break;
@@ -3283,6 +3300,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -3347,7 +3365,6 @@ namespace SW25.Sequence
                     {
                         _timer.Stop();
                         _done = EDone.Finish;
-                        _Log($"Tact time : {_Get_TactTime()}");
                         _data.PrbTactTime = _Get_TactTime();
                         _Log($"Tact time : {_data.PrbTactTime}");
                         _Log("===== FINISH =====");
@@ -3505,7 +3522,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
-                            _Error(err);
+                            _Error(err, "Probe read timeout.");
                             break;
                         }
                         break;
@@ -3548,6 +3565,7 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
+                            _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
                         break;
@@ -4865,6 +4883,7 @@ namespace SW25.Sequence
                         if (_prbValue == 999)
                         {
                             _err = EErr.GRIND_PROBE_ERROR;
+                            _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
                         }
@@ -4919,8 +4938,8 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _errTxt = "Probe read value fail.";
                             _err = EErr.GRIND_PROBE_ERROR;
+                            _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
                         }
@@ -5245,7 +5264,6 @@ namespace SW25.Sequence
                         }
                         else if (done == EDone.Error)
                         {
-
                             _errTxt = "Probe read timeout.";
                             _step = STEP_FINAL;
                         }
@@ -5406,9 +5424,8 @@ namespace SW25.Sequence
 
                 case STEP_READY:  // Z, PZ, DZ 축 대기위치 이동 및 스핀들 정지
                     {
-                        //old _MoveF(_axSpl, PosBase.Grinds[_number].SplZ_Wait);
-                        double pos = type == EReplaceType.WHEEL ? PosBase.Grinds[_number].SplZ_WhlChange
-                                                                   : PosBase.Grinds[_number].SplZ_Wait;
+                        double pos = type == EReplaceType.WHEEL ? PosBase.Grinds[_number].SplZ_WhlChange 
+                                                                : PosBase.Grinds[_number].SplZ_Wait;
                         _MoveF(_axSpl, pos);
                         _MoveF(_axPZ, PosBase.Grinds[_number].PrbZ_Wait);
                         _MoveF(_axDZ, PosBase.Grinds[_number].DrsZ_Wait);
@@ -5429,9 +5446,8 @@ namespace SW25.Sequence
 
                 case STEP_READY + 2:
                     {
-                        //old _MoveF(_axTbl, PosBase.Grinds[_number].Tbl_Wait);
                         double pos = type == EReplaceType.WHEEL ? PosBase.Grinds[_number].Tbl_Wait
-                                                                                       : PosBase.Grinds[_number].Tbl_DrsChange;
+                                                                : PosBase.Grinds[_number].Tbl_DrsChange;
                         _MoveF(_axTbl, pos);
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Wait);
                         _step++;

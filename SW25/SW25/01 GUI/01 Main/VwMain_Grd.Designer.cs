@@ -37,12 +37,13 @@ namespace SW25.GUI
             this.rdb_Prb = new System.Windows.Forms.RadioButton();
             this.rdb_Lsr = new System.Windows.Forms.RadioButton();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.exButton1 = new SwComponent.ExButton();
             this.btn_Grren = new System.Windows.Forms.Button();
             this.btn_Warm = new System.Windows.Forms.Button();
             this.btn_Safty = new System.Windows.Forms.Button();
             this.btn_Stop = new System.Windows.Forms.Button();
             this.btn_Reset = new System.Windows.Forms.Button();
-            this.exButton1 = new SwComponent.ExButton();
+            this.btn_GEM = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -116,6 +117,7 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.btn_GEM);
             this.panel1.Controls.Add(this.exButton1);
             this.panel1.Controls.Add(this.btn_Grren);
             this.panel1.Controls.Add(this.btn_Warm);
@@ -126,6 +128,26 @@ namespace SW25.GUI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(140, 900);
             this.panel1.TabIndex = 357;
+            // 
+            // exButton1
+            // 
+            this.exButton1.BackColor = System.Drawing.Color.LightGray;
+            this.exButton1.BorderColor = System.Drawing.Color.DarkGray;
+            this.exButton1.BorderWidth = 1;
+            this.exButton1.CornerMode = SwComponent.CornerMode.Round;
+            this.exButton1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exButton1.CornerRadius = 5;
+            this.exButton1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.exButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.exButton1.Location = new System.Drawing.Point(7, 408);
+            this.exButton1.Name = "exButton1";
+            this.exButton1.PressColor = System.Drawing.Color.Lime;
+            this.exButton1.Size = new System.Drawing.Size(127, 73);
+            this.exButton1.TabIndex = 362;
+            this.exButton1.Text = "exButton1";
+            this.exButton1.UseVisualStyleBackColor = false;
             // 
             // btn_Grren
             // 
@@ -225,25 +247,24 @@ namespace SW25.GUI
             this.btn_Reset.UseVisualStyleBackColor = false;
             this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
             // 
-            // exButton1
+            // btn_GEM
             // 
-            this.exButton1.BackColor = System.Drawing.Color.LightGray;
-            this.exButton1.BorderColor = System.Drawing.Color.DarkGray;
-            this.exButton1.BorderWidth = 1;
-            this.exButton1.CornerMode = SwComponent.CornerMode.Round;
-            this.exButton1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exButton1.CornerRadius = 5;
-            this.exButton1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.exButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.exButton1.Location = new System.Drawing.Point(7, 408);
-            this.exButton1.Name = "exButton1";
-            this.exButton1.PressColor = System.Drawing.Color.Lime;
-            this.exButton1.Size = new System.Drawing.Size(127, 73);
-            this.exButton1.TabIndex = 362;
-            this.exButton1.Text = "exButton1";
-            this.exButton1.UseVisualStyleBackColor = false;
+            this.btn_GEM.BackColor = System.Drawing.Color.DarkGray;
+            this.btn_GEM.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_GEM.FlatAppearance.BorderSize = 2;
+            this.btn_GEM.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_GEM.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_GEM.ForeColor = System.Drawing.Color.Black;
+            this.btn_GEM.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_GEM.Location = new System.Drawing.Point(10, 494);
+            this.btn_GEM.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_GEM.Name = "btn_GEM";
+            this.btn_GEM.Padding = new System.Windows.Forms.Padding(0, 5, 0, 5);
+            this.btn_GEM.Size = new System.Drawing.Size(120, 120);
+            this.btn_GEM.TabIndex = 363;
+            this.btn_GEM.Text = "GEM";
+            this.btn_GEM.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_GEM.UseVisualStyleBackColor = false;
             // 
             // VwMain_Grd
             // 
@@ -274,5 +295,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btn_Grren;
         private SwComponent.ExButton exButton1;
+        private System.Windows.Forms.Button btn_GEM;
     }
 }

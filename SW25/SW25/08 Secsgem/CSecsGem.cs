@@ -873,6 +873,7 @@ namespace SW25
             mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Max), GemEnum.eSVID.Bottom_Thickness_Max.ToString(), GEM.sA.ToString(), string.Empty);
             // 2021.07.23 lhs End : SCK+용 SVID 추가
 
+            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
             mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
             mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
 
@@ -1092,12 +1093,12 @@ namespace SW25
             mgem.LinkTestInterval = 0;   //default = 30    sec
             mgem.CommRequest = 2;    //interval time between selected    S1F13w
             mgem.SetIP(string.Format("127.0.0.1"));        //default = 127.0.0.1
-            mgem.SetLogFile(string.Format("{0}{1}\\GEM.log", @"D:\Log_SG2X\", "SECSGEM"));     //default 
+            mgem.SetLogFile(string.Format("{0}{1}\\GEM.log", @"D:\Log\SG2000SP\", "SECSGEM"));     //default 
             mgem.SetFormatFile(string.Format("FORMAT.SML"));       //
             mgem.SetFormatCheck(true);
             mgem.WriteUserLog(string.Format("{0} C# 전용 EZGEM DLL 버전 구동 시작", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss fff")));
 
-            string PATH_DEVICE = Paths.BASE + "Device\\";
+            string PATH_DEVICE = Paths.RECIPE;
 
             if (gemConfig.UseRecipeFolder)
             {
@@ -2179,35 +2180,35 @@ namespace SW25
             string[] sSplitPath = Data.DevCur.Split(sSeparators, StringSplitOptions.RemoveEmptyEntries);
             int iLen = sSplitPath.Length;
 
-            string PATH_DEVICE = Paths.BASE + "Device\\";
+            string PATH_DEVICE = Paths.RECIPE;
 
             if (iLen >= 2)
             {
                 if (gemConfig.UseRecipeFolder)
                 {
-                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name = sSplitPath[iLen - 1].Replace(".dev", "");
+                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name = sSplitPath[iLen - 1].Replace(".rcp", "");
                 }
                 else
                 {
-                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name = sSplitPath[iLen - 2] + "\\" + sSplitPath[iLen - 1].Replace(".dev", "");
+                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name = sSplitPath[iLen - 2] + "\\" + sSplitPath[iLen - 1].Replace(".rcp", "");
                 }
             }
             else
             {
                 string sName = Data.DevCur.Replace(PATH_DEVICE, "");
-                //Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name = sName.Replace(".dev", "");
+                Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name = sName.Replace(".rcp", "");
             }
 
             gemData.m_sPPID = PATH_DEVICE /*+ $"{Data.DevGr}\\{Data.Dev.sName}.dev"*/;
 
             //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Initial_PPID_SVID_SET() Start {0} {1}", Data.DevCur, Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name));
 
-            //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), eSVID.Current_PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
-            //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID), eSVID.PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), eSVID.Current_PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID), eSVID.PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
 
             SendEventReport(GemEnum.eCEID.Recipe_Loaded);
 
-            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Initial_PPID_SVID_SET() End {0} {1}", Data.DevCur, Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name));
+            LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Initial_PPID_SVID_SET() End {0} {1}", Data.DevCur, Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name));
         }
         /// <summary>
         /// EventID 1010 Communicating 상태가 되었을 시
@@ -3805,7 +3806,7 @@ namespace SW25
 
             if (nAck7 == 0x00) // 조건 추가 필요
             {
-                sFile = string.Format("{0}\\{1}.dev", RecipePath, sPPID);
+                sFile = string.Format("{0}{1}.rcp", RecipePath, sPPID);
 
                 mgem.GetFileBinaryItem(lMID, sFile);
             }
@@ -3829,7 +3830,7 @@ namespace SW25
 
             mgem.GetAsciiItem(lMID, ref sPPID);
 
-            sFile = string.Format("{0}\\{1}.dev", RecipePath, sPPID);
+            sFile = string.Format("{0}{1}.rcp", RecipePath, sPPID);
 
             rMID = mgem.CreateReplyMsg(lMID);
 
@@ -3888,7 +3889,7 @@ namespace SW25
                             FileInfo[] file = d.GetFiles();
                             for (int i = 0; i < file.Length; i++)
                             {
-                                string sf = string.Format("{0}\\{1}", sFile, file[i]);
+                                string sf = string.Format("{0}{1}", sFile, file[i]);
                                 File.Delete(sf);
                             }
                             nAck7 = 0x00;
@@ -3912,7 +3913,7 @@ namespace SW25
 
                     for (int i = 0; i < nCnt; i++)
                     {
-                        string sf = string.Format("{0}\\{1}.dev", sFile, listDeleteRecipe[i]);
+                        string sf = string.Format("{0}{1}.rcp", sFile, listDeleteRecipe[i]);
 
                         if (!File.Exists(sf))
                         {
@@ -3926,7 +3927,7 @@ namespace SW25
                     {
                         for (int i = 0; i < nCnt; i++)
                         {
-                            string sf = string.Format("{0}\\{1}.dev", sFile, listDeleteRecipe[i]);
+                            string sf = string.Format("{0}{1}.rcp", sFile, listDeleteRecipe[i]);
                             File.Delete(sf);
                         }
                     }
@@ -3956,11 +3957,11 @@ namespace SW25
             if (gemConfig.UseRecipeFolder)
             {
                 DirectoryInfo d = new DirectoryInfo(strRecipeFolder);
-                FileInfo[] Files = d.GetFiles("*.dev"); //Getting Text files
+                FileInfo[] Files = d.GetFiles("*.rcp"); //Getting Text files
                 foreach (FileInfo file in Files)
                 {
 
-                    string filename = file.Name.Replace(".dev", "");
+                    string filename = file.Name.Replace(".rcp", "");
                     // filename = string.Format("{0}\\{1}", di.Name, filename);
                     mgem.AddAsciiItem(rMsgId, filename, filename.Length);
                 }
@@ -3973,11 +3974,11 @@ namespace SW25
                     string strFullPath = string.Format("{0}\\{1}", strRecipeFolder, di.Name);
 
                     DirectoryInfo d = new DirectoryInfo(strFullPath);
-                    FileInfo[] Files = d.GetFiles("*.dev"); //Getting Text files
+                    FileInfo[] Files = d.GetFiles("*.rcp"); //Getting Text files
                     foreach (FileInfo file in Files)
                     {
 
-                        string filename = file.Name.Replace(".dev", "");
+                        string filename = file.Name.Replace(".rcp", "");
                         filename = string.Format("{0}\\{1}", di.Name, filename);
                         mgem.AddAsciiItem(rMsgId, filename, filename.Length);
                     }
@@ -4040,7 +4041,7 @@ namespace SW25
                 mgem.GetListItemClose(lMID);
             }
 
-            sFile = string.Format("{0}\\{1}.dev", RecipePath, sPPID);
+            sFile = string.Format("{0}{1}.rcp", RecipePath, sPPID);
 
 
             if (File.Exists(sFile))
@@ -4066,7 +4067,7 @@ namespace SW25
 
             mgem.GetAsciiItem(lMID, ref sPPID);
 
-            sFile = string.Format("{0}\\{1}.dev", RecipePath, sPPID);
+            sFile = string.Format("{0}{1}.rcp", RecipePath, sPPID);
 
             int rMID = mgem.CreateReplyMsg(lMID);
 
@@ -6130,11 +6131,11 @@ namespace SW25
         public byte _check_RecipeChangeStatus()
         {
 
-            if (Data.State != EState.MANUAL && Data.State != EState.INITIAL && Data.State != EState.ToSTOP)
-            {
-                LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Current EqStatus : [{1}] Recipe변경을 할수 없는 설비 상태 ", (byte)GemEnum.ACKC7.EqProcStatus_Processing, Data.State));
-                return (byte)GemEnum.ACKC7.EqProcStatus_Processing;
-            }
+            //if (Data.State != EState.MANUAL && Data.State != EState.INITIAL && Data.State != EState.ToSTOP)
+            //{
+            //    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Current EqStatus : [{1}] Recipe변경을 할수 없는 설비 상태 ", (byte)GemEnum.ACKC7.EqProcStatus_Processing, Data.State));
+            //    return (byte)GemEnum.ACKC7.EqProcStatus_Processing;
+            //}
             //else if (LotManager.IsExistOpenLot() == true)
             //{
             //    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Lot이 Open되어 있는 상태", (byte)GemEnum.ACKC7.LotOpened));
@@ -6145,7 +6146,7 @@ namespace SW25
             //    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] 메인화면이외 화면", (byte)GemEnum.ACKC7.Eq_in_Operation));
             //    return (byte)GemEnum.ACKC7.Eq_in_Operation;
             //}
-            else
+            //else
                 return (byte)GemEnum.ACKC7.Accepted;
 
 

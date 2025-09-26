@@ -157,6 +157,14 @@ namespace SW25
             }
 
             Mst.Load();
+
+            for (int i = 0; i < Data.Strip_Max_Cnt; i++)
+            { 
+                for (int u = 0; u < 3; u++)
+                {
+                    Data.Gem_Strip_Data[i, u] = new SECSGEM_STRIP_DATA();
+                }
+            }
         }
 
         public static void RecipeApply(string group, string recipe)

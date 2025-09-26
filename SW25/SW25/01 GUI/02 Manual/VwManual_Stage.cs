@@ -14,8 +14,11 @@ namespace SW25.GUI
     public partial class VwManual_Stage : UserControl, IViewControl
     {
         private int _nStage = 0;
+        private ESequence _nStageSeq;                // Seqence module
+
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
 
+        private Label[] _lblMotName = new Label[6];         // 축이름
         private Label[] _lblMotStat = new Label[6];
         private Label[] _lblMotPos = new Label[6];
         private Label[] _lblMotVel = new Label[6];
@@ -38,10 +41,13 @@ namespace SW25.GUI
             InitializeComponent();
 
             _nStage = nIdx;
-            _data = Data.Grind[0];
+            _nStageSeq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
+
+            _data = Data.Grind[_nStage];
 
             for (int i = 0; i < 6; i++)
             {
+                _lblMotName[i] = pnl_Motion.Controls[$"lbl_AxisName{i}"] as Label;
                 _lblMotStat[i] = pnl_Motion.Controls[$"lbl_Status{i}"] as Label;
                 _lblMotPos[i] = pnl_Motion.Controls[$"lbl_Pos{i}"] as Label;
                 _lblMotVel[i] = pnl_Motion.Controls[$"lbl_Vel{i}"] as Label;
@@ -65,11 +71,24 @@ namespace SW25.GUI
             btn_MeaDrs.Tag = EManual.GRD_MEASURE_DRESSER;
             btn_Drs.Tag = EManual.GRD_DRESSING;
 
-            ckb_TcDown.Tag = EIoUnitID.TCLEANER1_DOWN;
-            ckb_TcAKnife.Tag = EIoUnitID.TCLEANER1_AKNIFE;
-            ckb_TcWKnife.Tag = EIoUnitID.TCLEANER1_WKNIFE;
-            ckb_TcSponge.Tag = EIoUnitID.TCLEANER1_SPONGE;
-            ckb_PrbBlow.Tag = EIoUnitID.PROBE1_BLOWER;
+
+            // Stage 별로 분류
+            if (_nStage == Globals.STAGE_1)
+            {
+                ckb_TcDown.Tag = EIoUnitID.TCLEANER1_DOWN;
+                ckb_TcAKnife.Tag = EIoUnitID.TCLEANER1_AKNIFE;
+                ckb_TcWKnife.Tag = EIoUnitID.TCLEANER1_WKNIFE;
+                ckb_TcSponge.Tag = EIoUnitID.TCLEANER1_SPONGE;
+                ckb_PrbBlow.Tag = EIoUnitID.PROBE1_BLOWER;
+            }
+            else
+            {
+                ckb_TcDown.Tag = EIoUnitID.TCLEANER2_DOWN;
+                ckb_TcAKnife.Tag = EIoUnitID.TCLEANER2_AKNIFE;
+                ckb_TcWKnife.Tag = EIoUnitID.TCLEANER2_WKNIFE;
+                ckb_TcSponge.Tag = EIoUnitID.TCLEANER2_SPONGE;
+                ckb_PrbBlow.Tag = EIoUnitID.PROBE2_BLOWER;
+            }
         }
 
         public void Open()
@@ -130,27 +149,38 @@ namespace SW25.GUI
                 lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
                 lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
                 lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
-
-                // lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_WHEEL_DETECT)];
+                lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_WHEEL_DETECT)];
 
                 lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_WATER_COVER_OPEN)];
-
-                // lbl_CoverR.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_GRIND_COVER_RIGHT_CLOSE)];
 
                 lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
                 lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
                 lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
-
-                _UpdateIoCheckBox(ckb_TcDown);
-                _UpdateIoCheckBox(ckb_TcAKnife);
-                _UpdateIoCheckBox(ckb_TcWKnife);
-                _UpdateIoCheckBox(ckb_TcSponge);
-                _UpdateIoCheckBox(ckb_PrbBlow);
             }
             else
             {
+                // Stage 2
+                lbl_Pump1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP1_RUN)];
+                lbl_Pump2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_MAIN_PUMP2_RUN)];
+                lbl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE2_WHEEL_CLEAN_WATER)];
+                lbl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_GRINDING_WATER_FLOW)];
+                lbl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_SPINDLE_WATER_FLOW)];
+                lbl_SplCool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_SPINDLE_PCW_FLOW)];
+                lbl_PadDetect.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_WHEEL_DETECT)];
 
+                lbl_CoverL.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_WATER_COVER_OPEN)];
+
+                lbl_TCleanerUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_TOP_CLEANER_UP)];
+                lbl_TCleanerDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_TOP_CLEANER_DOWN)];
+                lbl_TCleanerWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE2_TOP_CLEANER_FLOW)];
             }
+
+
+            _UpdateIoCheckBox(ckb_TcDown);
+            _UpdateIoCheckBox(ckb_TcAKnife);
+            _UpdateIoCheckBox(ckb_TcWKnife);
+            _UpdateIoCheckBox(ckb_TcSponge);
+            _UpdateIoCheckBox(ckb_PrbBlow);
         }
 
         private void _TickMotion()
@@ -158,31 +188,25 @@ namespace SW25.GUI
             int nIdx = 0;
             SwTools.Motion.IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            // 각 축의 정보를 표시한다.
+            foreach (EAx axis in SeqManager.Axes[_nStageSeq])
             {
-                //int num = (int)axis;
-                //_lblMotStat[num].Text = Motion.Manager.GetAxis(num).GetBusy() ? "Running" : "Idle";
-                //_lblMotStat[num].BackColor = Globals.COLOR_GL[Motion.Manager.GetAxis(num).GetBusy()];
-                //_lblMotPos[num].Text = Motion.Manager.GetAxis(num).GetEnc().ToString();
-                //_lblMotVel[num].Text = Motion.Manager.GetAxis(num).GetVel().ToString();
-
-                // int num = (int)axis;
-
                 pAxis = Motion.Manager.GetAxis((int)axis);
+
                 _lblMotStat[nIdx].Text = pAxis.GetBusy() ? "Running" : "Idle";
                 _lblMotStat[nIdx].BackColor = Globals.COLOR_GL[pAxis.GetBusy()];
                 _lblMotPos[nIdx].Text = pAxis.GetEnc().ToString();
                 _lblMotVel[nIdx].Text = pAxis.GetVel().ToString();
 
                 nIdx++;
-
             }
 
-            lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
-            lbl_SplCur.Text = Spindle.Manager.GetSpl(0).GetCurrent().ToString();
-            lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
-            lbl_SplCurPeak.Text = Data.Grind[0].SplCurrPeak.ToString();
-            lbl_SplLoadPeak.Text = Data.Grind[0].SplLoadPeak.ToString();
+            // Spindle 정보
+            lbl_SplVel.Text = Spindle.Manager.GetSpl(_nStage).GetVel().ToString();
+            lbl_SplCur.Text = Spindle.Manager.GetSpl(_nStage).GetCurrent().ToString();
+            lbl_SplLoad.Text = Spindle.Manager.GetSpl(_nStage).GetLoad().ToString();
+            lbl_SplCurPeak.Text = _data.SplCurrPeak.ToString();
+            lbl_SplLoadPeak.Text = _data.SplLoadPeak.ToString();
         }
 
         private void _TickDrs()
@@ -202,6 +226,7 @@ namespace SW25.GUI
             }
         }
 
+        // Wheel 정보 갱신
         private void _TickWhl()
         {
             if (_data.Pad == null || _data.Pad.Name == "") return;
@@ -230,15 +255,21 @@ namespace SW25.GUI
                 txt_WhlList.AppendText($"Max:{max:F3}mm  Min:{min:F3}mm  TTV:{(max - min):F3}mm\r\n");
             }
             else if (_whlList.Count == 0)
-            { txt_WhlList.Clear(); }
+            { 
+                txt_WhlList.Clear(); 
+            }
         }
 
+        // IO Unit의 상태를 갱신한다.
         private void _UpdateIoCheckBox(CheckBox ckb)
         {
             EIoUnitID id = (EIoUnitID)ckb.Tag;
+
             bool newState = IoUnitManager.Get(id).Signal;
             if (ckb.Checked != newState)
+            {
                 ckb.Checked = newState;
+            }
         }
 
         private async void btn_Manual_Click(object sender, EventArgs e)
@@ -249,11 +280,18 @@ namespace SW25.GUI
             if (manual == EManual.GRD_DRESSING)
             {
                 int ret = await MessageManager.ShowDialogDrsAsync();
-                if (ret == 0) { return; }
-                else { Data.Grind[0].IsInitDrs = ret == 1; }
+                if (ret == 0) 
+                { 
+                    return; 
+                }
+                else 
+                { 
+                    _data.IsInitDrs = ret == 1; 
+                }
             }
 
-            SeqManager.Manual(ESequence.STAGE1, manual);
+            // Manual 동작 지정
+            SeqManager.Manual(_nStageSeq, manual);
         }
 
         private async void ckb_Click(object sender, EventArgs e)

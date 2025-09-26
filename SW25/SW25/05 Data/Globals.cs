@@ -21,7 +21,7 @@ namespace SW25
 
         // Stage 상수값 정의
         public static readonly int STAGE_1 = 0;         // Stage 1
-        public static readonly int STAGE_2 = 0;         // Stage 2
+        public static readonly int STAGE_2 = 1;         // Stage 2
 
 
         /// <summary>

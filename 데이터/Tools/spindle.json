@@ -1,10 +1,24 @@
 {
   "0": {
     "Init": {
-      "SwID": 0,
-      "HwID": 0,
-      "SlaveID": 5,
-      "Name": "GRIND1",
+      "SwID": 27,
+      "HwID": 28,
+      "SlaveID": 15,
+      "Name": "STAGE1",
+      "Use": true
+    },
+    "Runtime": {
+      "MaxVel": 20.0,
+      "MinVel": 0.0
+    }
+  },
+
+  "1": {
+    "Init": {
+      "SwID": 34,
+      "HwID": 35,
+      "SlaveID": 21,
+      "Name": "STAGE2",
       "Use": true
     },
     "Runtime": {

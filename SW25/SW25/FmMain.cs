@@ -384,7 +384,7 @@ namespace SW25
 
             Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
 
-
+            // SG2000SP는 항상 SECS/GEM을 사용한다.
             //if (CLicense.isSGEM)
             {
                 safe(() => CSecsGem.Instance.IsLoop = false)();           // Loop 중지
@@ -400,7 +400,9 @@ namespace SW25
             safe(() => Motion.Manager.Close())();
             safe(() => Io.Manager.Close())();
             safe(() => Spindle.Manager.Close())();
+
             safe(() => Laser.Manager.GetLaser(0).Close())();
+            safe(() => Laser.Manager.GetLaser(1).Close())();
 
             safe(() => { _timer?.Stop(); _timer?.Dispose(); })();
 

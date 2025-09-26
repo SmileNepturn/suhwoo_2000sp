@@ -38,6 +38,8 @@ namespace SW25.GUI
             this.rdb_Pad = new SwComponent.ExRadioButton();
             this.rdb_SystemPos = new SwComponent.ExRadioButton();
             this.rdb_BasePos = new SwComponent.ExRadioButton();
+            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            this.backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -205,5 +207,7 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Name;
         private SwComponent.ExRadioButton rdb_SystemPos;
         private SwComponent.ExRadioButton rdb_BasePos;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private System.ComponentModel.BackgroundWorker backgroundWorker2;
     }
 }

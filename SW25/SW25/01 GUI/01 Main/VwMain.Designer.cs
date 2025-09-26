@@ -38,6 +38,7 @@ namespace SW25.GUI
             this.rdb_Report = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
             this.rdb_System = new System.Windows.Forms.RadioButton();
+            this.rdb_Vision = new System.Windows.Forms.RadioButton();
             this.rdb_Exit = new SwComponent.ExRadioButton();
             this.pnl_View = new System.Windows.Forms.Panel();
             this.flowLayoutPanel1.SuspendLayout();
@@ -52,6 +53,7 @@ namespace SW25.GUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Report);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Option);
             this.flowLayoutPanel1.Controls.Add(this.rdb_System);
+            this.flowLayoutPanel1.Controls.Add(this.rdb_Vision);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Exit);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(10, 10);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -209,8 +211,33 @@ namespace SW25.GUI
             this.rdb_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Exit.ForeColor = System.Drawing.Color.Black;
             this.rdb_Exit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            //
+            // rdb_Vision
+            //
+            this.rdb_Vision.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Vision.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Vision.FlatAppearance.BorderSize = 0;
+            this.rdb_Vision.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Vision.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Vision.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Vision.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Vision.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Vision.Location = new System.Drawing.Point(0, 430);
+            this.rdb_Vision.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_Vision.Name = "rdb_Vision";
+            this.rdb_Vision.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Vision.Size = new System.Drawing.Size(150, 60);
+            this.rdb_Vision.TabIndex = 187;
+            this.rdb_Vision.Tag = "2";
+            this.rdb_Vision.Text = "VISION";
+            this.rdb_Vision.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Vision.UseVisualStyleBackColor = false;
+            this.rdb_Vision.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            //
+            // rdb_Exit
+            //
             this.rdb_Exit.Location = new System.Drawing.Point(0, 850);
-            this.rdb_Exit.Margin = new System.Windows.Forms.Padding(0, 430, 0, 0);
+            this.rdb_Exit.Margin = new System.Windows.Forms.Padding(0, 360, 0, 0);
             this.rdb_Exit.Name = "rdb_Exit";
             this.rdb_Exit.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.rdb_Exit.Size = new System.Drawing.Size(145, 60);
@@ -252,6 +279,7 @@ namespace SW25.GUI
         private System.Windows.Forms.RadioButton rdb_Report;
         private System.Windows.Forms.RadioButton rdb_Option;
         private System.Windows.Forms.RadioButton rdb_System;
+        private System.Windows.Forms.RadioButton rdb_Vision;
         private SwComponent.ExRadioButton rdb_Exit;
     }
 }

@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "auto-commit": {
+      "enabled": false
+    }
+  }
+}

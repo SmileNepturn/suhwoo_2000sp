@@ -390,6 +390,8 @@
     <Compile Include="01 GUI\07 Vision\VwVision_Lighting.Designer.cs">
       <DependentUpon>VwVision_Lighting.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\07 Vision\LightingSettingsForm.cs" />
+    <Compile Include="01 GUI\07 Vision\SimpleLightingController.cs" />
     <Compile Include="01 GUI\07 Vision\VwVision_DieMap.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -970,6 +972,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\06 System\VwSystem.resx">
       <DependentUpon>VwSystem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision.resx">
+      <DependentUpon>VwVision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Lighting.resx">
+      <DependentUpon>VwVision_Lighting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Position.resx">
+      <DependentUpon>VwVision_Position.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">
       <DependentUpon>VwMsgDrs.cs</DependentUpon>

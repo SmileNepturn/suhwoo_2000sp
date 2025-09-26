@@ -101,6 +101,10 @@
     <Compile Include="Laser\Keyence\KeyenceLaser.cs" />
     <Compile Include="Laser\Keyence\KeyenceLaserManager.cs" />
     <Compile Include="Laser\Keyence\NativeMethods.cs" />
+    <Compile Include="Lighting\ILighting.cs" />
+    <Compile Include="Lighting\LightingBase.cs" />
+    <Compile Include="Lighting\LightingController.cs" />
+    <Compile Include="Lighting\LightingSetting.cs" />
     <Compile Include="Motion\AxisBase.cs" />
     <Compile Include="Motion\Virtual\VrAxis.cs" />
     <Compile Include="Motion\Virtual\VrAxisManager.cs" />

@@ -90,17 +90,16 @@ namespace SW25.PosUI
             this.panel3.Controls.Add(this.label38);
             this.panel3.Location = new System.Drawing.Point(0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(200, 880);
+            this.panel3.Size = new System.Drawing.Size(239, 440);
             this.panel3.TabIndex = 357;
             // 
             // pnl_In
             // 
             this.pnl_In.AutoScroll = true;
             this.pnl_In.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.pnl_In.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnl_In.Location = new System.Drawing.Point(0, 30);
             this.pnl_In.Name = "pnl_In";
-            this.pnl_In.Size = new System.Drawing.Size(200, 850);
+            this.pnl_In.Size = new System.Drawing.Size(239, 410);
             this.pnl_In.TabIndex = 312;
             // 
             // label38
@@ -113,7 +112,7 @@ namespace SW25.PosUI
             this.label38.Location = new System.Drawing.Point(0, 0);
             this.label38.Name = "label38";
             this.label38.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label38.Size = new System.Drawing.Size(200, 30);
+            this.label38.Size = new System.Drawing.Size(239, 30);
             this.label38.TabIndex = 311;
             this.label38.Text = "INPUT";
             this.label38.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -123,9 +122,9 @@ namespace SW25.PosUI
             this.pnl_Base.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_Base.Controls.Add(this.pnl_Pos);
             this.pnl_Base.Controls.Add(this.label39);
-            this.pnl_Base.Location = new System.Drawing.Point(815, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(656, 0);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(705, 880);
+            this.pnl_Base.Size = new System.Drawing.Size(754, 880);
             this.pnl_Base.TabIndex = 362;
             // 
             // pnl_Pos
@@ -134,7 +133,7 @@ namespace SW25.PosUI
             this.pnl_Pos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnl_Pos.Location = new System.Drawing.Point(0, 30);
             this.pnl_Pos.Name = "pnl_Pos";
-            this.pnl_Pos.Size = new System.Drawing.Size(705, 850);
+            this.pnl_Pos.Size = new System.Drawing.Size(754, 850);
             this.pnl_Pos.TabIndex = 360;
             // 
             // label39
@@ -147,7 +146,7 @@ namespace SW25.PosUI
             this.label39.Location = new System.Drawing.Point(0, 0);
             this.label39.Name = "label39";
             this.label39.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label39.Size = new System.Drawing.Size(705, 30);
+            this.label39.Size = new System.Drawing.Size(754, 30);
             this.label39.TabIndex = 311;
             this.label39.Text = "POSITION";
             this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -193,7 +192,7 @@ namespace SW25.PosUI
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.lbl_AxisName0);
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(420, 0);
+            this.panel2.Location = new System.Drawing.Point(256, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(384, 880);
             this.panel2.TabIndex = 361;
@@ -807,9 +806,9 @@ namespace SW25.PosUI
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.pnl_Out);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(210, 0);
+            this.panel1.Location = new System.Drawing.Point(0, 446);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(200, 880);
+            this.panel1.Size = new System.Drawing.Size(239, 434);
             this.panel1.TabIndex = 360;
             // 
             // pnl_Out
@@ -819,7 +818,7 @@ namespace SW25.PosUI
             this.pnl_Out.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnl_Out.Location = new System.Drawing.Point(0, 30);
             this.pnl_Out.Name = "pnl_Out";
-            this.pnl_Out.Size = new System.Drawing.Size(200, 850);
+            this.pnl_Out.Size = new System.Drawing.Size(239, 404);
             this.pnl_Out.TabIndex = 313;
             // 
             // label1
@@ -832,7 +831,7 @@ namespace SW25.PosUI
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label1.Size = new System.Drawing.Size(200, 30);
+            this.label1.Size = new System.Drawing.Size(239, 30);
             this.label1.TabIndex = 311;
             this.label1.Text = "OUTPUT";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -849,7 +848,8 @@ namespace SW25.PosUI
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "VwPosList";
-            this.Size = new System.Drawing.Size(1520, 880);
+            this.Size = new System.Drawing.Size(1410, 880);
+            this.Load += new System.EventHandler(this.VwPosList_Load);
             this.panel3.ResumeLayout(false);
             this.pnl_Base.ResumeLayout(false);
             this.panel2.ResumeLayout(false);

@@ -63,9 +63,9 @@ namespace SW25.GUI.RecipeUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_View.Location = new System.Drawing.Point(10, 10);
+            this.pnl_View.Location = new System.Drawing.Point(0, -2);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1200, 830);
+            this.pnl_View.Size = new System.Drawing.Size(1220, 842);
             this.pnl_View.TabIndex = 192;
             // 
             // rdb_Gen

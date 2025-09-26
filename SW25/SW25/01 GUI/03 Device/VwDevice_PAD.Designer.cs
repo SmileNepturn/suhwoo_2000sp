@@ -51,9 +51,9 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.pnl_View);
             this.pnl_Base.Controls.Add(this.pnl_Menu);
             this.pnl_Base.Controls.Add(this.lbl_Name);
-            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(1880, 920);
+            this.pnl_Base.Size = new System.Drawing.Size(1700, 920);
             this.pnl_Base.TabIndex = 0;
             // 
             // flowLayoutPanel1

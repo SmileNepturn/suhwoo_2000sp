@@ -348,5 +348,10 @@ namespace SW25.PosUI
         {
             Motion.GetAxis(_axis).Stop();
         }
+
+        private void VwPosList_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

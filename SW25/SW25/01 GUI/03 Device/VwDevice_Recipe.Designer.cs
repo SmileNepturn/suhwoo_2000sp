@@ -51,7 +51,7 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.pnl_View);
             this.pnl_Base.Controls.Add(this.pnl_Menu);
             this.pnl_Base.Controls.Add(this.lbl_Name);
-            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.TabIndex = 0;
@@ -156,7 +156,7 @@ namespace SW25.GUI
             this.Controls.Add(this.pnl_Base);
             this.DoubleBuffered = true;
             this.Name = "VwDevice_Recipe";
-            this.Size = new System.Drawing.Size(1900, 940);
+            this.Size = new System.Drawing.Size(1700, 920);
             this.pnl_Base.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
             this.pnl_Menu.ResumeLayout(false);

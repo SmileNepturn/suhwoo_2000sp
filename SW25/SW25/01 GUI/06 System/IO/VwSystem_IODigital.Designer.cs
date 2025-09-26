@@ -61,10 +61,8 @@ namespace SW25.GUI
             this.exLabel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
             this.exLabel1.BorderWidth = 1;
             this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel1.CornerRadius = 7;
+            this.exLabel1.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.exLabel1.CornerRadius = 10;
             this.exLabel1.DrawFill = true;
             this.exLabel1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.exLabel1.ForeColor = System.Drawing.Color.Black;
@@ -81,10 +79,8 @@ namespace SW25.GUI
             this.exLabel2.BorderColor = System.Drawing.Color.Red;
             this.exLabel2.BorderWidth = 1;
             this.exLabel2.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel2.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel2.CornerRadius = 7;
+            this.exLabel2.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.exLabel2.CornerRadius = 10;
             this.exLabel2.DrawFill = true;
             this.exLabel2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.exLabel2.ForeColor = System.Drawing.Color.Black;

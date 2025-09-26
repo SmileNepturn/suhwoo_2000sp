@@ -63,7 +63,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label17);
             this.panel1.Controls.Add(this.txt_WhlCnt);
             this.panel1.Controls.Add(this.label18);
-            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Location = new System.Drawing.Point(10, 10);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(750, 80);
@@ -114,6 +114,7 @@ namespace SW25.GUI
             // 
             this.txt_WhlCnt.ExMax = 20D;
             this.txt_WhlCnt.ExMin = 0D;
+            this.txt_WhlCnt.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_WhlCnt.ExType = SwComponent.ExTextBoxType.INT;
             this.txt_WhlCnt.ExWaterMark = "0";
             this.txt_WhlCnt.Font = new System.Drawing.Font("Arial", 21F);
@@ -150,7 +151,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.label3);
             this.panel2.Controls.Add(this.txt_WhlVel);
             this.panel2.Controls.Add(this.label4);
-            this.panel2.Location = new System.Drawing.Point(0, 90);
+            this.panel2.Location = new System.Drawing.Point(10, 100);
             this.panel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(750, 80);
@@ -202,6 +203,7 @@ namespace SW25.GUI
             // 
             this.txt_WhlVel.ExMax = 500D;
             this.txt_WhlVel.ExMin = 0D;
+            this.txt_WhlVel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_WhlVel.ExType = SwComponent.ExTextBoxType.INT;
             this.txt_WhlVel.ExWaterMark = "0";
             this.txt_WhlVel.Font = new System.Drawing.Font("Arial", 21F);
@@ -238,7 +240,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.label7);
             this.panel3.Controls.Add(this.txt_WhlDelay);
             this.panel3.Controls.Add(this.label8);
-            this.panel3.Location = new System.Drawing.Point(0, 180);
+            this.panel3.Location = new System.Drawing.Point(10, 190);
             this.panel3.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(750, 80);
@@ -290,6 +292,7 @@ namespace SW25.GUI
             // 
             this.txt_WhlDelay.ExMax = 10000D;
             this.txt_WhlDelay.ExMin = 0D;
+            this.txt_WhlDelay.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_WhlDelay.ExType = SwComponent.ExTextBoxType.INT;
             this.txt_WhlDelay.ExWaterMark = "0";
             this.txt_WhlDelay.Font = new System.Drawing.Font("Arial", 21F);
@@ -317,15 +320,15 @@ namespace SW25.GUI
             this.label8.Text = "Wheel Measure Delay Time";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_OptMea_Gen
+            // VwOption_Measure
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.LightGray;
+            this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_OptMea_Gen";
+            this.Name = "VwOption_Measure";
             this.Size = new System.Drawing.Size(1520, 880);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

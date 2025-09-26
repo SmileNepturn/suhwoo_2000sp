@@ -52,13 +52,6 @@ namespace SW25.GUI
             this.label1 = new System.Windows.Forms.Label();
             this.txt_TcSpongeCnt = new SwComponent.ExTextBox();
             this.label12 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.txt_WhlCleanTime = new SwComponent.ExTextBox();
-            this.label17 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label18 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
@@ -73,11 +66,18 @@ namespace SW25.GUI
             this.label25 = new System.Windows.Forms.Label();
             this.txt_ScWknifeCnt = new SwComponent.ExTextBox();
             this.label30 = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label16 = new System.Windows.Forms.Label();
+            this.txt_WhlCleanTime = new SwComponent.ExTextBox();
+            this.label17 = new System.Windows.Forms.Label();
             this.pnl_Base.SuspendLayout();
             this.pnl_AutoLevel.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
@@ -85,9 +85,10 @@ namespace SW25.GUI
             this.pnl_Base.BackColor = System.Drawing.Color.Transparent;
             this.pnl_Base.Controls.Add(this.pnl_AutoLevel);
             this.pnl_Base.Controls.Add(this.panel2);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Margin = new System.Windows.Forms.Padding(3, 3, 0, 3);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(830, 900);
+            this.pnl_Base.Size = new System.Drawing.Size(830, 910);
             this.pnl_Base.TabIndex = 0;
             // 
             // pnl_AutoLevel
@@ -156,6 +157,7 @@ namespace SW25.GUI
             this.txt_TcAknifeVel.ExWaterMark = "0";
             this.txt_TcAknifeVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcAknifeVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcAknifeVel.IsPadEditing = false;
             this.txt_TcAknifeVel.IsWaterMarkSuppressed = false;
             this.txt_TcAknifeVel.Location = new System.Drawing.Point(593, 280);
             this.txt_TcAknifeVel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -202,6 +204,7 @@ namespace SW25.GUI
             this.txt_TcAknifeCnt.ExWaterMark = "0";
             this.txt_TcAknifeCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcAknifeCnt.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcAknifeCnt.IsPadEditing = false;
             this.txt_TcAknifeCnt.IsWaterMarkSuppressed = false;
             this.txt_TcAknifeCnt.Location = new System.Drawing.Point(593, 232);
             this.txt_TcAknifeCnt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -248,6 +251,7 @@ namespace SW25.GUI
             this.txt_TcWknifeVel.ExWaterMark = "0";
             this.txt_TcWknifeVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcWknifeVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcWknifeVel.IsPadEditing = false;
             this.txt_TcWknifeVel.IsWaterMarkSuppressed = false;
             this.txt_TcWknifeVel.Location = new System.Drawing.Point(593, 184);
             this.txt_TcWknifeVel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -294,6 +298,7 @@ namespace SW25.GUI
             this.txt_TcWknifeCnt.ExWaterMark = "0";
             this.txt_TcWknifeCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcWknifeCnt.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcWknifeCnt.IsPadEditing = false;
             this.txt_TcWknifeCnt.IsWaterMarkSuppressed = false;
             this.txt_TcWknifeCnt.Location = new System.Drawing.Point(593, 136);
             this.txt_TcWknifeCnt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -340,6 +345,7 @@ namespace SW25.GUI
             this.txt_TcSpongeVel.ExWaterMark = "0";
             this.txt_TcSpongeVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcSpongeVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcSpongeVel.IsPadEditing = false;
             this.txt_TcSpongeVel.IsWaterMarkSuppressed = false;
             this.txt_TcSpongeVel.Location = new System.Drawing.Point(593, 88);
             this.txt_TcSpongeVel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -386,6 +392,7 @@ namespace SW25.GUI
             this.txt_TcSpongeCnt.ExWaterMark = "0";
             this.txt_TcSpongeCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_TcSpongeCnt.ForeColor = System.Drawing.Color.Black;
+            this.txt_TcSpongeCnt.IsPadEditing = false;
             this.txt_TcSpongeCnt.IsWaterMarkSuppressed = false;
             this.txt_TcSpongeCnt.Location = new System.Drawing.Point(593, 40);
             this.txt_TcSpongeCnt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -408,104 +415,6 @@ namespace SW25.GUI
             this.label12.TabIndex = 310;
             this.label12.Text = "Table Cleaning";
             this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel1.Controls.Add(this.panel1);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
-            this.flowLayoutPanel1.TabIndex = 1;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.label14);
-            this.panel1.Controls.Add(this.label15);
-            this.panel1.Controls.Add(this.label16);
-            this.panel1.Controls.Add(this.txt_WhlCleanTime);
-            this.panel1.Controls.Add(this.label17);
-            this.panel1.Location = new System.Drawing.Point(10, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(820, 120);
-            this.panel1.TabIndex = 315;
-            // 
-            // label14
-            // 
-            this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label14.ForeColor = System.Drawing.Color.Red;
-            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label14.Location = new System.Drawing.Point(600, 50);
-            this.label14.Name = "label14";
-            this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label14.Size = new System.Drawing.Size(150, 20);
-            this.label14.TabIndex = 315;
-            this.label14.Text = "max:60";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-            // 
-            // label15
-            // 
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label15.ForeColor = System.Drawing.Color.DimGray;
-            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label15.Location = new System.Drawing.Point(750, 80);
-            this.label15.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(50, 30);
-            this.label15.TabIndex = 313;
-            this.label15.Text = "sec";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label16
-            // 
-            this.label16.BackColor = System.Drawing.Color.Transparent;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label16.ForeColor = System.Drawing.Color.DimGray;
-            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label16.Location = new System.Drawing.Point(10, 40);
-            this.label16.Name = "label16";
-            this.label16.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label16.Size = new System.Drawing.Size(570, 70);
-            this.label16.TabIndex = 312;
-            this.label16.Text = "Time setting for the wheel cleaning operation using the wheel cleaner after dress" +
-    "ing is completed.";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // txt_WhlCleanTime
-            // 
-            this.txt_WhlCleanTime.ExMax = 60D;
-            this.txt_WhlCleanTime.ExMin = 0D;
-            this.txt_WhlCleanTime.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_WhlCleanTime.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_WhlCleanTime.ExWaterMark = "0";
-            this.txt_WhlCleanTime.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_WhlCleanTime.ForeColor = System.Drawing.Color.Black;
-            this.txt_WhlCleanTime.IsWaterMarkSuppressed = false;
-            this.txt_WhlCleanTime.Location = new System.Drawing.Point(600, 70);
-            this.txt_WhlCleanTime.Name = "txt_WhlCleanTime";
-            this.txt_WhlCleanTime.Size = new System.Drawing.Size(150, 40);
-            this.txt_WhlCleanTime.TabIndex = 311;
-            this.txt_WhlCleanTime.Text = "0";
-            this.txt_WhlCleanTime.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // label17
-            // 
-            this.label17.BackColor = System.Drawing.Color.Transparent;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label17.ForeColor = System.Drawing.Color.Black;
-            this.label17.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label17.Location = new System.Drawing.Point(10, 10);
-            this.label17.Name = "label17";
-            this.label17.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label17.Size = new System.Drawing.Size(450, 30);
-            this.label17.TabIndex = 310;
-            this.label17.Text = "Wheel Cleaning Time";
-            this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panel2
             // 
@@ -567,6 +476,7 @@ namespace SW25.GUI
             this.txt_ScAknifeVel.ExWaterMark = "0";
             this.txt_ScAknifeVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_ScAknifeVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_ScAknifeVel.IsPadEditing = false;
             this.txt_ScAknifeVel.IsWaterMarkSuppressed = false;
             this.txt_ScAknifeVel.Location = new System.Drawing.Point(593, 184);
             this.txt_ScAknifeVel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -613,6 +523,7 @@ namespace SW25.GUI
             this.txt_ScAknifeCnt.ExWaterMark = "0";
             this.txt_ScAknifeCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_ScAknifeCnt.ForeColor = System.Drawing.Color.Black;
+            this.txt_ScAknifeCnt.IsPadEditing = false;
             this.txt_ScAknifeCnt.IsWaterMarkSuppressed = false;
             this.txt_ScAknifeCnt.Location = new System.Drawing.Point(593, 136);
             this.txt_ScAknifeCnt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -659,6 +570,7 @@ namespace SW25.GUI
             this.txt_ScWknifeVel.ExWaterMark = "0";
             this.txt_ScWknifeVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_ScWknifeVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_ScWknifeVel.IsPadEditing = false;
             this.txt_ScWknifeVel.IsWaterMarkSuppressed = false;
             this.txt_ScWknifeVel.Location = new System.Drawing.Point(593, 88);
             this.txt_ScWknifeVel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -705,6 +617,7 @@ namespace SW25.GUI
             this.txt_ScWknifeCnt.ExWaterMark = "0";
             this.txt_ScWknifeCnt.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F);
             this.txt_ScWknifeCnt.ForeColor = System.Drawing.Color.Black;
+            this.txt_ScWknifeCnt.IsPadEditing = false;
             this.txt_ScWknifeCnt.IsWaterMarkSuppressed = false;
             this.txt_ScWknifeCnt.Location = new System.Drawing.Point(593, 40);
             this.txt_ScWknifeCnt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -728,23 +641,123 @@ namespace SW25.GUI
             this.label30.Text = "Strip Cleaning";
             this.label30.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_OptGrd
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
+            this.flowLayoutPanel1.Controls.Add(this.panel1);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(840, 10);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0, 3, 3, 3);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(730, 920);
+            this.flowLayoutPanel1.TabIndex = 1;
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.label14);
+            this.panel1.Controls.Add(this.label15);
+            this.panel1.Controls.Add(this.label16);
+            this.panel1.Controls.Add(this.txt_WhlCleanTime);
+            this.panel1.Controls.Add(this.label17);
+            this.panel1.Location = new System.Drawing.Point(10, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(707, 129);
+            this.panel1.TabIndex = 315;
+            // 
+            // label14
+            // 
+            this.label14.BackColor = System.Drawing.Color.Transparent;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label14.ForeColor = System.Drawing.Color.Red;
+            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label14.Location = new System.Drawing.Point(492, 55);
+            this.label14.Name = "label14";
+            this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label14.Size = new System.Drawing.Size(150, 20);
+            this.label14.TabIndex = 315;
+            this.label14.Text = "max:60";
+            this.label14.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            // 
+            // label15
+            // 
+            this.label15.BackColor = System.Drawing.Color.Transparent;
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label15.ForeColor = System.Drawing.Color.DimGray;
+            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label15.Location = new System.Drawing.Point(642, 85);
+            this.label15.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(50, 30);
+            this.label15.TabIndex = 313;
+            this.label15.Text = "sec";
+            this.label15.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label16
+            // 
+            this.label16.BackColor = System.Drawing.Color.Transparent;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label16.ForeColor = System.Drawing.Color.DimGray;
+            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label16.Location = new System.Drawing.Point(10, 40);
+            this.label16.Name = "label16";
+            this.label16.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label16.Size = new System.Drawing.Size(498, 70);
+            this.label16.TabIndex = 312;
+            this.label16.Text = "Time setting for the wheel cleaning operation using the wheel cleaner after dress" +
+    "ing is completed.";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_WhlCleanTime
+            // 
+            this.txt_WhlCleanTime.ExMax = 60D;
+            this.txt_WhlCleanTime.ExMin = 0D;
+            this.txt_WhlCleanTime.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_WhlCleanTime.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_WhlCleanTime.ExWaterMark = "0";
+            this.txt_WhlCleanTime.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_WhlCleanTime.ForeColor = System.Drawing.Color.Black;
+            this.txt_WhlCleanTime.IsPadEditing = false;
+            this.txt_WhlCleanTime.IsWaterMarkSuppressed = false;
+            this.txt_WhlCleanTime.Location = new System.Drawing.Point(492, 75);
+            this.txt_WhlCleanTime.Name = "txt_WhlCleanTime";
+            this.txt_WhlCleanTime.Size = new System.Drawing.Size(150, 40);
+            this.txt_WhlCleanTime.TabIndex = 311;
+            this.txt_WhlCleanTime.Text = "0";
+            this.txt_WhlCleanTime.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label17
+            // 
+            this.label17.BackColor = System.Drawing.Color.Transparent;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label17.ForeColor = System.Drawing.Color.Black;
+            this.label17.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label17.Location = new System.Drawing.Point(10, 10);
+            this.label17.Name = "label17";
+            this.label17.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label17.Size = new System.Drawing.Size(450, 30);
+            this.label17.TabIndex = 310;
+            this.label17.Text = "Wheel Cleaning Time";
+            this.label17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // VwOption_Grind
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.pnl_Base);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_OptGrd";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwOption_Grind";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_AutoLevel.ResumeLayout(false);
             this.pnl_AutoLevel.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.flowLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }

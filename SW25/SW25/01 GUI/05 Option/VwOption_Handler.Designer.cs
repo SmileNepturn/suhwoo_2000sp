@@ -62,9 +62,9 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.pnl_AutoLevel);
             this.pnl_Base.Controls.Add(this.panel1);
             this.pnl_Base.Controls.Add(this.panel2);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(830, 900);
+            this.pnl_Base.Size = new System.Drawing.Size(830, 910);
             this.pnl_Base.TabIndex = 0;
             // 
             // pnl_AutoLevel
@@ -327,9 +327,9 @@ namespace SW25.GUI
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(840, 10);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(730, 910);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
             // VwOption_Handler
@@ -340,7 +340,7 @@ namespace SW25.GUI
             this.Controls.Add(this.pnl_Base);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwOption_Handler";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_AutoLevel.ResumeLayout(false);
             this.pnl_AutoLevel.PerformLayout();

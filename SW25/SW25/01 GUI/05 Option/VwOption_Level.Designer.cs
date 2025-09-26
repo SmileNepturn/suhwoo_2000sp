@@ -33,16 +33,27 @@ namespace SW25.GUI
         {
             this.pnl_Base = new System.Windows.Forms.FlowLayoutPanel();
             this.pnl_AutoLevel = new System.Windows.Forms.Panel();
+            this.cmb_MainManual = new System.Windows.Forms.ComboBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.cmb_MainExit = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmb_MainSetting = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
-            this.cmb_MainSetting = new System.Windows.Forms.ComboBox();
-            this.cmb_MainExit = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.cmb_MainManual = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.cmb_SetIo = new System.Windows.Forms.ComboBox();
+            this.label14 = new System.Windows.Forms.Label();
+            this.cmb_SetTol = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.cmb_SetTbl = new System.Windows.Forms.ComboBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.cmb_SetPos = new System.Windows.Forms.ComboBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.cmb_SetErr = new System.Windows.Forms.ComboBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.cmb_SetOpt = new System.Windows.Forms.ComboBox();
+            this.label8 = new System.Windows.Forms.Label();
             this.cmb_SetSpc = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.cmb_SetPad = new System.Windows.Forms.ComboBox();
@@ -50,18 +61,7 @@ namespace SW25.GUI
             this.cmb_SetRcp = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.cmb_SetOpt = new System.Windows.Forms.ComboBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.cmb_SetErr = new System.Windows.Forms.ComboBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.cmb_SetPos = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.cmb_SetTbl = new System.Windows.Forms.ComboBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.cmb_SetTol = new System.Windows.Forms.ComboBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.cmb_SetIo = new System.Windows.Forms.ComboBox();
-            this.label14 = new System.Windows.Forms.Label();
+            this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
             this.pnl_Base.SuspendLayout();
             this.pnl_AutoLevel.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
@@ -72,10 +72,10 @@ namespace SW25.GUI
             // 
             this.pnl_Base.BackColor = System.Drawing.Color.Transparent;
             this.pnl_Base.Controls.Add(this.pnl_AutoLevel);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
             this.pnl_Base.Margin = new System.Windows.Forms.Padding(0);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(540, 900);
+            this.pnl_Base.Size = new System.Drawing.Size(540, 890);
             this.pnl_Base.TabIndex = 0;
             // 
             // pnl_AutoLevel
@@ -94,6 +94,69 @@ namespace SW25.GUI
             this.pnl_AutoLevel.Name = "pnl_AutoLevel";
             this.pnl_AutoLevel.Size = new System.Drawing.Size(540, 200);
             this.pnl_AutoLevel.TabIndex = 0;
+            // 
+            // cmb_MainManual
+            // 
+            this.cmb_MainManual.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_MainManual.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_MainManual.FormattingEnabled = true;
+            this.cmb_MainManual.Location = new System.Drawing.Point(250, 140);
+            this.cmb_MainManual.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_MainManual.Name = "cmb_MainManual";
+            this.cmb_MainManual.Size = new System.Drawing.Size(275, 40);
+            this.cmb_MainManual.TabIndex = 333;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.DimGray;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(10, 140);
+            this.label3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(230, 40);
+            this.label3.TabIndex = 332;
+            this.label3.Text = "MANUAL Tab";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_MainExit
+            // 
+            this.cmb_MainExit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_MainExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_MainExit.FormattingEnabled = true;
+            this.cmb_MainExit.Location = new System.Drawing.Point(250, 90);
+            this.cmb_MainExit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_MainExit.Name = "cmb_MainExit";
+            this.cmb_MainExit.Size = new System.Drawing.Size(275, 40);
+            this.cmb_MainExit.TabIndex = 331;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.DimGray;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(10, 90);
+            this.label2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label2.Size = new System.Drawing.Size(230, 40);
+            this.label2.TabIndex = 330;
+            this.label2.Text = "EXIT Button";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_MainSetting
+            // 
+            this.cmb_MainSetting.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_MainSetting.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_MainSetting.FormattingEnabled = true;
+            this.cmb_MainSetting.Location = new System.Drawing.Point(250, 40);
+            this.cmb_MainSetting.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_MainSetting.Name = "cmb_MainSetting";
+            this.cmb_MainSetting.Size = new System.Drawing.Size(275, 40);
+            this.cmb_MainSetting.TabIndex = 329;
             // 
             // label1
             // 
@@ -128,83 +191,11 @@ namespace SW25.GUI
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
             this.flowLayoutPanel1.Controls.Add(this.panel1);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(560, 0);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(560, 10);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(540, 900);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(540, 890);
             this.flowLayoutPanel1.TabIndex = 1;
-            // 
-            // flowLayoutPanel2
-            // 
-            this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel2.Location = new System.Drawing.Point(1120, 0);
-            this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(540, 900);
-            this.flowLayoutPanel2.TabIndex = 2;
-            // 
-            // cmb_MainSetting
-            // 
-            this.cmb_MainSetting.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_MainSetting.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_MainSetting.FormattingEnabled = true;
-            this.cmb_MainSetting.Location = new System.Drawing.Point(250, 40);
-            this.cmb_MainSetting.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_MainSetting.Name = "cmb_MainSetting";
-            this.cmb_MainSetting.Size = new System.Drawing.Size(275, 40);
-            this.cmb_MainSetting.TabIndex = 329;
-            // 
-            // cmb_MainExit
-            // 
-            this.cmb_MainExit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_MainExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_MainExit.FormattingEnabled = true;
-            this.cmb_MainExit.Location = new System.Drawing.Point(250, 90);
-            this.cmb_MainExit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_MainExit.Name = "cmb_MainExit";
-            this.cmb_MainExit.Size = new System.Drawing.Size(275, 40);
-            this.cmb_MainExit.TabIndex = 331;
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.DimGray;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(10, 90);
-            this.label2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(230, 40);
-            this.label2.TabIndex = 330;
-            this.label2.Text = "EXIT Button";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_MainManual
-            // 
-            this.cmb_MainManual.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_MainManual.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_MainManual.FormattingEnabled = true;
-            this.cmb_MainManual.Location = new System.Drawing.Point(250, 140);
-            this.cmb_MainManual.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_MainManual.Name = "cmb_MainManual";
-            this.cmb_MainManual.Size = new System.Drawing.Size(275, 40);
-            this.cmb_MainManual.TabIndex = 333;
-            // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.DimGray;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(10, 140);
-            this.label3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label3.Name = "label3";
-            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(230, 40);
-            this.label3.TabIndex = 332;
-            this.label3.Text = "MANUAL Tab";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panel1
             // 
@@ -234,6 +225,162 @@ namespace SW25.GUI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(540, 500);
             this.panel1.TabIndex = 1;
+            // 
+            // cmb_SetIo
+            // 
+            this.cmb_SetIo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetIo.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetIo.FormattingEnabled = true;
+            this.cmb_SetIo.Location = new System.Drawing.Point(250, 440);
+            this.cmb_SetIo.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetIo.Name = "cmb_SetIo";
+            this.cmb_SetIo.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetIo.TabIndex = 345;
+            // 
+            // label14
+            // 
+            this.label14.BackColor = System.Drawing.Color.Transparent;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label14.ForeColor = System.Drawing.Color.DimGray;
+            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label14.Location = new System.Drawing.Point(10, 440);
+            this.label14.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label14.Name = "label14";
+            this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label14.Size = new System.Drawing.Size(230, 40);
+            this.label14.TabIndex = 344;
+            this.label14.Text = "IO Button";
+            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_SetTol
+            // 
+            this.cmb_SetTol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetTol.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetTol.FormattingEnabled = true;
+            this.cmb_SetTol.Location = new System.Drawing.Point(250, 390);
+            this.cmb_SetTol.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetTol.Name = "cmb_SetTol";
+            this.cmb_SetTol.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetTol.TabIndex = 343;
+            // 
+            // label13
+            // 
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label13.ForeColor = System.Drawing.Color.DimGray;
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(10, 390);
+            this.label13.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label13.Name = "label13";
+            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label13.Size = new System.Drawing.Size(230, 40);
+            this.label13.TabIndex = 342;
+            this.label13.Text = "TOOLS Button";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_SetTbl
+            // 
+            this.cmb_SetTbl.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetTbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetTbl.FormattingEnabled = true;
+            this.cmb_SetTbl.Location = new System.Drawing.Point(250, 340);
+            this.cmb_SetTbl.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetTbl.Name = "cmb_SetTbl";
+            this.cmb_SetTbl.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetTbl.TabIndex = 341;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label11.ForeColor = System.Drawing.Color.DimGray;
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(10, 340);
+            this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label11.Size = new System.Drawing.Size(230, 40);
+            this.label11.TabIndex = 340;
+            this.label11.Text = "TABLE Button";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_SetPos
+            // 
+            this.cmb_SetPos.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetPos.FormattingEnabled = true;
+            this.cmb_SetPos.Location = new System.Drawing.Point(250, 290);
+            this.cmb_SetPos.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetPos.Name = "cmb_SetPos";
+            this.cmb_SetPos.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetPos.TabIndex = 339;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.DimGray;
+            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label10.Location = new System.Drawing.Point(10, 290);
+            this.label10.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label10.Size = new System.Drawing.Size(230, 40);
+            this.label10.TabIndex = 338;
+            this.label10.Text = "POSITION Button";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_SetErr
+            // 
+            this.cmb_SetErr.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetErr.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetErr.FormattingEnabled = true;
+            this.cmb_SetErr.Location = new System.Drawing.Point(250, 240);
+            this.cmb_SetErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetErr.Name = "cmb_SetErr";
+            this.cmb_SetErr.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetErr.TabIndex = 337;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.DimGray;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(10, 240);
+            this.label9.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label9.Size = new System.Drawing.Size(230, 40);
+            this.label9.TabIndex = 336;
+            this.label9.Text = "ERROR Button";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // cmb_SetOpt
+            // 
+            this.cmb_SetOpt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_SetOpt.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_SetOpt.FormattingEnabled = true;
+            this.cmb_SetOpt.Location = new System.Drawing.Point(250, 190);
+            this.cmb_SetOpt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_SetOpt.Name = "cmb_SetOpt";
+            this.cmb_SetOpt.Size = new System.Drawing.Size(275, 40);
+            this.cmb_SetOpt.TabIndex = 335;
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label8.ForeColor = System.Drawing.Color.DimGray;
+            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label8.Location = new System.Drawing.Point(10, 190);
+            this.label8.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label8.Name = "label8";
+            this.label8.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label8.Size = new System.Drawing.Size(230, 40);
+            this.label8.TabIndex = 334;
+            this.label8.Text = "OPTION Button";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // cmb_SetSpc
             // 
@@ -327,163 +474,16 @@ namespace SW25.GUI
             this.label7.Text = "Setting";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // cmb_SetOpt
+            // flowLayoutPanel2
             // 
-            this.cmb_SetOpt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetOpt.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetOpt.FormattingEnabled = true;
-            this.cmb_SetOpt.Location = new System.Drawing.Point(250, 190);
-            this.cmb_SetOpt.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetOpt.Name = "cmb_SetOpt";
-            this.cmb_SetOpt.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetOpt.TabIndex = 335;
+            this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
+            this.flowLayoutPanel2.Location = new System.Drawing.Point(1120, 0);
+            this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.flowLayoutPanel2.Name = "flowLayoutPanel2";
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(540, 900);
+            this.flowLayoutPanel2.TabIndex = 2;
             // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.DimGray;
-            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(10, 190);
-            this.label8.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label8.Name = "label8";
-            this.label8.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label8.Size = new System.Drawing.Size(230, 40);
-            this.label8.TabIndex = 334;
-            this.label8.Text = "OPTION Button";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_SetErr
-            // 
-            this.cmb_SetErr.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetErr.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetErr.FormattingEnabled = true;
-            this.cmb_SetErr.Location = new System.Drawing.Point(250, 240);
-            this.cmb_SetErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetErr.Name = "cmb_SetErr";
-            this.cmb_SetErr.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetErr.TabIndex = 337;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.DimGray;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(10, 240);
-            this.label9.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label9.Name = "label9";
-            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label9.Size = new System.Drawing.Size(230, 40);
-            this.label9.TabIndex = 336;
-            this.label9.Text = "ERROR Button";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_SetPos
-            // 
-            this.cmb_SetPos.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetPos.FormattingEnabled = true;
-            this.cmb_SetPos.Location = new System.Drawing.Point(250, 290);
-            this.cmb_SetPos.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetPos.Name = "cmb_SetPos";
-            this.cmb_SetPos.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetPos.TabIndex = 339;
-            // 
-            // label10
-            // 
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label10.ForeColor = System.Drawing.Color.DimGray;
-            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(10, 290);
-            this.label10.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label10.Name = "label10";
-            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label10.Size = new System.Drawing.Size(230, 40);
-            this.label10.TabIndex = 338;
-            this.label10.Text = "POSITION Button";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_SetTbl
-            // 
-            this.cmb_SetTbl.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetTbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetTbl.FormattingEnabled = true;
-            this.cmb_SetTbl.Location = new System.Drawing.Point(250, 340);
-            this.cmb_SetTbl.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetTbl.Name = "cmb_SetTbl";
-            this.cmb_SetTbl.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetTbl.TabIndex = 341;
-            // 
-            // label11
-            // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label11.ForeColor = System.Drawing.Color.DimGray;
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(10, 340);
-            this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label11.Size = new System.Drawing.Size(230, 40);
-            this.label11.TabIndex = 340;
-            this.label11.Text = "TABLE Button";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_SetTol
-            // 
-            this.cmb_SetTol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetTol.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetTol.FormattingEnabled = true;
-            this.cmb_SetTol.Location = new System.Drawing.Point(250, 390);
-            this.cmb_SetTol.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetTol.Name = "cmb_SetTol";
-            this.cmb_SetTol.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetTol.TabIndex = 343;
-            // 
-            // label13
-            // 
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label13.ForeColor = System.Drawing.Color.DimGray;
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(10, 390);
-            this.label13.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label13.Name = "label13";
-            this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label13.Size = new System.Drawing.Size(230, 40);
-            this.label13.TabIndex = 342;
-            this.label13.Text = "TOOLS Button";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmb_SetIo
-            // 
-            this.cmb_SetIo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_SetIo.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_SetIo.FormattingEnabled = true;
-            this.cmb_SetIo.Location = new System.Drawing.Point(250, 440);
-            this.cmb_SetIo.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_SetIo.Name = "cmb_SetIo";
-            this.cmb_SetIo.Size = new System.Drawing.Size(275, 40);
-            this.cmb_SetIo.TabIndex = 345;
-            // 
-            // label14
-            // 
-            this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label14.ForeColor = System.Drawing.Color.DimGray;
-            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label14.Location = new System.Drawing.Point(10, 440);
-            this.label14.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label14.Name = "label14";
-            this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label14.Size = new System.Drawing.Size(230, 40);
-            this.label14.TabIndex = 344;
-            this.label14.Text = "IO Button";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // VwSett_OptLv
+            // VwOption_Level
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
@@ -491,7 +491,7 @@ namespace SW25.GUI
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.pnl_Base);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_OptLv";
+            this.Name = "VwOption_Level";
             this.Size = new System.Drawing.Size(1660, 900);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_AutoLevel.ResumeLayout(false);

@@ -42,8 +42,22 @@ namespace SW25.GUI
             this.cmb_strNdBinSelect = new System.Windows.Forms.ComboBox();
             this.cmb_NdReference = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.txt_strMinData = new SwComponent.ExTextBox();
+            this.txt_strPreNum2 = new SwComponent.ExTextBox();
+            this.txt_strPreNum1 = new SwComponent.ExTextBox();
+            this.txt_strPreRange2 = new SwComponent.ExTextBox();
+            this.txt_strPreRange1 = new SwComponent.ExTextBox();
+            this.txt_str2ndRate = new SwComponent.ExTextBox();
+            this.txt_strNdBinRange = new SwComponent.ExTextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.lbl_Separator22 = new System.Windows.Forms.Label();
+            this.txt_refMinData = new SwComponent.ExTextBox();
+            this.txt_refPreNum2 = new SwComponent.ExTextBox();
+            this.txt_refPreNum1 = new SwComponent.ExTextBox();
+            this.txt_refPreRange2 = new SwComponent.ExTextBox();
+            this.txt_refPreRange1 = new SwComponent.ExTextBox();
+            this.txt_ref2ndRate = new SwComponent.ExTextBox();
+            this.txt_refNdBinRange = new SwComponent.ExTextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
@@ -58,22 +72,8 @@ namespace SW25.GUI
             this.label15 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
-            this.label18 = new System.Windows.Forms.Label();
             this.txt_TblSpeed = new SwComponent.ExTextBox();
-            this.txt_strMinData = new SwComponent.ExTextBox();
-            this.txt_strPreNum2 = new SwComponent.ExTextBox();
-            this.txt_strPreNum1 = new SwComponent.ExTextBox();
-            this.txt_strPreRange2 = new SwComponent.ExTextBox();
-            this.txt_strPreRange1 = new SwComponent.ExTextBox();
-            this.txt_str2ndRate = new SwComponent.ExTextBox();
-            this.txt_strNdBinRange = new SwComponent.ExTextBox();
-            this.txt_refMinData = new SwComponent.ExTextBox();
-            this.txt_refPreNum2 = new SwComponent.ExTextBox();
-            this.txt_refPreNum1 = new SwComponent.ExTextBox();
-            this.txt_refPreRange2 = new SwComponent.ExTextBox();
-            this.txt_refPreRange1 = new SwComponent.ExTextBox();
-            this.txt_ref2ndRate = new SwComponent.ExTextBox();
-            this.txt_refNdBinRange = new SwComponent.ExTextBox();
+            this.label18 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label19 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
@@ -91,10 +91,10 @@ namespace SW25.GUI
             this.pnl_AutoLevel.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_AutoLevel.Controls.Add(this.panel2);
             this.pnl_AutoLevel.Controls.Add(this.label25);
-            this.pnl_AutoLevel.Location = new System.Drawing.Point(0, 0);
+            this.pnl_AutoLevel.Location = new System.Drawing.Point(10, 10);
             this.pnl_AutoLevel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_AutoLevel.Name = "pnl_AutoLevel";
-            this.pnl_AutoLevel.Size = new System.Drawing.Size(1500, 420);
+            this.pnl_AutoLevel.Size = new System.Drawing.Size(1505, 420);
             this.pnl_AutoLevel.TabIndex = 1;
             // 
             // panel2
@@ -137,7 +137,7 @@ namespace SW25.GUI
             this.panel2.Location = new System.Drawing.Point(10, 40);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1480, 370);
+            this.panel2.Size = new System.Drawing.Size(1482, 370);
             this.panel2.TabIndex = 321;
             // 
             // label14
@@ -275,248 +275,6 @@ namespace SW25.GUI
             this.label2.Text = "ND Filter Reference >";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label10
-            // 
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(5, 180);
-            this.label10.Name = "label10";
-            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label10.Size = new System.Drawing.Size(150, 30);
-            this.label10.TabIndex = 457;
-            this.label10.Text = "Strip Area >";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // lbl_Separator22
-            // 
-            this.lbl_Separator22.BackColor = System.Drawing.Color.Gray;
-            this.lbl_Separator22.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.lbl_Separator22.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbl_Separator22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Separator22.Location = new System.Drawing.Point(20, 154);
-            this.lbl_Separator22.Margin = new System.Windows.Forms.Padding(0);
-            this.lbl_Separator22.Name = "lbl_Separator22";
-            this.lbl_Separator22.Size = new System.Drawing.Size(1440, 2);
-            this.lbl_Separator22.TabIndex = 455;
-            this.lbl_Separator22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label13
-            // 
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(1110, 10);
-            this.label13.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(150, 35);
-            this.label13.TabIndex = 447;
-            this.label13.Text = "Min Valid\r\nData [ea]";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label12
-            // 
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label12.ForeColor = System.Drawing.Color.Blue;
-            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label12.Location = new System.Drawing.Point(910, 30);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(180, 15);
-            this.label12.TabIndex = 446;
-            this.label12.Text = "2 ~ 15";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label11
-            // 
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(910, 10);
-            this.label11.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(180, 20);
-            this.label11.TabIndex = 445;
-            this.label11.Text = "Pre-Filter Number";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label9
-            // 
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.Blue;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(710, 30);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(180, 15);
-            this.label9.TabIndex = 444;
-            this.label9.Text = "0 ~ 1,   0 : No Pre-Filter";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label8
-            // 
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(710, 10);
-            this.label8.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(180, 20);
-            this.label8.TabIndex = 443;
-            this.label8.Text = "Pre-Filter Range [mm]";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label7
-            // 
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(540, 10);
-            this.label7.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(150, 35);
-            this.label7.TabIndex = 442;
-            this.label7.Text = "2nd Bin\r\nData Rate [%]";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label5
-            // 
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(370, 10);
-            this.label5.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(150, 35);
-            this.label5.TabIndex = 441;
-            this.label5.Text = "ND Filter\r\nBin Selection";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label1
-            // 
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(200, 10);
-            this.label1.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(150, 35);
-            this.label1.TabIndex = 440;
-            this.label1.Text = "ND Filter\r\nBin Range [mm]";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label6
-            // 
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(5, 65);
-            this.label6.Name = "label6";
-            this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label6.Size = new System.Drawing.Size(150, 30);
-            this.label6.TabIndex = 310;
-            this.label6.Text = "Ref. Area >";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label25
-            // 
-            this.label25.BackColor = System.Drawing.Color.DimGray;
-            this.label25.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label25.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label25.ForeColor = System.Drawing.Color.White;
-            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label25.Location = new System.Drawing.Point(0, 0);
-            this.label25.Margin = new System.Windows.Forms.Padding(0);
-            this.label25.Name = "label25";
-            this.label25.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label25.Size = new System.Drawing.Size(1500, 30);
-            this.label25.TabIndex = 319;
-            this.label25.Text = "GRIND LASER MEASURE OPTION";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.label15);
-            this.panel1.Controls.Add(this.label16);
-            this.panel1.Controls.Add(this.label17);
-            this.panel1.Controls.Add(this.txt_TblSpeed);
-            this.panel1.Controls.Add(this.label18);
-            this.panel1.Location = new System.Drawing.Point(0, 440);
-            this.panel1.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(750, 80);
-            this.panel1.TabIndex = 316;
-            // 
-            // label15
-            // 
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label15.ForeColor = System.Drawing.Color.Red;
-            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label15.Location = new System.Drawing.Point(530, 10);
-            this.label15.Name = "label15";
-            this.label15.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label15.Size = new System.Drawing.Size(150, 20);
-            this.label15.TabIndex = 315;
-            this.label15.Text = "max:60";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-            // 
-            // label16
-            // 
-            this.label16.BackColor = System.Drawing.Color.Transparent;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label16.ForeColor = System.Drawing.Color.DimGray;
-            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label16.Location = new System.Drawing.Point(680, 40);
-            this.label16.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(50, 30);
-            this.label16.TabIndex = 313;
-            this.label16.Text = "mm/s";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label17
-            // 
-            this.label17.BackColor = System.Drawing.Color.Transparent;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label17.ForeColor = System.Drawing.Color.DimGray;
-            this.label17.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label17.Location = new System.Drawing.Point(10, 40);
-            this.label17.Name = "label17";
-            this.label17.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label17.Size = new System.Drawing.Size(500, 30);
-            this.label17.TabIndex = 312;
-            this.label17.Text = "The table speed used during laser measurement in the manual.";
-            this.label17.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label18
-            // 
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label18.ForeColor = System.Drawing.Color.Black;
-            this.label18.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label18.Location = new System.Drawing.Point(10, 10);
-            this.label18.Name = "label18";
-            this.label18.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label18.Size = new System.Drawing.Size(450, 30);
-            this.label18.TabIndex = 310;
-            this.label18.Text = "Manual Measure Table Speed";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txt_TblSpeed
-            // 
-            this.txt_TblSpeed.ExMax = 60D;
-            this.txt_TblSpeed.ExMin = 0D;
-            this.txt_TblSpeed.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_TblSpeed.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_TblSpeed.ExWaterMark = "0";
-            this.txt_TblSpeed.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_TblSpeed.ForeColor = System.Drawing.Color.Black;
-            this.txt_TblSpeed.IsPadEditing = false;
-            this.txt_TblSpeed.IsWaterMarkSuppressed = false;
-            this.txt_TblSpeed.Location = new System.Drawing.Point(530, 30);
-            this.txt_TblSpeed.Name = "txt_TblSpeed";
-            this.txt_TblSpeed.Size = new System.Drawing.Size(150, 40);
-            this.txt_TblSpeed.TabIndex = 311;
-            this.txt_TblSpeed.Text = "0";
-            this.txt_TblSpeed.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
             // txt_strMinData
             // 
             this.txt_strMinData.ExMax = 60D;
@@ -642,6 +400,33 @@ namespace SW25.GUI
             this.txt_strNdBinRange.TabIndex = 458;
             this.txt_strNdBinRange.Text = "0";
             this.txt_strNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label10.Location = new System.Drawing.Point(5, 180);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label10.Size = new System.Drawing.Size(150, 30);
+            this.label10.TabIndex = 457;
+            this.label10.Text = "Strip Area >";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_Separator22
+            // 
+            this.lbl_Separator22.BackColor = System.Drawing.Color.Gray;
+            this.lbl_Separator22.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.lbl_Separator22.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.lbl_Separator22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Separator22.Location = new System.Drawing.Point(20, 154);
+            this.lbl_Separator22.Margin = new System.Windows.Forms.Padding(0);
+            this.lbl_Separator22.Name = "lbl_Separator22";
+            this.lbl_Separator22.Size = new System.Drawing.Size(1400, 2);
+            this.lbl_Separator22.TabIndex = 455;
+            this.lbl_Separator22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // txt_refMinData
             // 
@@ -769,6 +554,221 @@ namespace SW25.GUI
             this.txt_refNdBinRange.Text = "0";
             this.txt_refNdBinRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
+            // label13
+            // 
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(1110, 10);
+            this.label13.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(150, 35);
+            this.label13.TabIndex = 447;
+            this.label13.Text = "Min Valid\r\nData [ea]";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label12
+            // 
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.Blue;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(910, 30);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(180, 15);
+            this.label12.TabIndex = 446;
+            this.label12.Text = "2 ~ 15";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label11
+            // 
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(910, 10);
+            this.label11.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(180, 20);
+            this.label11.TabIndex = 445;
+            this.label11.Text = "Pre-Filter Number";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label9
+            // 
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.Blue;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(710, 30);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(180, 15);
+            this.label9.TabIndex = 444;
+            this.label9.Text = "0 ~ 1,   0 : No Pre-Filter";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label8
+            // 
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label8.Location = new System.Drawing.Point(710, 10);
+            this.label8.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(180, 20);
+            this.label8.TabIndex = 443;
+            this.label8.Text = "Pre-Filter Range [mm]";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label7
+            // 
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label7.Location = new System.Drawing.Point(540, 10);
+            this.label7.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(150, 35);
+            this.label7.TabIndex = 442;
+            this.label7.Text = "2nd Bin\r\nData Rate [%]";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label5
+            // 
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(370, 10);
+            this.label5.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(150, 35);
+            this.label5.TabIndex = 441;
+            this.label5.Text = "ND Filter\r\nBin Selection";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label1
+            // 
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(200, 10);
+            this.label1.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(150, 35);
+            this.label1.TabIndex = 440;
+            this.label1.Text = "ND Filter\r\nBin Range [mm]";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label6
+            // 
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label6.Location = new System.Drawing.Point(5, 65);
+            this.label6.Name = "label6";
+            this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label6.Size = new System.Drawing.Size(150, 30);
+            this.label6.TabIndex = 310;
+            this.label6.Text = "Ref. Area >";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label25
+            // 
+            this.label25.BackColor = System.Drawing.Color.DimGray;
+            this.label25.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label25.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label25.ForeColor = System.Drawing.Color.White;
+            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label25.Location = new System.Drawing.Point(0, 0);
+            this.label25.Margin = new System.Windows.Forms.Padding(0);
+            this.label25.Name = "label25";
+            this.label25.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label25.Size = new System.Drawing.Size(1505, 30);
+            this.label25.TabIndex = 319;
+            this.label25.Text = "GRIND LASER MEASURE OPTION";
+            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.label15);
+            this.panel1.Controls.Add(this.label16);
+            this.panel1.Controls.Add(this.label17);
+            this.panel1.Controls.Add(this.txt_TblSpeed);
+            this.panel1.Controls.Add(this.label18);
+            this.panel1.Location = new System.Drawing.Point(10, 440);
+            this.panel1.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(750, 80);
+            this.panel1.TabIndex = 316;
+            // 
+            // label15
+            // 
+            this.label15.BackColor = System.Drawing.Color.Transparent;
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label15.ForeColor = System.Drawing.Color.Red;
+            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label15.Location = new System.Drawing.Point(530, 10);
+            this.label15.Name = "label15";
+            this.label15.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label15.Size = new System.Drawing.Size(150, 20);
+            this.label15.TabIndex = 315;
+            this.label15.Text = "max:60";
+            this.label15.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            // 
+            // label16
+            // 
+            this.label16.BackColor = System.Drawing.Color.Transparent;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label16.ForeColor = System.Drawing.Color.DimGray;
+            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label16.Location = new System.Drawing.Point(680, 40);
+            this.label16.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(50, 30);
+            this.label16.TabIndex = 313;
+            this.label16.Text = "mm/s";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label17
+            // 
+            this.label17.BackColor = System.Drawing.Color.Transparent;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label17.ForeColor = System.Drawing.Color.DimGray;
+            this.label17.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label17.Location = new System.Drawing.Point(10, 40);
+            this.label17.Name = "label17";
+            this.label17.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label17.Size = new System.Drawing.Size(500, 30);
+            this.label17.TabIndex = 312;
+            this.label17.Text = "The table speed used during laser measurement in the manual.";
+            this.label17.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_TblSpeed
+            // 
+            this.txt_TblSpeed.ExMax = 60D;
+            this.txt_TblSpeed.ExMin = 0D;
+            this.txt_TblSpeed.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_TblSpeed.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_TblSpeed.ExWaterMark = "0";
+            this.txt_TblSpeed.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_TblSpeed.ForeColor = System.Drawing.Color.Black;
+            this.txt_TblSpeed.IsPadEditing = false;
+            this.txt_TblSpeed.IsWaterMarkSuppressed = false;
+            this.txt_TblSpeed.Location = new System.Drawing.Point(530, 30);
+            this.txt_TblSpeed.Name = "txt_TblSpeed";
+            this.txt_TblSpeed.Size = new System.Drawing.Size(150, 40);
+            this.txt_TblSpeed.TabIndex = 311;
+            this.txt_TblSpeed.Text = "0";
+            this.txt_TblSpeed.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label18
+            // 
+            this.label18.BackColor = System.Drawing.Color.Transparent;
+            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label18.ForeColor = System.Drawing.Color.Black;
+            this.label18.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label18.Location = new System.Drawing.Point(10, 10);
+            this.label18.Name = "label18";
+            this.label18.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label18.Size = new System.Drawing.Size(450, 30);
+            this.label18.TabIndex = 310;
+            this.label18.Text = "Manual Measure Table Speed";
+            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -778,7 +778,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.label21);
             this.panel3.Controls.Add(this.txt_RefArea);
             this.panel3.Controls.Add(this.label22);
-            this.panel3.Location = new System.Drawing.Point(0, 530);
+            this.panel3.Location = new System.Drawing.Point(10, 530);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(750, 105);
@@ -831,6 +831,7 @@ namespace SW25.GUI
             // 
             this.txt_RefArea.ExMax = 30D;
             this.txt_RefArea.ExMin = 0D;
+            this.txt_RefArea.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_RefArea.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_RefArea.ExWaterMark = "0";
             this.txt_RefArea.Font = new System.Drawing.Font("Arial", 21F);
@@ -858,16 +859,16 @@ namespace SW25.GUI
             this.label22.Text = "Reference Area Distance";
             this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_OptMea_Lsr
+            // VwOption_Laser
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.LightGray;
+            this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pnl_AutoLevel);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_OptMea_Lsr";
-            this.Size = new System.Drawing.Size(1520, 880);
+            this.Name = "VwOption_Laser";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_AutoLevel.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();

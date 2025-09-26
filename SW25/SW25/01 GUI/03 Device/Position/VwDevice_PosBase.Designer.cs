@@ -46,16 +46,17 @@ namespace SW25.GUI
             this.pnl_View.BackColor = System.Drawing.Color.Transparent;
             this.pnl_View.Location = new System.Drawing.Point(10, 10);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1520, 880);
+            this.pnl_View.Size = new System.Drawing.Size(1410, 880);
             this.pnl_View.TabIndex = 192;
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.LightGray;
             this.panel1.Controls.Add(this.pnl_View);
-            this.panel1.Location = new System.Drawing.Point(120, 0);
+            this.panel1.Location = new System.Drawing.Point(130, 10);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 3, 10, 10);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1540, 900);
+            this.panel1.Size = new System.Drawing.Size(1430, 900);
             this.panel1.TabIndex = 193;
             // 
             // rdb_Dim1
@@ -108,7 +109,7 @@ namespace SW25.GUI
             // 
             this.flowLayoutPanel1.Controls.Add(this.rdb_Dim1);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Grd1);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(10, 10);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 800);
             this.flowLayoutPanel1.TabIndex = 194;
@@ -121,7 +122,7 @@ namespace SW25.GUI
             this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(0, 805);
+            this.btn_Save.Location = new System.Drawing.Point(10, 815);
             this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Save.Name = "btn_Save";
             this.btn_Save.Size = new System.Drawing.Size(117, 85);
@@ -140,7 +141,7 @@ namespace SW25.GUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwDevice_PosBase";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.panel1.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);

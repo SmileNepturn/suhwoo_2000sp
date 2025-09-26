@@ -179,7 +179,8 @@ namespace SW25.PosUI
 
         private void _DrawIO()
         {
-            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
+            var segNo = ((int)_seg).ToString();
+            var inList = Io.Manager.InList.Where(x => x.Group == segNo);
             foreach (var input in inList)
             {
                 Label lbl = new Label
@@ -195,8 +196,8 @@ namespace SW25.PosUI
                 _inLbl.Add(lbl);
                 pnl_In.Controls.Add(lbl);
             }
-
-            var outList = Io.Manager.OutList.Where(x => x.Group == _seg.ToString());
+            
+            var outList = Io.Manager.OutList.Where(x => x.Group == segNo);
             foreach (var output in outList)
             {
                 Label lbl = new Label

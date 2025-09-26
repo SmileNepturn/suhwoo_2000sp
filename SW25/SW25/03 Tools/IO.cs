@@ -244,7 +244,10 @@ namespace SW25
 
         X_STAGE1_PROBE_LL           = 1304,     //X250    [A] Stage-1 AMP 신호 - Probe AMP_LL
         X_STAGE1_PROBE_HH           = 1305,     //X251    [A] Stage-1 AMP 신호 - Probe AMP_HH
-        X_STAGE1_BALANCER_HIGH      = 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
+
+        X_STAGE1_Bellows_Check = 1308,   //X254    [A] Stage-1 Z-Axis Bellows Check
+
+        X_STAGE1_BALANCER_HIGH = 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
         X_STAGE1_BALANCER_LOW       = 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
 
         X_STAGE1_JIG_DETECT         = 1316,     //X25C	[A] Stage-1 Jig Detector Check
@@ -294,6 +297,7 @@ namespace SW25
 
         X_STAGE2_PROBE_LL           = 1448,     //X350    [A] Stage-2 AMP - Probe AMP_LL
         X_STAGE2_PROBE_HH           = 1449,     //X351    [A] Stage-2 AMP - Probe AMP_HH
+        X_STAGE2_Bellows_Check      = 1452,     //X354    [A] Stage-2 Z-Axis Bellows Check
         X_STAGE2_BALANCER_HIGH      = 1456,     //X358    [A] Stage-2 Weight Balancer Pressure_H
         X_STAGE2_BALANCER_LOW       = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
 
@@ -591,6 +595,7 @@ namespace SW25
         Y_STAGE1_SPINDLE_PCW_OUT    = 10268,        //Y25C    [A] Stage-1 Spindle PCW Out On/Off Sol
 
         Y_STAGE1_TABLE_CLEAN_WATER  = 10270,        //Y25E    [A] Stage-1  Chuck Table Cleaning Water On/Off Sol
+        Y_STAGE1_Water_Drain_Sol    = 10271,        //Y25F    [A] Water Drain Sol
 
         Y_STAGE1_SPINDLE_BLOWER_ON  = 10272,        //Y260    [A] Stage-1 Spindle Air Blower On Sol
         Y_STAGE1_SPINDLE_BLOWER_OFF = 10273,        //Y261    [A] Stage-1 Spindle Air Blower Off Sol
@@ -650,8 +655,9 @@ namespace SW25
         Y_STAGE2_SPINDLE_PCW_OUT    = 10396,        //Y35C    [A] Stage-2 Spindle PCW Out On/Off Sol
                                               
         Y_STAGE2_TABLE_CLEAN_WATER  = 10398,        //Y35E    [A] Stage-2  Chuck Table Cleaning Water On/Off Sol
-                                        
-        Y_STAGE2_SPINDLE_BLOWER_ON  = 10400,        //Y360    [A] Stage-2 Top Cleaner Air Blower On Sol
+        Y_STAGE2_Water_Drain_Sol = 10399,           //Y35F    [A] Water Drain Sol
+
+        Y_STAGE2_SPINDLE_BLOWER_ON = 10400,        //Y360    [A] Stage-2 Top Cleaner Air Blower On Sol
         Y_STAGE2_SPINDLE_BLOWER_OFF = 10401,        //Y361    [A] Stage-2 Top Cleaner Air Blower Off Sol
                                                   
         Y_STAGE2_LWATER_AIR_MIX_ON  = 10404,        //Y364    [A] Stage-2 Grinding Water Air Mix-L On Sol

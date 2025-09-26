@@ -262,7 +262,7 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.label1);
             this.pnl_Base.Controls.Add(this.label5);
             this.pnl_Base.Controls.Add(this.label39);
-            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Location = new System.Drawing.Point(100, 10);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(1375, 900);
             this.pnl_Base.TabIndex = 360;
@@ -2625,7 +2625,7 @@ namespace SW25.GUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwSystem_IOAnalog";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_Cur14.ResumeLayout(false);
             this.pnl_Cur13.ResumeLayout(false);

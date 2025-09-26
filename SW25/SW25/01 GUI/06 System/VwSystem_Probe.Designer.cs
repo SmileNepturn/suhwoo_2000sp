@@ -104,11 +104,11 @@ namespace SW25.GUI
             this.label5 = new System.Windows.Forms.Label();
             this.label37 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.btn_MeaStart = new System.Windows.Forms.Button();
             this.label47 = new System.Windows.Forms.Label();
             this.txt_TblSpeed = new SwComponent.ExTextBox();
             this.label41 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.btn_MeaStart = new System.Windows.Forms.Button();
             this.pnl_pbtn.SuspendLayout();
             this.panel4.SuspendLayout();
             this.pnl_Test.SuspendLayout();
@@ -127,7 +127,7 @@ namespace SW25.GUI
             this.pnl_pbtn.Controls.Add(this.btn_Close);
             this.pnl_pbtn.Controls.Add(this.btn_Open);
             this.pnl_pbtn.Controls.Add(this.label2);
-            this.pnl_pbtn.Location = new System.Drawing.Point(0, 120);
+            this.pnl_pbtn.Location = new System.Drawing.Point(10, 130);
             this.pnl_pbtn.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_pbtn.Name = "pnl_pbtn";
             this.pnl_pbtn.Size = new System.Drawing.Size(400, 470);
@@ -270,7 +270,7 @@ namespace SW25.GUI
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.lbl_Val);
             this.panel4.Controls.Add(this.label22);
-            this.panel4.Location = new System.Drawing.Point(0, 0);
+            this.panel4.Location = new System.Drawing.Point(10, 10);
             this.panel4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(400, 110);
@@ -380,7 +380,7 @@ namespace SW25.GUI
             this.pnl_Test.Controls.Add(this.label6);
             this.pnl_Test.Controls.Add(this.label5);
             this.pnl_Test.Controls.Add(this.label37);
-            this.pnl_Test.Location = new System.Drawing.Point(405, 0);
+            this.pnl_Test.Location = new System.Drawing.Point(416, 10);
             this.pnl_Test.Name = "pnl_Test";
             this.pnl_Test.Size = new System.Drawing.Size(490, 590);
             this.pnl_Test.TabIndex = 348;
@@ -1220,10 +1220,31 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.txt_TblSpeed);
             this.panel3.Controls.Add(this.label41);
             this.panel3.Controls.Add(this.label4);
-            this.panel3.Location = new System.Drawing.Point(901, 0);
+            this.panel3.Location = new System.Drawing.Point(912, 10);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(446, 252);
             this.panel3.TabIndex = 349;
+            // 
+            // btn_MeaStart
+            // 
+            this.btn_MeaStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_MeaStart.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_MeaStart.FlatAppearance.BorderSize = 0;
+            this.btn_MeaStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_MeaStart.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_MeaStart.ForeColor = System.Drawing.Color.White;
+            this.btn_MeaStart.Image = global::SW25.Properties.Resources.table_measure;
+            this.btn_MeaStart.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_MeaStart.Location = new System.Drawing.Point(236, 115);
+            this.btn_MeaStart.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_MeaStart.Name = "btn_MeaStart";
+            this.btn_MeaStart.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_MeaStart.Size = new System.Drawing.Size(190, 120);
+            this.btn_MeaStart.TabIndex = 382;
+            this.btn_MeaStart.Text = "MEASURE START";
+            this.btn_MeaStart.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_MeaStart.UseVisualStyleBackColor = false;
+            this.btn_MeaStart.Click += new System.EventHandler(this.btn_MeaStart_Click);
             // 
             // label47
             // 
@@ -1288,28 +1309,7 @@ namespace SW25.GUI
             this.label4.Text = "Change Settings";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btn_MeaStart
-            // 
-            this.btn_MeaStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btn_MeaStart.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_MeaStart.FlatAppearance.BorderSize = 0;
-            this.btn_MeaStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_MeaStart.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_MeaStart.ForeColor = System.Drawing.Color.White;
-            this.btn_MeaStart.Image = global::SW25.Properties.Resources.table_measure;
-            this.btn_MeaStart.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_MeaStart.Location = new System.Drawing.Point(236, 115);
-            this.btn_MeaStart.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_MeaStart.Name = "btn_MeaStart";
-            this.btn_MeaStart.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_MeaStart.Size = new System.Drawing.Size(190, 120);
-            this.btn_MeaStart.TabIndex = 382;
-            this.btn_MeaStart.Text = "MEASURE START";
-            this.btn_MeaStart.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_MeaStart.UseVisualStyleBackColor = false;
-            this.btn_MeaStart.Click += new System.EventHandler(this.btn_MeaStart_Click);
-            // 
-            // VwSett_TolPrb
+            // VwSystem_Probe
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
@@ -1319,7 +1319,7 @@ namespace SW25.GUI
             this.Controls.Add(this.panel3);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Margin = new System.Windows.Forms.Padding(0);
-            this.Name = "VwSett_TolPrb";
+            this.Name = "VwSystem_Probe";
             this.Size = new System.Drawing.Size(1660, 900);
             this.pnl_pbtn.ResumeLayout(false);
             this.panel4.ResumeLayout(false);

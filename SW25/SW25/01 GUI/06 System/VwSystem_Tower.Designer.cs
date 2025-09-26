@@ -68,11 +68,11 @@ namespace SW25.GUI
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pnl_Test = new System.Windows.Forms.Panel();
+            this.btn_Stop = new System.Windows.Forms.Button();
+            this.btn_Test = new System.Windows.Forms.Button();
+            this.cmb_Stat = new System.Windows.Forms.ComboBox();
             this.label21 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
-            this.cmb_Stat = new System.Windows.Forms.ComboBox();
-            this.btn_Test = new System.Windows.Forms.Button();
-            this.btn_Stop = new System.Windows.Forms.Button();
             this.panel8.SuspendLayout();
             this.pnl_Test.SuspendLayout();
             this.SuspendLayout();
@@ -115,10 +115,10 @@ namespace SW25.GUI
             this.panel8.Controls.Add(this.label5);
             this.panel8.Controls.Add(this.label3);
             this.panel8.Controls.Add(this.label2);
-            this.panel8.Location = new System.Drawing.Point(0, 0);
-            this.panel8.Margin = new System.Windows.Forms.Padding(0);
+            this.panel8.Location = new System.Drawing.Point(10, 10);
+            this.panel8.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(1200, 445);
+            this.panel8.Size = new System.Drawing.Size(1195, 445);
             this.panel8.TabIndex = 329;
             // 
             // cmb_BInit
@@ -131,7 +131,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BInit.Location = new System.Drawing.Point(935, 390);
+            this.cmb_BInit.Location = new System.Drawing.Point(925, 390);
             this.cmb_BInit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BInit.Name = "cmb_BInit";
             this.cmb_BInit.Size = new System.Drawing.Size(250, 40);
@@ -146,7 +146,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GInit.Location = new System.Drawing.Point(680, 390);
+            this.cmb_GInit.Location = new System.Drawing.Point(670, 390);
             this.cmb_GInit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GInit.Name = "cmb_GInit";
             this.cmb_GInit.Size = new System.Drawing.Size(250, 40);
@@ -161,7 +161,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YInit.Location = new System.Drawing.Point(425, 390);
+            this.cmb_YInit.Location = new System.Drawing.Point(415, 390);
             this.cmb_YInit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YInit.Name = "cmb_YInit";
             this.cmb_YInit.Size = new System.Drawing.Size(250, 40);
@@ -176,7 +176,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RInit.Location = new System.Drawing.Point(170, 390);
+            this.cmb_RInit.Location = new System.Drawing.Point(160, 390);
             this.cmb_RInit.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RInit.Name = "cmb_RInit";
             this.cmb_RInit.Size = new System.Drawing.Size(250, 40);
@@ -192,7 +192,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BStop.Location = new System.Drawing.Point(935, 330);
+            this.cmb_BStop.Location = new System.Drawing.Point(925, 330);
             this.cmb_BStop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BStop.Name = "cmb_BStop";
             this.cmb_BStop.Size = new System.Drawing.Size(250, 40);
@@ -207,7 +207,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GStop.Location = new System.Drawing.Point(680, 330);
+            this.cmb_GStop.Location = new System.Drawing.Point(670, 330);
             this.cmb_GStop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GStop.Name = "cmb_GStop";
             this.cmb_GStop.Size = new System.Drawing.Size(250, 40);
@@ -222,7 +222,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YStop.Location = new System.Drawing.Point(425, 330);
+            this.cmb_YStop.Location = new System.Drawing.Point(415, 330);
             this.cmb_YStop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YStop.Name = "cmb_YStop";
             this.cmb_YStop.Size = new System.Drawing.Size(250, 40);
@@ -237,7 +237,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RStop.Location = new System.Drawing.Point(170, 330);
+            this.cmb_RStop.Location = new System.Drawing.Point(160, 330);
             this.cmb_RStop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RStop.Name = "cmb_RStop";
             this.cmb_RStop.Size = new System.Drawing.Size(250, 40);
@@ -253,7 +253,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BErr.Location = new System.Drawing.Point(935, 270);
+            this.cmb_BErr.Location = new System.Drawing.Point(925, 270);
             this.cmb_BErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BErr.Name = "cmb_BErr";
             this.cmb_BErr.Size = new System.Drawing.Size(250, 40);
@@ -268,7 +268,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GErr.Location = new System.Drawing.Point(680, 270);
+            this.cmb_GErr.Location = new System.Drawing.Point(670, 270);
             this.cmb_GErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GErr.Name = "cmb_GErr";
             this.cmb_GErr.Size = new System.Drawing.Size(250, 40);
@@ -283,7 +283,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YErr.Location = new System.Drawing.Point(425, 270);
+            this.cmb_YErr.Location = new System.Drawing.Point(415, 270);
             this.cmb_YErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YErr.Name = "cmb_YErr";
             this.cmb_YErr.Size = new System.Drawing.Size(250, 40);
@@ -298,7 +298,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RErr.Location = new System.Drawing.Point(170, 270);
+            this.cmb_RErr.Location = new System.Drawing.Point(160, 270);
             this.cmb_RErr.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RErr.Name = "cmb_RErr";
             this.cmb_RErr.Size = new System.Drawing.Size(250, 40);
@@ -314,7 +314,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BMan.Location = new System.Drawing.Point(935, 210);
+            this.cmb_BMan.Location = new System.Drawing.Point(925, 210);
             this.cmb_BMan.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BMan.Name = "cmb_BMan";
             this.cmb_BMan.Size = new System.Drawing.Size(250, 40);
@@ -329,7 +329,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GMan.Location = new System.Drawing.Point(680, 210);
+            this.cmb_GMan.Location = new System.Drawing.Point(670, 210);
             this.cmb_GMan.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GMan.Name = "cmb_GMan";
             this.cmb_GMan.Size = new System.Drawing.Size(250, 40);
@@ -344,7 +344,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YMan.Location = new System.Drawing.Point(425, 210);
+            this.cmb_YMan.Location = new System.Drawing.Point(415, 210);
             this.cmb_YMan.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YMan.Name = "cmb_YMan";
             this.cmb_YMan.Size = new System.Drawing.Size(250, 40);
@@ -359,7 +359,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RMan.Location = new System.Drawing.Point(170, 210);
+            this.cmb_RMan.Location = new System.Drawing.Point(160, 210);
             this.cmb_RMan.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RMan.Name = "cmb_RMan";
             this.cmb_RMan.Size = new System.Drawing.Size(250, 40);
@@ -375,7 +375,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BAuto.Location = new System.Drawing.Point(935, 150);
+            this.cmb_BAuto.Location = new System.Drawing.Point(925, 150);
             this.cmb_BAuto.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BAuto.Name = "cmb_BAuto";
             this.cmb_BAuto.Size = new System.Drawing.Size(250, 40);
@@ -390,7 +390,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GAuto.Location = new System.Drawing.Point(680, 150);
+            this.cmb_GAuto.Location = new System.Drawing.Point(670, 150);
             this.cmb_GAuto.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GAuto.Name = "cmb_GAuto";
             this.cmb_GAuto.Size = new System.Drawing.Size(250, 40);
@@ -405,7 +405,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YAuto.Location = new System.Drawing.Point(425, 150);
+            this.cmb_YAuto.Location = new System.Drawing.Point(415, 150);
             this.cmb_YAuto.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YAuto.Name = "cmb_YAuto";
             this.cmb_YAuto.Size = new System.Drawing.Size(250, 40);
@@ -420,7 +420,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RAuto.Location = new System.Drawing.Point(170, 150);
+            this.cmb_RAuto.Location = new System.Drawing.Point(160, 150);
             this.cmb_RAuto.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RAuto.Name = "cmb_RAuto";
             this.cmb_RAuto.Size = new System.Drawing.Size(250, 40);
@@ -436,7 +436,7 @@ namespace SW25.GUI
             "BUZZER 1",
             "BUZZER 2",
             "BUZZER 3"});
-            this.cmb_BIdle.Location = new System.Drawing.Point(935, 90);
+            this.cmb_BIdle.Location = new System.Drawing.Point(925, 90);
             this.cmb_BIdle.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_BIdle.Name = "cmb_BIdle";
             this.cmb_BIdle.Size = new System.Drawing.Size(250, 40);
@@ -448,7 +448,7 @@ namespace SW25.GUI
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.White;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(935, 40);
+            this.label9.Location = new System.Drawing.Point(925, 40);
             this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(250, 45);
@@ -465,7 +465,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_GIdle.Location = new System.Drawing.Point(680, 90);
+            this.cmb_GIdle.Location = new System.Drawing.Point(670, 90);
             this.cmb_GIdle.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_GIdle.Name = "cmb_GIdle";
             this.cmb_GIdle.Size = new System.Drawing.Size(250, 40);
@@ -477,7 +477,7 @@ namespace SW25.GUI
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.Lime;
             this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(680, 40);
+            this.label7.Location = new System.Drawing.Point(670, 40);
             this.label7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(250, 45);
@@ -494,7 +494,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_YIdle.Location = new System.Drawing.Point(425, 90);
+            this.cmb_YIdle.Location = new System.Drawing.Point(415, 90);
             this.cmb_YIdle.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_YIdle.Name = "cmb_YIdle";
             this.cmb_YIdle.Size = new System.Drawing.Size(250, 40);
@@ -506,7 +506,7 @@ namespace SW25.GUI
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.Yellow;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(425, 40);
+            this.label1.Location = new System.Drawing.Point(415, 40);
             this.label1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(250, 45);
@@ -524,7 +524,7 @@ namespace SW25.GUI
             "OFF",
             "ON",
             "BLINK"});
-            this.cmb_RIdle.Location = new System.Drawing.Point(170, 90);
+            this.cmb_RIdle.Location = new System.Drawing.Point(160, 90);
             this.cmb_RIdle.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.cmb_RIdle.Name = "cmb_RIdle";
             this.cmb_RIdle.Size = new System.Drawing.Size(250, 40);
@@ -536,11 +536,11 @@ namespace SW25.GUI
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.Black;
             this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(10, 390);
+            this.label10.Location = new System.Drawing.Point(12, 390);
             this.label10.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label10.Name = "label10";
             this.label10.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label10.Size = new System.Drawing.Size(150, 40);
+            this.label10.Size = new System.Drawing.Size(135, 40);
             this.label10.TabIndex = 393;
             this.label10.Text = "INITIAL";
             this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -551,11 +551,11 @@ namespace SW25.GUI
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.Black;
             this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(10, 330);
+            this.label8.Location = new System.Drawing.Point(12, 330);
             this.label8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label8.Name = "label8";
             this.label8.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label8.Size = new System.Drawing.Size(150, 40);
+            this.label8.Size = new System.Drawing.Size(135, 40);
             this.label8.TabIndex = 391;
             this.label8.Text = "To STOP";
             this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -566,11 +566,11 @@ namespace SW25.GUI
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(10, 270);
+            this.label4.Location = new System.Drawing.Point(12, 270);
             this.label4.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label4.Name = "label4";
             this.label4.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label4.Size = new System.Drawing.Size(150, 40);
+            this.label4.Size = new System.Drawing.Size(135, 40);
             this.label4.TabIndex = 389;
             this.label4.Text = "ERROR";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -581,7 +581,7 @@ namespace SW25.GUI
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label13.ForeColor = System.Drawing.Color.Red;
             this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(170, 40);
+            this.label13.Location = new System.Drawing.Point(160, 40);
             this.label13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(250, 45);
@@ -595,11 +595,11 @@ namespace SW25.GUI
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(10, 210);
+            this.label6.Location = new System.Drawing.Point(12, 210);
             this.label6.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label6.Name = "label6";
             this.label6.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label6.Size = new System.Drawing.Size(150, 40);
+            this.label6.Size = new System.Drawing.Size(135, 40);
             this.label6.TabIndex = 381;
             this.label6.Text = "MANUAL";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -610,11 +610,11 @@ namespace SW25.GUI
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.Black;
             this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(10, 150);
+            this.label5.Location = new System.Drawing.Point(12, 150);
             this.label5.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label5.Name = "label5";
             this.label5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label5.Size = new System.Drawing.Size(150, 40);
+            this.label5.Size = new System.Drawing.Size(135, 40);
             this.label5.TabIndex = 380;
             this.label5.Text = "AUTO";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -625,11 +625,11 @@ namespace SW25.GUI
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.Black;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(10, 90);
+            this.label3.Location = new System.Drawing.Point(12, 90);
             this.label3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label3.Size = new System.Drawing.Size(150, 40);
+            this.label3.Size = new System.Drawing.Size(135, 40);
             this.label3.TabIndex = 379;
             this.label3.Text = "IDLE";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -643,7 +643,7 @@ namespace SW25.GUI
             this.label2.Location = new System.Drawing.Point(0, 0);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(1200, 30);
+            this.label2.Size = new System.Drawing.Size(1195, 30);
             this.label2.TabIndex = 336;
             this.label2.Text = "TOWER LAMP SETTING";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -656,11 +656,61 @@ namespace SW25.GUI
             this.pnl_Test.Controls.Add(this.cmb_Stat);
             this.pnl_Test.Controls.Add(this.label21);
             this.pnl_Test.Controls.Add(this.label22);
-            this.pnl_Test.Location = new System.Drawing.Point(1210, 0);
+            this.pnl_Test.Location = new System.Drawing.Point(1213, 10);
             this.pnl_Test.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.pnl_Test.Name = "pnl_Test";
-            this.pnl_Test.Size = new System.Drawing.Size(450, 445);
+            this.pnl_Test.Size = new System.Drawing.Size(350, 445);
             this.pnl_Test.TabIndex = 330;
+            // 
+            // btn_Stop
+            // 
+            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop.FlatAppearance.BorderSize = 2;
+            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop.Location = new System.Drawing.Point(10, 90);
+            this.btn_Stop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_Stop.Name = "btn_Stop";
+            this.btn_Stop.Size = new System.Drawing.Size(120, 100);
+            this.btn_Stop.TabIndex = 398;
+            this.btn_Stop.Text = "STOP";
+            this.btn_Stop.UseVisualStyleBackColor = false;
+            this.btn_Stop.Click += new System.EventHandler(this.btn_Stop_Click);
+            // 
+            // btn_Test
+            // 
+            this.btn_Test.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btn_Test.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Test.FlatAppearance.BorderSize = 2;
+            this.btn_Test.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Test.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Test.ForeColor = System.Drawing.Color.White;
+            this.btn_Test.Location = new System.Drawing.Point(150, 90);
+            this.btn_Test.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_Test.Name = "btn_Test";
+            this.btn_Test.Size = new System.Drawing.Size(120, 100);
+            this.btn_Test.TabIndex = 397;
+            this.btn_Test.Text = "TEST";
+            this.btn_Test.UseVisualStyleBackColor = false;
+            this.btn_Test.Click += new System.EventHandler(this.btn_Test_Click);
+            // 
+            // cmb_Stat
+            // 
+            this.cmb_Stat.BackColor = System.Drawing.SystemColors.Window;
+            this.cmb_Stat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmb_Stat.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
+            this.cmb_Stat.FormattingEnabled = true;
+            this.cmb_Stat.Items.AddRange(new object[] {
+            "OFF",
+            "ON",
+            "BLINK"});
+            this.cmb_Stat.Location = new System.Drawing.Point(150, 40);
+            this.cmb_Stat.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.cmb_Stat.Name = "cmb_Stat";
+            this.cmb_Stat.Size = new System.Drawing.Size(184, 40);
+            this.cmb_Stat.TabIndex = 396;
             // 
             // label21
             // 
@@ -672,7 +722,7 @@ namespace SW25.GUI
             this.label21.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
             this.label21.Name = "label21";
             this.label21.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label21.Size = new System.Drawing.Size(150, 40);
+            this.label21.Size = new System.Drawing.Size(120, 40);
             this.label21.TabIndex = 379;
             this.label21.Text = "State";
             this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -686,70 +736,20 @@ namespace SW25.GUI
             this.label22.Location = new System.Drawing.Point(0, 0);
             this.label22.Name = "label22";
             this.label22.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label22.Size = new System.Drawing.Size(450, 30);
+            this.label22.Size = new System.Drawing.Size(350, 30);
             this.label22.TabIndex = 336;
             this.label22.Text = "TEST";
             this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // cmb_Stat
-            // 
-            this.cmb_Stat.BackColor = System.Drawing.SystemColors.Window;
-            this.cmb_Stat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmb_Stat.Font = new System.Drawing.Font("Microsoft Sans Serif", 21F);
-            this.cmb_Stat.FormattingEnabled = true;
-            this.cmb_Stat.Items.AddRange(new object[] {
-            "OFF",
-            "ON",
-            "BLINK"});
-            this.cmb_Stat.Location = new System.Drawing.Point(170, 40);
-            this.cmb_Stat.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.cmb_Stat.Name = "cmb_Stat";
-            this.cmb_Stat.Size = new System.Drawing.Size(260, 40);
-            this.cmb_Stat.TabIndex = 396;
-            // 
-            // btn_Test
-            // 
-            this.btn_Test.BackColor = System.Drawing.Color.RoyalBlue;
-            this.btn_Test.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Test.FlatAppearance.BorderSize = 2;
-            this.btn_Test.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Test.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Test.ForeColor = System.Drawing.Color.White;
-            this.btn_Test.Location = new System.Drawing.Point(310, 90);
-            this.btn_Test.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.btn_Test.Name = "btn_Test";
-            this.btn_Test.Size = new System.Drawing.Size(120, 100);
-            this.btn_Test.TabIndex = 397;
-            this.btn_Test.Text = "TEST";
-            this.btn_Test.UseVisualStyleBackColor = false;
-            this.btn_Test.Click += new System.EventHandler(this.btn_Test_Click);
-            // 
-            // btn_Stop
-            // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
-            this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop.FlatAppearance.BorderSize = 2;
-            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Stop.ForeColor = System.Drawing.Color.White;
-            this.btn_Stop.Location = new System.Drawing.Point(170, 90);
-            this.btn_Stop.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.btn_Stop.Name = "btn_Stop";
-            this.btn_Stop.Size = new System.Drawing.Size(120, 100);
-            this.btn_Stop.TabIndex = 398;
-            this.btn_Stop.Text = "STOP";
-            this.btn_Stop.UseVisualStyleBackColor = false;
-            this.btn_Stop.Click += new System.EventHandler(this.btn_Stop_Click);
-            // 
-            // VwSett_TolLamp
+            // VwSystem_Tower
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.pnl_Test);
             this.Controls.Add(this.panel8);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_TolLamp";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwSystem_Tower";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.panel8.ResumeLayout(false);
             this.pnl_Test.ResumeLayout(false);
             this.ResumeLayout(false);

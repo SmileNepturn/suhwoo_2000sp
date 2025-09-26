@@ -57,7 +57,7 @@ namespace SW25.GUI
             this.col_Code,
             this.col_Name,
             this.col_Description});
-            this.dgv_List.Location = new System.Drawing.Point(0, 0);
+            this.dgv_List.Location = new System.Drawing.Point(10, 10);
             this.dgv_List.Name = "dgv_List";
             this.dgv_List.RowHeadersVisible = false;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -100,15 +100,15 @@ namespace SW25.GUI
             this.col_Description.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.col_Description.Width = 700;
             // 
-            // VwSett_ErrList
+            // VwReport_ErrorList
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.dgv_List);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Margin = new System.Windows.Forms.Padding(0);
-            this.Name = "VwSett_ErrList";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwReport_ErrorList";
+            this.Size = new System.Drawing.Size(1570, 920);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_List)).EndInit();
             this.ResumeLayout(false);
 

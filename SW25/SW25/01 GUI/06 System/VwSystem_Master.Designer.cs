@@ -46,12 +46,11 @@ namespace SW25.GUI
             this.rdb_SplLogDn = new System.Windows.Forms.RadioButton();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.rdb_Csv = new System.Windows.Forms.RadioButton();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.pnl_Base.SuspendLayout();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -60,12 +59,10 @@ namespace SW25.GUI
             // pnl_Base
             // 
             this.pnl_Base.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_Base.Controls.Add(this.panel2);
-            this.pnl_Base.Controls.Add(this.panel1);
-            this.pnl_Base.Controls.Add(this.panel3);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 0);
+            this.pnl_Base.Margin = new System.Windows.Forms.Padding(3, 3, 0, 3);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(830, 900);
+            this.pnl_Base.Size = new System.Drawing.Size(827, 920);
             this.pnl_Base.TabIndex = 0;
             // 
             // panel2
@@ -80,7 +77,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.rdb_VgrdDisable);
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label11);
-            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Location = new System.Drawing.Point(10, 10);
             this.panel2.Margin = new System.Windows.Forms.Padding(0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(820, 216);
@@ -216,7 +213,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.rdb_SplLogDn);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label5);
-            this.panel1.Location = new System.Drawing.Point(0, 226);
+            this.panel1.Location = new System.Drawing.Point(10, 236);
             this.panel1.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(820, 130);
@@ -284,14 +281,6 @@ namespace SW25.GUI
             this.label5.Text = "Spindle Log";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
-            this.flowLayoutPanel1.TabIndex = 1;
-            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -299,7 +288,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.rdb_Csv);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 366);
+            this.panel3.Location = new System.Drawing.Point(10, 376);
             this.panel3.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(820, 130);
@@ -352,16 +341,27 @@ namespace SW25.GUI
             this.label2.Text = "Probe CSV Column Reverse";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // VwSett_Mst1
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(837, 0);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0, 3, 3, 3);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(733, 920);
+            this.flowLayoutPanel1.TabIndex = 1;
+            // 
+            // VwSystem_Master
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.flowLayoutPanel1);
+            this.Controls.Add(this.panel3);
             this.Controls.Add(this.pnl_Base);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_Mst1";
-            this.Size = new System.Drawing.Size(1660, 900);
-            this.pnl_Base.ResumeLayout(false);
+            this.Name = "VwSystem_Master";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);

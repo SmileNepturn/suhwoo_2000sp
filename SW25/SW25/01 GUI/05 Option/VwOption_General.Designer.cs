@@ -36,11 +36,13 @@ namespace SW25.GUI
             this.label5 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.txt_AutoLevel = new SwComponent.ExTextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.txt_DelLog = new SwComponent.ExTextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.radioButton2 = new System.Windows.Forms.RadioButton();
@@ -48,8 +50,6 @@ namespace SW25.GUI
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.txt_AutoLevel = new SwComponent.ExTextBox();
-            this.txt_DelLog = new SwComponent.ExTextBox();
             this.pnl_Base.SuspendLayout();
             this.pnl_AutoLevel.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -62,9 +62,10 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.pnl_AutoLevel);
             this.pnl_Base.Controls.Add(this.panel1);
             this.pnl_Base.Controls.Add(this.panel2);
-            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Margin = new System.Windows.Forms.Padding(3, 3, 0, 3);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(830, 900);
+            this.pnl_Base.Size = new System.Drawing.Size(830, 910);
             this.pnl_Base.TabIndex = 0;
             // 
             // pnl_AutoLevel
@@ -124,6 +125,24 @@ namespace SW25.GUI
             this.label1.Text = "Time after which the permission level automatically reverts to OPERATOR. \r\nSet to" +
     " 0 to disable.";
             this.label1.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_AutoLevel
+            // 
+            this.txt_AutoLevel.ExMax = 10D;
+            this.txt_AutoLevel.ExMin = 0D;
+            this.txt_AutoLevel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_AutoLevel.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_AutoLevel.ExWaterMark = "0";
+            this.txt_AutoLevel.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_AutoLevel.ForeColor = System.Drawing.Color.Black;
+            this.txt_AutoLevel.IsPadEditing = false;
+            this.txt_AutoLevel.IsWaterMarkSuppressed = false;
+            this.txt_AutoLevel.Location = new System.Drawing.Point(600, 70);
+            this.txt_AutoLevel.Name = "txt_AutoLevel";
+            this.txt_AutoLevel.Size = new System.Drawing.Size(150, 40);
+            this.txt_AutoLevel.TabIndex = 311;
+            this.txt_AutoLevel.Text = "0";
+            this.txt_AutoLevel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label12
             // 
@@ -195,6 +214,24 @@ namespace SW25.GUI
             this.label3.TabIndex = 312;
             this.label3.Text = "Delete logs older than the specified number of days. \r\nSet to 0 to disable.";
             this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_DelLog
+            // 
+            this.txt_DelLog.ExMax = 60D;
+            this.txt_DelLog.ExMin = 0D;
+            this.txt_DelLog.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_DelLog.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_DelLog.ExWaterMark = "0";
+            this.txt_DelLog.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_DelLog.ForeColor = System.Drawing.Color.Black;
+            this.txt_DelLog.IsPadEditing = false;
+            this.txt_DelLog.IsWaterMarkSuppressed = false;
+            this.txt_DelLog.Location = new System.Drawing.Point(600, 70);
+            this.txt_DelLog.Name = "txt_DelLog";
+            this.txt_DelLog.Size = new System.Drawing.Size(150, 40);
+            this.txt_DelLog.TabIndex = 311;
+            this.txt_DelLog.Text = "0";
+            this.txt_DelLog.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label4
             // 
@@ -291,54 +328,21 @@ namespace SW25.GUI
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(840, 0);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(0, 3, 3, 3);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(730, 920);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
-            // txt_AutoLevel
-            // 
-            this.txt_AutoLevel.ExMax = 10D;
-            this.txt_AutoLevel.ExMin = 0D;
-            this.txt_AutoLevel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_AutoLevel.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_AutoLevel.ExWaterMark = "0";
-            this.txt_AutoLevel.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_AutoLevel.ForeColor = System.Drawing.Color.Black;
-            this.txt_AutoLevel.IsWaterMarkSuppressed = false;
-            this.txt_AutoLevel.Location = new System.Drawing.Point(600, 70);
-            this.txt_AutoLevel.Name = "txt_AutoLevel";
-            this.txt_AutoLevel.Size = new System.Drawing.Size(150, 40);
-            this.txt_AutoLevel.TabIndex = 311;
-            this.txt_AutoLevel.Text = "0";
-            this.txt_AutoLevel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_DelLog
-            // 
-            this.txt_DelLog.ExMax = 60D;
-            this.txt_DelLog.ExMin = 0D;
-            this.txt_DelLog.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_DelLog.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_DelLog.ExWaterMark = "0";
-            this.txt_DelLog.Font = new System.Drawing.Font("Arial", 21F);
-            this.txt_DelLog.ForeColor = System.Drawing.Color.Black;
-            this.txt_DelLog.IsWaterMarkSuppressed = false;
-            this.txt_DelLog.Location = new System.Drawing.Point(600, 70);
-            this.txt_DelLog.Name = "txt_DelLog";
-            this.txt_DelLog.Size = new System.Drawing.Size(150, 40);
-            this.txt_DelLog.TabIndex = 311;
-            this.txt_DelLog.Text = "0";
-            this.txt_DelLog.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // VwSett_OptGen
+            // VwOption_General
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.pnl_Base);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_OptGen";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Name = "VwOption_General";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.ResumeLayout(false);
             this.pnl_AutoLevel.ResumeLayout(false);
             this.pnl_AutoLevel.PerformLayout();

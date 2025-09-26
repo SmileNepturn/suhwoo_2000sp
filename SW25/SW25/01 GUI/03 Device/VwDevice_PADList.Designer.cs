@@ -82,7 +82,6 @@ namespace SW25.GUI
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel3.Controls.Add(this.btn_Apply);
             this.panel3.Controls.Add(this.lbx_List);
             this.panel3.Controls.Add(this.btn_New);
@@ -127,7 +126,7 @@ namespace SW25.GUI
             this.lbx_List.ItemHeight = 50;
             this.lbx_List.Location = new System.Drawing.Point(0, 30);
             this.lbx_List.Name = "lbx_List";
-            this.lbx_List.Size = new System.Drawing.Size(467, 858);
+            this.lbx_List.Size = new System.Drawing.Size(467, 860);
             this.lbx_List.TabIndex = 311;
             this.lbx_List.SelectedIndexChanged += new System.EventHandler(this.lbx_List_SelectedIndexChanged);
             // 
@@ -141,7 +140,7 @@ namespace SW25.GUI
             this.label3.Location = new System.Drawing.Point(0, 0);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(648, 30);
+            this.label3.Size = new System.Drawing.Size(650, 30);
             this.label3.TabIndex = 309;
             this.label3.Text = "List";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

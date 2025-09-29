@@ -83,6 +83,10 @@ namespace SW25
             this.btnConn_Stop = new System.Windows.Forms.Button();
             this.tab_Tester = new System.Windows.Forms.TabPage();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.label51 = new System.Windows.Forms.Label();
+            this.btnMsg_S10F1TerminalReq = new System.Windows.Forms.Button();
+            this.txtM_MSG = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btnA_UdUnloadReq = new System.Windows.Forms.Button();
             this.btnA_UdLoadComp = new System.Windows.Forms.Button();
@@ -254,10 +258,6 @@ namespace SW25
             this.lbl_ControlStatus = new System.Windows.Forms.ToolStripLabel();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.Update_Timer = new System.Windows.Forms.Timer(this.components);
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.label51 = new System.Windows.Forms.Label();
-            this.btnMsg_S10F1TerminalReq = new System.Windows.Forms.Button();
-            this.txtM_MSG = new System.Windows.Forms.TextBox();
             this.tabControl.SuspendLayout();
             this.tab_Main.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -273,6 +273,7 @@ namespace SW25
             this.panel6.SuspendLayout();
             this.tab_Tester.SuspendLayout();
             this.panel4.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.grpVerification.SuspendLayout();
@@ -287,7 +288,6 @@ namespace SW25
             this.pnl_SLTConfig.SuspendLayout();
             this.panel12.SuspendLayout();
             this.toolStrip1.SuspendLayout();
-            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl
@@ -446,6 +446,7 @@ namespace SW25
             this.dgv_CarrierList.RowTemplate.Height = 23;
             this.dgv_CarrierList.Size = new System.Drawing.Size(491, 548);
             this.dgv_CarrierList.TabIndex = 2;
+            this.dgv_CarrierList.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgv_CarrierList_CellFormatting);
             // 
             // Column1
             // 
@@ -848,6 +849,45 @@ namespace SW25
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(481, 584);
             this.panel4.TabIndex = 11;
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.label51);
+            this.groupBox3.Controls.Add(this.btnMsg_S10F1TerminalReq);
+            this.groupBox3.Controls.Add(this.txtM_MSG);
+            this.groupBox3.Location = new System.Drawing.Point(9, 515);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(469, 57);
+            this.groupBox3.TabIndex = 36;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "MSG";
+            // 
+            // label51
+            // 
+            this.label51.Location = new System.Drawing.Point(10, 20);
+            this.label51.Name = "label51";
+            this.label51.Size = new System.Drawing.Size(45, 23);
+            this.label51.TabIndex = 26;
+            this.label51.Text = "TEXT";
+            this.label51.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // btnMsg_S10F1TerminalReq
+            // 
+            this.btnMsg_S10F1TerminalReq.Location = new System.Drawing.Point(310, 10);
+            this.btnMsg_S10F1TerminalReq.Name = "btnMsg_S10F1TerminalReq";
+            this.btnMsg_S10F1TerminalReq.Size = new System.Drawing.Size(148, 43);
+            this.btnMsg_S10F1TerminalReq.TabIndex = 12;
+            this.btnMsg_S10F1TerminalReq.Text = "S10F1 TerminalRequest";
+            this.btnMsg_S10F1TerminalReq.UseVisualStyleBackColor = true;
+            this.btnMsg_S10F1TerminalReq.Click += new System.EventHandler(this.btnMsg_S10F1TerminalReq_Click);
+            // 
+            // txtM_MSG
+            // 
+            this.txtM_MSG.Location = new System.Drawing.Point(54, 20);
+            this.txtM_MSG.Name = "txtM_MSG";
+            this.txtM_MSG.Size = new System.Drawing.Size(250, 22);
+            this.txtM_MSG.TabIndex = 27;
+            this.txtM_MSG.Text = "\'Suhwoo Text\' test ";
             // 
             // groupBox2
             // 
@@ -2563,45 +2603,6 @@ namespace SW25
             this.Update_Timer.Interval = 500;
             this.Update_Timer.Tick += new System.EventHandler(this.Update_Timer_Tick);
             // 
-            // groupBox3
-            // 
-            this.groupBox3.Controls.Add(this.label51);
-            this.groupBox3.Controls.Add(this.btnMsg_S10F1TerminalReq);
-            this.groupBox3.Controls.Add(this.txtM_MSG);
-            this.groupBox3.Location = new System.Drawing.Point(9, 515);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(469, 57);
-            this.groupBox3.TabIndex = 36;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "MSG";
-            // 
-            // label51
-            // 
-            this.label51.Location = new System.Drawing.Point(10, 20);
-            this.label51.Name = "label51";
-            this.label51.Size = new System.Drawing.Size(45, 23);
-            this.label51.TabIndex = 26;
-            this.label51.Text = "TEXT";
-            this.label51.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // btnMsg_S10F1TerminalReq
-            // 
-            this.btnMsg_S10F1TerminalReq.Location = new System.Drawing.Point(310, 10);
-            this.btnMsg_S10F1TerminalReq.Name = "btnMsg_S10F1TerminalReq";
-            this.btnMsg_S10F1TerminalReq.Size = new System.Drawing.Size(148, 43);
-            this.btnMsg_S10F1TerminalReq.TabIndex = 12;
-            this.btnMsg_S10F1TerminalReq.Text = "S10F1 TerminalRequest";
-            this.btnMsg_S10F1TerminalReq.UseVisualStyleBackColor = true;
-            this.btnMsg_S10F1TerminalReq.Click += new System.EventHandler(this.btnMsg_S10F1TerminalReq_Click);
-            // 
-            // txtM_MSG
-            // 
-            this.txtM_MSG.Location = new System.Drawing.Point(54, 20);
-            this.txtM_MSG.Name = "txtM_MSG";
-            this.txtM_MSG.Size = new System.Drawing.Size(250, 22);
-            this.txtM_MSG.TabIndex = 27;
-            this.txtM_MSG.Text = "\'Suhwoo Text\' test ";
-            // 
             // FormGEM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 12F);
@@ -2635,6 +2636,8 @@ namespace SW25
             this.panel6.ResumeLayout(false);
             this.tab_Tester.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -2658,8 +2661,6 @@ namespace SW25
             this.panel12.PerformLayout();
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
-            this.groupBox3.ResumeLayout(false);
-            this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

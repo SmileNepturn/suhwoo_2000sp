@@ -1242,19 +1242,19 @@ namespace SW25
             if (string.IsNullOrWhiteSpace(sRecipeName))
             { return; }
 
-            string PATH_DEVICE = Paths.BASE + "Device\\";
+            string PATH_DEVICE = Paths.RECIPE;
 
             string[] sSeparators = new string[] { "\\" };
             string[] sSplitPath = sRecipeName.Split(sSeparators, StringSplitOptions.RemoveEmptyEntries);
             int iLen = sSplitPath.Length;
             if (iLen >= 2)
             {
-                sRecipeName = sSplitPath[iLen - 2] + "\\" + sSplitPath[iLen - 1].Replace(".dev", "");
+                sRecipeName = sSplitPath[iLen - 2] + "\\" + sSplitPath[iLen - 1].Replace(".rcp", "");
             }
             else
             {
                 string sName = Data.DevCur.Replace(PATH_DEVICE, "");
-                sRecipeName = sName.Replace(".dev", "");
+                sRecipeName = sName.Replace(".rcp", "");
             }
         }
         /// <summary>
@@ -1553,7 +1553,7 @@ namespace SW25
             DirectoryInfo d;
             FileInfo[] fs;
 
-            spath = string.Format("{0}\\{1}.dev", RecipePath, strPPID);
+            spath = string.Format("{0}{1}.rcp", RecipePath, strPPID);
 
             if (File.Exists(spath)) return true;
             else return false;
@@ -1614,11 +1614,11 @@ namespace SW25
 
             if (gemConfig.UseRecipeFolder)
             {
-                Files = d.GetFiles("*.dev"); //Getting Text files
+                Files = d.GetFiles("*.rcp"); //Getting Text files
                 foreach (FileInfo file in Files)
                 {
 
-                    string filename = file.Name.Replace(".dev", "");
+                    string filename = file.Name.Replace(".rcp", "");
                     //filename = string.Format("{0}\\{1}", di.Name, filename);
                     PPIDList.Add(filename);
                     gemData.mDevice_List.Add(filename);
@@ -1634,13 +1634,13 @@ namespace SW25
                 foreach (DirectoryInfo di in dir)
                 {
                     //string strFullPath = strRecipePolder + "\\" + di.Name + "\\";
-                    string strFullPath = string.Format("{0}\\{1}", strRecipePolder, di.Name);
+                    string strFullPath = string.Format("{0}{1}", strRecipePolder, di.Name);
 
                     DirectoryInfo e = new DirectoryInfo(strFullPath);
-                    Files = e.GetFiles("*.dev"); //Getting Text files
+                    Files = e.GetFiles("*.rcp"); //Getting Text files
                     foreach (FileInfo file in Files)
                     {
-                        string filename = file.Name.Replace(".dev", "");
+                        string filename = file.Name.Replace(".rcp", "");
                         filename = string.Format("{0}\\{1}", di.Name, filename);
                         PPIDList.Add(filename);
                         gemData.mDevice_List.Add(filename);
@@ -2199,7 +2199,7 @@ namespace SW25
                 Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name = sName.Replace(".rcp", "");
             }
 
-            gemData.m_sPPID = PATH_DEVICE /*+ $"{Data.DevGr}\\{Data.Dev.sName}.dev"*/;
+            gemData.m_sPPID = PATH_DEVICE /*+ $"{Data.DevGr}\\{Data.Dev.sName}.rcp"*/;
 
             //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Initial_PPID_SVID_SET() Start {0} {1}", Data.DevCur, Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name));
 
@@ -6395,7 +6395,7 @@ namespace SW25
         /// <param name="iStat"></param>
         public void Set_ProcStateChange(EState iStat)
         {
-            string PATH_DEVICE = Paths.BASE + "Device\\";
+            string PATH_DEVICE = Paths.RECIPE;
 
             int tempStatus = 0;
             //if (CLicense.isSGEM != true) return;
@@ -6408,7 +6408,7 @@ namespace SW25
             if (iStat == EState.AUTO || iStat == EState.MANUAL)
             {
                 //2022.07.01 SVID PPID와 실제 Recipe가 다름. 설비가 시작할때마다 변경.
-                string sPPID = PATH_DEVICE /*+ $"{Data.DevGr}\\{Data.Dev.sName}.dev"*/;
+                string sPPID = PATH_DEVICE /*+ $"{Data.DevGr}\\{Data.Dev.sName}.rcp"*/;
                 sPPID = SetRecipeName(sPPID);
 
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), eSVID.Current_PPID.ToString(), sPPID);
@@ -6713,7 +6713,7 @@ namespace SW25
             string sPPID = string.Empty;
 
             string t = @"\";
-            string filename = sPath.Replace(".dev", "");
+            string filename = sPath.Replace(".rcp", "");
             string[] path = filename.Split(new string[] { t }, StringSplitOptions.None);
 
             if (gemConfig.UseRecipeFolder)

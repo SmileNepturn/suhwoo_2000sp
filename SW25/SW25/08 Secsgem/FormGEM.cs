@@ -1,16 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System.Diagnostics;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using static SW25.CLotManager;
 using static SW25.GemEnum;
-
-using System.Diagnostics;
 
 
 namespace SW25
@@ -29,6 +23,8 @@ namespace SW25
                 init();  // 폼이 사용자에게 보인 직후 실행}
 
                 BeginInvoke(new Action(() => this.ActiveControl = null));
+
+                ApplyGemTheme();
             };
 
             if (Data.IsVirtual == false)
@@ -53,6 +49,31 @@ namespace SW25
             }
 
             InitConfigurationUI();
+        }
+        /// <summary>
+        /// Form 안의 모든 버튼에 Flat 스타일과 색상 적용
+        /// </summary>
+        private void ApplyFlatStyleToButtons(Control parent)
+        {
+            foreach (Control ctrl in parent.Controls)
+            {
+                if (ctrl is Button btn)
+                {
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.FlatAppearance.BorderSize = 0;
+
+                    // 기본 색상
+                    btn.BackColor = Color.FromArgb(224, 224, 224);
+                    btn.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+
+                    // Hover 색상
+                    btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(100, 181, 246);
+                }
+
+                // 패널, 그룹박스 안에 있는 버튼도 처리
+                if (ctrl.HasChildren)
+                    ApplyFlatStyleToButtons(ctrl);
+            }
         }
 
         /// <summary>
@@ -290,13 +311,15 @@ namespace SW25
                                 lblComm_Status.Text = GemEnum.eCommunication.NotCommunicating.ToString();
                                 lblComm_Status.BackColor = GEM.clrA_WRC[Convert.ToInt32(GemEnum.eCommunication.NotCommunicating)];
                             }
-                            
+
                         }
                         break;
                     case eEventId.Connection:
                         { // SecsGem 연결 상태
                             lbl_Connection.Text = (string)obj.AdditionalInfo;
-                            lblConn_Status.Text = (string)obj.AdditionalInfo;
+                            //lblConn_Status.Text = (string)obj.AdditionalInfo;
+
+                            SetStatusLabel(lblConn_Status, (string)obj.AdditionalInfo);
 
                             if (obj.AdditionalInfo.Equals("Disconnected"))
                             {
@@ -336,14 +359,14 @@ namespace SW25
                         }
                         break;
 
-                    //case "Event":
-                    //    {// CarrierList처리
-                    //       
-                    //    }
-                    //    break;
+                        //case "Event":
+                        //    {// CarrierList처리
+                        //       
+                        //    }
+                        //    break;
                 }
             }
-              
+
         }
         /// <summary>
         /// Lot화면 GrideView 그리기
@@ -383,7 +406,7 @@ namespace SW25
                     int iNumber = i;
                     int iStatus = 0;
                     string[] sdata = new string[4];
-                    sdata[0] = (iNumber+1).ToString();
+                    sdata[0] = (iNumber + 1).ToString();
                     sdata[1] = pMLOT.GetLotID(i);
                     sdata[2] = pMLOT.GetCarrierID(i);
                     iStatus = pMLOT.GetCarrierStatus(i);
@@ -424,11 +447,11 @@ namespace SW25
                         // 존재하지 않거나 맞지 않는 Status
                     }
 
-                //    string[] item = new string[] {
-                //sdata[0], sdata[1], sdata[2] };
+                    //    string[] item = new string[] {
+                    //sdata[0], sdata[1], sdata[2] };
 
-                //    dgv_CarrierList.Rows.Insert(0, item);
-                //    dgv_CarrierList.AutoResizeColumns();
+                    //    dgv_CarrierList.Rows.Insert(0, item);
+                    //    dgv_CarrierList.AutoResizeColumns();
 
                     dgv_CarrierList[0, iNumber].Value = sdata[0];
                     dgv_CarrierList[1, iNumber].Value = sdata[1];
@@ -632,99 +655,192 @@ namespace SW25
         }
 
         #region GEM - button event
+
+        #region UI Style
+        // 폼 전체
+        private void ApplyGemTheme()
+        {
+            //Form 전체 밝게
+            this.BackColor = Color.FromArgb(240, 240, 240);
+            this.ForeColor = Color.Black;
+
+            panel6.BackColor = Color.FromArgb(230, 230, 230);
+            pnl_Licence.BackColor = Color.FromArgb(230, 230, 230);
+            pnl_SLTConfig.BackColor = Color.FromArgb(230, 230, 230);
+
+            foreach (var lbl in new[] { label33, label34, label35 })
+            {
+                lbl.BackColor = Color.FromArgb(60, 63, 65);
+                lbl.ForeColor = Color.White;
+            }
+
+            StyleGrid(dgv_CarrierList);
+            StyleGrid(grv_Terminal);
+
+            txtMessage.BackColor = Color.White;
+            txtMessage.ForeColor = Color.Black;
+
+            listEqLog.BackColor = Color.FromArgb(30, 30, 30);
+            listEqLog.ForeColor = Color.LightGray;
+
+            foreach (Control ctrl in this.Controls)
+            {
+                if (ctrl is Button btn)
+                {
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.FlatAppearance.BorderSize = 0;
+                    btn.BackColor = Color.LightGray;
+                    btn.ForeColor = Color.Black;
+                }
+            }
+        }
+        // DataGridView 스타일 공통 함수
+        private void StyleGrid(DataGridView grid)
+        {
+            grid.BorderStyle = BorderStyle.None;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grid.RowHeadersVisible = false;
+            grid.AllowUserToAddRows = false;
+            grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            grid.MultiSelect = false;
+            grid.EnableHeadersVisualStyles = false;
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grid.DefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+
+            // 일반 색상
+            grid.BackgroundColor = Color.White;
+            grid.GridColor = Color.FromArgb(200, 200, 200);
+
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235);
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+
+            grid.DefaultCellStyle.BackColor = Color.White;
+            grid.DefaultCellStyle.ForeColor = Color.Black;
+
+            grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+
+            // 선택 색상 무효화
+            grid.DefaultCellStyle.SelectionBackColor = grid.DefaultCellStyle.BackColor;
+            grid.DefaultCellStyle.SelectionForeColor = grid.DefaultCellStyle.ForeColor;
+
+            grid.AlternatingRowsDefaultCellStyle.SelectionBackColor = grid.AlternatingRowsDefaultCellStyle.BackColor;
+            grid.AlternatingRowsDefaultCellStyle.SelectionForeColor = grid.AlternatingRowsDefaultCellStyle.ForeColor;
+        }
+
+
+        // 상태 라벨 스타일
+        private void SetStatusLabel(Label lbl, string state)
+        {
+            lbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lbl.TextAlign = ContentAlignment.MiddleCenter;
+
+            switch (state)
+            {
+                case "Disconnected":
+                    lbl.Text = "● Disconnected";
+                    lbl.ForeColor = Color.White;
+                    lbl.BackColor = Color.FromArgb(211, 47, 47); // 빨강
+                    break;
+
+                case "Connected":
+                    lbl.Text = "● Connected";
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.FromArgb(129, 199, 132); // 밝은 초록
+                    break;
+
+                case "Not Communication":
+                    lbl.Text = "● Not Communication";
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.FromArgb(255, 213, 79); // 노랑
+                    break;
+
+                case "Communicating":
+                    lbl.Text = "● Communicating";
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.FromArgb(128, 222, 234); // 밝은 하늘색
+                    break;
+
+                case "Offline":
+                    lbl.Text = "● Offline";
+                    lbl.ForeColor = Color.White;
+                    lbl.BackColor = Color.FromArgb(244, 67, 54); // 진한 빨강
+                    break;
+
+                case "Local":
+                    lbl.Text = "● Local";
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.Gold;
+                    break;
+
+                case "Remote":
+                    lbl.Text = "● Remote";
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.LightSkyBlue;
+                    break;
+
+                default:
+                    lbl.Text = "● " + state;
+                    lbl.ForeColor = Color.Black;
+                    lbl.BackColor = Color.Gray;
+                    break;
+            }
+        }
+
+        // 상태별 버튼 스타일
         private void UpdateButtonState(string strControlStatus)
         {
-            if (strControlStatus == "Stop")
+            void StyleButton(Button btn, bool enabled, Color back, string text, bool bold = false)
             {
-                // Start 활성화
-                btnConn_Start.Enabled = true;
-                btnConn_Start.BackColor = Color.LightGreen;
-                btnConn_Start.ForeColor = Color.Black;
-                btnConn_Start.Font = new Font(btnConn_Start.Font, FontStyle.Bold);
+                btn.Enabled = enabled;
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 0;
+                btn.Text = text;
+                btn.BackColor = back;
 
-                // Stop 비활성화
-                btnConn_Stop.Enabled = false;
-                btnConn_Stop.BackColor = Color.LightGray;
-                btnConn_Stop.ForeColor = Color.DarkGray;
-                btnConn_Stop.Font = new Font(btnConn_Stop.Font, FontStyle.Regular);
+                // 밝은 배경이면 검정 글자, 어두우면 흰 글자
+                float brightness = back.GetBrightness();
+                btn.ForeColor = (brightness > 0.6f) ? Color.Black : Color.White;
+
+                btn.Font = new Font(btn.Font.FontFamily, btn.Font.Size, bold ? FontStyle.Bold : FontStyle.Regular);
             }
-            else if (strControlStatus == "Start")
+
+            switch (strControlStatus)
             {
-                // Start 비활성화
-                btnConn_Start.Enabled = false;
-                btnConn_Start.BackColor = Color.LightGray;
-                btnConn_Start.ForeColor = Color.DarkGray;
-                btnConn_Start.Font = new Font(btnConn_Stop.Font, FontStyle.Regular);
+                case "Stop":
+                    StyleButton(btnConn_Start, true, Color.LightGreen, "● Start", true);
+                    StyleButton(btnConn_Stop, false, Color.LightGray, "● Stop");
+                    break;
 
-                // Stop 활성화
-                btnConn_Stop.Enabled = true;
-                btnConn_Stop.BackColor = Color.IndianRed;
-                btnConn_Stop.ForeColor = Color.White;
-                btnConn_Stop.Font = new Font(btnConn_Stop.Font, FontStyle.Bold);
-            }
-            else if (strControlStatus == "Remote")
-            {
-                // Remote 비활성화
-                btnCont_Remote.Enabled = false;
-                btnCont_Remote.BackColor = Color.LightGray;
-                btnCont_Remote.ForeColor = Color.DarkGray;
-                btnCont_Remote.Font = new Font(btnCont_Remote.Font, FontStyle.Regular);
+                case "Start":
+                    StyleButton(btnConn_Start, false, Color.LightGray, "● Start");
+                    StyleButton(btnConn_Stop, true, Color.IndianRed, "● Stop", true);
+                    break;
 
-                // Offline 활성화
-                btnCont_Offline.Enabled = true;
-                btnCont_Offline.BackColor = Color.IndianRed;
-                btnCont_Offline.ForeColor = Color.White;
-                btnCont_Offline.Font = new Font(btnCont_Offline.Font, FontStyle.Bold);
+                case "Remote":
+                    StyleButton(btnCont_Remote, false, Color.LightGray, "● Remote");
+                    StyleButton(btnCont_Offline, true, Color.IndianRed, "● Offline", true);
+                    StyleButton(btnCont_Local, true, Color.Gold, "● Local", true);
+                    break;
 
-                // Local 활성화
-                btnCont_Local.Enabled = true;
-                btnCont_Local.BackColor = Color.Gold;
-                btnCont_Local.ForeColor = Color.Indigo;
-                btnCont_Local.Font = new Font(btnCont_Local.Font, FontStyle.Bold);
-            }
-            else if (strControlStatus == "Local")
-            {
-                // Remote 활성화
-                btnCont_Remote.Enabled = true;
-                btnCont_Remote.BackColor = Color.LightGreen;
-                btnCont_Remote.ForeColor = Color.Black;
-                btnCont_Remote.Font = new Font(btnCont_Remote.Font, FontStyle.Bold);
+                case "Local":
+                    StyleButton(btnCont_Remote, true, Color.LightGreen, "● Remote", true);
+                    StyleButton(btnCont_Offline, true, Color.IndianRed, "● Offline", true);
+                    StyleButton(btnCont_Local, false, Color.LightGray, "● Local");
+                    break;
 
-                // Offline 활성화
-                btnCont_Offline.Enabled = true;
-                btnCont_Offline.BackColor = Color.IndianRed;
-                btnCont_Offline.ForeColor = Color.White;
-                btnCont_Offline.Font = new Font(btnCont_Offline.Font, FontStyle.Bold);
-
-                // Local 비활성화
-                btnCont_Local.Enabled = false;
-                btnCont_Local.BackColor = Color.LightGray;
-                btnCont_Local.ForeColor = Color.DarkGray;
-                btnCont_Local.Font = new Font(btnCont_Local.Font, FontStyle.Regular);
-            }
-            else if (strControlStatus == "Offline")
-            {
-                // Remote 활성화
-                btnCont_Remote.Enabled = true;
-                btnCont_Remote.BackColor = Color.LightGreen;
-                btnCont_Remote.ForeColor = Color.Black;
-                btnCont_Remote.Font = new Font(btnCont_Remote.Font, FontStyle.Bold);
-
-                // Offline 비활성화
-                btnCont_Offline.Enabled = false;
-                btnCont_Offline.BackColor = Color.LightGray;
-                btnCont_Offline.ForeColor = Color.DarkGray;
-                btnCont_Offline.Font = new Font(btnCont_Offline.Font, FontStyle.Regular);
-
-                // Local 활성화
-                btnCont_Local.Enabled = true;
-                btnCont_Local.BackColor = Color.Gold;
-                btnCont_Local.ForeColor = Color.Indigo;
-                btnCont_Local.Font = new Font(btnCont_Local.Font, FontStyle.Bold);
+                case "Offline":
+                    StyleButton(btnCont_Remote, true, Color.LightGreen, "● Remote", true);
+                    StyleButton(btnCont_Offline, false, Color.LightGray, "● Offline");
+                    StyleButton(btnCont_Local, true, Color.Gold, "● Local", true);
+                    break;
             }
 
             this.BeginInvoke(new Action(() => this.ActiveControl = null));
         }
+        #endregion UI Style
+
         private void btnConn_Start_Click(object sender, EventArgs e)
         {
             cSecsGem.Start_GEM();
@@ -745,18 +861,18 @@ namespace SW25
         {
             //cSecsGem.mgem.GoOffline();
             cSecsGem.OnOffline(true);
-           // GoOffline();
+            // GoOffline();
         }
         private void btnCont_Local_Click(object sender, EventArgs e)
         {
             // cSecsGem.OnOnlineLocal();
             cSecsGem.mgem.GoOnlineLocal();
-           // GoLocal();
+            // GoLocal();
         }
         private void btnCont_Remote_Click(object sender, EventArgs e)
         {
             cSecsGem.mgem.GoOnlineRemote();
-           // GoRemote();
+            // GoRemote();
         }
         private void btnHSMS_Save_Click(object sender, EventArgs e)
         {
@@ -826,7 +942,7 @@ namespace SW25
             cboDevice.Items.Clear();
 
             List<string> ppidList = cSecsGem.Get_DeviceFileList();
-            foreach(string id in ppidList)
+            foreach (string id in ppidList)
             {
                 cboDevice.Items.Add(id);
             }
@@ -1207,7 +1323,7 @@ namespace SW25
             //OnMagazineEnd(sMGZId, nMGZPort);
             cSecsGem.OnMagazineEnd(nMGZPort);
         }
-        
+
         private void btnEtc_S14F1AttrReq_Click(object sender, EventArgs e)
         {
             cSecsGem.OnS14F1_GetAttrRequest(txtEtc_CarrierID.Text);
@@ -1259,7 +1375,7 @@ namespace SW25
 
         private void btnStrip_ShiftStripData_Click(object sender, EventArgs e)
         {
-            if(!string.IsNullOrEmpty(txtStrip_Src.Text) && !string.IsNullOrEmpty(txtStrip_Dest.Text))
+            if (!string.IsNullOrEmpty(txtStrip_Src.Text) && !string.IsNullOrEmpty(txtStrip_Dest.Text))
             {
                 cSecsGem.Strip_Data_Shift(Convert.ToInt32(txtStrip_Src.Text), Convert.ToInt32(txtStrip_Dest.Text));
             }
@@ -1267,7 +1383,8 @@ namespace SW25
 
         private void btnEtc_SLTFileCreate_Click(object sender, EventArgs e)
         {
-            SLTFileInfo fileInfo = new SLTFileInfo {
+            SLTFileInfo fileInfo = new SLTFileInfo
+            {
                 Strip_ID = txtEtc_CarrierID.Text,
             };
             cSecsGem.OnCreate_SLTFile(fileInfo);
@@ -1301,7 +1418,7 @@ namespace SW25
             //        CVAR.cMariadb.InsertErrorData(err);
             //    }
             //}
-            
+
         }
 
         private void button6_Click(object sender, EventArgs e)
@@ -1412,6 +1529,18 @@ namespace SW25
             { return; }
 
             cSecsGem.SendS10F1_TerminalRequest(txtM_MSG.Text);
+        }
+
+        private void dgv_CarrierList_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            {
+                var cell = dgv_CarrierList[e.ColumnIndex, e.RowIndex];
+
+                // 선택 효과 제거 → Status 색상 유지
+                e.CellStyle.SelectionBackColor = cell.Style.BackColor.IsEmpty ? cell.InheritedStyle.BackColor : cell.Style.BackColor;
+                e.CellStyle.SelectionForeColor = cell.Style.ForeColor.IsEmpty ? cell.InheritedStyle.ForeColor : cell.Style.ForeColor;
+            }
         }
     }
 }

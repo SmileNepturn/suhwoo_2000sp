@@ -344,11 +344,11 @@ namespace SW25
         /// <summary>
         /// host
         /// </summary>
-        public static readonly string sPath_Host = Paths.BASE + "Device\\HOST";
+        public static readonly string sPath_Host = Paths.RECIPE + "HOST";
         /// <summary>
         /// using
         /// </summary>
-        public static readonly string sPath_Using = Paths.BASE + "Device\\" + "RMS\\";
+        public static readonly string sPath_Using = Paths.RECIPE + "RMS\\";
         //public static readonly string sPath_Using = Application.StartupPath + "\\Device\\GEM";
         /// <summary>
         /// test

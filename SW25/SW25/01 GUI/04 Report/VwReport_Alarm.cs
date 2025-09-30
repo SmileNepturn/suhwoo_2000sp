@@ -100,7 +100,7 @@ namespace SW25.GUI
             dgv_View.Columns["Code"].HeaderText = "Code";
             dgv_View.Columns["Message"].HeaderText = "Message";
             dgv_View.Columns["Time"].HeaderText = "Time";
-            dgv_View.Columns["Time"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dgv_View.Columns["Time"].Width = 180;
             dgv_View.Columns["Message"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
             dgv_View.ReadOnly = true;

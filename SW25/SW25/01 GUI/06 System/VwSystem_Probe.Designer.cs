@@ -34,8 +34,6 @@ namespace SW25.GUI
             this.pnl_pbtn = new System.Windows.Forms.Panel();
             this.cmb_Baud = new System.Windows.Forms.ComboBox();
             this.cmb_Port = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.btn_Read = new System.Windows.Forms.Button();
             this.btn_Close = new System.Windows.Forms.Button();
             this.btn_Open = new System.Windows.Forms.Button();
@@ -109,6 +107,10 @@ namespace SW25.GUI
             this.txt_TblSpeed = new SwComponent.ExTextBox();
             this.label41 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.lbl_Stat = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
             this.pnl_pbtn.SuspendLayout();
             this.panel4.SuspendLayout();
             this.pnl_Test.SuspendLayout();
@@ -119,10 +121,12 @@ namespace SW25.GUI
             // 
             this.pnl_pbtn.BackColor = System.Drawing.Color.White;
             this.pnl_pbtn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_pbtn.Controls.Add(this.label12);
+            this.pnl_pbtn.Controls.Add(this.label10);
+            this.pnl_pbtn.Controls.Add(this.lbl_Stat);
+            this.pnl_pbtn.Controls.Add(this.label9);
             this.pnl_pbtn.Controls.Add(this.cmb_Baud);
             this.pnl_pbtn.Controls.Add(this.cmb_Port);
-            this.pnl_pbtn.Controls.Add(this.label1);
-            this.pnl_pbtn.Controls.Add(this.label3);
             this.pnl_pbtn.Controls.Add(this.btn_Read);
             this.pnl_pbtn.Controls.Add(this.btn_Close);
             this.pnl_pbtn.Controls.Add(this.btn_Open);
@@ -153,9 +157,9 @@ namespace SW25.GUI
             "153600",
             "230400",
             "256000"});
-            this.cmb_Baud.Location = new System.Drawing.Point(265, 100);
+            this.cmb_Baud.Location = new System.Drawing.Point(225, 120);
             this.cmb_Baud.Name = "cmb_Baud";
-            this.cmb_Baud.Size = new System.Drawing.Size(120, 31);
+            this.cmb_Baud.Size = new System.Drawing.Size(165, 31);
             this.cmb_Baud.TabIndex = 342;
             // 
             // cmb_Port
@@ -163,40 +167,10 @@ namespace SW25.GUI
             this.cmb_Port.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmb_Port.Font = new System.Drawing.Font("Arial", 15F);
             this.cmb_Port.FormattingEnabled = true;
-            this.cmb_Port.Location = new System.Drawing.Point(265, 50);
+            this.cmb_Port.Location = new System.Drawing.Point(225, 78);
             this.cmb_Port.Name = "cmb_Port";
-            this.cmb_Port.Size = new System.Drawing.Size(120, 31);
+            this.cmb_Port.Size = new System.Drawing.Size(165, 31);
             this.cmb_Port.TabIndex = 341;
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.Color.LightGray;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(10, 95);
-            this.label1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label1.Name = "label1";
-            this.label1.Padding = new System.Windows.Forms.Padding(0, 0, 125, 7);
-            this.label1.Size = new System.Drawing.Size(380, 40);
-            this.label1.TabIndex = 339;
-            this.label1.Text = "Baud Rate";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-            // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.LightGray;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(10, 45);
-            this.label3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label3.Name = "label3";
-            this.label3.Padding = new System.Windows.Forms.Padding(0, 0, 125, 7);
-            this.label3.Size = new System.Drawing.Size(380, 40);
-            this.label3.TabIndex = 338;
-            this.label3.Text = "Port Name";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.BottomRight;
             // 
             // btn_Read
             // 
@@ -1309,6 +1283,66 @@ namespace SW25.GUI
             this.label4.Text = "Change Settings";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.Black;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(10, 120);
+            this.label12.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label12.Name = "label12";
+            this.label12.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label12.Size = new System.Drawing.Size(210, 30);
+            this.label12.TabIndex = 407;
+            this.label12.Text = "Baud Rate";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label10.Location = new System.Drawing.Point(10, 80);
+            this.label10.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label10.Size = new System.Drawing.Size(210, 30);
+            this.label10.TabIndex = 406;
+            this.label10.Text = "Port Name";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_Stat
+            // 
+            this.lbl_Stat.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Stat.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_Stat.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Stat.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Stat.Location = new System.Drawing.Point(225, 40);
+            this.lbl_Stat.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.lbl_Stat.Name = "lbl_Stat";
+            this.lbl_Stat.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.lbl_Stat.Size = new System.Drawing.Size(165, 30);
+            this.lbl_Stat.TabIndex = 405;
+            this.lbl_Stat.Text = "IP";
+            this.lbl_Stat.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(10, 40);
+            this.label9.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label9.Size = new System.Drawing.Size(210, 30);
+            this.label9.TabIndex = 404;
+            this.label9.Text = "Status";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // VwSystem_Probe
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1320,7 +1354,7 @@ namespace SW25.GUI
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "VwSystem_Probe";
-            this.Size = new System.Drawing.Size(1660, 900);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_pbtn.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.pnl_Test.ResumeLayout(false);
@@ -1338,8 +1372,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Read;
         private System.Windows.Forms.ComboBox cmb_Baud;
         private System.Windows.Forms.ComboBox cmb_Port;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label lbl_Val;
@@ -1409,5 +1441,9 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_TTV_2;
         private System.Windows.Forms.Label lbl_TTV_1;
         private System.Windows.Forms.Label lbl_TTV_0;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label lbl_Stat;
+        private System.Windows.Forms.Label label9;
     }
 }

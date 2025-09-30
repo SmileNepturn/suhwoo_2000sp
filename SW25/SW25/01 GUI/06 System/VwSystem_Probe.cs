@@ -95,16 +95,12 @@ namespace SW25.GUI
                 pnl_pbtn.Enabled = isEnable;
             }
             bool isOpen = Probe.Manager.GetProbe(0).IsOpen;
+            lbl_Stat.BackColor = Globals.COLOR_GL[isOpen];
+            lbl_Stat.Text = isOpen ? "Open" : "Close";
             if (btn_Open.Enabled != !isOpen) btn_Open.Enabled = !isOpen;
             if (btn_Close.Enabled != isOpen) btn_Close.Enabled = isOpen;
             if (btn_Read.Enabled != isOpen) btn_Read.Enabled = isOpen;
-
-            if (isOpen)
-            {
-                lbl_Val.Text = Probe.Manager.GetProbe(0).Value.ToString();
-            }
-            else
-            { lbl_Val.Text = "-"; }
+            lbl_Val.Text = isOpen ? Probe.Manager.GetProbe(0).Value.ToString() : "-";
 
             if (Data.CurSequence[ESequence.STAGE1] == EManual.GRD_MEASURE_PROBE_REPEAT)
             {

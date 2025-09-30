@@ -179,7 +179,7 @@ namespace SW25.PosUI
 
         private void _DrawIO()
         {
-            var segNo = ((int)_seg).ToString();
+            var segNo = ((int)_seg + 2).ToString();
             var inList = Io.Manager.InList.Where(x => x.Group == segNo);
             foreach (var input in inList)
             {

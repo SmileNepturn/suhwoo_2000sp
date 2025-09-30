@@ -40,6 +40,7 @@ namespace SW25.GUI
             // pnl_Out
             // 
             this.pnl_Out.BackColor = System.Drawing.Color.Transparent;
+            this.pnl_Out.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnl_Out.Location = new System.Drawing.Point(790, 40);
             this.pnl_Out.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_Out.Name = "pnl_Out";
@@ -49,6 +50,7 @@ namespace SW25.GUI
             // pnl_In
             // 
             this.pnl_In.BackColor = System.Drawing.Color.Transparent;
+            this.pnl_In.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnl_In.Location = new System.Drawing.Point(10, 40);
             this.pnl_In.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_In.Name = "pnl_In";
@@ -68,7 +70,7 @@ namespace SW25.GUI
             this.exLabel1.ForeColor = System.Drawing.Color.Black;
             this.exLabel1.Location = new System.Drawing.Point(10, 10);
             this.exLabel1.Name = "exLabel1";
-            this.exLabel1.Size = new System.Drawing.Size(636, 30);
+            this.exLabel1.Size = new System.Drawing.Size(760, 30);
             this.exLabel1.TabIndex = 192;
             this.exLabel1.Text = "INPUT";
             this.exLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -86,7 +88,7 @@ namespace SW25.GUI
             this.exLabel2.ForeColor = System.Drawing.Color.Black;
             this.exLabel2.Location = new System.Drawing.Point(790, 10);
             this.exLabel2.Name = "exLabel2";
-            this.exLabel2.Size = new System.Drawing.Size(636, 30);
+            this.exLabel2.Size = new System.Drawing.Size(760, 30);
             this.exLabel2.TabIndex = 193;
             this.exLabel2.Text = "OUTPUT";
             this.exLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

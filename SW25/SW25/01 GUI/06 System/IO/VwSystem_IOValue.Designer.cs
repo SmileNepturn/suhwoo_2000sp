@@ -99,6 +99,7 @@ namespace SW25.GUI
             this.btn_Prev = new System.Windows.Forms.Button();
             this.btn_Next = new System.Windows.Forms.Button();
             this.lbl_Count = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.pnl_List.SuspendLayout();
             this.pnl_0.SuspendLayout();
             this.pnl_1.SuspendLayout();
@@ -972,6 +973,14 @@ namespace SW25.GUI
             this.lbl_Count.Text = "00/00";
             this.lbl_Count.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // panel1
+            // 
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Location = new System.Drawing.Point(645, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(2, 850);
+            this.panel1.TabIndex = 7;
+            // 
             // VwSystem_IOValue
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -980,6 +989,7 @@ namespace SW25.GUI
             this.Controls.Add(this.btn_Next);
             this.Controls.Add(this.btn_Prev);
             this.Controls.Add(this.pnl_List);
+            this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwSystem_IOValue";
             this.Size = new System.Drawing.Size(760, 850);
@@ -1073,5 +1083,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Note15;
         private System.Windows.Forms.Label lbl_Val15;
         private System.Windows.Forms.Label lbl_Num15;
+        private System.Windows.Forms.Panel panel1;
     }
 }

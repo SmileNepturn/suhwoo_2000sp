@@ -1,0 +1,36 @@
+[
+  {
+    "Tbl_CleanS": 0.0,
+    "Tbl_CleanE": 0.0,
+    "Tbl_GrdS": 0.0,
+    "Tbl_GrdE": 0.0,
+    "Tbl_DrsWhlS": 0.0,
+    "Tbl_DrsWhlE": 0.0,
+    "Tbl_DrsPadS": 0.0,
+    "Tbl_DrsPadE": 0.0,
+    "Tbl_VisionStart": 0.0,
+    "SplZ_Able": 0.0,
+    "VisionX_VisionStart": 0.0,
+    "Val_VisionCountY": 0.0,
+    "Val_VisionCountX": 0.0,
+    "Val_VisionPitchY": 0.0,
+    "Val_VisionPitchX": 0.0
+  },
+  {
+    "Tbl_CleanS": 0.0,
+    "Tbl_CleanE": 0.0,
+    "Tbl_GrdS": 0.0,
+    "Tbl_GrdE": 0.0,
+    "Tbl_DrsWhlS": 0.0,
+    "Tbl_DrsWhlE": 0.0,
+    "Tbl_DrsPadS": 0.0,
+    "Tbl_DrsPadE": 0.0,
+    "Tbl_VisionStart": 0.0,
+    "SplZ_Able": 0.0,
+    "VisionX_VisionStart": 0.0,
+    "Val_VisionCountY": 0.0,
+    "Val_VisionCountX": 0.0,
+    "Val_VisionPitchY": 0.0,
+    "Val_VisionPitchX": 0.0
+  }
+]

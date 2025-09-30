@@ -17,7 +17,14 @@ namespace SW25.GUI
         public enum Eview
         {
             NONE,
-            GRIND1,
+            INCONV,
+            INRAIL,
+            PICKER1,
+            STAGE1,
+            STAGE2,
+            PICKER2,
+            DRYER,
+            OUTCONV,
         }
 
         private readonly ViewManager<Eview> _view;
@@ -27,15 +34,29 @@ namespace SW25.GUI
             InitializeComponent();
 
             _view = new ViewManager<Eview>(pnl_View);
-            _view.Register(Eview.GRIND1, new VwPosList(ESequence.STAGE1, EPosType.SYSTEM)); 
+            _view.Register(Eview.INCONV, new VwPosList(ESequence.INCONV, EPosType.SYSTEM));
+            _view.Register(Eview.INRAIL, new VwPosList(ESequence.INRAIL, EPosType.SYSTEM));
+            _view.Register(Eview.PICKER1, new VwPosList(ESequence.PICKER1, EPosType.SYSTEM));
+            _view.Register(Eview.STAGE1, new VwPosList(ESequence.STAGE1, EPosType.SYSTEM));
+            _view.Register(Eview.STAGE2, new VwPosList(ESequence.STAGE2, EPosType.SYSTEM));
+            _view.Register(Eview.PICKER2, new VwPosList(ESequence.PICKER2, EPosType.SYSTEM));
+            _view.Register(Eview.DRYER, new VwPosList(ESequence.DRYER, EPosType.SYSTEM));
+            _view.Register(Eview.OUTCONV, new VwPosList(ESequence.OUTCONV, EPosType.SYSTEM));
 
-            rdb_Grd1.Tag = Eview.GRIND1;
+            rdb_InConv.Tag = Eview.INCONV;
+            rdb_InRail.Tag = Eview.INRAIL;
+            rdb_Picker1.Tag = Eview.PICKER1;
+            rdb_Stage1.Tag = Eview.STAGE1;
+            rdb_Stage2.Tag = Eview.STAGE2;
+            rdb_Picker2.Tag = Eview.PICKER2;
+            rdb_Dryer.Tag = Eview.DRYER;
+            rdb_OutConv.Tag = Eview.OUTCONV;
         }
 
         public void Open()
         {
-            _view.Show(Eview.GRIND1);
-            rdb_Grd1.Checked = true;
+            _view.Show(Eview.INCONV);
+            rdb_InConv.Checked = true;
         }
 
         public void Close()
@@ -65,7 +86,11 @@ namespace SW25.GUI
 
         private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
         {
+            if (_view == null) return;
+
             RadioButton rdb = sender as RadioButton;
+            // int nIdx = Convert.ToInt32(rdb.Tag);
+            // _view.Show((Eview)nIdx);
             _view.Show((Eview)rdb.Tag);
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag}");
         }

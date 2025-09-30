@@ -1,9 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[JAYTECH]/**)"
+      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[JAYTECH]/**)",
+      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[KEYENCE]/**)"
     ],
     "deny": [],
     "ask": []
-  }
+  },
+  "outputStyle": "Explanatory"
 }

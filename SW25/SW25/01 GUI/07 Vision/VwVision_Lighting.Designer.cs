@@ -73,6 +73,16 @@ namespace SW25.GUI
             this.groupBox1.Controls.Add(this.lbl_Ch1_Title);
             this.groupBox1.Controls.Add(this.trackBar_Ch1);
             this.groupBox1.Controls.Add(this.txt_Ch1_Value);
+            // Ch2, Ch3, Ch4는 White 조명 단일 채널로 변경으로 인해 숨김
+            this.lbl_Ch2_Title.Visible = false;
+            this.trackBar_Ch2.Visible = false;
+            this.txt_Ch2_Value.Visible = false;
+            this.lbl_Ch3_Title.Visible = false;
+            this.trackBar_Ch3.Visible = false;
+            this.txt_Ch3_Value.Visible = false;
+            this.lbl_Ch4_Title.Visible = false;
+            this.trackBar_Ch4.Visible = false;
+            this.txt_Ch4_Value.Visible = false;
             this.groupBox1.Controls.Add(this.lbl_Ch2_Title);
             this.groupBox1.Controls.Add(this.trackBar_Ch2);
             this.groupBox1.Controls.Add(this.txt_Ch2_Value);
@@ -85,14 +95,14 @@ namespace SW25.GUI
             this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox1.Location = new System.Drawing.Point(1220, 10);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(500, 500);
+            this.groupBox1.Size = new System.Drawing.Size(500, 150);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Lighting Control";
+            this.groupBox1.Text = "White Lighting Control";
             // 
             // lbl_Ch1_Title
             // 
-            this.lbl_Ch1_Title.BackColor = System.Drawing.Color.Red;
+            this.lbl_Ch1_Title.BackColor = System.Drawing.Color.LightGray;
             this.lbl_Ch1_Title.BorderColor = System.Drawing.Color.Black;
             this.lbl_Ch1_Title.BorderWidth = 1;
             this.lbl_Ch1_Title.CornerMode = SwComponent.CornerMode.Round;
@@ -107,7 +117,7 @@ namespace SW25.GUI
             this.lbl_Ch1_Title.Name = "lbl_Ch1_Title";
             this.lbl_Ch1_Title.Size = new System.Drawing.Size(80, 30);
             this.lbl_Ch1_Title.TabIndex = 0;
-            this.lbl_Ch1_Title.Text = "CH1 - RED";
+            this.lbl_Ch1_Title.Text = "WHITE";
             this.lbl_Ch1_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // trackBar_Ch1
@@ -286,7 +296,7 @@ namespace SW25.GUI
             this.groupBox2.Controls.Add(this.btn_LoadPattern);
             this.groupBox2.Controls.Add(this.comboBox_Pattern);
             this.groupBox2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox2.Location = new System.Drawing.Point(1220, 520);
+            this.groupBox2.Location = new System.Drawing.Point(1220, 170);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(500, 200);
             this.groupBox2.TabIndex = 2;
@@ -310,7 +320,7 @@ namespace SW25.GUI
             this.btn_AllOn.PressColor = System.Drawing.Color.DarkGray;
             this.btn_AllOn.Size = new System.Drawing.Size(100, 40);
             this.btn_AllOn.TabIndex = 0;
-            this.btn_AllOn.Text = "All On";
+            this.btn_AllOn.Text = "Light On";
             this.btn_AllOn.UseVisualStyleBackColor = false;
             // 
             // btn_AllOff
@@ -330,7 +340,7 @@ namespace SW25.GUI
             this.btn_AllOff.PressColor = System.Drawing.Color.DarkGray;
             this.btn_AllOff.Size = new System.Drawing.Size(100, 40);
             this.btn_AllOff.TabIndex = 1;
-            this.btn_AllOff.Text = "All Off";
+            this.btn_AllOff.Text = "Light Off";
             this.btn_AllOff.UseVisualStyleBackColor = false;
             // 
             // btn_SavePattern
@@ -378,13 +388,12 @@ namespace SW25.GUI
             this.comboBox_Pattern.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.comboBox_Pattern.FormattingEnabled = true;
             this.comboBox_Pattern.Items.AddRange(new object[] {
-            "Default Pattern",
-            "High Brightness",
-            "Low Brightness",
-            "Red Only",
-            "Green Only",
-            "Blue Only",
-            "White Only"});
+            "Full Bright",
+            "High Bright",
+            "Medium Bright",
+            "Low Bright",
+            "Very Low",
+            "Off"});
             this.comboBox_Pattern.Location = new System.Drawing.Point(20, 90);
             this.comboBox_Pattern.Name = "comboBox_Pattern";
             this.comboBox_Pattern.Size = new System.Drawing.Size(260, 24);

@@ -36,6 +36,7 @@ namespace SW25.GUI
             this.rdb_DieMap = new SwComponent.ExRadioButton();
             this.rdb_Result = new SwComponent.ExRadioButton();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.rdb_Keyence = new SwComponent.ExRadioButton();
             this.flowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -46,6 +47,7 @@ namespace SW25.GUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Lighting);
             this.flowLayoutPanel1.Controls.Add(this.rdb_DieMap);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Result);
+            this.flowLayoutPanel1.Controls.Add(this.rdb_Keyence);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(1730, 60);
@@ -163,6 +165,32 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1730, 860);
             this.pnl_View.TabIndex = 1;
             // 
+            // rdb_Keyence
+            // 
+            this.rdb_Keyence.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Keyence.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Keyence.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Keyence.BorderWidth = 1;
+            this.rdb_Keyence.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_Keyence.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_Keyence.CornerRadius = 5;
+            this.rdb_Keyence.FlatAppearance.BorderSize = 0;
+            this.rdb_Keyence.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightBlue;
+            this.rdb_Keyence.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Keyence.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Keyence.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Keyence.Location = new System.Drawing.Point(530, 10);
+            this.rdb_Keyence.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.rdb_Keyence.Name = "rdb_Keyence";
+            this.rdb_Keyence.Size = new System.Drawing.Size(120, 40);
+            this.rdb_Keyence.TabIndex = 5;
+            this.rdb_Keyence.Text = "KEYENCE";
+            this.rdb_Keyence.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Keyence.UseVisualStyleBackColor = false;
+            this.rdb_Keyence.CheckedChanged += new System.EventHandler(this.rdb_Tab_CheckedChanged);
+            // 
             // VwVision
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -184,5 +212,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_DieMap;
         private SwComponent.ExRadioButton rdb_Result;
         private System.Windows.Forms.Panel pnl_View;
+        private SwComponent.ExRadioButton rdb_Keyence;
     }
 }

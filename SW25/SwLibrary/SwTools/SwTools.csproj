@@ -129,6 +129,10 @@
     <Compile Include="Spindle\Wmx3\Wmx3SplManager.cs" />
     <Compile Include="Wmx3Controller.cs" />
     <Compile Include="Motion\Wmx3\Wmx3Factory.cs" />
+    <Compile Include="Vision\Keyence\KeyenceEthernetClient.cs" />
+    <Compile Include="Vision\Keyence\KeyenceCommands.cs" />
+    <Compile Include="Vision\Keyence\KeyenceVisionManager.cs" />
+    <Compile Include="Vision\Keyence\KeyenceVisionExample.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

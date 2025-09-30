@@ -404,6 +404,12 @@
     <Compile Include="01 GUI\07 Vision\VwVision_Result.Designer.cs">
       <DependentUpon>VwVision_Result.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\07 Vision\VwVision_KeyenceTest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\07 Vision\VwVision_KeyenceTest.Designer.cs">
+      <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\Message\VwMsgDrs.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -981,6 +987,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Position.resx">
       <DependentUpon>VwVision_Position.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_KeyenceTest.resx">
+      <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">
       <DependentUpon>VwMsgDrs.cs</DependentUpon>

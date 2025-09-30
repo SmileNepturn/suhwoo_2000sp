@@ -95,6 +95,10 @@ namespace SW25
         /// 프로브 반복 체크 동작시 사용하는 테이블 속도 [mm/s]
         /// </summary>
         public double PrbRepeatSpeed;
+        /// <summary>
+        /// 프로브2 반복 체크 동작시 사용하는 테이블 속도 [mm/s]
+        /// </summary>
+        public double PrbRepeatSpeed2;
 
         public double TblSpeed;
     }

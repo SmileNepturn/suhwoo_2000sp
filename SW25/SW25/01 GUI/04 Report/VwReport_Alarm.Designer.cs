@@ -32,9 +32,9 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             this.pnl_Standby = new System.Windows.Forms.Panel();
+            this.btn_Search = new SwComponent.ExButton();
             this.plt_Count = new ScottPlot.FormsPlot();
             this.dgv_View = new System.Windows.Forms.DataGridView();
-            this.btn_Srch = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.dt_End = new System.Windows.Forms.DateTimePicker();
             this.label4 = new System.Windows.Forms.Label();
@@ -48,9 +48,9 @@ namespace SW25.GUI
             // 
             this.pnl_Standby.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_Standby.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_Standby.Controls.Add(this.btn_Search);
             this.pnl_Standby.Controls.Add(this.plt_Count);
             this.pnl_Standby.Controls.Add(this.dgv_View);
-            this.pnl_Standby.Controls.Add(this.btn_Srch);
             this.pnl_Standby.Controls.Add(this.label1);
             this.pnl_Standby.Controls.Add(this.dt_End);
             this.pnl_Standby.Controls.Add(this.label4);
@@ -61,6 +61,29 @@ namespace SW25.GUI
             this.pnl_Standby.Name = "pnl_Standby";
             this.pnl_Standby.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Standby.TabIndex = 366;
+            // 
+            // btn_Search
+            // 
+            this.btn_Search.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Search.BorderColor = System.Drawing.Color.DarkGray;
+            this.btn_Search.BorderWidth = 1;
+            this.btn_Search.CornerMode = SwComponent.CornerMode.Round;
+            this.btn_Search.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.btn_Search.CornerRadius = 7;
+            this.btn_Search.FlatAppearance.BorderSize = 0;
+            this.btn_Search.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Search.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Search.ForeColor = System.Drawing.Color.White;
+            this.btn_Search.Location = new System.Drawing.Point(626, 10);
+            this.btn_Search.Name = "btn_Search";
+            this.btn_Search.PressColor = System.Drawing.Color.DarkGray;
+            this.btn_Search.Size = new System.Drawing.Size(150, 75);
+            this.btn_Search.TabIndex = 459;
+            this.btn_Search.Text = "Search";
+            this.btn_Search.UseVisualStyleBackColor = false;
+            this.btn_Search.Click += new System.EventHandler(this.btn_Search_Click);
             // 
             // plt_Count
             // 
@@ -78,23 +101,6 @@ namespace SW25.GUI
             this.dgv_View.RowTemplate.Height = 23;
             this.dgv_View.Size = new System.Drawing.Size(1000, 790);
             this.dgv_View.TabIndex = 370;
-            // 
-            // btn_Srch
-            // 
-            this.btn_Srch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.btn_Srch.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Srch.FlatAppearance.BorderSize = 0;
-            this.btn_Srch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Srch.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Srch.ForeColor = System.Drawing.Color.White;
-            this.btn_Srch.Location = new System.Drawing.Point(625, 10);
-            this.btn_Srch.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Srch.Name = "btn_Srch";
-            this.btn_Srch.Size = new System.Drawing.Size(120, 80);
-            this.btn_Srch.TabIndex = 367;
-            this.btn_Srch.Text = "SEARCH";
-            this.btn_Srch.UseVisualStyleBackColor = false;
-            this.btn_Srch.Click += new System.EventHandler(this.btn_Srch_Click);
             // 
             // label1
             // 
@@ -178,8 +184,8 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DateTimePicker dt_End;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button btn_Srch;
         private System.Windows.Forms.DataGridView dgv_View;
         private ScottPlot.FormsPlot plt_Count;
+        private SwComponent.ExButton btn_Search;
     }
 }

@@ -65,7 +65,7 @@ namespace SW25.GUI
             this.dgv_List.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.dgv_List.RowTemplate.Height = 23;
             this.dgv_List.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgv_List.Size = new System.Drawing.Size(1200, 900);
+            this.dgv_List.Size = new System.Drawing.Size(1533, 900);
             this.dgv_List.TabIndex = 0;
             // 
             // col_Code
@@ -98,7 +98,7 @@ namespace SW25.GUI
             this.col_Description.ReadOnly = true;
             this.col_Description.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.col_Description.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.col_Description.Width = 700;
+            this.col_Description.Width = 1030;
             // 
             // VwReport_ErrorList
             // 

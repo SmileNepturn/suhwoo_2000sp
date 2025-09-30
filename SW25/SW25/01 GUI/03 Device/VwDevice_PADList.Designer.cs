@@ -40,7 +40,7 @@ namespace SW25.GUI
             this.btn_Copy = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pnl_Summary = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -134,7 +134,7 @@ namespace SW25.GUI
             // 
             this.label3.BackColor = System.Drawing.Color.DimGray;
             this.label3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.White;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label3.Location = new System.Drawing.Point(0, 0);
@@ -165,8 +165,8 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.pnl_Summary);
-            this.panel1.Controls.Add(this.label2);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
@@ -176,25 +176,25 @@ namespace SW25.GUI
             // pnl_Summary
             // 
             this.pnl_Summary.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnl_Summary.Location = new System.Drawing.Point(0, 30);
+            this.pnl_Summary.Location = new System.Drawing.Point(0, 0);
             this.pnl_Summary.Name = "pnl_Summary";
-            this.pnl_Summary.Size = new System.Drawing.Size(680, 860);
+            this.pnl_Summary.Size = new System.Drawing.Size(680, 890);
             this.pnl_Summary.TabIndex = 310;
             // 
-            // label2
+            // label1
             // 
-            this.label2.BackColor = System.Drawing.Color.DimGray;
-            this.label2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(680, 30);
-            this.label2.TabIndex = 309;
-            this.label2.Text = "Summary";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.BackColor = System.Drawing.Color.DimGray;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.Name = "label1";
+            this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label1.Size = new System.Drawing.Size(680, 30);
+            this.label1.TabIndex = 311;
+            this.label1.Text = "SUMMARY";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwDevice_PADList
             // 
@@ -220,8 +220,8 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Button btn_Copy;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button btn_Apply;
         private System.Windows.Forms.Panel pnl_Summary;
+        private System.Windows.Forms.Label label1;
     }
 }

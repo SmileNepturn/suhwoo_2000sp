@@ -52,6 +52,9 @@ namespace SW25.GUI
             {
                 dgv_List.Rows.Add(data.Code, data.Name, data.Note);
             }
+            dgv_List.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgv_List.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgv_List.Rows.Add("E001\n ", "Motor Error\n ", "Main motor overload\nCheck power");
 
         }
     }

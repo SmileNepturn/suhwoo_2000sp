@@ -210,6 +210,16 @@ namespace SW25.GUI
 
         public void Set()
         {
+            int num = 0;
+            IAxis pAxis;
+
+            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+                _lblMotName[num].Text = pAxis.GetName();
+                num++;
+            }
+
             lbl_lmtime.Text = _table.DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)

@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SwComponent;
+using SwTools.Motion;
 
 namespace SW25.GUI
 {
@@ -115,6 +116,7 @@ namespace SW25.GUI
             _TickMotion();
             _TickDrs();
             _TickWhl();
+            Set();
         }
 
         public void Get()
@@ -124,7 +126,26 @@ namespace SW25.GUI
 
         public void Set()
         {
-
+            int num = 0;
+            IAxis pAxis;
+            if (_nStage == Globals.STAGE_1)
+            {
+                foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+                {
+                    pAxis = Motion.Manager.GetAxis((int)axis);
+                    _lblMotName[num].Text = pAxis.GetName();
+                    num++;
+                }
+            }
+            if (_nStage == Globals.STAGE_2)
+            {
+                foreach (EAx axis in SeqManager.Axes[ESequence.STAGE2])
+                {
+                    pAxis = Motion.Manager.GetAxis((int)axis);
+                    _lblMotName[num].Text = pAxis.GetName();
+                    num++;
+                }
+            }
         }
 
         private void _TickSafty()

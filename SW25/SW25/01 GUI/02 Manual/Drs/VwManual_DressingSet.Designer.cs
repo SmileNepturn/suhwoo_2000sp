@@ -30,10 +30,10 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             this.lbl_Name = new System.Windows.Forms.Label();
-            this.rdb_InRail = new System.Windows.Forms.RadioButton();
+            this.rdb_Stage1 = new System.Windows.Forms.RadioButton();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.rdb_Picker1 = new System.Windows.Forms.RadioButton();
+            this.rdb_Stage2 = new System.Windows.Forms.RadioButton();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -49,28 +49,28 @@ namespace SW25.GUI
             this.lbl_Name.Text = "DRESSING";
             this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // rdb_InRail
+            // rdb_Stage1
             // 
-            this.rdb_InRail.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_InRail.BackColor = System.Drawing.Color.DimGray;
-            this.rdb_InRail.Checked = true;
-            this.rdb_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_InRail.FlatAppearance.BorderSize = 0;
-            this.rdb_InRail.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
-            this.rdb_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_InRail.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_InRail.ForeColor = System.Drawing.Color.Black;
-            this.rdb_InRail.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_InRail.Location = new System.Drawing.Point(11, 72);
-            this.rdb_InRail.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.rdb_InRail.Name = "rdb_InRail";
-            this.rdb_InRail.Size = new System.Drawing.Size(120, 85);
-            this.rdb_InRail.TabIndex = 454;
-            this.rdb_InRail.TabStop = true;
-            this.rdb_InRail.Tag = "2";
-            this.rdb_InRail.Text = "Stage1";
-            this.rdb_InRail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_InRail.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage1.BackColor = System.Drawing.Color.DimGray;
+            this.rdb_Stage1.Checked = true;
+            this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Stage1.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Stage1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Stage1.Location = new System.Drawing.Point(11, 72);
+            this.rdb_Stage1.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
+            this.rdb_Stage1.Name = "rdb_Stage1";
+            this.rdb_Stage1.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Stage1.TabIndex = 454;
+            this.rdb_Stage1.Tag = "1";
+            this.rdb_Stage1.Text = "Stage1";
+            this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage1.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // panel1
             // 
@@ -89,28 +89,27 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1410, 880);
             this.pnl_View.TabIndex = 192;
             // 
-            // rdb_Picker1
+            // rdb_Stage2
             // 
-            this.rdb_Picker1.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Picker1.BackColor = System.Drawing.Color.DimGray;
-            this.rdb_Picker1.Checked = true;
-            this.rdb_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Picker1.FlatAppearance.BorderSize = 0;
-            this.rdb_Picker1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
-            this.rdb_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Picker1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Picker1.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Picker1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Picker1.Location = new System.Drawing.Point(11, 159);
-            this.rdb_Picker1.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.rdb_Picker1.Name = "rdb_Picker1";
-            this.rdb_Picker1.Size = new System.Drawing.Size(120, 85);
-            this.rdb_Picker1.TabIndex = 455;
-            this.rdb_Picker1.TabStop = true;
-            this.rdb_Picker1.Tag = "3";
-            this.rdb_Picker1.Text = "Stage2";
-            this.rdb_Picker1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Picker1.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
+            this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Stage2.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Stage2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Stage2.Location = new System.Drawing.Point(11, 159);
+            this.rdb_Stage2.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
+            this.rdb_Stage2.Name = "rdb_Stage2";
+            this.rdb_Stage2.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Stage2.TabIndex = 455;
+            this.rdb_Stage2.Tag = "2";
+            this.rdb_Stage2.Text = "Stage2";
+            this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage2.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // VwManual_DressingSet
             // 
@@ -118,9 +117,9 @@ namespace SW25.GUI
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
             this.Controls.Add(this.lbl_Name);
-            this.Controls.Add(this.rdb_InRail);
+            this.Controls.Add(this.rdb_Stage1);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.rdb_Picker1);
+            this.Controls.Add(this.rdb_Stage2);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -134,9 +133,9 @@ namespace SW25.GUI
         #endregion
 
         private System.Windows.Forms.Label lbl_Name;
-        private System.Windows.Forms.RadioButton rdb_InRail;
+        private System.Windows.Forms.RadioButton rdb_Stage1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel pnl_View;
-        private System.Windows.Forms.RadioButton rdb_Picker1;
+        private System.Windows.Forms.RadioButton rdb_Stage2;
     }
 }

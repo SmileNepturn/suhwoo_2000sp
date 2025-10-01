@@ -67,7 +67,7 @@ namespace SW25.GUI
 
             RadioButton rdb = sender as RadioButton;
             _view.Show((Eview)rdb.Tag);
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag})");
+           
         }
     }
 }

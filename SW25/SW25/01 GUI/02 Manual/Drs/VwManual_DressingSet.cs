@@ -24,32 +24,50 @@ namespace SW25.GUI
         {
             InitializeComponent();
             _view = new ViewManager<Eview>(pnl_View);
-            _view.Register(Eview.STAGE1, new VwManual_Table(ESequence.STAGE1));
-            _view.Register(Eview.STAGE2, new VwManual_Table(ESequence.STAGE2));
+            _view.Register(Eview.STAGE1, new VwManual_Dressing(ESequence.STAGE1));
+            _view.Register(Eview.STAGE2, new VwManual_Dressing(ESequence.STAGE2));
+            rdb_Stage1.Tag = Eview.STAGE1;
+            rdb_Stage2.Tag = Eview.STAGE2;
         }
 
         public void Open()
         {
+            _view.Show(Eview.STAGE1);
+            rdb_Stage1.Checked = true;
         }
 
         public void Close()
         {
+            _view.Stop();
         }
 
         public void Release()
         {
+            _view.Dispose();
         }
 
         public void OnTick()
         {
+
         }
 
         public void Get()
         {
+            _view.Get();
         }
 
         public void Set()
         {
+            _view.Set();
+        }
+
+        private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
+        {
+            if (_view == null) return;
+
+            RadioButton rdb = sender as RadioButton;
+            _view.Show((Eview)rdb.Tag);
+           
         }
     }
 }

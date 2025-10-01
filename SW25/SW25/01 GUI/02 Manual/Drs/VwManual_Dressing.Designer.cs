@@ -194,7 +194,7 @@ namespace SW25.GUI
             this.pnl_Pad.Controls.Add(this.btn_MeaWhl);
             this.pnl_Pad.Controls.Add(this.label5);
             this.pnl_Pad.Controls.Add(this.label1);
-            this.pnl_Pad.Location = new System.Drawing.Point(566, 501);
+            this.pnl_Pad.Location = new System.Drawing.Point(512, 511);
             this.pnl_Pad.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Pad.Name = "pnl_Pad";
             this.pnl_Pad.Size = new System.Drawing.Size(572, 350);
@@ -408,7 +408,7 @@ namespace SW25.GUI
             this.pnl_Para.Controls.Add(this.lbl_Use2);
             this.pnl_Para.Controls.Add(this.lbl_Use3);
             this.pnl_Para.Controls.Add(this.lbl_Use4);
-            this.pnl_Para.Location = new System.Drawing.Point(566, 10);
+            this.pnl_Para.Location = new System.Drawing.Point(512, 20);
             this.pnl_Para.Margin = new System.Windows.Forms.Padding(10, 10, 10, 0);
             this.pnl_Para.Name = "pnl_Para";
             this.pnl_Para.Size = new System.Drawing.Size(834, 481);
@@ -1332,7 +1332,7 @@ namespace SW25.GUI
             this.pnl_Motion.Controls.Add(this.lbl_AxisName0);
             this.pnl_Motion.Controls.Add(this.label36);
             this.pnl_Motion.Controls.Add(this.label37);
-            this.pnl_Motion.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Motion.Location = new System.Drawing.Point(30, 20);
             this.pnl_Motion.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Motion.Name = "pnl_Motion";
             this.pnl_Motion.Size = new System.Drawing.Size(440, 277);
@@ -1751,7 +1751,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label68);
             this.panel1.Controls.Add(this.lbl_SplCur);
             this.panel1.Controls.Add(this.label65);
-            this.panel1.Location = new System.Drawing.Point(10, 297);
+            this.panel1.Location = new System.Drawing.Point(30, 307);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(440, 152);
@@ -1926,7 +1926,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.lbl_DrsBf);
             this.panel2.Controls.Add(this.label19);
             this.panel2.Controls.Add(this.label17);
-            this.panel2.Location = new System.Drawing.Point(1150, 501);
+            this.panel2.Location = new System.Drawing.Point(1097, 511);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(249, 350);
@@ -2075,7 +2075,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.label42);
             this.panel3.Controls.Add(this.label51);
             this.panel3.Controls.Add(this.label52);
-            this.panel3.Location = new System.Drawing.Point(9, 500);
+            this.panel3.Location = new System.Drawing.Point(30, 511);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(440, 169);
@@ -2198,7 +2198,7 @@ namespace SW25.GUI
             this.panel4.Controls.Add(this.txt_DrsWidth);
             this.panel4.Controls.Add(this.label50);
             this.panel4.Controls.Add(this.label53);
-            this.panel4.Location = new System.Drawing.Point(9, 679);
+            this.panel4.Location = new System.Drawing.Point(30, 690);
             this.panel4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(440, 106);

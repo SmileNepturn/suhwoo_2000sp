@@ -16,6 +16,9 @@ namespace SW25.GUI
     {
         private ExNumberPadHelper _padHelper; // pad 가져오기 위해
 
+        private int _nStage = 0;
+        private ESequence _nStageSeq;                // Seqence module
+
         private Label[] _lblMotName = new Label[6];
         private Label[] _lblMotStat = new Label[6];
         private Label[] _lblMotPos = new Label[6];
@@ -38,14 +41,12 @@ namespace SW25.GUI
         private DataGrind _data;
         private Table _table;
 
-        private int _nStage = Globals.STAGE_1;          // 기본 Stage index
-
         public VwManual_Dressing(ESequence seg)
         {
             InitializeComponent();
             _seg = seg;
-
-            _nStage = (_seg == ESequence.STAGE1) ? Globals.STAGE_1 : Globals.STAGE_2;
+            _nStage = (_seg == ESequence.STAGE1) ? 0 : 1;
+            _nStageSeq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
 
             _data = Data.Grind[_nStage];
             _table = Data.Table[_nStage];
@@ -212,14 +213,16 @@ namespace SW25.GUI
             int num = 0;
             IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[_seg])
+            lbl_lmtime.Text = _table.DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
+
+            var seq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
+
+            foreach (EAx axis in SeqManager.Axes[seq])
             {
                 pAxis = Motion.Manager.GetAxis((int)axis);
                 _lblMotName[num].Text = pAxis.GetName();
                 num++;
             }
-
-            lbl_lmtime.Text = _table.DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {
@@ -346,5 +349,6 @@ namespace SW25.GUI
         {
             Data.IsButton[1] = true;
         }
+
     }
 }

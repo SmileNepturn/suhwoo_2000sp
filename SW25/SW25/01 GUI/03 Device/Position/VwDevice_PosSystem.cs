@@ -92,13 +92,14 @@ namespace SW25.GUI
             // int nIdx = Convert.ToInt32(rdb.Tag);
             // _view.Show((Eview)nIdx);
             _view.Show((Eview)rdb.Tag);
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag}");
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag})");
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
-            PosSystem.Save();
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"DEVICE - POS_SYSTEM -> SAVE button click.");
+            Get();                  // 화면의 내용을 취득한다.
+            PosSystem.Save();       // 파일로 저장한다.
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"DEVICE - POS_SYSTEM : {_view.Current} -> SAVE button click.");
             MessageManager.ShowNotice(EMessageType.NOTICE, $"The position (SYSTEM) has been saved successfully.");
         }
     }

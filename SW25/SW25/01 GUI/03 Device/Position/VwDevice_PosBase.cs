@@ -18,7 +18,8 @@ namespace SW25.GUI
         {
             NONE,
             DIMENSION1,
-            GRIND1,
+            STAGE1,
+            STAGE2,
         }
 
         private readonly ViewManager<Eview> _view;
@@ -29,10 +30,12 @@ namespace SW25.GUI
 
             _view = new ViewManager<Eview>(pnl_View);
             _view.Register(Eview.DIMENSION1, new VwDevice_PosBaseDim(0));
-            _view.Register(Eview.GRIND1, new VwPosList(ESequence.STAGE1, EPosType.BASE));
+            _view.Register(Eview.STAGE1, new VwPosList(ESequence.STAGE1, EPosType.BASE));
+            _view.Register(Eview.STAGE2, new VwPosList(ESequence.STAGE2, EPosType.BASE));
 
             rdb_Dim1.Tag = Eview.DIMENSION1;
-            rdb_Grd1.Tag = Eview.GRIND1;
+            rdb_Stage1.Tag = Eview.STAGE1;
+            rdb_Stage2.Tag = Eview.STAGE2;
         }
 
         public void Open()
@@ -70,13 +73,14 @@ namespace SW25.GUI
         {
             RadioButton rdb = sender as RadioButton;
             _view.Show((Eview)rdb.Tag);
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag}");
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"SETTING->POSITION Menu change ({rdb.Tag})");
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
+            _view.Get();            // 화면의 내용을 변수에 대입
             PosBase.Save();
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"DEVICE - POS_BASE -> SAVE button click.");
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"DEVICE - POS_BASE ({_view.Current}) -> SAVE button click.");
             MessageManager.ShowNotice(EMessageType.NOTICE, $"The position (BASE) has been saved successfully.");
         }
     }

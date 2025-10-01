@@ -42,8 +42,8 @@ namespace SW25.GUI
             _view.Register(EView.STAGE1, new VwManual_Stage(Globals.STAGE_1));        // Stage 1
             _view.Register(EView.STAGE2, new VwManual_Stage(Globals.STAGE_2));        // Stage 2
             _view.Register(EView.DRYER, new VwManual_Dryer());
-            _view.Register(EView.DRESSING, new VwManual_Dressing());
-            _view.Register(EView.TABLE, new VwManual_Table());
+            _view.Register(EView.DRESSING, new VwManual_DressingSet());
+            _view.Register(EView.TABLE, new VwManual_TableSet());
 
             rdb_General.Tag = EView.GENERAL;
             rdb_Loader.Tag = EView.LOADER;

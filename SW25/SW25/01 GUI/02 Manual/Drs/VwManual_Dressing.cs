@@ -40,10 +40,10 @@ namespace SW25.GUI
 
         private int _nStage = Globals.STAGE_1;          // 기본 Stage index
 
-        public VwManual_Dressing()
+        public VwManual_Dressing(ESequence seg)
         {
             InitializeComponent();
-            _seg = ESequence.STAGE1;
+            _seg = seg;
 
             _nStage = (_seg == ESequence.STAGE1) ? Globals.STAGE_1 : Globals.STAGE_2;
 
@@ -78,7 +78,6 @@ namespace SW25.GUI
             pbx_Step3.Tag = 3;
             pbx_Step4.Tag = 4;
 
-            _DrawIO();
             _DrawIO_ToolSetter();
             if (Globals.PAD_OPTION == 1)
             {
@@ -111,7 +110,7 @@ namespace SW25.GUI
             int num = 0;
             IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 pAxis = Motion.Manager.GetAxis((int)axis);
                
@@ -213,7 +212,7 @@ namespace SW25.GUI
             int num = 0;
             IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 pAxis = Motion.Manager.GetAxis((int)axis);
                 _lblMotName[num].Text = pAxis.GetName();
@@ -241,25 +240,6 @@ namespace SW25.GUI
             txt_DrsWidth.Text = _table.Wheel.DrsOuter.ToString();
         }
 
-        private void _DrawIO()
-        {
-            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
-            foreach (var input in inList)
-            {
-                Label lbl = new Label
-                {
-                    Name = $"lbl_In{input.SwID}",
-                    Tag = (EIo)input.SwID,
-                    Width = pnl_In.Width - 10,
-                    Height = 50,
-                    Margin = new Padding(5, 5, 0, 0),
-                    BackColor = Color.LightGray,
-                    Text = input.UiName,
-                };
-                _inLbl.Add(lbl);
-                pnl_In.Controls.Add(lbl);
-            }
-        }
         private void _DrawIO_ToolSetter() // 툴세터 감지 io만 출력
         {
             var input = Io.Manager.InList
@@ -349,17 +329,17 @@ namespace SW25.GUI
             int ret = await MessageManager.ShowDialogDrsAsync();
             if (ret == 0) { return; }
             else { _data.IsInitDrs = ret == 1; }
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_DRESSING_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_DRESSING_TBL);
         }
 
         private void btn_MeaWhl_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_WHEEL_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_WHEEL_TBL);
         }
 
         private void btn_MeaDrs_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_DRESSER_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_DRESSER_TBL);
         }
 
         private void btn_Stop_Click(object sender, EventArgs e)

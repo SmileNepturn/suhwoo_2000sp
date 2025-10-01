@@ -10,7 +10,8 @@ namespace SW25
 {
     public enum ESpl
     {
-        GRIND1 = 0,
+        STAGE1 = 0,
+        STAGE2 = 1,
     }
 
     public static class Spindle
@@ -25,7 +26,8 @@ namespace SW25
         {
             List<int> _map = new List<int>
             {
-                (int)ESpl.GRIND1
+                (int)ESpl.STAGE1,
+                (int)ESpl.STAGE2,
             };
 
             if (Data.IsVirtual)

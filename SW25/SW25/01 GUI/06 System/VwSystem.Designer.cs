@@ -50,7 +50,7 @@ namespace SW25.GUI
             this.pnl_View.BackColor = System.Drawing.Color.White;
             this.pnl_View.Location = new System.Drawing.Point(160, 0);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1700, 920);
+            this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 195;
             // 
             // pnl_SubMenu
@@ -58,13 +58,13 @@ namespace SW25.GUI
             this.pnl_SubMenu.BackColor = System.Drawing.Color.Transparent;
             this.pnl_SubMenu.Controls.Add(this.lbl_Name);
             this.pnl_SubMenu.Controls.Add(this.rdb_DIO);
+            this.pnl_SubMenu.Controls.Add(this.rdb_AIO);
             this.pnl_SubMenu.Controls.Add(this.rdb_Motion);
             this.pnl_SubMenu.Controls.Add(this.rdb_Spindle);
             this.pnl_SubMenu.Controls.Add(this.rdb_Probe);
             this.pnl_SubMenu.Controls.Add(this.rdb_Laser);
             this.pnl_SubMenu.Controls.Add(this.rdb_Tower);
             this.pnl_SubMenu.Controls.Add(this.rdb_Master);
-            this.pnl_SubMenu.Controls.Add(this.rdb_AIO);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
             this.pnl_SubMenu.Size = new System.Drawing.Size(150, 920);
@@ -124,7 +124,7 @@ namespace SW25.GUI
             this.rdb_Motion.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Motion.ForeColor = System.Drawing.Color.Black;
             this.rdb_Motion.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Motion.Location = new System.Drawing.Point(0, 120);
+            this.rdb_Motion.Location = new System.Drawing.Point(0, 190);
             this.rdb_Motion.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Motion.Name = "rdb_Motion";
             this.rdb_Motion.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -151,7 +151,7 @@ namespace SW25.GUI
             this.rdb_Spindle.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Spindle.ForeColor = System.Drawing.Color.Black;
             this.rdb_Spindle.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Spindle.Location = new System.Drawing.Point(0, 190);
+            this.rdb_Spindle.Location = new System.Drawing.Point(0, 260);
             this.rdb_Spindle.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Spindle.Name = "rdb_Spindle";
             this.rdb_Spindle.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -178,7 +178,7 @@ namespace SW25.GUI
             this.rdb_Probe.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Probe.ForeColor = System.Drawing.Color.Black;
             this.rdb_Probe.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Probe.Location = new System.Drawing.Point(0, 260);
+            this.rdb_Probe.Location = new System.Drawing.Point(0, 330);
             this.rdb_Probe.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Probe.Name = "rdb_Probe";
             this.rdb_Probe.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -205,7 +205,7 @@ namespace SW25.GUI
             this.rdb_Laser.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Laser.ForeColor = System.Drawing.Color.Black;
             this.rdb_Laser.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Laser.Location = new System.Drawing.Point(0, 330);
+            this.rdb_Laser.Location = new System.Drawing.Point(0, 400);
             this.rdb_Laser.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Laser.Name = "rdb_Laser";
             this.rdb_Laser.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -232,7 +232,7 @@ namespace SW25.GUI
             this.rdb_Tower.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Tower.ForeColor = System.Drawing.Color.Black;
             this.rdb_Tower.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Tower.Location = new System.Drawing.Point(0, 400);
+            this.rdb_Tower.Location = new System.Drawing.Point(0, 470);
             this.rdb_Tower.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Tower.Name = "rdb_Tower";
             this.rdb_Tower.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -259,7 +259,7 @@ namespace SW25.GUI
             this.rdb_Master.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Master.ForeColor = System.Drawing.Color.Black;
             this.rdb_Master.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Master.Location = new System.Drawing.Point(0, 470);
+            this.rdb_Master.Location = new System.Drawing.Point(0, 540);
             this.rdb_Master.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Master.Name = "rdb_Master";
             this.rdb_Master.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -286,7 +286,7 @@ namespace SW25.GUI
             this.rdb_AIO.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_AIO.ForeColor = System.Drawing.Color.Black;
             this.rdb_AIO.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_AIO.Location = new System.Drawing.Point(0, 540);
+            this.rdb_AIO.Location = new System.Drawing.Point(0, 120);
             this.rdb_AIO.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_AIO.Name = "rdb_AIO";
             this.rdb_AIO.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);

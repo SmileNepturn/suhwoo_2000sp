@@ -32,20 +32,20 @@ namespace SW25.GUI.RecipeUI
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.rdb_WhlLossEnable = new System.Windows.Forms.RadioButton();
+            this.rdb_WhlLossDisable = new System.Windows.Forms.RadioButton();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.rdb_Laser = new System.Windows.Forms.RadioButton();
             this.rdb_Probe = new System.Windows.Forms.RadioButton();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.rdb_WhlLossEnable = new System.Windows.Forms.RadioButton();
-            this.rdb_WhlLossDisable = new System.Windows.Forms.RadioButton();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
-            this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -54,10 +54,86 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.label4);
-            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Location = new System.Drawing.Point(10, 10);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(760, 251);
             this.panel1.TabIndex = 326;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel2.Controls.Add(this.rdb_WhlLossEnable);
+            this.panel2.Controls.Add(this.rdb_WhlLossDisable);
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Controls.Add(this.label5);
+            this.panel2.Location = new System.Drawing.Point(0, 130);
+            this.panel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(760, 100);
+            this.panel2.TabIndex = 321;
+            // 
+            // rdb_WhlLossEnable
+            // 
+            this.rdb_WhlLossEnable.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_WhlLossEnable.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_WhlLossEnable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_WhlLossEnable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
+            this.rdb_WhlLossEnable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_WhlLossEnable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_WhlLossEnable.Location = new System.Drawing.Point(655, 40);
+            this.rdb_WhlLossEnable.Name = "rdb_WhlLossEnable";
+            this.rdb_WhlLossEnable.Size = new System.Drawing.Size(95, 50);
+            this.rdb_WhlLossEnable.TabIndex = 314;
+            this.rdb_WhlLossEnable.Text = "Enable";
+            this.rdb_WhlLossEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_WhlLossEnable.UseVisualStyleBackColor = false;
+            // 
+            // rdb_WhlLossDisable
+            // 
+            this.rdb_WhlLossDisable.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_WhlLossDisable.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_WhlLossDisable.Checked = true;
+            this.rdb_WhlLossDisable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_WhlLossDisable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightCoral;
+            this.rdb_WhlLossDisable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_WhlLossDisable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_WhlLossDisable.Location = new System.Drawing.Point(550, 40);
+            this.rdb_WhlLossDisable.Name = "rdb_WhlLossDisable";
+            this.rdb_WhlLossDisable.Size = new System.Drawing.Size(95, 50);
+            this.rdb_WhlLossDisable.TabIndex = 313;
+            this.rdb_WhlLossDisable.TabStop = true;
+            this.rdb_WhlLossDisable.Text = "Disable";
+            this.rdb_WhlLossDisable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_WhlLossDisable.UseVisualStyleBackColor = false;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.DimGray;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(10, 40);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(535, 50);
+            this.label3.TabIndex = 312;
+            this.label3.Text = "Determines whether to apply the wheel loss generated after grinding to the calcul" +
+    "ation of the starting height.";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.Black;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(10, 10);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label5.Size = new System.Drawing.Size(200, 30);
+            this.label5.TabIndex = 310;
+            this.label5.Text = "Apply Wheel Loss";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panel3
             // 
@@ -150,94 +226,18 @@ namespace SW25.GUI.RecipeUI
             this.label4.Text = "MEASURE OPTION";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel2.Controls.Add(this.rdb_WhlLossEnable);
-            this.panel2.Controls.Add(this.rdb_WhlLossDisable);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Location = new System.Drawing.Point(0, 130);
-            this.panel2.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(760, 100);
-            this.panel2.TabIndex = 321;
-            // 
-            // rdb_WhlLossEnable
-            // 
-            this.rdb_WhlLossEnable.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_WhlLossEnable.BackColor = System.Drawing.Color.LightGray;
-            this.rdb_WhlLossEnable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_WhlLossEnable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
-            this.rdb_WhlLossEnable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_WhlLossEnable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.rdb_WhlLossEnable.Location = new System.Drawing.Point(655, 40);
-            this.rdb_WhlLossEnable.Name = "rdb_WhlLossEnable";
-            this.rdb_WhlLossEnable.Size = new System.Drawing.Size(95, 50);
-            this.rdb_WhlLossEnable.TabIndex = 314;
-            this.rdb_WhlLossEnable.Text = "Enable";
-            this.rdb_WhlLossEnable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_WhlLossEnable.UseVisualStyleBackColor = false;
-            // 
-            // rdb_WhlLossDisable
-            // 
-            this.rdb_WhlLossDisable.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_WhlLossDisable.BackColor = System.Drawing.Color.LightGray;
-            this.rdb_WhlLossDisable.Checked = true;
-            this.rdb_WhlLossDisable.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_WhlLossDisable.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightCoral;
-            this.rdb_WhlLossDisable.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_WhlLossDisable.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.rdb_WhlLossDisable.Location = new System.Drawing.Point(550, 40);
-            this.rdb_WhlLossDisable.Name = "rdb_WhlLossDisable";
-            this.rdb_WhlLossDisable.Size = new System.Drawing.Size(95, 50);
-            this.rdb_WhlLossDisable.TabIndex = 313;
-            this.rdb_WhlLossDisable.TabStop = true;
-            this.rdb_WhlLossDisable.Text = "Disable";
-            this.rdb_WhlLossDisable.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_WhlLossDisable.UseVisualStyleBackColor = false;
-            // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.DimGray;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(10, 40);
-            this.label3.Name = "label3";
-            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(535, 50);
-            this.label3.TabIndex = 312;
-            this.label3.Text = "Determines whether to apply the wheel loss generated after grinding to the calcul" +
-    "ation of the starting height.";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // label5
-            // 
-            this.label5.BackColor = System.Drawing.Color.Transparent;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(10, 10);
-            this.label5.Name = "label5";
-            this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label5.Size = new System.Drawing.Size(200, 30);
-            this.label5.TabIndex = 310;
-            this.label5.Text = "Apply Wheel Loss";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // VwSett_RcpEdt_Etc
+            // VwRecipe_EditEtc
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_RcpEdt_Etc";
+            this.Name = "VwRecipe_EditEtc";
             this.Size = new System.Drawing.Size(1520, 830);
             this.panel1.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            this.panel3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

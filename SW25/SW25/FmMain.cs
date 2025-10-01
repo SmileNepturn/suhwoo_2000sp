@@ -13,12 +13,12 @@ namespace SW25
     public partial class FmMain : Form
     {
         public static FmMain Instance { get; private set; }
+        private static VwMain _pMainView = null;                // Main Menu View
 
         private Panel pnl_OverlayMessage;
         private Panel pnl_OverlayError;
 
         private bool _bCloseFlag = false;           // 종료할지 여부
-
 
         #region GUI
         private enum EView
@@ -99,6 +99,9 @@ namespace SW25
             _timer.Interval = 100;
             _timer.Tick += _timer_Tick;
             _timer.Start();
+
+            //if (CLicense.isSGEM)
+                CSecsGem.Instance.Start_GEM();
         }
 
         private void _InitConfig()
@@ -146,8 +149,8 @@ namespace SW25
 
             _view = new ViewManager<EView>(pnl_Base);
 
-            VwMain pMainView = new VwMain();            // Main menu bar
-            _view.Register(EView.MAIN, pMainView);
+            _pMainView = new VwMain();            // Main menu bar
+            _view.Register(EView.MAIN, _pMainView);
             _view.Register(EView.SETTING, _vwSett);
             _view.Register(EView.ST_RCP, new VwSett_Rcp());
             _view.Register(EView.ST_WHL, new VwSett_Whl());
@@ -166,8 +169,7 @@ namespace SW25
             rdb_Main.Checked = true;
             rdb_Sett.Checked = false;
 
-
-            pMainView.SetShutdownTimer(tmrShutdown);            // 종료용 타이머 대입
+            _pMainView.SetShutdownTimer(tmrShutdown);            // 종료용 타이머 대입
         }
 
         private void _timer_Tick(object sender, EventArgs e)
@@ -195,20 +197,25 @@ namespace SW25
                 }
             }
 
-            bool isVisible = Data.Level >= Option.Level.Setting;
-            if (rdb_Sett.Visible != isVisible)
-            {
-                rdb_Sett.Visible = isVisible;
-                if (!isVisible && rdb_Sett.Checked)
-                {
-                    // 세팅 화면보는 중에 권한 변경시 탭이동 필요
-                    rdb_Main.Checked = true;
-                }
-            }
+            // Login 한 user Level를 지정한다.
+            _pMainView.SetUserLevel(Data.Level);
 
-            isVisible = Data.Level >= Option.Level.Exit;
-            if (btn_Exit.Visible != isVisible)
-            { btn_Exit.Visible = isVisible; }
+
+            //bool isVisible = Data.Level >= Option.Level.Setting;
+            //if (rdb_Sett.Visible != isVisible)
+            //{
+            //    rdb_Sett.Visible = isVisible;
+            //    if (!isVisible && rdb_Sett.Checked)
+            //    {
+            //        // 세팅 화면보는 중에 권한 변경시 탭이동 필요
+            //        rdb_Main.Checked = true;
+            //    }
+            //}
+
+            //isVisible = Data.Level >= Option.Level.Exit;
+
+            //if (btn_Exit.Visible != isVisible)
+            //{ btn_Exit.Visible = isVisible; }
         }
 
         private void _DrawSett_Sub(EViewSetting page)
@@ -317,8 +324,11 @@ namespace SW25
 
 
             tmrShutdown.Enabled = true;
-            return;
-        
+
+            // 종료처리는 tmrShutdown_Tick() 에서 처리한다.
+
+            //return;
+
 
             //Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
 
@@ -339,6 +349,13 @@ namespace SW25
             //safe(() => LogManager.Instance.Stop())();
 
             //Close();
+
+            ////if (CLicense.isSGEM)
+            //{
+            //    safe(() => CSecsGem.Instance.IsLoop = false)();           // Loop 중지
+            //    safe(() => CSecsGem.Instance.Stop_GEM())();
+            //    safe(() => CSecsGem.Instance.StopSender())();
+            //}
         }
 
         private void _Log(string msg)
@@ -367,6 +384,14 @@ namespace SW25
 
             Action safe(Action a) => () => { try { a(); } catch (Exception ex) { _Log($"Dispose error: {ex.Message}"); } };
 
+            // SG2000SP는 항상 SECS/GEM을 사용한다.
+            //if (CLicense.isSGEM)
+            {
+                safe(() => CSecsGem.Instance.IsLoop = false)();           // Loop 중지
+                safe(() => CSecsGem.Instance.Stop_GEM())();
+                safe(() => CSecsGem.Instance.StopSender())();
+            }
+
             safe(() => SeqManager.Dispose())();
             safe(() => LampManager.Dispose())();
             safe(() => SwitchManager.Dispose())();
@@ -375,7 +400,9 @@ namespace SW25
             safe(() => Motion.Manager.Close())();
             safe(() => Io.Manager.Close())();
             safe(() => Spindle.Manager.Close())();
+
             safe(() => Laser.Manager.GetLaser(0).Close())();
+            safe(() => Laser.Manager.GetLaser(1).Close())();
 
             safe(() => { _timer?.Stop(); _timer?.Dispose(); })();
 

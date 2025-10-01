@@ -93,6 +93,7 @@ namespace SW25
             this.rdb_Sett.Text = "SETTING";
             this.rdb_Sett.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.rdb_Sett.UseVisualStyleBackColor = false;
+            this.rdb_Sett.Visible = false;
             this.rdb_Sett.Click += new System.EventHandler(this.rdb_Menu_Click);
             // 
             // rdb_Main
@@ -111,6 +112,7 @@ namespace SW25
             this.rdb_Main.Text = "MAIN";
             this.rdb_Main.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.rdb_Main.UseVisualStyleBackColor = false;
+            this.rdb_Main.Visible = false;
             this.rdb_Main.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // btn_Exit
@@ -129,6 +131,7 @@ namespace SW25
             this.btn_Exit.Text = "EXIT";
             this.btn_Exit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Exit.UseVisualStyleBackColor = false;
+            this.btn_Exit.Visible = false;
             this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // lbl_Date

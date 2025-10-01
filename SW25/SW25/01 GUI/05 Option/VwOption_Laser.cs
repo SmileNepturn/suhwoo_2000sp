@@ -102,5 +102,6 @@ namespace SW25.GUI
             txt_TblSpeed.Text = Option.Measures[0].TblSpeed.ToString();
             txt_RefArea.Text = Option.Measures[0].Laser.RefArea.ToString();
         }
+
     }
 }

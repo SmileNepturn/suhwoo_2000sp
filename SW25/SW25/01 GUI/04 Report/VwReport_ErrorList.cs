@@ -17,6 +17,9 @@ namespace SW25.GUI
         public VwReport_ErrorList()
         {
             InitializeComponent();
+
+            dgv_List.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgv_List.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         }
 
         public void Open()
@@ -46,13 +49,12 @@ namespace SW25.GUI
         public void Set()
         {
             dgv_List.Rows.Clear();
-            var list = Error.List;
-
-            foreach(var data in list)
+            foreach (var data in Error.List)
             {
-                dgv_List.Rows.Add(data.Code, data.Name, data.Note);
-            }
+                string note = data.Note?.Replace("\\n", Environment.NewLine);
 
+                dgv_List.Rows.Add(data.Code, data.Name, note);
+            }
         }
     }
 }

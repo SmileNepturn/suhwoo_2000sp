@@ -9,7 +9,7 @@ namespace SW25
 {
     public static class Paths
     {
-        private static readonly string BASE = @"D:\Suhwoo\SG2000SP\";
+        public static readonly string BASE = @"D:\Suhwoo\SG2000SP\";
         public static readonly string START = BASE + @"Program\";
         public static readonly string LOG = @"D:\LOG\SG2000SP\";
         public static readonly string SPC = @"D:\LOG\SG2000SP\SPC\";

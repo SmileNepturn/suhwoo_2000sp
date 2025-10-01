@@ -26,7 +26,8 @@ namespace SW25
 
         public static void Initialize()
         {
-            int cnt = 1;
+            int cnt = 2;            // Probe는 2개를 사용한다.
+
             if (Data.IsVirtual)
             { _manager = new VrPrbManager(cnt, Paths.TOOLS_PROBE); }
             else

@@ -12,6 +12,12 @@ namespace SwTools.Probe
     {
         public string Port;
         public int BaudRate;
+
+        /// <summary>
+        /// 두번째 프로브
+        /// </summary>
+        public string Port2;
+        public int BaudRate2;
     }
 
     public class ProbeBase

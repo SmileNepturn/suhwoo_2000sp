@@ -15,6 +15,13 @@ namespace SwTools.Laser
 
         public string Ip;
         public int Port;
+
+        /// <summary>
+        /// 레이저 2번째
+        /// </summary>
+        public string Ip2; 
+        public int Port2;
+
         public int Timeout;
     }
 

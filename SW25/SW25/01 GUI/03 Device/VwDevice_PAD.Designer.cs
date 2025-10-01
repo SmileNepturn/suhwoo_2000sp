@@ -32,16 +32,16 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             this.pnl_Base = new System.Windows.Forms.Panel();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btn_Save = new System.Windows.Forms.Button();
             this.pnl_View = new System.Windows.Forms.Panel();
             this.pnl_Menu = new System.Windows.Forms.FlowLayoutPanel();
             this.btn_List = new System.Windows.Forms.Button();
             this.btn_Edit = new System.Windows.Forms.Button();
             this.lbl_Name = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.btn_Save = new System.Windows.Forms.Button();
             this.pnl_Base.SuspendLayout();
-            this.pnl_Menu.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
+            this.pnl_Menu.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
@@ -51,10 +51,37 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.pnl_View);
             this.pnl_Base.Controls.Add(this.pnl_Menu);
             this.pnl_Base.Controls.Add(this.lbl_Name);
-            this.pnl_Base.Location = new System.Drawing.Point(10, 10);
+            this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
-            this.pnl_Base.Size = new System.Drawing.Size(1880, 920);
+            this.pnl_Base.Size = new System.Drawing.Size(1700, 920);
             this.pnl_Base.TabIndex = 0;
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.LightCyan;
+            this.flowLayoutPanel1.Controls.Add(this.btn_Save);
+            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 795);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(200, 125);
+            this.flowLayoutPanel1.TabIndex = 356;
+            // 
+            // btn_Save
+            // 
+            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Save.FlatAppearance.BorderSize = 2;
+            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Save.ForeColor = System.Drawing.Color.Black;
+            this.btn_Save.Location = new System.Drawing.Point(20, 20);
+            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(160, 85);
+            this.btn_Save.TabIndex = 351;
+            this.btn_Save.Text = "SAVE";
+            this.btn_Save.UseVisualStyleBackColor = false;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
             // 
             // pnl_View
             // 
@@ -62,7 +89,7 @@ namespace SW25.GUI
             this.pnl_View.Location = new System.Drawing.Point(210, 10);
             this.pnl_View.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1660, 900);
+            this.pnl_View.Size = new System.Drawing.Size(1340, 890);
             this.pnl_View.TabIndex = 355;
             // 
             // pnl_Menu
@@ -122,43 +149,16 @@ namespace SW25.GUI
             this.lbl_Name.Text = "PAD";
             this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.LightCyan;
-            this.flowLayoutPanel1.Controls.Add(this.btn_Save);
-            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 795);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(200, 125);
-            this.flowLayoutPanel1.TabIndex = 356;
-            // 
-            // btn_Save
-            // 
-            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
-            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Save.FlatAppearance.BorderSize = 2;
-            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(20, 20);
-            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(160, 85);
-            this.btn_Save.TabIndex = 351;
-            this.btn_Save.Text = "SAVE";
-            this.btn_Save.UseVisualStyleBackColor = false;
-            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
-            // 
-            // VwSett_Whl
+            // VwDevice_PAD
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.Controls.Add(this.pnl_Base);
-            this.Name = "VwSett_Whl";
-            this.Size = new System.Drawing.Size(1900, 940);
+            this.Name = "VwDevice_PAD";
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.ResumeLayout(false);
-            this.pnl_Menu.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
+            this.pnl_Menu.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }

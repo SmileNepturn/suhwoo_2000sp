@@ -1,14 +1,8 @@
-﻿using System;
+﻿using SwComponent;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using ScottPlot;
-using SwComponent;
 
 namespace SW25.GUI
 {
@@ -17,6 +11,11 @@ namespace SW25.GUI
         private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private DataGrind _data;
+        public Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
+        {
+            { false, Color.DarkGray },
+            { true, Color.LightGreen },
+        };
 
         public VwMain_GrdMain()
         {
@@ -68,16 +67,24 @@ namespace SW25.GUI
             _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE1_WATER);
             ckb_Lamp.Checked = Io.Get(EIo.Y_MAIN_ROOM_LAMP);
 
+            lbl_YStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
             lbl_YPos.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
             lbl_YVel.Text = Motion.GetAxis(EAx.STAGE1_Y).GetVel().ToString();
+            lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
             lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
             lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
+            lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
             lbl_ZPos.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
             lbl_ZVel.Text = Motion.GetAxis(EAx.STAGE1_Z).GetVel().ToString();
+            lbl_PzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PZ).GetBusy()];
             lbl_PzPos.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetEnc().ToString();
             lbl_PzVel.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetVel().ToString();
+            lbl_DzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_DZ).GetBusy()];
             lbl_DzPos.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetEnc().ToString();
             lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
+
+            lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
+            lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
 
             lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
@@ -159,6 +166,14 @@ namespace SW25.GUI
                 try
                 {
                     bool isAct = !IoUnitManager.Get(id).Signal;
+
+                    // Eject 또는 Water 키는 동작시 베큠 꺼줌
+                    if (isAct && (id == EIoUnitID.TABLE1_EJECT || id == EIoUnitID.TABLE1_WATER))
+                    {
+                        IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Set(false);
+                        // IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Set(false);
+                    }
+
                     EIoUnitStatus stat = await IoUnitManager.Get(id).SetAsync(isAct);
                     if (stat == EIoUnitStatus.ERROR)
                     {

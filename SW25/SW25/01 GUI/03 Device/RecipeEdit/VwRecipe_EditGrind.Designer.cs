@@ -60,6 +60,9 @@ namespace SW25.GUI.RecipeUI
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.label48 = new System.Windows.Forms.Label();
+            this.rdb_ContactFirst = new System.Windows.Forms.RadioButton();
+            this.label45 = new System.Windows.Forms.Label();
             this.txt_AirTbl = new SwComponent.ExTextBox();
             this.label42 = new System.Windows.Forms.Label();
             this.label43 = new System.Windows.Forms.Label();
@@ -75,6 +78,9 @@ namespace SW25.GUI.RecipeUI
             this.txt_AirDepth = new SwComponent.ExTextBox();
             this.txt_AirCycle = new SwComponent.ExTextBox();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.label49 = new System.Windows.Forms.Label();
+            this.rdb_ContactStep = new System.Windows.Forms.RadioButton();
+            this.label54 = new System.Windows.Forms.Label();
             this.txt_Loop = new SwComponent.ExTextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -111,7 +117,7 @@ namespace SW25.GUI.RecipeUI
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label13.ForeColor = System.Drawing.Color.DimGray;
             this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(365, 40);
+            this.label13.Location = new System.Drawing.Point(370, 183);
             this.label13.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(50, 30);
@@ -125,7 +131,7 @@ namespace SW25.GUI.RecipeUI
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label14.ForeColor = System.Drawing.Color.DimGray;
             this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label14.Location = new System.Drawing.Point(10, 70);
+            this.label14.Location = new System.Drawing.Point(15, 213);
             this.label14.Margin = new System.Windows.Forms.Padding(0);
             this.label14.Name = "label14";
             this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -139,7 +145,7 @@ namespace SW25.GUI.RecipeUI
             this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.Black;
             this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label15.Location = new System.Drawing.Point(10, 40);
+            this.label15.Location = new System.Drawing.Point(15, 183);
             this.label15.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label15.Name = "label15";
             this.label15.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -154,7 +160,7 @@ namespace SW25.GUI.RecipeUI
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label12.ForeColor = System.Drawing.Color.DimGray;
             this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label12.Location = new System.Drawing.Point(365, 110);
+            this.label12.Location = new System.Drawing.Point(370, 253);
             this.label12.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(50, 30);
@@ -168,7 +174,7 @@ namespace SW25.GUI.RecipeUI
             this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label19.ForeColor = System.Drawing.Color.Black;
             this.label19.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label19.Location = new System.Drawing.Point(10, 110);
+            this.label19.Location = new System.Drawing.Point(15, 253);
             this.label19.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label19.Name = "label19";
             this.label19.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -183,7 +189,7 @@ namespace SW25.GUI.RecipeUI
             this.label27.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label27.ForeColor = System.Drawing.Color.DimGray;
             this.label27.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label27.Location = new System.Drawing.Point(365, 320);
+            this.label27.Location = new System.Drawing.Point(370, 463);
             this.label27.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(50, 30);
@@ -197,7 +203,7 @@ namespace SW25.GUI.RecipeUI
             this.label31.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label31.ForeColor = System.Drawing.Color.Black;
             this.label31.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label31.Location = new System.Drawing.Point(10, 320);
+            this.label31.Location = new System.Drawing.Point(15, 463);
             this.label31.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label31.Name = "label31";
             this.label31.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -215,7 +221,7 @@ namespace SW25.GUI.RecipeUI
             "MIN",
             "MAX",
             "AVG"});
-            this.cmb_Target.Location = new System.Drawing.Point(215, 40);
+            this.cmb_Target.Location = new System.Drawing.Point(217, 183);
             this.cmb_Target.Name = "cmb_Target";
             this.cmb_Target.Size = new System.Drawing.Size(200, 30);
             this.cmb_Target.TabIndex = 313;
@@ -229,7 +235,7 @@ namespace SW25.GUI.RecipeUI
             "Forward",
             "Backward",
             "Both"});
-            this.cmb_Dir.Location = new System.Drawing.Point(215, 110);
+            this.cmb_Dir.Location = new System.Drawing.Point(217, 253);
             this.cmb_Dir.Name = "cmb_Dir";
             this.cmb_Dir.Size = new System.Drawing.Size(200, 30);
             this.cmb_Dir.TabIndex = 313;
@@ -240,10 +246,10 @@ namespace SW25.GUI.RecipeUI
             this.label29.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label29.ForeColor = System.Drawing.Color.White;
             this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label29.Location = new System.Drawing.Point(1220, 540);
+            this.label29.Location = new System.Drawing.Point(910, 550);
             this.label29.Name = "label29";
             this.label29.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label29.Size = new System.Drawing.Size(300, 30);
+            this.label29.Size = new System.Drawing.Size(299, 30);
             this.label29.TabIndex = 327;
             this.label29.Text = "DIRECTION";
             this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -257,10 +263,10 @@ namespace SW25.GUI.RecipeUI
             this.panel5.Controls.Add(this.label26);
             this.panel5.Controls.Add(this.label18);
             this.panel5.Controls.Add(this.label28);
-            this.panel5.Location = new System.Drawing.Point(1220, 570);
+            this.panel5.Location = new System.Drawing.Point(910, 580);
             this.panel5.Name = "panel5";
             this.panel5.Padding = new System.Windows.Forms.Padding(10, 30, 0, 0);
-            this.panel5.Size = new System.Drawing.Size(300, 255);
+            this.panel5.Size = new System.Drawing.Size(299, 255);
             this.panel5.TabIndex = 326;
             // 
             // label26
@@ -311,10 +317,10 @@ namespace SW25.GUI.RecipeUI
             this.label10.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.White;
             this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(910, 0);
+            this.label10.Location = new System.Drawing.Point(910, 10);
             this.label10.Name = "label10";
             this.label10.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label10.Size = new System.Drawing.Size(610, 30);
+            this.label10.Size = new System.Drawing.Size(299, 30);
             this.label10.TabIndex = 325;
             this.label10.Text = "PARAMETER IMAGE";
             this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -325,10 +331,10 @@ namespace SW25.GUI.RecipeUI
             this.label20.Font = new System.Drawing.Font("Arial Black", 10F);
             this.label20.ForeColor = System.Drawing.Color.White;
             this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label20.Location = new System.Drawing.Point(910, 540);
+            this.label20.Location = new System.Drawing.Point(466, 550);
             this.label20.Name = "label20";
             this.label20.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label20.Size = new System.Drawing.Size(300, 30);
+            this.label20.Size = new System.Drawing.Size(347, 30);
             this.label20.TabIndex = 324;
             this.label20.Text = "TARGET TYPE";
             this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -343,10 +349,10 @@ namespace SW25.GUI.RecipeUI
             this.panel9.Controls.Add(this.label23);
             this.panel9.Controls.Add(this.label22);
             this.panel9.Controls.Add(this.label21);
-            this.panel9.Location = new System.Drawing.Point(910, 570);
+            this.panel9.Location = new System.Drawing.Point(466, 580);
             this.panel9.Name = "panel9";
             this.panel9.Padding = new System.Windows.Forms.Padding(10, 30, 0, 0);
-            this.panel9.Size = new System.Drawing.Size(300, 255);
+            this.panel9.Size = new System.Drawing.Size(347, 255);
             this.panel9.TabIndex = 323;
             // 
             // label24
@@ -358,7 +364,7 @@ namespace SW25.GUI.RecipeUI
             this.label24.Location = new System.Drawing.Point(10, 187);
             this.label24.Name = "label24";
             this.label24.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label24.Size = new System.Drawing.Size(273, 58);
+            this.label24.Size = new System.Drawing.Size(320, 58);
             this.label24.TabIndex = 319;
             this.label24.Text = "The final target position changes according to the target reference point.";
             this.label24.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
@@ -369,7 +375,7 @@ namespace SW25.GUI.RecipeUI
             this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label23.ForeColor = System.Drawing.Color.Green;
             this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label23.Location = new System.Drawing.Point(191, 9);
+            this.label23.Location = new System.Drawing.Point(227, 7);
             this.label23.Name = "label23";
             this.label23.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label23.Size = new System.Drawing.Size(80, 30);
@@ -383,7 +389,7 @@ namespace SW25.GUI.RecipeUI
             this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label22.ForeColor = System.Drawing.Color.Orange;
             this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(97, 9);
+            this.label22.Location = new System.Drawing.Point(112, 7);
             this.label22.Name = "label22";
             this.label22.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label22.Size = new System.Drawing.Size(80, 30);
@@ -417,9 +423,9 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Location = new System.Drawing.Point(910, 30);
+            this.panel1.Location = new System.Drawing.Point(910, 40);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(610, 500);
+            this.panel1.Size = new System.Drawing.Size(299, 500);
             this.panel1.TabIndex = 322;
             // 
             // label9
@@ -428,7 +434,7 @@ namespace SW25.GUI.RecipeUI
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.Red;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(163, 455);
+            this.label9.Location = new System.Drawing.Point(97, 455);
             this.label9.Name = "label9";
             this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label9.Size = new System.Drawing.Size(130, 30);
@@ -442,7 +448,7 @@ namespace SW25.GUI.RecipeUI
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.Red;
             this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(23, 345);
+            this.label8.Location = new System.Drawing.Point(87, 345);
             this.label8.Name = "label8";
             this.label8.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label8.Size = new System.Drawing.Size(130, 30);
@@ -456,7 +462,7 @@ namespace SW25.GUI.RecipeUI
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.Red;
             this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(295, 159);
+            this.label7.Location = new System.Drawing.Point(110, 175);
             this.label7.Name = "label7";
             this.label7.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label7.Size = new System.Drawing.Size(188, 30);
@@ -470,7 +476,7 @@ namespace SW25.GUI.RecipeUI
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.Red;
             this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(295, 245);
+            this.label6.Location = new System.Drawing.Point(110, 245);
             this.label6.Name = "label6";
             this.label6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label6.Size = new System.Drawing.Size(188, 30);
@@ -484,7 +490,7 @@ namespace SW25.GUI.RecipeUI
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.Red;
             this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(192, 379);
+            this.label2.Location = new System.Drawing.Point(19, 377);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label2.Size = new System.Drawing.Size(80, 30);
@@ -498,7 +504,7 @@ namespace SW25.GUI.RecipeUI
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.Red;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(192, 309);
+            this.label3.Location = new System.Drawing.Point(92, 306);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label3.Size = new System.Drawing.Size(80, 30);
@@ -509,6 +515,9 @@ namespace SW25.GUI.RecipeUI
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.Controls.Add(this.label48);
+            this.panel3.Controls.Add(this.rdb_ContactFirst);
+            this.panel3.Controls.Add(this.label45);
             this.panel3.Controls.Add(this.txt_AirTbl);
             this.panel3.Controls.Add(this.label42);
             this.panel3.Controls.Add(this.label43);
@@ -530,23 +539,69 @@ namespace SW25.GUI.RecipeUI
             this.panel3.Controls.Add(this.label31);
             this.panel3.Controls.Add(this.label19);
             this.panel3.Controls.Add(this.txt_AirCycle);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
+            this.panel3.Location = new System.Drawing.Point(460, 10);
             this.panel3.Margin = new System.Windows.Forms.Padding(0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(445, 560);
+            this.panel3.Size = new System.Drawing.Size(445, 530);
             this.panel3.TabIndex = 328;
+            // 
+            // label48
+            // 
+            this.label48.BackColor = System.Drawing.Color.Transparent;
+            this.label48.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label48.ForeColor = System.Drawing.Color.DimGray;
+            this.label48.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label48.Location = new System.Drawing.Point(15, 70);
+            this.label48.Name = "label48";
+            this.label48.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label48.Size = new System.Drawing.Size(320, 80);
+            this.label48.TabIndex = 336;
+            this.label48.Text = "Select whether to perform the sequence that detects the height at which the wheel" +
+    " makes contact with the material at the start of grinding.";
+            // 
+            // rdb_ContactFirst
+            // 
+            this.rdb_ContactFirst.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_ContactFirst.BackColor = System.Drawing.Color.LightCoral;
+            this.rdb_ContactFirst.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_ContactFirst.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
+            this.rdb_ContactFirst.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_ContactFirst.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_ContactFirst.Location = new System.Drawing.Point(340, 70);
+            this.rdb_ContactFirst.Name = "rdb_ContactFirst";
+            this.rdb_ContactFirst.Size = new System.Drawing.Size(95, 50);
+            this.rdb_ContactFirst.TabIndex = 335;
+            this.rdb_ContactFirst.Text = "Disable";
+            this.rdb_ContactFirst.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_ContactFirst.UseVisualStyleBackColor = false;
+            this.rdb_ContactFirst.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
+            // 
+            // label45
+            // 
+            this.label45.BackColor = System.Drawing.Color.Transparent;
+            this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label45.ForeColor = System.Drawing.Color.Black;
+            this.label45.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label45.Location = new System.Drawing.Point(15, 35);
+            this.label45.Name = "label45";
+            this.label45.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label45.Size = new System.Drawing.Size(420, 30);
+            this.label45.TabIndex = 334;
+            this.label45.Text = "Enable Wheel Start Height Detection (First)";
+            this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txt_AirTbl
             // 
             this.txt_AirTbl.ExMax = 9999D;
             this.txt_AirTbl.ExMin = 0D;
+            this.txt_AirTbl.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_AirTbl.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_AirTbl.ExWaterMark = "0";
             this.txt_AirTbl.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_AirTbl.ForeColor = System.Drawing.Color.Black;
             this.txt_AirTbl.IsPadEditing = false;
             this.txt_AirTbl.IsWaterMarkSuppressed = false;
-            this.txt_AirTbl.Location = new System.Drawing.Point(215, 250);
+            this.txt_AirTbl.Location = new System.Drawing.Point(220, 393);
             this.txt_AirTbl.Name = "txt_AirTbl";
             this.txt_AirTbl.Size = new System.Drawing.Size(150, 30);
             this.txt_AirTbl.TabIndex = 327;
@@ -559,7 +614,7 @@ namespace SW25.GUI.RecipeUI
             this.label42.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label42.ForeColor = System.Drawing.Color.DimGray;
             this.label42.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label42.Location = new System.Drawing.Point(10, 280);
+            this.label42.Location = new System.Drawing.Point(15, 423);
             this.label42.Margin = new System.Windows.Forms.Padding(0);
             this.label42.Name = "label42";
             this.label42.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -573,7 +628,7 @@ namespace SW25.GUI.RecipeUI
             this.label43.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label43.ForeColor = System.Drawing.Color.DimGray;
             this.label43.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label43.Location = new System.Drawing.Point(365, 250);
+            this.label43.Location = new System.Drawing.Point(370, 393);
             this.label43.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label43.Name = "label43";
             this.label43.Size = new System.Drawing.Size(50, 30);
@@ -587,7 +642,7 @@ namespace SW25.GUI.RecipeUI
             this.label44.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label44.ForeColor = System.Drawing.Color.Black;
             this.label44.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label44.Location = new System.Drawing.Point(10, 250);
+            this.label44.Location = new System.Drawing.Point(15, 393);
             this.label44.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label44.Name = "label44";
             this.label44.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -607,7 +662,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_AirSpl.ForeColor = System.Drawing.Color.Black;
             this.txt_AirSpl.IsPadEditing = false;
             this.txt_AirSpl.IsWaterMarkSuppressed = false;
-            this.txt_AirSpl.Location = new System.Drawing.Point(215, 180);
+            this.txt_AirSpl.Location = new System.Drawing.Point(220, 323);
             this.txt_AirSpl.Name = "txt_AirSpl";
             this.txt_AirSpl.Size = new System.Drawing.Size(150, 30);
             this.txt_AirSpl.TabIndex = 323;
@@ -620,7 +675,7 @@ namespace SW25.GUI.RecipeUI
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.DimGray;
             this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(10, 210);
+            this.label5.Location = new System.Drawing.Point(15, 353);
             this.label5.Margin = new System.Windows.Forms.Padding(0);
             this.label5.Name = "label5";
             this.label5.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -634,7 +689,7 @@ namespace SW25.GUI.RecipeUI
             this.label34.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label34.ForeColor = System.Drawing.Color.DimGray;
             this.label34.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label34.Location = new System.Drawing.Point(365, 180);
+            this.label34.Location = new System.Drawing.Point(370, 323);
             this.label34.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label34.Name = "label34";
             this.label34.Size = new System.Drawing.Size(50, 30);
@@ -648,7 +703,7 @@ namespace SW25.GUI.RecipeUI
             this.label40.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label40.ForeColor = System.Drawing.Color.Black;
             this.label40.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label40.Location = new System.Drawing.Point(10, 180);
+            this.label40.Location = new System.Drawing.Point(15, 323);
             this.label40.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label40.Name = "label40";
             this.label40.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -663,7 +718,7 @@ namespace SW25.GUI.RecipeUI
             this.label46.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label46.ForeColor = System.Drawing.Color.DimGray;
             this.label46.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label46.Location = new System.Drawing.Point(10, 350);
+            this.label46.Location = new System.Drawing.Point(15, 493);
             this.label46.Margin = new System.Windows.Forms.Padding(0);
             this.label46.Name = "label46";
             this.label46.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -677,7 +732,7 @@ namespace SW25.GUI.RecipeUI
             this.label33.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label33.ForeColor = System.Drawing.Color.DimGray;
             this.label33.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label33.Location = new System.Drawing.Point(10, 140);
+            this.label33.Location = new System.Drawing.Point(15, 283);
             this.label33.Margin = new System.Windows.Forms.Padding(0);
             this.label33.Name = "label33";
             this.label33.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -689,13 +744,14 @@ namespace SW25.GUI.RecipeUI
             // 
             this.txt_AirCurr.ExMax = 9999D;
             this.txt_AirCurr.ExMin = 0D;
+            this.txt_AirCurr.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_AirCurr.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_AirCurr.ExWaterMark = "0";
             this.txt_AirCurr.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_AirCurr.ForeColor = System.Drawing.Color.Black;
             this.txt_AirCurr.IsPadEditing = false;
             this.txt_AirCurr.IsWaterMarkSuppressed = false;
-            this.txt_AirCurr.Location = new System.Drawing.Point(215, 320);
+            this.txt_AirCurr.Location = new System.Drawing.Point(220, 463);
             this.txt_AirCurr.Name = "txt_AirCurr";
             this.txt_AirCurr.Size = new System.Drawing.Size(150, 30);
             this.txt_AirCurr.TabIndex = 311;
@@ -722,13 +778,14 @@ namespace SW25.GUI.RecipeUI
             // 
             this.txt_AirDepth.ExMax = 9999D;
             this.txt_AirDepth.ExMin = 0D;
+            this.txt_AirDepth.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_AirDepth.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_AirDepth.ExWaterMark = "0";
             this.txt_AirDepth.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_AirDepth.ForeColor = System.Drawing.Color.Black;
             this.txt_AirDepth.IsPadEditing = false;
             this.txt_AirDepth.IsWaterMarkSuppressed = false;
-            this.txt_AirDepth.Location = new System.Drawing.Point(215, 110);
+            this.txt_AirDepth.Location = new System.Drawing.Point(220, 253);
             this.txt_AirDepth.Name = "txt_AirDepth";
             this.txt_AirDepth.Size = new System.Drawing.Size(150, 30);
             this.txt_AirDepth.TabIndex = 311;
@@ -739,13 +796,14 @@ namespace SW25.GUI.RecipeUI
             // 
             this.txt_AirCycle.ExMax = 9999D;
             this.txt_AirCycle.ExMin = 0D;
+            this.txt_AirCycle.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
             this.txt_AirCycle.ExType = SwComponent.ExTextBoxType.DOUBLE;
             this.txt_AirCycle.ExWaterMark = "0";
             this.txt_AirCycle.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_AirCycle.ForeColor = System.Drawing.Color.Black;
             this.txt_AirCycle.IsPadEditing = false;
             this.txt_AirCycle.IsWaterMarkSuppressed = false;
-            this.txt_AirCycle.Location = new System.Drawing.Point(215, 40);
+            this.txt_AirCycle.Location = new System.Drawing.Point(220, 183);
             this.txt_AirCycle.Name = "txt_AirCycle";
             this.txt_AirCycle.Size = new System.Drawing.Size(150, 30);
             this.txt_AirCycle.TabIndex = 311;
@@ -755,6 +813,9 @@ namespace SW25.GUI.RecipeUI
             // panel6
             // 
             this.panel6.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel6.Controls.Add(this.label49);
+            this.panel6.Controls.Add(this.rdb_ContactStep);
+            this.panel6.Controls.Add(this.label54);
             this.panel6.Controls.Add(this.txt_Loop);
             this.panel6.Controls.Add(this.label1);
             this.panel6.Controls.Add(this.label4);
@@ -780,11 +841,56 @@ namespace SW25.GUI.RecipeUI
             this.panel6.Controls.Add(this.label51);
             this.panel6.Controls.Add(this.label52);
             this.panel6.Controls.Add(this.label53);
-            this.panel6.Location = new System.Drawing.Point(455, 0);
+            this.panel6.Location = new System.Drawing.Point(10, 10);
             this.panel6.Margin = new System.Windows.Forms.Padding(0);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(445, 560);
+            this.panel6.Size = new System.Drawing.Size(445, 707);
             this.panel6.TabIndex = 329;
+            // 
+            // label49
+            // 
+            this.label49.BackColor = System.Drawing.Color.Transparent;
+            this.label49.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label49.ForeColor = System.Drawing.Color.DimGray;
+            this.label49.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label49.Location = new System.Drawing.Point(12, 70);
+            this.label49.Name = "label49";
+            this.label49.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label49.Size = new System.Drawing.Size(320, 80);
+            this.label49.TabIndex = 342;
+            this.label49.Text = "Select whether to detect the start height before each repeated grinding after the" +
+    " first grinding.";
+            // 
+            // rdb_ContactStep
+            // 
+            this.rdb_ContactStep.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_ContactStep.BackColor = System.Drawing.Color.LightCoral;
+            this.rdb_ContactStep.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_ContactStep.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGreen;
+            this.rdb_ContactStep.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_ContactStep.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.rdb_ContactStep.Location = new System.Drawing.Point(337, 70);
+            this.rdb_ContactStep.Name = "rdb_ContactStep";
+            this.rdb_ContactStep.Size = new System.Drawing.Size(95, 50);
+            this.rdb_ContactStep.TabIndex = 341;
+            this.rdb_ContactStep.Text = "Disable";
+            this.rdb_ContactStep.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_ContactStep.UseVisualStyleBackColor = false;
+            this.rdb_ContactStep.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
+            // 
+            // label54
+            // 
+            this.label54.BackColor = System.Drawing.Color.Transparent;
+            this.label54.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label54.ForeColor = System.Drawing.Color.Black;
+            this.label54.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label54.Location = new System.Drawing.Point(12, 35);
+            this.label54.Name = "label54";
+            this.label54.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label54.Size = new System.Drawing.Size(420, 30);
+            this.label54.TabIndex = 340;
+            this.label54.Text = "Enable Wheel Start Height Detection (Step)";
+            this.label54.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txt_Loop
             // 
@@ -797,7 +903,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Loop.ForeColor = System.Drawing.Color.Black;
             this.txt_Loop.IsPadEditing = false;
             this.txt_Loop.IsWaterMarkSuppressed = false;
-            this.txt_Loop.Location = new System.Drawing.Point(215, 475);
+            this.txt_Loop.Location = new System.Drawing.Point(217, 618);
             this.txt_Loop.Name = "txt_Loop";
             this.txt_Loop.Size = new System.Drawing.Size(150, 30);
             this.txt_Loop.TabIndex = 335;
@@ -811,7 +917,7 @@ namespace SW25.GUI.RecipeUI
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.DimGray;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(10, 505);
+            this.label1.Location = new System.Drawing.Point(12, 648);
             this.label1.Margin = new System.Windows.Forms.Padding(0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -826,7 +932,7 @@ namespace SW25.GUI.RecipeUI
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(10, 475);
+            this.label4.Location = new System.Drawing.Point(12, 618);
             this.label4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label4.Name = "label4";
             this.label4.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -847,7 +953,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Spark.ForeColor = System.Drawing.Color.Black;
             this.txt_Spark.IsPadEditing = false;
             this.txt_Spark.IsWaterMarkSuppressed = false;
-            this.txt_Spark.Location = new System.Drawing.Point(215, 390);
+            this.txt_Spark.Location = new System.Drawing.Point(217, 533);
             this.txt_Spark.Name = "txt_Spark";
             this.txt_Spark.Size = new System.Drawing.Size(150, 30);
             this.txt_Spark.TabIndex = 331;
@@ -860,7 +966,7 @@ namespace SW25.GUI.RecipeUI
             this.label39.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label39.ForeColor = System.Drawing.Color.DimGray;
             this.label39.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label39.Location = new System.Drawing.Point(10, 420);
+            this.label39.Location = new System.Drawing.Point(12, 563);
             this.label39.Margin = new System.Windows.Forms.Padding(0);
             this.label39.Name = "label39";
             this.label39.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -875,7 +981,7 @@ namespace SW25.GUI.RecipeUI
             this.label41.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label41.ForeColor = System.Drawing.Color.Black;
             this.label41.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label41.Location = new System.Drawing.Point(10, 390);
+            this.label41.Location = new System.Drawing.Point(12, 533);
             this.label41.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label41.Name = "label41";
             this.label41.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -895,7 +1001,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Depth.ForeColor = System.Drawing.Color.Black;
             this.txt_Depth.IsPadEditing = false;
             this.txt_Depth.IsWaterMarkSuppressed = false;
-            this.txt_Depth.Location = new System.Drawing.Point(215, 320);
+            this.txt_Depth.Location = new System.Drawing.Point(217, 463);
             this.txt_Depth.Name = "txt_Depth";
             this.txt_Depth.Size = new System.Drawing.Size(150, 30);
             this.txt_Depth.TabIndex = 327;
@@ -908,7 +1014,7 @@ namespace SW25.GUI.RecipeUI
             this.label36.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label36.ForeColor = System.Drawing.Color.DimGray;
             this.label36.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label36.Location = new System.Drawing.Point(10, 350);
+            this.label36.Location = new System.Drawing.Point(12, 493);
             this.label36.Margin = new System.Windows.Forms.Padding(0);
             this.label36.Name = "label36";
             this.label36.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -922,7 +1028,7 @@ namespace SW25.GUI.RecipeUI
             this.label37.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label37.ForeColor = System.Drawing.Color.DimGray;
             this.label37.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label37.Location = new System.Drawing.Point(365, 320);
+            this.label37.Location = new System.Drawing.Point(367, 463);
             this.label37.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label37.Name = "label37";
             this.label37.Size = new System.Drawing.Size(50, 30);
@@ -936,7 +1042,7 @@ namespace SW25.GUI.RecipeUI
             this.label38.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label38.ForeColor = System.Drawing.Color.Black;
             this.label38.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label38.Location = new System.Drawing.Point(10, 320);
+            this.label38.Location = new System.Drawing.Point(12, 463);
             this.label38.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label38.Name = "label38";
             this.label38.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -956,7 +1062,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Tbl.ForeColor = System.Drawing.Color.Black;
             this.txt_Tbl.IsPadEditing = false;
             this.txt_Tbl.IsWaterMarkSuppressed = false;
-            this.txt_Tbl.Location = new System.Drawing.Point(215, 250);
+            this.txt_Tbl.Location = new System.Drawing.Point(217, 393);
             this.txt_Tbl.Name = "txt_Tbl";
             this.txt_Tbl.Size = new System.Drawing.Size(150, 30);
             this.txt_Tbl.TabIndex = 323;
@@ -969,7 +1075,7 @@ namespace SW25.GUI.RecipeUI
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label11.ForeColor = System.Drawing.Color.DimGray;
             this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(10, 280);
+            this.label11.Location = new System.Drawing.Point(12, 423);
             this.label11.Margin = new System.Windows.Forms.Padding(0);
             this.label11.Name = "label11";
             this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -983,7 +1089,7 @@ namespace SW25.GUI.RecipeUI
             this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label17.ForeColor = System.Drawing.Color.DimGray;
             this.label17.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label17.Location = new System.Drawing.Point(365, 250);
+            this.label17.Location = new System.Drawing.Point(367, 393);
             this.label17.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(50, 30);
@@ -997,7 +1103,7 @@ namespace SW25.GUI.RecipeUI
             this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label35.ForeColor = System.Drawing.Color.Black;
             this.label35.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label35.Location = new System.Drawing.Point(10, 250);
+            this.label35.Location = new System.Drawing.Point(12, 393);
             this.label35.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label35.Name = "label35";
             this.label35.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1017,7 +1123,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Spl.ForeColor = System.Drawing.Color.Black;
             this.txt_Spl.IsPadEditing = false;
             this.txt_Spl.IsWaterMarkSuppressed = false;
-            this.txt_Spl.Location = new System.Drawing.Point(215, 180);
+            this.txt_Spl.Location = new System.Drawing.Point(217, 323);
             this.txt_Spl.Name = "txt_Spl";
             this.txt_Spl.Size = new System.Drawing.Size(150, 30);
             this.txt_Spl.TabIndex = 311;
@@ -1030,7 +1136,7 @@ namespace SW25.GUI.RecipeUI
             this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.DimGray;
             this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label16.Location = new System.Drawing.Point(10, 210);
+            this.label16.Location = new System.Drawing.Point(12, 353);
             this.label16.Margin = new System.Windows.Forms.Padding(0);
             this.label16.Name = "label16";
             this.label16.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1044,7 +1150,7 @@ namespace SW25.GUI.RecipeUI
             this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label25.ForeColor = System.Drawing.Color.DimGray;
             this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label25.Location = new System.Drawing.Point(10, 140);
+            this.label25.Location = new System.Drawing.Point(12, 283);
             this.label25.Margin = new System.Windows.Forms.Padding(0);
             this.label25.Name = "label25";
             this.label25.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1058,7 +1164,7 @@ namespace SW25.GUI.RecipeUI
             this.label30.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label30.ForeColor = System.Drawing.Color.DimGray;
             this.label30.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label30.Location = new System.Drawing.Point(10, 70);
+            this.label30.Location = new System.Drawing.Point(12, 213);
             this.label30.Margin = new System.Windows.Forms.Padding(0);
             this.label30.Name = "label30";
             this.label30.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1072,7 +1178,7 @@ namespace SW25.GUI.RecipeUI
             this.label47.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label47.ForeColor = System.Drawing.Color.DimGray;
             this.label47.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label47.Location = new System.Drawing.Point(365, 180);
+            this.label47.Location = new System.Drawing.Point(367, 323);
             this.label47.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label47.Name = "label47";
             this.label47.Size = new System.Drawing.Size(50, 30);
@@ -1102,7 +1208,7 @@ namespace SW25.GUI.RecipeUI
             this.label51.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label51.ForeColor = System.Drawing.Color.Black;
             this.label51.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label51.Location = new System.Drawing.Point(10, 40);
+            this.label51.Location = new System.Drawing.Point(12, 183);
             this.label51.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label51.Name = "label51";
             this.label51.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1117,7 +1223,7 @@ namespace SW25.GUI.RecipeUI
             this.label52.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label52.ForeColor = System.Drawing.Color.Black;
             this.label52.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label52.Location = new System.Drawing.Point(10, 180);
+            this.label52.Location = new System.Drawing.Point(12, 323);
             this.label52.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label52.Name = "label52";
             this.label52.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1132,7 +1238,7 @@ namespace SW25.GUI.RecipeUI
             this.label53.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label53.ForeColor = System.Drawing.Color.Black;
             this.label53.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label53.Location = new System.Drawing.Point(10, 110);
+            this.label53.Location = new System.Drawing.Point(12, 253);
             this.label53.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label53.Name = "label53";
             this.label53.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -1141,22 +1247,22 @@ namespace SW25.GUI.RecipeUI
             this.label53.Text = "Direction";
             this.label53.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // VwSett_RcpEdt_Grd
+            // VwRecipe_EditGrind
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.label29);
-            this.Controls.Add(this.panel5);
             this.Controls.Add(this.label10);
+            this.Controls.Add(this.panel5);
             this.Controls.Add(this.label20);
             this.Controls.Add(this.panel9);
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_RcpEdt_Grd";
-            this.Size = new System.Drawing.Size(1520, 830);
+            this.Name = "VwRecipe_EditGrind";
+            this.Size = new System.Drawing.Size(1220, 842);
             this.panel5.ResumeLayout(false);
             this.panel9.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
@@ -1236,5 +1342,11 @@ namespace SW25.GUI.RecipeUI
         private System.Windows.Forms.Label label42;
         private System.Windows.Forms.Label label43;
         private System.Windows.Forms.Label label44;
+        private System.Windows.Forms.Label label48;
+        private System.Windows.Forms.RadioButton rdb_ContactFirst;
+        private System.Windows.Forms.Label label45;
+        private System.Windows.Forms.Label label49;
+        private System.Windows.Forms.RadioButton rdb_ContactStep;
+        private System.Windows.Forms.Label label54;
     }
 }

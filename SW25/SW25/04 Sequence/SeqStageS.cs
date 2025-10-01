@@ -478,23 +478,5 @@ namespace SW25.Sequence
 
             return pos;
         }
-
-        /// <summary>
-        /// 측정 이후 대표값 산출
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="isPrb"></param>
-        private void _Calc_StandardThickness(string key, bool isPrb)
-        {
-            TMesureResult result = isPrb ? _data.PrbResult[key] : _data.LsrResult[key];
-            double val = result.Max;
-            if (key == BEFORE)
-            { _data.StdThicknessPre = val; }
-            else
-            { _data.StdThicknessPre = _data.StdThickness; }
-            _data.StdThickness = val;
-
-            _Log($"{(isPrb ? "Probe" : "Laser")} standard data.  Thickness-> Pre:{_data.StdThicknessPre}mm  Now:{val}mm");
-        }
     }
 }

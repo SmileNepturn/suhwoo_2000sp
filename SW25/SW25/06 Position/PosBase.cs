@@ -58,6 +58,7 @@ namespace SW25
         /// </summary>
         public double Tbl_DrsChange;
 
+ 
         /// <summary>
         /// 프로브축 대기위치 [mm]
         /// </summary>
@@ -102,6 +103,9 @@ namespace SW25
         /// 드레셔 Z축 상승위치 (드레싱위치) [mm]
         /// </summary>
         public double DrsZ_Up;
+
+
+
         /// <summary>
         /// 프로브로 핀 측정한 측정값 [mm]
         /// </summary>
@@ -114,6 +118,32 @@ namespace SW25
         /// 드레셔 베이스를 측정한 프로브 값 [mm]
         /// </summary>
         public double Val_DrsBase2Prb;
+
+
+        //// Vision 부분 추가
+
+        ///// <summary>
+        ///// Vision Y축 촬상 횟수 [Count]
+        ///// </summary>
+        //public double Val_VisionCountY;
+
+        ///// <summary>
+        ///// Vision X축 촬상 횟수 [Count]
+        ///// </summary>
+        //public double Val_VisionCountX;
+
+
+        ///// <summary>
+        ///// Vision Y축 촬상 위치별 이동 간격 [mm]
+        ///// </summary>
+        //public double Val_VisionPitchY;
+
+        ///// <summary>
+        ///// Vision X축 촬상 위치별 이동 간격 [mm]
+        ///// </summary>
+        //public double Val_VisionPitchX;
+
+
     }
 
     public static class PosBase

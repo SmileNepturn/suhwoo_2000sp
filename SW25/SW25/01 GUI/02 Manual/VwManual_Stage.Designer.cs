@@ -50,7 +50,7 @@ namespace SW25.GUI
             this.lbl_Vel5 = new System.Windows.Forms.Label();
             this.lbl_Status5 = new System.Windows.Forms.Label();
             this.lbl_Pos5 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
+            this.lbl_AxisName5 = new System.Windows.Forms.Label();
             this.lbl_Vel4 = new System.Windows.Forms.Label();
             this.lbl_Vel3 = new System.Windows.Forms.Label();
             this.lbl_Vel2 = new System.Windows.Forms.Label();
@@ -64,15 +64,15 @@ namespace SW25.GUI
             this.lbl_Pos2 = new System.Windows.Forms.Label();
             this.lbl_Pos1 = new System.Windows.Forms.Label();
             this.lbl_Status2 = new System.Windows.Forms.Label();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
+            this.lbl_AxisName4 = new System.Windows.Forms.Label();
+            this.lbl_AxisName3 = new System.Windows.Forms.Label();
             this.lbl_Status1 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
+            this.lbl_AxisName2 = new System.Windows.Forms.Label();
             this.lbl_Pos0 = new System.Windows.Forms.Label();
             this.lbl_Status0 = new System.Windows.Forms.Label();
-            this.label25 = new System.Windows.Forms.Label();
+            this.lbl_AxisName1 = new System.Windows.Forms.Label();
             this.label27 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
+            this.lbl_AxisName0 = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
             this.ckb_TcDown = new System.Windows.Forms.CheckBox();
@@ -183,7 +183,7 @@ namespace SW25.GUI
             this.lbl_Pump1.Location = new System.Drawing.Point(10, 10);
             this.lbl_Pump1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Pump1.Name = "lbl_Pump1";
-            this.lbl_Pump1.Size = new System.Drawing.Size(150, 50);
+            this.lbl_Pump1.Size = new System.Drawing.Size(121, 50);
             this.lbl_Pump1.TabIndex = 340;
             this.lbl_Pump1.Text = "PUMP #1";
             this.lbl_Pump1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -198,7 +198,7 @@ namespace SW25.GUI
             this.lbl_Pump2.Location = new System.Drawing.Point(10, 70);
             this.lbl_Pump2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Pump2.Name = "lbl_Pump2";
-            this.lbl_Pump2.Size = new System.Drawing.Size(150, 50);
+            this.lbl_Pump2.Size = new System.Drawing.Size(121, 50);
             this.lbl_Pump2.TabIndex = 341;
             this.lbl_Pump2.Text = "PUMP #2";
             this.lbl_Pump2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -213,7 +213,7 @@ namespace SW25.GUI
             this.lbl_WhlClean.Location = new System.Drawing.Point(10, 130);
             this.lbl_WhlClean.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_WhlClean.Name = "lbl_WhlClean";
-            this.lbl_WhlClean.Size = new System.Drawing.Size(150, 50);
+            this.lbl_WhlClean.Size = new System.Drawing.Size(121, 50);
             this.lbl_WhlClean.TabIndex = 342;
             this.lbl_WhlClean.Text = "WHEEL CLEANER\r\nFLOW";
             this.lbl_WhlClean.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -228,7 +228,7 @@ namespace SW25.GUI
             this.lbl_GrdWater.Location = new System.Drawing.Point(10, 190);
             this.lbl_GrdWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_GrdWater.Name = "lbl_GrdWater";
-            this.lbl_GrdWater.Size = new System.Drawing.Size(150, 50);
+            this.lbl_GrdWater.Size = new System.Drawing.Size(121, 50);
             this.lbl_GrdWater.TabIndex = 343;
             this.lbl_GrdWater.Text = "GRINDING WATER\r\nFLOW";
             this.lbl_GrdWater.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -243,7 +243,7 @@ namespace SW25.GUI
             this.lbl_SplWater.Location = new System.Drawing.Point(10, 250);
             this.lbl_SplWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_SplWater.Name = "lbl_SplWater";
-            this.lbl_SplWater.Size = new System.Drawing.Size(150, 50);
+            this.lbl_SplWater.Size = new System.Drawing.Size(121, 50);
             this.lbl_SplWater.TabIndex = 344;
             this.lbl_SplWater.Text = "SPINDLE WATER\r\nFLOW";
             this.lbl_SplWater.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -255,10 +255,10 @@ namespace SW25.GUI
             this.lbl_Vac1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Vac1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vac1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac1.Location = new System.Drawing.Point(10, 430);
+            this.lbl_Vac1.Location = new System.Drawing.Point(10, 448);
             this.lbl_Vac1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Vac1.Name = "lbl_Vac1";
-            this.lbl_Vac1.Size = new System.Drawing.Size(150, 50);
+            this.lbl_Vac1.Size = new System.Drawing.Size(121, 50);
             this.lbl_Vac1.TabIndex = 345;
             this.lbl_Vac1.Text = "TABLE VACUUM #1";
             this.lbl_Vac1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -270,10 +270,10 @@ namespace SW25.GUI
             this.lbl_Vac2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Vac2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vac2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac2.Location = new System.Drawing.Point(10, 490);
+            this.lbl_Vac2.Location = new System.Drawing.Point(10, 508);
             this.lbl_Vac2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Vac2.Name = "lbl_Vac2";
-            this.lbl_Vac2.Size = new System.Drawing.Size(150, 50);
+            this.lbl_Vac2.Size = new System.Drawing.Size(121, 50);
             this.lbl_Vac2.TabIndex = 346;
             this.lbl_Vac2.Text = "TABLE VACUUM #2";
             this.lbl_Vac2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -285,10 +285,10 @@ namespace SW25.GUI
             this.lbl_TblWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TblWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_TblWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TblWater.Location = new System.Drawing.Point(10, 550);
+            this.lbl_TblWater.Location = new System.Drawing.Point(10, 568);
             this.lbl_TblWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TblWater.Name = "lbl_TblWater";
-            this.lbl_TblWater.Size = new System.Drawing.Size(150, 50);
+            this.lbl_TblWater.Size = new System.Drawing.Size(121, 50);
             this.lbl_TblWater.TabIndex = 347;
             this.lbl_TblWater.Text = "TABLE WATER\r\nFLOW";
             this.lbl_TblWater.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -300,10 +300,10 @@ namespace SW25.GUI
             this.lbl_TCleanerUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerUp.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerUp.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerUp.Location = new System.Drawing.Point(170, 430);
+            this.lbl_TCleanerUp.Location = new System.Drawing.Point(141, 448);
             this.lbl_TCleanerUp.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerUp.Name = "lbl_TCleanerUp";
-            this.lbl_TCleanerUp.Size = new System.Drawing.Size(150, 50);
+            this.lbl_TCleanerUp.Size = new System.Drawing.Size(121, 50);
             this.lbl_TCleanerUp.TabIndex = 357;
             this.lbl_TCleanerUp.Text = "TOP CLEANER\r\nUP";
             this.lbl_TCleanerUp.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -315,10 +315,10 @@ namespace SW25.GUI
             this.lbl_TCleanerDown.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerDown.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerDown.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerDown.Location = new System.Drawing.Point(170, 490);
+            this.lbl_TCleanerDown.Location = new System.Drawing.Point(141, 508);
             this.lbl_TCleanerDown.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerDown.Name = "lbl_TCleanerDown";
-            this.lbl_TCleanerDown.Size = new System.Drawing.Size(150, 50);
+            this.lbl_TCleanerDown.Size = new System.Drawing.Size(121, 50);
             this.lbl_TCleanerDown.TabIndex = 358;
             this.lbl_TCleanerDown.Text = "TOP CLEANER\r\nDOWN";
             this.lbl_TCleanerDown.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -330,10 +330,10 @@ namespace SW25.GUI
             this.lbl_TCleanerWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerWater.Location = new System.Drawing.Point(170, 550);
+            this.lbl_TCleanerWater.Location = new System.Drawing.Point(141, 568);
             this.lbl_TCleanerWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerWater.Name = "lbl_TCleanerWater";
-            this.lbl_TCleanerWater.Size = new System.Drawing.Size(150, 50);
+            this.lbl_TCleanerWater.Size = new System.Drawing.Size(121, 50);
             this.lbl_TCleanerWater.TabIndex = 359;
             this.lbl_TCleanerWater.Text = "TOP CLEANER\r\nFLOW";
             this.lbl_TCleanerWater.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -345,10 +345,10 @@ namespace SW25.GUI
             this.lbl_PadDetect.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_PadDetect.ForeColor = System.Drawing.Color.Black;
             this.lbl_PadDetect.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PadDetect.Location = new System.Drawing.Point(170, 10);
+            this.lbl_PadDetect.Location = new System.Drawing.Point(141, 10);
             this.lbl_PadDetect.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PadDetect.Name = "lbl_PadDetect";
-            this.lbl_PadDetect.Size = new System.Drawing.Size(150, 50);
+            this.lbl_PadDetect.Size = new System.Drawing.Size(121, 50);
             this.lbl_PadDetect.TabIndex = 360;
             this.lbl_PadDetect.Text = "PAD DETECT";
             this.lbl_PadDetect.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -360,10 +360,10 @@ namespace SW25.GUI
             this.lbl_CoverL.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_CoverL.ForeColor = System.Drawing.Color.Black;
             this.lbl_CoverL.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_CoverL.Location = new System.Drawing.Point(170, 70);
+            this.lbl_CoverL.Location = new System.Drawing.Point(141, 70);
             this.lbl_CoverL.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_CoverL.Name = "lbl_CoverL";
-            this.lbl_CoverL.Size = new System.Drawing.Size(150, 50);
+            this.lbl_CoverL.Size = new System.Drawing.Size(121, 50);
             this.lbl_CoverL.TabIndex = 361;
             this.lbl_CoverL.Text = "LEFT COVER\r\nCLOSE";
             this.lbl_CoverL.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -375,10 +375,10 @@ namespace SW25.GUI
             this.lbl_CoverR.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_CoverR.ForeColor = System.Drawing.Color.Black;
             this.lbl_CoverR.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_CoverR.Location = new System.Drawing.Point(170, 130);
+            this.lbl_CoverR.Location = new System.Drawing.Point(141, 130);
             this.lbl_CoverR.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_CoverR.Name = "lbl_CoverR";
-            this.lbl_CoverR.Size = new System.Drawing.Size(150, 50);
+            this.lbl_CoverR.Size = new System.Drawing.Size(121, 50);
             this.lbl_CoverR.TabIndex = 362;
             this.lbl_CoverR.Text = "RIGHT COVER\r\nCLOSE";
             this.lbl_CoverR.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -393,7 +393,7 @@ namespace SW25.GUI
             this.lbl_SplCool.Location = new System.Drawing.Point(10, 310);
             this.lbl_SplCool.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_SplCool.Name = "lbl_SplCool";
-            this.lbl_SplCool.Size = new System.Drawing.Size(150, 50);
+            this.lbl_SplCool.Size = new System.Drawing.Size(121, 50);
             this.lbl_SplCool.TabIndex = 367;
             this.lbl_SplCool.Text = "SPINDLE COOLANT\r\nFLOW";
             this.lbl_SplCool.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -404,7 +404,7 @@ namespace SW25.GUI
             this.pnl_Motion.Controls.Add(this.lbl_Vel5);
             this.pnl_Motion.Controls.Add(this.lbl_Status5);
             this.pnl_Motion.Controls.Add(this.lbl_Pos5);
-            this.pnl_Motion.Controls.Add(this.label8);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName5);
             this.pnl_Motion.Controls.Add(this.lbl_Vel4);
             this.pnl_Motion.Controls.Add(this.lbl_Vel3);
             this.pnl_Motion.Controls.Add(this.lbl_Vel2);
@@ -418,21 +418,21 @@ namespace SW25.GUI
             this.pnl_Motion.Controls.Add(this.lbl_Pos2);
             this.pnl_Motion.Controls.Add(this.lbl_Pos1);
             this.pnl_Motion.Controls.Add(this.lbl_Status2);
-            this.pnl_Motion.Controls.Add(this.label21);
-            this.pnl_Motion.Controls.Add(this.label22);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName4);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName3);
             this.pnl_Motion.Controls.Add(this.lbl_Status1);
-            this.pnl_Motion.Controls.Add(this.label23);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName2);
             this.pnl_Motion.Controls.Add(this.lbl_Pos0);
             this.pnl_Motion.Controls.Add(this.lbl_Status0);
-            this.pnl_Motion.Controls.Add(this.label25);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName1);
             this.pnl_Motion.Controls.Add(this.label27);
-            this.pnl_Motion.Controls.Add(this.label28);
+            this.pnl_Motion.Controls.Add(this.lbl_AxisName0);
             this.pnl_Motion.Controls.Add(this.label29);
             this.pnl_Motion.Controls.Add(this.label26);
-            this.pnl_Motion.Location = new System.Drawing.Point(330, 10);
+            this.pnl_Motion.Location = new System.Drawing.Point(272, 10);
             this.pnl_Motion.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Motion.Name = "pnl_Motion";
-            this.pnl_Motion.Size = new System.Drawing.Size(505, 269);
+            this.pnl_Motion.Size = new System.Drawing.Size(442, 269);
             this.pnl_Motion.TabIndex = 368;
             // 
             // lbl_Vel5
@@ -441,10 +441,10 @@ namespace SW25.GUI
             this.lbl_Vel5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel5.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel5.Location = new System.Drawing.Point(376, 232);
+            this.lbl_Vel5.Location = new System.Drawing.Point(332, 230);
             this.lbl_Vel5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel5.Name = "lbl_Vel5";
-            this.lbl_Vel5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel5.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel5.TabIndex = 373;
             this.lbl_Vel5.Text = "000.0000";
             this.lbl_Vel5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -455,10 +455,10 @@ namespace SW25.GUI
             this.lbl_Status5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status5.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status5.Location = new System.Drawing.Point(132, 232);
+            this.lbl_Status5.Location = new System.Drawing.Point(132, 230);
             this.lbl_Status5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status5.Name = "lbl_Status5";
-            this.lbl_Status5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status5.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status5.TabIndex = 372;
             this.lbl_Status5.Text = "000.0000";
             this.lbl_Status5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -469,28 +469,28 @@ namespace SW25.GUI
             this.lbl_Pos5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos5.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos5.Location = new System.Drawing.Point(254, 232);
+            this.lbl_Pos5.Location = new System.Drawing.Point(232, 230);
             this.lbl_Pos5.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos5.Name = "lbl_Pos5";
-            this.lbl_Pos5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos5.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos5.TabIndex = 371;
             this.lbl_Pos5.Text = "000.0000";
             this.lbl_Pos5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label8
+            // lbl_AxisName5
             // 
-            this.label8.BackColor = System.Drawing.Color.DarkGray;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(10, 232);
-            this.label8.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label8.Name = "label8";
-            this.label8.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label8.Size = new System.Drawing.Size(120, 30);
-            this.label8.TabIndex = 370;
-            this.label8.Text = "Vision X-Axis";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName5.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName5.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName5.Location = new System.Drawing.Point(10, 230);
+            this.lbl_AxisName5.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName5.Name = "lbl_AxisName5";
+            this.lbl_AxisName5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName5.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName5.TabIndex = 370;
+            this.lbl_AxisName5.Text = "Vision X-Axis";
+            this.lbl_AxisName5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Vel4
             // 
@@ -498,10 +498,10 @@ namespace SW25.GUI
             this.lbl_Vel4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel4.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel4.Location = new System.Drawing.Point(376, 200);
+            this.lbl_Vel4.Location = new System.Drawing.Point(332, 198);
             this.lbl_Vel4.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel4.Name = "lbl_Vel4";
-            this.lbl_Vel4.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel4.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel4.TabIndex = 369;
             this.lbl_Vel4.Text = "000.0000";
             this.lbl_Vel4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -512,10 +512,10 @@ namespace SW25.GUI
             this.lbl_Vel3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel3.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel3.Location = new System.Drawing.Point(376, 168);
+            this.lbl_Vel3.Location = new System.Drawing.Point(332, 166);
             this.lbl_Vel3.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel3.Name = "lbl_Vel3";
-            this.lbl_Vel3.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel3.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel3.TabIndex = 368;
             this.lbl_Vel3.Text = "000.0000";
             this.lbl_Vel3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -526,10 +526,10 @@ namespace SW25.GUI
             this.lbl_Vel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel2.Location = new System.Drawing.Point(376, 136);
+            this.lbl_Vel2.Location = new System.Drawing.Point(332, 134);
             this.lbl_Vel2.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel2.Name = "lbl_Vel2";
-            this.lbl_Vel2.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel2.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel2.TabIndex = 367;
             this.lbl_Vel2.Text = "000.0000";
             this.lbl_Vel2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -540,10 +540,10 @@ namespace SW25.GUI
             this.lbl_Vel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel1.Location = new System.Drawing.Point(376, 104);
+            this.lbl_Vel1.Location = new System.Drawing.Point(332, 102);
             this.lbl_Vel1.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel1.Name = "lbl_Vel1";
-            this.lbl_Vel1.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel1.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel1.TabIndex = 366;
             this.lbl_Vel1.Text = "000.0000";
             this.lbl_Vel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -554,10 +554,10 @@ namespace SW25.GUI
             this.lbl_Vel0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Vel0.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vel0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel0.Location = new System.Drawing.Point(376, 72);
+            this.lbl_Vel0.Location = new System.Drawing.Point(332, 70);
             this.lbl_Vel0.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Vel0.Name = "lbl_Vel0";
-            this.lbl_Vel0.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Vel0.Size = new System.Drawing.Size(101, 30);
             this.lbl_Vel0.TabIndex = 364;
             this.lbl_Vel0.Text = "000.0000";
             this.lbl_Vel0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -568,10 +568,10 @@ namespace SW25.GUI
             this.label34.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label34.ForeColor = System.Drawing.Color.Black;
             this.label34.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label34.Location = new System.Drawing.Point(376, 38);
+            this.label34.Location = new System.Drawing.Point(332, 38);
             this.label34.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(120, 30);
+            this.label34.Size = new System.Drawing.Size(101, 30);
             this.label34.TabIndex = 365;
             this.label34.Text = "Velocity[mm/s]";
             this.label34.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -582,10 +582,10 @@ namespace SW25.GUI
             this.lbl_Status4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status4.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status4.Location = new System.Drawing.Point(132, 200);
+            this.lbl_Status4.Location = new System.Drawing.Point(132, 198);
             this.lbl_Status4.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status4.Name = "lbl_Status4";
-            this.lbl_Status4.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status4.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status4.TabIndex = 363;
             this.lbl_Status4.Text = "000.0000";
             this.lbl_Status4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -596,10 +596,10 @@ namespace SW25.GUI
             this.lbl_Pos4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos4.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos4.Location = new System.Drawing.Point(254, 200);
+            this.lbl_Pos4.Location = new System.Drawing.Point(232, 198);
             this.lbl_Pos4.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos4.Name = "lbl_Pos4";
-            this.lbl_Pos4.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos4.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos4.TabIndex = 358;
             this.lbl_Pos4.Text = "000.0000";
             this.lbl_Pos4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -610,10 +610,10 @@ namespace SW25.GUI
             this.lbl_Pos3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos3.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos3.Location = new System.Drawing.Point(254, 168);
+            this.lbl_Pos3.Location = new System.Drawing.Point(232, 166);
             this.lbl_Pos3.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos3.Name = "lbl_Pos3";
-            this.lbl_Pos3.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos3.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos3.TabIndex = 357;
             this.lbl_Pos3.Text = "000.0000";
             this.lbl_Pos3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -624,10 +624,10 @@ namespace SW25.GUI
             this.lbl_Status3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status3.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status3.Location = new System.Drawing.Point(132, 168);
+            this.lbl_Status3.Location = new System.Drawing.Point(132, 166);
             this.lbl_Status3.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status3.Name = "lbl_Status3";
-            this.lbl_Status3.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status3.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status3.TabIndex = 362;
             this.lbl_Status3.Text = "000.0000";
             this.lbl_Status3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -638,10 +638,10 @@ namespace SW25.GUI
             this.lbl_Pos2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos2.Location = new System.Drawing.Point(254, 136);
+            this.lbl_Pos2.Location = new System.Drawing.Point(232, 134);
             this.lbl_Pos2.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos2.Name = "lbl_Pos2";
-            this.lbl_Pos2.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos2.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos2.TabIndex = 356;
             this.lbl_Pos2.Text = "000.0000";
             this.lbl_Pos2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -652,10 +652,10 @@ namespace SW25.GUI
             this.lbl_Pos1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos1.Location = new System.Drawing.Point(254, 104);
+            this.lbl_Pos1.Location = new System.Drawing.Point(232, 102);
             this.lbl_Pos1.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos1.Name = "lbl_Pos1";
-            this.lbl_Pos1.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos1.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos1.TabIndex = 355;
             this.lbl_Pos1.Text = "000.0000";
             this.lbl_Pos1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -666,43 +666,43 @@ namespace SW25.GUI
             this.lbl_Status2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status2.Location = new System.Drawing.Point(132, 136);
+            this.lbl_Status2.Location = new System.Drawing.Point(132, 134);
             this.lbl_Status2.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status2.Name = "lbl_Status2";
-            this.lbl_Status2.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status2.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status2.TabIndex = 361;
             this.lbl_Status2.Text = "000.0000";
             this.lbl_Status2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label21
+            // lbl_AxisName4
             // 
-            this.label21.BackColor = System.Drawing.Color.DarkGray;
-            this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label21.ForeColor = System.Drawing.Color.Black;
-            this.label21.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label21.Location = new System.Drawing.Point(10, 200);
-            this.label21.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label21.Name = "label21";
-            this.label21.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label21.Size = new System.Drawing.Size(120, 30);
-            this.label21.TabIndex = 354;
-            this.label21.Text = "Dresser Z-Axis";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName4.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName4.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName4.Location = new System.Drawing.Point(10, 198);
+            this.lbl_AxisName4.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName4.Name = "lbl_AxisName4";
+            this.lbl_AxisName4.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName4.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName4.TabIndex = 354;
+            this.lbl_AxisName4.Text = "Dresser Z-Axis";
+            this.lbl_AxisName4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // label22
+            // lbl_AxisName3
             // 
-            this.label22.BackColor = System.Drawing.Color.DarkGray;
-            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(10, 168);
-            this.label22.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label22.Name = "label22";
-            this.label22.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label22.Size = new System.Drawing.Size(120, 30);
-            this.label22.TabIndex = 353;
-            this.label22.Text = "Probe Z-Axis";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName3.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName3.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName3.Location = new System.Drawing.Point(10, 166);
+            this.lbl_AxisName3.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName3.Name = "lbl_AxisName3";
+            this.lbl_AxisName3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName3.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName3.TabIndex = 353;
+            this.lbl_AxisName3.Text = "Probe Z-Axis";
+            this.lbl_AxisName3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Status1
             // 
@@ -710,28 +710,28 @@ namespace SW25.GUI
             this.lbl_Status1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status1.Location = new System.Drawing.Point(132, 104);
+            this.lbl_Status1.Location = new System.Drawing.Point(132, 102);
             this.lbl_Status1.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status1.Name = "lbl_Status1";
-            this.lbl_Status1.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status1.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status1.TabIndex = 360;
             this.lbl_Status1.Text = "000.0000";
             this.lbl_Status1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label23
+            // lbl_AxisName2
             // 
-            this.label23.BackColor = System.Drawing.Color.DarkGray;
-            this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label23.Location = new System.Drawing.Point(10, 136);
-            this.label23.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label23.Name = "label23";
-            this.label23.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label23.Size = new System.Drawing.Size(120, 30);
-            this.label23.TabIndex = 352;
-            this.label23.Text = "Z-Axis";
-            this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName2.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName2.Location = new System.Drawing.Point(10, 134);
+            this.lbl_AxisName2.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName2.Name = "lbl_AxisName2";
+            this.lbl_AxisName2.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName2.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName2.TabIndex = 352;
+            this.lbl_AxisName2.Text = "Z-Axis";
+            this.lbl_AxisName2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lbl_Pos0
             // 
@@ -739,10 +739,10 @@ namespace SW25.GUI
             this.lbl_Pos0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Pos0.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pos0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pos0.Location = new System.Drawing.Point(254, 72);
+            this.lbl_Pos0.Location = new System.Drawing.Point(232, 70);
             this.lbl_Pos0.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Pos0.Name = "lbl_Pos0";
-            this.lbl_Pos0.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Pos0.Size = new System.Drawing.Size(98, 30);
             this.lbl_Pos0.TabIndex = 339;
             this.lbl_Pos0.Text = "000.0000";
             this.lbl_Pos0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -753,28 +753,28 @@ namespace SW25.GUI
             this.lbl_Status0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Status0.ForeColor = System.Drawing.Color.Black;
             this.lbl_Status0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Status0.Location = new System.Drawing.Point(132, 72);
+            this.lbl_Status0.Location = new System.Drawing.Point(132, 70);
             this.lbl_Status0.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_Status0.Name = "lbl_Status0";
-            this.lbl_Status0.Size = new System.Drawing.Size(120, 30);
+            this.lbl_Status0.Size = new System.Drawing.Size(98, 30);
             this.lbl_Status0.TabIndex = 359;
             this.lbl_Status0.Text = "000.0000";
             this.lbl_Status0.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label25
+            // lbl_AxisName1
             // 
-            this.label25.BackColor = System.Drawing.Color.DarkGray;
-            this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label25.ForeColor = System.Drawing.Color.Black;
-            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label25.Location = new System.Drawing.Point(10, 104);
-            this.label25.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label25.Name = "label25";
-            this.label25.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label25.Size = new System.Drawing.Size(120, 30);
-            this.label25.TabIndex = 351;
-            this.label25.Text = "Y-Axis";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName1.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName1.Location = new System.Drawing.Point(10, 102);
+            this.lbl_AxisName1.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName1.Name = "lbl_AxisName1";
+            this.lbl_AxisName1.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName1.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName1.TabIndex = 351;
+            this.lbl_AxisName1.Text = "Y-Axis";
+            this.lbl_AxisName1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label27
             // 
@@ -782,28 +782,28 @@ namespace SW25.GUI
             this.label27.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label27.ForeColor = System.Drawing.Color.Black;
             this.label27.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label27.Location = new System.Drawing.Point(254, 38);
+            this.label27.Location = new System.Drawing.Point(232, 38);
             this.label27.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label27.Name = "label27";
-            this.label27.Size = new System.Drawing.Size(120, 30);
+            this.label27.Size = new System.Drawing.Size(98, 30);
             this.label27.TabIndex = 349;
             this.label27.Text = "Position[mm]";
             this.label27.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label28
+            // lbl_AxisName0
             // 
-            this.label28.BackColor = System.Drawing.Color.DarkGray;
-            this.label28.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label28.Location = new System.Drawing.Point(10, 72);
-            this.label28.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label28.Name = "label28";
-            this.label28.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label28.Size = new System.Drawing.Size(120, 30);
-            this.label28.TabIndex = 347;
-            this.label28.Text = "X-Axis";
-            this.label28.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lbl_AxisName0.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_AxisName0.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_AxisName0.ForeColor = System.Drawing.Color.Black;
+            this.lbl_AxisName0.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_AxisName0.Location = new System.Drawing.Point(10, 70);
+            this.lbl_AxisName0.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.lbl_AxisName0.Name = "lbl_AxisName0";
+            this.lbl_AxisName0.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_AxisName0.Size = new System.Drawing.Size(120, 30);
+            this.lbl_AxisName0.TabIndex = 347;
+            this.lbl_AxisName0.Text = "X-Axis";
+            this.lbl_AxisName0.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label29
             // 
@@ -815,7 +815,7 @@ namespace SW25.GUI
             this.label29.Location = new System.Drawing.Point(0, 0);
             this.label29.Name = "label29";
             this.label29.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label29.Size = new System.Drawing.Size(505, 30);
+            this.label29.Size = new System.Drawing.Size(442, 30);
             this.label29.TabIndex = 311;
             this.label29.Text = "MOTION";
             this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -829,7 +829,7 @@ namespace SW25.GUI
             this.label26.Location = new System.Drawing.Point(132, 38);
             this.label26.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(120, 30);
+            this.label26.Size = new System.Drawing.Size(98, 30);
             this.label26.TabIndex = 350;
             this.label26.Text = "Status";
             this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -843,7 +843,7 @@ namespace SW25.GUI
             this.ckb_TcDown.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.ckb_TcDown.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckb_TcDown.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.ckb_TcDown.Location = new System.Drawing.Point(330, 448);
+            this.ckb_TcDown.Location = new System.Drawing.Point(272, 448);
             this.ckb_TcDown.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.ckb_TcDown.Name = "ckb_TcDown";
             this.ckb_TcDown.Size = new System.Drawing.Size(155, 120);
@@ -878,7 +878,7 @@ namespace SW25.GUI
             this.pnl_Para.Controls.Add(this.label38);
             this.pnl_Para.Controls.Add(this.label39);
             this.pnl_Para.Controls.Add(this.label2);
-            this.pnl_Para.Location = new System.Drawing.Point(860, 298);
+            this.pnl_Para.Location = new System.Drawing.Point(740, 294);
             this.pnl_Para.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Para.Name = "pnl_Para";
             this.pnl_Para.Size = new System.Drawing.Size(820, 339);
@@ -1555,10 +1555,10 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label66);
             this.panel1.Controls.Add(this.label67);
             this.panel1.Controls.Add(this.label68);
-            this.panel1.Location = new System.Drawing.Point(330, 299);
+            this.panel1.Location = new System.Drawing.Point(272, 294);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(505, 140);
+            this.panel1.Size = new System.Drawing.Size(442, 140);
             this.panel1.TabIndex = 446;
             // 
             // label10
@@ -1582,10 +1582,10 @@ namespace SW25.GUI
             this.lbl_SplLoadPeak.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_SplLoadPeak.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplLoadPeak.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplLoadPeak.Location = new System.Drawing.Point(376, 100);
+            this.lbl_SplLoadPeak.Location = new System.Drawing.Point(332, 100);
             this.lbl_SplLoadPeak.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_SplLoadPeak.Name = "lbl_SplLoadPeak";
-            this.lbl_SplLoadPeak.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplLoadPeak.Size = new System.Drawing.Size(98, 30);
             this.lbl_SplLoadPeak.TabIndex = 370;
             this.lbl_SplLoadPeak.Text = "000.0000";
             this.lbl_SplLoadPeak.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1596,10 +1596,10 @@ namespace SW25.GUI
             this.lbl_SplCurPeak.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_SplCurPeak.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplCurPeak.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplCurPeak.Location = new System.Drawing.Point(254, 100);
+            this.lbl_SplCurPeak.Location = new System.Drawing.Point(232, 100);
             this.lbl_SplCurPeak.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_SplCurPeak.Name = "lbl_SplCurPeak";
-            this.lbl_SplCurPeak.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplCurPeak.Size = new System.Drawing.Size(98, 30);
             this.lbl_SplCurPeak.TabIndex = 369;
             this.lbl_SplCurPeak.Text = "000.0000";
             this.lbl_SplCurPeak.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1610,10 +1610,10 @@ namespace SW25.GUI
             this.lbl_SplLoad.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_SplLoad.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplLoad.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplLoad.Location = new System.Drawing.Point(376, 69);
+            this.lbl_SplLoad.Location = new System.Drawing.Point(332, 69);
             this.lbl_SplLoad.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_SplLoad.Name = "lbl_SplLoad";
-            this.lbl_SplLoad.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplLoad.Size = new System.Drawing.Size(98, 30);
             this.lbl_SplLoad.TabIndex = 364;
             this.lbl_SplLoad.Text = "000.0000";
             this.lbl_SplLoad.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1624,10 +1624,10 @@ namespace SW25.GUI
             this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label45.ForeColor = System.Drawing.Color.Black;
             this.label45.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label45.Location = new System.Drawing.Point(376, 37);
+            this.label45.Location = new System.Drawing.Point(332, 37);
             this.label45.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label45.Name = "label45";
-            this.label45.Size = new System.Drawing.Size(120, 30);
+            this.label45.Size = new System.Drawing.Size(98, 30);
             this.label45.TabIndex = 365;
             this.label45.Text = "Load[%]";
             this.label45.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1638,10 +1638,10 @@ namespace SW25.GUI
             this.lbl_SplCur.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_SplCur.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplCur.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplCur.Location = new System.Drawing.Point(254, 69);
+            this.lbl_SplCur.Location = new System.Drawing.Point(232, 69);
             this.lbl_SplCur.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_SplCur.Name = "lbl_SplCur";
-            this.lbl_SplCur.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplCur.Size = new System.Drawing.Size(98, 30);
             this.lbl_SplCur.TabIndex = 339;
             this.lbl_SplCur.Text = "000.0000";
             this.lbl_SplCur.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1655,7 +1655,7 @@ namespace SW25.GUI
             this.lbl_SplVel.Location = new System.Drawing.Point(132, 69);
             this.lbl_SplVel.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.lbl_SplVel.Name = "lbl_SplVel";
-            this.lbl_SplVel.Size = new System.Drawing.Size(120, 30);
+            this.lbl_SplVel.Size = new System.Drawing.Size(98, 30);
             this.lbl_SplVel.TabIndex = 359;
             this.lbl_SplVel.Text = "000.0000";
             this.lbl_SplVel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1666,10 +1666,10 @@ namespace SW25.GUI
             this.label65.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label65.ForeColor = System.Drawing.Color.Black;
             this.label65.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label65.Location = new System.Drawing.Point(254, 37);
+            this.label65.Location = new System.Drawing.Point(232, 37);
             this.label65.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label65.Name = "label65";
-            this.label65.Size = new System.Drawing.Size(120, 30);
+            this.label65.Size = new System.Drawing.Size(98, 30);
             this.label65.TabIndex = 349;
             this.label65.Text = "Current[A]";
             this.label65.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1699,7 +1699,7 @@ namespace SW25.GUI
             this.label67.Location = new System.Drawing.Point(0, 0);
             this.label67.Name = "label67";
             this.label67.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label67.Size = new System.Drawing.Size(505, 30);
+            this.label67.Size = new System.Drawing.Size(442, 30);
             this.label67.TabIndex = 311;
             this.label67.Text = "SPINDLE";
             this.label67.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -1713,7 +1713,7 @@ namespace SW25.GUI
             this.label68.Location = new System.Drawing.Point(132, 37);
             this.label68.Margin = new System.Windows.Forms.Padding(2, 2, 0, 0);
             this.label68.Name = "label68";
-            this.label68.Size = new System.Drawing.Size(120, 30);
+            this.label68.Size = new System.Drawing.Size(98, 30);
             this.label68.TabIndex = 350;
             this.label68.Text = "Speed[rpm]";
             this.label68.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1727,7 +1727,7 @@ namespace SW25.GUI
             this.ckb_TcAKnife.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.ckb_TcAKnife.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckb_TcAKnife.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.ckb_TcAKnife.Location = new System.Drawing.Point(330, 580);
+            this.ckb_TcAKnife.Location = new System.Drawing.Point(272, 580);
             this.ckb_TcAKnife.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.ckb_TcAKnife.Name = "ckb_TcAKnife";
             this.ckb_TcAKnife.Size = new System.Drawing.Size(155, 120);
@@ -1747,7 +1747,7 @@ namespace SW25.GUI
             this.ckb_TcWKnife.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.ckb_TcWKnife.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckb_TcWKnife.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.ckb_TcWKnife.Location = new System.Drawing.Point(330, 710);
+            this.ckb_TcWKnife.Location = new System.Drawing.Point(272, 710);
             this.ckb_TcWKnife.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.ckb_TcWKnife.Name = "ckb_TcWKnife";
             this.ckb_TcWKnife.Size = new System.Drawing.Size(155, 120);
@@ -1767,8 +1767,8 @@ namespace SW25.GUI
             this.ckb_TcSponge.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.ckb_TcSponge.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckb_TcSponge.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.ckb_TcSponge.Location = new System.Drawing.Point(505, 448);
-            this.ckb_TcSponge.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.ckb_TcSponge.Location = new System.Drawing.Point(437, 448);
+            this.ckb_TcSponge.Margin = new System.Windows.Forms.Padding(10, 20, 0, 0);
             this.ckb_TcSponge.Name = "ckb_TcSponge";
             this.ckb_TcSponge.Size = new System.Drawing.Size(155, 120);
             this.ckb_TcSponge.TabIndex = 449;
@@ -1787,7 +1787,7 @@ namespace SW25.GUI
             this.ckb_PrbBlow.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.ckb_PrbBlow.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckb_PrbBlow.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.ckb_PrbBlow.Location = new System.Drawing.Point(680, 580);
+            this.ckb_PrbBlow.Location = new System.Drawing.Point(559, 710);
             this.ckb_PrbBlow.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.ckb_PrbBlow.Name = "ckb_PrbBlow";
             this.ckb_PrbBlow.Size = new System.Drawing.Size(155, 120);
@@ -1808,7 +1808,7 @@ namespace SW25.GUI
             this.btn_MeaWhl.ForeColor = System.Drawing.Color.White;
             this.btn_MeaWhl.Image = global::SW25.Properties.Resources.toolsetter;
             this.btn_MeaWhl.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_MeaWhl.Location = new System.Drawing.Point(1070, 150);
+            this.btn_MeaWhl.Location = new System.Drawing.Point(950, 150);
             this.btn_MeaWhl.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_MeaWhl.Name = "btn_MeaWhl";
             this.btn_MeaWhl.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1829,7 +1829,7 @@ namespace SW25.GUI
             this.btn_MeaDrs.ForeColor = System.Drawing.Color.White;
             this.btn_MeaDrs.Image = global::SW25.Properties.Resources.mesurepad;
             this.btn_MeaDrs.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_MeaDrs.Location = new System.Drawing.Point(1280, 150);
+            this.btn_MeaDrs.Location = new System.Drawing.Point(1160, 150);
             this.btn_MeaDrs.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_MeaDrs.Name = "btn_MeaDrs";
             this.btn_MeaDrs.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1850,7 +1850,7 @@ namespace SW25.GUI
             this.btn_Drs.ForeColor = System.Drawing.Color.White;
             this.btn_Drs.Image = global::SW25.Properties.Resources.drs21;
             this.btn_Drs.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Drs.Location = new System.Drawing.Point(1490, 150);
+            this.btn_Drs.Location = new System.Drawing.Point(1370, 150);
             this.btn_Drs.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Drs.Name = "btn_Drs";
             this.btn_Drs.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1870,7 +1870,7 @@ namespace SW25.GUI
             this.btn_stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_stop.ForeColor = System.Drawing.Color.White;
             this.btn_stop.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_stop.Location = new System.Drawing.Point(1490, 10);
+            this.btn_stop.Location = new System.Drawing.Point(1370, 10);
             this.btn_stop.Margin = new System.Windows.Forms.Padding(20, 10, 0, 0);
             this.btn_stop.Name = "btn_stop";
             this.btn_stop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1890,7 +1890,7 @@ namespace SW25.GUI
             this.btn_SClean.ForeColor = System.Drawing.Color.White;
             this.btn_SClean.Image = global::SW25.Properties.Resources.CLEAN_STRIP;
             this.btn_SClean.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_SClean.Location = new System.Drawing.Point(1280, 10);
+            this.btn_SClean.Location = new System.Drawing.Point(1160, 10);
             this.btn_SClean.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_SClean.Name = "btn_SClean";
             this.btn_SClean.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1911,7 +1911,7 @@ namespace SW25.GUI
             this.btn_TClean.ForeColor = System.Drawing.Color.White;
             this.btn_TClean.Image = global::SW25.Properties.Resources.clean;
             this.btn_TClean.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_TClean.Location = new System.Drawing.Point(1070, 10);
+            this.btn_TClean.Location = new System.Drawing.Point(950, 10);
             this.btn_TClean.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_TClean.Name = "btn_TClean";
             this.btn_TClean.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -1932,7 +1932,7 @@ namespace SW25.GUI
             this.btn_Wait.ForeColor = System.Drawing.Color.White;
             this.btn_Wait.Image = global::SW25.Properties.Resources.TIMER2;
             this.btn_Wait.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Wait.Location = new System.Drawing.Point(860, 10);
+            this.btn_Wait.Location = new System.Drawing.Point(740, 10);
             this.btn_Wait.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Wait.Name = "btn_Wait";
             this.btn_Wait.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -2042,8 +2042,8 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.lbl_WhlAf);
             this.panel2.Controls.Add(this.lbl_WhlBf);
             this.panel2.Controls.Add(this.label24);
-            this.panel2.Location = new System.Drawing.Point(860, 639);
-            this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.panel2.Location = new System.Drawing.Point(740, 640);
+            this.panel2.Margin = new System.Windows.Forms.Padding(10);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(820, 270);
             this.panel2.TabIndex = 447;
@@ -2097,10 +2097,10 @@ namespace SW25.GUI
             this.lbl_Title.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Title.ForeColor = System.Drawing.Color.Black;
             this.lbl_Title.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Title.Location = new System.Drawing.Point(80, 691);
+            this.lbl_Title.Location = new System.Drawing.Point(10, 691);
             this.lbl_Title.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Title.Name = "lbl_Title";
-            this.lbl_Title.Size = new System.Drawing.Size(150, 50);
+            this.lbl_Title.Size = new System.Drawing.Size(121, 50);
             this.lbl_Title.TabIndex = 451;
             this.lbl_Title.Text = "Stage";
             this.lbl_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -2143,7 +2143,7 @@ namespace SW25.GUI
             this.Controls.Add(this.lbl_Pump1);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwManual_Stage";
-            this.Size = new System.Drawing.Size(1730, 920);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Motion.ResumeLayout(false);
             this.pnl_Para.ResumeLayout(false);
             this.pnl_4.ResumeLayout(false);
@@ -2188,15 +2188,15 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Pos2;
         private System.Windows.Forms.Label lbl_Pos1;
         private System.Windows.Forms.Label lbl_Status2;
-        private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.Label lbl_AxisName4;
+        private System.Windows.Forms.Label lbl_AxisName3;
         private System.Windows.Forms.Label lbl_Status1;
-        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.Label lbl_AxisName2;
         private System.Windows.Forms.Label lbl_Pos0;
         private System.Windows.Forms.Label lbl_Status0;
-        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.Label lbl_AxisName1;
         private System.Windows.Forms.Label label27;
-        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.Label lbl_AxisName0;
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.Button btn_Wait;
@@ -2275,7 +2275,7 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Vel5;
         private System.Windows.Forms.Label lbl_Status5;
         private System.Windows.Forms.Label lbl_Pos5;
-        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label lbl_AxisName5;
 		
 	 	private System.Windows.Forms.Label lbl_WhlLoss;
         private System.Windows.Forms.Label lbl_WhlAf;

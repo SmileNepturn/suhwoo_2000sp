@@ -93,7 +93,7 @@ namespace SW25.GUI
             this.label20.Location = new System.Drawing.Point(0, 0);
             this.label20.Name = "label20";
             this.label20.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label20.Size = new System.Drawing.Size(1520, 30);
+            this.label20.Size = new System.Drawing.Size(1410, 30);
             this.label20.TabIndex = 313;
             this.label20.Text = "DIMENSION";
             this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -111,7 +111,7 @@ namespace SW25.GUI
             this.panel9.Controls.Add(this.label20);
             this.panel9.Location = new System.Drawing.Point(0, 0);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(1520, 880);
+            this.panel9.Size = new System.Drawing.Size(1410, 880);
             this.panel9.TabIndex = 312;
             // 
             // panel5
@@ -122,7 +122,7 @@ namespace SW25.GUI
             this.panel5.Controls.Add(this.label29);
             this.panel5.Controls.Add(this.label30);
             this.panel5.Controls.Add(this.txt_DrsCover);
-            this.panel5.Location = new System.Drawing.Point(650, 490);
+            this.panel5.Location = new System.Drawing.Point(675, 495);
             this.panel5.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(620, 70);
@@ -194,6 +194,7 @@ namespace SW25.GUI
             this.txt_DrsCover.ExWaterMark = "000.0000";
             this.txt_DrsCover.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_DrsCover.ForeColor = System.Drawing.Color.Black;
+            this.txt_DrsCover.IsPadEditing = false;
             this.txt_DrsCover.IsWaterMarkSuppressed = false;
             this.txt_DrsCover.Location = new System.Drawing.Point(485, 35);
             this.txt_DrsCover.Name = "txt_DrsCover";
@@ -210,7 +211,7 @@ namespace SW25.GUI
             this.panel4.Controls.Add(this.label25);
             this.panel4.Controls.Add(this.label26);
             this.panel4.Controls.Add(this.txt_Tbl2Insp);
-            this.panel4.Location = new System.Drawing.Point(10, 730);
+            this.panel4.Location = new System.Drawing.Point(35, 735);
             this.panel4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(620, 70);
@@ -283,6 +284,7 @@ namespace SW25.GUI
             this.txt_Tbl2Insp.ExWaterMark = "000.0000";
             this.txt_Tbl2Insp.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Tbl2Insp.ForeColor = System.Drawing.Color.Black;
+            this.txt_Tbl2Insp.IsPadEditing = false;
             this.txt_Tbl2Insp.IsWaterMarkSuppressed = false;
             this.txt_Tbl2Insp.Location = new System.Drawing.Point(485, 35);
             this.txt_Tbl2Insp.Name = "txt_Tbl2Insp";
@@ -299,7 +301,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.label21);
             this.panel3.Controls.Add(this.label22);
             this.panel3.Controls.Add(this.txt_Ts2Pin);
-            this.panel3.Location = new System.Drawing.Point(10, 650);
+            this.panel3.Location = new System.Drawing.Point(35, 655);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(620, 70);
@@ -372,6 +374,7 @@ namespace SW25.GUI
             this.txt_Ts2Pin.ExWaterMark = "000.0000";
             this.txt_Ts2Pin.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Ts2Pin.ForeColor = System.Drawing.Color.Black;
+            this.txt_Ts2Pin.IsPadEditing = false;
             this.txt_Ts2Pin.IsWaterMarkSuppressed = false;
             this.txt_Ts2Pin.Location = new System.Drawing.Point(485, 35);
             this.txt_Ts2Pin.Name = "txt_Ts2Pin";
@@ -388,7 +391,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.label12);
             this.panel2.Controls.Add(this.label13);
             this.panel2.Controls.Add(this.txt_Ts2Drs);
-            this.panel2.Location = new System.Drawing.Point(10, 570);
+            this.panel2.Location = new System.Drawing.Point(35, 575);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(620, 70);
@@ -461,6 +464,7 @@ namespace SW25.GUI
             this.txt_Ts2Drs.ExWaterMark = "000.0000";
             this.txt_Ts2Drs.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Ts2Drs.ForeColor = System.Drawing.Color.Black;
+            this.txt_Ts2Drs.IsPadEditing = false;
             this.txt_Ts2Drs.IsWaterMarkSuppressed = false;
             this.txt_Ts2Drs.Location = new System.Drawing.Point(485, 35);
             this.txt_Ts2Drs.Name = "txt_Ts2Drs";
@@ -477,7 +481,7 @@ namespace SW25.GUI
             this.panel8.Controls.Add(this.label17);
             this.panel8.Controls.Add(this.label18);
             this.panel8.Controls.Add(this.txt_Ts2Tbl);
-            this.panel8.Location = new System.Drawing.Point(10, 490);
+            this.panel8.Location = new System.Drawing.Point(35, 495);
             this.panel8.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(620, 70);
@@ -550,6 +554,7 @@ namespace SW25.GUI
             this.txt_Ts2Tbl.ExWaterMark = "000.0000";
             this.txt_Ts2Tbl.Font = new System.Drawing.Font("Arial", 15F);
             this.txt_Ts2Tbl.ForeColor = System.Drawing.Color.Black;
+            this.txt_Ts2Tbl.IsPadEditing = false;
             this.txt_Ts2Tbl.IsWaterMarkSuppressed = false;
             this.txt_Ts2Tbl.Location = new System.Drawing.Point(485, 35);
             this.txt_Ts2Tbl.Name = "txt_Ts2Tbl";
@@ -574,7 +579,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(10, 40);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1490, 442);
+            this.panel1.Size = new System.Drawing.Size(1386, 442);
             this.panel1.TabIndex = 314;
             // 
             // label31
@@ -642,7 +647,7 @@ namespace SW25.GUI
             this.label5.BackColor = System.Drawing.Color.WhiteSmoke;
             this.label5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
-            this.label5.Location = new System.Drawing.Point(1141, 169);
+            this.label5.Location = new System.Drawing.Point(1096, 169);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(179, 30);
             this.label5.TabIndex = 319;
@@ -654,7 +659,7 @@ namespace SW25.GUI
             this.label4.BackColor = System.Drawing.Color.WhiteSmoke;
             this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
-            this.label4.Location = new System.Drawing.Point(910, 368);
+            this.label4.Location = new System.Drawing.Point(861, 368);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(130, 30);
             this.label4.TabIndex = 318;
@@ -666,7 +671,7 @@ namespace SW25.GUI
             this.label3.BackColor = System.Drawing.Color.WhiteSmoke;
             this.label3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(857, 244);
+            this.label3.Location = new System.Drawing.Point(803, 244);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(73, 30);
             this.label3.TabIndex = 317;
@@ -678,7 +683,7 @@ namespace SW25.GUI
             this.label2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.label2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
-            this.label2.Location = new System.Drawing.Point(683, 37);
+            this.label2.Location = new System.Drawing.Point(646, 37);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(190, 30);
             this.label2.TabIndex = 316;
@@ -690,22 +695,22 @@ namespace SW25.GUI
             this.label1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.label1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold);
-            this.label1.Location = new System.Drawing.Point(402, 37);
+            this.label1.Location = new System.Drawing.Point(351, 37);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(164, 30);
             this.label1.TabIndex = 315;
             this.label1.Text = "Table Center";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // VwSett_PosBse_Dim
+            // VwDevice_PosBaseDim
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
             this.Controls.Add(this.panel9);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwSett_PosBse_Dim";
-            this.Size = new System.Drawing.Size(1520, 880);
+            this.Name = "VwDevice_PosBaseDim";
+            this.Size = new System.Drawing.Size(1410, 880);
             this.panel9.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();

@@ -83,6 +83,9 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="EZGemPlusCS_64">
+      <HintPath>D:\Suhwoo\SG2000SP\Program\_dll\EZGemPlusCS_64.dll</HintPath>
+    </Reference>
     <Reference Include="ScottPlot, Version=4.1.74.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
       <HintPath>..\packages\ScottPlot.4.1.74\lib\net472\ScottPlot.dll</HintPath>
     </Reference>
@@ -664,6 +667,19 @@
     <Compile Include="06 Position\PosSystem.cs" />
     <Compile Include="05 Data\Define.cs" />
     <Compile Include="02 Files\Strip.cs" />
+    <Compile Include="08 Secsgem\CSecsGem.cs" />
+    <Compile Include="08 Secsgem\Define\CEqConstant.cs" />
+    <Compile Include="08 Secsgem\Define\CGEM.cs" />
+    <Compile Include="08 Secsgem\Define\CGemData.cs" />
+    <Compile Include="08 Secsgem\Define\CGemEnum.cs" />
+    <Compile Include="08 Secsgem\Define\Struct_SECSGEM.cs" />
+    <Compile Include="08 Secsgem\FormGEM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="08 Secsgem\FormGEM.designer.cs">
+      <DependentUpon>FormGEM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="08 Secsgem\Manager\CLotManager.cs" />
     <Compile Include="Error.cs" />
     <Compile Include="FmMain.cs">
       <SubType>Form</SubType>
@@ -1098,6 +1114,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\02Wheel\VwSett_WhlLst.resx">
       <DependentUpon>VwSett_WhlLst.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="08 Secsgem\FormGEM.resx">
+      <DependentUpon>FormGEM.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FmMain.resx">
       <DependentUpon>FmMain.cs</DependentUpon>

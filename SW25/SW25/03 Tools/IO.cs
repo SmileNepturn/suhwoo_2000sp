@@ -20,8 +20,8 @@ namespace SW25
         X_MAIN_EMO_LD_REAR1         = 1003,     //X103    [B] EMO#04 (LD Rear-1)
 
         X_MAIN_EMO_STAGE1_FRONT     = 1232,     // X208    [B] EMO#11 (Grinder-1 Front)
-        X_MAIN_EMO_STAGE1_EBOX      = 1232,     // X209    [B] EMO#12 (Grinder-1 Elec Box)
-        X_MAIN_EMO_STAGE1_SIDE      = 1232,     // X20A    [B] EMO#13 (Grinder-1 Side)
+        X_MAIN_EMO_STAGE1_EBOX      = 1233,     // X209    [B] EMO#12 (Grinder-1 Elec Box)
+        X_MAIN_EMO_STAGE1_SIDE      = 1234,     // X20A    [B] EMO#13 (Grinder-1 Side)
 
         X_MAIN_EMO_STAGE2_FRONT     = 1368,     // X308    [B] EMO#11 (Grinder-2 Front)
         X_MAIN_EMO_STAGE2_EBOX      = 1369,     // X309    [B] EMO#12 (Grinder-2 Elec Box)
@@ -214,13 +214,17 @@ namespace SW25
         X_STAGE1_VSHUTTER_L_CLOSE   = 1241,     //[A] Stage-1 Vision Shutter-L Close Check
         X_STAGE1_VSHUTTER_R_OPEN    = 1242,     //[A] Stage-1 Vision Shutter-R Open Check
         X_STAGE1_VSHUTTER_R_CLOSE   = 1243,     //[A] Stage-1 Vision Shutter-R Close Check
+
         X_STAGE1_TOP_CLEANER_UP     = 1248,     //[A] Stage-1 Top Cleaner Cylinder Up Check
         X_STAGE1_TOP_CLEANER_DOWN   = 1249,     //[A] Stage-1 Top Cleaner Cylinder Down Check
 
         X_STAGE1_WATER_COVER_OPEN   = 1256,     //X220    [A] Stage-1 Water Cover Open Check
+
         X_STAGE1_TABLE_VAC_VALVE_ON = 1260,     //X224    [A] Stage-1 Chuck Table Pilot Vacuum Valve On Check
         X_STAGE1_TABLE_VAC_VALVE_OFF= 1261,     //X225    [A] Stage-1 Chuck Table Pilot Vacuum Valve Off Check
+
         X_STAGE1_TABLE_VACUUM       = 1264,     //X228    [A] Stage-1 Chuck Table Vacuum Press Check
+
         X_STAGE1_TABLE_TEMP_ALARM   = 1270,     //X22E    [A] Stage-1 Table #1 Temp' Alarm
 
         X_STAGE1_WHEEL_CLEAN_WATER_FLOW = 1272, //X230    [A] Stage-1 Wheel Clean Water Flow Check
@@ -240,17 +244,21 @@ namespace SW25
 
         X_STAGE1_PROBE_LL           = 1304,     //X250    [A] Stage-1 AMP 신호 - Probe AMP_LL
         X_STAGE1_PROBE_HH           = 1305,     //X251    [A] Stage-1 AMP 신호 - Probe AMP_HH
-        X_STAGE1_BALANCER_HIGH      = 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
+
+        X_STAGE1_Bellows_Check = 1308,   //X254    [A] Stage-1 Z-Axis Bellows Check
+
+        X_STAGE1_BALANCER_HIGH = 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
         X_STAGE1_BALANCER_LOW       = 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
 
         X_STAGE1_JIG_DETECT         = 1316,     //X25C	[A] Stage-1 Jig Detector Check
         X_STAGE1_WHEEL_DETECT       = 1318,     //X25E	[A] Stage-1 Spindle Wheel Detector Check
 
         X_STAGE1_LEFT_LEAK          = 1320,     //X260    [A] Stage-1 Grind Left Leak Check
-        X_STAGE1_RIGHT_LEAK         = 1320,     //X261    [A] Stage-1 Grind Right Leak Check
+        X_STAGE1_RIGHT_LEAK         = 1321,     //X261    [A] Stage-1 Grind Right Leak Check
         X_STAGE1_WATER_COVER_LEAK1  = 1324,     //X264    [A] Stage-1 Water Cover#1 Leak Check
         X_STAGE1_WATER_COVER_LEAK2  = 1325,     //X265    [A] Stage-1 Water Cover#2 Leak Check
         X_STAGE1_WATER_COVER_LEAK3  = 1326,     //X266    [A] Stage-1 Water Cover#3 Leak Check
+
         X_STAGE1_SMOKE_DETECT       = 1336,     //X270    [A] Grinder Box1 Smoke Detect Check
         X_STAGE1_BOX_TEMP           = 1337,     //X271    [A] Grinder Box1 Temp 40℃ Alarm Check
         X_STAGE1_BOX_DOOR_OPEN      = 1338,     //X272    [A] Grinder Box1 Door Open Check
@@ -289,6 +297,7 @@ namespace SW25
 
         X_STAGE2_PROBE_LL           = 1448,     //X350    [A] Stage-2 AMP - Probe AMP_LL
         X_STAGE2_PROBE_HH           = 1449,     //X351    [A] Stage-2 AMP - Probe AMP_HH
+        X_STAGE2_Bellows_Check      = 1452,     //X354    [A] Stage-2 Z-Axis Bellows Check
         X_STAGE2_BALANCER_HIGH      = 1456,     //X358    [A] Stage-2 Weight Balancer Pressure_H
         X_STAGE2_BALANCER_LOW       = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
 
@@ -586,14 +595,15 @@ namespace SW25
         Y_STAGE1_SPINDLE_PCW_OUT    = 10268,        //Y25C    [A] Stage-1 Spindle PCW Out On/Off Sol
 
         Y_STAGE1_TABLE_CLEAN_WATER  = 10270,        //Y25E    [A] Stage-1  Chuck Table Cleaning Water On/Off Sol
+        Y_STAGE1_Water_Drain_Sol    = 10271,        //Y25F    [A] Water Drain Sol
 
         Y_STAGE1_SPINDLE_BLOWER_ON  = 10272,        //Y260    [A] Stage-1 Spindle Air Blower On Sol
         Y_STAGE1_SPINDLE_BLOWER_OFF = 10273,        //Y261    [A] Stage-1 Spindle Air Blower Off Sol
 
         Y_STAGE1_LWATER_AIR_MIX_ON  = 10276,        //Y264    [A] Stage-1 Grinding Water Air Mix-L On Sol
-        Y_STAGE1_LWATER_AIR_MIX_OFF = 10276,        //Y265    [A] Stage-1 Grinding Water Air Mix-L Off Sol
-        Y_STAGE1_RWATER_AIR_MIX_ON  = 10276,        //Y266    [A] Stage-1 Grinding Water Air Mix-R On Sol
-        Y_STAGE1_RWATER_AIR_MIX_OFF = 10276,        //Y267    [A] Stage-1 Grinding Water Air Mix-R Off Sol
+        Y_STAGE1_LWATER_AIR_MIX_OFF = 10277,        //Y265    [A] Stage-1 Grinding Water Air Mix-L Off Sol
+        Y_STAGE1_RWATER_AIR_MIX_ON  = 10278,        //Y266    [A] Stage-1 Grinding Water Air Mix-R On Sol
+        Y_STAGE1_RWATER_AIR_MIX_OFF = 10279,        //Y267    [A] Stage-1 Grinding Water Air Mix-R Off Sol
 
         Y_STAGE1_TABLE_VACUUM_ON    = 10282,        //Y26A    [A] Stage-1 Table Vacuum On Sol
         Y_STAGE1_TABLE_VACUUM_OFF   = 10283,        //Y26B    [A] Stage-1 Table Vacuum Off Sol
@@ -645,8 +655,9 @@ namespace SW25
         Y_STAGE2_SPINDLE_PCW_OUT    = 10396,        //Y35C    [A] Stage-2 Spindle PCW Out On/Off Sol
                                               
         Y_STAGE2_TABLE_CLEAN_WATER  = 10398,        //Y35E    [A] Stage-2  Chuck Table Cleaning Water On/Off Sol
-                                        
-        Y_STAGE2_SPINDLE_BLOWER_ON  = 10400,        //Y360    [A] Stage-2 Top Cleaner Air Blower On Sol
+        Y_STAGE2_Water_Drain_Sol = 10399,           //Y35F    [A] Water Drain Sol
+
+        Y_STAGE2_SPINDLE_BLOWER_ON = 10400,        //Y360    [A] Stage-2 Top Cleaner Air Blower On Sol
         Y_STAGE2_SPINDLE_BLOWER_OFF = 10401,        //Y361    [A] Stage-2 Top Cleaner Air Blower Off Sol
                                                   
         Y_STAGE2_LWATER_AIR_MIX_ON  = 10404,        //Y364    [A] Stage-2 Grinding Water Air Mix-L On Sol

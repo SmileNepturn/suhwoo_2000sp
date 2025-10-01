@@ -90,7 +90,7 @@ namespace SW25.GUI
             plt_Count.Refresh();
         }
 
-        private void btn_Srch_Click(object sender, EventArgs e)
+        private void btn_Search_Click(object sender, EventArgs e)
         {
             DataTable table = Error.ErrDB.GetTableDate(dt_Start.Value, dt_End.Value);
 
@@ -100,6 +100,7 @@ namespace SW25.GUI
             dgv_View.Columns["Code"].HeaderText = "Code";
             dgv_View.Columns["Message"].HeaderText = "Message";
             dgv_View.Columns["Time"].HeaderText = "Time";
+            dgv_View.Columns["Time"].Width = 180;
             dgv_View.Columns["Message"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
             dgv_View.ReadOnly = true;

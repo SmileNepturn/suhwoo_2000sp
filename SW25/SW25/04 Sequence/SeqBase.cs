@@ -17,6 +17,7 @@ namespace SW25.Sequence
         Run = 1
     }
 
+
     public abstract class SeqBase
     {
         protected const int STEP_START = 10;
@@ -367,7 +368,7 @@ namespace SW25.Sequence
         }
 
         /// <summary>
-        /// 스테이지 모든 축의 준비상태 점검
+        ///  모든 축의 준비상태 점검
         /// </summary>
         /// <returns>true:확인완료  false:확인실패</returns>
         protected bool _Check_ReadyAxes(bool isHD = true)
@@ -383,6 +384,31 @@ namespace SW25.Sequence
             }
 
             _Log("All axes state ready.");
+
+            return true;
+        }
+
+
+        /// <summary>
+        ///  지정 축의 준비상태 점검
+        /// </summary>
+        /// <returns>true:확인완료  false:확인실패</returns>
+        protected bool _Check_ReadyAxis(EAx axis, bool isHD = true)
+        {
+            // 지정 축이 올바른지 Check
+            if (!_axes.ContainsKey(axis))
+            {
+                _Error(axis, $"ERROR: Do not exist axis {axis}");       // 지정 축이 존재하지 않는다.
+                return false;
+            }
+
+            // 이동이 가능한 상태인지 체크한다.
+            _axes[axis].LastError = _axes[axis].IsReady(isHD);
+            if (_axes[axis].LastError != Define.SUCCESS)
+            {
+                _Error(axis, _axes[axis].LastError);
+                return false;
+            }
 
             return true;
         }
@@ -410,10 +436,11 @@ namespace SW25.Sequence
         {
             _pos[axis] = pos;
 
-            string txt = _axes[axis].MoveAbsF(pos);
-            if (txt != Define.SUCCESS)
+            // 지정 위치로 이동 지령
+            _axes[axis].LastError = _axes[axis].MoveAbsF(pos);
+            if (_axes[axis].LastError != Define.SUCCESS)
             {
-                _Error(axis, txt);
+                _Error(axis, _axes[axis].LastError);
             }
             else
             {
@@ -426,10 +453,10 @@ namespace SW25.Sequence
         {
             _pos[axis] = pos;
 
-            string txt = _axes[axis].MoveAbsS(pos);
-            if (txt != Define.SUCCESS)
+            _axes[axis].LastError = _axes[axis].MoveAbsS(pos);
+            if (_axes[axis].LastError != Define.SUCCESS)
             {
-                _Error(axis, txt);
+                _Error(axis, _axes[axis].LastError);
             }
             else
             {
@@ -441,10 +468,10 @@ namespace SW25.Sequence
         protected void _MoveV(EAx axis, double pos, double vel)
         {
             _pos[axis] = pos;
-            string txt = _axes[axis].MoveAbs(pos, vel, 100, 100);
-            if (txt != Define.SUCCESS)
+            _axes[axis].LastError = _axes[axis].MoveAbs(pos, vel, 100, 100);
+            if (_axes[axis].LastError != Define.SUCCESS)
             {
-                _Error(axis, txt);
+                _Error(axis, _axes[axis].LastError);
             }
             else
             {
@@ -457,10 +484,10 @@ namespace SW25.Sequence
         {
             _pos[axis] = SwMath.Add(_axes[axis].GetCmd(), step, 6);
 
-            string txt = _axes[axis].MoveRelF(step);
-            if (txt != Define.SUCCESS)
+            _axes[axis].LastError = _axes[axis].MoveRelF(step);
+            if (_axes[axis].LastError != Define.SUCCESS)
             {
-                _Error(axis, txt);
+                _Error(axis, _axes[axis].LastError);
             }
             else
             {
@@ -473,10 +500,10 @@ namespace SW25.Sequence
         {
             _pos[axis] = SwMath.Add(_axes[axis].GetCmd(), step, 6);
 
-            string txt = _axes[axis].MoveRelS(step);
-            if (txt != Define.SUCCESS)
+            _axes[axis].LastError = _axes[axis].MoveRelS(step);
+            if (_axes[axis].LastError != Define.SUCCESS)
             {
-                _Error(axis, txt);
+                _Error(axis, _axes[axis].LastError);
             }
             else
             {

@@ -8,6 +8,7 @@ namespace SW25.GUI
 {
     public partial class VwMain_GrdMain : UserControl, IViewControl
     {
+        private int _nStage = 0;
         private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private DataGrind _data;
@@ -17,10 +18,11 @@ namespace SW25.GUI
             { true, Color.LightGreen },
         };
 
-        public VwMain_GrdMain()
+        public VwMain_GrdMain(int nIdx)
         {
             InitializeComponent();
-            _data = Data.Grind[0];
+            _nStage = nIdx;                     // 표시하는 Stage 번호
+            _data = Data.Grind[nIdx];
 
             ckb_Vac1.Tag = EIoUnitID.TABLE1_VACCUM;
             ckb_Vac2.Tag = EIoUnitID.TABLE1_VACCUM;  // ?? EIoUnitID.TABLE_VACCUM2;

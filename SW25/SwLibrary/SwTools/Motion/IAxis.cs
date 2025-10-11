@@ -9,6 +9,16 @@ namespace SwTools.Motion
         /// 축 번호 모션 제이기에서 사용되는 아이디 (하드웨어 아이디)
         /// </summary>
         int AxisNo{ get; }
+
+        /// <summary>
+        /// 축에서 최종적으로 발생한 오류 내용
+        /// </summary>
+        string LastError { set; get; }
+
+        // 사용여부 ?
+        double TargetPos { set; get; }          // 이동하고자 하는 Target 위치
+
+
         /// <summary>
         /// 정지
         /// </summary>

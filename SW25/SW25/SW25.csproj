@@ -120,6 +120,12 @@
     <Compile Include="00 Running\EtcManager.cs" />
     <Compile Include="00 Running\SwitchManager.cs" />
     <Compile Include="00 Running\LampManager.cs" />
+    <Compile Include="01 GUI\01 Main\VwMain_Auto.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\01 Main\VwMain_Auto.Designer.cs">
+      <DependentUpon>VwMain_Auto.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\02 Manual\Table\VwManual_TableSet.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -797,11 +803,11 @@
     <Compile Include="01 GUI\01 Main\VwMain_Manual.Designer.cs">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\01 Main\VwMain_Grd.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Main.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\01 Main\VwMain_Grd.Designer.cs">
-      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    <Compile Include="01 GUI\01 Main\VwMain_Main.Designer.cs">
+      <DependentUpon>VwMain_Main.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\01 Main\VwMain.cs">
       <SubType>UserControl</SubType>
@@ -840,6 +846,9 @@
     <Compile Include="03 Tools\Motion.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Auto.resx">
+      <DependentUpon>VwMain_Auto.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\02 Manual\Table\VwManual_TableSet.resx">
       <DependentUpon>VwManual_TableSet.cs</DependentUpon>
     </EmbeddedResource>
@@ -1089,8 +1098,8 @@
     <EmbeddedResource Include="01 GUI\01 Main\VwMain_Manual.resx">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Grd.resx">
-      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Main.resx">
+      <DependentUpon>VwMain_Main.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\01 Main\VwMain.resx">
       <DependentUpon>VwMain.cs</DependentUpon>
@@ -1310,6 +1319,7 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\SG2000SP_Main_Trans.png" />
     <None Include="Resources\123.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />

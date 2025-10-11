@@ -158,7 +158,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -208,7 +208,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -247,7 +247,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -293,7 +293,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.GRIND_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 

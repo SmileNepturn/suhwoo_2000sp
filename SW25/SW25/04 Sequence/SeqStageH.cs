@@ -245,8 +245,34 @@ namespace SW25.Sequence
 
 
 
-
         #endregion //of I/O Define
+
+
+        #region IO Unit Define
+
+        private EIoUnitID _TCLEANER_DOWN     = EIoUnitID.TCLEANER1_DOWN;             // Top Cleaner down
+        private EIoUnitID _TCLEANER_SPONGE  = EIoUnitID. TCLEANER1_SPONGE;
+        private EIoUnitID _TCLEANER_WKNIFE  = EIoUnitID. TCLEANER1_WKNIFE;
+        private EIoUnitID _TCLEANER_AKNIFE  = EIoUnitID. TCLEANER1_AKNIFE;
+        private EIoUnitID _SPINDLE_COOLANT  = EIoUnitID. SPINDLE1_COOLANT;
+        private EIoUnitID _SPINDLE_WATER    = EIoUnitID. SPINDLE1_WATER;
+        private EIoUnitID _GRINDING_WATER   = EIoUnitID. GRINDING1_WATER;
+        private EIoUnitID _WHEEL_CLEANER    = EIoUnitID. WHEEL1_CLEANER;
+        private EIoUnitID _TABLE_WATER      = EIoUnitID. TABLE1_WATER;
+        private EIoUnitID _TABLE_EJECT      = EIoUnitID. TABLE1_EJECT;
+        private EIoUnitID _TABLE_VACCUM     = EIoUnitID. TABLE1_VACCUM;
+        private EIoUnitID _PUMP_RUN         = EIoUnitID. PUMP1_RUN;
+        private EIoUnitID _LASER_AIR1       = EIoUnitID. LASER1_AIR1;
+        private EIoUnitID _LASER_AIR2       = EIoUnitID. LASER1_AIR2;
+        private EIoUnitID _LASER_AIR3       = EIoUnitID. LASER1_AIR3;
+        private EIoUnitID _LASER_PURGE1     = EIoUnitID. LASER1_PURGE1;
+        private EIoUnitID _LASER_PURGE2     = EIoUnitID. LASER1_PURGE2;
+        private EIoUnitID _LASER_PURGE3     = EIoUnitID. LASER1_PURGE3;
+        private EIoUnitID _PROBE_BLOWER     = EIoUnitID. PROBE1_BLOWER;
+        private EIoUnitID _VISION_SHUTTER   = EIoUnitID.VISION1_SHUTTER;            // Vision 영역 셔터 동작
+
+
+        #endregion //of IO Unit Define
 
 
 
@@ -322,6 +348,27 @@ namespace SW25.Sequence
 
                 _ioY_LaserStorage       = EIo.Y_STAGE2_NCG_START;               // Y33A    [A] Stage-2 NCG1 Storage Start/Stop
 
+
+                // IO Unit
+                _TCLEANER_DOWN    = EIoUnitID.TCLEANER2_DOWN;             // Top Cleaner down
+                _TCLEANER_SPONGE  = EIoUnitID. TCLEANER2_SPONGE;
+                _TCLEANER_WKNIFE  = EIoUnitID. TCLEANER2_WKNIFE;
+                _TCLEANER_AKNIFE  = EIoUnitID. TCLEANER2_AKNIFE;
+                _SPINDLE_COOLANT  = EIoUnitID. SPINDLE2_COOLANT;
+                _SPINDLE_WATER    = EIoUnitID. SPINDLE2_WATER;
+                _GRINDING_WATER   = EIoUnitID. GRINDING2_WATER;
+                _WHEEL_CLEANER    = EIoUnitID. WHEEL2_CLEANER;
+                _TABLE_WATER      = EIoUnitID. TABLE2_WATER;
+                _TABLE_EJECT      = EIoUnitID. TABLE2_EJECT;
+                _TABLE_VACCUM     = EIoUnitID. TABLE2_VACCUM;
+                _PUMP_RUN         = EIoUnitID. PUMP2_RUN;
+                _LASER_AIR1       = EIoUnitID. LASER2_AIR1;
+                _LASER_AIR2       = EIoUnitID. LASER2_AIR2;
+                _LASER_AIR3       = EIoUnitID. LASER2_AIR3;
+                _LASER_PURGE1     = EIoUnitID. LASER2_PURGE1;
+                _LASER_PURGE2     = EIoUnitID. LASER2_PURGE2;
+                _LASER_PURGE3     = EIoUnitID. LASER2_PURGE3;
+                _PROBE_BLOWER     = EIoUnitID. PROBE2_BLOWER;
 
             }
             else

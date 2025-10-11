@@ -23,14 +23,14 @@ namespace SW25.Sequence
                 case EManual.GRD_CLEAN_TABLE:
                     {
                         if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
-                        { err = EErr.GRIND_STRIP_DETECT; }
+                        { err = EErr.STAGE1_STRIP_DETECT; }
                         break;
                     }
 
                 case EManual.GRD_CLEAN_STRIP:
                     {
                         if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
-                        { err = EErr.GRIND_STRIP_NOT_DETECT; }
+                        { err = EErr.STAGE1_STRIP_NOT_DETECT; }
                         break;
                     }
 
@@ -38,11 +38,11 @@ namespace SW25.Sequence
                     {
                         if (Io.Get(_ioX_WheelDetect))
                         { 
-                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT; 
                         }
                         else if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
                         { 
-                            err = EErr.GRIND_STRIP_NOT_DETECT; 
+                            err = EErr.STAGE1_STRIP_NOT_DETECT; 
                         }
                         break;
                     }
@@ -51,7 +51,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         { 
-                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT; 
                         }
                         break;
                     }
@@ -60,7 +60,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         {
-                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT; 
                         }
                         break;
                     }
@@ -69,7 +69,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         { 
-                            err = EErr.GRIND_WHEEL_NOT_DETECT; 
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT; 
                         }
                         break;
                     }
@@ -78,7 +78,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
                         { 
-                            err = EErr.GRIND_STRIP_NOT_DETECT; 
+                            err = EErr.STAGE1_STRIP_NOT_DETECT; 
                         }
                         break;
                     }
@@ -92,7 +92,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         {
-                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT;
                         }
                         break;
                     }
@@ -101,7 +101,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         {
-                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT;
                         }
                         break;
                     }
@@ -110,7 +110,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         {
-                            err = EErr.GRIND_WHEEL_NOT_DETECT;
+                            err = EErr.STAGE1_WHEEL_NOT_DETECT;
                         }
                         break;
                     }
@@ -119,7 +119,7 @@ namespace SW25.Sequence
                     {
                         if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
                         {
-                            err = EErr.GRIND_STRIP_DETECT;
+                            err = EErr.STAGE1_STRIP_DETECT;
                         }
                         break;
                     }
@@ -128,7 +128,7 @@ namespace SW25.Sequence
                     {
                         if (Io.Get(_ioX_TableVacumm) || Io.Get(_ioX_TableVacuumValveOn))
                         {
-                            err = EErr.GRIND_STRIP_DETECT;
+                            err = EErr.STAGE1_STRIP_DETECT;
                         }
                         break;
                     }
@@ -142,7 +142,7 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
                         {
-                            err = EErr.GRIND_STRIP_NOT_DETECT;
+                            err = EErr.STAGE1_STRIP_NOT_DETECT;
                         }
                         break;
                     }
@@ -165,11 +165,11 @@ namespace SW25.Sequence
 
             if (Io.Get(_ioX_LeftLeak))
             {
-                _Error(EErr.GRIND_LEAK_SENSOR_ERROR, "Grind table Left leak sensor.");
+                _Error(EErr.STAGE1_LEAK_SENSOR_ERROR, "Grind table Left leak sensor.");
             }
             else if (Io.Get(_ioX_RightLeak))
             {
-                _Error(EErr.GRIND_LEAK_SENSOR_ERROR, "Grind table Right leak sensor.");
+                _Error(EErr.STAGE1_LEAK_SENSOR_ERROR, "Grind table Right leak sensor.");
             }
         }
 
@@ -180,28 +180,55 @@ namespace SW25.Sequence
             switch (axis)
             {
                 case EAx.STAGE1_Y:
-                    err = EErr.GRIND_Y_AXIS_ERROR;
+                    err = EErr.STAGE1_Y_AXIS_ERROR;
                     break;
 
                 case EAx.STAGE1_Z:
-                    err = EErr.GRIND_Z_AXIS_ERROR;
+                    err = EErr.STAGE1_Z_AXIS_ERROR;
                     break;
 
                 case EAx.STAGE1_PX:
-                    err = EErr.GRIND_PX_AXIS_ERROR;
+                    err = EErr.STAGE1_PX_AXIS_ERROR;
                     break;
 
                 case EAx.STAGE1_PZ:
-                    err = EErr.GRIND_PZ_AXIS_ERROR;
+                    err = EErr.STAGE1_PZ_AXIS_ERROR;
                     break;
 
                 case EAx.STAGE1_DZ:
-                    err = EErr.GRIND_DZ_AXIS_ERROR;
+                    err = EErr.STAGE1_DZ_AXIS_ERROR;
                     break;
 
                 case EAx.STAGE1_VX:
-                    err = EErr.GRIND_VX_AXIS_ERROR;
+                    err = EErr.STAGE1_VX_AXIS_ERROR;
                     break;
+
+                // Stage 2
+                case EAx.STAGE2_Y:
+                    err = EErr.STAGE2_Y_AXIS_ERROR;
+                    break;
+
+                case EAx.STAGE2_Z:
+                    err = EErr.STAGE2_Z_AXIS_ERROR;
+                    break;
+
+                case EAx.STAGE2_PX:
+                    err = EErr.STAGE2_PX_AXIS_ERROR;
+                    break;
+
+                case EAx.STAGE2_PZ:
+                    err = EErr.STAGE2_PZ_AXIS_ERROR;
+                    break;
+
+                case EAx.STAGE2_DZ:
+                    err = EErr.STAGE2_DZ_AXIS_ERROR;
+                    break;
+
+                //case EAx.STAGE2_VX:
+                //    err = EErr.STAGE2_VX_AXIS_ERROR;
+                //    break;
+
+
             }
 
             txt = $"[{_axes[axis].GetName()}] " + txt;
@@ -1206,7 +1233,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1291,7 +1318,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1342,7 +1369,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1429,7 +1456,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1623,7 +1650,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1968,7 +1995,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -1987,11 +2014,11 @@ namespace SW25.Sequence
                     {
                         if (!Io.Get(_ioX_WheelDetect))
                         {
-                            _Error(EErr.GRIND_WHEEL_NOT_DETECT, "Wheel is not installed.");
+                            _Error(EErr.STAGE1_WHEEL_NOT_DETECT, "Wheel is not installed.");
                         }
                         else if (!Io.Get(_ioX_TableVacumm) || !Io.Get(_ioX_TableVacuumValveOn))
                         {
-                            _Error(EErr.GRIND_STRIP_NOT_DETECT, "No material loaded.");
+                            _Error(EErr.STAGE1_STRIP_NOT_DETECT, "No material loaded.");
                         }
                         else
                         {
@@ -2048,19 +2075,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
+                    _err = EErr.STAGE1_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -2068,7 +2095,7 @@ namespace SW25.Sequence
                 if (!IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Check(true) )
                     //|| !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
                 {
-                    _err = EErr.GRIND_TABLE_VACUUM_ERROR;
+                    _err = EErr.STAGE1_TABLE_VACUUM_ERROR;
                     _errTxt = "A problem has occurred with the table vacuum during grinding.";
                     _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
                 }
@@ -2083,7 +2110,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -2514,19 +2541,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
+                    _err = EErr.STAGE1_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -2541,7 +2568,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -2817,19 +2844,19 @@ namespace SW25.Sequence
             {
                 if (IoUnitManager.Get(EIoUnitID.SPINDLE1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the spindle water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_SPINDLE_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.GRINDING1_WATER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_SPINDLE_WATER_ERROR;
+                    _err = EErr.STAGE1_SPINDLE_WATER_ERROR;
                     _errTxt = "A problem has occurred with the grinding water flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_GRINDING_FLOW)} l/min");
                 }
                 if (IoUnitManager.Get(EIoUnitID.WHEEL1_CLEANER).Check(true, 5000) == EIoUnitStatus.ERROR)
                 {
-                    _err = EErr.GRIND_WHEEL_CLEANER_ERROR;
+                    _err = EErr.STAGE1_WHEEL_CLEANER_ERROR;
                     _errTxt = "A problem has occurred with the wheel cleaner flow during grinding.";
                     _Log($"Spindel flow : {Io.GetAnalog(EIo.AI_WHEEL_CLEANER_FLOW)} l/min");
                 }
@@ -2844,7 +2871,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -3081,7 +3108,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -3108,7 +3135,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
+                            _Error(EErr.STAGE1_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -3380,7 +3407,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -3406,7 +3433,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
+                            _Error(EErr.STAGE1_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -3635,7 +3662,7 @@ namespace SW25.Sequence
             // 상시체크
             if (Check_TSetterOverloadDetect())
             {
-                _Error(EErr.GRIND_TOOLSETTER_OVERLOAD);
+                _Error(EErr.STAGE1_TOOLSETTER_OVERLOAD);
                 return;
             }
 
@@ -3643,7 +3670,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -3907,7 +3934,7 @@ namespace SW25.Sequence
             // 상시체크
             if (Check_TSetterOverloadDetect())
             {
-                _Error(EErr.GRIND_TOOLSETTER_OVERLOAD);
+                _Error(EErr.STAGE1_TOOLSETTER_OVERLOAD);
                 return;
             }
 
@@ -3915,7 +3942,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -4179,7 +4206,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -4205,7 +4232,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
+                            _Error(EErr.STAGE1_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -4359,7 +4386,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -4385,7 +4412,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
+                            _Error(EErr.STAGE1_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -4546,7 +4573,7 @@ namespace SW25.Sequence
             if (!IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Check(true) )
                 // || !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
             {
-                _err = EErr.GRIND_TABLE_VACUUM_ERROR;
+                _err = EErr.STAGE1_TABLE_VACUUM_ERROR;
                 _errTxt = "A problem has occurred with the table vacuum during grinding.";
                 _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
             }
@@ -4560,7 +4587,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -4597,7 +4624,7 @@ namespace SW25.Sequence
                     {
                         if (!_lsr.IsOpen)
                         {
-                            _Error(EErr.GRIND_LASER_ERROR, "Laser not open.");
+                            _Error(EErr.STAGE1_LASER_ERROR, "Laser not open.");
                         }
                         else
                         { _step++; }
@@ -4618,7 +4645,7 @@ namespace SW25.Sequence
                         string ret = _lsr.Clear();
                         if (ret != SwTools.Define.SUCCESS)
                         {
-                            _Error(EErr.GRIND_LASER_ERROR, ret);
+                            _Error(EErr.STAGE1_LASER_ERROR, ret);
                         }
                         else
                         {
@@ -4737,7 +4764,7 @@ namespace SW25.Sequence
                         }
                         else if (_tmrStepDelay.Check())
                         {
-                            _Error(EErr.GRIND_LASER_ERROR, "Get storage timeout.");
+                            _Error(EErr.STAGE1_LASER_ERROR, "Get storage timeout.");
                         }
                         break;
                     }
@@ -4882,7 +4909,7 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_ERROR;
+                            _err = EErr.STAGE1_PROBE_ERROR;
                             _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
@@ -4938,7 +4965,7 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_ERROR;
+                            _err = EErr.STAGE1_PROBE_ERROR;
                             _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
@@ -4995,7 +5022,7 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_ERROR;
+                            _err = EErr.STAGE1_PROBE_ERROR;
                             _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
@@ -5093,7 +5120,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -5158,7 +5185,7 @@ namespace SW25.Sequence
         {
             if (Check_TSetterOverloadDetect())
             {
-                _Error(EErr.GRIND_TOOLSETTER_OVERLOAD);
+                _Error(EErr.STAGE1_TOOLSETTER_OVERLOAD);
                 return;
             }
 
@@ -5166,7 +5193,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -5195,7 +5222,7 @@ namespace SW25.Sequence
                     {
                         if (!_prb.IsOpen)
                         {
-                            _Error(EErr.GRIND_PROBE_ERROR, "The probe device is not ready.");
+                            _Error(EErr.STAGE1_PROBE_ERROR, "The probe device is not ready.");
                         }
                         else
                         {
@@ -5275,7 +5302,7 @@ namespace SW25.Sequence
                         // 프로브 값이 999인경우 제대로 획득 안됨
                         if (_prbValue == 999)
                         {
-                            _err = EErr.GRIND_PROBE_ERROR;
+                            _err = EErr.STAGE1_PROBE_ERROR;
                             _errTxt = "Probe read value fail.";
                             _step = STEP_FINAL;
                             break;
@@ -5389,7 +5416,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.GRIND_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -5487,7 +5514,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.GRIND_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 
@@ -5595,7 +5622,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.GRIND_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 
@@ -5730,7 +5757,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.GRIND_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 
@@ -5864,7 +5891,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.GRIND_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 

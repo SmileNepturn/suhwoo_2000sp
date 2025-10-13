@@ -211,9 +211,6 @@
   <data name="MEASURER" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MEASURER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="123" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\123.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="measure1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\measure1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -225,8 +222,5 @@
   </data>
   <data name="Pad1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Pad1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SG2000SP_Main_Trans" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\SG2000SP_Main_Trans.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

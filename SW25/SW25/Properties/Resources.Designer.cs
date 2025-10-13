@@ -63,16 +63,6 @@ namespace SW25.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
         /// </summary>
-        internal static System.Drawing.Bitmap _123 {
-            get {
-                object obj = ResourceManager.GetObject("123", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
-        /// </summary>
         internal static System.Drawing.Bitmap BasePosition1 {
             get {
                 object obj = ResourceManager.GetObject("BasePosition1", resourceCulture);
@@ -356,16 +346,6 @@ namespace SW25.Properties {
         internal static System.Drawing.Bitmap Safty_Icon {
             get {
                 object obj = ResourceManager.GetObject("Safty Icon", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
-        /// </summary>
-        internal static System.Drawing.Bitmap SG2000SP_Main_Trans {
-            get {
-                object obj = ResourceManager.GetObject("SG2000SP_Main_Trans", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

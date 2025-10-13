@@ -1215,8 +1215,8 @@ namespace SW25.Sequence
                     return;
                 }
 
-                _Log("[WORK] Replace -> Wait");
-                _work = _Work_Wait;
+                _Log("[WORK] Replace -> Stop");
+                Stop();
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -2366,7 +2366,7 @@ namespace SW25.Sequence
                 case STEP_ACTION3:    // [그라인딩] 스핀들 런
                     {
                         _SplRun(_data.Para.Spindle);
-                        _stepSub++;
+                        _step++;
                         break;
                     }
 
@@ -2376,7 +2376,7 @@ namespace SW25.Sequence
                         {
                             _Log($"Spindle stabilization time:{SPL_DELAY}ms");
                             _timerSpl.Restart(SPL_DELAY);
-                            _stepSub++;
+                            _step++;
                         }
                         break;
                     }
@@ -2386,7 +2386,7 @@ namespace SW25.Sequence
                         if (_timerSpl.Check())
                         {
                             _Log("Spindle stabilization complete.");
-                            _stepSub = STEP_LOOP;
+                            _step++;
                         }
                         break;
                     }
@@ -5485,8 +5485,15 @@ namespace SW25.Sequence
                     {
                         if (_IsReach(_axTbl) &&
                             _IsReach(_axPrb))
-                        { _step = STEP_FINISH; }
+                        { _step++; }
                         break;
+                    }
+
+                case STEP_READY + 4:
+                    {
+                        if (type == EReplaceType.WHEEL)
+                        { _spl.SetServo(false); }
+                        _step = STEP_FINISH; break;
                     }
 
                 case STEP_FINISH:

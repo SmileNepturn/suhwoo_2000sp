@@ -223,6 +223,13 @@ namespace SW25.GUI
                 _lblMotName[num].Text = pAxis.GetName();
                 num++;
             }
+            if (num == 5) 
+            {
+                _lblMotName[5].Visible = false;
+                _lblMotPos[5].Visible = false;
+                _lblMotStat[5].Visible = false;
+                _lblMotVel[5].Visible = false;
+            }
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {

@@ -101,7 +101,7 @@ namespace SW25
             _timer.Start();
 
             //if (CLicense.isSGEM)
-                CSecsGem.Instance.Start_GEM();
+                //CSecsGem.Instance.Start_GEM();
         }
 
         private void _InitConfig()

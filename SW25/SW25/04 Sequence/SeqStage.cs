@@ -9,6 +9,8 @@ namespace SW25.Sequence
 {
     public partial class SeqStage : ISequence
     {
+
+        // Manual 동작 전 Interlock check
         public EErr PreCheck(EManual manual)
         {
             EErr err = EErr.NONE;
@@ -156,7 +158,7 @@ namespace SW25.Sequence
         }
 
         /// <summary>
-        /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
+        /// 시퀀스 런 동작 도중 항시 체크해야하는 항목 검사
         /// 에러 발생시 자체적으로 에러 발생
         /// </summary>
         protected override void _ContinuousCheck()
@@ -246,6 +248,15 @@ namespace SW25.Sequence
             _seqSet = EManual.NONE;
             State = EState.ERROR;
             _work = null;
+
+
+            // Stage1과 Stage2구분하여 Alarm을 발생시켜준다.
+            if (_number == Globals.STAGE_2)
+            {
+                // Stage 2 Error code로 변경시켜준다.
+                err = err + (EErr.STAGE2_ERROR - EErr.STAGE1_ERROR);
+            }
+
             _Log($"{err}:{txt}", ELogLevel.ERROR);
             Error.Set(err, txt);
         }
@@ -2184,6 +2195,8 @@ namespace SW25.Sequence
                         bool result = _Func_SplWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_GrdWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_WCleanerOn(!Data.Mst.IsVirtualGrinding);
+                        result &= _Func_LaserPurgeAllOn(!Data.Mst.IsVirtualGrinding);
+                        result &= _Func_LaserAirAllOn(!Data.Mst.IsVirtualGrinding);
                         if (result)
                             _step++;
                         break;

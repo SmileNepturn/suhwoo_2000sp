@@ -68,6 +68,7 @@ namespace SW25.GUI
             ckb_TcWKnife.Tag = EIoUnitID.TCLEANER1_WKNIFE;
             ckb_TcSponge.Tag = EIoUnitID.TCLEANER1_SPONGE;
             ckb_PrbBlow.Tag = EIoUnitID.PROBE1_BLOWER;
+
         }
 
         public void Open()

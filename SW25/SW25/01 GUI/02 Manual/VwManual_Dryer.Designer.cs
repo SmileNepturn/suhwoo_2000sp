@@ -51,6 +51,18 @@ namespace SW25.GUI
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
+            this.btn_TClean = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button3 = new System.Windows.Forms.Button();
+            this.label21 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label19 = new System.Windows.Forms.Label();
+            this.lbl_WhlClean = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -70,6 +82,18 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Controls.Add(this.label11);
+            this.pnl_View.Controls.Add(this.label12);
+            this.pnl_View.Controls.Add(this.label13);
+            this.pnl_View.Controls.Add(this.label14);
+            this.pnl_View.Controls.Add(this.label21);
+            this.pnl_View.Controls.Add(this.label20);
+            this.pnl_View.Controls.Add(this.label19);
+            this.pnl_View.Controls.Add(this.lbl_WhlClean);
+            this.pnl_View.Controls.Add(this.button3);
+            this.pnl_View.Controls.Add(this.button2);
+            this.pnl_View.Controls.Add(this.button1);
+            this.pnl_View.Controls.Add(this.btn_TClean);
             this.pnl_View.Controls.Add(this.exLabel2);
             this.pnl_View.Controls.Add(this.exLabel1);
             this.pnl_View.Controls.Add(this.panel1);
@@ -86,7 +110,7 @@ namespace SW25.GUI
             this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
             this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.lbl_Name.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Name.Location = new System.Drawing.Point(17, 9);
+            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
             this.lbl_Name.Name = "lbl_Name";
             this.lbl_Name.Size = new System.Drawing.Size(200, 60);
             this.lbl_Name.TabIndex = 452;
@@ -96,7 +120,7 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
-            this.panel1.Location = new System.Drawing.Point(272, 211);
+            this.panel1.Location = new System.Drawing.Point(273, 340);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(538, 438);
             this.panel1.TabIndex = 453;
@@ -106,7 +130,7 @@ namespace SW25.GUI
             this.panel2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel2.BackgroundImage")));
             this.panel2.Controls.Add(this.panel4);
             this.panel2.Controls.Add(this.panel3);
-            this.panel2.Location = new System.Drawing.Point(924, 211);
+            this.panel2.Location = new System.Drawing.Point(925, 340);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(594, 485);
             this.panel2.TabIndex = 454;
@@ -125,7 +149,7 @@ namespace SW25.GUI
             this.exLabel1.DrawFill = true;
             this.exLabel1.Font = new System.Drawing.Font("Arial Black", 12F);
             this.exLabel1.ForeColor = System.Drawing.Color.Black;
-            this.exLabel1.Location = new System.Drawing.Point(932, 173);
+            this.exLabel1.Location = new System.Drawing.Point(932, 302);
             this.exLabel1.Name = "exLabel1";
             this.exLabel1.Size = new System.Drawing.Size(574, 23);
             this.exLabel1.TabIndex = 480;
@@ -146,12 +170,12 @@ namespace SW25.GUI
             this.exLabel2.DrawFill = true;
             this.exLabel2.Font = new System.Drawing.Font("Arial Black", 12F);
             this.exLabel2.ForeColor = System.Drawing.Color.Black;
-            this.exLabel2.Location = new System.Drawing.Point(287, 173);
+            this.exLabel2.Location = new System.Drawing.Point(275, 302);
             this.exLabel2.Name = "exLabel2";
-            this.exLabel2.Size = new System.Drawing.Size(490, 23);
+            this.exLabel2.Size = new System.Drawing.Size(530, 23);
             this.exLabel2.TabIndex = 481;
-            this.exLabel2.Text = "                                             Dry                                 " +
-    "            ";
+            this.exLabel2.Text = "                                                 Dry                             " +
+    "                    ";
             // 
             // panel3
             // 
@@ -245,7 +269,7 @@ namespace SW25.GUI
             this.panel4.Controls.Add(this.label8);
             this.panel4.Controls.Add(this.label9);
             this.panel4.Controls.Add(this.label10);
-            this.panel4.Location = new System.Drawing.Point(425, 162);
+            this.panel4.Location = new System.Drawing.Point(434, 215);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(147, 90);
             this.panel4.TabIndex = 461;
@@ -321,6 +345,202 @@ namespace SW25.GUI
             this.label10.Text = "X-Axis";
             this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // btn_TClean
+            // 
+            this.btn_TClean.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_TClean.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_TClean.FlatAppearance.BorderSize = 0;
+            this.btn_TClean.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_TClean.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_TClean.ForeColor = System.Drawing.Color.White;
+            this.btn_TClean.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_TClean.Location = new System.Drawing.Point(1399, 781);
+            this.btn_TClean.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_TClean.Name = "btn_TClean";
+            this.btn_TClean.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_TClean.Size = new System.Drawing.Size(120, 100);
+            this.btn_TClean.TabIndex = 482;
+            this.btn_TClean.Text = "BACK CONVEYOR";
+            this.btn_TClean.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_TClean.UseVisualStyleBackColor = false;
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.button1.Location = new System.Drawing.Point(1259, 781);
+            this.button1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button1.Name = "button1";
+            this.button1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.button1.Size = new System.Drawing.Size(120, 100);
+            this.button1.TabIndex = 483;
+            this.button1.Text = "FOWARD CONVEYOR";
+            this.button1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.button1.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button2.ForeColor = System.Drawing.Color.White;
+            this.button2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.button2.Location = new System.Drawing.Point(691, 781);
+            this.button2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button2.Name = "button2";
+            this.button2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.button2.Size = new System.Drawing.Size(120, 100);
+            this.button2.TabIndex = 484;
+            this.button2.Text = "DRY\r\nCHANGE";
+            this.button2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.button2.UseVisualStyleBackColor = false;
+            // 
+            // button3
+            // 
+            this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button3.FlatAppearance.BorderSize = 0;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button3.ForeColor = System.Drawing.Color.White;
+            this.button3.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.button3.Location = new System.Drawing.Point(551, 781);
+            this.button3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button3.Name = "button3";
+            this.button3.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.button3.Size = new System.Drawing.Size(120, 100);
+            this.button3.TabIndex = 485;
+            this.button3.Text = "DRY\r\nCHANGE\r\nWAIT";
+            this.button3.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.button3.UseVisualStyleBackColor = false;
+            // 
+            // label21
+            // 
+            this.label21.BackColor = System.Drawing.Color.LightGray;
+            this.label21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label21.ForeColor = System.Drawing.Color.Black;
+            this.label21.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label21.Location = new System.Drawing.Point(141, 200);
+            this.label21.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(121, 50);
+            this.label21.TabIndex = 489;
+            this.label21.Text = "VACUUM";
+            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label20
+            // 
+            this.label20.BackColor = System.Drawing.Color.LightGray;
+            this.label20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label20.ForeColor = System.Drawing.Color.Black;
+            this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label20.Location = new System.Drawing.Point(10, 200);
+            this.label20.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(121, 50);
+            this.label20.TabIndex = 488;
+            this.label20.Text = "VACUUM";
+            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label19
+            // 
+            this.label19.BackColor = System.Drawing.Color.LightGray;
+            this.label19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label19.ForeColor = System.Drawing.Color.Black;
+            this.label19.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label19.Location = new System.Drawing.Point(141, 140);
+            this.label19.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(121, 50);
+            this.label19.TabIndex = 487;
+            this.label19.Text = "VACUUM";
+            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_WhlClean
+            // 
+            this.lbl_WhlClean.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_WhlClean.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_WhlClean.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lbl_WhlClean.ForeColor = System.Drawing.Color.Black;
+            this.lbl_WhlClean.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_WhlClean.Location = new System.Drawing.Point(10, 138);
+            this.lbl_WhlClean.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.lbl_WhlClean.Name = "lbl_WhlClean";
+            this.lbl_WhlClean.Size = new System.Drawing.Size(121, 50);
+            this.lbl_WhlClean.TabIndex = 486;
+            this.lbl_WhlClean.Text = "VACUUM";
+            this.lbl_WhlClean.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.LightGray;
+            this.label11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(141, 337);
+            this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(121, 50);
+            this.label11.TabIndex = 493;
+            this.label11.Text = "VACUUM";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.LightGray;
+            this.label12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label12.ForeColor = System.Drawing.Color.Black;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(10, 337);
+            this.label12.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(121, 50);
+            this.label12.TabIndex = 492;
+            this.label12.Text = "VACUUM";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label13
+            // 
+            this.label13.BackColor = System.Drawing.Color.LightGray;
+            this.label13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label13.ForeColor = System.Drawing.Color.Black;
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(141, 277);
+            this.label13.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(121, 50);
+            this.label13.TabIndex = 491;
+            this.label13.Text = "VACUUM";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label14
+            // 
+            this.label14.BackColor = System.Drawing.Color.LightGray;
+            this.label14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label14.ForeColor = System.Drawing.Color.Black;
+            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label14.Location = new System.Drawing.Point(10, 275);
+            this.label14.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(121, 50);
+            this.label14.TabIndex = 490;
+            this.label14.Text = "VACUUM";
+            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // VwManual_Dryer
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -348,7 +568,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Panel panel1;
         private SwComponent.ExLabel exLabel1;
         private SwComponent.ExLabel exLabel2;
-        private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
@@ -360,5 +579,18 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_TClean;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Label lbl_WhlClean;
     }
 }

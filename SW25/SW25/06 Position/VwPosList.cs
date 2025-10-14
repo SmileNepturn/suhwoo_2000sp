@@ -42,7 +42,6 @@ namespace SW25.PosUI
         private Label[] _lblPos;
         private Label[] _lblStat;
         private RadioButton[] _rdbCtrl;
-
         private List<VwPosItem> _list;
         public VwPosList(ESequence seq, EPosType type)
         {
@@ -57,12 +56,32 @@ namespace SW25.PosUI
             _lblPos = new Label[6] { lbl_Pos0, lbl_Pos1, lbl_Pos2, lbl_Pos3, lbl_Pos4, lbl_Pos5 };
             _lblStat = new Label[6] { lbl_Stat0, lbl_Stat1, lbl_Stat2, lbl_Stat3, lbl_Stat4, lbl_Stat5 };
             _rdbCtrl = new RadioButton[8] { rdb_100um, rdb_10um, rdb_1um, rdb_500um, rdb_50um, rdb_5um, rdb_Abs, rdb_Cus };
-
+            
+           
             cmb_Axis.Items.Clear();
             foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 cmb_Axis.Items.Add(axis);
             }
+
+            for (int i = 0; i < _lblName.Length; i++) // 저장되어있는 축 이름 적용 및 활성화
+            {
+                if (i < cmb_Axis.Items.Count)
+                {
+                    _lblName[i].Text = cmb_Axis.Items[i].ToString();
+                    _lblName[i].Visible = true;
+                    _lblPos[i].Visible = true;
+                    _lblStat[i].Visible = true;
+                }
+                else
+                {
+                    _lblName[i].Visible = false;
+                    _lblPos[i].Visible = false;
+                    _lblStat[i].Visible = false;
+                }
+            }
+
+
 
             btn_JogN.Tag = 0;
             btn_JogP.Tag = 1;

@@ -83,13 +83,13 @@ namespace SW25
         // Picker 1 
         public double Picker1_Wait_X;           // PICKER1_X   InRail 상단 위치
         public double Picker1_Wait_Z;           // PICKER1_Z 이동 안전 위치
-        public double Picker1_Wait_R;           // PICKER1_R	0도 위치
+        public double Picker1_Wait_R;           // PICKER1_R Rail 방향 0도 위치
         public double Picker1_PickupRail_X;     // PICKER1_X   InRail 상단 위치
         public double Picker1_PickupRail_Z;     // PICKER1_Z InRail Lifter 접촉 위치
-        public double Picker1_PickupRail_R;     // PICKER1_R	0도 위치
+        public double Picker1_PickupRail_R;     // PICKER1_R Rail 방향 0도 위치
         public double Picker1_PlaceS1_X;        // PICKER1_X   Stage 1 위치
         public double Picker1_PlaceS1_Z;        // PICKER1_Z Stage 1 Table 접촉 위치
-        public double Picker1_PlaceS1_R;        // PICKER1_R	90도 위치
+        public double Picker1_PlaceS1_R;        // PICKER1_R Table 방향으로 90도 위치
         public double Picker1_PlaceS2_X;        // PICKER1_X   Stage 2 위치
         public double Picker1_PlaceS2_Z;        // PICKER1_Z Stage 2 Table 접촉 위치
         public double Picker1_PlaceS2_R;        // PICKER1_R	90도 위치
@@ -97,15 +97,15 @@ namespace SW25
         // Picker 2
         public double Picker2_Wait_X;           // PICKER2_X   Dryer 상단 위치
         public double Picker2_Wait_Z;           // PICKER2_Z 이동 안전 위치
-        public double Picker2_Wait_R;           // PICKER2_R	0도 위치
+        public double Picker2_Wait_R;           // PICKER2_R Rail 방향 0도 위치
         public double Picker2_PickupS1_X;       // PICKER2_X   Stage 1 위치
         public double Picker2_PickupS1_Z;       // PICKER2_Z Stage 1 Table 접촉 위치
-        public double Picker2_PickupS1_R;       // PICKER2_R	90도 위치
-        public double Picker2_PickupS2_X;       // PICKER2_X   Stage 2 위치
+        public double Picker2_PickupS1_R;       // PICKER2_R Table 방향으로	90도 위치
+        public double Picker2_PickupS2_X;       // PICKER2_X Stage 2 위치
         public double Picker2_PickupS2_Z;       // PICKER2_Z Stage 2 Table 접촉 위치
-        public double Picker2_PickupS2_R;       // PICKER2_R	90도 위치
+        public double Picker2_PickupS2_R;       // PICKER2_R Table 방향으로90도 위치
         public double Picker2_Clean_R;          // PICKER2_R Sponge, Bottom Clean 회전 위치
-        public double Picker2_SpongeStrip_X;    // PICKER2_X   자재 Sponge 청소 시작 위치
+        public double Picker2_SpongeStrip_X;    // PICKER2_X  자재 Sponge 청소 시작 위치
         public double Picker2_SpongeStrip_Z;    // PICKER2_Z 자재 Sponge 청소 위치
         public double Picker2_SpongeStripEnd_X; // PICKER2_X 자재 Sponge 청소 종료 위치
         public double Picker2_SpongePicker_X;   // PICKER2_X   Picker Sponge 청소 시작 위치
@@ -122,10 +122,10 @@ namespace SW25
 
         // Dryer
         public double Dry_Wait_X;               // DRYER_X  Pusher 대기위치
-        public double Dry_Wait_Z;               // DRYER_Z;           // 이동안전 대기위치
-        public double Dry_Wait_R;               // DRYER_R;           // 회전 대기위치 Rail
-        public double Dry_Wait_SR;              // DRYER_SR;           //    Swing 대기위치
-        public double Dry_DryRun_Z;             // DRYER_Z;           // 건조 Down 위치
+        public double Dry_Wait_Z;               // DRYER_Z; 이동안전 대기위치
+        public double Dry_Wait_R;               // DRYER_R; 회전 대기위치 Rail
+        public double Dry_Wait_SR;              // DRYER_SR; Swing 대기위치
+        public double Dry_DryRun_Z;             // DRYER_Z; 건조 Down 위치
         public double Dry_Start_SR;             // DRYER_SR Swing 시작
         public double Dry_End_SR;               // DRYER_SR Swing 종료'
         public double Dry_PushFast_X;           // DRYER_X 고속 배출 이동 위치

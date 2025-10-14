@@ -1,9 +1,9 @@
 [
   {
-    "Tbl_CleanS": 0.0,
-    "Tbl_CleanE": 0.0,
-    "Tbl_GrdS": 0.0,
-    "Tbl_GrdE": 0.0,
+    "Tbl_CleanS": 50.0,
+    "Tbl_CleanE": 250.0,
+    "Tbl_GrdS": 275.0,
+    "Tbl_GrdE": 600.0,
     "Tbl_DrsWhlS": 0.0,
     "Tbl_DrsWhlE": 0.0,
     "Tbl_DrsPadS": 0.0,

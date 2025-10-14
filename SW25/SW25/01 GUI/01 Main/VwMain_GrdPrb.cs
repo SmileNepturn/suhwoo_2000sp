@@ -29,6 +29,7 @@ namespace SW25.GUI
 
         public void Open()
         {
+            _selectKey = null;
             _width = _data.Recipe.Width;
             _height = _data.Recipe.Height;
             _timer.Restart();

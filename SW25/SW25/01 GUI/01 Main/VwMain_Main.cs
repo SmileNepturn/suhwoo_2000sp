@@ -12,32 +12,38 @@ using SwComponent;
 
 namespace SW25.GUI
 {
-    public partial class VwMain_Grd : UserControl, IViewControl
+    public partial class VwMain_Main : UserControl, IViewControl
     {
         private enum EView
         {
             NONE,
             MAIN,
-            PROBE,
-            LASER,
+            STAGE1,
+            STAGE2,
+            // PROBE,
+            // LASER,
         }
 
         private readonly ViewManager<EView> _view;
 
-        public VwMain_Grd()
+        public VwMain_Main()
         {
             InitializeComponent();
 
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
-            _view.Register(EView.MAIN, new VwMain_GrdMain());
-            _view.Register(EView.PROBE, new VwMain_GrdPrb());
-            _view.Register(EView.LASER, new VwMain_GrdLsr());
+            _view.Register(EView.MAIN, new VwMain_Auto());
+            _view.Register(EView.STAGE1, new VwMain_GrdMain(Globals.STAGE_1));
+            _view.Register(EView.STAGE2, new VwMain_GrdMain(Globals.STAGE_2));
+
+            //_view.Register(EView.MAIN, new VwMain_GrdMain());
+            //_view.Register(EView.PROBE, new VwMain_GrdPrb());
+            //_view.Register(EView.LASER, new VwMain_GrdLsr());
 
             rdb_Main.Tag = EView.MAIN;
-            rdb_Prb.Tag = EView.PROBE;
-            rdb_Lsr.Tag = EView.LASER;
+            rdb_Stage1.Tag = EView.STAGE1;
+            rdb_Stage2.Tag = EView.STAGE2;
         }
 
         public void Open()

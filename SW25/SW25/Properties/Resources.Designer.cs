@@ -63,16 +63,6 @@ namespace SW25.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
         /// </summary>
-        internal static System.Drawing.Bitmap _123 {
-            get {
-                object obj = ResourceManager.GetObject("123", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
-        /// </summary>
         internal static System.Drawing.Bitmap BasePosition1 {
             get {
                 object obj = ResourceManager.GetObject("BasePosition1", resourceCulture);
@@ -286,6 +276,16 @@ namespace SW25.Properties {
         internal static System.Drawing.Bitmap Pad1 {
             get {
                 object obj = ResourceManager.GetObject("Pad1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
+        internal static System.Drawing.Bitmap picker {
+            get {
+                object obj = ResourceManager.GetObject("picker", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

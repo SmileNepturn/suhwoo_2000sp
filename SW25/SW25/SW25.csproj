@@ -123,6 +123,24 @@
     <Compile Include="00 Running\EtcManager.cs" />
     <Compile Include="00 Running\SwitchManager.cs" />
     <Compile Include="00 Running\LampManager.cs" />
+    <Compile Include="01 GUI\01 Main\VwMain_Auto.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\01 Main\VwMain_Auto.Designer.cs">
+      <DependentUpon>VwMain_Auto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\Table\VwManual_TableSet.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\Table\VwManual_TableSet.Designer.cs">
+      <DependentUpon>VwManual_TableSet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\Drs\VwManual_DressingSet.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\02 Manual\Drs\VwManual_DressingSet.Designer.cs">
+      <DependentUpon>VwManual_DressingSet.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\02 Manual\VwManual_Picker.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -159,16 +177,16 @@
     <Compile Include="01 GUI\02 Manual\VwManual_General.Designer.cs">
       <DependentUpon>VwManual_General.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\02 Manual\VwManual_Dressing.cs">
+    <Compile Include="01 GUI\02 Manual\Drs\VwManual_Dressing.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\02 Manual\VwManual_Dressing.Designer.cs">
+    <Compile Include="01 GUI\02 Manual\Drs\VwManual_Dressing.Designer.cs">
       <DependentUpon>VwManual_Dressing.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\02 Manual\VwManual_Table.cs">
+    <Compile Include="01 GUI\02 Manual\Table\VwManual_Table.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\02 Manual\VwManual_Table.Designer.cs">
+    <Compile Include="01 GUI\02 Manual\Table\VwManual_Table.Designer.cs">
       <DependentUpon>VwManual_Table.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\03 Device\Position\VwDevice_Pos.cs">
@@ -826,11 +844,11 @@
     <Compile Include="01 GUI\01 Main\VwMain_Manual.Designer.cs">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\01 Main\VwMain_Grd.cs">
+    <Compile Include="01 GUI\01 Main\VwMain_Main.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\01 Main\VwMain_Grd.Designer.cs">
-      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    <Compile Include="01 GUI\01 Main\VwMain_Main.Designer.cs">
+      <DependentUpon>VwMain_Main.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\01 Main\VwMain.cs">
       <SubType>UserControl</SubType>
@@ -869,6 +887,15 @@
     <Compile Include="03 Tools\Motion.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Auto.resx">
+      <DependentUpon>VwMain_Auto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\Table\VwManual_TableSet.resx">
+      <DependentUpon>VwManual_TableSet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\02 Manual\Drs\VwManual_DressingSet.resx">
+      <DependentUpon>VwManual_DressingSet.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Picker.resx">
       <DependentUpon>VwManual_Picker.cs</DependentUpon>
     </EmbeddedResource>
@@ -887,10 +914,10 @@
     <EmbeddedResource Include="01 GUI\02 Manual\VwManual_General.resx">
       <DependentUpon>VwManual_General.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Dressing.resx">
+    <EmbeddedResource Include="01 GUI\02 Manual\Drs\VwManual_Dressing.resx">
       <DependentUpon>VwManual_Dressing.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\02 Manual\VwManual_Table.resx">
+    <EmbeddedResource Include="01 GUI\02 Manual\Table\VwManual_Table.resx">
       <DependentUpon>VwManual_Table.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\03 Device\Position\VwDevice_Pos.resx">
@@ -1124,8 +1151,8 @@
     <EmbeddedResource Include="01 GUI\01 Main\VwMain_Manual.resx">
       <DependentUpon>VwMain_Manual.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Grd.resx">
-      <DependentUpon>VwMain_Grd.cs</DependentUpon>
+    <EmbeddedResource Include="01 GUI\01 Main\VwMain_Main.resx">
+      <DependentUpon>VwMain_Main.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\01 Main\VwMain.resx">
       <DependentUpon>VwMain.cs</DependentUpon>
@@ -1345,7 +1372,8 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
-    <None Include="Resources\123.png" />
+    <None Include="Resources\picker.png" />
+    <None Include="Resources\picker1.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />
     <None Include="Resources\black_logo1.png" />

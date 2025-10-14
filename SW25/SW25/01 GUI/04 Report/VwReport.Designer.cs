@@ -124,6 +124,7 @@ namespace SW25.GUI
             this.rdb_SPC.Text = "SPC";
             this.rdb_SPC.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_SPC.UseVisualStyleBackColor = false;
+            this.rdb_SPC.Visible = false;
             this.rdb_SPC.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_ErrorList

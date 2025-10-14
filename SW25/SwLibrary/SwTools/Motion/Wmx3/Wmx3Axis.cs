@@ -24,6 +24,17 @@ namespace SwTools.Motion.WMX3
         private Wmx3Factory _factory;
         private AxisSetting _setting;
 
+
+        /// <summary>
+        /// 축에서 최종적으로 발생한 오류 내용
+        /// </summary>
+        public string LastError { set; get; }
+
+        // 사용여부 ?
+        public double TargetPos { set; get; }          // 이동하고자 하는 Target 위치
+
+
+
         public Wmx3Axis(int swID, Wmx3Factory mot, AxisSetting setting)
         {
             _swID = swID;
@@ -31,6 +42,7 @@ namespace SwTools.Motion.WMX3
             _factory = mot;
             _setting = setting;
         }
+
 
 
         public void Stop()
@@ -219,6 +231,7 @@ namespace SwTools.Motion.WMX3
             block.Profile.AccTimeMilliseconds = acc;
             //block.Profile.Dec = dec;
             block.Profile.DecTimeMilliseconds = dec;
+            TargetPos = pos;                                // 이동 목표 위치 저장
 
             int ret = _factory.Core.Motion.StartPos(block);
             if (ret != WMX3ApiCLR.ErrorCode.None)

@@ -40,7 +40,7 @@ namespace SW25.Sequence
             //if (stat == EIoUnitStatus.ERROR)
             //{
             //    // 에러발생
-            //    //_Error(EErr.GRIND_PROBE_BLOWER_TIMEOUT, text + "timeout");
+            //    //_Error(EErr.STAGE1_PROBE_BLOWER_TIMEOUT, text + "timeout");
             //    return false;
             //}
             //else if (stat == EIoUnitStatus.DONE)
@@ -59,7 +59,7 @@ namespace SW25.Sequence
             //if (stat == EIoUnitStatus.ERROR)
             //{
             //    // 에러발생
-            //    //_Error(EErr.GRIND_PROBE_BLOWER_TIMEOUT, text + "timeout");
+            //    //_Error(EErr.STAGE1_PROBE_BLOWER_TIMEOUT, text + "timeout");
             //    return false;
             //}
             //else if (stat == EIoUnitStatus.DONE)
@@ -78,7 +78,7 @@ namespace SW25.Sequence
             //if (stat == EIoUnitStatus.ERROR)
             //{
             //    // 에러발생
-            //    //_Error(EErr.GRIND_PROBE_BLOWER_TIMEOUT, text + "timeout");
+            //    //_Error(EErr.STAGE1_PROBE_BLOWER_TIMEOUT, text + "timeout");
             //    return false;
             //}
             //else if (stat == EIoUnitStatus.DONE)
@@ -97,7 +97,7 @@ namespace SW25.Sequence
             //if (stat == EIoUnitStatus.ERROR)
             //{
             //    // 에러발생
-            //    //_Error(EErr.GRIND_PROBE_BLOWER_TIMEOUT, text + "timeout");
+            //    //_Error(EErr.STAGE1_PROBE_BLOWER_TIMEOUT, text + "timeout");
             //    return false;
             //}
             //else if (stat == EIoUnitStatus.DONE)

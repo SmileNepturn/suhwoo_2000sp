@@ -16,6 +16,9 @@ namespace SW25.GUI
     {
         private ExNumberPadHelper _padHelper; // pad 가져오기 위해
 
+        private int _nStage = 0;
+        private ESequence _nStageSeq;                // Seqence module
+
         private Label[] _lblMotName = new Label[6];
         private Label[] _lblMotStat = new Label[6];
         private Label[] _lblMotPos = new Label[6];
@@ -38,14 +41,12 @@ namespace SW25.GUI
         private DataGrind _data;
         private Table _table;
 
-        private int _nStage = Globals.STAGE_1;          // 기본 Stage index
-
-        public VwManual_Dressing()
+        public VwManual_Dressing(ESequence seg)
         {
             InitializeComponent();
-            _seg = ESequence.STAGE1;
-
-            _nStage = (_seg == ESequence.STAGE1) ? Globals.STAGE_1 : Globals.STAGE_2;
+            _seg = seg;
+            _nStage = (_seg == ESequence.STAGE1) ? 0 : 1;
+            _nStageSeq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
 
             _data = Data.Grind[_nStage];
             _table = Data.Table[_nStage];
@@ -78,7 +79,6 @@ namespace SW25.GUI
             pbx_Step3.Tag = 3;
             pbx_Step4.Tag = 4;
 
-            _DrawIO();
             _DrawIO_ToolSetter();
             if (Globals.PAD_OPTION == 1)
             {
@@ -111,7 +111,7 @@ namespace SW25.GUI
             int num = 0;
             IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 pAxis = Motion.Manager.GetAxis((int)axis);
                
@@ -210,7 +210,26 @@ namespace SW25.GUI
 
         public void Set()
         {
+            int num = 0;
+            IAxis pAxis;
+
             lbl_lmtime.Text = _table.DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
+
+            var seq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
+
+            foreach (EAx axis in SeqManager.Axes[seq])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+                _lblMotName[num].Text = pAxis.GetName();
+                num++;
+            }
+            if (num == 5) 
+            {
+                _lblMotName[5].Visible = false;
+                _lblMotPos[5].Visible = false;
+                _lblMotStat[5].Visible = false;
+                _lblMotVel[5].Visible = false;
+            }
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {
@@ -231,25 +250,6 @@ namespace SW25.GUI
             txt_DrsWidth.Text = _table.Wheel.DrsOuter.ToString();
         }
 
-        private void _DrawIO()
-        {
-            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
-            foreach (var input in inList)
-            {
-                Label lbl = new Label
-                {
-                    Name = $"lbl_In{input.SwID}",
-                    Tag = (EIo)input.SwID,
-                    Width = pnl_In.Width - 10,
-                    Height = 50,
-                    Margin = new Padding(5, 5, 0, 0),
-                    BackColor = Color.LightGray,
-                    Text = input.UiName,
-                };
-                _inLbl.Add(lbl);
-                pnl_In.Controls.Add(lbl);
-            }
-        }
         private void _DrawIO_ToolSetter() // 툴세터 감지 io만 출력
         {
             var input = Io.Manager.InList
@@ -339,22 +339,23 @@ namespace SW25.GUI
             int ret = await MessageManager.ShowDialogDrsAsync();
             if (ret == 0) { return; }
             else { _data.IsInitDrs = ret == 1; }
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_DRESSING_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_DRESSING_TBL);
         }
 
         private void btn_MeaWhl_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_WHEEL_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_WHEEL_TBL);
         }
 
         private void btn_MeaDrs_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_DRESSER_TBL);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_DRESSER_TBL);
         }
 
         private void btn_Stop_Click(object sender, EventArgs e)
         {
             Data.IsButton[1] = true;
         }
+
     }
 }

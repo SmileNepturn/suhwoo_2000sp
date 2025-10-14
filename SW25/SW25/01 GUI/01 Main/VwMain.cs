@@ -34,7 +34,8 @@ namespace SW25.GUI
             InitializeComponent();
 
             _viewManager = new ViewManager<EViewMain>(pnl_View);
-            _viewManager.Register(EViewMain.MAIN, new VwMain_Grd());
+            _viewManager.Register(EViewMain.MAIN, new VwMain_Main());
+            // _viewManager.Register(EViewMain.MAIN, new VwMain_Grd());
             // _viewManager.Register(EViewMain.GRIND, new VwMain_Manual());
             _viewManager.Register(EViewMain.MANUAL, new VwManual());
             _viewManager.Register(EViewMain.DEVICE, new VwDevice());

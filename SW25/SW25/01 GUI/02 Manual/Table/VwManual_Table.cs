@@ -14,6 +14,8 @@ namespace SW25.GUI
     public partial class VwManual_Table : UserControl, IViewControl
     {
         private ExNumberPadHelper _padHelper;
+        private int _nStage = 0;
+        private ESequence _nStageSeq;                // Seqence module
 
         private Label[] _lblMotName = new Label[6];
         private Label[] _lblMotStat = new Label[6];
@@ -32,12 +34,12 @@ namespace SW25.GUI
 
         private double MaxC, MaxL = 0;
 
-        public VwManual_Table()
+        public VwManual_Table(ESequence seg)
         {
             InitializeComponent();
-            _seg = ESequence.STAGE1;
-
-
+            _seg = seg;
+            _nStage = (_seg == ESequence.STAGE1) ? 0 : 1;
+            _nStageSeq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
             for (int i = 0; i < _lblMotName.Length; i++)
             {
                 _lblMotName[i] = pnl_Motion.Controls[$"lbl_AxisName{i}"] as Label;
@@ -59,8 +61,6 @@ namespace SW25.GUI
             pbx_Step2.Tag = 2;
             pbx_Step3.Tag = 3;
             pbx_Step4.Tag = 4;
-
-            _DrawIO();
 
             if (Globals.PAD_OPTION == 1)
             {
@@ -95,6 +95,7 @@ namespace SW25.GUI
 
         public void OnTick()
         {
+            _TickMotion();
             btn_Mea.Enabled = Data.State == EState.IDLE; // 동작이 시작되면 클릭 안되게 조정
             btn_Grd.Enabled = Data.IsEnable;
 
@@ -102,7 +103,7 @@ namespace SW25.GUI
             int num = 0;
             IAxis pAxis;
 
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
+            foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 pAxis = Motion.Manager.GetAxis((int)axis);
 
@@ -113,6 +114,24 @@ namespace SW25.GUI
 
                 num++;
             }
+
+            num = 0;
+            var seq = (_nStage == Globals.STAGE_1) ? ESequence.STAGE1 : ESequence.STAGE2;
+
+            foreach (EAx axis in SeqManager.Axes[seq])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+                _lblMotName[num].Text = pAxis.GetName();
+                num++;
+            }
+            if(num==5)
+            {
+                _lblMotName[5].Visible = false;
+                _lblMotPos[5].Visible = false;
+                _lblMotStat[5].Visible = false;
+                _lblMotVel[5].Visible = false;
+            }
+
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
             lbl_SplCur.Text = Spindle.Manager.GetSpl(0).GetCurrent().ToString();
@@ -189,17 +208,7 @@ namespace SW25.GUI
 
         public void Set()
         {
-            int num = 0;
-            IAxis pAxis;
-
-            foreach (EAx axis in SeqManager.Axes[ESequence.STAGE1])
-            {
-                pAxis = Motion.Manager.GetAxis((int)axis);
-                _lblMotName[num].Text = pAxis.GetName();
-                num++;
-            }
-
-
+            
             lbl_lmtime.Text = Data.Table[0].DateLastDrs.ToString("yyyy-MM-dd HH:mm:ss");
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
@@ -219,25 +228,6 @@ namespace SW25.GUI
             txt_Offset.Text = Data.Table[0].Offset.ToString();
         }
 
-        private void _DrawIO()
-        {
-            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
-            foreach (var input in inList)
-            {
-                Label lbl = new Label
-                {
-                    Name = $"lbl_In{input.SwID}",
-                    Tag = (EIo)input.SwID,
-                    Width = pnl_In.Width - 10,
-                    Height = 50,
-                    Margin = new Padding(5, 5, 0, 0),
-                    BackColor = Color.LightGray,
-                    Text = input.UiName,
-                };
-                _inLbl.Add(lbl);
-                pnl_In.Controls.Add(lbl);
-            }
-        }
         private void _pbx_Step_Off(string tag)
         {
             if (!int.TryParse(tag, out int idx)) return; //예외 처리
@@ -306,13 +296,37 @@ namespace SW25.GUI
 
         private void btn_Grd_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_TABLE_GRINDING);
+            SeqManager.Manual(_seg, EManual.GRD_TABLE_GRINDING);
         }
 
         private void btn_Mea_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_TABLE);
+            SeqManager.Manual(_seg, EManual.GRD_MEASURE_TABLE);
         }
 
+
+        private void _TickMotion()
+        {
+            int nIdx = 0;
+            SwTools.Motion.IAxis pAxis;
+
+            // 각 축의 정보를 표시한다.
+            foreach (EAx axis in SeqManager.Axes[_nStageSeq])
+            {
+                pAxis = Motion.Manager.GetAxis((int)axis);
+
+                _lblMotStat[nIdx].Text = pAxis.GetBusy() ? "Running" : "Idle";
+                _lblMotStat[nIdx].BackColor = Globals.COLOR_GL[pAxis.GetBusy()];
+                _lblMotPos[nIdx].Text = pAxis.GetEnc().ToString();
+                _lblMotVel[nIdx].Text = pAxis.GetVel().ToString();
+
+                nIdx++;
+            }
+
+            // Spindle 정보 max 정보 추가 예정
+            lbl_SplVel.Text = Spindle.Manager.GetSpl(_nStage).GetVel().ToString();
+            lbl_SplCur.Text = Spindle.Manager.GetSpl(_nStage).GetCurrent().ToString();
+            lbl_SplLoad.Text = Spindle.Manager.GetSpl(_nStage).GetLoad().ToString();
+        }
     }
 }

@@ -139,8 +139,8 @@
   <data name="TIMER2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\TIMER2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Pad1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Pad1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="table_measure" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\table_measure.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Recipe_Grind1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Recipe_Grind1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -150,6 +150,9 @@
   </data>
   <data name="Main" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Main.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Pad1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Pad1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Warm Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Warm Icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -177,9 +180,6 @@
   </data>
   <data name="BasePosition5" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BasePosition5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="table_measure" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\table_measure.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="mesurepad" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\mesurepad.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -223,7 +223,7 @@
   <data name="BasePosition11" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BasePosition11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="123" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\123.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="picker" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\picker.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

@@ -33,11 +33,11 @@ namespace SW25.GUI
         {
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.lbl_Name = new System.Windows.Forms.Label();
             this.exButton1 = new SwComponent.ExButton();
             this.exRadioButton2 = new SwComponent.ExRadioButton();
             this.exPanel1 = new SwComponent.ExPanel();
             this.exLabel1 = new SwComponent.ExLabel();
+            this.lbl_Name = new System.Windows.Forms.Label();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.SuspendLayout();
@@ -65,18 +65,6 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1700, 920);
             this.pnl_View.TabIndex = 189;
             // 
-            // lbl_Name
-            // 
-            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
-            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Name.Location = new System.Drawing.Point(17, 9);
-            this.lbl_Name.Name = "lbl_Name";
-            this.lbl_Name.Size = new System.Drawing.Size(200, 60);
-            this.lbl_Name.TabIndex = 452;
-            this.lbl_Name.Text = "General";
-            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // exButton1
             // 
             this.exButton1.BackColor = System.Drawing.Color.LightGray;
@@ -96,6 +84,7 @@ namespace SW25.GUI
             this.exButton1.TabIndex = 457;
             this.exButton1.Text = "exButton1";
             this.exButton1.UseVisualStyleBackColor = false;
+            this.exButton1.Visible = false;
             // 
             // exRadioButton2
             // 
@@ -126,6 +115,7 @@ namespace SW25.GUI
             this.exRadioButton2.Text = "MASTER";
             this.exRadioButton2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.exRadioButton2.UseVisualStyleBackColor = false;
+            this.exRadioButton2.Visible = false;
             // 
             // exPanel1
             // 
@@ -143,6 +133,7 @@ namespace SW25.GUI
             this.exPanel1.Name = "exPanel1";
             this.exPanel1.Size = new System.Drawing.Size(175, 196);
             this.exPanel1.TabIndex = 454;
+            this.exPanel1.Visible = false;
             // 
             // exLabel1
             // 
@@ -161,6 +152,19 @@ namespace SW25.GUI
             this.exLabel1.Size = new System.Drawing.Size(100, 103);
             this.exLabel1.TabIndex = 453;
             this.exLabel1.Text = "exLabel1";
+            this.exLabel1.Visible = false;
+            // 
+            // lbl_Name
+            // 
+            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Name.Location = new System.Drawing.Point(17, 9);
+            this.lbl_Name.Name = "lbl_Name";
+            this.lbl_Name.Size = new System.Drawing.Size(200, 60);
+            this.lbl_Name.TabIndex = 452;
+            this.lbl_Name.Text = "General";
+            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwManual_General
             // 

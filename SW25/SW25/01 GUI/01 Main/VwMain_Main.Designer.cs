@@ -1,7 +1,7 @@
 ﻿
 namespace SW25.GUI
 {
-    partial class VwMain_Grd
+    partial class VwMain_Main
     {
         /// <summary> 
         /// 필수 디자이너 변수입니다.
@@ -31,11 +31,11 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwMain_Grd));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwMain_Main));
             this.pnl_View = new System.Windows.Forms.Panel();
             this.rdb_Main = new System.Windows.Forms.RadioButton();
-            this.rdb_Prb = new System.Windows.Forms.RadioButton();
-            this.rdb_Lsr = new System.Windows.Forms.RadioButton();
+            this.rdb_Stage1 = new System.Windows.Forms.RadioButton();
+            this.rdb_Stage2 = new System.Windows.Forms.RadioButton();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btn_GEM = new System.Windows.Forms.Button();
             this.exButton1 = new SwComponent.ExButton();
@@ -50,9 +50,9 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.pnl_View.Location = new System.Drawing.Point(160, 80);
+            this.pnl_View.Location = new System.Drawing.Point(160, 70);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1560, 830);
+            this.pnl_View.Size = new System.Drawing.Size(1560, 837);
             this.pnl_View.TabIndex = 331;
             // 
             // rdb_Main
@@ -68,7 +68,7 @@ namespace SW25.GUI
             this.rdb_Main.Location = new System.Drawing.Point(200, 10);
             this.rdb_Main.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.rdb_Main.Name = "rdb_Main";
-            this.rdb_Main.Size = new System.Drawing.Size(150, 70);
+            this.rdb_Main.Size = new System.Drawing.Size(150, 60);
             this.rdb_Main.TabIndex = 1;
             this.rdb_Main.TabStop = true;
             this.rdb_Main.Text = "MAIN";
@@ -76,43 +76,43 @@ namespace SW25.GUI
             this.rdb_Main.UseVisualStyleBackColor = false;
             this.rdb_Main.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
-            // rdb_Prb
+            // rdb_Stage1
             // 
-            this.rdb_Prb.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Prb.BackColor = System.Drawing.Color.Silver;
-            this.rdb_Prb.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.rdb_Prb.FlatAppearance.BorderSize = 0;
-            this.rdb_Prb.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
-            this.rdb_Prb.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Prb.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Prb.Location = new System.Drawing.Point(370, 10);
-            this.rdb_Prb.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.rdb_Prb.Name = "rdb_Prb";
-            this.rdb_Prb.Size = new System.Drawing.Size(150, 70);
-            this.rdb_Prb.TabIndex = 332;
-            this.rdb_Prb.Text = "PROBE";
-            this.rdb_Prb.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Prb.UseVisualStyleBackColor = false;
-            this.rdb_Prb.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_Stage1.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage1.BackColor = System.Drawing.Color.Silver;
+            this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.rdb_Stage1.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
+            this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage1.Location = new System.Drawing.Point(370, 10);
+            this.rdb_Stage1.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.rdb_Stage1.Name = "rdb_Stage1";
+            this.rdb_Stage1.Size = new System.Drawing.Size(150, 60);
+            this.rdb_Stage1.TabIndex = 332;
+            this.rdb_Stage1.Text = "STAGE 1";
+            this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage1.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
-            // rdb_Lsr
+            // rdb_Stage2
             // 
-            this.rdb_Lsr.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Lsr.BackColor = System.Drawing.Color.Silver;
-            this.rdb_Lsr.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.rdb_Lsr.FlatAppearance.BorderSize = 0;
-            this.rdb_Lsr.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
-            this.rdb_Lsr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Lsr.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Lsr.Location = new System.Drawing.Point(540, 10);
-            this.rdb_Lsr.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.rdb_Lsr.Name = "rdb_Lsr";
-            this.rdb_Lsr.Size = new System.Drawing.Size(150, 70);
-            this.rdb_Lsr.TabIndex = 333;
-            this.rdb_Lsr.Text = "LASER";
-            this.rdb_Lsr.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Lsr.UseVisualStyleBackColor = false;
-            this.rdb_Lsr.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            this.rdb_Stage2.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage2.BackColor = System.Drawing.Color.Silver;
+            this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.rdb_Stage2.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
+            this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage2.Location = new System.Drawing.Point(540, 10);
+            this.rdb_Stage2.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.rdb_Stage2.Name = "rdb_Stage2";
+            this.rdb_Stage2.Size = new System.Drawing.Size(150, 60);
+            this.rdb_Stage2.TabIndex = 333;
+            this.rdb_Stage2.Text = "STAGE 2";
+            this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage2.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // panel1
             // 
@@ -137,6 +137,7 @@ namespace SW25.GUI
             this.btn_GEM.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_GEM.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_GEM.ForeColor = System.Drawing.Color.Black;
+            this.btn_GEM.Image = ((System.Drawing.Image)(resources.GetObject("btn_GEM.Image")));
             this.btn_GEM.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_GEM.Location = new System.Drawing.Point(10, 494);
             this.btn_GEM.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -168,6 +169,7 @@ namespace SW25.GUI
             this.exButton1.TabIndex = 362;
             this.exButton1.Text = "exButton1";
             this.exButton1.UseVisualStyleBackColor = false;
+            this.exButton1.Visible = false;
             // 
             // btn_Grren
             // 
@@ -267,17 +269,17 @@ namespace SW25.GUI
             this.btn_Reset.UseVisualStyleBackColor = false;
             this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
             // 
-            // VwMain_Grd
+            // VwMain_Main
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.rdb_Lsr);
-            this.Controls.Add(this.rdb_Prb);
+            this.Controls.Add(this.rdb_Stage2);
+            this.Controls.Add(this.rdb_Stage1);
             this.Controls.Add(this.rdb_Main);
             this.Controls.Add(this.pnl_View);
             this.Font = new System.Drawing.Font("Arial", 10F);
-            this.Name = "VwMain_Grd";
+            this.Name = "VwMain_Main";
             this.Size = new System.Drawing.Size(1730, 920);
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -289,8 +291,8 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Reset;
         private System.Windows.Forms.Panel pnl_View;
         private System.Windows.Forms.RadioButton rdb_Main;
-        private System.Windows.Forms.RadioButton rdb_Prb;
-        private System.Windows.Forms.RadioButton rdb_Lsr;
+        private System.Windows.Forms.RadioButton rdb_Stage1;
+        private System.Windows.Forms.RadioButton rdb_Stage2;
         private System.Windows.Forms.Button btn_Safty;
         private System.Windows.Forms.Button btn_Warm;
         private System.Windows.Forms.Panel panel1;

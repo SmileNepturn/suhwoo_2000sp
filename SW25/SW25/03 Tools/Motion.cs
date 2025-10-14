@@ -71,6 +71,14 @@ namespace SW25
 
     }
 
+    // Motion 동작을 지령하는 함수에서의 동작 구분
+    public enum EMotCmd
+    {
+        Check = 0,              // 완료 여부 조사
+        Move = 1,               // 이동 지령
+        Cancel = 2,             // 이동을 정지 시킨다.
+    }
+
     public static class Motion
     {
         private static IAxisManager _manager;

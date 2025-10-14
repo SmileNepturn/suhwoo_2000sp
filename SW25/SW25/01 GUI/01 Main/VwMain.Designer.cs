@@ -32,18 +32,41 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwMain));
+            this.pnl_View = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.rdb_Main = new System.Windows.Forms.RadioButton();
+            this.rdb_System = new System.Windows.Forms.RadioButton();
             this.rdb_Report = new System.Windows.Forms.RadioButton();
-            this.rdb_Manual = new System.Windows.Forms.RadioButton();
             this.rdb_Device = new System.Windows.Forms.RadioButton();
+            this.rdb_Manual = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
             this.rdb_System = new System.Windows.Forms.RadioButton();
             this.rdb_Vision = new System.Windows.Forms.RadioButton();
             this.rdb_Exit = new SwComponent.ExRadioButton();
-            this.pnl_View = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // pnl_View
+            // 
+            this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Location = new System.Drawing.Point(160, 10);
+            this.pnl_View.Name = "pnl_View";
+            this.pnl_View.Size = new System.Drawing.Size(1730, 920);
+            this.pnl_View.TabIndex = 193;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.rdb_Main);
+            this.panel1.Controls.Add(this.rdb_System);
+            this.panel1.Controls.Add(this.rdb_Exit);
+            this.panel1.Controls.Add(this.rdb_Report);
+            this.panel1.Controls.Add(this.rdb_Device);
+            this.panel1.Controls.Add(this.rdb_Manual);
+            this.panel1.Controls.Add(this.rdb_Option);
+            this.panel1.Location = new System.Drawing.Point(3, 10);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(159, 920);
+            this.panel1.TabIndex = 194;
             // 
             // rdb_Main
             // 
@@ -71,6 +94,30 @@ namespace SW25.GUI
             this.rdb_Main.UseVisualStyleBackColor = false;
             this.rdb_Main.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // rdb_System
+            // 
+            this.rdb_System.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_System.BackColor = System.Drawing.Color.Gray;
+            this.rdb_System.FlatAppearance.BorderSize = 0;
+            this.rdb_System.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_System.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_System.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_System.ForeColor = System.Drawing.Color.Black;
+            this.rdb_System.Image = ((System.Drawing.Image)(resources.GetObject("rdb_System.Image")));
+            this.rdb_System.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rdb_System.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_System.Location = new System.Drawing.Point(3, 500);
+            this.rdb_System.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_System.Name = "rdb_System";
+            this.rdb_System.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_System.Size = new System.Drawing.Size(150, 90);
+            this.rdb_System.TabIndex = 186;
+            this.rdb_System.Tag = "2";
+            this.rdb_System.Text = "SYSTEM";
+            this.rdb_System.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rdb_System.UseVisualStyleBackColor = false;
+            this.rdb_System.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
             // rdb_Report
             // 
             this.rdb_Report.Appearance = System.Windows.Forms.Appearance.Button;
@@ -94,30 +141,6 @@ namespace SW25.GUI
             this.rdb_Report.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.rdb_Report.UseVisualStyleBackColor = false;
             this.rdb_Report.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
-            // 
-            // rdb_Manual
-            // 
-            this.rdb_Manual.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Manual.BackColor = System.Drawing.Color.Gray;
-            this.rdb_Manual.FlatAppearance.BorderSize = 0;
-            this.rdb_Manual.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.rdb_Manual.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Manual.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Manual.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Manual.Image = ((System.Drawing.Image)(resources.GetObject("rdb_Manual.Image")));
-            this.rdb_Manual.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.rdb_Manual.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Manual.Location = new System.Drawing.Point(3, 200);
-            this.rdb_Manual.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.rdb_Manual.Name = "rdb_Manual";
-            this.rdb_Manual.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Manual.Size = new System.Drawing.Size(150, 90);
-            this.rdb_Manual.TabIndex = 182;
-            this.rdb_Manual.Tag = "2";
-            this.rdb_Manual.Text = "MANUAL";
-            this.rdb_Manual.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.rdb_Manual.UseVisualStyleBackColor = false;
-            this.rdb_Manual.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_Device
             // 
@@ -143,6 +166,30 @@ namespace SW25.GUI
             this.rdb_Device.UseVisualStyleBackColor = false;
             this.rdb_Device.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // rdb_Manual
+            // 
+            this.rdb_Manual.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Manual.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Manual.FlatAppearance.BorderSize = 0;
+            this.rdb_Manual.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Manual.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Manual.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Manual.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Manual.Image = ((System.Drawing.Image)(resources.GetObject("rdb_Manual.Image")));
+            this.rdb_Manual.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rdb_Manual.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Manual.Location = new System.Drawing.Point(3, 200);
+            this.rdb_Manual.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_Manual.Name = "rdb_Manual";
+            this.rdb_Manual.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Manual.Size = new System.Drawing.Size(150, 90);
+            this.rdb_Manual.TabIndex = 182;
+            this.rdb_Manual.Tag = "2";
+            this.rdb_Manual.Text = "MANUAL";
+            this.rdb_Manual.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rdb_Manual.UseVisualStyleBackColor = false;
+            this.rdb_Manual.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
             // rdb_Option
             // 
             this.rdb_Option.Appearance = System.Windows.Forms.Appearance.Button;
@@ -166,30 +213,6 @@ namespace SW25.GUI
             this.rdb_Option.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.rdb_Option.UseVisualStyleBackColor = false;
             this.rdb_Option.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
-            // 
-            // rdb_System
-            // 
-            this.rdb_System.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_System.BackColor = System.Drawing.Color.Gray;
-            this.rdb_System.FlatAppearance.BorderSize = 0;
-            this.rdb_System.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.rdb_System.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_System.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_System.ForeColor = System.Drawing.Color.Black;
-            this.rdb_System.Image = ((System.Drawing.Image)(resources.GetObject("rdb_System.Image")));
-            this.rdb_System.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.rdb_System.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_System.Location = new System.Drawing.Point(3, 500);
-            this.rdb_System.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.rdb_System.Name = "rdb_System";
-            this.rdb_System.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_System.Size = new System.Drawing.Size(150, 90);
-            this.rdb_System.TabIndex = 186;
-            this.rdb_System.Tag = "2";
-            this.rdb_System.Text = "SYSTEM";
-            this.rdb_System.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.rdb_System.UseVisualStyleBackColor = false;
-            this.rdb_System.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_Exit
             // 
@@ -219,28 +242,6 @@ namespace SW25.GUI
             this.rdb_Exit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Exit.UseVisualStyleBackColor = false;
             this.rdb_Exit.Click += new System.EventHandler(this.rdb_Exit_Click);
-            // 
-            // pnl_View
-            // 
-            this.pnl_View.BackColor = System.Drawing.Color.White;
-            this.pnl_View.Location = new System.Drawing.Point(160, 10);
-            this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1730, 920);
-            this.pnl_View.TabIndex = 193;
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.rdb_Main);
-            this.panel1.Controls.Add(this.rdb_System);
-            this.panel1.Controls.Add(this.rdb_Exit);
-            this.panel1.Controls.Add(this.rdb_Report);
-            this.panel1.Controls.Add(this.rdb_Device);
-            this.panel1.Controls.Add(this.rdb_Manual);
-            this.panel1.Controls.Add(this.rdb_Option);
-            this.panel1.Location = new System.Drawing.Point(3, 10);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(159, 920);
-            this.panel1.TabIndex = 194;
             // 
             // VwMain
             // 

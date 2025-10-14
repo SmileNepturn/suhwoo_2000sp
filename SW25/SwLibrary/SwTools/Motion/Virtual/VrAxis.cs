@@ -20,6 +20,16 @@ namespace SwTools.Motion
 
         private AxisSetting _setting;
 
+        /// <summary>
+        /// 축에서 최종적으로 발생한 오류 내용
+        /// </summary>
+        public string LastError { set; get; }
+
+        // 사용여부 ?
+        public double TargetPos { set; get; }          // 이동하고자 하는 Target 위치
+
+
+
         private bool _servo;
         private bool _alarm;
         private bool _inPos;

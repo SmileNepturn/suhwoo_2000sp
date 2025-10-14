@@ -1319,6 +1319,8 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\picker.png" />
+    <None Include="Resources\picker1.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />
     <None Include="Resources\black_logo1.png" />

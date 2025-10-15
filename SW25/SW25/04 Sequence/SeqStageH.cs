@@ -218,7 +218,7 @@ namespace SW25.Sequence
         private EIo _ioX_MainAir1           = EIo.X_STAGE1_MAIN_AIR1          ; // 1280,     //X238    [A] Stage-1 Main Air 1 Press Check
         private EIo _ioX_MainAir2           = EIo.X_STAGE1_MAIN_AIR2          ; // 1281,     //X239    [A] Stage-1 Main Air 2 Press Check
 
-        private EIo _ioX_IPGAlarm           = EIo.X_STAGE1_IPG_AMP_ALARM      ; // 1288,     //X240    [A] Stage-1 IPG Gauge Amplifier Alarm
+        //private EIo _ioX_IPGAlarm           = EIo.X_STAGE1_IPG_AMP_ALARM      ; // 1288,     //X240    [A] Stage-1 IPG Gauge Amplifier Alarm
 
         private EIo _ioX_ToolSetter         = EIo.X_STAGE1_TOOL_SETTER        ; // 1296,     //X248    [A] Stage-1 Right Tool Setter Check
         private EIo _ioX_ToolSetterOver     = EIo.X_STAGE1_TOOL_SETTER_OVER   ; // 1297,     //X249    [A] Stage-1 Right Tool Setter OVER LOAD Check
@@ -226,7 +226,7 @@ namespace SW25.Sequence
         private EIo _ioX_ProbeLL            = EIo.X_STAGE1_PROBE_LL           ; // 1304,     //X250    [A] Stage-1 AMP 신호 - Probe AMP_LL
         private EIo _ioX_ProbeHH            = EIo.X_STAGE1_PROBE_HH           ; // 1305,     //X251    [A] Stage-1 AMP 신호 - Probe AMP_HH
         private EIo _ioX_BalancerHigh       = EIo.X_STAGE1_BALANCER_HIGH      ; // 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
-        private EIo _ioX_BalancerLow        = EIo.X_STAGE1_BALANCER_LOW       ; // 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
+       // private EIo _ioX_BalancerLow        = EIo.X_STAGE1_BALANCER_LOW       ; // 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
 
         private EIo _ioX_JigDetect          = EIo.X_STAGE1_JIG_DETECT;          // 1316,     //X25C	[A] Stage-1 Jig Detector Check
         private EIo _ioX_WheelDetect        = EIo.X_STAGE1_WHEEL_DETECT;        // 1318,     //X25E	[A] Stage-1 Spindle Wheel Detector Check
@@ -288,7 +288,7 @@ namespace SW25.Sequence
                 _seq = ESequence.STAGE2; // Stage 시퀀스 index
                 _part = "Stage 2";
 
-                _ioX_PowerControl       = EIo.X_MAIN_GPS2_CONTROL_POWER;        // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+                //_ioX_PowerControl       = EIo.X_MAIN_GPS2_CONTROL_POWER;        // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
                 _ioX_PowerMotor         = EIo.X_MAIN_GPS2_MOTOR_POWER;          // = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
                 _ioX_PowerServo         = EIo.X_MAIN_GPS2_SERVO_POWER;          // = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
                 _ioX_PowerSpindleZ      = EIo.X_MAIN_GPS2_SPINDLEZ_POWER;       // = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)
@@ -325,14 +325,14 @@ namespace SW25.Sequence
                 _ioX_MainAir1           = EIo.X_STAGE2_MAIN_AIR1          ;     // = 1424,     //X338    [A] Stage-2 Main Air 1 Press Check
                 _ioX_MainAir2           = EIo.X_STAGE2_MAIN_AIR2          ;     // = 1425,     //X339    [A] Stage-2 Main Air 2 Press Check
 
-                _ioX_IPGAlarm           = EIo.X_STAGE2_IPG_AMP_ALARM      ;     // = 1432,     //X340    [A] Stage-2 IPG Gauge Amplifier Alarm
+                //_ioX_IPGAlarm           = EIo.X_STAGE2_IPG_AMP_ALARM      ;     // = 1432,     //X340    [A] Stage-2 IPG Gauge Amplifier Alarm
                 _ioX_ToolSetter         = EIo.X_STAGE2_TOOL_SETTER        ;     // = 1440,     //X348    [A] Stage-2 Right Tool Setter Check
                 _ioX_ToolSetterOver     = EIo.X_STAGE2_TOOL_SETTER_OVER   ;     // = 1441,     //X349    [A] Stage-2 Right Tool Setter OVER LOAD Check
                 
                 _ioX_ProbeLL            = EIo.X_STAGE2_PROBE_LL           ;     // = 1448,     //X350    [A] Stage-2 AMP - Probe AMP_LL
                 _ioX_ProbeHH            = EIo.X_STAGE2_PROBE_HH           ;     // = 1449,     //X351    [A] Stage-2 AMP - Probe AMP_HH
                 _ioX_BalancerHigh       = EIo.X_STAGE2_BALANCER_HIGH      ;     // = 1456,     //X358    [A] Stage-2 Weight Balancer Pressure_H
-                _ioX_BalancerLow        = EIo.X_STAGE2_BALANCER_LOW       ;     // = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
+               // _ioX_BalancerLow        = EIo.X_STAGE2_BALANCER_LOW       ;     // = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
 
                 _ioX_JigDetect          = EIo.X_STAGE2_JIG_DETECT;              // = 1460,     //X26C	[A] Stage-2 Jig Detector Check
                 _ioX_WheelDetect        = EIo.X_STAGE2_WHEEL_DETECT;            // = 1461,     //X26E	[A] Stage-2 Spindle Wheel Detector Check

@@ -82,14 +82,16 @@ namespace SW25
         X_MAIN_GPS1_SPINDLEZ_POWER  = 1347,     //X27B    [A] GPS1 Spindle-Z Power On Check (G-MC300)
         X_MAIN_GPS1_LOADER_POWER    = 1348,     //X27C    [A] GPS1 Loader Power On Check (G-MC400)
         X_MAIN_GPS1_LDCONTROL_POWER = 1349,     //X27D    [A] GPS1 Loader Control Power On Check (G-MC500)
+        X_MAIN_GPS1_SPINDLE_POWER = 1350,     //X27E [A] GPS1 Stage1 Spindle Power On Check (G-MC600)
 
 
-        X_MAIN_GPS2_CONTROL_POWER   = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
-        X_MAIN_GPS2_MOTOR_POWER     = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
+
+       // X_MAIN_GPS2_CONTROL_POWER   = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+        X_MAIN_GPS2_MOTOR_POWER = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
         X_MAIN_GPS2_SERVO_POWER     = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
         X_MAIN_GPS2_SPINDLEZ_POWER  = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)
-        X_MAIN_GPS2_SPINDLE_POWER   = 1492,     //X37C    [A] GPS2 Spindle Power On Check (G-MC600)
-        X_MAIN_GPS2_PUMP_POWER      = 1493,     //X37D    [A] GPS2 Pump Power On Check (G-MC700)
+        X_MAIN_GPS2_SPINDLE_POWER   = 1492,     //X37C    [A] GPS2 Spindle Power On Check (G-MC600) --> [A] GPS2 Stage2 Spindle Power On Check (G-MC600)
+        X_MAIN_GPS2_PUMP_POWER = 1493,     //X37D    [A] GPS2 Pump Power On Check (G-MC700)
 
 
         X_MAIN_PUMP1_RUN            = 1512,     //X390    [A] PUMP#1 Run Check
@@ -238,7 +240,7 @@ namespace SW25
         X_STAGE1_MAIN_AIR1          = 1280,     //X238    [A] Stage-1 Main Air 1 Press Check
         X_STAGE1_MAIN_AIR2          = 1281,     //X239    [A] Stage-1 Main Air 2 Press Check
 
-        X_STAGE1_IPG_AMP_ALARM      = 1288,     //X240    [A] Stage-1 IPG Gauge Amplifier Alarm
+        //X_STAGE1_IPG_AMP_ALARM      = 1288,     //X240    [A] Stage-1 IPG Gauge Amplifier Alarm
         X_STAGE1_TOOL_SETTER        = 1296,     //X248    [A] Stage-1 Right Tool Setter Check
         X_STAGE1_TOOL_SETTER_OVER   = 1297,     //X249    [A] Stage-1 Right Tool Setter OVER LOAD Check
 
@@ -248,7 +250,7 @@ namespace SW25
         X_STAGE1_Bellows_Check = 1308,   //X254    [A] Stage-1 Z-Axis Bellows Check
 
         X_STAGE1_BALANCER_HIGH = 1312,     //X258    [A] Stage-1 Weight Balancer Pressure_H
-        X_STAGE1_BALANCER_LOW       = 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
+       // X_STAGE1_BALANCER_LOW       = 1313,     //X259    [A] Stage-1 Weight Balancer Pressure_L
 
         X_STAGE1_JIG_DETECT         = 1316,     //X25C	[A] Stage-1 Jig Detector Check
         X_STAGE1_WHEEL_DETECT       = 1318,     //X25E	[A] Stage-1 Spindle Wheel Detector Check
@@ -259,9 +261,9 @@ namespace SW25
         X_STAGE1_WATER_COVER_LEAK2  = 1325,     //X265    [A] Stage-1 Water Cover#2 Leak Check
         X_STAGE1_WATER_COVER_LEAK3  = 1326,     //X266    [A] Stage-1 Water Cover#3 Leak Check
 
-        X_STAGE1_SMOKE_DETECT       = 1336,     //X270    [A] Grinder Box1 Smoke Detect Check
-        X_STAGE1_BOX_TEMP           = 1337,     //X271    [A] Grinder Box1 Temp 40℃ Alarm Check
-        X_STAGE1_BOX_DOOR_OPEN      = 1338,     //X272    [A] Grinder Box1 Door Open Check
+        X_STAGE1_SMOKE_DETECT       = 1336,     //X270    [A] Stage Box1 Smoke Detect Check
+        X_STAGE1_BOX_TEMP = 1337,     //X271    [A] Stage Box1 Temp 40℃ Alarm Check
+        X_STAGE1_BOX_DOOR_OPEN      = 1338,     //X272    [A] Stage Box1 Door Open Check
 
 
 
@@ -291,7 +293,7 @@ namespace SW25
         X_STAGE2_MAIN_AIR1          = 1424,     //X338    [A] Stage-2 Main Air 1 Press Check
         X_STAGE2_MAIN_AIR2          = 1425,     //X339    [A] Stage-2 Main Air 2 Press Check
 
-        X_STAGE2_IPG_AMP_ALARM      = 1432,     //X340    [A] Stage-2 IPG Gauge Amplifier Alarm
+       // X_STAGE2_IPG_AMP_ALARM      = 1432,     //X340    [A] Stage-2 IPG Gauge Amplifier Alarm
         X_STAGE2_TOOL_SETTER        = 1440,     //X348    [A] Stage-2 Right Tool Setter Check
         X_STAGE2_TOOL_SETTER_OVER   = 1441,     //X349    [A] Stage-2 Right Tool Setter OVER LOAD Check
 
@@ -299,7 +301,7 @@ namespace SW25
         X_STAGE2_PROBE_HH           = 1449,     //X351    [A] Stage-2 AMP - Probe AMP_HH
         X_STAGE2_Bellows_Check      = 1452,     //X354    [A] Stage-2 Z-Axis Bellows Check
         X_STAGE2_BALANCER_HIGH      = 1456,     //X358    [A] Stage-2 Weight Balancer Pressure_H
-        X_STAGE2_BALANCER_LOW       = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
+       // X_STAGE2_BALANCER_LOW       = 1457,     //X359    [A] Stage-2 Weight Balancer Pressure_L
 
         X_STAGE2_JIG_DETECT         = 1460,     //X35C	  [A] Stage-2 Jig Detector Check
         X_STAGE2_WHEEL_DETECT       = 1462,     //X35E	  [A] Stage-2 Spindle Wheel Detector Check
@@ -309,9 +311,9 @@ namespace SW25
         X_STAGE2_WATER_COVER_LEAK1  = 1468,     //X364    [A] Stage-2 Water Cover#1 Leak Check
         X_STAGE2_WATER_COVER_LEAK2  = 1469,     //X365    [A] Stage-2 Water Cover#2 Leak Check
         X_STAGE2_WATER_COVER_LEAK3  = 1470,     //X366    [A] Stage-2 Water Cover#3 Leak Check
-        X_STAGE2_SMOKE_DETECT       = 1480,     //X370    [A] Grinder Box1 Smoke Detect Check
-        X_STAGE2_BOX_TEMP           = 1481,     //X371    [A] Grinder Box1 Temp 40℃ Alarm Check
-        X_STAGE2_BOX_DOOR_OPEN      = 1482,     //X372    [A] Grinder Box1 Door Open Check
+        X_STAGE2_SMOKE_DETECT       = 1480,     //X370    [A] Stage Box2 Smoke Detect Check
+        X_STAGE2_BOX_TEMP           = 1481,     //X371    [A] Stage Box2 Temp 40℃ Alarm Check
+        X_STAGE2_BOX_DOOR_OPEN      = 1482,     //X372    [A] Stage Box2 Door Open Check
 
 
 
@@ -811,7 +813,7 @@ namespace SW25
                 Set(EIo.X_MAIN_GPS1_LDCONTROL_POWER, true);     // = 1349,     //X27D    [A] GPS1 Loader Control Power On Check (G-MC500)
 
 
-                Set(EIo.X_MAIN_GPS2_CONTROL_POWER, true);       // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+               // Set(EIo.X_MAIN_GPS2_CONTROL_POWER, true);       // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
                 Set(EIo.X_MAIN_GPS2_MOTOR_POWER, true);         // = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
                 Set(EIo.X_MAIN_GPS2_SERVO_POWER, true);         // = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
                 Set(EIo.X_MAIN_GPS2_SPINDLEZ_POWER, true);      // = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)

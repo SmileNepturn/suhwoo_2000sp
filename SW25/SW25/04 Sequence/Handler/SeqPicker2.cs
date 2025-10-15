@@ -151,13 +151,14 @@ namespace SW25.Sequence
 
         #region Cycle
 
+        // Servo On/Off를 수행한다.
         public void Cycle_Servo(bool val)
         {
             switch (_step)
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -201,13 +202,14 @@ namespace SW25.Sequence
             }
         }
 
+        // 초기화를 수행한다.
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -240,13 +242,15 @@ namespace SW25.Sequence
             }
         }
 
+
+        // 대기 위치로 이동한다.
         public void Cycle_Wait()
         {
             switch (_step)
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -280,6 +284,266 @@ namespace SW25.Sequence
             }
         }
 
+
+
+        // STAGE에 제품을 내려놓는다.
+        public void Cycle_PlaceStage()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== PLACE STAGE START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== PLACE STAGE FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        // STAGE에서 제품을 집어올린다.
+        public void Cycle_PickupStage()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== PICKUP STAGE START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== PICKUP STAGE FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+        // Sponge를 통해 바닥 청소를 한다.
+        public void Cycle_SpongeClean()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== SPONGE CLEAN START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== SPONGE CLEAN FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+        // Air/Water로 Bottom 청소를 한다.
+        public void Cycle_BottomClean()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== BOTTOM CLEAN START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== BOTTOM CLEAN FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+
+        // Dryer에 제품을 내려놓는다.
+        public void Cycle_PlaceDryer()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== PLACE DRYER START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== PLACE DRYER FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+        // Dryer에 제품안착 여부를 체크한다.
+        public void Cycle_CheckDryer()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.PICKER2_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== CHECK DRYER START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== CHECK DRYER FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
         /// <summary>
         /// 사이클 함수의 종료 루틴
         /// </summary>
@@ -292,7 +556,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.PICKER2_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 

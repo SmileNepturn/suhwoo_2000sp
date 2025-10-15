@@ -157,7 +157,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -207,7 +207,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -240,13 +240,14 @@ namespace SW25.Sequence
             }
         }
 
+        // 대기 위치로 이동
         public void Cycle_Wait()
         {
             switch (_step)
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -280,6 +281,135 @@ namespace SW25.Sequence
             }
         }
 
+
+        // In Conveyor로 부터 제품을 loading 한다.
+        public void Cycle_Loading()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== LOADING START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== LOADING FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        // 제품을 Pickup 대기 위치로 이동시키다.
+        public void Cycle_Align()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== ALIGN START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== ALIGN FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        // Picker가 가져갈 수 있도록 준비한다.
+        public void Cycle_Unloading()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== UNLOADING START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== UNLOADING FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+
         /// <summary>
         /// 사이클 함수의 종료 루틴
         /// </summary>
@@ -292,7 +422,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 

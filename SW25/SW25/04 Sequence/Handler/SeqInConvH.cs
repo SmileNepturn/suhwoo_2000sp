@@ -63,7 +63,8 @@ namespace SW25.Sequence
 
 		// IO 동작 함수
 
-
+        // 기타 함수
+        
 
 	}
 }

@@ -152,6 +152,7 @@ namespace SW25.Sequence
 
         #region Cycle
 
+        // Servo On/Off 제어
         public void Cycle_Servo(bool val)
         {
             switch (_step)
@@ -202,6 +203,10 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 초기화 수행
+        /// </summary>
+        /// <param name="isForce"></param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
@@ -234,13 +239,17 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== INITIAL FINISH =====");
                         _step = 0;
                         break;
                     }
             }
         }
 
+
+        /// <summary> 
+        /// 대기위치 (Dryer Rail 위치)로 이동한다.
+        /// </summary> 
         public void Cycle_Wait()
         {
             switch (_step)
@@ -274,12 +283,58 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
             }
         }
+
+        /// <summary>
+        /// 다음 설비로 제품을 내보낸다.
+        /// </summary>
+        public void Cycle_SendOut()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== SEND OUT START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== SEND OUT FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
 
         /// <summary>
         /// 사이클 함수의 종료 루틴

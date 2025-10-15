@@ -135,6 +135,10 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 대기위치로 이동
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -144,14 +148,76 @@ namespace SW25.Sequence
                 Stop();
             }
             else if (_done == EDone.Error)
-            { _work = null; }
+            { 
+                _work = null; 
+            }
         }
 
-        #endregion
+
+        /// <summary>
+        /// Conveyor로 자재를 받아온다.
+        /// </summary>
+        private void _Work_Loading()
+        {
+            Cycle_Loading();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Loading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
 
-        #region Cycle
+        /// <summary>
+        /// Barcode를 읽는다.
+        /// </summary>
+        private void _Work_BarcodeRead()
+        {
+            Cycle_BarcodeRead();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] BarcodeRead -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
+
+        /// <summary>
+        /// In-Rail로 제품을 보낸다.
+        /// </summary>
+        private void _Work_SendInRail()
+        {
+            Cycle_SendInRail();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendInRail -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
+
+        #endregion // of Work -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+
+
+        #region Cycle Sequence
+
+        /// <summary>
+        /// Motor Servo On/Off 제어
+        /// </summary>
+        /// <param name="val"></param>
         public void Cycle_Servo(bool val)
         {
             switch (_step)
@@ -202,6 +268,11 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 초기화 수행
+        /// </summary>
+        /// <param name="isForce"></param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)

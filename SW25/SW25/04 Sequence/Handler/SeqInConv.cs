@@ -241,7 +241,10 @@ namespace SW25.Sequence
             }
         }
 
-        // 대기 위치로 이동시킨다.
+
+        /// <summary>
+        /// 대기 위치로 이동시킨다. 
+        /// </summary>
         public void Cycle_Wait()
         {
             switch (_step)
@@ -275,7 +278,7 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
@@ -283,7 +286,9 @@ namespace SW25.Sequence
         }
 
 
-        // 자재를 받아들인다.
+        /// <summary>
+        /// 자재를 받아들인다. 
+        /// </summary>
         public void Cycle_Loading()
         {
             switch (_step)
@@ -296,7 +301,7 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
-                        _Log("===== Strip Loading Start =====");
+                        _Log("===== LOADING START =====");
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -317,7 +322,7 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== LOADING FINISH =====");
                         _step = 0;
                         break;
                     }
@@ -326,7 +331,9 @@ namespace SW25.Sequence
 
 
 
-        // 바코드를 읽는다.
+        /// <summary>
+        /// 바코드를 읽는다. 
+        /// </summary>
         public void Cycle_BarcodeRead()
         {
             switch (_step)
@@ -368,7 +375,10 @@ namespace SW25.Sequence
         }
 
 
-        // In-Rail로 자재를 보낸다.
+        
+        /// <summary>
+        /// In-Rail로 자재를 보낸다.
+        /// </summary>
         public void Cycle_SendInRail()
         {
             switch (_step)

@@ -134,6 +134,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기 위치로 이동한다.
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -146,10 +149,115 @@ namespace SW25.Sequence
             { _work = null; }
         }
 
-        #endregion
+
+        /// <summary>
+        /// 지정 Stage에서 제품을 집어올린다.
+        /// </summary>
+        private void _Work_PickupStage()
+        {
+            _nPickupStage = Globals.STAGE_1;        // 임시로 고정
+
+            Cycle_PickupStage(_nPickupStage);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] PickupStage({_nPickupStage}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
 
 
-        #region Cycle
+        /// <summary>
+        /// 지정 Stage로 제품을 내려놓는다.
+        /// </summary>
+        private void _Work_PlaceStage()
+        {
+            _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
+
+            Cycle_PickupStage(_nPlaceStage);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] PlaceStage({_nPlaceStage}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// Sponge를 통한 Clean 작업을 수행한다.
+        /// </summary>
+        private void _Work_SpongeClean()
+        {
+            _nSpongeType = 0;           // 임시로 고정
+
+            Cycle_SpongeClean(_nSpongeType);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] SpongeClean({_nSpongeType}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// Air/Water를 통한 바닥 청소를 수행한다.
+        /// </summary>
+        private void _Work_BottomClean()
+        {
+            Cycle_BottomClean();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] BottomClean -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// IV를 통해 Dryer의 상태를 check한다.
+        /// </summary>
+        private void _Work_CheckDryer()
+        {
+            _nCheckType = 0; // 임시로 고정
+
+            Cycle_CheckDryer(_nCheckType);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] CheckDryer({_nCheckType}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// Dryer에 제품을 내려놓는다.
+        /// </summary>
+        private void _Work_PlaceDryer()
+        {
+            Cycle_PlaceDryer();
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] PlaceDryer -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        #endregion //of Work
+
+
+        #region Cycle Sequence
 
         // Servo On/Off를 수행한다.
         public void Cycle_Servo(bool val)
@@ -202,7 +310,10 @@ namespace SW25.Sequence
             }
         }
 
-        // 초기화를 수행한다.
+        /// <summary>
+        /// 초기화를 수행한다.
+        /// </summary>
+        /// <param name="isForce">true : 모든절차 강제로 진행 </param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
@@ -242,8 +353,9 @@ namespace SW25.Sequence
             }
         }
 
-
-        // 대기 위치로 이동한다.
+        /// <summary>
+        /// 대기 위치로 이동한다.
+        /// </summary>
         public void Cycle_Wait()
         {
             switch (_step)
@@ -285,9 +397,11 @@ namespace SW25.Sequence
         }
 
 
-
-        // STAGE에 제품을 내려놓는다.
-        public void Cycle_PlaceStage()
+        /// <summary>
+        /// 지정 STAGE에 제품을 내려놓는다.
+        /// </summary>
+        /// <param name="nStage"> 0:Stage1, 1:Stage2</param>
+        public void Cycle_PlaceStage(int nStage)
         {
             switch (_step)
             {
@@ -328,8 +442,11 @@ namespace SW25.Sequence
         }
 
 
-        // STAGE에서 제품을 집어올린다.
-        public void Cycle_PickupStage()
+        /// <summary>
+        /// 지정 STAGE에서 제품을 집어올린다.
+        /// </summary>
+        /// <param name="nStage">0:Stage1, 1:Stage2</param>
+        public void Cycle_PickupStage(int nStage)
         {
             switch (_step)
             {
@@ -371,8 +488,11 @@ namespace SW25.Sequence
 
 
 
-        // Sponge를 통해 바닥 청소를 한다.
-        public void Cycle_SpongeClean()
+        /// <summary>
+        /// Sponge를 통해 바닥 청소를 한다.
+        /// </summary>
+        /// <param name="nType"> 0 : 자재, 1 : Picker</param>
+        public void Cycle_SpongeClean(int nType)
         {
             switch (_step)
             {
@@ -413,8 +533,9 @@ namespace SW25.Sequence
         }
 
 
-
-        // Air/Water로 Bottom 청소를 한다.
+        /// <summary>
+        /// Air/Water로 Bottom 청소를 한다.
+        /// </summary>
         public void Cycle_BottomClean()
         {
             switch (_step)
@@ -456,9 +577,9 @@ namespace SW25.Sequence
         }
 
 
-
-
-        // Dryer에 제품을 내려놓는다.
+        /// <summary>
+        /// Dryer에 제품을 내려놓는다.
+        /// </summary>
         public void Cycle_PlaceDryer()
         {
             switch (_step)
@@ -500,9 +621,11 @@ namespace SW25.Sequence
         }
 
 
-
-        // Dryer에 제품안착 여부를 체크한다.
-        public void Cycle_CheckDryer()
+        /// <summary>
+        /// Dryer에 제품안착 여부를 체크한다.
+        /// </summary>
+        /// <param name="nType"> 0 : Place전 안전여부 확인, 1 : Place 후 정상 안착 확인</param>
+        public void Cycle_CheckDryer(int nType)
         {
             switch (_step)
             {

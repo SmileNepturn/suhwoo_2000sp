@@ -135,6 +135,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기 위치로 이동한다.
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -146,6 +149,39 @@ namespace SW25.Sequence
             else if (_done == EDone.Error)
             { _work = null; }
         }
+
+
+        /// <summary>
+        /// 건조 작업을 진행한다.
+        /// </summary>
+        private void _Work_RunDry()
+        {
+            Cycle_RunDry();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Dry -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// 자재를 Out Conveyor로 내보낸다.
+        /// </summary>
+        private void _Work_SendOut()
+        {
+            Cycle_SendOut();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendOut -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
 
         #endregion
 

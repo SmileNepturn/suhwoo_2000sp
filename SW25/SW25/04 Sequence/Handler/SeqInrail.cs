@@ -134,6 +134,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기위치로 이동시킨다.
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -143,14 +146,76 @@ namespace SW25.Sequence
                 Stop();
             }
             else if (_done == EDone.Error)
-            { _work = null; }
+            { 
+                _work = null; 
+            }
         }
 
-        #endregion
+
+        /// <summary>
+        /// In Conveyor에서 제품을 가져온다.
+        /// </summary>
+        private void _Work_Loading()
+        {
+            Cycle_Loading();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Loading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
 
-        #region Cycle
+        /// <summary>
+        /// 제품을 집어갈 수 있는 위치에 정렬한다.
+        /// </summary>
+        private void _Work_Align()
+        {
+            Cycle_Align();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Align -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
+
+        /// <summary>
+        /// Picker 1이 집어갈 수 있도록 동작한다.
+        /// </summary>
+        private void _Work_Unloading()
+        {
+            Cycle_Unloading();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Unloading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
+
+        #endregion //of work -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+
+        #region Cycle Sequence
+
+
+        /// <summary>
+        /// Motor Servo On/Off 제어
+        /// </summary>
+        /// <param name="val"></param>
         public void Cycle_Servo(bool val)
         {
             switch (_step)
@@ -201,6 +266,11 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 초기화 수행
+        /// </summary>
+        /// <param name="isForce">강제로 재실행 여부 </param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
@@ -240,7 +310,10 @@ namespace SW25.Sequence
             }
         }
 
-        // 대기 위치로 이동
+
+        /// <summary>
+        /// 대기 위치로 이동 
+        /// </summary>
         public void Cycle_Wait()
         {
             switch (_step)
@@ -282,7 +355,9 @@ namespace SW25.Sequence
         }
 
 
-        // In Conveyor로 부터 제품을 loading 한다.
+        /// <summary>
+        /// In Conveyor로 부터 제품을 loading 한다.
+        /// </summary>
         public void Cycle_Loading()
         {
             switch (_step)
@@ -324,7 +399,9 @@ namespace SW25.Sequence
         }
 
 
-        // 제품을 Pickup 대기 위치로 이동시키다.
+        /// <summary>
+        /// 제품을 Pickup 대기 위치로 이동시키다. 
+        /// </summary>
         public void Cycle_Align()
         {
             switch (_step)
@@ -366,7 +443,9 @@ namespace SW25.Sequence
         }
 
 
-        // Picker가 가져갈 수 있도록 준비한다.
+        /// <summary>
+        /// Picker가 가져갈 수 있도록 준비한다. 
+        /// </summary>
         public void Cycle_Unloading()
         {
             switch (_step)

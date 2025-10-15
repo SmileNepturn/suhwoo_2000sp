@@ -134,6 +134,7 @@ namespace SW25.Sequence
             }
         }
 
+        // 대기 위치로 이동한다.
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -143,13 +144,73 @@ namespace SW25.Sequence
                 Stop();
             }
             else if (_done == EDone.Error)
-            { _work = null; }
+            { 
+                _work = null; 
+            }
         }
 
-        #endregion
+        /// <summary>
+        /// InRail에서 제품을 집어올린다.
+        /// </summary>
+        private void _Work_PickupRail()
+        {
+            Cycle_PickupRail();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] PickupRail -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { 
+                _work = null; 
+            }
+        }
 
 
-        #region Cycle
+        /// <summary>
+        /// 지정 Stage에서 제품을 집어올린다.
+        /// </summary>
+        private void _Work_PickupStage()
+        {
+            _nPickupStage = Globals.STAGE_1;        // 임시로 고정
+
+            Cycle_PickupStage(_nPickupStage);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] PickupStage({_nPickupStage}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { 
+                _work = null; 
+            }
+        }
+
+
+        /// <summary>
+        /// 지정 Stage로 제품을 내려놓는다.
+        /// </summary>
+        private void _Work_PlaceStage()
+        {
+            _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
+
+            Cycle_PickupStage(_nPlaceStage);
+            if (_done == EDone.Finish)
+            {
+                _Log($"[WORK] PlaceStage({_nPlaceStage}) -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { 
+                _work = null; 
+            }
+        }
+
+        #endregion //of work -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+
+
+        #region Cycle sequence
 
         // Motor Servo On/Off 진행
         public void Cycle_Servo(bool val)
@@ -243,7 +304,9 @@ namespace SW25.Sequence
         }
 
 
-        // 대기 위치로 이동한다.
+        /// <summary>
+        /// 대기 위치로 이동한다.
+        /// </summary>
         public void Cycle_Wait()
         {
             switch (_step)
@@ -286,7 +349,9 @@ namespace SW25.Sequence
 
 
 
-        // In Rail에서 제품을 집어올린다.
+        /// <summary>
+        /// In Rail에서 제품을 집어올린다.
+        /// </summary>
         public void Cycle_PickupRail()
         {
             switch (_step)
@@ -328,8 +393,11 @@ namespace SW25.Sequence
         }
 
 
-        // STAGE에 제품을 내려놓는다.
-        public void Cycle_PlaceStage()
+        /// <summary>
+        /// 지정한 STAGE로 제품을 내려놓는다. 
+        /// </summary>
+        /// <param name="nStage">0:Stage1, 1:Stage2</param>
+        public void Cycle_PlaceStage(int nStage)
         {
             switch (_step)
             {
@@ -370,8 +438,11 @@ namespace SW25.Sequence
         }
 
 
-        // STAGE에서 제품을 집어올린다.
-        public void Cycle_PickupStage()
+        /// <summary>
+        /// 지정한 STAGE에서 제품을 집어올린다. 
+        /// </summary>
+        /// <param name="nStage">0:Stage1, 1:Stage2</param>
+        public void Cycle_PickupStage(int nStage)
         {
             switch (_step)
             {

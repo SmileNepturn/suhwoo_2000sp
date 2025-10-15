@@ -135,6 +135,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기 위치로 이동시킨다.
+        /// </summary>        
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -147,10 +150,28 @@ namespace SW25.Sequence
             { _work = null; }
         }
 
+
+        /// <summary>
+        /// 제품을 다음 설비로 내보낸다.
+        /// </summary>
+        private void _Work_SendOut()
+        {
+            Cycle_SendOut();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendOut -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
         #endregion
 
 
-        #region Cycle
+
+
+        #region Cycle Sequence
 
         // Servo On/Off 제어
         public void Cycle_Servo(bool val)

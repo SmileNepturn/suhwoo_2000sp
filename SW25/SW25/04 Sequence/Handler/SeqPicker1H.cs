@@ -12,6 +12,10 @@ namespace SW25.Sequence
 {
     public partial class SeqPicker1 : SeqBase, ISequence
     {
+        private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
+        private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
+
+
         public SeqPicker1(ESequence seq)
         {
             _seq = seq;

@@ -76,6 +76,17 @@ namespace SW25
 
         private static bool _isShow = false;
 
+
+        public static List<EAx> GetAxesList(ESequence nKey)
+        {
+            if (_seqAxes.ContainsKey(nKey) )
+            {
+                return _seqAxes[nKey];
+            }
+
+            return new List<EAx>();
+        }
+
         public static void Initialize()
         {
             // 각 Module unit별 초기화

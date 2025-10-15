@@ -12,6 +12,12 @@ namespace SW25.Sequence
 {
     public partial class SeqPicker2 : SeqBase, ISequence
     {
+        // Module내 사용하는 축 정의
+        private EAx _axY = EAx.PICKER2_X;          // Picker 2 X축
+        private EAx _axZ = EAx.PICKER2_Z;          // Picker 2 Z축
+        private EAx _axR = EAx.PICKER2_R;          // Picker 2 R축
+
+
         private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
         private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
         private int _nSpongeType = 0;               // Sponge를 통한 clean 작업의 종류

@@ -12,6 +12,13 @@ namespace SW25.Sequence
 {
     public partial class SeqDryer : SeqBase, ISequence
     {
+        // Module내 사용하는 축 정의
+        private EAx _axX    = EAx. DRYER_X;           // Dryer Pusher X축
+        private EAx _axZ    = EAx.DRYER_Z;            // Dryer Z축
+        private EAx _axR    = EAx.DRYER_R;            // Dryer Rotate R축
+        private EAx _axSR   = EAx.DRYER_SR;           // Dryer Swing R축
+
+
         public SeqDryer(ESequence seq)
         {
             _seq = seq;

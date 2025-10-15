@@ -344,7 +344,55 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_FINISH:
+
+
+                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. 제품 센서가 감지되고 있으면 동작 불가
+                        // 2. 제품 데이터가 존재한다면 동작 불가
+                        //
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y2);
+                        _MoveF(_axY2, PosSystem.Handler.InConv_Wait_Y2);
+                        _MoveF(_axBY, PosSystem.Handler.InConv_Wait_BY);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axY1) &&
+                            _IsReach(_axY2) &&
+                            _IsReach(_axBY) )
+                        { 
+                            _step = STEP_FINAL; 
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL :  // 완료 확인
+                    {
+
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+
+                case STEP_FINISH:           // 완료 처리
                     {
                         _timer.Stop();
                         _done = EDone.Finish;

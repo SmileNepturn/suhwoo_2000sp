@@ -38,6 +38,14 @@ namespace SW25.Sequence
 
 	public partial class SeqInConv : SeqBase, ISequence
     {
+        // Module내 사용하는 축 정의
+        private EAx _axY1 = EAx.IN_CONV_Y1;          // Y1 : Conveyor 폭 조절 출
+        private EAx _axY2 = EAx.IN_CONV_Y2;          // Y2 : Conveyor 위치 Shift 이동 축
+        private EAx _axR1 = EAx.IN_CONV_R1;          // R1 : Conveyor 회전 Master 축
+        private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
+        private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
+
+
         public SeqInConv(ESequence seq)
         {
             _seq = seq;
@@ -61,10 +69,35 @@ namespace SW25.Sequence
 
 
 
-		// IO 동작 함수
+        // IO 동작/체크 함수
+
+        /// <summary>
+        /// Conveyor의 Arrive 센서가 감지되는지 조회한다.
+        /// </summary>
+        /// <returns>true : 감지됨</returns>
+        public bool Check_ArriveDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // Arrive sensor
+            return _io.Get((int)EIo.X_INCONV_ARRIVE);
+        }
+
+
+        /// <summary>
+        /// Conveyor 진입 감지 센서 감지 조화
+        /// </summary>
+        /// <returns>true : 감지됨</returns>
+        public bool Check_InDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // In sensor
+            return _io.Get((int)EIo.X_INCONV_IN);
+        }
 
         // 기타 함수
-        
 
-	}
+
+    }
 }

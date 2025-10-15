@@ -1406,7 +1406,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -2195,7 +2195,7 @@ namespace SW25.Sequence
                         bool result = _Func_SplWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_GrdWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_WCleanerOn(!Data.Mst.IsVirtualGrinding);
-                        result &= _Func_LaserPurgeAllOn(!Data.Mst.IsVirtualGrinding);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_LaserAirAllOn(!Data.Mst.IsVirtualGrinding);
                         if (result)
                             _step++;
@@ -2608,7 +2608,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -2911,7 +2911,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3162,7 +3162,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3460,7 +3460,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3709,7 +3709,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3981,7 +3981,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -4259,7 +4259,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -4439,7 +4439,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -5164,7 +5164,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -5249,7 +5249,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result) _step = STEP_READY;
                         break;
@@ -5455,7 +5455,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(true);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -5969,7 +5969,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(false);
+                        // result &= _Func_LaserPurgeAllOn(false);
                         if (result) _stepSub = STEP_FINISH;
                         return EDone.Run;
                     }

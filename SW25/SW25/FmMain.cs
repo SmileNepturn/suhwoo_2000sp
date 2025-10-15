@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Threading.Tasks;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace SW25
@@ -53,6 +53,8 @@ namespace SW25
 
             Instance = this;
 
+            lbl_Ver.Text = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+
             pnl_OverlayMessage = new Panel
             {
                 BackColor = Color.Transparent,
@@ -83,7 +85,7 @@ namespace SW25
         private void _Initialize()
         {
             LogManager.Instance.SetDirectory(Paths.LOG);
-            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000MW PROGRAM START ■■■■■");
+            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000SP PROGRAM START ■■■■■");
 
             // Tool 폴더에 virtual 폴더 존재지 가상모드로 진행
             if (Directory.Exists(Paths.TOOLS + "virtual"))
@@ -127,6 +129,12 @@ namespace SW25
             Io.Initialize();
             Io.Manager.Open();
             IoUnitManager.Initialize();
+
+            // 시작시 곧바로 Purge 시작 ??
+            //IoUnitManager.Get(EIoUnitID.LASER1_PURGE).Set(true);
+            //IoUnitManager.Get(EIoUnitID.LASER2_PURGE).Set(true);
+            //IoUnitManager.Get(EIoUnitID.LASER3_PURGE).Set(true);
+
 
             Motion.Initiailize();
             Motion.Manager.Open();

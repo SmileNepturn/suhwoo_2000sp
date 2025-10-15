@@ -12,6 +12,7 @@ namespace SW25
     {
         NONE,
 
+        // System and Common
         MAIN_PRESSURE1_ERROR = 10,
         MAIN_PRESSURE2_ERROR,
         MAIN_POWER_CONTROL_OFF,
@@ -22,6 +23,8 @@ namespace SW25
         MAIN_POWER_PUMP_OFF,
         MAIN_ELECTRICAL_BOX_SMOKE_DETECT,
 
+
+        // Stage 1
         STAGE1_ERROR = 1000,
         STAGE1_Y_AXIS_ERROR,
         STAGE1_Z_AXIS_ERROR,
@@ -54,6 +57,8 @@ namespace SW25
         STAGE1_STRIP_NOT_DETECT,
         STAGE1_STRIP_DETECT,
 
+
+        // Stage 2
         STAGE2_ERROR = 2000,
         STAGE2_Y_AXIS_ERROR,
         STAGE2_Z_AXIS_ERROR,
@@ -85,6 +90,62 @@ namespace SW25
         STAGE2_WHEEL_NOT_DETECT,
         STAGE2_STRIP_NOT_DETECT,
         STAGE2_STRIP_DETECT,
+
+
+        // Handler Alarm 추가
+
+        // In Conveyor
+        IN_CONV_ERROR = 3000,
+        IN_CONV_R1_AXIS_ERROR,                  // In Conveyor 회전 R축 Master
+        IN_CONV_R2_AXIS_ERROR,                  // In Conveyor 회전 R축 Slave
+        IN_CONV_Y1_AXIS_ERROR,                  // In Conveyor 폭 조정 Y축
+        IN_CONV_Y2_AXIS_ERROR,                  // In Conveyor 위치 이동 Y축
+        IN_CONV_BY_AXIS_ERROR,                  // In Conveyor BCR Y축
+        IN_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+        // In Rail
+        IN_RAIL_ERROR = 4000,
+        IN_RAIL_Y_AXIS_ERROR,          // In rail 자재 폭 조절 Y축
+        IN_RAIL_X_AXIS_ERROR,          // In Rail Feeder X축
+        IN_RAIL_Z_AXIS_ERROR,          // In Rail Lifter Z축
+        IN_RAIL_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+        // Picker 1 
+        PICKER1_ERROR = 5000,
+        PICKER1_X_AXIS_ERROR,          // Picker 1 X축
+        PICKER1_Z_AXIS_ERROR,          // Picker 1 Z축
+        PICKER1_R_AXIS_ERROR,          // Picker 1 R축
+        PICKER1_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        // Picker 2
+        PICKER2_ERROR = 6000,
+        PICKER2_X_AXIS_ERROR,          // Picker 2 X축
+        PICKER2_Z_AXIS_ERROR,          // Picker 2 Z축
+        PICKER2_R_AXIS_ERROR,          // Picker 2 R축
+        PICKER2_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+        // Drer
+        DRYER_ERROR = 7000,
+        DRYER_X_AXIS_ERROR,            // Dryer Pusher X축
+        DRYER_Z_AXIS_ERROR,            // Dryer Z축
+        DRYER_R_AXIS_ERROR,            // Dryer Rotate R축
+        DRYER_SR_AXIS_ERROR,           // Dryer Swing R축
+        DRYER_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+        // Out Conveyor
+        OUT_CONV_ERROR = 8000,
+        OUT_CONV_R1_AXIS_ERROR,          // Out Conveyor 회전 R축 Master
+        OUT_CONV_R2_AXIS_ERROR,          // Out Conveyor 회전 R축 Slave
+        OUT_CONV_Y1_AXIS_ERROR,          // Out Conveyor 폭 조정 Y축
+        OUT_CONV_Y2_AXIS_ERROR,          // Out Conveyor 위치 이동 Y축
+        OUT_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+
 
 
         //LASER_ERROR,

@@ -241,6 +241,7 @@ namespace SW25.Sequence
             }
         }
 
+        // 대기 위치로 이동시킨다.
         public void Cycle_Wait()
         {
             switch (_step)
@@ -280,6 +281,137 @@ namespace SW25.Sequence
                     }
             }
         }
+
+
+        // 자재를 받아들인다.
+        public void Cycle_Loading()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== Strip Loading Start =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+        // 바코드를 읽는다.
+        public void Cycle_BarcodeRead()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== Barcode Reading Start =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        // In-Rail로 자재를 보낸다.
+        public void Cycle_SendInRail()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== Strip Loading Start =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+
 
         /// <summary>
         /// 사이클 함수의 종료 루틴

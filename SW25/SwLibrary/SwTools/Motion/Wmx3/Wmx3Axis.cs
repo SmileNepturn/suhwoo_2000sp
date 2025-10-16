@@ -34,6 +34,7 @@ namespace SwTools.Motion.WMX3
         public double TargetPos { set; get; }          // 이동하고자 하는 Target 위치
 
 
+        public AxisSetting GetSetData() => _setting;            // 설정값을 조회한다.
 
         public Wmx3Axis(int swID, Wmx3Factory mot, AxisSetting setting)
         {

@@ -31,5 +31,16 @@ namespace SW25
         L_After = 4,
         R_Before = 5,
         R_After = 6,
-    };
+    }
+
+
+    // Barcode 및 IV Vision 동작 상태
+    public enum EVisionResult
+    {
+        NONE = 0,               // 아무런 동작을 하지 않는 초기상태
+        Run,                    // 동작 중
+        OK,                     // 정상 동작 완료
+        NG,                     // 불량 발생
+    }
+
 }

@@ -97,6 +97,24 @@ namespace SW25
                          (val) => PosSystem.Handler.InConv_Barcode_R = val
                      ));
 
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material loading (sec)",
+                         EAx.IN_CONV_R1,
+                         () => PosSystem.Handler.InConv_LoadTimeout,       // IN_CONV_R1 Loading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.InConv_LoadTimeout = val
+                     ));
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material unloading (sec)",
+                         EAx.IN_CONV_R1,
+                         () => PosSystem.Handler.InConv_UnloadTimeout,       // IN_CONV_R1 Unloading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.InConv_UnloadTimeout = val
+                     ));
+
 
             // Barcode 대기 위치
             List[seq].Add(new VwPosItem(
@@ -167,6 +185,25 @@ namespace SW25
                 () => PosSystem.Handler.OutConv_OutEnd_R,
                 (val) => PosSystem.Handler.OutConv_OutEnd_R = val
             ));
+
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material loading (sec)",
+                         EAx.OUT_CONV_R1,
+                         () => PosSystem.Handler.OutConv_LoadTimeout,       // OUT_CONV_R1 Loading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.OutConv_LoadTimeout = val
+                     ));
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material unloading (sec)",
+                         EAx.OUT_CONV_R1,
+                         () => PosSystem.Handler.OutConv_UnloadTimeout,       // OUT_CONV_R1 Unloading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.OutConv_UnloadTimeout = val
+                     ));
 
         }
 

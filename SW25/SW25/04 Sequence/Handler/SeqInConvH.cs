@@ -2,6 +2,7 @@
 using SwUtil;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -45,6 +46,10 @@ namespace SW25.Sequence
         private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
         private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
 
+        private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+        private Stopwatch _tmrUnloading = new Stopwatch();      // 자재를 전달할 때, InRail Gripper 자재감지 센서가 감지될때가지 Conveyor가동 제한 시간
+
+        private EVisionResult _BCRReasult = EVisionResult.NONE;     // Barcode Reading 결과
 
         public SeqInConv(ESequence seq)
         {
@@ -96,8 +101,33 @@ namespace SW25.Sequence
             return _io.Get((int)EIo.X_INCONV_IN);
         }
 
+
         // 기타 함수
 
+
+        /// <summary>
+        /// Barcode를 읽도록 지령한다. 
+        /// </summary>
+        /// <returns></returns>
+        public bool Send_BarcodeRead()
+        {
+            _BCRReasult = EVisionResult.Run;     // Barcode Reading 결과
+            return true;
+        }
+
+        /// <summary>
+        /// barcode 읽기 데이터가 수신되었는가 ?
+        /// </summary>
+        /// <returns>0:동작전, 1:응답 미수신, 2:Read OK, 3:Read NG</returns>
+        public EVisionResult Check_BarcodeRead()
+        {
+            if (Data.IsVirtual)
+            {
+                _BCRReasult = EVisionResult.OK;     // Barcode Reading 결과를 OK로 지정한다.
+            }
+
+            return _BCRReasult;           // 정상적으로 바코드를 읽었는가 ?
+        }
 
     }
 }

@@ -103,6 +103,14 @@ namespace SW25
         IN_CONV_BY_AXIS_ERROR,                  // In Conveyor BCR Y축
         IN_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
 
+        IN_CONV_DETECT_IN_ERROR,                // In 감지 센서가 감지되고 있다. 제품이 존재한다.
+        IN_CONV_DETECT_ARRIVE_ERROR,            // Arrive 센서가 감지되고 있다. 제품이 존재한다.
+        IN_CONV_LOADING_TIMEOUT,                // 제품 Loading 제한 시간 초과, Arrive 센서 미감지
+        IN_CONV_UNLOADING_TIMEOUT,              // 제품 Loading 제한 시간 초과, Arrive 센서 감지 혹은 In-Rail Gripper 센서 미감지
+        IN_CONV_BARCODE_READ_ERROR,             // barcode를 정상적으로 읽지 못하였다.
+
+
+
 
         // In Rail
         IN_RAIL_ERROR = 4000,

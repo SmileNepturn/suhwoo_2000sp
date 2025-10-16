@@ -28,7 +28,9 @@ namespace SW25.Sequence
         protected const int STEP_ACTION4 = 400;
         protected const int STEP_LOOP = 600;
         protected const int STEP_SAVE = 800;
-        protected const int STEP_FINAL = 900;
+        protected const int STEP_EXCEPTION1 = 850;      // 예외처리 동작
+        protected const int STEP_EXCEPTION2 = 900;
+        protected const int STEP_FINAL = 950;
         protected const int STEP_FINISH = 999;
 
         protected const int TIMEOUT = 10000;
@@ -512,12 +514,32 @@ namespace SW25.Sequence
             }
         }
 
-        protected void _MotStop(EAx axis)
+
+        // 지정 속도로 JOG 이동을 지령한다.
+        protected void _MoveJog(EAx axis, bool bReverse = false)
+        {
+            // 지정 속도로 Jog 이동 지령
+            _axes[axis].LastError = _axes[axis].JogF(bReverse);
+            if (_axes[axis].LastError != Define.SUCCESS)
+            {
+                _Error(axis, _axes[axis].LastError);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move jog.  Reverse:{bReverse}");
+            }
+        }
+
+        // 지정 축을 정지 시킨다.
+        protected void _MoveStop(EAx axis)
         {
             _axes[axis].Stop();
         }
 
-        protected void _MotStop()
+
+        // 등록된 모든 축을 정지 시킨다.
+        protected void _MoveStop()
         {
             foreach (var axis in _axes.Values)
             {

@@ -384,7 +384,7 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [동작] 전체 축 정지
                     {
-                        _MotStop();
+                        _MoveStop();
                         _stepSub++;
                         return EDone.Run;
                     }

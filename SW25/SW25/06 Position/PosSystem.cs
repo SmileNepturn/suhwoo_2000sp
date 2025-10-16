@@ -70,6 +70,8 @@ namespace SW25
         public double InConv_Barcode_R;         // IN_CONV_R1
         public double InConv_OutReady_R;        // IN_CONV_R1  InRail로 넘겨주는 위치(Gripper)
         public double InConv_OutEnd_R;          // IN_CONV_R1  InRail로 넘겨주는 최대 위치
+        public double InConv_LoadTimeout;       // IN_CONV_R1 Loading 동작의 시간 제한 (초)
+        public double InConv_UnloadTimeout;     // IN_CONV_R1 Unloading 동작의 시간 제한 (초)
 
         // InRail 에 관련된 위치 정보
         public double InRail_Wait_Y;            //  IN_RAIL_Y   자재 폭 지정 위치
@@ -137,6 +139,8 @@ namespace SW25
         public double OutConv_OutPass_Y2;       // OUT_CONV_Y2 Convyeor 배출 이동 위치
         public double OutConv_Ready_R;          // OUT_CONV_R1 자재 감지시까지 회전
         public double OutConv_OutEnd_R;         // OUT_CONV_R1 다음 설비로 넘겨주는 최대 위치
+        public double OutConv_LoadTimeout;      // OUT_CONV_R1 Loading 동작의 시간 제한 (초)
+        public double OutConv_UnloadTimeout;    // OUT_CONV_R1 Unloading 동작의 시간 제한 (초)
 
     }
 

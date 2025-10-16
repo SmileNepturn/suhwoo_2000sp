@@ -57,11 +57,11 @@ namespace SW25.GUI
                 var axY2 = Motion.GetAxis(axes[3]);   // IN_CONV_Y2
                 var axBY = Motion.GetAxis(axes[4]);   // IN_CONV_BY (BCR Y축)
 
-                lbl_InR1.Text = axR1?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_InR2.Text = axR2?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_InY1.Text = axY1?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_InY2.Text = axY2?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_InBY.Text = axBY?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_InConR1.Text = axR1?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_InConR2.Text = axR2?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_InConY1.Text = axY1?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_InConY2.Text = axY2?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_InConBY.Text = axBY?.GetEnc().ToString("F4") ?? "N/A";
             }
 
 

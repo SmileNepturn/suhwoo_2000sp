@@ -34,9 +34,9 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Dryer));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btn_Wait_Dry = new System.Windows.Forms.Button();
+            this.btn_SendOut_Dry = new System.Windows.Forms.Button();
+            this.btn_RunDry_Dry = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -48,15 +48,15 @@ namespace SW25.GUI
             this.panel1 = new System.Windows.Forms.Panel();
             this.lbl_Name = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.button4 = new System.Windows.Forms.Button();
-            this.btn_Wait = new System.Windows.Forms.Button();
+            this.btn_Wait_OutConveyor = new System.Windows.Forms.Button();
+            this.btn_SendOut_OutConveyor = new System.Windows.Forms.Button();
             this.exPanel3 = new SwComponent.ExPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.lbl_ConvY2 = new System.Windows.Forms.Label();
-            this.lbl_ConvY1 = new System.Windows.Forms.Label();
-            this.lbl_ConvR2 = new System.Windows.Forms.Label();
-            this.lbl_ConvR1 = new System.Windows.Forms.Label();
+            this.lbl_OutConvY2 = new System.Windows.Forms.Label();
+            this.lbl_OutConvY1 = new System.Windows.Forms.Label();
+            this.lbl_OutConvR2 = new System.Windows.Forms.Label();
+            this.lbl_OutConvR1 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -72,8 +72,8 @@ namespace SW25.GUI
             this.label34 = new System.Windows.Forms.Label();
             this.exLabel2 = new SwComponent.ExLabel();
             this.exLabel1 = new SwComponent.ExLabel();
-            this.btn_stop = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
+            this.btn_stop_Dry = new System.Windows.Forms.Button();
+            this.btn_Stop_OutConveyor = new System.Windows.Forms.Button();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.exPanel3.SuspendLayout();
@@ -92,15 +92,15 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
-            this.pnl_View.Controls.Add(this.button5);
-            this.pnl_View.Controls.Add(this.btn_stop);
-            this.pnl_View.Controls.Add(this.button4);
-            this.pnl_View.Controls.Add(this.btn_Wait);
-            this.pnl_View.Controls.Add(this.button3);
+            this.pnl_View.Controls.Add(this.btn_Stop_OutConveyor);
+            this.pnl_View.Controls.Add(this.btn_SendOut_OutConveyor);
+            this.pnl_View.Controls.Add(this.btn_stop_Dry);
+            this.pnl_View.Controls.Add(this.btn_Wait_Dry);
             this.pnl_View.Controls.Add(this.exPanel3);
+            this.pnl_View.Controls.Add(this.btn_Wait_OutConveyor);
             this.pnl_View.Controls.Add(this.exPanel9);
-            this.pnl_View.Controls.Add(this.button2);
-            this.pnl_View.Controls.Add(this.button1);
+            this.pnl_View.Controls.Add(this.btn_SendOut_Dry);
+            this.pnl_View.Controls.Add(this.btn_RunDry_Dry);
             this.pnl_View.Controls.Add(this.label11);
             this.pnl_View.Controls.Add(this.label12);
             this.pnl_View.Controls.Add(this.label13);
@@ -120,59 +120,59 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
             // 
-            // button3
+            // btn_Wait_Dry
             // 
-            this.button3.BackColor = System.Drawing.Color.Gray;
-            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button3.Location = new System.Drawing.Point(296, 688);
-            this.button3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button3.Name = "button3";
-            this.button3.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button3.Size = new System.Drawing.Size(100, 80);
-            this.button3.TabIndex = 467;
-            this.button3.Text = "MOVE WAIT";
-            this.button3.UseVisualStyleBackColor = false;
+            this.btn_Wait_Dry.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_Dry.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_Dry.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_Dry.Location = new System.Drawing.Point(539, 65);
+            this.btn_Wait_Dry.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Wait_Dry.Name = "btn_Wait_Dry";
+            this.btn_Wait_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_Dry.TabIndex = 467;
+            this.btn_Wait_Dry.Text = "MOVE WAIT";
+            this.btn_Wait_Dry.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // btn_SendOut_Dry
             // 
-            this.button2.BackColor = System.Drawing.Color.Gray;
-            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button2.Location = new System.Drawing.Point(536, 688);
-            this.button2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button2.Name = "button2";
-            this.button2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button2.Size = new System.Drawing.Size(100, 80);
-            this.button2.TabIndex = 496;
-            this.button2.Text = "Send Out";
-            this.button2.UseVisualStyleBackColor = false;
+            this.btn_SendOut_Dry.BackColor = System.Drawing.Color.Gray;
+            this.btn_SendOut_Dry.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_SendOut_Dry.FlatAppearance.BorderSize = 0;
+            this.btn_SendOut_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SendOut_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_SendOut_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_SendOut_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_SendOut_Dry.Location = new System.Drawing.Point(656, 688);
+            this.btn_SendOut_Dry.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_SendOut_Dry.Name = "btn_SendOut_Dry";
+            this.btn_SendOut_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_SendOut_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_SendOut_Dry.TabIndex = 496;
+            this.btn_SendOut_Dry.Text = "Send Out";
+            this.btn_SendOut_Dry.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btn_RunDry_Dry
             // 
-            this.button1.BackColor = System.Drawing.Color.Gray;
-            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button1.Location = new System.Drawing.Point(416, 688);
-            this.button1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button1.Name = "button1";
-            this.button1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button1.Size = new System.Drawing.Size(100, 80);
-            this.button1.TabIndex = 495;
-            this.button1.Text = "Run Dry";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btn_RunDry_Dry.BackColor = System.Drawing.Color.Gray;
+            this.btn_RunDry_Dry.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_RunDry_Dry.FlatAppearance.BorderSize = 0;
+            this.btn_RunDry_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_RunDry_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_RunDry_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_RunDry_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_RunDry_Dry.Location = new System.Drawing.Point(536, 688);
+            this.btn_RunDry_Dry.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_RunDry_Dry.Name = "btn_RunDry_Dry";
+            this.btn_RunDry_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_RunDry_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_RunDry_Dry.TabIndex = 495;
+            this.btn_RunDry_Dry.Text = "Run Dry";
+            this.btn_RunDry_Dry.UseVisualStyleBackColor = false;
             // 
             // label11
             // 
@@ -322,41 +322,41 @@ namespace SW25.GUI
             this.panel2.Size = new System.Drawing.Size(594, 485);
             this.panel2.TabIndex = 454;
             // 
-            // button4
+            // btn_Wait_OutConveyor
             // 
-            this.button4.BackColor = System.Drawing.Color.Gray;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button4.Location = new System.Drawing.Point(1048, 688);
-            this.button4.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button4.Name = "button4";
-            this.button4.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button4.Size = new System.Drawing.Size(100, 80);
-            this.button4.TabIndex = 468;
-            this.button4.Text = "MOVE WAIT";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btn_Wait_OutConveyor.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_OutConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_OutConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_OutConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_OutConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_OutConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_OutConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_OutConveyor.Location = new System.Drawing.Point(1183, 65);
+            this.btn_Wait_OutConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Wait_OutConveyor.Name = "btn_Wait_OutConveyor";
+            this.btn_Wait_OutConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_OutConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_OutConveyor.TabIndex = 468;
+            this.btn_Wait_OutConveyor.Text = "MOVE WAIT";
+            this.btn_Wait_OutConveyor.UseVisualStyleBackColor = false;
             // 
-            // btn_Wait
+            // btn_SendOut_OutConveyor
             // 
-            this.btn_Wait.BackColor = System.Drawing.Color.Gray;
-            this.btn_Wait.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Wait.FlatAppearance.BorderSize = 0;
-            this.btn_Wait.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Wait.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Wait.ForeColor = System.Drawing.Color.White;
-            this.btn_Wait.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Wait.Location = new System.Drawing.Point(1168, 688);
-            this.btn_Wait.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Wait.Name = "btn_Wait";
-            this.btn_Wait.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Wait.Size = new System.Drawing.Size(100, 80);
-            this.btn_Wait.TabIndex = 494;
-            this.btn_Wait.Text = "Send Out";
-            this.btn_Wait.UseVisualStyleBackColor = false;
+            this.btn_SendOut_OutConveyor.BackColor = System.Drawing.Color.Gray;
+            this.btn_SendOut_OutConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_SendOut_OutConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_SendOut_OutConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SendOut_OutConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_SendOut_OutConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_SendOut_OutConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_SendOut_OutConveyor.Location = new System.Drawing.Point(1288, 688);
+            this.btn_SendOut_OutConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_SendOut_OutConveyor.Name = "btn_SendOut_OutConveyor";
+            this.btn_SendOut_OutConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_SendOut_OutConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_SendOut_OutConveyor.TabIndex = 494;
+            this.btn_SendOut_OutConveyor.Text = "Send Out";
+            this.btn_SendOut_OutConveyor.UseVisualStyleBackColor = false;
             // 
             // exPanel3
             // 
@@ -365,10 +365,10 @@ namespace SW25.GUI
             this.exPanel3.BorderWidth = 1;
             this.exPanel3.Controls.Add(this.label1);
             this.exPanel3.Controls.Add(this.label2);
-            this.exPanel3.Controls.Add(this.lbl_ConvY2);
-            this.exPanel3.Controls.Add(this.lbl_ConvY1);
-            this.exPanel3.Controls.Add(this.lbl_ConvR2);
-            this.exPanel3.Controls.Add(this.lbl_ConvR1);
+            this.exPanel3.Controls.Add(this.lbl_OutConvY2);
+            this.exPanel3.Controls.Add(this.lbl_OutConvY1);
+            this.exPanel3.Controls.Add(this.lbl_OutConvR2);
+            this.exPanel3.Controls.Add(this.lbl_OutConvR1);
             this.exPanel3.Controls.Add(this.label8);
             this.exPanel3.Controls.Add(this.label9);
             this.exPanel3.Controls.Add(this.label10);
@@ -410,61 +410,61 @@ namespace SW25.GUI
             this.label2.Text = "Y1 Axis";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_ConvY2
+            // lbl_OutConvY2
             // 
-            this.lbl_ConvY2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ConvY2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ConvY2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ConvY2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ConvY2.Location = new System.Drawing.Point(67, 125);
-            this.lbl_ConvY2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ConvY2.Name = "lbl_ConvY2";
-            this.lbl_ConvY2.Size = new System.Drawing.Size(104, 30);
-            this.lbl_ConvY2.TabIndex = 339;
-            this.lbl_ConvY2.Text = "000.0000";
-            this.lbl_ConvY2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_OutConvY2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_OutConvY2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_OutConvY2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_OutConvY2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_OutConvY2.Location = new System.Drawing.Point(67, 125);
+            this.lbl_OutConvY2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_OutConvY2.Name = "lbl_OutConvY2";
+            this.lbl_OutConvY2.Size = new System.Drawing.Size(104, 30);
+            this.lbl_OutConvY2.TabIndex = 339;
+            this.lbl_OutConvY2.Text = "000.0000";
+            this.lbl_OutConvY2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_ConvY1
+            // lbl_OutConvY1
             // 
-            this.lbl_ConvY1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ConvY1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ConvY1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ConvY1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ConvY1.Location = new System.Drawing.Point(67, 94);
-            this.lbl_ConvY1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ConvY1.Name = "lbl_ConvY1";
-            this.lbl_ConvY1.Size = new System.Drawing.Size(104, 30);
-            this.lbl_ConvY1.TabIndex = 339;
-            this.lbl_ConvY1.Text = "000.0000";
-            this.lbl_ConvY1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_OutConvY1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_OutConvY1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_OutConvY1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_OutConvY1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_OutConvY1.Location = new System.Drawing.Point(67, 94);
+            this.lbl_OutConvY1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_OutConvY1.Name = "lbl_OutConvY1";
+            this.lbl_OutConvY1.Size = new System.Drawing.Size(104, 30);
+            this.lbl_OutConvY1.TabIndex = 339;
+            this.lbl_OutConvY1.Text = "000.0000";
+            this.lbl_OutConvY1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_ConvR2
+            // lbl_OutConvR2
             // 
-            this.lbl_ConvR2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ConvR2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ConvR2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ConvR2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ConvR2.Location = new System.Drawing.Point(67, 63);
-            this.lbl_ConvR2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ConvR2.Name = "lbl_ConvR2";
-            this.lbl_ConvR2.Size = new System.Drawing.Size(104, 30);
-            this.lbl_ConvR2.TabIndex = 339;
-            this.lbl_ConvR2.Text = "000.0000";
-            this.lbl_ConvR2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_OutConvR2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_OutConvR2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_OutConvR2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_OutConvR2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_OutConvR2.Location = new System.Drawing.Point(67, 63);
+            this.lbl_OutConvR2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_OutConvR2.Name = "lbl_OutConvR2";
+            this.lbl_OutConvR2.Size = new System.Drawing.Size(104, 30);
+            this.lbl_OutConvR2.TabIndex = 339;
+            this.lbl_OutConvR2.Text = "000.0000";
+            this.lbl_OutConvR2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_ConvR1
+            // lbl_OutConvR1
             // 
-            this.lbl_ConvR1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ConvR1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ConvR1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ConvR1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ConvR1.Location = new System.Drawing.Point(67, 32);
-            this.lbl_ConvR1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ConvR1.Name = "lbl_ConvR1";
-            this.lbl_ConvR1.Size = new System.Drawing.Size(104, 30);
-            this.lbl_ConvR1.TabIndex = 339;
-            this.lbl_ConvR1.Text = "000.0000";
-            this.lbl_ConvR1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_OutConvR1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_OutConvR1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_OutConvR1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_OutConvR1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_OutConvR1.Location = new System.Drawing.Point(67, 32);
+            this.lbl_OutConvR1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_OutConvR1.Name = "lbl_OutConvR1";
+            this.lbl_OutConvR1.Size = new System.Drawing.Size(104, 30);
+            this.lbl_OutConvR1.TabIndex = 339;
+            this.lbl_OutConvR1.Text = "000.0000";
+            this.lbl_OutConvR1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label8
             // 
@@ -692,41 +692,41 @@ namespace SW25.GUI
             this.exLabel1.Text = "                                                Out Conveyor                     " +
     "                          ";
             // 
-            // btn_stop
+            // btn_stop_Dry
             // 
-            this.btn_stop.BackColor = System.Drawing.Color.IndianRed;
-            this.btn_stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_stop.FlatAppearance.BorderSize = 0;
-            this.btn_stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_stop.ForeColor = System.Drawing.Color.White;
-            this.btn_stop.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_stop.Location = new System.Drawing.Point(656, 688);
-            this.btn_stop.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_stop.Name = "btn_stop";
-            this.btn_stop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_stop.Size = new System.Drawing.Size(100, 80);
-            this.btn_stop.TabIndex = 511;
-            this.btn_stop.Text = "STOP";
-            this.btn_stop.UseVisualStyleBackColor = false;
+            this.btn_stop_Dry.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_stop_Dry.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_stop_Dry.FlatAppearance.BorderSize = 0;
+            this.btn_stop_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_stop_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_stop_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_stop_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_stop_Dry.Location = new System.Drawing.Point(644, 65);
+            this.btn_stop_Dry.Margin = new System.Windows.Forms.Padding(5, 20, 0, 0);
+            this.btn_stop_Dry.Name = "btn_stop_Dry";
+            this.btn_stop_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_stop_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_stop_Dry.TabIndex = 511;
+            this.btn_stop_Dry.Text = "STOP";
+            this.btn_stop_Dry.UseVisualStyleBackColor = false;
             // 
-            // button5
+            // btn_Stop_OutConveyor
             // 
-            this.button5.BackColor = System.Drawing.Color.IndianRed;
-            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button5.FlatAppearance.BorderSize = 0;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button5.Location = new System.Drawing.Point(1288, 688);
-            this.button5.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button5.Name = "button5";
-            this.button5.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button5.Size = new System.Drawing.Size(100, 80);
-            this.button5.TabIndex = 512;
-            this.button5.Text = "STOP";
-            this.button5.UseVisualStyleBackColor = false;
+            this.btn_Stop_OutConveyor.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_Stop_OutConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop_OutConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_Stop_OutConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop_OutConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop_OutConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop_OutConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Stop_OutConveyor.Location = new System.Drawing.Point(1288, 65);
+            this.btn_Stop_OutConveyor.Margin = new System.Windows.Forms.Padding(5, 20, 0, 0);
+            this.btn_Stop_OutConveyor.Name = "btn_Stop_OutConveyor";
+            this.btn_Stop_OutConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Stop_OutConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_Stop_OutConveyor.TabIndex = 512;
+            this.btn_Stop_OutConveyor.Text = "STOP";
+            this.btn_Stop_OutConveyor.UseVisualStyleBackColor = false;
             // 
             // VwManual_Dryer
             // 
@@ -764,17 +764,17 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label lbl_WhlClean;
-        private System.Windows.Forms.Label lbl_ConvY2;
-        private System.Windows.Forms.Label lbl_ConvR2;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Label lbl_OutConvY2;
+        private System.Windows.Forms.Label lbl_OutConvR2;
+        private System.Windows.Forms.Button btn_RunDry_Dry;
         private System.Windows.Forms.Label lbl_DrySR;
         private System.Windows.Forms.Label lbl_DryZ;
         private System.Windows.Forms.Label lbl_DryR;
         private System.Windows.Forms.Label lbl_DryX;
-        private System.Windows.Forms.Label lbl_ConvR1;
-        private System.Windows.Forms.Label lbl_ConvY1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button btn_Wait;
+        private System.Windows.Forms.Label lbl_OutConvR1;
+        private System.Windows.Forms.Label lbl_OutConvY1;
+        private System.Windows.Forms.Button btn_SendOut_Dry;
+        private System.Windows.Forms.Button btn_SendOut_OutConveyor;
         private SwComponent.ExPanel exPanel9;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label38;
@@ -787,9 +787,9 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button btn_stop;
+        private System.Windows.Forms.Button btn_Wait_Dry;
+        private System.Windows.Forms.Button btn_Wait_OutConveyor;
+        private System.Windows.Forms.Button btn_Stop_OutConveyor;
+        private System.Windows.Forms.Button btn_stop_Dry;
     }
 }

@@ -70,10 +70,10 @@ namespace SW25.GUI
                 var aY1 = Motion.GetAxis(axes2[2]);
                 var aY2 = Motion.GetAxis(axes2[3]);
 
-                lbl_ConvR1.Text = aR1?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_ConvR2.Text = aR2?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_ConvY1.Text = aY1?.GetEnc().ToString("F4") ?? "N/A";
-                lbl_ConvY2.Text = aY2?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_OutConvR1.Text = aR1?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_OutConvR2.Text = aR2?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_OutConvY1.Text = aY1?.GetEnc().ToString("F4") ?? "N/A";
+                lbl_OutConvY2.Text = aY2?.GetEnc().ToString("F4") ?? "N/A";
             }
         }
 

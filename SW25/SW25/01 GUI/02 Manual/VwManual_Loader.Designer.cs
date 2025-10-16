@@ -34,13 +34,13 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Loader));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.btn_RailWait = new System.Windows.Forms.Button();
-            this.btn_DryWait = new System.Windows.Forms.Button();
-            this.btn_unLoading = new System.Windows.Forms.Button();
-            this.btn_Loading = new System.Windows.Forms.Button();
-            this.btn_Send = new System.Windows.Forms.Button();
-            this.btn_Wait = new System.Windows.Forms.Button();
-            this.btn_BR = new System.Windows.Forms.Button();
+            this.btn_Wait_InRail = new System.Windows.Forms.Button();
+            this.btn_Wait_InConveyor = new System.Windows.Forms.Button();
+            this.btn_unLoading_InRail = new System.Windows.Forms.Button();
+            this.btn_Loading_InConveyor = new System.Windows.Forms.Button();
+            this.btn_Send_InRail = new System.Windows.Forms.Button();
+            this.btn_Align_InRail = new System.Windows.Forms.Button();
+            this.btn_BarcodeRead_InConv = new System.Windows.Forms.Button();
             this.label25 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
             this.label27 = new System.Windows.Forms.Label();
@@ -59,11 +59,11 @@ namespace SW25.GUI
             this.exPanel1 = new SwComponent.ExPanel();
             this.label15 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.lbl_InBY = new System.Windows.Forms.Label();
-            this.lbl_InY2 = new System.Windows.Forms.Label();
-            this.lbl_InY1 = new System.Windows.Forms.Label();
-            this.lbl_InR2 = new System.Windows.Forms.Label();
-            this.lbl_InR1 = new System.Windows.Forms.Label();
+            this.lbl_InConBY = new System.Windows.Forms.Label();
+            this.lbl_InConY2 = new System.Windows.Forms.Label();
+            this.lbl_InConY1 = new System.Windows.Forms.Label();
+            this.lbl_InConR2 = new System.Windows.Forms.Label();
+            this.lbl_InConR1 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -77,8 +77,9 @@ namespace SW25.GUI
             this.lbl_RailX = new System.Windows.Forms.Label();
             this.label33 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
-            this.btn_Drystop = new System.Windows.Forms.Button();
-            this.btn_RailStop = new System.Windows.Forms.Button();
+            this.btn_stop_InConveyor = new System.Windows.Forms.Button();
+            this.btn_Stop_InRail = new System.Windows.Forms.Button();
+            this.btn_Loading_InRail = new System.Windows.Forms.Button();
             this.pnl_View.SuspendLayout();
             this.panel1.SuspendLayout();
             this.exPanel6.SuspendLayout();
@@ -97,18 +98,19 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Controls.Add(this.btn_Loading_InRail);
+            this.pnl_View.Controls.Add(this.btn_Wait_InConveyor);
             this.pnl_View.Controls.Add(this.exPanel1);
+            this.pnl_View.Controls.Add(this.btn_stop_InConveyor);
             this.pnl_View.Controls.Add(this.exPanel10);
-            this.pnl_View.Controls.Add(this.btn_RailStop);
-            this.pnl_View.Controls.Add(this.btn_Drystop);
-            this.pnl_View.Controls.Add(this.btn_RailWait);
-            this.pnl_View.Controls.Add(this.btn_DryWait);
-            this.pnl_View.Controls.Add(this.btn_unLoading);
-            this.pnl_View.Controls.Add(this.btn_Loading);
+            this.pnl_View.Controls.Add(this.btn_Stop_InRail);
+            this.pnl_View.Controls.Add(this.btn_Wait_InRail);
+            this.pnl_View.Controls.Add(this.btn_unLoading_InRail);
+            this.pnl_View.Controls.Add(this.btn_Loading_InConveyor);
             this.pnl_View.Controls.Add(this.exPanel6);
-            this.pnl_View.Controls.Add(this.btn_Send);
-            this.pnl_View.Controls.Add(this.btn_Wait);
-            this.pnl_View.Controls.Add(this.btn_BR);
+            this.pnl_View.Controls.Add(this.btn_Send_InRail);
+            this.pnl_View.Controls.Add(this.btn_Align_InRail);
+            this.pnl_View.Controls.Add(this.btn_BarcodeRead_InConv);
             this.pnl_View.Controls.Add(this.label25);
             this.pnl_View.Controls.Add(this.label26);
             this.pnl_View.Controls.Add(this.label27);
@@ -128,131 +130,131 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
             // 
-            // btn_RailWait
+            // btn_Wait_InRail
             // 
-            this.btn_RailWait.BackColor = System.Drawing.Color.Gray;
-            this.btn_RailWait.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_RailWait.FlatAppearance.BorderSize = 0;
-            this.btn_RailWait.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_RailWait.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_RailWait.ForeColor = System.Drawing.Color.White;
-            this.btn_RailWait.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_RailWait.Location = new System.Drawing.Point(1177, 717);
-            this.btn_RailWait.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_RailWait.Name = "btn_RailWait";
-            this.btn_RailWait.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_RailWait.Size = new System.Drawing.Size(100, 80);
-            this.btn_RailWait.TabIndex = 467;
-            this.btn_RailWait.Text = "MOVE WAIT";
-            this.btn_RailWait.UseVisualStyleBackColor = false;
+            this.btn_Wait_InRail.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_InRail.Location = new System.Drawing.Point(1177, 53);
+            this.btn_Wait_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Wait_InRail.Name = "btn_Wait_InRail";
+            this.btn_Wait_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_InRail.TabIndex = 467;
+            this.btn_Wait_InRail.Text = "MOVE WAIT";
+            this.btn_Wait_InRail.UseVisualStyleBackColor = false;
             // 
-            // btn_DryWait
+            // btn_Wait_InConveyor
             // 
-            this.btn_DryWait.BackColor = System.Drawing.Color.Gray;
-            this.btn_DryWait.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_DryWait.FlatAppearance.BorderSize = 0;
-            this.btn_DryWait.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_DryWait.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_DryWait.ForeColor = System.Drawing.Color.White;
-            this.btn_DryWait.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_DryWait.Location = new System.Drawing.Point(556, 717);
-            this.btn_DryWait.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_DryWait.Name = "btn_DryWait";
-            this.btn_DryWait.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_DryWait.Size = new System.Drawing.Size(100, 80);
-            this.btn_DryWait.TabIndex = 468;
-            this.btn_DryWait.Text = "MOVE WAIT";
-            this.btn_DryWait.UseVisualStyleBackColor = false;
+            this.btn_Wait_InConveyor.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_InConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_InConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_InConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_InConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_InConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_InConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_InConveyor.Location = new System.Drawing.Point(569, 53);
+            this.btn_Wait_InConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Wait_InConveyor.Name = "btn_Wait_InConveyor";
+            this.btn_Wait_InConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_InConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_InConveyor.TabIndex = 468;
+            this.btn_Wait_InConveyor.Text = "MOVE WAIT";
+            this.btn_Wait_InConveyor.UseVisualStyleBackColor = false;
             // 
-            // btn_unLoading
+            // btn_unLoading_InRail
             // 
-            this.btn_unLoading.BackColor = System.Drawing.Color.Gray;
-            this.btn_unLoading.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_unLoading.FlatAppearance.BorderSize = 0;
-            this.btn_unLoading.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_unLoading.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_unLoading.ForeColor = System.Drawing.Color.White;
-            this.btn_unLoading.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_unLoading.Location = new System.Drawing.Point(1057, 717);
-            this.btn_unLoading.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_unLoading.Name = "btn_unLoading";
-            this.btn_unLoading.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_unLoading.Size = new System.Drawing.Size(100, 80);
-            this.btn_unLoading.TabIndex = 511;
-            this.btn_unLoading.Text = "Un\r\nLoading";
-            this.btn_unLoading.UseVisualStyleBackColor = false;
+            this.btn_unLoading_InRail.BackColor = System.Drawing.Color.Gray;
+            this.btn_unLoading_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_unLoading_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_unLoading_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_unLoading_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_unLoading_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_unLoading_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_unLoading_InRail.Location = new System.Drawing.Point(1057, 717);
+            this.btn_unLoading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_unLoading_InRail.Name = "btn_unLoading_InRail";
+            this.btn_unLoading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_unLoading_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_unLoading_InRail.TabIndex = 511;
+            this.btn_unLoading_InRail.Text = "Un\r\nLoading";
+            this.btn_unLoading_InRail.UseVisualStyleBackColor = false;
             // 
-            // btn_Loading
+            // btn_Loading_InConveyor
             // 
-            this.btn_Loading.BackColor = System.Drawing.Color.Gray;
-            this.btn_Loading.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Loading.FlatAppearance.BorderSize = 0;
-            this.btn_Loading.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Loading.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Loading.ForeColor = System.Drawing.Color.White;
-            this.btn_Loading.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Loading.Location = new System.Drawing.Point(436, 717);
-            this.btn_Loading.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Loading.Name = "btn_Loading";
-            this.btn_Loading.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Loading.Size = new System.Drawing.Size(100, 80);
-            this.btn_Loading.TabIndex = 510;
-            this.btn_Loading.Text = "Loading";
-            this.btn_Loading.UseVisualStyleBackColor = false;
+            this.btn_Loading_InConveyor.BackColor = System.Drawing.Color.Gray;
+            this.btn_Loading_InConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Loading_InConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_Loading_InConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Loading_InConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Loading_InConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_Loading_InConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Loading_InConveyor.Location = new System.Drawing.Point(436, 717);
+            this.btn_Loading_InConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Loading_InConveyor.Name = "btn_Loading_InConveyor";
+            this.btn_Loading_InConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Loading_InConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_Loading_InConveyor.TabIndex = 510;
+            this.btn_Loading_InConveyor.Text = "Loading";
+            this.btn_Loading_InConveyor.UseVisualStyleBackColor = false;
             // 
-            // btn_Send
+            // btn_Send_InRail
             // 
-            this.btn_Send.BackColor = System.Drawing.Color.Gray;
-            this.btn_Send.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Send.FlatAppearance.BorderSize = 0;
-            this.btn_Send.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Send.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Send.ForeColor = System.Drawing.Color.White;
-            this.btn_Send.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Send.Location = new System.Drawing.Point(316, 717);
-            this.btn_Send.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Send.Name = "btn_Send";
-            this.btn_Send.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Send.Size = new System.Drawing.Size(100, 80);
-            this.btn_Send.TabIndex = 509;
-            this.btn_Send.Text = "Send In-Rail";
-            this.btn_Send.UseVisualStyleBackColor = false;
+            this.btn_Send_InRail.BackColor = System.Drawing.Color.Gray;
+            this.btn_Send_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Send_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_Send_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Send_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Send_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Send_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Send_InRail.Location = new System.Drawing.Point(316, 717);
+            this.btn_Send_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Send_InRail.Name = "btn_Send_InRail";
+            this.btn_Send_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Send_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Send_InRail.TabIndex = 509;
+            this.btn_Send_InRail.Text = "Send In-Rail";
+            this.btn_Send_InRail.UseVisualStyleBackColor = false;
             // 
-            // btn_Wait
+            // btn_Align_InRail
             // 
-            this.btn_Wait.BackColor = System.Drawing.Color.Gray;
-            this.btn_Wait.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Wait.FlatAppearance.BorderSize = 0;
-            this.btn_Wait.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Wait.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Wait.ForeColor = System.Drawing.Color.White;
-            this.btn_Wait.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Wait.Location = new System.Drawing.Point(937, 717);
-            this.btn_Wait.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Wait.Name = "btn_Wait";
-            this.btn_Wait.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Wait.Size = new System.Drawing.Size(100, 80);
-            this.btn_Wait.TabIndex = 502;
-            this.btn_Wait.Text = "Align";
-            this.btn_Wait.UseVisualStyleBackColor = false;
+            this.btn_Align_InRail.BackColor = System.Drawing.Color.Gray;
+            this.btn_Align_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Align_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_Align_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Align_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Align_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Align_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Align_InRail.Location = new System.Drawing.Point(937, 717);
+            this.btn_Align_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Align_InRail.Name = "btn_Align_InRail";
+            this.btn_Align_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Align_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Align_InRail.TabIndex = 502;
+            this.btn_Align_InRail.Text = "Align";
+            this.btn_Align_InRail.UseVisualStyleBackColor = false;
             // 
-            // btn_BR
+            // btn_BarcodeRead_InConv
             // 
-            this.btn_BR.BackColor = System.Drawing.Color.Gray;
-            this.btn_BR.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_BR.FlatAppearance.BorderSize = 0;
-            this.btn_BR.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_BR.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_BR.ForeColor = System.Drawing.Color.White;
-            this.btn_BR.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_BR.Location = new System.Drawing.Point(196, 717);
-            this.btn_BR.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_BR.Name = "btn_BR";
-            this.btn_BR.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_BR.Size = new System.Drawing.Size(100, 80);
-            this.btn_BR.TabIndex = 506;
-            this.btn_BR.Text = "Barcode Read";
-            this.btn_BR.UseVisualStyleBackColor = false;
+            this.btn_BarcodeRead_InConv.BackColor = System.Drawing.Color.Gray;
+            this.btn_BarcodeRead_InConv.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_BarcodeRead_InConv.FlatAppearance.BorderSize = 0;
+            this.btn_BarcodeRead_InConv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_BarcodeRead_InConv.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_BarcodeRead_InConv.ForeColor = System.Drawing.Color.White;
+            this.btn_BarcodeRead_InConv.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(196, 717);
+            this.btn_BarcodeRead_InConv.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_BarcodeRead_InConv.Name = "btn_BarcodeRead_InConv";
+            this.btn_BarcodeRead_InConv.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(100, 80);
+            this.btn_BarcodeRead_InConv.TabIndex = 506;
+            this.btn_BarcodeRead_InConv.Text = "Barcode Read";
+            this.btn_BarcodeRead_InConv.UseVisualStyleBackColor = false;
             // 
             // label25
             // 
@@ -478,11 +480,11 @@ namespace SW25.GUI
             this.exPanel1.BorderWidth = 1;
             this.exPanel1.Controls.Add(this.label15);
             this.exPanel1.Controls.Add(this.label7);
-            this.exPanel1.Controls.Add(this.lbl_InBY);
-            this.exPanel1.Controls.Add(this.lbl_InY2);
-            this.exPanel1.Controls.Add(this.lbl_InY1);
-            this.exPanel1.Controls.Add(this.lbl_InR2);
-            this.exPanel1.Controls.Add(this.lbl_InR1);
+            this.exPanel1.Controls.Add(this.lbl_InConBY);
+            this.exPanel1.Controls.Add(this.lbl_InConY2);
+            this.exPanel1.Controls.Add(this.lbl_InConY1);
+            this.exPanel1.Controls.Add(this.lbl_InConR2);
+            this.exPanel1.Controls.Add(this.lbl_InConR1);
             this.exPanel1.Controls.Add(this.label8);
             this.exPanel1.Controls.Add(this.label10);
             this.exPanel1.Controls.Add(this.label13);
@@ -525,75 +527,75 @@ namespace SW25.GUI
             this.label7.Text = "Y2 Axis";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_InBY
+            // lbl_InConBY
             // 
-            this.lbl_InBY.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_InBY.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InBY.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InBY.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_InBY.Location = new System.Drawing.Point(67, 157);
-            this.lbl_InBY.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_InBY.Name = "lbl_InBY";
-            this.lbl_InBY.Size = new System.Drawing.Size(104, 30);
-            this.lbl_InBY.TabIndex = 339;
-            this.lbl_InBY.Text = "000.0000";
-            this.lbl_InBY.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_InConBY.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_InConBY.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InConBY.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InConBY.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_InConBY.Location = new System.Drawing.Point(67, 157);
+            this.lbl_InConBY.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_InConBY.Name = "lbl_InConBY";
+            this.lbl_InConBY.Size = new System.Drawing.Size(104, 30);
+            this.lbl_InConBY.TabIndex = 339;
+            this.lbl_InConBY.Text = "000.0000";
+            this.lbl_InConBY.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_InY2
+            // lbl_InConY2
             // 
-            this.lbl_InY2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_InY2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InY2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InY2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_InY2.Location = new System.Drawing.Point(67, 126);
-            this.lbl_InY2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_InY2.Name = "lbl_InY2";
-            this.lbl_InY2.Size = new System.Drawing.Size(104, 30);
-            this.lbl_InY2.TabIndex = 339;
-            this.lbl_InY2.Text = "000.0000";
-            this.lbl_InY2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_InConY2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_InConY2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InConY2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InConY2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_InConY2.Location = new System.Drawing.Point(67, 126);
+            this.lbl_InConY2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_InConY2.Name = "lbl_InConY2";
+            this.lbl_InConY2.Size = new System.Drawing.Size(104, 30);
+            this.lbl_InConY2.TabIndex = 339;
+            this.lbl_InConY2.Text = "000.0000";
+            this.lbl_InConY2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_InY1
+            // lbl_InConY1
             // 
-            this.lbl_InY1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_InY1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InY1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InY1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_InY1.Location = new System.Drawing.Point(67, 95);
-            this.lbl_InY1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_InY1.Name = "lbl_InY1";
-            this.lbl_InY1.Size = new System.Drawing.Size(104, 30);
-            this.lbl_InY1.TabIndex = 339;
-            this.lbl_InY1.Text = "000.0000";
-            this.lbl_InY1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_InConY1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_InConY1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InConY1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InConY1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_InConY1.Location = new System.Drawing.Point(67, 95);
+            this.lbl_InConY1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_InConY1.Name = "lbl_InConY1";
+            this.lbl_InConY1.Size = new System.Drawing.Size(104, 30);
+            this.lbl_InConY1.TabIndex = 339;
+            this.lbl_InConY1.Text = "000.0000";
+            this.lbl_InConY1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_InR2
+            // lbl_InConR2
             // 
-            this.lbl_InR2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_InR2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InR2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InR2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_InR2.Location = new System.Drawing.Point(67, 64);
-            this.lbl_InR2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_InR2.Name = "lbl_InR2";
-            this.lbl_InR2.Size = new System.Drawing.Size(104, 30);
-            this.lbl_InR2.TabIndex = 339;
-            this.lbl_InR2.Text = "000.0000";
-            this.lbl_InR2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_InConR2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_InConR2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InConR2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InConR2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_InConR2.Location = new System.Drawing.Point(67, 64);
+            this.lbl_InConR2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_InConR2.Name = "lbl_InConR2";
+            this.lbl_InConR2.Size = new System.Drawing.Size(104, 30);
+            this.lbl_InConR2.TabIndex = 339;
+            this.lbl_InConR2.Text = "000.0000";
+            this.lbl_InConR2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_InR1
+            // lbl_InConR1
             // 
-            this.lbl_InR1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_InR1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InR1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InR1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_InR1.Location = new System.Drawing.Point(67, 33);
-            this.lbl_InR1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_InR1.Name = "lbl_InR1";
-            this.lbl_InR1.Size = new System.Drawing.Size(104, 30);
-            this.lbl_InR1.TabIndex = 339;
-            this.lbl_InR1.Text = "000.0000";
-            this.lbl_InR1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_InConR1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_InConR1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InConR1.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InConR1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_InConR1.Location = new System.Drawing.Point(67, 33);
+            this.lbl_InConR1.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_InConR1.Name = "lbl_InConR1";
+            this.lbl_InConR1.Size = new System.Drawing.Size(104, 30);
+            this.lbl_InConR1.TabIndex = 339;
+            this.lbl_InConR1.Text = "000.0000";
+            this.lbl_InConR1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label8
             // 
@@ -627,11 +629,11 @@ namespace SW25.GUI
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.label13.Location = new System.Drawing.Point(47, 9);
+            this.label13.Location = new System.Drawing.Point(22, 9);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(84, 15);
+            this.label13.Size = new System.Drawing.Size(137, 15);
             this.label13.TabIndex = 502;
-            this.label13.Text = "Dry Position";
+            this.label13.Text = "In Conveyor Position";
             // 
             // label14
             // 
@@ -781,41 +783,59 @@ namespace SW25.GUI
             this.label34.Text = "X Axis";
             this.label34.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // btn_Drystop
+            // btn_stop_InConveyor
             // 
-            this.btn_Drystop.BackColor = System.Drawing.Color.IndianRed;
-            this.btn_Drystop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Drystop.FlatAppearance.BorderSize = 0;
-            this.btn_Drystop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Drystop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Drystop.ForeColor = System.Drawing.Color.White;
-            this.btn_Drystop.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Drystop.Location = new System.Drawing.Point(676, 717);
-            this.btn_Drystop.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Drystop.Name = "btn_Drystop";
-            this.btn_Drystop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Drystop.Size = new System.Drawing.Size(100, 80);
-            this.btn_Drystop.TabIndex = 512;
-            this.btn_Drystop.Text = "STOP";
-            this.btn_Drystop.UseVisualStyleBackColor = false;
+            this.btn_stop_InConveyor.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_stop_InConveyor.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_stop_InConveyor.FlatAppearance.BorderSize = 0;
+            this.btn_stop_InConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_stop_InConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_stop_InConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_stop_InConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_stop_InConveyor.Location = new System.Drawing.Point(676, 53);
+            this.btn_stop_InConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_stop_InConveyor.Name = "btn_stop_InConveyor";
+            this.btn_stop_InConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_stop_InConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_stop_InConveyor.TabIndex = 512;
+            this.btn_stop_InConveyor.Text = "STOP";
+            this.btn_stop_InConveyor.UseVisualStyleBackColor = false;
             // 
-            // btn_RailStop
+            // btn_Stop_InRail
             // 
-            this.btn_RailStop.BackColor = System.Drawing.Color.IndianRed;
-            this.btn_RailStop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_RailStop.FlatAppearance.BorderSize = 0;
-            this.btn_RailStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_RailStop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_RailStop.ForeColor = System.Drawing.Color.White;
-            this.btn_RailStop.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_RailStop.Location = new System.Drawing.Point(1297, 717);
-            this.btn_RailStop.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_RailStop.Name = "btn_RailStop";
-            this.btn_RailStop.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_RailStop.Size = new System.Drawing.Size(100, 80);
-            this.btn_RailStop.TabIndex = 513;
-            this.btn_RailStop.Text = "STOP";
-            this.btn_RailStop.UseVisualStyleBackColor = false;
+            this.btn_Stop_InRail.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_Stop_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_Stop_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Stop_InRail.Location = new System.Drawing.Point(1297, 53);
+            this.btn_Stop_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Stop_InRail.Name = "btn_Stop_InRail";
+            this.btn_Stop_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Stop_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Stop_InRail.TabIndex = 513;
+            this.btn_Stop_InRail.Text = "STOP";
+            this.btn_Stop_InRail.UseVisualStyleBackColor = false;
+            // 
+            // btn_Loading_InRail
+            // 
+            this.btn_Loading_InRail.BackColor = System.Drawing.Color.Gray;
+            this.btn_Loading_InRail.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Loading_InRail.FlatAppearance.BorderSize = 0;
+            this.btn_Loading_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Loading_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Loading_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Loading_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Loading_InRail.Location = new System.Drawing.Point(817, 717);
+            this.btn_Loading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Loading_InRail.Name = "btn_Loading_InRail";
+            this.btn_Loading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Loading_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Loading_InRail.TabIndex = 514;
+            this.btn_Loading_InRail.Text = "Loading";
+            this.btn_Loading_InRail.UseVisualStyleBackColor = false;
             // 
             // VwManual_Loader
             // 
@@ -858,18 +878,18 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_RailZ;
         private System.Windows.Forms.Label lbl_RailX;
         private System.Windows.Forms.Label lbl_RailY;
-        private System.Windows.Forms.Label lbl_InY1;
-        private System.Windows.Forms.Label lbl_InR2;
-        private System.Windows.Forms.Button btn_Wait;
-        private System.Windows.Forms.Button btn_BR;
+        private System.Windows.Forms.Label lbl_InConY1;
+        private System.Windows.Forms.Label lbl_InConR2;
+        private System.Windows.Forms.Button btn_Align_InRail;
+        private System.Windows.Forms.Button btn_BarcodeRead_InConv;
         private SwComponent.ExPanel exPanel6;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label lbl_InBY;
-        private System.Windows.Forms.Label lbl_InY2;
-        private System.Windows.Forms.Label lbl_InR1;
-        private System.Windows.Forms.Button btn_Send;
-        private System.Windows.Forms.Button btn_Loading;
-        private System.Windows.Forms.Button btn_unLoading;
+        private System.Windows.Forms.Label lbl_InConBY;
+        private System.Windows.Forms.Label lbl_InConY2;
+        private System.Windows.Forms.Label lbl_InConR1;
+        private System.Windows.Forms.Button btn_Send_InRail;
+        private System.Windows.Forms.Button btn_Loading_InConveyor;
+        private System.Windows.Forms.Button btn_unLoading_InRail;
         private SwComponent.ExPanel exPanel10;
         private System.Windows.Forms.Label label38;
         private System.Windows.Forms.Label label36;
@@ -883,10 +903,11 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label lbl_Name;
-        private System.Windows.Forms.Button btn_RailWait;
-        private System.Windows.Forms.Button btn_DryWait;
+        private System.Windows.Forms.Button btn_Wait_InRail;
+        private System.Windows.Forms.Button btn_Wait_InConveyor;
         private SwComponent.ExLabel2 exLabel21;
-        private System.Windows.Forms.Button btn_RailStop;
-        private System.Windows.Forms.Button btn_Drystop;
+        private System.Windows.Forms.Button btn_Stop_InRail;
+        private System.Windows.Forms.Button btn_stop_InConveyor;
+        private System.Windows.Forms.Button btn_Loading_InRail;
     }
 }

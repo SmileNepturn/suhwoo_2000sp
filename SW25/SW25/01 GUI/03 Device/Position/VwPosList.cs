@@ -46,6 +46,9 @@ namespace SW25.PosUI
         public VwPosList(ESequence seq, EPosType type)
         {
             InitializeComponent();
+
+            this.SetStyle(ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, true); // 더블클릭 허용
+
             _seg = seq;
             _type = type;
             _list = PositionManager.List[seq]
@@ -198,50 +201,144 @@ namespace SW25.PosUI
 
         private void _DrawIO()
         {
+            pnl_In.Padding = new Padding(0);
+            pnl_Out.Padding = new Padding(0);
+
+            const int RowH = 49;
+            const int TotalRows = 10; // 항상 10칸 유지
             var segNo = ((int)_seg + 2).ToString();
-            var inList = Io.Manager.InList.Where(x => x.Group == segNo);
+
+            // ===== IN =====
+            var inList = Io.Manager.InList.Where(x => x.Group == segNo).ToList();
             foreach (var input in inList)
             {
                 Label lbl = new Label
                 {
                     Name = $"lbl_In{input.SwID}",
                     Tag = (EIo)input.SwID,
-                    Width = pnl_In.Width - 10,
-                    Height = 50,
-                    Margin = new Padding(5, 5, 0, 0),
-                    BackColor = Color.LightGray,
+                    Width = pnl_In.Width,
+                    Height = RowH,
+                    Margin = new Padding(0),
+                    BackColor = Color.White, // 전체 흰색
                     Text = input.UiName,
+                    TextAlign = ContentAlignment.MiddleCenter
                 };
+
+                lbl.Paint += (s, e) =>
+                {
+                    using (var pen = new Pen(Color.DarkGray, 1))
+                    {
+                        // 왼쪽 선
+                        e.Graphics.DrawLine(pen, 0, 0, 0, lbl.Height - 1);
+                        // 오른쪽 선
+                        e.Graphics.DrawLine(pen, lbl.Width - 1, 0, lbl.Width - 1, lbl.Height - 1);
+                        // 아래 선
+                        e.Graphics.DrawLine(pen, 0, lbl.Height - 1, lbl.Width, lbl.Height - 1);
+                    }
+                };
+
                 _inLbl.Add(lbl);
                 pnl_In.Controls.Add(lbl);
             }
-            
-            var outList = Io.Manager.OutList.Where(x => x.Group == segNo);
+
+            // 부족하면 빈 칸으로 채움
+            for (int i = inList.Count; i < TotalRows; i++)
+            {
+                Label filler = new Label
+                {
+                    Width = pnl_In.Width,
+                    Height = RowH,
+                    Margin = new Padding(0),
+                    BackColor = Color.White, // 전체 흰색
+                    Text = "",
+                    Enabled = false
+                };
+
+                filler.Paint += (s, e) =>
+                {
+                    using (var pen = new Pen(Color.DarkGray, 1))
+                    {
+                        e.Graphics.DrawLine(pen, 0, 0, 0, filler.Height - 1);
+                        e.Graphics.DrawLine(pen, filler.Width - 1, 0, filler.Width - 1, filler.Height - 1);
+                        e.Graphics.DrawLine(pen, 0, filler.Height - 1, filler.Width, filler.Height - 1);
+                    }
+                };
+
+                pnl_In.Controls.Add(filler);
+            }
+
+            // ===== OUT =====
+            var outList = Io.Manager.OutList.Where(x => x.Group == segNo).ToList();
             foreach (var output in outList)
             {
                 Label lbl = new Label
                 {
                     Name = $"lbl_Out{output.SwID}",
                     Tag = (EIo)output.SwID,
-                    Width = pnl_In.Width - 10,
-                    Height = 50,
-                    Margin = new Padding(5, 5, 0, 0),
-                    BackColor = Color.LightGray,
+                    Width = pnl_Out.Width,
+                    Height = RowH,
+                    Margin = new Padding(0),
+                    BackColor = Color.White, // 전체 흰색
                     Text = output.UiName,
+                    TextAlign = ContentAlignment.MiddleCenter
                 };
-                lbl.Click += _Lbl_Click;
+
+                lbl.Paint += (s, e) =>
+                {
+                    using (var pen = new Pen(Color.DarkGray, 1))
+                    {
+                        e.Graphics.DrawLine(pen, 0, 0, 0, lbl.Height - 1);
+                        e.Graphics.DrawLine(pen, lbl.Width - 1, 0, lbl.Width - 1, lbl.Height - 1);
+                        e.Graphics.DrawLine(pen, 0, lbl.Height - 1, lbl.Width, lbl.Height - 1);
+                    }
+                };
+
+                lbl.DoubleClick += _Lbl_Click;
 
                 _outLbl.Add(lbl);
                 pnl_Out.Controls.Add(lbl);
             }
+
+            for (int i = outList.Count; i < TotalRows; i++)
+            {
+                Label filler = new Label
+                {
+                    Width = pnl_Out.Width,
+                    Height = RowH,
+                    Margin = new Padding(0),
+                    BackColor = Color.White, // 전체 흰색
+                    Text = "",
+                    Enabled = false
+                };
+
+                filler.Paint += (s, e) =>
+                {
+                    using (var pen = new Pen(Color.DarkGray, 1))
+                    {
+                        e.Graphics.DrawLine(pen, 0, 0, 0, filler.Height - 1);
+                        e.Graphics.DrawLine(pen, filler.Width - 1, 0, filler.Width - 1, filler.Height - 1);
+                        e.Graphics.DrawLine(pen, 0, filler.Height - 1, filler.Width, filler.Height - 1);
+                    }
+                };
+
+                pnl_Out.Controls.Add(filler);
+            }
         }
+
 
         private void _Lbl_Click(object sender, EventArgs e)
         {
+            // 마스터 + 버추얼 모드일 때만 허용
+            if (!(Data.IsVirtual && Data.Level == ELevel.MASTER))
+                return;
+
             Label lbl = sender as Label;
+            if (lbl == null) return;
+
             EIo io = (EIo)lbl.Tag;
             Io.Set(io);
         }
+
 
         private void _DrawPos(EPosType type)
         {

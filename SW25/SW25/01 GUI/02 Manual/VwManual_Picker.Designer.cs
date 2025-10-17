@@ -34,49 +34,16 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Picker));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.lbl_Name = new System.Windows.Forms.Label();
-            this.btn_PickUpStage2_Picker2 = new System.Windows.Forms.Button();
-            this.btn_Wait_Picker2 = new System.Windows.Forms.Button();
-            this.btn_Stop_Picker2 = new System.Windows.Forms.Button();
-            this.btn_BottomCleaning_Picker2 = new System.Windows.Forms.Button();
-            this.btn_DryCheck_Picker2 = new System.Windows.Forms.Button();
-            this.btn_PickUpStage1_Picker2 = new System.Windows.Forms.Button();
-            this.label19 = new System.Windows.Forms.Label();
-            this.btn_SpongeCleaning_Picker2 = new System.Windows.Forms.Button();
-            this.btn_PlaceStage2_Picker2 = new System.Windows.Forms.Button();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label22 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
-            this.label26 = new System.Windows.Forms.Label();
-            this.label28 = new System.Windows.Forms.Label();
-            this.label29 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label25 = new System.Windows.Forms.Label();
-            this.checkBox4 = new System.Windows.Forms.CheckBox();
-            this.checkBox3 = new System.Windows.Forms.CheckBox();
-            this.label20 = new System.Windows.Forms.Label();
-            this.lbl_WhlClean = new System.Windows.Forms.Label();
-            this.btn_PlaceDry_Picker2 = new System.Windows.Forms.Button();
-            this.btn_PlaceStage1_Picker1 = new System.Windows.Forms.Button();
-            this.btn_Stop_Picker1 = new System.Windows.Forms.Button();
-            this.btn_PickUpRail_Picker1 = new System.Windows.Forms.Button();
-            this.btn_Wait_Picker1 = new System.Windows.Forms.Button();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.ckb_Ejt = new System.Windows.Forms.CheckBox();
-            this.ckb_Vac1 = new System.Windows.Forms.CheckBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.pnl_Cool = new System.Windows.Forms.Panel();
-            this.label55 = new System.Windows.Forms.Label();
-            this.lbl_Cool = new System.Windows.Forms.Label();
-            this.label68 = new System.Windows.Forms.Label();
-            this.exLabel3 = new SwComponent.ExLabel();
-            this.exLabel2 = new SwComponent.ExLabel();
+            this.exLabel212 = new SwComponent.ExLabel2();
+            this.exLabel213 = new SwComponent.ExLabel2();
+            this.exLabel28 = new SwComponent.ExLabel2();
+            this.exLabel29 = new SwComponent.ExLabel2();
+            this.exLabel210 = new SwComponent.ExLabel2();
+            this.exLabel27 = new SwComponent.ExLabel2();
+            this.exLabel26 = new SwComponent.ExLabel2();
+            this.exLabel25 = new SwComponent.ExLabel2();
+            this.exLabel21 = new SwComponent.ExLabel2();
+            this.exLabel23 = new SwComponent.ExLabel2();
             this.exPanel1 = new SwComponent.ExPanel();
             this.label3 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -93,19 +60,44 @@ namespace SW25.GUI
             this.label33 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
             this.lbl_AixsZ = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.lbl_Name = new System.Windows.Forms.Label();
+            this.btn_PickUpStage2_Picker2 = new System.Windows.Forms.Button();
+            this.btn_Wait_Picker2 = new System.Windows.Forms.Button();
+            this.btn_Stop_Picker2 = new System.Windows.Forms.Button();
+            this.btn_BottomCleaning_Picker2 = new System.Windows.Forms.Button();
+            this.btn_DryCheck_Picker2 = new System.Windows.Forms.Button();
+            this.btn_PickUpStage1_Picker2 = new System.Windows.Forms.Button();
+            this.btn_SpongeCleaning_Picker2 = new System.Windows.Forms.Button();
+            this.btn_PlaceStage2_Picker2 = new System.Windows.Forms.Button();
+            this.label22 = new System.Windows.Forms.Label();
+            this.label29 = new System.Windows.Forms.Label();
+            this.label23 = new System.Windows.Forms.Label();
+            this.label25 = new System.Windows.Forms.Label();
+            this.exLabel3 = new SwComponent.ExLabel();
+            this.checkBox4 = new System.Windows.Forms.CheckBox();
+            this.checkBox3 = new System.Windows.Forms.CheckBox();
+            this.exLabel2 = new SwComponent.ExLabel();
+            this.btn_PlaceDry_Picker2 = new System.Windows.Forms.Button();
+            this.btn_PlaceStage1_Picker1 = new System.Windows.Forms.Button();
+            this.btn_Stop_Picker1 = new System.Windows.Forms.Button();
+            this.btn_PickUpRail_Picker1 = new System.Windows.Forms.Button();
+            this.btn_Wait_Picker1 = new System.Windows.Forms.Button();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.exLabel211 = new SwComponent.ExLabel2();
+            this.exLabel22 = new SwComponent.ExLabel2();
+            this.ckb_Ejt = new System.Windows.Forms.CheckBox();
+            this.ckb_Vac1 = new System.Windows.Forms.CheckBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.exLabel24 = new SwComponent.ExLabel2();
+            this.exLabel214 = new SwComponent.ExLabel2();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
-            this.panel4.SuspendLayout();
-            this.panel6.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.pnl_Cool.SuspendLayout();
             this.exPanel1.SuspendLayout();
             this.exPanel7.SuspendLayout();
+            this.panel4.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
@@ -120,11 +112,16 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
-            this.pnl_View.Controls.Add(this.label4);
-            this.pnl_View.Controls.Add(this.label5);
-            this.pnl_View.Controls.Add(this.label6);
-            this.pnl_View.Controls.Add(this.label2);
-            this.pnl_View.Controls.Add(this.label1);
+            this.pnl_View.Controls.Add(this.exLabel212);
+            this.pnl_View.Controls.Add(this.exLabel213);
+            this.pnl_View.Controls.Add(this.exLabel28);
+            this.pnl_View.Controls.Add(this.exLabel29);
+            this.pnl_View.Controls.Add(this.exLabel210);
+            this.pnl_View.Controls.Add(this.exLabel27);
+            this.pnl_View.Controls.Add(this.exLabel26);
+            this.pnl_View.Controls.Add(this.exLabel25);
+            this.pnl_View.Controls.Add(this.exLabel21);
+            this.pnl_View.Controls.Add(this.exLabel23);
             this.pnl_View.Controls.Add(this.exPanel1);
             this.pnl_View.Controls.Add(this.exPanel7);
             this.pnl_View.Controls.Add(this.lbl_Name);
@@ -134,23 +131,16 @@ namespace SW25.GUI
             this.pnl_View.Controls.Add(this.btn_BottomCleaning_Picker2);
             this.pnl_View.Controls.Add(this.btn_DryCheck_Picker2);
             this.pnl_View.Controls.Add(this.btn_PickUpStage1_Picker2);
-            this.pnl_View.Controls.Add(this.label19);
             this.pnl_View.Controls.Add(this.btn_SpongeCleaning_Picker2);
             this.pnl_View.Controls.Add(this.btn_PlaceStage2_Picker2);
-            this.pnl_View.Controls.Add(this.label21);
             this.pnl_View.Controls.Add(this.label22);
-            this.pnl_View.Controls.Add(this.label24);
-            this.pnl_View.Controls.Add(this.label26);
-            this.pnl_View.Controls.Add(this.label28);
             this.pnl_View.Controls.Add(this.label29);
             this.pnl_View.Controls.Add(this.label23);
             this.pnl_View.Controls.Add(this.label25);
             this.pnl_View.Controls.Add(this.exLabel3);
             this.pnl_View.Controls.Add(this.checkBox4);
             this.pnl_View.Controls.Add(this.checkBox3);
-            this.pnl_View.Controls.Add(this.label20);
             this.pnl_View.Controls.Add(this.exLabel2);
-            this.pnl_View.Controls.Add(this.lbl_WhlClean);
             this.pnl_View.Controls.Add(this.btn_PlaceDry_Picker2);
             this.pnl_View.Controls.Add(this.btn_PlaceStage1_Picker1);
             this.pnl_View.Controls.Add(this.btn_Stop_Picker1);
@@ -168,715 +158,194 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1565, 920);
             this.pnl_View.TabIndex = 189;
             // 
-            // lbl_Name
-            // 
-            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
-            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
-            this.lbl_Name.Name = "lbl_Name";
-            this.lbl_Name.Size = new System.Drawing.Size(174, 60);
-            this.lbl_Name.TabIndex = 515;
-            this.lbl_Name.Text = "Picker";
-            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_PickUpStage2_Picker2
-            // 
-            this.btn_PickUpStage2_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_PickUpStage2_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PickUpStage2_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_PickUpStage2_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PickUpStage2_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PickUpStage2_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_PickUpStage2_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PickUpStage2_Picker2.Location = new System.Drawing.Point(1283, 491);
-            this.btn_PickUpStage2_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PickUpStage2_Picker2.Name = "btn_PickUpStage2_Picker2";
-            this.btn_PickUpStage2_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PickUpStage2_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_PickUpStage2_Picker2.TabIndex = 514;
-            this.btn_PickUpStage2_Picker2.Text = "PickUp Stage2";
-            this.btn_PickUpStage2_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // btn_Wait_Picker2
-            // 
-            this.btn_Wait_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_Wait_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Wait_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_Wait_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Wait_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Wait_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_Wait_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Wait_Picker2.Location = new System.Drawing.Point(1178, 53);
-            this.btn_Wait_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 5, 0);
-            this.btn_Wait_Picker2.Name = "btn_Wait_Picker2";
-            this.btn_Wait_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Wait_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_Wait_Picker2.TabIndex = 473;
-            this.btn_Wait_Picker2.Text = "MOVE WAIT";
-            this.btn_Wait_Picker2.UseVisualStyleBackColor = false;
-            this.btn_Wait_Picker2.Click += new System.EventHandler(this.button5_Click);
-            // 
-            // btn_Stop_Picker2
-            // 
-            this.btn_Stop_Picker2.BackColor = System.Drawing.Color.IndianRed;
-            this.btn_Stop_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_Stop_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Stop_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Stop_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_Stop_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Stop_Picker2.Location = new System.Drawing.Point(1283, 53);
-            this.btn_Stop_Picker2.Margin = new System.Windows.Forms.Padding(0, 20, 0, 0);
-            this.btn_Stop_Picker2.Name = "btn_Stop_Picker2";
-            this.btn_Stop_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Stop_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_Stop_Picker2.TabIndex = 513;
-            this.btn_Stop_Picker2.Text = "STOP";
-            this.btn_Stop_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // btn_BottomCleaning_Picker2
-            // 
-            this.btn_BottomCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_BottomCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_BottomCleaning_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_BottomCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_BottomCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_BottomCleaning_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_BottomCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_BottomCleaning_Picker2.Location = new System.Drawing.Point(1178, 491);
-            this.btn_BottomCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_BottomCleaning_Picker2.Name = "btn_BottomCleaning_Picker2";
-            this.btn_BottomCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_BottomCleaning_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_BottomCleaning_Picker2.TabIndex = 474;
-            this.btn_BottomCleaning_Picker2.Text = "Bottom Cleaning";
-            this.btn_BottomCleaning_Picker2.UseVisualStyleBackColor = false;
-            this.btn_BottomCleaning_Picker2.Click += new System.EventHandler(this.button4_Click);
-            // 
-            // btn_DryCheck_Picker2
-            // 
-            this.btn_DryCheck_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_DryCheck_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_DryCheck_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_DryCheck_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_DryCheck_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_DryCheck_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_DryCheck_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_DryCheck_Picker2.Location = new System.Drawing.Point(1283, 591);
-            this.btn_DryCheck_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_DryCheck_Picker2.Name = "btn_DryCheck_Picker2";
-            this.btn_DryCheck_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_DryCheck_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_DryCheck_Picker2.TabIndex = 508;
-            this.btn_DryCheck_Picker2.Text = "Check Dryer";
-            this.btn_DryCheck_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // btn_PickUpStage1_Picker2
-            // 
-            this.btn_PickUpStage1_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_PickUpStage1_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PickUpStage1_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_PickUpStage1_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PickUpStage1_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PickUpStage1_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_PickUpStage1_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PickUpStage1_Picker2.Location = new System.Drawing.Point(1283, 291);
-            this.btn_PickUpStage1_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PickUpStage1_Picker2.Name = "btn_PickUpStage1_Picker2";
-            this.btn_PickUpStage1_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PickUpStage1_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_PickUpStage1_Picker2.TabIndex = 510;
-            this.btn_PickUpStage1_Picker2.Text = "PickUp Stage1";
-            this.btn_PickUpStage1_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // label19
-            // 
-            this.label19.BackColor = System.Drawing.Color.LightGray;
-            this.label19.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label19.ForeColor = System.Drawing.Color.Black;
-            this.label19.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label19.Location = new System.Drawing.Point(1431, 445);
-            this.label19.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(121, 50);
-            this.label19.TabIndex = 501;
-            this.label19.Text = "Picker-2 IV-1 All";
-            this.label19.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_SpongeCleaning_Picker2
-            // 
-            this.btn_SpongeCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_SpongeCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_SpongeCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_SpongeCleaning_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_SpongeCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_SpongeCleaning_Picker2.Location = new System.Drawing.Point(1178, 291);
-            this.btn_SpongeCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_SpongeCleaning_Picker2.Name = "btn_SpongeCleaning_Picker2";
-            this.btn_SpongeCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_SpongeCleaning_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_SpongeCleaning_Picker2.TabIndex = 510;
-            this.btn_SpongeCleaning_Picker2.Text = "Sponge Cleaning";
-            this.btn_SpongeCleaning_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // btn_PlaceStage2_Picker2
-            // 
-            this.btn_PlaceStage2_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_PlaceStage2_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PlaceStage2_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_PlaceStage2_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PlaceStage2_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PlaceStage2_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_PlaceStage2_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PlaceStage2_Picker2.Location = new System.Drawing.Point(1283, 391);
-            this.btn_PlaceStage2_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PlaceStage2_Picker2.Name = "btn_PlaceStage2_Picker2";
-            this.btn_PlaceStage2_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PlaceStage2_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_PlaceStage2_Picker2.TabIndex = 511;
-            this.btn_PlaceStage2_Picker2.Text = "Place Stage2";
-            this.btn_PlaceStage2_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // label21
-            // 
-            this.label21.BackColor = System.Drawing.Color.LightGray;
-            this.label21.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label21.ForeColor = System.Drawing.Color.Black;
-            this.label21.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label21.Location = new System.Drawing.Point(1429, 335);
-            this.label21.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(121, 50);
-            this.label21.TabIndex = 500;
-            this.label21.Text = "Picker-R Loadcell High";
-            this.label21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label22
-            // 
-            this.label22.BackColor = System.Drawing.Color.LightGray;
-            this.label22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(1429, 275);
-            this.label22.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(121, 50);
-            this.label22.TabIndex = 499;
-            this.label22.Text = "Picker-R Loadcell Normal";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label24
-            // 
-            this.label24.BackColor = System.Drawing.Color.LightGray;
-            this.label24.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label24.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label24.ForeColor = System.Drawing.Color.Black;
-            this.label24.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label24.Location = new System.Drawing.Point(1429, 213);
-            this.label24.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(121, 50);
-            this.label24.TabIndex = 498;
-            this.label24.Text = "Loadcell Low";
-            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label26
-            // 
-            this.label26.BackColor = System.Drawing.Color.LightGray;
-            this.label26.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label26.ForeColor = System.Drawing.Color.Black;
-            this.label26.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label26.Location = new System.Drawing.Point(1429, 118);
-            this.label26.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(121, 50);
-            this.label26.TabIndex = 497;
-            this.label26.Text = "VACUUM";
-            this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label28
-            // 
-            this.label28.BackColor = System.Drawing.Color.LightGray;
-            this.label28.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label28.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label28.ForeColor = System.Drawing.Color.Black;
-            this.label28.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label28.Location = new System.Drawing.Point(1429, 56);
-            this.label28.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(121, 50);
-            this.label28.TabIndex = 496;
-            this.label28.Text = "Air";
-            this.label28.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label29
-            // 
-            this.label29.BackColor = System.Drawing.Color.LightGray;
-            this.label29.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label29.ForeColor = System.Drawing.Color.Black;
-            this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label29.Location = new System.Drawing.Point(14, 490);
-            this.label29.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(121, 50);
-            this.label29.TabIndex = 491;
-            this.label29.Text = "Loadcell High";
-            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label23
-            // 
-            this.label23.BackColor = System.Drawing.Color.LightGray;
-            this.label23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label23.Location = new System.Drawing.Point(14, 430);
-            this.label23.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(121, 50);
-            this.label23.TabIndex = 489;
-            this.label23.Text = "Loadcell Normal";
-            this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label25
-            // 
-            this.label25.BackColor = System.Drawing.Color.LightGray;
-            this.label25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label25.ForeColor = System.Drawing.Color.Black;
-            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label25.Location = new System.Drawing.Point(14, 368);
-            this.label25.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(121, 50);
-            this.label25.TabIndex = 487;
-            this.label25.Text = "Loadcell Low";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // checkBox4
-            // 
-            this.checkBox4.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox4.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox4.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox4.FlatAppearance.BorderSize = 2;
-            this.checkBox4.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox4.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox4.Location = new System.Drawing.Point(1037, 738);
-            this.checkBox4.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(105, 105);
-            this.checkBox4.TabIndex = 485;
-            this.checkBox4.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox4.Text = "90° ROTATION";
-            this.checkBox4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.checkBox4.UseVisualStyleBackColor = false;
-            // 
-            // checkBox3
-            // 
-            this.checkBox3.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox3.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox3.FlatAppearance.BorderSize = 2;
-            this.checkBox3.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox3.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox3.Location = new System.Drawing.Point(468, 738);
-            this.checkBox3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(105, 105);
-            this.checkBox3.TabIndex = 484;
-            this.checkBox3.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox3.Text = "90° ROTATION";
-            this.checkBox3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.checkBox3.UseVisualStyleBackColor = false;
-            // 
-            // label20
-            // 
-            this.label20.BackColor = System.Drawing.Color.LightGray;
-            this.label20.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label20.ForeColor = System.Drawing.Color.Black;
-            this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label20.Location = new System.Drawing.Point(14, 273);
-            this.label20.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(121, 50);
-            this.label20.TabIndex = 482;
-            this.label20.Text = "VACUUM";
-            this.label20.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_WhlClean
-            // 
-            this.lbl_WhlClean.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_WhlClean.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_WhlClean.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.lbl_WhlClean.ForeColor = System.Drawing.Color.Black;
-            this.lbl_WhlClean.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_WhlClean.Location = new System.Drawing.Point(14, 211);
-            this.lbl_WhlClean.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.lbl_WhlClean.Name = "lbl_WhlClean";
-            this.lbl_WhlClean.Size = new System.Drawing.Size(121, 50);
-            this.lbl_WhlClean.TabIndex = 476;
-            this.lbl_WhlClean.Text = "Air";
-            this.lbl_WhlClean.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_PlaceDry_Picker2
-            // 
-            this.btn_PlaceDry_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_PlaceDry_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PlaceDry_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_PlaceDry_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PlaceDry_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PlaceDry_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_PlaceDry_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PlaceDry_Picker2.Location = new System.Drawing.Point(1178, 391);
-            this.btn_PlaceDry_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PlaceDry_Picker2.Name = "btn_PlaceDry_Picker2";
-            this.btn_PlaceDry_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PlaceDry_Picker2.Size = new System.Drawing.Size(100, 80);
-            this.btn_PlaceDry_Picker2.TabIndex = 475;
-            this.btn_PlaceDry_Picker2.Text = "Place Dry";
-            this.btn_PlaceDry_Picker2.UseVisualStyleBackColor = false;
-            this.btn_PlaceDry_Picker2.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // btn_PlaceStage1_Picker1
-            // 
-            this.btn_PlaceStage1_Picker1.BackColor = System.Drawing.Color.Gray;
-            this.btn_PlaceStage1_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PlaceStage1_Picker1.FlatAppearance.BorderSize = 0;
-            this.btn_PlaceStage1_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PlaceStage1_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PlaceStage1_Picker1.ForeColor = System.Drawing.Color.White;
-            this.btn_PlaceStage1_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PlaceStage1_Picker1.Location = new System.Drawing.Point(609, 491);
-            this.btn_PlaceStage1_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PlaceStage1_Picker1.Name = "btn_PlaceStage1_Picker1";
-            this.btn_PlaceStage1_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PlaceStage1_Picker1.Size = new System.Drawing.Size(100, 80);
-            this.btn_PlaceStage1_Picker1.TabIndex = 471;
-            this.btn_PlaceStage1_Picker1.Text = "Place Stage1";
-            this.btn_PlaceStage1_Picker1.UseVisualStyleBackColor = false;
-            this.btn_PlaceStage1_Picker1.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // btn_Stop_Picker1
-            // 
-            this.btn_Stop_Picker1.BackColor = System.Drawing.Color.IndianRed;
-            this.btn_Stop_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop_Picker1.FlatAppearance.BorderSize = 0;
-            this.btn_Stop_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Stop_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Stop_Picker1.ForeColor = System.Drawing.Color.White;
-            this.btn_Stop_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Stop_Picker1.Location = new System.Drawing.Point(609, 53);
-            this.btn_Stop_Picker1.Margin = new System.Windows.Forms.Padding(0, 20, 0, 0);
-            this.btn_Stop_Picker1.Name = "btn_Stop_Picker1";
-            this.btn_Stop_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Stop_Picker1.Size = new System.Drawing.Size(100, 80);
-            this.btn_Stop_Picker1.TabIndex = 465;
-            this.btn_Stop_Picker1.Text = "STOP";
-            this.btn_Stop_Picker1.UseVisualStyleBackColor = false;
-            this.btn_Stop_Picker1.Click += new System.EventHandler(this.btn_stop_Click);
-            // 
-            // btn_PickUpRail_Picker1
-            // 
-            this.btn_PickUpRail_Picker1.BackColor = System.Drawing.Color.Gray;
-            this.btn_PickUpRail_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_PickUpRail_Picker1.FlatAppearance.BorderSize = 0;
-            this.btn_PickUpRail_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_PickUpRail_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_PickUpRail_Picker1.ForeColor = System.Drawing.Color.White;
-            this.btn_PickUpRail_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_PickUpRail_Picker1.Location = new System.Drawing.Point(609, 391);
-            this.btn_PickUpRail_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_PickUpRail_Picker1.Name = "btn_PickUpRail_Picker1";
-            this.btn_PickUpRail_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_PickUpRail_Picker1.Size = new System.Drawing.Size(100, 80);
-            this.btn_PickUpRail_Picker1.TabIndex = 467;
-            this.btn_PickUpRail_Picker1.Text = "PickUp Rail";
-            this.btn_PickUpRail_Picker1.UseVisualStyleBackColor = false;
-            this.btn_PickUpRail_Picker1.Click += new System.EventHandler(this.btn_TClean_Click);
-            // 
-            // btn_Wait_Picker1
-            // 
-            this.btn_Wait_Picker1.BackColor = System.Drawing.Color.Gray;
-            this.btn_Wait_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Wait_Picker1.FlatAppearance.BorderSize = 0;
-            this.btn_Wait_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Wait_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Wait_Picker1.ForeColor = System.Drawing.Color.White;
-            this.btn_Wait_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Wait_Picker1.Location = new System.Drawing.Point(504, 53);
-            this.btn_Wait_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 5, 0);
-            this.btn_Wait_Picker1.Name = "btn_Wait_Picker1";
-            this.btn_Wait_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Wait_Picker1.Size = new System.Drawing.Size(100, 80);
-            this.btn_Wait_Picker1.TabIndex = 466;
-            this.btn_Wait_Picker1.Text = "MOVE WAIT";
-            this.btn_Wait_Picker1.UseVisualStyleBackColor = false;
-            this.btn_Wait_Picker1.Click += new System.EventHandler(this.btn_Wait_Click);
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox1.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox1.FlatAppearance.BorderSize = 2;
-            this.checkBox1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox1.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox1.Location = new System.Drawing.Point(912, 738);
-            this.checkBox1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(105, 105);
-            this.checkBox1.TabIndex = 464;
-            this.checkBox1.Tag = "TABLE\\nEJECT\\n";
-            this.checkBox1.Text = "Picker #2 \r\nEJECT";
-            this.checkBox1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.checkBox1.UseVisualStyleBackColor = false;
-            // 
-            // checkBox2
-            // 
-            this.checkBox2.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox2.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox2.FlatAppearance.BorderSize = 2;
-            this.checkBox2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox2.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox2.Location = new System.Drawing.Point(787, 738);
-            this.checkBox2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(105, 105);
-            this.checkBox2.TabIndex = 461;
-            this.checkBox2.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox2.Text = "Picker #2 VACUUM\r\n";
-            this.checkBox2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.checkBox2.UseVisualStyleBackColor = false;
-            // 
-            // panel4
-            // 
-            this.panel4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel4.BackgroundImage")));
-            this.panel4.Controls.Add(this.panel6);
-            this.panel4.Location = new System.Drawing.Point(773, 148);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(368, 581);
-            this.panel4.TabIndex = 460;
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel6.Controls.Add(this.label11);
-            this.panel6.Controls.Add(this.label12);
-            this.panel6.Controls.Add(this.label13);
-            this.panel6.Location = new System.Drawing.Point(35, 302);
-            this.panel6.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(105, 70);
-            this.panel6.TabIndex = 456;
-            // 
-            // label11
-            // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(70, 20);
-            this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
-            this.label11.Size = new System.Drawing.Size(33, 48);
-            this.label11.TabIndex = 354;
-            this.label11.Text = "MPa";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            // 
-            // label12
-            // 
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.Dock = System.Windows.Forms.DockStyle.Left;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label12.Location = new System.Drawing.Point(0, 20);
-            this.label12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(83, 48);
-            this.label12.TabIndex = 353;
-            this.label12.Text = "00.000";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label13
-            // 
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(0, 0);
-            this.label13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(103, 20);
-            this.label13.TabIndex = 352;
-            this.label13.Text = "Vacuum";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // ckb_Ejt
-            // 
-            this.ckb_Ejt.Appearance = System.Windows.Forms.Appearance.Button;
-            this.ckb_Ejt.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.ckb_Ejt.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.ckb_Ejt.FlatAppearance.BorderSize = 2;
-            this.ckb_Ejt.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.ckb_Ejt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.ckb_Ejt.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.ckb_Ejt.Location = new System.Drawing.Point(343, 738);
-            this.ckb_Ejt.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.ckb_Ejt.Name = "ckb_Ejt";
-            this.ckb_Ejt.Size = new System.Drawing.Size(105, 105);
-            this.ckb_Ejt.TabIndex = 459;
-            this.ckb_Ejt.Tag = "TABLE\\nEJECT\\n";
-            this.ckb_Ejt.Text = "Picker #1 \r\nEJECT";
-            this.ckb_Ejt.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.ckb_Ejt.UseVisualStyleBackColor = false;
-            // 
-            // ckb_Vac1
-            // 
-            this.ckb_Vac1.Appearance = System.Windows.Forms.Appearance.Button;
-            this.ckb_Vac1.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.ckb_Vac1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.ckb_Vac1.FlatAppearance.BorderSize = 2;
-            this.ckb_Vac1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.ckb_Vac1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.ckb_Vac1.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.ckb_Vac1.Location = new System.Drawing.Point(218, 738);
-            this.ckb_Vac1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.ckb_Vac1.Name = "ckb_Vac1";
-            this.ckb_Vac1.Size = new System.Drawing.Size(105, 105);
-            this.ckb_Vac1.TabIndex = 456;
-            this.ckb_Vac1.Tag = "TABLE\\nVACUUM\\n";
-            this.ckb_Vac1.Text = "Picker #1 \r\nVACUUM";
-            this.ckb_Vac1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.ckb_Vac1.UseVisualStyleBackColor = false;
-            // 
-            // panel1
-            // 
-            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
-            this.panel1.Controls.Add(this.pnl_Cool);
-            this.panel1.Location = new System.Drawing.Point(218, 148);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(368, 581);
-            this.panel1.TabIndex = 453;
-            // 
-            // pnl_Cool
-            // 
-            this.pnl_Cool.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.pnl_Cool.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnl_Cool.Controls.Add(this.label55);
-            this.pnl_Cool.Controls.Add(this.lbl_Cool);
-            this.pnl_Cool.Controls.Add(this.label68);
-            this.pnl_Cool.Location = new System.Drawing.Point(36, 302);
-            this.pnl_Cool.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.pnl_Cool.Name = "pnl_Cool";
-            this.pnl_Cool.Size = new System.Drawing.Size(105, 70);
-            this.pnl_Cool.TabIndex = 455;
-            // 
-            // label55
-            // 
-            this.label55.BackColor = System.Drawing.Color.Transparent;
-            this.label55.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label55.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label55.ForeColor = System.Drawing.Color.Black;
-            this.label55.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label55.Location = new System.Drawing.Point(70, 20);
-            this.label55.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label55.Name = "label55";
-            this.label55.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
-            this.label55.Size = new System.Drawing.Size(33, 48);
-            this.label55.TabIndex = 354;
-            this.label55.Text = "MPa";
-            this.label55.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            // 
-            // lbl_Cool
-            // 
-            this.lbl_Cool.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Cool.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbl_Cool.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Cool.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Cool.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Cool.Location = new System.Drawing.Point(0, 20);
-            this.lbl_Cool.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_Cool.Name = "lbl_Cool";
-            this.lbl_Cool.Size = new System.Drawing.Size(83, 48);
-            this.lbl_Cool.TabIndex = 353;
-            this.lbl_Cool.Text = "00.000";
-            this.lbl_Cool.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label68
-            // 
-            this.label68.BackColor = System.Drawing.Color.Transparent;
-            this.label68.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label68.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label68.ForeColor = System.Drawing.Color.Black;
-            this.label68.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label68.Location = new System.Drawing.Point(0, 0);
-            this.label68.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label68.Name = "label68";
-            this.label68.Size = new System.Drawing.Size(103, 20);
-            this.label68.TabIndex = 352;
-            this.label68.Text = "Vacuum";
-            this.label68.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // exLabel3
-            // 
-            this.exLabel3.AutoSize = true;
-            this.exLabel3.BackColor = System.Drawing.Color.White;
-            this.exLabel3.BorderColor = System.Drawing.Color.Black;
-            this.exLabel3.BorderWidth = 1;
-            this.exLabel3.CornerMode = SwComponent.CornerMode.Round;
-            this.exLabel3.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel3.CornerRadius = 7;
-            this.exLabel3.DrawFill = true;
-            this.exLabel3.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.exLabel3.ForeColor = System.Drawing.Color.Black;
-            this.exLabel3.Location = new System.Drawing.Point(783, 10);
-            this.exLabel3.Name = "exLabel3";
-            this.exLabel3.Size = new System.Drawing.Size(623, 23);
-            this.exLabel3.TabIndex = 486;
-            this.exLabel3.Text = "                                                     Picker #2                   " +
-    "                                  ";
-            // 
-            // exLabel2
-            // 
-            this.exLabel2.AutoSize = true;
-            this.exLabel2.BackColor = System.Drawing.Color.White;
-            this.exLabel2.BorderColor = System.Drawing.Color.Black;
-            this.exLabel2.BorderWidth = 1;
-            this.exLabel2.CornerMode = SwComponent.CornerMode.Round;
-            this.exLabel2.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel2.CornerRadius = 7;
-            this.exLabel2.DrawFill = true;
-            this.exLabel2.Font = new System.Drawing.Font("Arial Black", 12F);
-            this.exLabel2.ForeColor = System.Drawing.Color.Black;
-            this.exLabel2.Location = new System.Drawing.Point(214, 10);
-            this.exLabel2.Name = "exLabel2";
-            this.exLabel2.Size = new System.Drawing.Size(543, 23);
-            this.exLabel2.TabIndex = 480;
-            this.exLabel2.Text = "                                             Picker #1                           " +
-    "                  ";
+            // exLabel212
+            // 
+            this.exLabel212.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel212.BorderColor = System.Drawing.Color.Black;
+            this.exLabel212.BorderWidth = 1;
+            this.exLabel212.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel212.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel212.CornerRadius = 15;
+            this.exLabel212.DrawFill = true;
+            this.exLabel212.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel212.ForeColor = System.Drawing.Color.Black;
+            this.exLabel212.Location = new System.Drawing.Point(820, 485);
+            this.exLabel212.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel212.Name = "exLabel212";
+            this.exLabel212.Size = new System.Drawing.Size(99, 26);
+            this.exLabel212.TabIndex = 530;
+            this.exLabel212.Text = "Air  ";
+            this.exLabel212.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel213
+            // 
+            this.exLabel213.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel213.BorderColor = System.Drawing.Color.Black;
+            this.exLabel213.BorderWidth = 1;
+            this.exLabel213.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel213.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel213.CornerRadius = 15;
+            this.exLabel213.DrawFill = true;
+            this.exLabel213.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel213.ForeColor = System.Drawing.Color.Black;
+            this.exLabel213.Location = new System.Drawing.Point(820, 514);
+            this.exLabel213.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel213.Name = "exLabel213";
+            this.exLabel213.Size = new System.Drawing.Size(99, 26);
+            this.exLabel213.TabIndex = 529;
+            this.exLabel213.Text = "Vacuum";
+            this.exLabel213.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel28
+            // 
+            this.exLabel28.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel28.BorderColor = System.Drawing.Color.Black;
+            this.exLabel28.BorderWidth = 1;
+            this.exLabel28.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel28.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel28.CornerRadius = 15;
+            this.exLabel28.DrawFill = true;
+            this.exLabel28.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel28.ForeColor = System.Drawing.Color.Black;
+            this.exLabel28.Location = new System.Drawing.Point(820, 556);
+            this.exLabel28.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel28.Name = "exLabel28";
+            this.exLabel28.Size = new System.Drawing.Size(99, 26);
+            this.exLabel28.TabIndex = 528;
+            this.exLabel28.Text = "IV-1 All";
+            this.exLabel28.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel29
+            // 
+            this.exLabel29.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel29.BorderColor = System.Drawing.Color.Black;
+            this.exLabel29.BorderWidth = 1;
+            this.exLabel29.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel29.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel29.CornerRadius = 15;
+            this.exLabel29.DrawFill = true;
+            this.exLabel29.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel29.ForeColor = System.Drawing.Color.Black;
+            this.exLabel29.Location = new System.Drawing.Point(820, 585);
+            this.exLabel29.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel29.Name = "exLabel29";
+            this.exLabel29.Size = new System.Drawing.Size(99, 26);
+            this.exLabel29.TabIndex = 527;
+            this.exLabel29.Text = "IV-1 Busy";
+            this.exLabel29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel210
+            // 
+            this.exLabel210.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel210.BorderColor = System.Drawing.Color.Black;
+            this.exLabel210.BorderWidth = 1;
+            this.exLabel210.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel210.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel210.CornerRadius = 15;
+            this.exLabel210.DrawFill = true;
+            this.exLabel210.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel210.ForeColor = System.Drawing.Color.Black;
+            this.exLabel210.Location = new System.Drawing.Point(820, 614);
+            this.exLabel210.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel210.Name = "exLabel210";
+            this.exLabel210.Size = new System.Drawing.Size(99, 26);
+            this.exLabel210.TabIndex = 526;
+            this.exLabel210.Text = "IV-1 Error";
+            this.exLabel210.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel27
+            // 
+            this.exLabel27.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel27.BorderColor = System.Drawing.Color.Black;
+            this.exLabel27.BorderWidth = 1;
+            this.exLabel27.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel27.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel27.CornerRadius = 15;
+            this.exLabel27.DrawFill = true;
+            this.exLabel27.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel27.ForeColor = System.Drawing.Color.Black;
+            this.exLabel27.Location = new System.Drawing.Point(820, 657);
+            this.exLabel27.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel27.Name = "exLabel27";
+            this.exLabel27.Size = new System.Drawing.Size(99, 26);
+            this.exLabel27.TabIndex = 525;
+            this.exLabel27.Text = "IV-2 All";
+            this.exLabel27.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel26
+            // 
+            this.exLabel26.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel26.BorderColor = System.Drawing.Color.Black;
+            this.exLabel26.BorderWidth = 1;
+            this.exLabel26.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel26.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel26.CornerRadius = 15;
+            this.exLabel26.DrawFill = true;
+            this.exLabel26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel26.ForeColor = System.Drawing.Color.Black;
+            this.exLabel26.Location = new System.Drawing.Point(820, 686);
+            this.exLabel26.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel26.Name = "exLabel26";
+            this.exLabel26.Size = new System.Drawing.Size(99, 26);
+            this.exLabel26.TabIndex = 524;
+            this.exLabel26.Text = "IV-2 Busy";
+            this.exLabel26.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel25
+            // 
+            this.exLabel25.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel25.BorderColor = System.Drawing.Color.Black;
+            this.exLabel25.BorderWidth = 1;
+            this.exLabel25.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel25.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel25.CornerRadius = 15;
+            this.exLabel25.DrawFill = true;
+            this.exLabel25.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel25.ForeColor = System.Drawing.Color.Black;
+            this.exLabel25.Location = new System.Drawing.Point(820, 715);
+            this.exLabel25.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel25.Name = "exLabel25";
+            this.exLabel25.Size = new System.Drawing.Size(99, 26);
+            this.exLabel25.TabIndex = 523;
+            this.exLabel25.Text = "IV-2 Error";
+            this.exLabel25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel21
+            // 
+            this.exLabel21.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel21.BorderColor = System.Drawing.Color.Black;
+            this.exLabel21.BorderWidth = 1;
+            this.exLabel21.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel21.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel21.CornerRadius = 15;
+            this.exLabel21.DrawFill = true;
+            this.exLabel21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel21.ForeColor = System.Drawing.Color.Black;
+            this.exLabel21.Location = new System.Drawing.Point(196, 684);
+            this.exLabel21.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel21.Name = "exLabel21";
+            this.exLabel21.Size = new System.Drawing.Size(86, 26);
+            this.exLabel21.TabIndex = 522;
+            this.exLabel21.Text = "Air  ";
+            this.exLabel21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel23
+            // 
+            this.exLabel23.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel23.BorderColor = System.Drawing.Color.Black;
+            this.exLabel23.BorderWidth = 1;
+            this.exLabel23.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel23.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel23.CornerRadius = 15;
+            this.exLabel23.DrawFill = true;
+            this.exLabel23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel23.ForeColor = System.Drawing.Color.Black;
+            this.exLabel23.Location = new System.Drawing.Point(196, 715);
+            this.exLabel23.Name = "exLabel23";
+            this.exLabel23.Size = new System.Drawing.Size(86, 26);
+            this.exLabel23.TabIndex = 521;
+            this.exLabel23.Text = "Vacuum";
+            this.exLabel23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // exPanel1
             // 
@@ -895,7 +364,7 @@ namespace SW25.GUI
             this.exPanel1.CornerRadius = 12;
             this.exPanel1.DrawFill = true;
             this.exPanel1.ForeColor = System.Drawing.Color.Black;
-            this.exPanel1.Location = new System.Drawing.Point(787, 65);
+            this.exPanel1.Location = new System.Drawing.Point(909, 65);
             this.exPanel1.Name = "exPanel1";
             this.exPanel1.Size = new System.Drawing.Size(172, 126);
             this.exPanel1.TabIndex = 509;
@@ -1011,7 +480,7 @@ namespace SW25.GUI
             this.exPanel7.CornerRadius = 12;
             this.exPanel7.DrawFill = true;
             this.exPanel7.ForeColor = System.Drawing.Color.Black;
-            this.exPanel7.Location = new System.Drawing.Point(218, 65);
+            this.exPanel7.Location = new System.Drawing.Point(241, 65);
             this.exPanel7.Name = "exPanel7";
             this.exPanel7.Size = new System.Drawing.Size(172, 126);
             this.exPanel7.TabIndex = 508;
@@ -1110,80 +579,570 @@ namespace SW25.GUI
             this.lbl_AixsZ.Text = "000.0000";
             this.lbl_AixsZ.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label1
+            // lbl_Name
             // 
-            this.label1.BackColor = System.Drawing.Color.LightGray;
-            this.label1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(1431, 505);
-            this.label1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(121, 50);
-            this.label1.TabIndex = 516;
-            this.label1.Text = "Picker-2 IV-1 Busy";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
+            this.lbl_Name.Name = "lbl_Name";
+            this.lbl_Name.Size = new System.Drawing.Size(174, 60);
+            this.lbl_Name.TabIndex = 515;
+            this.lbl_Name.Text = "Picker";
+            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // btn_PickUpStage2_Picker2
             // 
-            this.label2.BackColor = System.Drawing.Color.LightGray;
-            this.label2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(1431, 565);
-            this.label2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(121, 50);
-            this.label2.TabIndex = 517;
-            this.label2.Text = "Picker-2 IV-1 Error";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_PickUpStage2_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_PickUpStage2_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PickUpStage2_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_PickUpStage2_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PickUpStage2_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PickUpStage2_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_PickUpStage2_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PickUpStage2_Picker2.Location = new System.Drawing.Point(1324, 348);
+            this.btn_PickUpStage2_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PickUpStage2_Picker2.Name = "btn_PickUpStage2_Picker2";
+            this.btn_PickUpStage2_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PickUpStage2_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_PickUpStage2_Picker2.TabIndex = 514;
+            this.btn_PickUpStage2_Picker2.Text = "PickUp Stage2";
+            this.btn_PickUpStage2_Picker2.UseVisualStyleBackColor = false;
             // 
-            // label4
+            // btn_Wait_Picker2
             // 
-            this.label4.BackColor = System.Drawing.Color.LightGray;
-            this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label4.ForeColor = System.Drawing.Color.Black;
-            this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(1431, 787);
-            this.label4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(121, 50);
-            this.label4.TabIndex = 520;
-            this.label4.Text = "Picker-2 IV-2 Error";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_Wait_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_Picker2.Location = new System.Drawing.Point(1324, 48);
+            this.btn_Wait_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 5, 0);
+            this.btn_Wait_Picker2.Name = "btn_Wait_Picker2";
+            this.btn_Wait_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_Picker2.TabIndex = 473;
+            this.btn_Wait_Picker2.Text = "MOVE WAIT";
+            this.btn_Wait_Picker2.UseVisualStyleBackColor = false;
+            this.btn_Wait_Picker2.Click += new System.EventHandler(this.button5_Click);
             // 
-            // label5
+            // btn_Stop_Picker2
             // 
-            this.label5.BackColor = System.Drawing.Color.LightGray;
-            this.label5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label5.ForeColor = System.Drawing.Color.Black;
-            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(1431, 727);
-            this.label5.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(121, 50);
-            this.label5.TabIndex = 519;
-            this.label5.Text = "Picker-2 IV-2 Busy";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_Stop_Picker2.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_Stop_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_Stop_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Stop_Picker2.Location = new System.Drawing.Point(1429, 48);
+            this.btn_Stop_Picker2.Margin = new System.Windows.Forms.Padding(0, 20, 0, 0);
+            this.btn_Stop_Picker2.Name = "btn_Stop_Picker2";
+            this.btn_Stop_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Stop_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_Stop_Picker2.TabIndex = 513;
+            this.btn_Stop_Picker2.Text = "STOP";
+            this.btn_Stop_Picker2.UseVisualStyleBackColor = false;
             // 
-            // label6
+            // btn_BottomCleaning_Picker2
             // 
-            this.label6.BackColor = System.Drawing.Color.LightGray;
-            this.label6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(1431, 667);
-            this.label6.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(121, 50);
-            this.label6.TabIndex = 518;
-            this.label6.Text = "Picker-2 IV-2 All";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_BottomCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_BottomCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_BottomCleaning_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_BottomCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_BottomCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_BottomCleaning_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_BottomCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_BottomCleaning_Picker2.Location = new System.Drawing.Point(1324, 748);
+            this.btn_BottomCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_BottomCleaning_Picker2.Name = "btn_BottomCleaning_Picker2";
+            this.btn_BottomCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_BottomCleaning_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_BottomCleaning_Picker2.TabIndex = 474;
+            this.btn_BottomCleaning_Picker2.Text = "Bottom Cleaning";
+            this.btn_BottomCleaning_Picker2.UseVisualStyleBackColor = false;
+            this.btn_BottomCleaning_Picker2.Click += new System.EventHandler(this.button4_Click);
+            // 
+            // btn_DryCheck_Picker2
+            // 
+            this.btn_DryCheck_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_DryCheck_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_DryCheck_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_DryCheck_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_DryCheck_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_DryCheck_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_DryCheck_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_DryCheck_Picker2.Location = new System.Drawing.Point(1324, 448);
+            this.btn_DryCheck_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_DryCheck_Picker2.Name = "btn_DryCheck_Picker2";
+            this.btn_DryCheck_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_DryCheck_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_DryCheck_Picker2.TabIndex = 508;
+            this.btn_DryCheck_Picker2.Text = "Check Dryer";
+            this.btn_DryCheck_Picker2.UseVisualStyleBackColor = false;
+            // 
+            // btn_PickUpStage1_Picker2
+            // 
+            this.btn_PickUpStage1_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_PickUpStage1_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PickUpStage1_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_PickUpStage1_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PickUpStage1_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PickUpStage1_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_PickUpStage1_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PickUpStage1_Picker2.Location = new System.Drawing.Point(1324, 148);
+            this.btn_PickUpStage1_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PickUpStage1_Picker2.Name = "btn_PickUpStage1_Picker2";
+            this.btn_PickUpStage1_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PickUpStage1_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_PickUpStage1_Picker2.TabIndex = 510;
+            this.btn_PickUpStage1_Picker2.Text = "PickUp Stage1";
+            this.btn_PickUpStage1_Picker2.UseVisualStyleBackColor = false;
+            // 
+            // btn_SpongeCleaning_Picker2
+            // 
+            this.btn_SpongeCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_SpongeCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SpongeCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_SpongeCleaning_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_SpongeCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_SpongeCleaning_Picker2.Location = new System.Drawing.Point(1324, 548);
+            this.btn_SpongeCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_SpongeCleaning_Picker2.Name = "btn_SpongeCleaning_Picker2";
+            this.btn_SpongeCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_SpongeCleaning_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_SpongeCleaning_Picker2.TabIndex = 510;
+            this.btn_SpongeCleaning_Picker2.Text = "Sponge Cleaning";
+            this.btn_SpongeCleaning_Picker2.UseVisualStyleBackColor = false;
+            // 
+            // btn_PlaceStage2_Picker2
+            // 
+            this.btn_PlaceStage2_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_PlaceStage2_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PlaceStage2_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_PlaceStage2_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PlaceStage2_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PlaceStage2_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_PlaceStage2_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PlaceStage2_Picker2.Location = new System.Drawing.Point(1324, 248);
+            this.btn_PlaceStage2_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PlaceStage2_Picker2.Name = "btn_PlaceStage2_Picker2";
+            this.btn_PlaceStage2_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PlaceStage2_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_PlaceStage2_Picker2.TabIndex = 511;
+            this.btn_PlaceStage2_Picker2.Text = "Place Stage2";
+            this.btn_PlaceStage2_Picker2.UseVisualStyleBackColor = false;
+            // 
+            // label22
+            // 
+            this.label22.BackColor = System.Drawing.Color.LightGray;
+            this.label22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label22.ForeColor = System.Drawing.Color.Black;
+            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label22.Location = new System.Drawing.Point(1444, 248);
+            this.label22.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(121, 50);
+            this.label22.TabIndex = 499;
+            this.label22.Text = "Picker-R Loadcell Normal";
+            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label29
+            // 
+            this.label29.BackColor = System.Drawing.Color.LightGray;
+            this.label29.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label29.ForeColor = System.Drawing.Color.Black;
+            this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label29.Location = new System.Drawing.Point(14, 490);
+            this.label29.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label29.Name = "label29";
+            this.label29.Size = new System.Drawing.Size(121, 50);
+            this.label29.TabIndex = 491;
+            this.label29.Text = "Loadcell High";
+            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label23
+            // 
+            this.label23.BackColor = System.Drawing.Color.LightGray;
+            this.label23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label23.ForeColor = System.Drawing.Color.Black;
+            this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label23.Location = new System.Drawing.Point(14, 430);
+            this.label23.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(121, 50);
+            this.label23.TabIndex = 489;
+            this.label23.Text = "Loadcell Normal";
+            this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label25
+            // 
+            this.label25.BackColor = System.Drawing.Color.LightGray;
+            this.label25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label25.ForeColor = System.Drawing.Color.Black;
+            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label25.Location = new System.Drawing.Point(14, 368);
+            this.label25.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(121, 50);
+            this.label25.TabIndex = 487;
+            this.label25.Text = "Loadcell Low";
+            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel3
+            // 
+            this.exLabel3.AutoSize = true;
+            this.exLabel3.BackColor = System.Drawing.Color.White;
+            this.exLabel3.BorderColor = System.Drawing.Color.Black;
+            this.exLabel3.BorderWidth = 1;
+            this.exLabel3.CornerMode = SwComponent.CornerMode.Round;
+            this.exLabel3.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel3.CornerRadius = 7;
+            this.exLabel3.DrawFill = true;
+            this.exLabel3.Font = new System.Drawing.Font("Arial Black", 12F);
+            this.exLabel3.ForeColor = System.Drawing.Color.Black;
+            this.exLabel3.Location = new System.Drawing.Point(905, 10);
+            this.exLabel3.Name = "exLabel3";
+            this.exLabel3.Size = new System.Drawing.Size(623, 23);
+            this.exLabel3.TabIndex = 486;
+            this.exLabel3.Text = "                                                     Picker #2                   " +
+    "                                  ";
+            // 
+            // checkBox4
+            // 
+            this.checkBox4.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox4.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox4.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox4.FlatAppearance.BorderSize = 2;
+            this.checkBox4.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox4.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox4.Location = new System.Drawing.Point(1158, 790);
+            this.checkBox4.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox4.Name = "checkBox4";
+            this.checkBox4.Size = new System.Drawing.Size(105, 105);
+            this.checkBox4.TabIndex = 485;
+            this.checkBox4.Tag = "TABLE\\nVACUUM\\n";
+            this.checkBox4.Text = "90° ROTATION";
+            this.checkBox4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.checkBox4.UseVisualStyleBackColor = false;
+            // 
+            // checkBox3
+            // 
+            this.checkBox3.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox3.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox3.FlatAppearance.BorderSize = 2;
+            this.checkBox3.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox3.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox3.Location = new System.Drawing.Point(495, 790);
+            this.checkBox3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox3.Name = "checkBox3";
+            this.checkBox3.Size = new System.Drawing.Size(105, 105);
+            this.checkBox3.TabIndex = 484;
+            this.checkBox3.Tag = "TABLE\\nVACUUM\\n";
+            this.checkBox3.Text = "90° ROTATION";
+            this.checkBox3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.checkBox3.UseVisualStyleBackColor = false;
+            // 
+            // exLabel2
+            // 
+            this.exLabel2.AutoSize = true;
+            this.exLabel2.BackColor = System.Drawing.Color.White;
+            this.exLabel2.BorderColor = System.Drawing.Color.Black;
+            this.exLabel2.BorderWidth = 1;
+            this.exLabel2.CornerMode = SwComponent.CornerMode.Round;
+            this.exLabel2.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel2.CornerRadius = 7;
+            this.exLabel2.DrawFill = true;
+            this.exLabel2.Font = new System.Drawing.Font("Arial Black", 12F);
+            this.exLabel2.ForeColor = System.Drawing.Color.Black;
+            this.exLabel2.Location = new System.Drawing.Point(237, 10);
+            this.exLabel2.Name = "exLabel2";
+            this.exLabel2.Size = new System.Drawing.Size(543, 23);
+            this.exLabel2.TabIndex = 480;
+            this.exLabel2.Text = "                                             Picker #1                           " +
+    "                  ";
+            // 
+            // btn_PlaceDry_Picker2
+            // 
+            this.btn_PlaceDry_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_PlaceDry_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PlaceDry_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_PlaceDry_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PlaceDry_Picker2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PlaceDry_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_PlaceDry_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PlaceDry_Picker2.Location = new System.Drawing.Point(1324, 648);
+            this.btn_PlaceDry_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PlaceDry_Picker2.Name = "btn_PlaceDry_Picker2";
+            this.btn_PlaceDry_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PlaceDry_Picker2.Size = new System.Drawing.Size(100, 80);
+            this.btn_PlaceDry_Picker2.TabIndex = 475;
+            this.btn_PlaceDry_Picker2.Text = "Place Dry";
+            this.btn_PlaceDry_Picker2.UseVisualStyleBackColor = false;
+            this.btn_PlaceDry_Picker2.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btn_PlaceStage1_Picker1
+            // 
+            this.btn_PlaceStage1_Picker1.BackColor = System.Drawing.Color.Gray;
+            this.btn_PlaceStage1_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PlaceStage1_Picker1.FlatAppearance.BorderSize = 0;
+            this.btn_PlaceStage1_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PlaceStage1_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PlaceStage1_Picker1.ForeColor = System.Drawing.Color.White;
+            this.btn_PlaceStage1_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PlaceStage1_Picker1.Location = new System.Drawing.Point(632, 491);
+            this.btn_PlaceStage1_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PlaceStage1_Picker1.Name = "btn_PlaceStage1_Picker1";
+            this.btn_PlaceStage1_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PlaceStage1_Picker1.Size = new System.Drawing.Size(100, 80);
+            this.btn_PlaceStage1_Picker1.TabIndex = 471;
+            this.btn_PlaceStage1_Picker1.Text = "Place Stage1";
+            this.btn_PlaceStage1_Picker1.UseVisualStyleBackColor = false;
+            this.btn_PlaceStage1_Picker1.Click += new System.EventHandler(this.button2_Click);
+            // 
+            // btn_Stop_Picker1
+            // 
+            this.btn_Stop_Picker1.BackColor = System.Drawing.Color.IndianRed;
+            this.btn_Stop_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Stop_Picker1.FlatAppearance.BorderSize = 0;
+            this.btn_Stop_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Stop_Picker1.ForeColor = System.Drawing.Color.White;
+            this.btn_Stop_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Stop_Picker1.Location = new System.Drawing.Point(632, 53);
+            this.btn_Stop_Picker1.Margin = new System.Windows.Forms.Padding(0, 20, 0, 0);
+            this.btn_Stop_Picker1.Name = "btn_Stop_Picker1";
+            this.btn_Stop_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Stop_Picker1.Size = new System.Drawing.Size(100, 80);
+            this.btn_Stop_Picker1.TabIndex = 465;
+            this.btn_Stop_Picker1.Text = "STOP";
+            this.btn_Stop_Picker1.UseVisualStyleBackColor = false;
+            this.btn_Stop_Picker1.Click += new System.EventHandler(this.btn_stop_Click);
+            // 
+            // btn_PickUpRail_Picker1
+            // 
+            this.btn_PickUpRail_Picker1.BackColor = System.Drawing.Color.Gray;
+            this.btn_PickUpRail_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_PickUpRail_Picker1.FlatAppearance.BorderSize = 0;
+            this.btn_PickUpRail_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_PickUpRail_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_PickUpRail_Picker1.ForeColor = System.Drawing.Color.White;
+            this.btn_PickUpRail_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_PickUpRail_Picker1.Location = new System.Drawing.Point(632, 391);
+            this.btn_PickUpRail_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_PickUpRail_Picker1.Name = "btn_PickUpRail_Picker1";
+            this.btn_PickUpRail_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_PickUpRail_Picker1.Size = new System.Drawing.Size(100, 80);
+            this.btn_PickUpRail_Picker1.TabIndex = 467;
+            this.btn_PickUpRail_Picker1.Text = "PickUp Rail";
+            this.btn_PickUpRail_Picker1.UseVisualStyleBackColor = false;
+            this.btn_PickUpRail_Picker1.Click += new System.EventHandler(this.btn_TClean_Click);
+            // 
+            // btn_Wait_Picker1
+            // 
+            this.btn_Wait_Picker1.BackColor = System.Drawing.Color.Gray;
+            this.btn_Wait_Picker1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Wait_Picker1.FlatAppearance.BorderSize = 0;
+            this.btn_Wait_Picker1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Wait_Picker1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Wait_Picker1.ForeColor = System.Drawing.Color.White;
+            this.btn_Wait_Picker1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Wait_Picker1.Location = new System.Drawing.Point(527, 53);
+            this.btn_Wait_Picker1.Margin = new System.Windows.Forms.Padding(20, 20, 5, 0);
+            this.btn_Wait_Picker1.Name = "btn_Wait_Picker1";
+            this.btn_Wait_Picker1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Wait_Picker1.Size = new System.Drawing.Size(100, 80);
+            this.btn_Wait_Picker1.TabIndex = 466;
+            this.btn_Wait_Picker1.Text = "MOVE WAIT";
+            this.btn_Wait_Picker1.UseVisualStyleBackColor = false;
+            this.btn_Wait_Picker1.Click += new System.EventHandler(this.btn_Wait_Click);
+            // 
+            // checkBox1
+            // 
+            this.checkBox1.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox1.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox1.FlatAppearance.BorderSize = 2;
+            this.checkBox1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox1.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox1.Location = new System.Drawing.Point(1033, 790);
+            this.checkBox1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(105, 105);
+            this.checkBox1.TabIndex = 464;
+            this.checkBox1.Tag = "TABLE\\nEJECT\\n";
+            this.checkBox1.Text = "Picker #2 \r\nEJECT";
+            this.checkBox1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.checkBox1.UseVisualStyleBackColor = false;
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox2.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox2.FlatAppearance.BorderSize = 2;
+            this.checkBox2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox2.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox2.Location = new System.Drawing.Point(908, 790);
+            this.checkBox2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(105, 105);
+            this.checkBox2.TabIndex = 461;
+            this.checkBox2.Tag = "TABLE\\nVACUUM\\n";
+            this.checkBox2.Text = "Picker #2 VACUUM\r\n";
+            this.checkBox2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.checkBox2.UseVisualStyleBackColor = false;
+            // 
+            // panel4
+            // 
+            this.panel4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel4.BackgroundImage")));
+            this.panel4.Controls.Add(this.exLabel211);
+            this.panel4.Controls.Add(this.exLabel22);
+            this.panel4.Location = new System.Drawing.Point(895, 148);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(368, 581);
+            this.panel4.TabIndex = 460;
+            // 
+            // exLabel211
+            // 
+            this.exLabel211.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel211.BorderColor = System.Drawing.Color.Black;
+            this.exLabel211.BorderWidth = 1;
+            this.exLabel211.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel211.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel211.CornerRadius = 15;
+            this.exLabel211.DrawFill = true;
+            this.exLabel211.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel211.ForeColor = System.Drawing.Color.Black;
+            this.exLabel211.Location = new System.Drawing.Point(226, 211);
+            this.exLabel211.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel211.Name = "exLabel211";
+            this.exLabel211.Size = new System.Drawing.Size(83, 26);
+            this.exLabel211.TabIndex = 524;
+            this.exLabel211.Text = "Loadcell ";
+            this.exLabel211.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel22
+            // 
+            this.exLabel22.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel22.BorderColor = System.Drawing.Color.Black;
+            this.exLabel22.BorderWidth = 1;
+            this.exLabel22.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel22.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel22.CornerRadius = 15;
+            this.exLabel22.DrawFill = true;
+            this.exLabel22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel22.ForeColor = System.Drawing.Color.Black;
+            this.exLabel22.Location = new System.Drawing.Point(194, 505);
+            this.exLabel22.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel22.Name = "exLabel22";
+            this.exLabel22.Size = new System.Drawing.Size(83, 26);
+            this.exLabel22.TabIndex = 523;
+            this.exLabel22.Text = "Loadcell ";
+            this.exLabel22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // ckb_Ejt
+            // 
+            this.ckb_Ejt.Appearance = System.Windows.Forms.Appearance.Button;
+            this.ckb_Ejt.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.ckb_Ejt.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.ckb_Ejt.FlatAppearance.BorderSize = 2;
+            this.ckb_Ejt.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.ckb_Ejt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ckb_Ejt.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.ckb_Ejt.Location = new System.Drawing.Point(370, 790);
+            this.ckb_Ejt.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.ckb_Ejt.Name = "ckb_Ejt";
+            this.ckb_Ejt.Size = new System.Drawing.Size(105, 105);
+            this.ckb_Ejt.TabIndex = 459;
+            this.ckb_Ejt.Tag = "TABLE\\nEJECT\\n";
+            this.ckb_Ejt.Text = "Picker #1 \r\nEJECT";
+            this.ckb_Ejt.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.ckb_Ejt.UseVisualStyleBackColor = false;
+            // 
+            // ckb_Vac1
+            // 
+            this.ckb_Vac1.Appearance = System.Windows.Forms.Appearance.Button;
+            this.ckb_Vac1.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.ckb_Vac1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.ckb_Vac1.FlatAppearance.BorderSize = 2;
+            this.ckb_Vac1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.ckb_Vac1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.ckb_Vac1.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.ckb_Vac1.Location = new System.Drawing.Point(245, 790);
+            this.ckb_Vac1.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.ckb_Vac1.Name = "ckb_Vac1";
+            this.ckb_Vac1.Size = new System.Drawing.Size(105, 105);
+            this.ckb_Vac1.TabIndex = 456;
+            this.ckb_Vac1.Tag = "TABLE\\nVACUUM\\n";
+            this.ckb_Vac1.Text = "Picker #1 \r\nVACUUM";
+            this.ckb_Vac1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.ckb_Vac1.UseVisualStyleBackColor = false;
+            // 
+            // panel1
+            // 
+            this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
+            this.panel1.Controls.Add(this.exLabel214);
+            this.panel1.Controls.Add(this.exLabel24);
+            this.panel1.Location = new System.Drawing.Point(266, 180);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(346, 548);
+            this.panel1.TabIndex = 453;
+            // 
+            // exLabel24
+            // 
+            this.exLabel24.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel24.BorderColor = System.Drawing.Color.Black;
+            this.exLabel24.BorderWidth = 1;
+            this.exLabel24.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel24.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel24.CornerRadius = 15;
+            this.exLabel24.DrawFill = true;
+            this.exLabel24.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel24.ForeColor = System.Drawing.Color.Black;
+            this.exLabel24.Location = new System.Drawing.Point(64, 405);
+            this.exLabel24.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel24.Name = "exLabel24";
+            this.exLabel24.Size = new System.Drawing.Size(83, 26);
+            this.exLabel24.TabIndex = 524;
+            this.exLabel24.Text = "Loadcell ";
+            this.exLabel24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel214
+            // 
+            this.exLabel214.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel214.BorderColor = System.Drawing.Color.Black;
+            this.exLabel214.BorderWidth = 1;
+            this.exLabel214.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel214.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel214.CornerRadius = 15;
+            this.exLabel214.DrawFill = true;
+            this.exLabel214.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel214.ForeColor = System.Drawing.Color.Black;
+            this.exLabel214.Location = new System.Drawing.Point(101, 179);
+            this.exLabel214.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel214.Name = "exLabel214";
+            this.exLabel214.Size = new System.Drawing.Size(83, 26);
+            this.exLabel214.TabIndex = 525;
+            this.exLabel214.Text = "Loadcell ";
+            this.exLabel214.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwManual_Picker
             // 
@@ -1196,14 +1155,12 @@ namespace SW25.GUI
             this.pnl_Base.ResumeLayout(false);
             this.pnl_View.ResumeLayout(false);
             this.pnl_View.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel6.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.pnl_Cool.ResumeLayout(false);
             this.exPanel1.ResumeLayout(false);
             this.exPanel1.PerformLayout();
             this.exPanel7.ResumeLayout(false);
             this.exPanel7.PerformLayout();
+            this.panel4.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1214,21 +1171,14 @@ namespace SW25.GUI
         private System.Windows.Forms.Panel pnl_View;
         private System.Windows.Forms.Label lbl_AixsX_2;
         private System.Windows.Forms.Label lbl_AixsZ_2;
-        private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.Label label24;
-        private System.Windows.Forms.Label label26;
-        private System.Windows.Forms.Label label28;
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label25;
         private SwComponent.ExLabel exLabel3;
         private System.Windows.Forms.CheckBox checkBox4;
         private System.Windows.Forms.CheckBox checkBox3;
-        private System.Windows.Forms.Label label20;
         private SwComponent.ExLabel exLabel2;
-        private System.Windows.Forms.Label lbl_WhlClean;
         private System.Windows.Forms.Button btn_PlaceDry_Picker2;
         private System.Windows.Forms.Button btn_BottomCleaning_Picker2;
         private System.Windows.Forms.Button btn_Wait_Picker2;
@@ -1239,17 +1189,9 @@ namespace SW25.GUI
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.CheckBox checkBox2;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label13;
         private System.Windows.Forms.CheckBox ckb_Ejt;
         private System.Windows.Forms.CheckBox ckb_Vac1;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel pnl_Cool;
-        private System.Windows.Forms.Label label55;
-        private System.Windows.Forms.Label lbl_Cool;
-        private System.Windows.Forms.Label label68;
         private System.Windows.Forms.Label lbl_AixsR_2;
         private SwComponent.ExPanel exPanel7;
         private System.Windows.Forms.Label label38;
@@ -1271,10 +1213,19 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Button btn_PickUpStage2_Picker2;
         private System.Windows.Forms.Label lbl_Name;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
+        private SwComponent.ExLabel2 exLabel26;
+        private SwComponent.ExLabel2 exLabel25;
+        private SwComponent.ExLabel2 exLabel21;
+        private SwComponent.ExLabel2 exLabel23;
+        private SwComponent.ExLabel2 exLabel22;
+        private SwComponent.ExLabel2 exLabel24;
+        private SwComponent.ExLabel2 exLabel212;
+        private SwComponent.ExLabel2 exLabel213;
+        private SwComponent.ExLabel2 exLabel28;
+        private SwComponent.ExLabel2 exLabel29;
+        private SwComponent.ExLabel2 exLabel210;
+        private SwComponent.ExLabel2 exLabel27;
+        private SwComponent.ExLabel2 exLabel211;
+        private SwComponent.ExLabel2 exLabel214;
     }
 }

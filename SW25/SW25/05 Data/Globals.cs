@@ -54,13 +54,13 @@ namespace SW25
 
         public static Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
         {
-            { false, Color.LightGray },
+            { false, Color.White },
             { true, Color.LightGreen },
         };
 
         public static Dictionary<bool, Color> COLOR_GR = new Dictionary<bool, Color>
         {
-            { false, Color.LightGray },
+            { false, Color.White },
             { true, Color.LightCoral },
         };
     }

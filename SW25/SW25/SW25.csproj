@@ -502,10 +502,10 @@
     <Compile Include="06 Position\VwPosItem.Designer.cs">
       <DependentUpon>VwPosItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="06 Position\VwPosList.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwPosList.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="06 Position\VwPosList.Designer.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwPosList.Designer.cs">
       <DependentUpon>VwPosList.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\05Error\VwSett_ErrHist.cs">
@@ -1029,7 +1029,7 @@
     <EmbeddedResource Include="06 Position\VwPosItem.resx">
       <DependentUpon>VwPosItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="06 Position\VwPosList.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwPosList.resx">
       <DependentUpon>VwPosList.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\05Error\VwSett_ErrHist.resx">

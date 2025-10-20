@@ -96,10 +96,10 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.pnl_Standby);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(310, 0);
+            this.panel1.Location = new System.Drawing.Point(330, 5);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(890, 830);
+            this.panel1.Size = new System.Drawing.Size(888, 827);
             this.panel1.TabIndex = 322;
             // 
             // panel8
@@ -110,7 +110,7 @@ namespace SW25.GUI.RecipeUI
             this.panel8.Controls.Add(this.txt_1stOffset);
             this.panel8.Controls.Add(this.label20);
             this.panel8.Controls.Add(this.label21);
-            this.panel8.Location = new System.Drawing.Point(10, 730);
+            this.panel8.Location = new System.Drawing.Point(12, 730);
             this.panel8.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(500, 85);
@@ -184,7 +184,7 @@ namespace SW25.GUI.RecipeUI
             this.btn_Set.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Set.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Set.ForeColor = System.Drawing.Color.Black;
-            this.btn_Set.Location = new System.Drawing.Point(720, 40);
+            this.btn_Set.Location = new System.Drawing.Point(714, 40);
             this.btn_Set.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_Set.Name = "btn_Set";
             this.btn_Set.Size = new System.Drawing.Size(160, 60);
@@ -201,7 +201,7 @@ namespace SW25.GUI.RecipeUI
             this.panel7.Controls.Add(this.txt_MeaRange);
             this.panel7.Controls.Add(this.label18);
             this.panel7.Controls.Add(this.label19);
-            this.panel7.Location = new System.Drawing.Point(10, 635);
+            this.panel7.Location = new System.Drawing.Point(12, 635);
             this.panel7.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(500, 85);
@@ -275,7 +275,7 @@ namespace SW25.GUI.RecipeUI
             this.panel6.Controls.Add(this.txt_MeaGap);
             this.panel6.Controls.Add(this.label16);
             this.panel6.Controls.Add(this.label17);
-            this.panel6.Location = new System.Drawing.Point(10, 540);
+            this.panel6.Location = new System.Drawing.Point(12, 540);
             this.panel6.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(500, 85);
@@ -349,7 +349,7 @@ namespace SW25.GUI.RecipeUI
             this.panel5.Controls.Add(this.txt_GapHeight);
             this.panel5.Controls.Add(this.label14);
             this.panel5.Controls.Add(this.label15);
-            this.panel5.Location = new System.Drawing.Point(10, 460);
+            this.panel5.Location = new System.Drawing.Point(12, 460);
             this.panel5.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(500, 70);
@@ -423,7 +423,7 @@ namespace SW25.GUI.RecipeUI
             this.panel4.Controls.Add(this.txt_SegHeight);
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.label12);
-            this.panel4.Location = new System.Drawing.Point(10, 380);
+            this.panel4.Location = new System.Drawing.Point(12, 380);
             this.panel4.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(500, 70);
@@ -494,9 +494,9 @@ namespace SW25.GUI.RecipeUI
             this.pnl_Seg.AutoScroll = true;
             this.pnl_Seg.BackColor = System.Drawing.Color.LightGray;
             this.pnl_Seg.Controls.Add(this.checkBox12);
-            this.pnl_Seg.Location = new System.Drawing.Point(530, 110);
+            this.pnl_Seg.Location = new System.Drawing.Point(524, 110);
             this.pnl_Seg.Name = "pnl_Seg";
-            this.pnl_Seg.Size = new System.Drawing.Size(350, 710);
+            this.pnl_Seg.Size = new System.Drawing.Size(350, 705);
             this.pnl_Seg.TabIndex = 323;
             // 
             // checkBox12
@@ -520,7 +520,7 @@ namespace SW25.GUI.RecipeUI
             this.panel3.BackColor = System.Drawing.Color.Transparent;
             this.panel3.BackgroundImage = global::SW25.Properties.Resources.Recipe_Laser1;
             this.panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panel3.Location = new System.Drawing.Point(10, 40);
+            this.panel3.Location = new System.Drawing.Point(12, 40);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(500, 250);
@@ -534,7 +534,7 @@ namespace SW25.GUI.RecipeUI
             this.pnl_Standby.Controls.Add(this.txt_SegCount);
             this.pnl_Standby.Controls.Add(this.label7);
             this.pnl_Standby.Controls.Add(this.label10);
-            this.pnl_Standby.Location = new System.Drawing.Point(10, 300);
+            this.pnl_Standby.Location = new System.Drawing.Point(12, 300);
             this.pnl_Standby.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.pnl_Standby.Name = "pnl_Standby";
             this.pnl_Standby.Size = new System.Drawing.Size(500, 70);
@@ -609,7 +609,7 @@ namespace SW25.GUI.RecipeUI
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label1.Size = new System.Drawing.Size(890, 30);
+            this.label1.Size = new System.Drawing.Size(888, 30);
             this.label1.TabIndex = 309;
             this.label1.Text = "SEGMENT SETTING";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -621,7 +621,7 @@ namespace SW25.GUI.RecipeUI
             this.panel2.Controls.Add(this.ckb_Head2);
             this.panel2.Controls.Add(this.ckb_Head1);
             this.panel2.Controls.Add(this.label13);
-            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Location = new System.Drawing.Point(5, 5);
             this.panel2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(300, 280);
@@ -705,7 +705,7 @@ namespace SW25.GUI.RecipeUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.Name = "VwRecipe_EditLaser";
-            this.Size = new System.Drawing.Size(1200, 830);
+            this.Size = new System.Drawing.Size(1420, 865);
             this.panel1.ResumeLayout(false);
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();

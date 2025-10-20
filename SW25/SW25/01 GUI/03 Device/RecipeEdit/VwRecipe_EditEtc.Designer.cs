@@ -54,7 +54,7 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.label4);
-            this.panel1.Location = new System.Drawing.Point(10, 10);
+            this.panel1.Location = new System.Drawing.Point(5, 5);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(760, 251);
             this.panel1.TabIndex = 326;
@@ -234,7 +234,7 @@ namespace SW25.GUI.RecipeUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwRecipe_EditEtc";
-            this.Size = new System.Drawing.Size(1520, 830);
+            this.Size = new System.Drawing.Size(1420, 1040);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);

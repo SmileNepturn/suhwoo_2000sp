@@ -45,27 +45,31 @@ namespace SW25.GUI.RecipeUI
             this.label4 = new System.Windows.Forms.Label();
             this.rdb_Lsr = new System.Windows.Forms.RadioButton();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.radioButton6 = new System.Windows.Forms.RadioButton();
+            this.exFlowLayoutPanel1 = new SwComponent.ExFlowLayoutPanel();
+            this.radioButton7 = new System.Windows.Forms.RadioButton();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
+            this.exFlowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.LightGray;
             this.panel1.Controls.Add(this.pnl_View);
-            this.panel1.Location = new System.Drawing.Point(120, 50);
+            this.panel1.Location = new System.Drawing.Point(140, 54);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1217, 850);
+            this.panel1.Size = new System.Drawing.Size(1421, 1046);
             this.panel1.TabIndex = 191;
             // 
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_View.Location = new System.Drawing.Point(0, -2);
+            this.pnl_View.Location = new System.Drawing.Point(0, 1);
             this.pnl_View.Name = "pnl_View";
-            this.pnl_View.Size = new System.Drawing.Size(1220, 842);
+            this.pnl_View.Size = new System.Drawing.Size(1420, 865);
             this.pnl_View.TabIndex = 192;
             // 
             // rdb_Gen
@@ -84,7 +88,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Gen.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
             this.rdb_Gen.Name = "rdb_Gen";
             this.rdb_Gen.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Gen.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Gen.Size = new System.Drawing.Size(120, 80);
             this.rdb_Gen.TabIndex = 187;
             this.rdb_Gen.TabStop = true;
             this.rdb_Gen.Tag = "1";
@@ -104,11 +108,11 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Grd.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Grd.ForeColor = System.Drawing.Color.Black;
             this.rdb_Grd.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Grd.Location = new System.Drawing.Point(0, 105);
+            this.rdb_Grd.Location = new System.Drawing.Point(0, 100);
             this.rdb_Grd.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
             this.rdb_Grd.Name = "rdb_Grd";
             this.rdb_Grd.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Grd.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Grd.Size = new System.Drawing.Size(120, 80);
             this.rdb_Grd.TabIndex = 188;
             this.rdb_Grd.Tag = "1";
             this.rdb_Grd.Text = "GRIND";
@@ -127,11 +131,11 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Prb.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Prb.ForeColor = System.Drawing.Color.Black;
             this.rdb_Prb.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Prb.Location = new System.Drawing.Point(0, 210);
+            this.rdb_Prb.Location = new System.Drawing.Point(0, 200);
             this.rdb_Prb.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
             this.rdb_Prb.Name = "rdb_Prb";
             this.rdb_Prb.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Prb.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Prb.Size = new System.Drawing.Size(120, 80);
             this.rdb_Prb.TabIndex = 189;
             this.rdb_Prb.Tag = "1";
             this.rdb_Prb.Text = "MEASURE\r\nPROBE";
@@ -150,11 +154,11 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Etc.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Etc.ForeColor = System.Drawing.Color.Black;
             this.rdb_Etc.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Etc.Location = new System.Drawing.Point(0, 420);
+            this.rdb_Etc.Location = new System.Drawing.Point(0, 400);
             this.rdb_Etc.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
             this.rdb_Etc.Name = "rdb_Etc";
             this.rdb_Etc.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Etc.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Etc.Size = new System.Drawing.Size(120, 80);
             this.rdb_Etc.TabIndex = 190;
             this.rdb_Etc.Tag = "1";
             this.rdb_Etc.Text = "ETC";
@@ -168,7 +172,7 @@ namespace SW25.GUI.RecipeUI
             this.panel2.BackColor = System.Drawing.Color.LightGray;
             this.panel2.Controls.Add(this.lbl_Recipe);
             this.panel2.Controls.Add(this.label1);
-            this.panel2.Location = new System.Drawing.Point(780, 0);
+            this.panel2.Location = new System.Drawing.Point(1003, 4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(557, 50);
             this.panel2.TabIndex = 192;
@@ -201,7 +205,7 @@ namespace SW25.GUI.RecipeUI
             this.panel3.BackColor = System.Drawing.Color.LightGray;
             this.panel3.Controls.Add(this.lbl_Group);
             this.panel3.Controls.Add(this.label4);
-            this.panel3.Location = new System.Drawing.Point(241, 0);
+            this.panel3.Location = new System.Drawing.Point(465, 4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(520, 50);
             this.panel3.TabIndex = 193;
@@ -240,11 +244,11 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Lsr.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Lsr.ForeColor = System.Drawing.Color.Black;
             this.rdb_Lsr.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Lsr.Location = new System.Drawing.Point(0, 315);
+            this.rdb_Lsr.Location = new System.Drawing.Point(0, 300);
             this.rdb_Lsr.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
             this.rdb_Lsr.Name = "rdb_Lsr";
             this.rdb_Lsr.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Lsr.Size = new System.Drawing.Size(120, 85);
+            this.rdb_Lsr.Size = new System.Drawing.Size(120, 80);
             this.rdb_Lsr.TabIndex = 194;
             this.rdb_Lsr.Tag = "1";
             this.rdb_Lsr.Text = "MEASURE\r\nLASER";
@@ -259,10 +263,65 @@ namespace SW25.GUI.RecipeUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Prb);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Lsr);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Etc);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 50);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(20, 54);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 850);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 393);
             this.flowLayoutPanel1.TabIndex = 1;
+            // 
+            // radioButton6
+            // 
+            this.radioButton6.Appearance = System.Windows.Forms.Appearance.Button;
+            this.radioButton6.BackColor = System.Drawing.Color.DimGray;
+            this.radioButton6.Checked = true;
+            this.radioButton6.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.radioButton6.FlatAppearance.BorderSize = 0;
+            this.radioButton6.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.radioButton6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.radioButton6.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.radioButton6.ForeColor = System.Drawing.Color.Black;
+            this.radioButton6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.radioButton6.Location = new System.Drawing.Point(0, 0);
+            this.radioButton6.Margin = new System.Windows.Forms.Padding(0, 0, 5, 20);
+            this.radioButton6.Name = "radioButton6";
+            this.radioButton6.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.radioButton6.Size = new System.Drawing.Size(120, 50);
+            this.radioButton6.TabIndex = 369;
+            this.radioButton6.TabStop = true;
+            this.radioButton6.Tag = "1";
+            this.radioButton6.Text = "GENERAL";
+            this.radioButton6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.radioButton6.UseVisualStyleBackColor = false;
+            // 
+            // exFlowLayoutPanel1
+            // 
+            this.exFlowLayoutPanel1.Controls.Add(this.radioButton6);
+            this.exFlowLayoutPanel1.Controls.Add(this.radioButton7);
+            this.exFlowLayoutPanel1.Location = new System.Drawing.Point(140, 7);
+            this.exFlowLayoutPanel1.Name = "exFlowLayoutPanel1";
+            this.exFlowLayoutPanel1.Size = new System.Drawing.Size(281, 50);
+            this.exFlowLayoutPanel1.TabIndex = 370;
+            // 
+            // radioButton7
+            // 
+            this.radioButton7.Appearance = System.Windows.Forms.Appearance.Button;
+            this.radioButton7.BackColor = System.Drawing.Color.DimGray;
+            this.radioButton7.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.radioButton7.FlatAppearance.BorderSize = 0;
+            this.radioButton7.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.radioButton7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.radioButton7.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.radioButton7.ForeColor = System.Drawing.Color.Black;
+            this.radioButton7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.radioButton7.Location = new System.Drawing.Point(125, 0);
+            this.radioButton7.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
+            this.radioButton7.Name = "radioButton7";
+            this.radioButton7.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.radioButton7.Size = new System.Drawing.Size(120, 50);
+            this.radioButton7.TabIndex = 370;
+            this.radioButton7.Tag = "1";
+            this.radioButton7.Text = "GENERAL";
+            this.radioButton7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.radioButton7.UseVisualStyleBackColor = false;
             // 
             // VwRecipe_Edit
             // 
@@ -272,14 +331,16 @@ namespace SW25.GUI.RecipeUI
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.exFlowLayoutPanel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwRecipe_Edit";
-            this.Size = new System.Drawing.Size(1340, 890);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
+            this.exFlowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -300,5 +361,8 @@ namespace SW25.GUI.RecipeUI
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.RadioButton rdb_Lsr;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.RadioButton radioButton6;
+        private SwComponent.ExFlowLayoutPanel exFlowLayoutPanel1;
+        private System.Windows.Forms.RadioButton radioButton7;
     }
 }

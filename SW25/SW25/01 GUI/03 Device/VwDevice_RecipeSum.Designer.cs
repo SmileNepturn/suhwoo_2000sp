@@ -218,7 +218,7 @@ namespace SW25.GUI
             this.lbl_PmTar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmTar.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmTar.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmTar.Location = new System.Drawing.Point(506, 200);
+            this.lbl_PmTar.Location = new System.Drawing.Point(579, 200);
             this.lbl_PmTar.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmTar.Name = "lbl_PmTar";
             this.lbl_PmTar.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -233,7 +233,7 @@ namespace SW25.GUI
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label11.ForeColor = System.Drawing.Color.Black;
             this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(362, 200);
+            this.label11.Location = new System.Drawing.Point(435, 200);
             this.label11.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label11.Name = "label11";
             this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -248,7 +248,7 @@ namespace SW25.GUI
             this.lbl_PmTbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmTbl.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmTbl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmTbl.Location = new System.Drawing.Point(506, 320);
+            this.lbl_PmTbl.Location = new System.Drawing.Point(579, 320);
             this.lbl_PmTbl.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmTbl.Name = "lbl_PmTbl";
             this.lbl_PmTbl.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -263,7 +263,7 @@ namespace SW25.GUI
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label13.ForeColor = System.Drawing.Color.Black;
             this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(362, 320);
+            this.label13.Location = new System.Drawing.Point(435, 320);
             this.label13.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label13.Name = "label13";
             this.label13.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -278,7 +278,7 @@ namespace SW25.GUI
             this.lbl_PmSpl.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmSpl.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmSpl.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmSpl.Location = new System.Drawing.Point(506, 280);
+            this.lbl_PmSpl.Location = new System.Drawing.Point(579, 280);
             this.lbl_PmSpl.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmSpl.Name = "lbl_PmSpl";
             this.lbl_PmSpl.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -293,7 +293,7 @@ namespace SW25.GUI
             this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label16.ForeColor = System.Drawing.Color.Black;
             this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label16.Location = new System.Drawing.Point(362, 280);
+            this.label16.Location = new System.Drawing.Point(435, 280);
             this.label16.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label16.Name = "label16";
             this.label16.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -308,7 +308,7 @@ namespace SW25.GUI
             this.lbl_PmDir.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmDir.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmDir.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmDir.Location = new System.Drawing.Point(506, 240);
+            this.lbl_PmDir.Location = new System.Drawing.Point(579, 240);
             this.lbl_PmDir.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmDir.Name = "lbl_PmDir";
             this.lbl_PmDir.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -323,7 +323,7 @@ namespace SW25.GUI
             this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label18.ForeColor = System.Drawing.Color.Black;
             this.label18.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label18.Location = new System.Drawing.Point(362, 240);
+            this.label18.Location = new System.Drawing.Point(435, 240);
             this.label18.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label18.Name = "label18";
             this.label18.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -338,7 +338,7 @@ namespace SW25.GUI
             this.lbl_PmSpark.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmSpark.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmSpark.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmSpark.Location = new System.Drawing.Point(506, 400);
+            this.lbl_PmSpark.Location = new System.Drawing.Point(579, 400);
             this.lbl_PmSpark.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmSpark.Name = "lbl_PmSpark";
             this.lbl_PmSpark.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -353,7 +353,7 @@ namespace SW25.GUI
             this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label20.ForeColor = System.Drawing.Color.Black;
             this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label20.Location = new System.Drawing.Point(362, 400);
+            this.label20.Location = new System.Drawing.Point(435, 400);
             this.label20.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label20.Name = "label20";
             this.label20.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -368,7 +368,7 @@ namespace SW25.GUI
             this.lbl_PmGrdDepth.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_PmGrdDepth.ForeColor = System.Drawing.Color.Black;
             this.lbl_PmGrdDepth.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PmGrdDepth.Location = new System.Drawing.Point(506, 360);
+            this.lbl_PmGrdDepth.Location = new System.Drawing.Point(579, 360);
             this.lbl_PmGrdDepth.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PmGrdDepth.Name = "lbl_PmGrdDepth";
             this.lbl_PmGrdDepth.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -383,7 +383,7 @@ namespace SW25.GUI
             this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label22.ForeColor = System.Drawing.Color.Black;
             this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(362, 360);
+            this.label22.Location = new System.Drawing.Point(435, 360);
             this.label22.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label22.Name = "label22";
             this.label22.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -398,7 +398,7 @@ namespace SW25.GUI
             this.lbl_LsrTblPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_LsrTblPos.ForeColor = System.Drawing.Color.Black;
             this.lbl_LsrTblPos.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_LsrTblPos.Location = new System.Drawing.Point(506, 620);
+            this.lbl_LsrTblPos.Location = new System.Drawing.Point(579, 620);
             this.lbl_LsrTblPos.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_LsrTblPos.Name = "lbl_LsrTblPos";
             this.lbl_LsrTblPos.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -413,7 +413,7 @@ namespace SW25.GUI
             this.label28.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label28.ForeColor = System.Drawing.Color.Black;
             this.label28.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label28.Location = new System.Drawing.Point(296, 620);
+            this.label28.Location = new System.Drawing.Point(369, 620);
             this.label28.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label28.Name = "label28";
             this.label28.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -428,7 +428,7 @@ namespace SW25.GUI
             this.lbl_LsrMeaRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_LsrMeaRange.ForeColor = System.Drawing.Color.Black;
             this.lbl_LsrMeaRange.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_LsrMeaRange.Location = new System.Drawing.Point(506, 580);
+            this.lbl_LsrMeaRange.Location = new System.Drawing.Point(579, 580);
             this.lbl_LsrMeaRange.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_LsrMeaRange.Name = "lbl_LsrMeaRange";
             this.lbl_LsrMeaRange.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -443,7 +443,7 @@ namespace SW25.GUI
             this.label30.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label30.ForeColor = System.Drawing.Color.Black;
             this.label30.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label30.Location = new System.Drawing.Point(296, 580);
+            this.label30.Location = new System.Drawing.Point(369, 580);
             this.label30.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label30.Name = "label30";
             this.label30.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -458,7 +458,7 @@ namespace SW25.GUI
             this.lbl_LsrMeaGap.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_LsrMeaGap.ForeColor = System.Drawing.Color.Black;
             this.lbl_LsrMeaGap.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_LsrMeaGap.Location = new System.Drawing.Point(506, 540);
+            this.lbl_LsrMeaGap.Location = new System.Drawing.Point(579, 540);
             this.lbl_LsrMeaGap.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_LsrMeaGap.Name = "lbl_LsrMeaGap";
             this.lbl_LsrMeaGap.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -473,7 +473,7 @@ namespace SW25.GUI
             this.label32.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label32.ForeColor = System.Drawing.Color.Black;
             this.label32.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label32.Location = new System.Drawing.Point(296, 540);
+            this.label32.Location = new System.Drawing.Point(369, 540);
             this.label32.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label32.Name = "label32";
             this.label32.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -488,7 +488,7 @@ namespace SW25.GUI
             this.lbl_LsrGapHeight.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_LsrGapHeight.ForeColor = System.Drawing.Color.Black;
             this.lbl_LsrGapHeight.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_LsrGapHeight.Location = new System.Drawing.Point(506, 500);
+            this.lbl_LsrGapHeight.Location = new System.Drawing.Point(579, 500);
             this.lbl_LsrGapHeight.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_LsrGapHeight.Name = "lbl_LsrGapHeight";
             this.lbl_LsrGapHeight.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -503,7 +503,7 @@ namespace SW25.GUI
             this.label34.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label34.ForeColor = System.Drawing.Color.Black;
             this.label34.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label34.Location = new System.Drawing.Point(296, 500);
+            this.label34.Location = new System.Drawing.Point(369, 500);
             this.label34.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label34.Name = "label34";
             this.label34.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -627,7 +627,7 @@ namespace SW25.GUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.Name = "VwDevice_RecipeSum";
-            this.Size = new System.Drawing.Size(680, 860);
+            this.Size = new System.Drawing.Size(750, 860);
             this.ResumeLayout(false);
 
         }

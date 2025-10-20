@@ -79,5 +79,10 @@ namespace SW25.GUI.RecipeUI
                 _view.Show((EView)rdb.Tag);
             }
         }
+
+        private void VwRecipe_Edit_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

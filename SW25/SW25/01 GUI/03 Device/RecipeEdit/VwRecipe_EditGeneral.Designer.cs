@@ -33,8 +33,8 @@ namespace SW25.GUI.RecipeUI
         {
             this.label1 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
@@ -75,12 +75,23 @@ namespace SW25.GUI.RecipeUI
             // 
             this.panel3.BackColor = System.Drawing.Color.White;
             this.panel3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel3.Controls.Add(this.label2);
             this.panel3.Controls.Add(this.panel1);
             this.panel3.Location = new System.Drawing.Point(357, 33);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(490, 430);
+            this.panel3.Size = new System.Drawing.Size(670, 513);
             this.panel3.TabIndex = 3;
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.BackgroundImage = global::SW25.Properties.Resources.Recipe_General;
+            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.label3);
+            this.panel1.Location = new System.Drawing.Point(10, 10);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(654, 497);
+            this.panel1.TabIndex = 2;
             // 
             // label2
             // 
@@ -88,7 +99,7 @@ namespace SW25.GUI.RecipeUI
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.Red;
             this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(416, 170);
+            this.label2.Location = new System.Drawing.Point(590, 181);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label2.Size = new System.Drawing.Size(67, 29);
@@ -96,24 +107,13 @@ namespace SW25.GUI.RecipeUI
             this.label2.Text = "Height\r\n";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
-            this.panel1.BackgroundImage = global::SW25.Properties.Resources.Recipe_General;
-            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Location = new System.Drawing.Point(10, 10);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(440, 400);
-            this.panel1.TabIndex = 2;
-            // 
             // label3
             // 
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.Red;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(156, 373);
+            this.label3.Location = new System.Drawing.Point(249, 443);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.label3.Size = new System.Drawing.Size(80, 30);
@@ -128,7 +128,7 @@ namespace SW25.GUI.RecipeUI
             this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.label32);
             this.panel2.Controls.Add(this.label7);
-            this.panel2.Location = new System.Drawing.Point(0, 0);
+            this.panel2.Location = new System.Drawing.Point(5, 5);
             this.panel2.Margin = new System.Windows.Forms.Padding(0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(349, 200);
@@ -192,10 +192,10 @@ namespace SW25.GUI.RecipeUI
             this.panel4.Controls.Add(this.label23);
             this.panel4.Controls.Add(this.label25);
             this.panel4.Controls.Add(this.txt_Width);
-            this.panel4.Location = new System.Drawing.Point(353, 0);
+            this.panel4.Location = new System.Drawing.Point(368, 5);
             this.panel4.Margin = new System.Windows.Forms.Padding(0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(847, 480);
+            this.panel4.Size = new System.Drawing.Size(1065, 642);
             this.panel4.TabIndex = 330;
             // 
             // label9
@@ -265,7 +265,7 @@ namespace SW25.GUI.RecipeUI
             this.label22.Margin = new System.Windows.Forms.Padding(0);
             this.label22.Name = "label22";
             this.label22.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label22.Size = new System.Drawing.Size(847, 30);
+            this.label22.Size = new System.Drawing.Size(1065, 30);
             this.label22.TabIndex = 319;
             this.label22.Text = "STRIP";
             this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -345,7 +345,7 @@ namespace SW25.GUI.RecipeUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwRecipe_EditGeneral";
-            this.Size = new System.Drawing.Size(1200, 830);
+            this.Size = new System.Drawing.Size(1440, 865);
             this.panel3.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);

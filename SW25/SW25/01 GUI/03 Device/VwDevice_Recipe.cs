@@ -81,10 +81,41 @@ namespace SW25.GUI
         {
             btn_Edit.Visible = isSelect;
         }
+        private void ShowScreen(EView viewType, Size targetSize)
+        {
+            this.AutoScaleMode = AutoScaleMode.None;
+            pnl_View.AutoScroll = false;
+            pnl_View.Dock = DockStyle.None;
+            pnl_View.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnl_View.Padding = Padding.Empty;
+            pnl_View.Margin = Padding.Empty;
+
+            pnl_View.SuspendLayout();
+            pnl_View.Size = targetSize;
+            pnl_View.Location = Point.Empty;
+            pnl_View.ResumeLayout();
+
+            // 화면 전환
+            _view.Show(viewType);
+        }
+
+
+        private void ShowScreen(EView viewType)
+        {
+            this.AutoScaleMode = AutoScaleMode.None;
+            pnl_View.AutoScroll = false;
+            pnl_View.Dock = DockStyle.None;
+            pnl_View.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnl_View.Padding = Padding.Empty;
+            pnl_View.Margin = Padding.Empty;
+
+            // 화면 전환만 수행
+            _view.Show(viewType);
+        }
 
         private void btn_List_Click(object sender, EventArgs e)
         {
-            _view.Show(EView.LIST);
+            ShowScreen(EView.LIST);
 
             btn_List.Visible = false;
             btn_Edit.Visible = false;
@@ -96,12 +127,20 @@ namespace SW25.GUI
             Data.EditGroup = _vwList.Group;
             Data.EditRecipeName = _vwList.Recipe;
             Data.EditRecipe.Load(_vwList.Group, _vwList.Recipe);
-            _view.Show(EView.EDIT);
+
+            ShowScreen(EView.EDIT);
             Set();
 
             btn_List.Visible = true;
             btn_Edit.Visible = false;
             btn_Save.Visible = true;
+
+            // 위치만 초기화 (사이즈 조정 없음)
+            pnl_View.Location = Point.Empty;
+
+            // 버튼 위치 조정
+            btn_List.Location = new Point(10, 750);
+            btn_Save.Location = new Point(10, 820);
         }
 
         private void btn_Save_Click(object sender, EventArgs e)

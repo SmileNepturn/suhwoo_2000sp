@@ -99,6 +99,10 @@ namespace SW25.GUI
             btn_List.Visible = true;
             btn_Edit.Visible = false;
             btn_Save.Visible = true;
+
+            // 버튼 위치 조정
+            btn_List.Location = new Point(10, 750);
+            btn_Save.Location = new Point(10, 820);
         }
 
         private void btn_Save_Click(object sender, EventArgs e)

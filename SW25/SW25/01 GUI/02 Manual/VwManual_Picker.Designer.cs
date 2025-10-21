@@ -69,10 +69,6 @@ namespace SW25.GUI
             this.btn_PickUpStage1_Picker2 = new System.Windows.Forms.Button();
             this.btn_SpongeCleaning_Picker2 = new System.Windows.Forms.Button();
             this.btn_PlaceStage2_Picker2 = new System.Windows.Forms.Button();
-            this.label22 = new System.Windows.Forms.Label();
-            this.label29 = new System.Windows.Forms.Label();
-            this.label23 = new System.Windows.Forms.Label();
-            this.label25 = new System.Windows.Forms.Label();
             this.exLabel3 = new SwComponent.ExLabel();
             this.checkBox4 = new System.Windows.Forms.CheckBox();
             this.checkBox3 = new System.Windows.Forms.CheckBox();
@@ -85,13 +81,17 @@ namespace SW25.GUI
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.exLabel211 = new SwComponent.ExLabel2();
-            this.exLabel22 = new SwComponent.ExLabel2();
             this.ckb_Ejt = new System.Windows.Forms.CheckBox();
             this.ckb_Vac1 = new System.Windows.Forms.CheckBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.exLabel24 = new SwComponent.ExLabel2();
+            this.exLabel211 = new SwComponent.ExLabel2();
             this.exLabel214 = new SwComponent.ExLabel2();
+            this.exLabel215 = new SwComponent.ExLabel2();
+            this.exLabel216 = new SwComponent.ExLabel2();
+            this.exLabel217 = new SwComponent.ExLabel2();
+            this.exLabel218 = new SwComponent.ExLabel2();
+            this.exLabel219 = new SwComponent.ExLabel2();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.exPanel1.SuspendLayout();
@@ -112,8 +112,11 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Controls.Add(this.exLabel216);
             this.pnl_View.Controls.Add(this.exLabel212);
+            this.pnl_View.Controls.Add(this.exLabel218);
             this.pnl_View.Controls.Add(this.exLabel213);
+            this.pnl_View.Controls.Add(this.exLabel217);
             this.pnl_View.Controls.Add(this.exLabel28);
             this.pnl_View.Controls.Add(this.exLabel29);
             this.pnl_View.Controls.Add(this.exLabel210);
@@ -133,10 +136,6 @@ namespace SW25.GUI
             this.pnl_View.Controls.Add(this.btn_PickUpStage1_Picker2);
             this.pnl_View.Controls.Add(this.btn_SpongeCleaning_Picker2);
             this.pnl_View.Controls.Add(this.btn_PlaceStage2_Picker2);
-            this.pnl_View.Controls.Add(this.label22);
-            this.pnl_View.Controls.Add(this.label29);
-            this.pnl_View.Controls.Add(this.label23);
-            this.pnl_View.Controls.Add(this.label25);
             this.pnl_View.Controls.Add(this.exLabel3);
             this.pnl_View.Controls.Add(this.checkBox4);
             this.pnl_View.Controls.Add(this.checkBox3);
@@ -169,7 +168,7 @@ namespace SW25.GUI
             this.exLabel212.DrawFill = true;
             this.exLabel212.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel212.ForeColor = System.Drawing.Color.Black;
-            this.exLabel212.Location = new System.Drawing.Point(820, 485);
+            this.exLabel212.Location = new System.Drawing.Point(826, 315);
             this.exLabel212.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel212.Name = "exLabel212";
             this.exLabel212.Size = new System.Drawing.Size(99, 26);
@@ -188,7 +187,7 @@ namespace SW25.GUI
             this.exLabel213.DrawFill = true;
             this.exLabel213.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel213.ForeColor = System.Drawing.Color.Black;
-            this.exLabel213.Location = new System.Drawing.Point(820, 514);
+            this.exLabel213.Location = new System.Drawing.Point(826, 344);
             this.exLabel213.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel213.Name = "exLabel213";
             this.exLabel213.Size = new System.Drawing.Size(99, 26);
@@ -207,7 +206,7 @@ namespace SW25.GUI
             this.exLabel28.DrawFill = true;
             this.exLabel28.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel28.ForeColor = System.Drawing.Color.Black;
-            this.exLabel28.Location = new System.Drawing.Point(820, 556);
+            this.exLabel28.Location = new System.Drawing.Point(826, 386);
             this.exLabel28.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel28.Name = "exLabel28";
             this.exLabel28.Size = new System.Drawing.Size(99, 26);
@@ -226,7 +225,7 @@ namespace SW25.GUI
             this.exLabel29.DrawFill = true;
             this.exLabel29.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel29.ForeColor = System.Drawing.Color.Black;
-            this.exLabel29.Location = new System.Drawing.Point(820, 585);
+            this.exLabel29.Location = new System.Drawing.Point(826, 415);
             this.exLabel29.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel29.Name = "exLabel29";
             this.exLabel29.Size = new System.Drawing.Size(99, 26);
@@ -245,7 +244,7 @@ namespace SW25.GUI
             this.exLabel210.DrawFill = true;
             this.exLabel210.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel210.ForeColor = System.Drawing.Color.Black;
-            this.exLabel210.Location = new System.Drawing.Point(820, 614);
+            this.exLabel210.Location = new System.Drawing.Point(826, 444);
             this.exLabel210.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel210.Name = "exLabel210";
             this.exLabel210.Size = new System.Drawing.Size(99, 26);
@@ -264,7 +263,7 @@ namespace SW25.GUI
             this.exLabel27.DrawFill = true;
             this.exLabel27.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel27.ForeColor = System.Drawing.Color.Black;
-            this.exLabel27.Location = new System.Drawing.Point(820, 657);
+            this.exLabel27.Location = new System.Drawing.Point(826, 487);
             this.exLabel27.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel27.Name = "exLabel27";
             this.exLabel27.Size = new System.Drawing.Size(99, 26);
@@ -283,7 +282,7 @@ namespace SW25.GUI
             this.exLabel26.DrawFill = true;
             this.exLabel26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel26.ForeColor = System.Drawing.Color.Black;
-            this.exLabel26.Location = new System.Drawing.Point(820, 686);
+            this.exLabel26.Location = new System.Drawing.Point(826, 516);
             this.exLabel26.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel26.Name = "exLabel26";
             this.exLabel26.Size = new System.Drawing.Size(99, 26);
@@ -302,7 +301,7 @@ namespace SW25.GUI
             this.exLabel25.DrawFill = true;
             this.exLabel25.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel25.ForeColor = System.Drawing.Color.Black;
-            this.exLabel25.Location = new System.Drawing.Point(820, 715);
+            this.exLabel25.Location = new System.Drawing.Point(826, 545);
             this.exLabel25.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel25.Name = "exLabel25";
             this.exLabel25.Size = new System.Drawing.Size(99, 26);
@@ -321,7 +320,7 @@ namespace SW25.GUI
             this.exLabel21.DrawFill = true;
             this.exLabel21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel21.ForeColor = System.Drawing.Color.Black;
-            this.exLabel21.Location = new System.Drawing.Point(196, 684);
+            this.exLabel21.Location = new System.Drawing.Point(199, 315);
             this.exLabel21.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel21.Name = "exLabel21";
             this.exLabel21.Size = new System.Drawing.Size(86, 26);
@@ -340,7 +339,7 @@ namespace SW25.GUI
             this.exLabel23.DrawFill = true;
             this.exLabel23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel23.ForeColor = System.Drawing.Color.Black;
-            this.exLabel23.Location = new System.Drawing.Point(196, 715);
+            this.exLabel23.Location = new System.Drawing.Point(199, 346);
             this.exLabel23.Name = "exLabel23";
             this.exLabel23.Size = new System.Drawing.Size(86, 26);
             this.exLabel23.TabIndex = 521;
@@ -737,66 +736,6 @@ namespace SW25.GUI
             this.btn_PlaceStage2_Picker2.Text = "Place Stage2";
             this.btn_PlaceStage2_Picker2.UseVisualStyleBackColor = false;
             // 
-            // label22
-            // 
-            this.label22.BackColor = System.Drawing.Color.LightGray;
-            this.label22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(1444, 248);
-            this.label22.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(121, 50);
-            this.label22.TabIndex = 499;
-            this.label22.Text = "Picker-R Loadcell Normal";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label29
-            // 
-            this.label29.BackColor = System.Drawing.Color.LightGray;
-            this.label29.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label29.ForeColor = System.Drawing.Color.Black;
-            this.label29.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label29.Location = new System.Drawing.Point(14, 490);
-            this.label29.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(121, 50);
-            this.label29.TabIndex = 491;
-            this.label29.Text = "Loadcell High";
-            this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label23
-            // 
-            this.label23.BackColor = System.Drawing.Color.LightGray;
-            this.label23.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label23.ForeColor = System.Drawing.Color.Black;
-            this.label23.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label23.Location = new System.Drawing.Point(14, 430);
-            this.label23.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(121, 50);
-            this.label23.TabIndex = 489;
-            this.label23.Text = "Loadcell Normal";
-            this.label23.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label25
-            // 
-            this.label25.BackColor = System.Drawing.Color.LightGray;
-            this.label25.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label25.ForeColor = System.Drawing.Color.Black;
-            this.label25.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label25.Location = new System.Drawing.Point(14, 368);
-            this.label25.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(121, 50);
-            this.label25.TabIndex = 487;
-            this.label25.Text = "Loadcell Low";
-            this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // exLabel3
             // 
             this.exLabel3.AutoSize = true;
@@ -1013,50 +952,11 @@ namespace SW25.GUI
             // panel4
             // 
             this.panel4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel4.BackgroundImage")));
-            this.panel4.Controls.Add(this.exLabel211);
-            this.panel4.Controls.Add(this.exLabel22);
-            this.panel4.Location = new System.Drawing.Point(895, 148);
+            this.panel4.Controls.Add(this.exLabel219);
+            this.panel4.Location = new System.Drawing.Point(895, 180);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(368, 581);
+            this.panel4.Size = new System.Drawing.Size(363, 549);
             this.panel4.TabIndex = 460;
-            // 
-            // exLabel211
-            // 
-            this.exLabel211.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel211.BorderColor = System.Drawing.Color.Black;
-            this.exLabel211.BorderWidth = 1;
-            this.exLabel211.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel211.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel211.CornerRadius = 15;
-            this.exLabel211.DrawFill = true;
-            this.exLabel211.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.exLabel211.ForeColor = System.Drawing.Color.Black;
-            this.exLabel211.Location = new System.Drawing.Point(226, 211);
-            this.exLabel211.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.exLabel211.Name = "exLabel211";
-            this.exLabel211.Size = new System.Drawing.Size(83, 26);
-            this.exLabel211.TabIndex = 524;
-            this.exLabel211.Text = "Loadcell ";
-            this.exLabel211.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // exLabel22
-            // 
-            this.exLabel22.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel22.BorderColor = System.Drawing.Color.Black;
-            this.exLabel22.BorderWidth = 1;
-            this.exLabel22.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel22.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel22.CornerRadius = 15;
-            this.exLabel22.DrawFill = true;
-            this.exLabel22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.exLabel22.ForeColor = System.Drawing.Color.Black;
-            this.exLabel22.Location = new System.Drawing.Point(194, 505);
-            this.exLabel22.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.exLabel22.Name = "exLabel22";
-            this.exLabel22.Size = new System.Drawing.Size(83, 26);
-            this.exLabel22.TabIndex = 523;
-            this.exLabel22.Text = "Loadcell ";
-            this.exLabel22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // ckb_Ejt
             // 
@@ -1099,7 +999,9 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
+            this.panel1.Controls.Add(this.exLabel215);
             this.panel1.Controls.Add(this.exLabel214);
+            this.panel1.Controls.Add(this.exLabel211);
             this.panel1.Controls.Add(this.exLabel24);
             this.panel1.Location = new System.Drawing.Point(266, 180);
             this.panel1.Name = "panel1";
@@ -1113,17 +1015,36 @@ namespace SW25.GUI
             this.exLabel24.BorderWidth = 1;
             this.exLabel24.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel24.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.exLabel24.CornerRadius = 15;
+            this.exLabel24.CornerRadius = 45;
             this.exLabel24.DrawFill = true;
             this.exLabel24.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel24.ForeColor = System.Drawing.Color.Black;
-            this.exLabel24.Location = new System.Drawing.Point(64, 405);
+            this.exLabel24.Location = new System.Drawing.Point(90, 402);
             this.exLabel24.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel24.Name = "exLabel24";
-            this.exLabel24.Size = new System.Drawing.Size(83, 26);
+            this.exLabel24.Size = new System.Drawing.Size(83, 74);
             this.exLabel24.TabIndex = 524;
             this.exLabel24.Text = "Loadcell ";
             this.exLabel24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel211
+            // 
+            this.exLabel211.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel211.BorderColor = System.Drawing.Color.Black;
+            this.exLabel211.BorderWidth = 1;
+            this.exLabel211.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel211.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel211.CornerRadius = 0;
+            this.exLabel211.DrawFill = true;
+            this.exLabel211.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel211.ForeColor = System.Drawing.Color.Black;
+            this.exLabel211.Location = new System.Drawing.Point(4, 426);
+            this.exLabel211.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel211.Name = "exLabel211";
+            this.exLabel211.Size = new System.Drawing.Size(88, 26);
+            this.exLabel211.TabIndex = 539;
+            this.exLabel211.Text = "NORMAL";
+            this.exLabel211.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // exLabel214
             // 
@@ -1131,18 +1052,113 @@ namespace SW25.GUI
             this.exLabel214.BorderColor = System.Drawing.Color.Black;
             this.exLabel214.BorderWidth = 1;
             this.exLabel214.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel214.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.exLabel214.CornerRadius = 15;
+            this.exLabel214.CornerOption = SwComponent.CornerOption.None;
+            this.exLabel214.CornerRadius = 5;
             this.exLabel214.DrawFill = true;
             this.exLabel214.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel214.ForeColor = System.Drawing.Color.Black;
-            this.exLabel214.Location = new System.Drawing.Point(101, 179);
+            this.exLabel214.Location = new System.Drawing.Point(4, 402);
             this.exLabel214.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.exLabel214.Name = "exLabel214";
-            this.exLabel214.Size = new System.Drawing.Size(83, 26);
-            this.exLabel214.TabIndex = 525;
-            this.exLabel214.Text = "Loadcell ";
+            this.exLabel214.Size = new System.Drawing.Size(88, 26);
+            this.exLabel214.TabIndex = 540;
+            this.exLabel214.Text = "HIGH";
             this.exLabel214.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel215
+            // 
+            this.exLabel215.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel215.BorderColor = System.Drawing.Color.Black;
+            this.exLabel215.BorderWidth = 1;
+            this.exLabel215.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel215.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel215.CornerRadius = 0;
+            this.exLabel215.DrawFill = true;
+            this.exLabel215.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel215.ForeColor = System.Drawing.Color.Black;
+            this.exLabel215.Location = new System.Drawing.Point(4, 450);
+            this.exLabel215.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel215.Name = "exLabel215";
+            this.exLabel215.Size = new System.Drawing.Size(88, 26);
+            this.exLabel215.TabIndex = 541;
+            this.exLabel215.Text = "LOW";
+            this.exLabel215.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel216
+            // 
+            this.exLabel216.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel216.BorderColor = System.Drawing.Color.Black;
+            this.exLabel216.BorderWidth = 1;
+            this.exLabel216.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel216.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel216.CornerRadius = 0;
+            this.exLabel216.DrawFill = true;
+            this.exLabel216.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel216.ForeColor = System.Drawing.Color.Black;
+            this.exLabel216.Location = new System.Drawing.Point(845, 675);
+            this.exLabel216.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel216.Name = "exLabel216";
+            this.exLabel216.Size = new System.Drawing.Size(88, 26);
+            this.exLabel216.TabIndex = 545;
+            this.exLabel216.Text = "LOW";
+            this.exLabel216.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel217
+            // 
+            this.exLabel217.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel217.BorderColor = System.Drawing.Color.Black;
+            this.exLabel217.BorderWidth = 1;
+            this.exLabel217.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel217.CornerOption = SwComponent.CornerOption.None;
+            this.exLabel217.CornerRadius = 5;
+            this.exLabel217.DrawFill = true;
+            this.exLabel217.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel217.ForeColor = System.Drawing.Color.Black;
+            this.exLabel217.Location = new System.Drawing.Point(845, 627);
+            this.exLabel217.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel217.Name = "exLabel217";
+            this.exLabel217.Size = new System.Drawing.Size(88, 26);
+            this.exLabel217.TabIndex = 544;
+            this.exLabel217.Text = "HIGH";
+            this.exLabel217.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel218
+            // 
+            this.exLabel218.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel218.BorderColor = System.Drawing.Color.Black;
+            this.exLabel218.BorderWidth = 1;
+            this.exLabel218.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel218.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel218.CornerRadius = 0;
+            this.exLabel218.DrawFill = true;
+            this.exLabel218.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel218.ForeColor = System.Drawing.Color.Black;
+            this.exLabel218.Location = new System.Drawing.Point(845, 651);
+            this.exLabel218.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel218.Name = "exLabel218";
+            this.exLabel218.Size = new System.Drawing.Size(88, 26);
+            this.exLabel218.TabIndex = 543;
+            this.exLabel218.Text = "NORMAL";
+            this.exLabel218.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel219
+            // 
+            this.exLabel219.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel219.BorderColor = System.Drawing.Color.Black;
+            this.exLabel219.BorderWidth = 1;
+            this.exLabel219.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel219.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel219.CornerRadius = 45;
+            this.exLabel219.DrawFill = true;
+            this.exLabel219.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel219.ForeColor = System.Drawing.Color.Black;
+            this.exLabel219.Location = new System.Drawing.Point(36, 447);
+            this.exLabel219.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel219.Name = "exLabel219";
+            this.exLabel219.Size = new System.Drawing.Size(83, 74);
+            this.exLabel219.TabIndex = 542;
+            this.exLabel219.Text = "Loadcell ";
+            this.exLabel219.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwManual_Picker
             // 
@@ -1171,10 +1187,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Panel pnl_View;
         private System.Windows.Forms.Label lbl_AixsX_2;
         private System.Windows.Forms.Label lbl_AixsZ_2;
-        private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.Label label29;
-        private System.Windows.Forms.Label label23;
-        private System.Windows.Forms.Label label25;
         private SwComponent.ExLabel exLabel3;
         private System.Windows.Forms.CheckBox checkBox4;
         private System.Windows.Forms.CheckBox checkBox3;
@@ -1217,7 +1229,6 @@ namespace SW25.GUI
         private SwComponent.ExLabel2 exLabel25;
         private SwComponent.ExLabel2 exLabel21;
         private SwComponent.ExLabel2 exLabel23;
-        private SwComponent.ExLabel2 exLabel22;
         private SwComponent.ExLabel2 exLabel24;
         private SwComponent.ExLabel2 exLabel212;
         private SwComponent.ExLabel2 exLabel213;
@@ -1225,7 +1236,12 @@ namespace SW25.GUI
         private SwComponent.ExLabel2 exLabel29;
         private SwComponent.ExLabel2 exLabel210;
         private SwComponent.ExLabel2 exLabel27;
-        private SwComponent.ExLabel2 exLabel211;
+        private SwComponent.ExLabel2 exLabel215;
         private SwComponent.ExLabel2 exLabel214;
+        private SwComponent.ExLabel2 exLabel211;
+        private SwComponent.ExLabel2 exLabel216;
+        private SwComponent.ExLabel2 exLabel218;
+        private SwComponent.ExLabel2 exLabel217;
+        private SwComponent.ExLabel2 exLabel219;
     }
 }

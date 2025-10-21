@@ -149,7 +149,6 @@ namespace SW25.GUI
             this.button3.Text = "ROOM LAMP";
             this.button3.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.button3.UseVisualStyleBackColor = false;
-            this.button3.Click += new System.EventHandler(this.ckb_Lamp_Click);
             // 
             // btn_AllHoming
             // 

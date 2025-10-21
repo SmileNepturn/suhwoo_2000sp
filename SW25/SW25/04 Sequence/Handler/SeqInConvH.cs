@@ -47,7 +47,7 @@ namespace SW25.Sequence
         private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
 
         private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
-        private Stopwatch _tmrUnloading = new Stopwatch();      // 자재를 전달할 때, InRail Gripper 자재감지 센서가 감지될때가지 Conveyor가동 제한 시간
+        // private Stopwatch _tmrUnloading = new Stopwatch();      // 자재를 전달할 때, InRail Gripper 자재감지 센서가 감지될때가지 Conveyor가동 제한 시간
 
         private EVisionResult _BCRReasult = EVisionResult.NONE;     // Barcode Reading 결과
 
@@ -79,7 +79,7 @@ namespace SW25.Sequence
         /// <summary>
         /// Conveyor의 Arrive 센서가 감지되는지 조회한다.
         /// </summary>
-        /// <returns>true : 감지됨</returns>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
         public bool Check_ArriveDetect()
         {
             // if (Data.IsVirtual) { return false; }
@@ -90,9 +90,9 @@ namespace SW25.Sequence
 
 
         /// <summary>
-        /// Conveyor 진입 감지 센서 감지 조화
+        /// Conveyor 진입 감지 센서 감지 조회
         /// </summary>
-        /// <returns>true : 감지됨</returns>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
         public bool Check_InDetect()
         {
             // if (Data.IsVirtual) { return false; }
@@ -100,6 +100,20 @@ namespace SW25.Sequence
             // In sensor
             return _io.Get((int)EIo.X_INCONV_IN);
         }
+
+
+        /// <summary>
+        /// InRail Gripper 자재 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_GripperDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // Gripper In sensor
+            return _io.Get((int)EIo.X_INRAIL_GRIP_IN);  // = 1065,     // [A] Inrail Gripper In Check
+        }
+
 
 
         // 기타 함수

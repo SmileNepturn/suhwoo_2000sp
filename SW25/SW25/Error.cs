@@ -10,6 +10,9 @@ namespace SW25
 {
     public enum EErr
     {
+        /// <summary>
+        /// 아무런 Error가 없다. 초기값으로 지정된 에러가 없는 경우로 지정.
+        /// </summary>
         NONE,
 
         // System and Common
@@ -114,18 +117,41 @@ namespace SW25
 
         // In Rail
         IN_RAIL_ERROR = 4000,
-        IN_RAIL_Y_AXIS_ERROR,          // In rail 자재 폭 조절 Y축
-        IN_RAIL_X_AXIS_ERROR,          // In Rail Feeder X축
-        IN_RAIL_Z_AXIS_ERROR,          // In Rail Lifter Z축
+        IN_RAIL_Y_AXIS_ERROR,                   // In rail 자재 폭 조절 Y축
+        IN_RAIL_X_AXIS_ERROR,                   // In Rail Feeder X축
+        IN_RAIL_Z_AXIS_ERROR,                   // In Rail Lifter Z축
         IN_RAIL_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        IN_RAIL_IN_DETECT_ERROR,                // In Rail의 진입부 IN 센서 감지 에러
+        IN_RAIL_STRIP_DETECT_ERROR,             // In Rail의 제품 감지센서 감지 에러
+        IN_RAIL_STRIP_NOT_DETECT_ERROR,         // In Rail의 제품 감지센서 미감지 에러
+        IN_RAIL_GRIPPER_DETECT,                 // In Rail의 Gripper에 제품이 감지되고 있다.
+        IN_RAIL_GRIPPER_NOT_DETECT,             // In Rail의 Gripper에 제품 감지가 되지 않는다.
+        IN_RAIL_GRIPPER_CLAMP_ERROR,            // In Rail의 Gripper Clamp 동작 실패
+        IN_RAIL_GRIPPER_UNCLAMP_ERROR,          // In Rail의 Gripper UnClamp 동작 실패
+        IN_RAIL_LIFTER_VACUUM_ON_ERROR,         // In Rail Lifter Plate의 진공 흡착 실패
+        IN_RAIL_LIFTER_VACUUM_OFF_ERROR,        // In Rail Lifter Plate의 진공 파기 실패
+        IN_RAIL_CLEANER_ERROR,                  // In Rail의 Suction Cleaner 동작 실패
+        IN_RAIL_LOADING_ERROR,                  // In Rail에서 제품 Loading에 실패
+        IN_RAIL_ALIGN_ERROR,                    // In Rail에서 제품 정위치 정렬에 실패
+        IN_RAIL_BARCODE_READ_ERROR,             // In Rail에서 Barcode 읽기 실패
+
+
 
 
         // Picker 1 
         PICKER1_ERROR = 5000,
-        PICKER1_X_AXIS_ERROR,          // Picker 1 X축
-        PICKER1_Z_AXIS_ERROR,          // Picker 1 Z축
-        PICKER1_R_AXIS_ERROR,          // Picker 1 R축
+        PICKER1_X_AXIS_ERROR,               // Picker 1 X축
+        PICKER1_Z_AXIS_ERROR,               // Picker 1 Z축
+        PICKER1_R_AXIS_ERROR,               // Picker 1 R축
         PICKER1_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        PICKER1_VACUUM_ON_ERROR,            // Picker 1 진공 흡착 실패
+        PICKER1_VACUUM_OFF_ERROR,           // Picker 1 진공 파기 실패
+        PICKER1_ROTATE0_ERROR,              // Picker 1 0도 회전 실패
+        PICKER1_ROTATE90_ERROR,             // Picker 1 90도 회전 실패
+
+
 
         // Picker 2
         PICKER2_ERROR = 6000,
@@ -133,6 +159,11 @@ namespace SW25
         PICKER2_Z_AXIS_ERROR,          // Picker 2 Z축
         PICKER2_R_AXIS_ERROR,          // Picker 2 R축
         PICKER2_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        PICKER2_VACUUM_ON_ERROR,            // Picker 2 진공 흡착 실패
+        PICKER2_VACUUM_OFF_ERROR,           // Picker 2 진공 파기 실패
+        PICKER2_ROTATE0_ERROR,              // Picker 2 0도 회전 실패
+        PICKER2_ROTATE90_ERROR,             // Picker 2 90도 회전 실패
 
 
         // Drer
@@ -142,6 +173,9 @@ namespace SW25
         DRYER_R_AXIS_ERROR,            // Dryer Rotate R축
         DRYER_SR_AXIS_ERROR,           // Dryer Swing R축
         DRYER_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        DRYER_SHUTTER_OPEN_ERROR,           // Dryer Shutter Open 실패
+        DRYER_SHUTTER_CLOSE_ERROR,          // Dryer Shutter Close 실패
 
 
         // Out Conveyor

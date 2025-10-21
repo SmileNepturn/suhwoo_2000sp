@@ -463,18 +463,7 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 1:
-                    {
-                        // Jog 이동을 지령한다. 
-
-                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
-
-                        _step++;
-                        break;
-                    }
-
-
-                case STEP_ACTION1 + 2:                  // 완료 조건을 검사한다.
+                case STEP_ACTION1 + 1:                  // 완료 조건을 검사한다.
                     {
                         // 1. Arrive 센서가 감지되면 정지
                         if ( Check_ArriveDetect() )
@@ -499,7 +488,7 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 3:                  // 완료  데이터 처리
+                case STEP_ACTION1 + 2:                  // 완료  데이터 처리
                     {
 
 
@@ -692,6 +681,8 @@ namespace SW25.Sequence
                         //
                         // 안전관련 Interlock을 조사한다.
                         //
+                        // 1. InRail의 자재 감지센서가 감지중이면 동작 불가
+                        // 2. InRail의 Gripper가 Loading 위치에 있는지 확인 
 
                         _step = STEP_ACTION1;
                         break;
@@ -711,26 +702,59 @@ namespace SW25.Sequence
                         // 축 이동 완료 확인
                         if ( _IsReach(_axY2) )
                         {
-                            _step++;
+                            _step = STEP_ACTION2;       // 2번째 단계로 이동한다.
                         }
                         break;
                     }
 
 
-                case STEP_ACTION1 + 2:  // 
+
+                case STEP_ACTION2: // Gripper 센서가 감지될 때 까지 Conveyor를 동작시킨다.
                     {
+                        // Jog 이동을 지령한다. 
+
+                        _tmrLoading.Restart();        // Gripper 센서가 감지될때가지 Conveyor가동 제한 시간
+
+                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
+
                         _step++;
                         break;
                     }
 
 
+                case STEP_ACTION2 + 1:                  // 완료 조건을 검사한다.
+                    {
+                        // 1. Arrive 센서가 감지되면 정지
+                        if (Check_GripperDetect())
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Detected arrive sensor : {_tmrLoading.Elapsed.TotalMilliseconds}");          // 소요시간 기록
+
+                            _step++;
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalMilliseconds > (PosSystem.Handler.InConv_UnloadTimeout * 1000))
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Loading timeout : {_tmrLoading.Elapsed.TotalMilliseconds} of {(PosSystem.Handler.InConv_UnloadTimeout * 1000):F1} sec");          // 소요시간 기록
+
+                            _Error(EErr.IN_CONV_UNLOADING_TIMEOUT, "Not detected InRail Griper-Sensor"); // 제품 Unloading 제한 시간 초과, Gripper In 센서 미감지)
+                        }
+
+                        break;
+                    }
 
 
+                case STEP_ACTION2 + 2:
+                    {
 
+                        // InRail에게 제품 Loading 요청을 보낸다.
 
-
-
-
+                        _step = STEP_FINISH;
+                    }
+                    break;
 
 
                 case STEP_FINISH:

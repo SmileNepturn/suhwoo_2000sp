@@ -92,7 +92,8 @@ namespace SW25
             { Data.IsVirtual = true; }
 
             _InitConfig();
-            _InitTools();          
+            _InitTools(); 
+            
             SeqManager.Initialize();
             LampManager.Initialize();
             SwitchManager.Initialize();

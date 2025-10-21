@@ -36,7 +36,7 @@ namespace SW25.GUI
             this.pnl_View = new System.Windows.Forms.Panel();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
+            this.btn_Lamp = new System.Windows.Forms.Button();
             this.btn_AllHoming = new System.Windows.Forms.Button();
             this.btn_Safety = new System.Windows.Forms.Button();
             this.btn_WarmUp = new System.Windows.Forms.Button();
@@ -78,7 +78,7 @@ namespace SW25.GUI
             this.pnl_View.BackColor = System.Drawing.Color.White;
             this.pnl_View.Controls.Add(this.button1);
             this.pnl_View.Controls.Add(this.button2);
-            this.pnl_View.Controls.Add(this.button3);
+            this.pnl_View.Controls.Add(this.btn_Lamp);
             this.pnl_View.Controls.Add(this.btn_AllHoming);
             this.pnl_View.Controls.Add(this.btn_Safety);
             this.pnl_View.Controls.Add(this.btn_WarmUp);
@@ -136,20 +136,20 @@ namespace SW25.GUI
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button2.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btn_Lamp
             // 
-            this.button3.BackColor = System.Drawing.Color.MediumTurquoise;
-            this.button3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.button3.Image = ((System.Drawing.Image)(resources.GetObject("button3.Image")));
-            this.button3.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button3.Location = new System.Drawing.Point(13, 268);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(120, 120);
-            this.button3.TabIndex = 480;
-            this.button3.Text = "ROOM LAMP";
-            this.button3.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.button3.UseVisualStyleBackColor = false;
-            this.button3.Click += new System.EventHandler(this.ckb_Lamp_Click);
+            this.btn_Lamp.BackColor = System.Drawing.Color.MediumTurquoise;
+            this.btn_Lamp.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_Lamp.Image = ((System.Drawing.Image)(resources.GetObject("btn_Lamp.Image")));
+            this.btn_Lamp.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Lamp.Location = new System.Drawing.Point(13, 268);
+            this.btn_Lamp.Name = "btn_Lamp";
+            this.btn_Lamp.Size = new System.Drawing.Size(120, 120);
+            this.btn_Lamp.TabIndex = 480;
+            this.btn_Lamp.Text = "ROOM LAMP";
+            this.btn_Lamp.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Lamp.UseVisualStyleBackColor = false;
+            this.btn_Lamp.Click += new System.EventHandler(this.ckb_Lamp_Click);
             // 
             // btn_AllHoming
             // 
@@ -539,7 +539,7 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btn_Lamp;
         private System.Windows.Forms.Button btn_Safety;
         private System.Windows.Forms.Button btn_WarmUp;
     }

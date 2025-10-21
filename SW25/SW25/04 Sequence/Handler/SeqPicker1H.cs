@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-
+using System.Diagnostics;
 
 // Picker 1 : Load Pick and Place
 
@@ -20,6 +20,9 @@ namespace SW25.Sequence
 
         private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
         private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
+
+        private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+
 
 
         public SeqPicker1(ESequence seq)

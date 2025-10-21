@@ -104,6 +104,7 @@ namespace SW25
                 EAx.IN_RAIL_Y,          // In rail 자재 폭 조절 Y축
                 EAx.IN_RAIL_X,          // In Rail Feeder X축
                 EAx.IN_RAIL_Z,          // In Rail Lifter Z축
+                EAx.IN_CONV_R1,         // In Conveyor R축 축 -> IN_RAIL_X 축으로 제품을 Loading시 동시에 회전을 시키도록 한다. (중복지정)
             };
 
             _seqAxes[ESequence.PICKER1] = new List<EAx>

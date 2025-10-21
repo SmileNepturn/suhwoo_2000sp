@@ -342,17 +342,211 @@ namespace SW25.Sequence
                         break;
                     }
 
+                case STEP_START + 2:  // Interlock check
+                    {
+                        // 1. 제품이 존재하는가 ? -> 제품이 존재하면 Rail 폭 조정이 불가능하다
+                        // 2. 
+
+
+
+
+                        if (_Check_ReadyAxes())
+                        { _step = STEP_ACTION1; }
+                        break;
+                    }
+
+                case STEP_ACTION1:          // Lifter 진공을 파기한다.
+                    {
+                        // Lifter plate의 진고이을 파기한다. 지공 상태로 Down 시키면 자재 파손가능성 있음.
+                        if (_Func_LifterVacuum(false, true))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 1:          // Lifter Z축을 내린다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axZ, PosSystem.Handler.InRail_Wait_Z);          // Lifter 대기위치로 하강시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // Lifter Down 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;       // Gripper를 
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:  // Gripper Unclamp 지령
+                    {
+                        // Unclamp 완료가 되면 다음 Step으로 넘어간다.
+                        if ( _Func_GripperClamp(false, true) )
+                        { 
+                            _step++;       // Gripper를 Unclamp 하였다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:  // Gripper Wait 위치로 이동
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper  대기위치로 복귀시킨다.
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 5:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINAL;       // 완료 처리로
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+                        //
+                        // 
+
+                        _step = STEP_FINISH;    
+                        break;
+                    }
+
+
+
                 case STEP_FINISH:
                     {
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
             }
         }
+
+
+
+        /// <summary>
+        /// In Conveyor로 부터 제품을 loading하는 위치로 이동한여 기다린다.
+        /// </summary>
+        public void Cycle_LoadWait()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== LOADING WAIT START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step = STEP_READY; }
+                        break;
+                    }
+
+                case STEP_READY:            // 작업 전 Interlock check
+                    {
+                        // 1. Lifter 진공이 흡착되어있는가 ? 제품이 존재하는가 ?
+                        // 2. Lifter 가 Wait 위치에 있는가 ?
+                        // 3. Gripper에 자재가 존재하는가 ?
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+                        // Lifter Plate의 진공을 끄고 Lifter를 Down 시킨다.
+                        _Func_LifterVacuum(false, false);
+
+                        // 이동 명령 지령
+                        _MoveF(_axZ, PosSystem.Handler.InRail_Wait_Z);     // Lifter를 Down (대기) 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 1:  // Lifter 대기 위치로 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axZ))
+                        {
+                            _step++; 
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // Gripper Unclamp 지령
+                    {
+                        // Unclamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            _step++;       // Gripper를 Unclamp 하였다.
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axX, PosSystem.Handler.InRail_Ready_X);          // Gripper를 Loading을 기다리는 위치로 이동 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 4:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINAL;       // 완료 처리로
+                        }
+                    }
+                    break;
+
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== LOADING WAIT FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
 
 
         /// <summary>
@@ -382,9 +576,148 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:            // 작업 전 Interlock check
+                    {
+                        // 1. Lifter 진공이 흡착되어있는가 ? 제품이 존재하는가 ?
+                        // 2. Lifter 가 Wait 위치에 있는가 ?
+                        //
+                        // 3. Gripper에 자재가 감지되는가 ? 감지가 되어야 수행가능
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+                        // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
+
+                        //old _MoveS(_axX, PosSystem.Handler.InRail_Ready_X + 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
+                        _MoveSI(_axX, 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+               case STEP_ACTION1 + 2:  // Gripper Clamp 지령
+                    {
+                        // Clamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(true, true))
+                        {
+                            _step++;       // Gripper를 Clamp 하였다.
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axX, PosSystem.Handler.InRail_Align_X);     // Gripper를 Unloading이 가능한 위치로 이동 시킨다.
+                        _MoveJog(_axConvR);                                  // In Conveyor의 R축을 Jog 이동을 지령한다.
+
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 4:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if ( !Check_GripperDetect() )
+                        {
+                            _MoveStop();                            // 모든 축을 정지 시킨다.
+
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_LOADING_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _MoveStop(_axConvR);                            // Conveyor도 정지 시킨다.
+                            _step++;                             // 완료 처리로
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // Gripper Align 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if (!Check_GripperDetect())
+                        {
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_LOADING_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 제품이 감지되고 있으면 정상으로 Loading 되었다.
+                        _step++;                          
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 6:  // Gripper Unclamp 지령
+                    {
+                        // UnClamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            _step++;       // Gripper를 UnClamp 하였다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 7:
+                    {
+                        _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper를 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+
+                case STEP_FINAL:  // 제품 Loading 완료 처리
+                    {
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
 
                 case STEP_FINISH:
                     {
@@ -426,9 +759,259 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:            // 작업 전 Interlock check
+                    {
+                        // 1. Lifter 진공이 흡착되어있는가 ? 제품이 존재하는가 ?
+                        // 2. Lifter 가 Wait 위치에 있는가 ?
+                        //
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1:  // Gripper Unclamp 지령
+                    {
+                        // UnClamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            // Gripper에 자재가 감지되고 있다면, 자재 감지시까지 전진하는 Step을 skip한다.
+
+                            if ( Check_GripperDetect() )
+                            {
+                                _Log("Detected Grinpper In-Sensor, Skip Gripper forward moving");
+                                _step = STEP_ACTION2;
+                                break;
+                            }
+
+                            _step++;       // Gripper를 UnClamp 하였다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 1:
+                    {
+                        // Gripper에 자재가 감지될 때 까지 Loading Ready 위치로 전진한다.
+                        _MoveF(_axX, PosSystem.Handler.InRail_Ready_X);          // Gripper를 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 2:
+                    {
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if ( Check_GripperDetect() )
+                        {
+                            _MoveStop(_axX);                    // Gripper X축 이동 정지
+                            _step++;
+                            break;
+                        }
+
+                        // 지정한 위치까지 이동을 완료 하였는지 Check
+                        if ( _IsReach(_axX) )
+                        {
+                            _step++;
+                        }
+
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // Gripper X축이 완전히 정지한 후 Gripper In Sensor가 감지되는지 체크한다.
+                    {
+                        // 축이 완전히 정지하였다면 
+                        if (_IsStop(_axX))
+                        {
+                            // 제품이 감지되는지 체크한다.
+                            if (Check_GripperDetect())
+                            {
+                                // 제품이 감지되면 다음 동작을 실행하니다.
+                                _Log("Detected Gripper In-Sensor");
+                                _step = STEP_ACTION2;
+                            }
+                            else
+                            {
+                                // 만약 제품이 감지되지 않는다면, 대기위치로 되돌아가서 Alarm 처리한다.
+                                _Log("Reached target position, but Not detected In-Sensor");
+                                _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
+                                break;
+                            }
+                        }
+                    }
+                    break;
+
+
+                    // 제품을 집고 Align 위치까지 이동시킨다.
+                case STEP_ACTION2:
+                    {
+                        // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
+
+                        _MoveSI(_axX, 2.0);          // Gripper를  지정한 offet 만큼 전진시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION2 + 1:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 2:  // Gripper Clamp 지령
+                    {
+                        // Clamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(true, true))
+                        {
+                            _step++;       // Gripper를 Clamp 하였다.
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION2 + 3:
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axX, PosSystem.Handler.InRail_Align_X);     // Gripper를 Unloading이 가능한 위치로 이동 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION2 + 4:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if ( !Check_GripperDetect() )
+                        {
+                            _MoveStop();                            // 모든 축을 정지 시킨다.
+
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_ALIGN_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step++;                             // 완료 처리로
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 5:  // Gripper Align 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if (!Check_GripperDetect())
+                        {
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_LOADING_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 제품이 감지되고 있으면 정상으로 Loading 되었다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 6:  // Gripper Unclamp 지령
+                    {
+                        // UnClamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            _step++;       // Gripper를 UnClamp 하였다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 7:
+                    {
+                        _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper를 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 8:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+
+
+                case STEP_EXCEPTION1:            // 예외 처리
+                    {
+                        // Gripper에 자재가 감지되지 않는다.
+                        // UnClamp 동작 시키고
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_EXCEPTION1 + 1:            // 예외 처리
+                    {
+                        _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper를 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 2:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step++;                            
+                        }
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 3:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 오류 처리를 한다.
+                        _Error(EErr.IN_RAIL_ALIGN_ERROR, "Not Detected Gripper In-Sensor");
+                    }
+                    break;
+
+
+                case STEP_FINAL:  // 제품 Algin 완료 처리
+                    {
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
 
                 case STEP_FINISH:
                     {
@@ -470,9 +1053,88 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+                case STEP_READY:
+                    {
+                        //
+                        // 1. Gripper X축이 Wait 위치인지 Check한다.
+                        if (  _IsStop(_axX, PosSystem.Handler.InRail_Wait_X) )
+                        {
+                            _Error(EErr.IN_RAIL_X_AXIS_ERROR, "Gripper X-Axis not WAIT Position");    // In Rail Feeder X축이 대기 위치가 아니다.
+                            break;
+                        }
+
+
+                        // 2. 제품이 감지되는지 Check한다.
+                        if ( !Check_OnRailDetect() )
+                        {
+                            // 제품이 감지되지 않는다면 수행 불가
+                            _Error(EErr.IN_RAIL_STRIP_NOT_DETECT_ERROR, "The strip is not detected");       // In Rail의 제품 감지센서 미감지 에러
+                            break;
+                        }
+
+
+                        //
+                        // Gripper의 자재 감지센서가 감지되고 있는지 Check한다. 자재가 감지되면 동작시 문제가 될 수 있다.
+                        if ( Check_GripperDetect() )
+                        {
+                            _Log("Gripper In-Sensor Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_GRIPPER_DETECT, "Gripper Strip Sensor Detected");                  // Gripper에서 제품이 감지되고 있음
+                            break;
+                        }
+
+                        // Rail에서만 제품이 감지되고 있으면 정상으로 준비 되어있다.
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+                        // Lifter Plate의 진공을 켜면서 Lifter를 Up 시킨다. 진공 흡착 싫패 Alarm은 조사하지 않는다.
+                        _Func_LifterVacuum(true, false);
+
+                        // 이동 명령 지령
+                        _MoveF(_axZ, PosSystem.Handler.InRail_LiftUp_Z);     // Lifter를 Up 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 1:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+                        if (_IsReach(_axZ) )          // 축 이동 완료 확인
+                        {
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+
+                case STEP_FINAL:
+                    {
+                        // 
+                        // 이동을 마쳤다고 처리한디ㅏ. -> Picker 1
+                        //
+
+                        _Log("Move Unloading position finish");
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+
+
+
+
+
 
                 case STEP_FINISH:
                     {

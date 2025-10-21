@@ -552,6 +552,18 @@ namespace SW25.Sequence
             return _axes[axis].IsStop();
         }
 
+        /// <summary>
+        /// 지정 축이 지정 위치에 정지해 있는지 확인한다.
+        /// </summary>
+        /// <param name="axis">축 지정</param>
+        /// <param name="pos">정지 위치</param>
+        /// <returns>true:지정 위치에 있음, false:지정 위치에 있지않음</returns>
+        protected bool _IsStop(EAx axis, double pos)
+        {
+            return _axes[axis].IsStop(pos);
+        }
+
+
         protected bool _IsStop()
         {
             foreach (var axis in _axes.Values)

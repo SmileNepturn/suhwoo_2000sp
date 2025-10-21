@@ -322,6 +322,7 @@ namespace SW25.Sequence
             return result;
         }
 
+        // IO Unit 동작 지령 및 조회
         private bool _ExecIoUnit(EIoUnitID id, bool act, EErr timeoutErr, string label)
         {
             // 동작 지시 + 상태 읽기

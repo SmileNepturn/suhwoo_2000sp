@@ -123,6 +123,10 @@ namespace SW25.GUI
             this.lbl_YStat = new System.Windows.Forms.Label();
             this.lbl_TCleanUp = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
             this.lbl_AirSpl = new System.Windows.Forms.Label();
             this.lbl_AirTbl = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -156,10 +160,6 @@ namespace SW25.GUI
             this.label4 = new System.Windows.Forms.Label();
             this.btn_Init = new System.Windows.Forms.Button();
             this.btn_Grd = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.pnl_Pump1.SuspendLayout();
             this.pnl_Pump2.SuspendLayout();
@@ -1578,6 +1578,66 @@ namespace SW25.GUI
             this.panel3.Size = new System.Drawing.Size(400, 578);
             this.panel3.TabIndex = 355;
             // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.LightGray;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(240, 320);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label2.Size = new System.Drawing.Size(150, 30);
+            this.label2.TabIndex = 342;
+            this.label2.Text = "-";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.LightGray;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label3.ForeColor = System.Drawing.Color.Black;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(240, 355);
+            this.label3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(150, 30);
+            this.label3.TabIndex = 344;
+            this.label3.Text = "-";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(5, 355);
+            this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label9.Size = new System.Drawing.Size(230, 30);
+            this.label9.TabIndex = 343;
+            this.label9.Text = "Target Reference";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(5, 320);
+            this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label11.Size = new System.Drawing.Size(230, 30);
+            this.label11.TabIndex = 341;
+            this.label11.Text = "Spindle Current [A]";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // lbl_AirSpl
             // 
             this.lbl_AirSpl.BackColor = System.Drawing.Color.LightGray;
@@ -2080,66 +2140,6 @@ namespace SW25.GUI
             this.btn_Grd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Grd.UseVisualStyleBackColor = false;
             this.btn_Grd.Click += new System.EventHandler(this.btn_Grd_Click);
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.LightGray;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(240, 320);
-            this.label2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(150, 30);
-            this.label2.TabIndex = 342;
-            this.label2.Text = "-";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.LightGray;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(240, 355);
-            this.label3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label3.Name = "label3";
-            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(150, 30);
-            this.label3.TabIndex = 344;
-            this.label3.Text = "-";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(5, 355);
-            this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label9.Name = "label9";
-            this.label9.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label9.Size = new System.Drawing.Size(230, 30);
-            this.label9.TabIndex = 343;
-            this.label9.Text = "Target Reference";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label11
-            // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(5, 320);
-            this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label11.Size = new System.Drawing.Size(230, 30);
-            this.label11.TabIndex = 341;
-            this.label11.Text = "Spindle Current [A]";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // VwMain_GrdMain
             // 

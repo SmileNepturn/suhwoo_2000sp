@@ -1319,6 +1319,11 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\POSITION.png" />
+    <None Include="Resources\POSITION_AXIS.png" />
+    <None Include="Resources\Gemini_Generated_Image_hraaxahraaxahraa.png" />
+    <None Include="Resources\motor_off.png" />
+    <None Include="Resources\motor_on.png" />
     <None Include="Resources\picker.png" />
     <None Include="Resources\picker1.png" />
     <None Include="Resources\table_measure.png" />

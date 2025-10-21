@@ -204,5 +204,6 @@ namespace SW25.GUI
         {
             Io.Set(EIo.Y_MAIN_ROOM_LAMP, ckb_Lamp.Checked);
         }
+
     }
 }

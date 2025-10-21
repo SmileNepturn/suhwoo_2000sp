@@ -173,6 +173,16 @@ namespace SW25.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
         /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_hraaxahraaxahraa {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_hraaxahraaxahraa", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
         internal static System.Drawing.Bitmap Green_Icon {
             get {
                 object obj = ResourceManager.GetObject("Green Icon", resourceCulture);
@@ -263,6 +273,26 @@ namespace SW25.Properties {
         /// <summary>
         ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
         /// </summary>
+        internal static System.Drawing.Bitmap motor_off {
+            get {
+                object obj = ResourceManager.GetObject("motor_off", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
+        internal static System.Drawing.Bitmap motor_on {
+            get {
+                object obj = ResourceManager.GetObject("motor_on", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
         internal static System.Drawing.Bitmap pad {
             get {
                 object obj = ResourceManager.GetObject("pad", resourceCulture);
@@ -286,6 +316,26 @@ namespace SW25.Properties {
         internal static System.Drawing.Bitmap picker {
             get {
                 object obj = ResourceManager.GetObject("picker", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
+        internal static System.Drawing.Bitmap POSITION {
+            get {
+                object obj = ResourceManager.GetObject("POSITION", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   System.Drawing.Bitmap 형식의 지역화된 리소스를 찾습니다.
+        /// </summary>
+        internal static System.Drawing.Bitmap POSITION_AXIS {
+            get {
+                object obj = ResourceManager.GetObject("POSITION_AXIS", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

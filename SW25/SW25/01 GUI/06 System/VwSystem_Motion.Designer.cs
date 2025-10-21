@@ -65,6 +65,7 @@ namespace SW25.GUI
             this.label24 = new System.Windows.Forms.Label();
             this.pnl_Move = new System.Windows.Forms.Panel();
             this.btn_Move = new System.Windows.Forms.Button();
+            this.txt_Pos = new SwComponent.ExTextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label30 = new System.Windows.Forms.Label();
@@ -79,37 +80,48 @@ namespace SW25.GUI
             this.pnl_Para = new System.Windows.Forms.Panel();
             this.lbl_HighMax = new System.Windows.Forms.Label();
             this.lbl_LowMax = new System.Windows.Forms.Label();
+            this.txt_LimitPos = new SwComponent.ExTextBox();
             this.label20 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.label43 = new System.Windows.Forms.Label();
+            this.txt_LimitNeg = new SwComponent.ExTextBox();
             this.label40 = new System.Windows.Forms.Label();
             this.label41 = new System.Windows.Forms.Label();
             this.label42 = new System.Windows.Forms.Label();
+            this.txt_FastDec = new SwComponent.ExTextBox();
             this.label33 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
+            this.txt_FastAcc = new SwComponent.ExTextBox();
             this.label36 = new System.Windows.Forms.Label();
             this.label38 = new System.Windows.Forms.Label();
             this.label39 = new System.Windows.Forms.Label();
+            this.txt_FastVel = new SwComponent.ExTextBox();
             this.label27 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
+            this.txt_SlowDec = new SwComponent.ExTextBox();
             this.label19 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
+            this.txt_SlowAcc = new SwComponent.ExTextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
+            this.txt_SlowVel = new SwComponent.ExTextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
             this.label52 = new System.Windows.Forms.Label();
             this.btn_Save = new System.Windows.Forms.Button();
             this.label44 = new System.Windows.Forms.Label();
             this.pnl_Repeat = new System.Windows.Forms.Panel();
+            this.txt_ReDelay = new SwComponent.ExTextBox();
             this.label48 = new System.Windows.Forms.Label();
             this.label49 = new System.Windows.Forms.Label();
+            this.txt_RePos2 = new SwComponent.ExTextBox();
             this.label45 = new System.Windows.Forms.Label();
             this.label46 = new System.Windows.Forms.Label();
+            this.txt_RePos1 = new SwComponent.ExTextBox();
             this.label25 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -120,6 +132,7 @@ namespace SW25.GUI
             this.lbl_Err = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.pnl_RelativeM = new System.Windows.Forms.Panel();
+            this.txt_Cus = new SwComponent.ExTextBox();
             this.rdb_Cus = new System.Windows.Forms.RadioButton();
             this.btn_RelMvP = new System.Windows.Forms.Button();
             this.rdb_1000um = new System.Windows.Forms.RadioButton();
@@ -131,19 +144,6 @@ namespace SW25.GUI
             this.label50 = new System.Windows.Forms.Label();
             this.rdb_10um = new System.Windows.Forms.RadioButton();
             this.rdb_100um = new System.Windows.Forms.RadioButton();
-            this.txt_Cus = new SwComponent.ExTextBox();
-            this.txt_ReDelay = new SwComponent.ExTextBox();
-            this.txt_RePos2 = new SwComponent.ExTextBox();
-            this.txt_RePos1 = new SwComponent.ExTextBox();
-            this.txt_LimitPos = new SwComponent.ExTextBox();
-            this.txt_LimitNeg = new SwComponent.ExTextBox();
-            this.txt_FastDec = new SwComponent.ExTextBox();
-            this.txt_FastAcc = new SwComponent.ExTextBox();
-            this.txt_FastVel = new SwComponent.ExTextBox();
-            this.txt_SlowDec = new SwComponent.ExTextBox();
-            this.txt_SlowAcc = new SwComponent.ExTextBox();
-            this.txt_SlowVel = new SwComponent.ExTextBox();
-            this.txt_Pos = new SwComponent.ExTextBox();
             this.pnl_Stat.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -639,6 +639,24 @@ namespace SW25.GUI
             this.btn_Move.UseVisualStyleBackColor = false;
             this.btn_Move.Click += new System.EventHandler(this.btn_Move_Click);
             // 
+            // txt_Pos
+            // 
+            this.txt_Pos.ExMax = 9999D;
+            this.txt_Pos.ExMin = 0D;
+            this.txt_Pos.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Pos.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Pos.ExWaterMark = "0";
+            this.txt_Pos.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Pos.ForeColor = System.Drawing.Color.Black;
+            this.txt_Pos.IsPadEditing = false;
+            this.txt_Pos.IsWaterMarkSuppressed = false;
+            this.txt_Pos.Location = new System.Drawing.Point(173, 40);
+            this.txt_Pos.Name = "txt_Pos";
+            this.txt_Pos.Size = new System.Drawing.Size(150, 30);
+            this.txt_Pos.TabIndex = 367;
+            this.txt_Pos.Text = "0";
+            this.txt_Pos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label6
             // 
             this.label6.BackColor = System.Drawing.Color.Transparent;
@@ -783,7 +801,7 @@ namespace SW25.GUI
             this.btn_JogP.BackColor = System.Drawing.Color.RoyalBlue;
             this.btn_JogP.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_JogP.FlatAppearance.BorderSize = 2;
-            this.btn_JogP.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_JogP.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_JogP.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_JogP.ForeColor = System.Drawing.Color.White;
             this.btn_JogP.Location = new System.Drawing.Point(359, 38);
@@ -800,10 +818,10 @@ namespace SW25.GUI
             // 
             // btn_JogN
             // 
-            this.btn_JogN.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_JogN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(90)))), ((int)(((byte)(90)))));
             this.btn_JogN.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_JogN.FlatAppearance.BorderSize = 2;
-            this.btn_JogN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_JogN.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_JogN.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_JogN.ForeColor = System.Drawing.Color.White;
             this.btn_JogN.Location = new System.Drawing.Point(9, 39);
@@ -906,6 +924,24 @@ namespace SW25.GUI
             this.lbl_LowMax.TabIndex = 368;
             this.lbl_LowMax.Text = "Max : ";
             // 
+            // txt_LimitPos
+            // 
+            this.txt_LimitPos.ExMax = 2000D;
+            this.txt_LimitPos.ExMin = 0D;
+            this.txt_LimitPos.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_LimitPos.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_LimitPos.ExWaterMark = "0";
+            this.txt_LimitPos.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_LimitPos.ForeColor = System.Drawing.Color.Black;
+            this.txt_LimitPos.IsPadEditing = false;
+            this.txt_LimitPos.IsWaterMarkSuppressed = false;
+            this.txt_LimitPos.Location = new System.Drawing.Point(202, 530);
+            this.txt_LimitPos.Name = "txt_LimitPos";
+            this.txt_LimitPos.Size = new System.Drawing.Size(150, 30);
+            this.txt_LimitPos.TabIndex = 365;
+            this.txt_LimitPos.Text = "0";
+            this.txt_LimitPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label20
             // 
             this.label20.BackColor = System.Drawing.Color.Transparent;
@@ -948,6 +984,24 @@ namespace SW25.GUI
             this.label43.TabIndex = 364;
             this.label43.Text = "Positive Limit Position";
             this.label43.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_LimitNeg
+            // 
+            this.txt_LimitNeg.ExMax = 1000D;
+            this.txt_LimitNeg.ExMin = 0D;
+            this.txt_LimitNeg.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_LimitNeg.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_LimitNeg.ExWaterMark = "0";
+            this.txt_LimitNeg.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_LimitNeg.ForeColor = System.Drawing.Color.Black;
+            this.txt_LimitNeg.IsPadEditing = false;
+            this.txt_LimitNeg.IsWaterMarkSuppressed = false;
+            this.txt_LimitNeg.Location = new System.Drawing.Point(202, 460);
+            this.txt_LimitNeg.Name = "txt_LimitNeg";
+            this.txt_LimitNeg.Size = new System.Drawing.Size(150, 30);
+            this.txt_LimitNeg.TabIndex = 361;
+            this.txt_LimitNeg.Text = "0";
+            this.txt_LimitNeg.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label40
             // 
@@ -992,6 +1046,24 @@ namespace SW25.GUI
             this.label42.Text = "Negative Limit Position";
             this.label42.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // txt_FastDec
+            // 
+            this.txt_FastDec.ExMax = 1000D;
+            this.txt_FastDec.ExMin = 100D;
+            this.txt_FastDec.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_FastDec.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_FastDec.ExWaterMark = "0";
+            this.txt_FastDec.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_FastDec.ForeColor = System.Drawing.Color.Black;
+            this.txt_FastDec.IsPadEditing = false;
+            this.txt_FastDec.IsWaterMarkSuppressed = false;
+            this.txt_FastDec.Location = new System.Drawing.Point(202, 390);
+            this.txt_FastDec.Name = "txt_FastDec";
+            this.txt_FastDec.Size = new System.Drawing.Size(150, 30);
+            this.txt_FastDec.TabIndex = 357;
+            this.txt_FastDec.Text = "0";
+            this.txt_FastDec.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label33
             // 
             this.label33.BackColor = System.Drawing.Color.Transparent;
@@ -1034,6 +1106,24 @@ namespace SW25.GUI
             this.label35.TabIndex = 356;
             this.label35.Text = "High Deceleration";
             this.label35.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_FastAcc
+            // 
+            this.txt_FastAcc.ExMax = 1000D;
+            this.txt_FastAcc.ExMin = 100D;
+            this.txt_FastAcc.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_FastAcc.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_FastAcc.ExWaterMark = "0";
+            this.txt_FastAcc.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_FastAcc.ForeColor = System.Drawing.Color.Black;
+            this.txt_FastAcc.IsPadEditing = false;
+            this.txt_FastAcc.IsWaterMarkSuppressed = false;
+            this.txt_FastAcc.Location = new System.Drawing.Point(202, 320);
+            this.txt_FastAcc.Name = "txt_FastAcc";
+            this.txt_FastAcc.Size = new System.Drawing.Size(150, 30);
+            this.txt_FastAcc.TabIndex = 353;
+            this.txt_FastAcc.Text = "0";
+            this.txt_FastAcc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label36
             // 
@@ -1078,6 +1168,24 @@ namespace SW25.GUI
             this.label39.Text = "High Acceleration";
             this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // txt_FastVel
+            // 
+            this.txt_FastVel.ExMax = 20D;
+            this.txt_FastVel.ExMin = 1D;
+            this.txt_FastVel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_FastVel.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_FastVel.ExWaterMark = "0";
+            this.txt_FastVel.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_FastVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_FastVel.IsPadEditing = false;
+            this.txt_FastVel.IsWaterMarkSuppressed = false;
+            this.txt_FastVel.Location = new System.Drawing.Point(202, 250);
+            this.txt_FastVel.Name = "txt_FastVel";
+            this.txt_FastVel.Size = new System.Drawing.Size(150, 30);
+            this.txt_FastVel.TabIndex = 349;
+            this.txt_FastVel.Text = "0";
+            this.txt_FastVel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label27
             // 
             this.label27.BackColor = System.Drawing.Color.Transparent;
@@ -1120,6 +1228,24 @@ namespace SW25.GUI
             this.label29.TabIndex = 348;
             this.label29.Text = "High Speed";
             this.label29.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_SlowDec
+            // 
+            this.txt_SlowDec.ExMax = 1000D;
+            this.txt_SlowDec.ExMin = 100D;
+            this.txt_SlowDec.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_SlowDec.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_SlowDec.ExWaterMark = "0";
+            this.txt_SlowDec.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_SlowDec.ForeColor = System.Drawing.Color.Black;
+            this.txt_SlowDec.IsPadEditing = false;
+            this.txt_SlowDec.IsWaterMarkSuppressed = false;
+            this.txt_SlowDec.Location = new System.Drawing.Point(202, 180);
+            this.txt_SlowDec.Name = "txt_SlowDec";
+            this.txt_SlowDec.Size = new System.Drawing.Size(150, 30);
+            this.txt_SlowDec.TabIndex = 345;
+            this.txt_SlowDec.Text = "0";
+            this.txt_SlowDec.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label19
             // 
@@ -1164,6 +1290,24 @@ namespace SW25.GUI
             this.label26.Text = "Low Deceleration";
             this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // txt_SlowAcc
+            // 
+            this.txt_SlowAcc.ExMax = 1000D;
+            this.txt_SlowAcc.ExMin = 100D;
+            this.txt_SlowAcc.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_SlowAcc.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_SlowAcc.ExWaterMark = "0";
+            this.txt_SlowAcc.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_SlowAcc.ForeColor = System.Drawing.Color.Black;
+            this.txt_SlowAcc.IsPadEditing = false;
+            this.txt_SlowAcc.IsWaterMarkSuppressed = false;
+            this.txt_SlowAcc.Location = new System.Drawing.Point(202, 110);
+            this.txt_SlowAcc.Name = "txt_SlowAcc";
+            this.txt_SlowAcc.Size = new System.Drawing.Size(150, 30);
+            this.txt_SlowAcc.TabIndex = 341;
+            this.txt_SlowAcc.Text = "0";
+            this.txt_SlowAcc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label2
             // 
             this.label2.BackColor = System.Drawing.Color.Transparent;
@@ -1206,6 +1350,24 @@ namespace SW25.GUI
             this.label14.TabIndex = 340;
             this.label14.Text = "Low Acceleration";
             this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_SlowVel
+            // 
+            this.txt_SlowVel.ExMax = 20D;
+            this.txt_SlowVel.ExMin = 1D;
+            this.txt_SlowVel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_SlowVel.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_SlowVel.ExWaterMark = "0";
+            this.txt_SlowVel.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_SlowVel.ForeColor = System.Drawing.Color.Black;
+            this.txt_SlowVel.IsPadEditing = false;
+            this.txt_SlowVel.IsWaterMarkSuppressed = false;
+            this.txt_SlowVel.Location = new System.Drawing.Point(202, 40);
+            this.txt_SlowVel.Name = "txt_SlowVel";
+            this.txt_SlowVel.Size = new System.Drawing.Size(150, 30);
+            this.txt_SlowVel.TabIndex = 337;
+            this.txt_SlowVel.Text = "0";
+            this.txt_SlowVel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label16
             // 
@@ -1303,6 +1465,24 @@ namespace SW25.GUI
             this.pnl_Repeat.TabIndex = 325;
             this.pnl_Repeat.Visible = false;
             // 
+            // txt_ReDelay
+            // 
+            this.txt_ReDelay.ExMax = 1000D;
+            this.txt_ReDelay.ExMin = 0D;
+            this.txt_ReDelay.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_ReDelay.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_ReDelay.ExWaterMark = "0";
+            this.txt_ReDelay.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_ReDelay.ForeColor = System.Drawing.Color.Black;
+            this.txt_ReDelay.IsPadEditing = false;
+            this.txt_ReDelay.IsWaterMarkSuppressed = false;
+            this.txt_ReDelay.Location = new System.Drawing.Point(202, 120);
+            this.txt_ReDelay.Name = "txt_ReDelay";
+            this.txt_ReDelay.Size = new System.Drawing.Size(150, 30);
+            this.txt_ReDelay.TabIndex = 370;
+            this.txt_ReDelay.Text = "0";
+            this.txt_ReDelay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label48
             // 
             this.label48.BackColor = System.Drawing.Color.Transparent;
@@ -1332,6 +1512,24 @@ namespace SW25.GUI
             this.label49.Text = "Delay Time";
             this.label49.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // txt_RePos2
+            // 
+            this.txt_RePos2.ExMax = 1000D;
+            this.txt_RePos2.ExMin = 0D;
+            this.txt_RePos2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_RePos2.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_RePos2.ExWaterMark = "0";
+            this.txt_RePos2.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_RePos2.ForeColor = System.Drawing.Color.Black;
+            this.txt_RePos2.IsPadEditing = false;
+            this.txt_RePos2.IsWaterMarkSuppressed = false;
+            this.txt_RePos2.Location = new System.Drawing.Point(202, 80);
+            this.txt_RePos2.Name = "txt_RePos2";
+            this.txt_RePos2.Size = new System.Drawing.Size(150, 30);
+            this.txt_RePos2.TabIndex = 367;
+            this.txt_RePos2.Text = "0";
+            this.txt_RePos2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
             // label45
             // 
             this.label45.BackColor = System.Drawing.Color.Transparent;
@@ -1360,6 +1558,24 @@ namespace SW25.GUI
             this.label46.TabIndex = 366;
             this.label46.Text = "Position #2";
             this.label46.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txt_RePos1
+            // 
+            this.txt_RePos1.ExMax = 1000D;
+            this.txt_RePos1.ExMin = 0D;
+            this.txt_RePos1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_RePos1.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_RePos1.ExWaterMark = "0";
+            this.txt_RePos1.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_RePos1.ForeColor = System.Drawing.Color.Black;
+            this.txt_RePos1.IsPadEditing = false;
+            this.txt_RePos1.IsWaterMarkSuppressed = false;
+            this.txt_RePos1.Location = new System.Drawing.Point(202, 40);
+            this.txt_RePos1.Name = "txt_RePos1";
+            this.txt_RePos1.Size = new System.Drawing.Size(150, 30);
+            this.txt_RePos1.TabIndex = 364;
+            this.txt_RePos1.Text = "0";
+            this.txt_RePos1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label25
             // 
@@ -1509,6 +1725,24 @@ namespace SW25.GUI
             this.pnl_RelativeM.Name = "pnl_RelativeM";
             this.pnl_RelativeM.Size = new System.Drawing.Size(559, 190);
             this.pnl_RelativeM.TabIndex = 330;
+            // 
+            // txt_Cus
+            // 
+            this.txt_Cus.ExMax = 1000D;
+            this.txt_Cus.ExMin = 0D;
+            this.txt_Cus.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Cus.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_Cus.ExWaterMark = "0";
+            this.txt_Cus.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_Cus.ForeColor = System.Drawing.Color.Black;
+            this.txt_Cus.IsPadEditing = false;
+            this.txt_Cus.IsWaterMarkSuppressed = false;
+            this.txt_Cus.Location = new System.Drawing.Point(262, 43);
+            this.txt_Cus.Name = "txt_Cus";
+            this.txt_Cus.Size = new System.Drawing.Size(120, 30);
+            this.txt_Cus.TabIndex = 369;
+            this.txt_Cus.Text = "0";
+            this.txt_Cus.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // rdb_Cus
             // 
@@ -1704,240 +1938,6 @@ namespace SW25.GUI
             this.rdb_100um.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_100um.UseVisualStyleBackColor = false;
             this.rdb_100um.Click += new System.EventHandler(this.rdb_Click);
-            // 
-            // txt_Cus
-            // 
-            this.txt_Cus.ExMax = 1000D;
-            this.txt_Cus.ExMin = 0D;
-            this.txt_Cus.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Cus.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Cus.ExWaterMark = "0";
-            this.txt_Cus.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Cus.ForeColor = System.Drawing.Color.Black;
-            this.txt_Cus.IsPadEditing = false;
-            this.txt_Cus.IsWaterMarkSuppressed = false;
-            this.txt_Cus.Location = new System.Drawing.Point(262, 43);
-            this.txt_Cus.Name = "txt_Cus";
-            this.txt_Cus.Size = new System.Drawing.Size(120, 30);
-            this.txt_Cus.TabIndex = 369;
-            this.txt_Cus.Text = "0";
-            this.txt_Cus.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_ReDelay
-            // 
-            this.txt_ReDelay.ExMax = 1000D;
-            this.txt_ReDelay.ExMin = 0D;
-            this.txt_ReDelay.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_ReDelay.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_ReDelay.ExWaterMark = "0";
-            this.txt_ReDelay.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_ReDelay.ForeColor = System.Drawing.Color.Black;
-            this.txt_ReDelay.IsPadEditing = false;
-            this.txt_ReDelay.IsWaterMarkSuppressed = false;
-            this.txt_ReDelay.Location = new System.Drawing.Point(202, 120);
-            this.txt_ReDelay.Name = "txt_ReDelay";
-            this.txt_ReDelay.Size = new System.Drawing.Size(150, 30);
-            this.txt_ReDelay.TabIndex = 370;
-            this.txt_ReDelay.Text = "0";
-            this.txt_ReDelay.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_RePos2
-            // 
-            this.txt_RePos2.ExMax = 1000D;
-            this.txt_RePos2.ExMin = 0D;
-            this.txt_RePos2.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_RePos2.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_RePos2.ExWaterMark = "0";
-            this.txt_RePos2.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_RePos2.ForeColor = System.Drawing.Color.Black;
-            this.txt_RePos2.IsPadEditing = false;
-            this.txt_RePos2.IsWaterMarkSuppressed = false;
-            this.txt_RePos2.Location = new System.Drawing.Point(202, 80);
-            this.txt_RePos2.Name = "txt_RePos2";
-            this.txt_RePos2.Size = new System.Drawing.Size(150, 30);
-            this.txt_RePos2.TabIndex = 367;
-            this.txt_RePos2.Text = "0";
-            this.txt_RePos2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_RePos1
-            // 
-            this.txt_RePos1.ExMax = 1000D;
-            this.txt_RePos1.ExMin = 0D;
-            this.txt_RePos1.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_RePos1.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_RePos1.ExWaterMark = "0";
-            this.txt_RePos1.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_RePos1.ForeColor = System.Drawing.Color.Black;
-            this.txt_RePos1.IsPadEditing = false;
-            this.txt_RePos1.IsWaterMarkSuppressed = false;
-            this.txt_RePos1.Location = new System.Drawing.Point(202, 40);
-            this.txt_RePos1.Name = "txt_RePos1";
-            this.txt_RePos1.Size = new System.Drawing.Size(150, 30);
-            this.txt_RePos1.TabIndex = 364;
-            this.txt_RePos1.Text = "0";
-            this.txt_RePos1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_LimitPos
-            // 
-            this.txt_LimitPos.ExMax = 2000D;
-            this.txt_LimitPos.ExMin = 0D;
-            this.txt_LimitPos.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_LimitPos.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_LimitPos.ExWaterMark = "0";
-            this.txt_LimitPos.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_LimitPos.ForeColor = System.Drawing.Color.Black;
-            this.txt_LimitPos.IsPadEditing = false;
-            this.txt_LimitPos.IsWaterMarkSuppressed = false;
-            this.txt_LimitPos.Location = new System.Drawing.Point(202, 530);
-            this.txt_LimitPos.Name = "txt_LimitPos";
-            this.txt_LimitPos.Size = new System.Drawing.Size(150, 30);
-            this.txt_LimitPos.TabIndex = 365;
-            this.txt_LimitPos.Text = "0";
-            this.txt_LimitPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_LimitNeg
-            // 
-            this.txt_LimitNeg.ExMax = 1000D;
-            this.txt_LimitNeg.ExMin = 0D;
-            this.txt_LimitNeg.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_LimitNeg.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_LimitNeg.ExWaterMark = "0";
-            this.txt_LimitNeg.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_LimitNeg.ForeColor = System.Drawing.Color.Black;
-            this.txt_LimitNeg.IsPadEditing = false;
-            this.txt_LimitNeg.IsWaterMarkSuppressed = false;
-            this.txt_LimitNeg.Location = new System.Drawing.Point(202, 460);
-            this.txt_LimitNeg.Name = "txt_LimitNeg";
-            this.txt_LimitNeg.Size = new System.Drawing.Size(150, 30);
-            this.txt_LimitNeg.TabIndex = 361;
-            this.txt_LimitNeg.Text = "0";
-            this.txt_LimitNeg.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_FastDec
-            // 
-            this.txt_FastDec.ExMax = 1000D;
-            this.txt_FastDec.ExMin = 100D;
-            this.txt_FastDec.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_FastDec.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_FastDec.ExWaterMark = "0";
-            this.txt_FastDec.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_FastDec.ForeColor = System.Drawing.Color.Black;
-            this.txt_FastDec.IsPadEditing = false;
-            this.txt_FastDec.IsWaterMarkSuppressed = false;
-            this.txt_FastDec.Location = new System.Drawing.Point(202, 390);
-            this.txt_FastDec.Name = "txt_FastDec";
-            this.txt_FastDec.Size = new System.Drawing.Size(150, 30);
-            this.txt_FastDec.TabIndex = 357;
-            this.txt_FastDec.Text = "0";
-            this.txt_FastDec.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_FastAcc
-            // 
-            this.txt_FastAcc.ExMax = 1000D;
-            this.txt_FastAcc.ExMin = 100D;
-            this.txt_FastAcc.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_FastAcc.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_FastAcc.ExWaterMark = "0";
-            this.txt_FastAcc.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_FastAcc.ForeColor = System.Drawing.Color.Black;
-            this.txt_FastAcc.IsPadEditing = false;
-            this.txt_FastAcc.IsWaterMarkSuppressed = false;
-            this.txt_FastAcc.Location = new System.Drawing.Point(202, 320);
-            this.txt_FastAcc.Name = "txt_FastAcc";
-            this.txt_FastAcc.Size = new System.Drawing.Size(150, 30);
-            this.txt_FastAcc.TabIndex = 353;
-            this.txt_FastAcc.Text = "0";
-            this.txt_FastAcc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_FastVel
-            // 
-            this.txt_FastVel.ExMax = 20D;
-            this.txt_FastVel.ExMin = 1D;
-            this.txt_FastVel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_FastVel.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_FastVel.ExWaterMark = "0";
-            this.txt_FastVel.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_FastVel.ForeColor = System.Drawing.Color.Black;
-            this.txt_FastVel.IsPadEditing = false;
-            this.txt_FastVel.IsWaterMarkSuppressed = false;
-            this.txt_FastVel.Location = new System.Drawing.Point(202, 250);
-            this.txt_FastVel.Name = "txt_FastVel";
-            this.txt_FastVel.Size = new System.Drawing.Size(150, 30);
-            this.txt_FastVel.TabIndex = 349;
-            this.txt_FastVel.Text = "0";
-            this.txt_FastVel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_SlowDec
-            // 
-            this.txt_SlowDec.ExMax = 1000D;
-            this.txt_SlowDec.ExMin = 100D;
-            this.txt_SlowDec.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_SlowDec.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_SlowDec.ExWaterMark = "0";
-            this.txt_SlowDec.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_SlowDec.ForeColor = System.Drawing.Color.Black;
-            this.txt_SlowDec.IsPadEditing = false;
-            this.txt_SlowDec.IsWaterMarkSuppressed = false;
-            this.txt_SlowDec.Location = new System.Drawing.Point(202, 180);
-            this.txt_SlowDec.Name = "txt_SlowDec";
-            this.txt_SlowDec.Size = new System.Drawing.Size(150, 30);
-            this.txt_SlowDec.TabIndex = 345;
-            this.txt_SlowDec.Text = "0";
-            this.txt_SlowDec.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_SlowAcc
-            // 
-            this.txt_SlowAcc.ExMax = 1000D;
-            this.txt_SlowAcc.ExMin = 100D;
-            this.txt_SlowAcc.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_SlowAcc.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_SlowAcc.ExWaterMark = "0";
-            this.txt_SlowAcc.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_SlowAcc.ForeColor = System.Drawing.Color.Black;
-            this.txt_SlowAcc.IsPadEditing = false;
-            this.txt_SlowAcc.IsWaterMarkSuppressed = false;
-            this.txt_SlowAcc.Location = new System.Drawing.Point(202, 110);
-            this.txt_SlowAcc.Name = "txt_SlowAcc";
-            this.txt_SlowAcc.Size = new System.Drawing.Size(150, 30);
-            this.txt_SlowAcc.TabIndex = 341;
-            this.txt_SlowAcc.Text = "0";
-            this.txt_SlowAcc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_SlowVel
-            // 
-            this.txt_SlowVel.ExMax = 20D;
-            this.txt_SlowVel.ExMin = 1D;
-            this.txt_SlowVel.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_SlowVel.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_SlowVel.ExWaterMark = "0";
-            this.txt_SlowVel.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_SlowVel.ForeColor = System.Drawing.Color.Black;
-            this.txt_SlowVel.IsPadEditing = false;
-            this.txt_SlowVel.IsWaterMarkSuppressed = false;
-            this.txt_SlowVel.Location = new System.Drawing.Point(202, 40);
-            this.txt_SlowVel.Name = "txt_SlowVel";
-            this.txt_SlowVel.Size = new System.Drawing.Size(150, 30);
-            this.txt_SlowVel.TabIndex = 337;
-            this.txt_SlowVel.Text = "0";
-            this.txt_SlowVel.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // txt_Pos
-            // 
-            this.txt_Pos.ExMax = 9999D;
-            this.txt_Pos.ExMin = 0D;
-            this.txt_Pos.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Pos.ExType = SwComponent.ExTextBoxType.DOUBLE;
-            this.txt_Pos.ExWaterMark = "0";
-            this.txt_Pos.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_Pos.ForeColor = System.Drawing.Color.Black;
-            this.txt_Pos.IsPadEditing = false;
-            this.txt_Pos.IsWaterMarkSuppressed = false;
-            this.txt_Pos.Location = new System.Drawing.Point(173, 40);
-            this.txt_Pos.Name = "txt_Pos";
-            this.txt_Pos.Size = new System.Drawing.Size(150, 30);
-            this.txt_Pos.TabIndex = 367;
-            this.txt_Pos.Text = "0";
-            this.txt_Pos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // VwSystem_Motion
             // 

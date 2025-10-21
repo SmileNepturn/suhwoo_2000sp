@@ -1319,6 +1319,15 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\STAGE1.png" />
+    <None Include="Resources\STAGE2.png" />
+    <None Include="Resources\INCONV.png" />
+    <None Include="Resources\INRAIL_COVER.png" />
+    <None Include="Resources\PICKER_COVER.png" />
+    <None Include="Resources\PICKER2_COVER.png" />
+    <None Include="Resources\DRYER_COVER.png" />
+    <None Include="Resources\OUT_CONV.png" />
+    <None Include="Resources\HOMINGORI.png" />
     <None Include="Resources\POSITION.png" />
     <None Include="Resources\POSITION_AXIS.png" />
     <None Include="Resources\Gemini_Generated_Image_hraaxahraaxahraa.png" />

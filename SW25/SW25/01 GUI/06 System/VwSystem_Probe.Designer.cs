@@ -193,6 +193,8 @@ namespace SW25.GUI
             this.label96 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
             this.pnl_pbtn.SuspendLayout();
             this.panel4.SuspendLayout();
             this.pnl_Test.SuspendLayout();
@@ -202,6 +204,7 @@ namespace SW25.GUI
             this.panel2.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_pbtn
@@ -218,7 +221,7 @@ namespace SW25.GUI
             this.pnl_pbtn.Controls.Add(this.btn_Close);
             this.pnl_pbtn.Controls.Add(this.btn_Open);
             this.pnl_pbtn.Controls.Add(this.label2);
-            this.pnl_pbtn.Location = new System.Drawing.Point(6, 125);
+            this.pnl_pbtn.Location = new System.Drawing.Point(6, 162);
             this.pnl_pbtn.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_pbtn.Name = "pnl_pbtn";
             this.pnl_pbtn.Size = new System.Drawing.Size(340, 470);
@@ -391,7 +394,7 @@ namespace SW25.GUI
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.lbl_Val);
             this.panel4.Controls.Add(this.label22);
-            this.panel4.Location = new System.Drawing.Point(6, 5);
+            this.panel4.Location = new System.Drawing.Point(6, 42);
             this.panel4.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(339, 110);
@@ -501,7 +504,7 @@ namespace SW25.GUI
             this.pnl_Test.Controls.Add(this.label6);
             this.pnl_Test.Controls.Add(this.label5);
             this.pnl_Test.Controls.Add(this.label37);
-            this.pnl_Test.Location = new System.Drawing.Point(349, 263);
+            this.pnl_Test.Location = new System.Drawing.Point(349, 300);
             this.pnl_Test.Name = "pnl_Test";
             this.pnl_Test.Size = new System.Drawing.Size(411, 590);
             this.pnl_Test.TabIndex = 348;
@@ -1341,7 +1344,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.txt_TblSpeed);
             this.panel3.Controls.Add(this.label41);
             this.panel3.Controls.Add(this.label4);
-            this.panel3.Location = new System.Drawing.Point(349, 5);
+            this.panel3.Location = new System.Drawing.Point(349, 42);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(411, 252);
             this.panel3.TabIndex = 349;
@@ -1444,7 +1447,7 @@ namespace SW25.GUI
             this.pnl_pbtn2.Controls.Add(this.btn_Close2);
             this.pnl_pbtn2.Controls.Add(this.btn_Open2);
             this.pnl_pbtn2.Controls.Add(this.label93);
-            this.pnl_pbtn2.Location = new System.Drawing.Point(788, 130);
+            this.pnl_pbtn2.Location = new System.Drawing.Point(5, 162);
             this.pnl_pbtn2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_pbtn2.Name = "pnl_pbtn2";
             this.pnl_pbtn2.Size = new System.Drawing.Size(340, 470);
@@ -1672,7 +1675,7 @@ namespace SW25.GUI
             this.pnl_Test2.Controls.Add(this.label83);
             this.pnl_Test2.Controls.Add(this.label84);
             this.pnl_Test2.Controls.Add(this.label85);
-            this.pnl_Test2.Location = new System.Drawing.Point(1130, 268);
+            this.pnl_Test2.Location = new System.Drawing.Point(347, 300);
             this.pnl_Test2.Name = "pnl_Test2";
             this.pnl_Test2.Size = new System.Drawing.Size(411, 590);
             this.pnl_Test2.TabIndex = 408;
@@ -2512,7 +2515,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.txt_TblSpeed2);
             this.panel2.Controls.Add(this.label87);
             this.panel2.Controls.Add(this.label88);
-            this.panel2.Location = new System.Drawing.Point(1130, 10);
+            this.panel2.Location = new System.Drawing.Point(347, 42);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(411, 252);
             this.panel2.TabIndex = 526;
@@ -2607,7 +2610,7 @@ namespace SW25.GUI
             this.panel6.Controls.Add(this.label94);
             this.panel6.Controls.Add(this.lbl_Val2);
             this.panel6.Controls.Add(this.label96);
-            this.panel6.Location = new System.Drawing.Point(788, 10);
+            this.panel6.Location = new System.Drawing.Point(5, 42);
             this.panel6.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(339, 110);
@@ -2659,31 +2662,63 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.panel4);
             this.panel1.Controls.Add(this.pnl_pbtn);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.pnl_Test);
             this.panel1.Location = new System.Drawing.Point(6, 5);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(768, 877);
+            this.panel1.Size = new System.Drawing.Size(768, 902);
             this.panel1.TabIndex = 527;
             // 
             // panel5
             // 
             this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.Controls.Add(this.label15);
+            this.panel5.Controls.Add(this.panel6);
+            this.panel5.Controls.Add(this.panel2);
+            this.panel5.Controls.Add(this.pnl_pbtn2);
+            this.panel5.Controls.Add(this.pnl_Test2);
             this.panel5.Location = new System.Drawing.Point(781, 5);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(784, 877);
+            this.panel5.Size = new System.Drawing.Size(784, 902);
             this.panel5.TabIndex = 528;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.DimGray;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(0, 0);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(766, 30);
+            this.label3.TabIndex = 367;
+            this.label3.Text = "Probe #1";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label15
+            // 
+            this.label15.BackColor = System.Drawing.Color.DimGray;
+            this.label15.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label15.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label15.ForeColor = System.Drawing.Color.White;
+            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label15.Location = new System.Drawing.Point(0, 0);
+            this.label15.Name = "label15";
+            this.label15.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label15.Size = new System.Drawing.Size(782, 30);
+            this.label15.TabIndex = 527;
+            this.label15.Text = "Probe #2";
+            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // VwSystem_Probe
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
-            this.Controls.Add(this.panel6);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.pnl_Test2);
-            this.Controls.Add(this.pnl_pbtn2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel5);
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -2701,6 +2736,7 @@ namespace SW25.GUI
             this.panel2.PerformLayout();
             this.panel6.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -2868,5 +2904,7 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label96;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label15;
     }
 }

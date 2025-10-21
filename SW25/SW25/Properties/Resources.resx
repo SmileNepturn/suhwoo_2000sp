@@ -121,11 +121,20 @@
   <data name="Safty Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Safty Icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="clean" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\clean.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="POSITION" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\POSITION.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="stop" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\stop.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PICKER2_COVER" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\PICKER2_COVER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="BasePosition1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BasePosition1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="picker" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\picker.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Recipe_General" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Recipe_General.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -148,8 +157,11 @@
   <data name="Main" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Main.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="BasePosition11" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\BasePosition11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="INRAIL_COVER" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\INRAIL_COVER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DRYER_COVER" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\DRYER_COVER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Warm Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Warm Icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -162,6 +174,12 @@
   </data>
   <data name="BasePosition3" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BasePosition3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Pad1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Pad1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="INCONV" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\INCONV.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="strip measure" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\strip measure.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -178,17 +196,29 @@
   <data name="BasePosition5" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BasePosition5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="BasePosition4" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\BasePosition4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="clean" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\clean.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="HOMINGORI" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HOMINGORI.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="OUT_CONV" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\OUT_CONV.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="black_logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\black_logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mesurepad" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\mesurepad.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="measure_table" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\measure_table.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="pad" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pad.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PICKER_COVER" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\PICKER_COVER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Recipe_Laser1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Recipe_Laser1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -199,29 +229,26 @@
   <data name="laser_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\laser_1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="BasePosition2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\BasePosition2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Recipe_Grind3" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Recipe_Grind3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Recipe_Grind2" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Recipe_Grind2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="mesurepad" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\mesurepad.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="BasePosition2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BasePosition2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="MEASURER" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MEASURER.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="STAGE2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\STAGE2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="measure1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\measure1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="motor_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\motor_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="BasePosition1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\BasePosition1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="BasePosition4" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BasePosition4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="motor_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\motor_on.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -229,16 +256,16 @@
   <data name="drs21" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\drs21.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Pad1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Pad1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="BasePosition11" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BasePosition11.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="picker" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\picker.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="motor_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\motor_off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="POSITION_AXIS" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\POSITION_AXIS.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="POSITION" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\POSITION.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="STAGE1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\STAGE1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

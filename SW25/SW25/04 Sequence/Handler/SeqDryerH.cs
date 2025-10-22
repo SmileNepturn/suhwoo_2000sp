@@ -12,17 +12,28 @@ namespace SW25.Sequence
 {
     public partial class SeqDryer : SeqBase, ISequence
     {
+
         // Module내 사용하는 축 정의
-        private EAx _axX    = EAx. DRYER_X;           // Dryer Pusher X축
-        private EAx _axZ    = EAx.DRYER_Z;            // Dryer Z축
-        private EAx _axR    = EAx.DRYER_R;            // Dryer Rotate R축
-        private EAx _axSR   = EAx.DRYER_SR;           // Dryer Swing R축
+        private EAx _axX = EAx.DRYER_X;           // Dryer Pusher X축
+        private EAx _axZ = EAx.DRYER_Z;            // Dryer Z축
+        private EAx _axR = EAx.DRYER_R;            // Dryer Rotate R축
+        private EAx _axSR = EAx.DRYER_SR;           // Dryer Swing R축
 
 
         public SeqDryer(ESequence seq)
         {
             _seq = seq;
         }
+
+        // 각종 변수 초기화
+        public void Initialize()
+        {
+            // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
+
+            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+
+        }
+
 
         public EErr PreCheck(EManual manual)
         {
@@ -39,5 +50,8 @@ namespace SW25.Sequence
             string text = $"{State}\t{Data.CurSequence[_seq]}\tStep:{_step:D3}\tSubStep:{_stepSub:D3}\t{msg} Pos:{pos}mm";
             LogManager.Instance.Log(ELogType.SEQUENCE, ELogLevel.INFO, text);
         }
+
+        // == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+
     }
 }

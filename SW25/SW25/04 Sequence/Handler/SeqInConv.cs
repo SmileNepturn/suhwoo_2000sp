@@ -28,9 +28,32 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.IN_CONV_Y1:          // Y1 : Conveyor 폭 조절 출
+                    err = EErr.IN_CONV_Y1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_Y2:          // Y2 : Conveyor 위치 Shift 이동 축
+                    err = EErr.IN_CONV_Y2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_R1:          // R1 : Conveyor 회전 Master 축
+                    err = EErr.IN_CONV_R1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_R2:          // R2 : Conveyor 회전 Slave 축
+                    err = EErr.IN_CONV_R2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_BY:          // BY : BCR 이동 Y축
+                    err = EErr.IN_CONV_BY_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
-            _Error(err, txt);
-        }
+                _Error(err, txt);
+            }
 
         protected override void _Error(EErr err, string txt = "")
         {

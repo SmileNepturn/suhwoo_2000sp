@@ -13,6 +13,7 @@ namespace SW25.Sequence
 {
     public partial class SeqDryer
     {
+
         /// <summary>
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
         /// 에러 발생시 자체적으로 에러 발생
@@ -27,6 +28,25 @@ namespace SW25.Sequence
         protected override void _Error(EAx axis, string txt)
         {
             EErr err = EErr.NONE;
+
+            switch (axis)
+            {
+                case EAx.DRYER_X:           // Dryer Pusher X축
+                    err = EErr.DRYER_X_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_Z:            // Dryer Z축
+                    err = EErr.DRYER_Z_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_R:            // Dryer Rotate R축
+                    err = EErr.DRYER_R_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_SR:           // Dryer Swing R축
+                    err = EErr.DRYER_SR_AXIS_ERROR;
+                    break;
+            }
 
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);

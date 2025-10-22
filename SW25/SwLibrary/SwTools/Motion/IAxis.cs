@@ -19,6 +19,9 @@ namespace SwTools.Motion
         double TargetPos { set; get; }          // 이동하고자 하는 Target 위치
 
 
+        // EAx와 호환을 위한 축 index
+        int AxisID { set; get; }
+
         /// <summary>
         /// 정지
         /// </summary>

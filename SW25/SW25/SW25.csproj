@@ -439,8 +439,6 @@
     <Compile Include="04 Sequence\Handler\SeqInRail.cs" />
     <Compile Include="04 Sequence\Handler\SeqInConvH.cs" />
     <Compile Include="04 Sequence\Handler\SeqInRailH.cs" />
-    <Compile Include="04 Sequence\Handler\SeqLElevatorH.cs" />
-    <Compile Include="04 Sequence\Handler\SeqLElevator.cs" />
     <Compile Include="06 Position\PositionManager.cs" />
     <Compile Include="01 GUI\Message\VwMsgError.cs">
       <SubType>UserControl</SubType>

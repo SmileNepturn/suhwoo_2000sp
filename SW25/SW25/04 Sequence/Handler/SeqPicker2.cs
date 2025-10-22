@@ -27,9 +27,25 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.PICKER2_X:          // Picker 2 X축
+                    err = EErr.PICKER2_X_AXIS_ERROR;
+                    break;
+
+                case EAx.PICKER2_Z:          // Picker 2 Z축
+                    err = EErr.PICKER2_Z_AXIS_ERROR;
+                    break;
+
+                case EAx.PICKER2_R:          // Picker 2 R축
+                    err = EErr.PICKER2_R_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
+
 
         protected override void _Error(EErr err, string txt = "")
         {

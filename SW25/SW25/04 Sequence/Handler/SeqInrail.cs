@@ -27,9 +27,33 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.IN_RAIL_Y:          // In rail 자재 폭 조절 Y축
+                    err = EErr.IN_CONV_Y1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_RAIL_X:          // In Rail Feeder X축
+                    err = EErr.IN_CONV_Y2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_RAIL_Z:          // In Rail Lifter Z축
+                    err = EErr.IN_CONV_R1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_R1:        // In Conveyor R축 축
+                    err = EErr.IN_CONV_R2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_BY:          // BY : BCR 이동 Y축
+                    err = EErr.IN_CONV_BY_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
+
 
         protected override void _Error(EErr err, string txt = "")
         {

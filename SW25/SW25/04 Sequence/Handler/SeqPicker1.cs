@@ -27,6 +27,25 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.PICKER1_X:          // Picker 1 X축
+                    err = EErr.PICKER1_X_AXIS_ERROR;
+                    break;
+
+                case EAx.PICKER1_Z:          // Picker 1 Z축
+                    err = EErr.PICKER1_Z_AXIS_ERROR;
+                    break;
+
+                case EAx.PICKER1_R:          // Picker 1 R축
+                    err = EErr.PICKER1_R_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_RAIL_Z:          // InRail Z축
+                    err = EErr.IN_RAIL_Z_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
@@ -331,16 +350,80 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+
+                case STEP_READY:  // Interlock check
+                    {
+                        // 1. 제품이 존재하는가 ? -> 진공 흡착중이면 절대로 진공을 끄면 않된다. (제품 파손 우려)
+                        // 2. 
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
+                    {
+                       
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                       
+                        if ( _IsReach(_axZ) )
+                        {
+                            _step++; 
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Picker1_Wait_R);          // 대기위치로 회전 시킨다.
+                        _MoveF(_axX, PosSystem.Handler.Picker1_Wait_X);          // 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) && _IsReach(_axX) )
+                        {
+                            _step= STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+                        //
+                        // 
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+
 
                 case STEP_FINISH:
                     {
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
@@ -376,9 +459,91 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:  // Interlock check
+                    {
+                        // 1. Picker에 제품 정보가 존재하는가 ? -> 작업 불가능
+                        if ( Check_StripExist(false) )
+                        {
+                            _Log("Detected Vacuum on, Already Exist Strip");
+                            _Error(EErr.PICKER1_VACUUM_DETECT_ERROR, "Already Exist Strip");       // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+                            break;
+                        }
+
+                        // 2. Picker에 제품이 존재하는가 ? -> 작업 불가능, Alarm 발생
+                        if ( Check_Vacuum() )
+                        {
+                            _Log("Detected Vacuum on, Already Exist Strip");
+                            _Error(EErr.PICKER1_VACUUM_DETECT_ERROR, "Already Exist Strip");       // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+                            break;
+                        }
+
+                        // 3. In-Rail에 제품이 감지되고 있는가 ? -> 없으면 작업 불가능
+                        if (!_pSeqInRail.Check_OnRailDetect())
+                        {
+                            _Log("Detected Vacuum on, Already Exist Strip");
+                            _Error(EErr.PICKER1_VACUUM_DETECT_ERROR, "Already Exist Strip");       // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+                            break;
+                        }
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, PosSystem.Handler.Picker1_PickupRail_X);          // Rail 위치로 이동한다.
+                        _MoveF(_axR, PosSystem.Handler.Picker1_PickupRail_R);          // 회전
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:      // InRail Lifter Z 축과 Picker Z축을 동시에 이동 시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_PickupRail_Z - 10.0);       // Rail 위치 직전까지 Down 시킨다.
+                        _MoveF(_axRailZ, PosSystem.Handler.InRail_LiftUp_Z);        // Lifter Up
+                        _step++;
+                    }
+                    break;
+
+
+
+
 
                 case STEP_FINISH:
                     {

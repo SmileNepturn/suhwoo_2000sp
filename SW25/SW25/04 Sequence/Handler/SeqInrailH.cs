@@ -15,10 +15,11 @@ namespace SW25.Sequence
     {
 
         // Module내 사용하는 축 정의
-        private EAx _axY = EAx.IN_RAIL_Y;          // In rail 자재 폭 조절 Y축
-        private EAx _axX = EAx.IN_RAIL_X;          // In Rail Feeder X축
-        private EAx _axZ = EAx.IN_RAIL_Z;          // In Rail Lifter Z축
-        private EAx _axConvR = EAx.IN_CONV_R1;     // In Conveyor R축 축
+        private EAx _axY        = EAx.IN_RAIL_Y;        // In rail 자재 폭 조절 Y축
+        private EAx _axX        = EAx.IN_RAIL_X;        // In Rail Feeder X축
+        private EAx _axZ        = EAx.IN_RAIL_Z;        // In Rail Lifter Z축
+        private EAx _axConvR    = EAx.IN_CONV_R1;       // In Conveyor R축 축
+        private EAx _axConvBY   = EAx.IN_CONV_BY;       // In Conveyor Barcode Y축
 
         private IoUnit _ioGripper;                  // Gripper Clamp IO Unit
         private IoUnit _ioCleaner;                  // Gripper에 장착된 진공 Cleaner IO Unit
@@ -46,6 +47,17 @@ namespace SW25.Sequence
             _ioLifterEject = IoUnitManager.Get(EIoUnitID.INRAIL_EJECT);     // Lifter plate vacuum 파기
             _ioCleaner = IoUnitManager.Get(EIoUnitID.INRAIL_CLEAN);         // Gripper Cleaner IO Unit
         }
+
+
+        // 각종 변수 초기화
+        public void Initialize()
+        {
+            // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
+
+            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+
+        }
+
 
 
 

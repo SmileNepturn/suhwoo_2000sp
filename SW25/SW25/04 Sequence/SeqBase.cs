@@ -262,6 +262,8 @@ namespace SW25.Sequence
 
         protected abstract void _Init_End();
 
+
+ 
         /// <summary>
         /// 시퀀스 내에서 일반적으로 사용되는 로그
         /// </summary>
@@ -466,6 +468,45 @@ namespace SW25.Sequence
                 _Log($"{axis} axis move position.  Position:{pos}mm  Slow");
             }
         }
+
+
+        // 지정 한 축을 직접 이동 지령 시킨다. (고속)
+        protected void _MoveSingleF(IAxis axis, double pos)
+        {
+            _pos[(EAx)axis.AxisID] = pos;
+
+            // 지정 위치로 이동 지령
+            axis.LastError = axis.MoveAbsF(pos);
+            if (axis.LastError != Define.SUCCESS)
+            {
+                _Error((EAx)axis.AxisID, axis.LastError);
+            }
+            else
+            {
+                _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
+                _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Fast");
+            }
+        }
+
+        // 지정 한 축을 직접 이동 지령 시킨다. (저속)
+        protected void _MoveSingleS(IAxis axis, double pos)
+        {
+            _pos[(EAx)axis.AxisID] = pos;
+
+            // 지정 위치로 이동 지령
+            axis.LastError = axis.MoveAbsS(pos);
+            if (axis.LastError != Define.SUCCESS)
+            {
+                _Error((EAx)axis.AxisID, axis.LastError);
+            }
+            else
+            {
+                _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
+                _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Slow");
+            }
+        }
+
+
 
         protected void _MoveV(EAx axis, double pos, double vel)
         {

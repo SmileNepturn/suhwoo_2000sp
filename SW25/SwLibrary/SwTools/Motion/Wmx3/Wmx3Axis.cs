@@ -11,6 +11,9 @@ namespace SwTools.Motion.WMX3
     {
         private readonly int _swID;
         public int AxisNo => _swID;
+        
+        public int AxisID { set; get; }
+
 
         /// <summary>
         /// 축의 물리적인 연결 순서

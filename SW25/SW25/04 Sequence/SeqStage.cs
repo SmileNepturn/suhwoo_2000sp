@@ -10,6 +10,16 @@ namespace SW25.Sequence
     public partial class SeqStage : ISequence
     {
 
+        // 각종 변수 초기화
+        public void Initialize()
+        {
+            // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
+
+            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+
+        }
+
+
         // Manual 동작 전 Interlock check
         public EErr PreCheck(EManual manual)
         {

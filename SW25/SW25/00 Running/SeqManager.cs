@@ -59,6 +59,8 @@ namespace SW25
         GRD_REPLACE_DRESSER,
     }
 
+
+    // Sequence module 관리자
     public static class SeqManager
     {
         //private static SeqGrind _grind;
@@ -77,6 +79,11 @@ namespace SW25
         private static bool _isShow = false;
 
 
+        /// <summary>
+        /// 지정 시퀀스에서 사용하는 축의 List를 조회한다.
+        /// </summary>
+        /// <param name="nKey">시퀀스 key</param>
+        /// <returns>지정 시퀀스내에서 사용하는 축 List</returns>
         public static List<EAx> GetAxesList(ESequence nKey)
         {
             if (_seqAxes.ContainsKey(nKey) )
@@ -86,6 +93,22 @@ namespace SW25
 
             return new List<EAx>();
         }
+
+        /// <summary>
+        /// 지정한 시퀀스 인스턴스를 조회한다.
+        /// </summary>
+        /// <param name="nKey">시퀀스 Key</param>
+        /// <returns>지정 시퀀스의 인스턴스</returns>
+        public static ISequence GetSeq(ESequence nKey)
+        {
+            if (_seqMap.ContainsKey(nKey))
+            {
+                return _seqMap[nKey];
+            }
+
+            return null;
+        }
+
 
         public static void Initialize()
         {
@@ -174,6 +197,13 @@ namespace SW25
             _seqMap[ESequence.PICKER2]  = new SeqPicker2(ESequence.PICKER2);    // 5,        // Picker 2
             _seqMap[ESequence.DRYER]    = new SeqDryer(ESequence.DRYER);        // 6,          // Dryer
             _seqMap[ESequence.OUTCONV]  = new SeqOutConv(ESequence.OUTCONV);    // 7,        // Cout Conveyor
+
+
+            // 소속된 시퀀스들의 Data 초기화를 수행한다.,
+            foreach (var seq in _seqMap.Values)
+            {
+                seq.Initialize();
+            }
 
 
             _thread = new Thread(new ThreadStart(_Loop));

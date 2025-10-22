@@ -148,6 +148,8 @@ namespace SW25
 
         PICKER1_VACUUM_ON_ERROR,            // Picker 1 진공 흡착 실패
         PICKER1_VACUUM_OFF_ERROR,           // Picker 1 진공 파기 실패
+        PICKER1_VACUUM_DETECT_ERROR,        // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+        PICKER1_DATA_MISSING_ERROR,         // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
         PICKER1_ROTATE0_ERROR,              // Picker 1 0도 회전 실패
         PICKER1_ROTATE90_ERROR,             // Picker 1 90도 회전 실패
 

@@ -185,6 +185,16 @@ namespace SW25
             };
 
 
+            // 등록된 모든 축 정보에 EAx 값을 대입시킨다.
+            foreach (List<EAx> axList in _seqAxes.Values)
+            {
+                for (int i = 0; i < axList.Count; i++)
+                {
+
+                }
+            }
+
+
             // 각 Sequence들의 instance를 생성한다.
 
             _seqMap[ESequence.INCONV]   = new SeqInConv(ESequence.INCONV);      // 0,         // In Conveyor
@@ -200,7 +210,7 @@ namespace SW25
 
 
             // 소속된 시퀀스들의 Data 초기화를 수행한다.,
-            foreach (var seq in _seqMap.Values)
+            foreach (ISequence seq in _seqMap.Values)
             {
                 seq.Initialize();
             }

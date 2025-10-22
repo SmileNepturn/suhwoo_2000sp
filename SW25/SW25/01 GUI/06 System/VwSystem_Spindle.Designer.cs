@@ -503,7 +503,7 @@ namespace SW25.GUI
             this.panel8.Controls.Add(this.label2);
             this.panel8.Location = new System.Drawing.Point(10, 10);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(300, 890);
+            this.panel8.Size = new System.Drawing.Size(300, 190);
             this.panel8.TabIndex = 329;
             // 
             // lbx_Spindle
@@ -521,7 +521,7 @@ namespace SW25.GUI
             "C"});
             this.lbx_Spindle.Location = new System.Drawing.Point(0, 30);
             this.lbx_Spindle.Name = "lbx_Spindle";
-            this.lbx_Spindle.Size = new System.Drawing.Size(300, 858);
+            this.lbx_Spindle.Size = new System.Drawing.Size(300, 158);
             this.lbx_Spindle.TabIndex = 337;
             // 
             // label2

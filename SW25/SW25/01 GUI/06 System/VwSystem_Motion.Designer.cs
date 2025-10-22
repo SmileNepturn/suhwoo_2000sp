@@ -361,7 +361,7 @@ namespace SW25.GUI
             // 
             // lbl_Alarm
             // 
-            this.lbl_Alarm.BackColor = System.Drawing.Color.LightCoral;
+            this.lbl_Alarm.BackColor = System.Drawing.Color.Red;
             this.lbl_Alarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Alarm.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.lbl_Alarm.Location = new System.Drawing.Point(120, 40);
@@ -447,10 +447,10 @@ namespace SW25.GUI
             this.lbl_Enc.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold);
             this.lbl_Enc.ForeColor = System.Drawing.Color.White;
             this.lbl_Enc.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Enc.Location = new System.Drawing.Point(1, 90);
+            this.lbl_Enc.Location = new System.Drawing.Point(20, 90);
             this.lbl_Enc.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Enc.Name = "lbl_Enc";
-            this.lbl_Enc.Size = new System.Drawing.Size(210, 50);
+            this.lbl_Enc.Size = new System.Drawing.Size(191, 50);
             this.lbl_Enc.TabIndex = 312;
             this.lbl_Enc.Text = "000.0000";
             this.lbl_Enc.TextAlign = System.Drawing.ContentAlignment.BottomRight;
@@ -530,10 +530,10 @@ namespace SW25.GUI
             this.lbl_Vel.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold);
             this.lbl_Vel.ForeColor = System.Drawing.Color.White;
             this.lbl_Vel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vel.Location = new System.Drawing.Point(1, 40);
+            this.lbl_Vel.Location = new System.Drawing.Point(0, 40);
             this.lbl_Vel.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Vel.Name = "lbl_Vel";
-            this.lbl_Vel.Size = new System.Drawing.Size(210, 50);
+            this.lbl_Vel.Size = new System.Drawing.Size(211, 50);
             this.lbl_Vel.TabIndex = 312;
             this.lbl_Vel.Text = "000.0000";
             this.lbl_Vel.TextAlign = System.Drawing.ContentAlignment.BottomRight;
@@ -585,10 +585,10 @@ namespace SW25.GUI
             this.lbl_Load.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold);
             this.lbl_Load.ForeColor = System.Drawing.Color.White;
             this.lbl_Load.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Load.Location = new System.Drawing.Point(1, 40);
+            this.lbl_Load.Location = new System.Drawing.Point(10, 40);
             this.lbl_Load.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Load.Name = "lbl_Load";
-            this.lbl_Load.Size = new System.Drawing.Size(210, 50);
+            this.lbl_Load.Size = new System.Drawing.Size(201, 50);
             this.lbl_Load.TabIndex = 312;
             this.lbl_Load.Text = "000.0000";
             this.lbl_Load.TextAlign = System.Drawing.ContentAlignment.BottomRight;
@@ -677,11 +677,11 @@ namespace SW25.GUI
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(-32, 40);
+            this.label7.Location = new System.Drawing.Point(10, 40);
             this.label7.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.label7.Name = "label7";
             this.label7.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label7.Size = new System.Drawing.Size(200, 30);
+            this.label7.Size = new System.Drawing.Size(158, 30);
             this.label7.TabIndex = 366;
             this.label7.Text = "Position";
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -1685,7 +1685,7 @@ namespace SW25.GUI
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.panel1.BackColor = System.Drawing.Color.DimGray;
             this.panel1.Controls.Add(this.lbl_Err);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Location = new System.Drawing.Point(1304, 420);
@@ -1698,22 +1698,22 @@ namespace SW25.GUI
             // 
             this.lbl_Err.BackColor = System.Drawing.Color.Transparent;
             this.lbl_Err.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold);
-            this.lbl_Err.ForeColor = System.Drawing.Color.White;
+            this.lbl_Err.ForeColor = System.Drawing.Color.Red;
             this.lbl_Err.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Err.Location = new System.Drawing.Point(1, 40);
+            this.lbl_Err.Location = new System.Drawing.Point(13, 40);
             this.lbl_Err.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Err.Name = "lbl_Err";
-            this.lbl_Err.Size = new System.Drawing.Size(210, 50);
+            this.lbl_Err.Size = new System.Drawing.Size(233, 59);
             this.lbl_Err.TabIndex = 312;
-            this.lbl_Err.Text = "000.0000";
-            this.lbl_Err.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            this.lbl_Err.Text = "0";
+            this.lbl_Err.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label3
             // 
-            this.label3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(102)))), ((int)(((byte)(102)))));
+            this.label3.BackColor = System.Drawing.Color.DimGray;
             this.label3.Dock = System.Windows.Forms.DockStyle.Top;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.ForeColor = System.Drawing.Color.LightGray;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label3.Location = new System.Drawing.Point(0, 0);
             this.label3.Name = "label3";

@@ -39,10 +39,12 @@ namespace SW25.GUI
             _LoadSpindleNames();
 
             if (lbx_Spindle.Items.Count > 0)
+            {
                 lbx_Spindle.SelectedIndex = 0;
+            }
 
             Set();
-            
+
             if (Globals.PAD_OPTION == 1)
             {
                 _padHelper = new ExNumberPadHelper(this);
@@ -73,8 +75,14 @@ namespace SW25.GUI
 
         public void Open() 
         {
-            OnTick();
+            //_LoadSpindleNames();
+
+            //if (lbx_Spindle.Items.Count > 0)
+            //    lbx_Spindle.SelectedIndex = 0;
+
             Set();
+
+            OnTick();
         }
         public void Close() { }
         public void Release() { }

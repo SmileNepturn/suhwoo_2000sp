@@ -9,6 +9,10 @@ namespace SwTools.Motion
         private readonly int _swID;
         public int AxisNo => _swID;
 
+
+        /// <summary>
+        /// Program 내부에서 정의하여 사용되는 EAx 값
+        /// </summary>
         public int AxisID { set; get; }
 
         /// <summary>

@@ -78,6 +78,21 @@ namespace SW25.GUI
                 lbl_RailZ.Text = axZ?.GetEnc().ToString("F4") ?? "N/A";
             }
 
+            //In-Rail I/o
+            lbl_ClampL_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_ON)];
+            lbl_ClampL_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_OFF)];
+            lbl_ClampR_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_RCLAMP_ON)];
+            lbl_ClampR_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_RCLAMP_OFF)];
+            lbl_InRail_Air.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_AIR)];
+            lbl_InRail_Vacuum.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_VACUUM)];
+            lbl_InRail_VacuumBreak.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_VACBREAK)];
+
+            //InConv I/O
+            lbl_InConv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_IN)];
+            lbl_InConv_Arrive.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_ARRIVE)];
+            lbl_INConv_Ionizer_Alarm.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_IONIZER_ALARM)];
+            lbl_INConv_Ionizer_Level.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_IONIZER_LEVEL)];
+            lbl_INConv_Ionizer_On.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_IONIZER_ON)];
 
         }
 

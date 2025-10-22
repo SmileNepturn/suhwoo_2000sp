@@ -59,7 +59,7 @@ namespace SW25.GUI
             // 
             // exLabel1
             // 
-            this.exLabel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.exLabel1.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.exLabel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
             this.exLabel1.BorderWidth = 1;
             this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;

@@ -72,10 +72,10 @@ namespace SW25.GUI
             this.btn_ReStart = new System.Windows.Forms.Button();
             this.btn_ReStop = new System.Windows.Forms.Button();
             this.pnl_Jog = new System.Windows.Forms.Panel();
+            this.btn_JogN = new SwComponent.ExButton2();
+            this.btn_JogP = new SwComponent.ExButton2();
             this.rdb_Slow = new System.Windows.Forms.RadioButton();
             this.rdb_Fast = new System.Windows.Forms.RadioButton();
-            this.btn_JogP = new System.Windows.Forms.Button();
-            this.btn_JogN = new System.Windows.Forms.Button();
             this.label37 = new System.Windows.Forms.Label();
             this.pnl_Para = new System.Windows.Forms.Panel();
             this.lbl_HighMax = new System.Windows.Forms.Label();
@@ -200,7 +200,7 @@ namespace SW25.GUI
             this.btn_Home.BackColor = System.Drawing.Color.LightGray;
             this.btn_Home.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Home.FlatAppearance.BorderSize = 2;
-            this.btn_Home.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Home.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_Home.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Home.ForeColor = System.Drawing.Color.Black;
             this.btn_Home.Location = new System.Drawing.Point(340, 140);
@@ -217,7 +217,7 @@ namespace SW25.GUI
             this.btn_Clear.BackColor = System.Drawing.Color.LightGray;
             this.btn_Clear.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Clear.FlatAppearance.BorderSize = 2;
-            this.btn_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_Clear.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Clear.ForeColor = System.Drawing.Color.Black;
             this.btn_Clear.Location = new System.Drawing.Point(230, 140);
@@ -234,7 +234,7 @@ namespace SW25.GUI
             this.btn_SrvOff.BackColor = System.Drawing.Color.LightGray;
             this.btn_SrvOff.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_SrvOff.FlatAppearance.BorderSize = 2;
-            this.btn_SrvOff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SrvOff.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_SrvOff.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_SrvOff.ForeColor = System.Drawing.Color.Black;
             this.btn_SrvOff.Location = new System.Drawing.Point(120, 140);
@@ -251,7 +251,7 @@ namespace SW25.GUI
             this.btn_SrvOn.BackColor = System.Drawing.Color.LightGray;
             this.btn_SrvOn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_SrvOn.FlatAppearance.BorderSize = 2;
-            this.btn_SrvOn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SrvOn.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_SrvOn.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_SrvOn.ForeColor = System.Drawing.Color.Black;
             this.btn_SrvOn.Location = new System.Drawing.Point(10, 140);
@@ -265,10 +265,10 @@ namespace SW25.GUI
             // 
             // btn_Stop
             // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Stop.FlatAppearance.BorderSize = 2;
-            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Stop.ForeColor = System.Drawing.Color.White;
             this.btn_Stop.Location = new System.Drawing.Point(453, 140);
@@ -361,7 +361,7 @@ namespace SW25.GUI
             // 
             // lbl_Alarm
             // 
-            this.lbl_Alarm.BackColor = System.Drawing.Color.Red;
+            this.lbl_Alarm.BackColor = System.Drawing.Color.LightCoral;
             this.lbl_Alarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.lbl_Alarm.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.lbl_Alarm.Location = new System.Drawing.Point(120, 40);
@@ -627,7 +627,7 @@ namespace SW25.GUI
             this.btn_Move.BackColor = System.Drawing.Color.LightGray;
             this.btn_Move.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Move.FlatAppearance.BorderSize = 2;
-            this.btn_Move.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Move.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_Move.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Move.ForeColor = System.Drawing.Color.Black;
             this.btn_Move.Location = new System.Drawing.Point(358, 40);
@@ -703,10 +703,10 @@ namespace SW25.GUI
             // 
             // btn_ReStart
             // 
-            this.btn_ReStart.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btn_ReStart.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_ReStart.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_ReStart.FlatAppearance.BorderSize = 2;
-            this.btn_ReStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ReStart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_ReStart.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_ReStart.ForeColor = System.Drawing.Color.White;
             this.btn_ReStart.Location = new System.Drawing.Point(207, 165);
@@ -720,10 +720,10 @@ namespace SW25.GUI
             // 
             // btn_ReStop
             // 
-            this.btn_ReStop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_ReStop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_ReStop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_ReStop.FlatAppearance.BorderSize = 2;
-            this.btn_ReStop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ReStop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_ReStop.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_ReStop.ForeColor = System.Drawing.Color.White;
             this.btn_ReStop.Location = new System.Drawing.Point(5, 165);
@@ -739,16 +739,74 @@ namespace SW25.GUI
             // 
             this.pnl_Jog.BackColor = System.Drawing.Color.WhiteSmoke;
             this.pnl_Jog.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_Jog.Controls.Add(this.btn_JogN);
+            this.pnl_Jog.Controls.Add(this.btn_JogP);
             this.pnl_Jog.Controls.Add(this.rdb_Slow);
             this.pnl_Jog.Controls.Add(this.rdb_Fast);
-            this.pnl_Jog.Controls.Add(this.btn_JogP);
-            this.pnl_Jog.Controls.Add(this.btn_JogN);
             this.pnl_Jog.Controls.Add(this.label37);
             this.pnl_Jog.Location = new System.Drawing.Point(735, 300);
             this.pnl_Jog.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Jog.Name = "pnl_Jog";
             this.pnl_Jog.Size = new System.Drawing.Size(559, 230);
             this.pnl_Jog.TabIndex = 325;
+            // 
+            // btn_JogN
+            // 
+            this.btn_JogN.BackColor = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BackColorDisabled = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BackColorDown = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BackColorHover = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BackColorNormal = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BorderColor = System.Drawing.Color.Black;
+            this.btn_JogN.BorderWidth = 1;
+            this.btn_JogN.CornerMode = SwComponent.BtnCornerMode.Bevel;
+            this.btn_JogN.CornerOption = ((SwComponent.BtnCornerOption)((SwComponent.BtnCornerOption.TopLeft | SwComponent.BtnCornerOption.BottomLeft)));
+            this.btn_JogN.CornerRadius = 70;
+            this.btn_JogN.DrawFill = true;
+            this.btn_JogN.FlatAppearance.BorderSize = 0;
+            this.btn_JogN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_JogN.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_JogN.ForeColor = System.Drawing.Color.White;
+            this.btn_JogN.Location = new System.Drawing.Point(49, 58);
+            this.btn_JogN.Margin = new System.Windows.Forms.Padding(3, 3, 30, 3);
+            this.btn_JogN.Name = "btn_JogN";
+            this.btn_JogN.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_JogN.Size = new System.Drawing.Size(140, 140);
+            this.btn_JogN.TabIndex = 330;
+            this.btn_JogN.Text = "LEFT";
+            this.btn_JogN.UseVisualStyleBackColor = false;
+            this.btn_JogN.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseDown);
+            this.btn_JogN.MouseEnter += new System.EventHandler(this.btn_Jog_MouseEnter);
+            this.btn_JogN.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseUp);
+            // 
+            // btn_JogP
+            // 
+            this.btn_JogP.BackColor = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BackColorDisabled = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BackColorDown = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BackColorHover = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BackColorNormal = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BorderColor = System.Drawing.Color.Black;
+            this.btn_JogP.BorderWidth = 1;
+            this.btn_JogP.CornerMode = SwComponent.BtnCornerMode.Bevel;
+            this.btn_JogP.CornerOption = ((SwComponent.BtnCornerOption)((SwComponent.BtnCornerOption.TopRight | SwComponent.BtnCornerOption.BottomRight)));
+            this.btn_JogP.CornerRadius = 70;
+            this.btn_JogP.DrawFill = true;
+            this.btn_JogP.FlatAppearance.BorderSize = 0;
+            this.btn_JogP.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_JogP.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_JogP.ForeColor = System.Drawing.Color.White;
+            this.btn_JogP.Location = new System.Drawing.Point(369, 58);
+            this.btn_JogP.Margin = new System.Windows.Forms.Padding(30, 3, 3, 3);
+            this.btn_JogP.Name = "btn_JogP";
+            this.btn_JogP.Padding = new System.Windows.Forms.Padding(0, 0, 20, 0);
+            this.btn_JogP.Size = new System.Drawing.Size(140, 140);
+            this.btn_JogP.TabIndex = 329;
+            this.btn_JogP.Text = "RIGHT";
+            this.btn_JogP.UseVisualStyleBackColor = false;
+            this.btn_JogP.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseDown);
+            this.btn_JogP.MouseEnter += new System.EventHandler(this.btn_Jog_MouseEnter);
+            this.btn_JogP.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseUp);
             // 
             // rdb_Slow
             // 
@@ -785,7 +843,7 @@ namespace SW25.GUI
             this.rdb_Fast.ForeColor = System.Drawing.Color.Black;
             this.rdb_Fast.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.rdb_Fast.Location = new System.Drawing.Point(219, 58);
-            this.rdb_Fast.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.rdb_Fast.Margin = new System.Windows.Forms.Padding(0, 20, 0, 0);
             this.rdb_Fast.Name = "rdb_Fast";
             this.rdb_Fast.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.rdb_Fast.Size = new System.Drawing.Size(120, 60);
@@ -795,46 +853,6 @@ namespace SW25.GUI
             this.rdb_Fast.Text = "HIGH";
             this.rdb_Fast.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Fast.UseVisualStyleBackColor = false;
-            // 
-            // btn_JogP
-            // 
-            this.btn_JogP.BackColor = System.Drawing.Color.RoyalBlue;
-            this.btn_JogP.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_JogP.FlatAppearance.BorderSize = 2;
-            this.btn_JogP.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btn_JogP.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_JogP.ForeColor = System.Drawing.Color.White;
-            this.btn_JogP.Location = new System.Drawing.Point(359, 38);
-            this.btn_JogP.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btn_JogP.Name = "btn_JogP";
-            this.btn_JogP.Size = new System.Drawing.Size(190, 180);
-            this.btn_JogP.TabIndex = 326;
-            this.btn_JogP.Tag = "0";
-            this.btn_JogP.Text = "JOG\r\nPOSITIVE\r\n(+)";
-            this.btn_JogP.UseVisualStyleBackColor = false;
-            this.btn_JogP.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseDown);
-            this.btn_JogP.MouseEnter += new System.EventHandler(this.btn_Jog_MouseEnter);
-            this.btn_JogP.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseUp);
-            // 
-            // btn_JogN
-            // 
-            this.btn_JogN.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(90)))), ((int)(((byte)(90)))));
-            this.btn_JogN.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_JogN.FlatAppearance.BorderSize = 2;
-            this.btn_JogN.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btn_JogN.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_JogN.ForeColor = System.Drawing.Color.White;
-            this.btn_JogN.Location = new System.Drawing.Point(9, 39);
-            this.btn_JogN.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btn_JogN.Name = "btn_JogN";
-            this.btn_JogN.Size = new System.Drawing.Size(190, 180);
-            this.btn_JogN.TabIndex = 325;
-            this.btn_JogN.Tag = "1";
-            this.btn_JogN.Text = "JOG\r\nNEGATIVE\r\n(-)";
-            this.btn_JogN.UseVisualStyleBackColor = false;
-            this.btn_JogN.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseDown);
-            this.btn_JogN.MouseEnter += new System.EventHandler(this.btn_Jog_MouseEnter);
-            this.btn_JogN.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_Jog_MouseUp);
             // 
             // label37
             // 
@@ -1764,10 +1782,10 @@ namespace SW25.GUI
             // 
             // btn_RelMvP
             // 
-            this.btn_RelMvP.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btn_RelMvP.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_RelMvP.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_RelMvP.FlatAppearance.BorderSize = 2;
-            this.btn_RelMvP.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_RelMvP.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_RelMvP.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_RelMvP.ForeColor = System.Drawing.Color.White;
             this.btn_RelMvP.Location = new System.Drawing.Point(400, 118);
@@ -1873,10 +1891,10 @@ namespace SW25.GUI
             // 
             // btn_RelMvN
             // 
-            this.btn_RelMvN.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_RelMvN.BackColor = System.Drawing.Color.LightCoral;
             this.btn_RelMvN.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_RelMvN.FlatAppearance.BorderSize = 2;
-            this.btn_RelMvN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_RelMvN.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_RelMvN.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_RelMvN.ForeColor = System.Drawing.Color.White;
             this.btn_RelMvN.Location = new System.Drawing.Point(400, 40);
@@ -2014,8 +2032,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_SrvOn;
         private System.Windows.Forms.Button btn_Stop;
         private System.Windows.Forms.Panel pnl_Jog;
-        private System.Windows.Forms.Button btn_JogP;
-        private System.Windows.Forms.Button btn_JogN;
         private System.Windows.Forms.Label label37;
         private System.Windows.Forms.RadioButton rdb_Slow;
         private System.Windows.Forms.RadioButton rdb_Fast;
@@ -2089,5 +2105,7 @@ namespace SW25.GUI
         private System.Windows.Forms.RadioButton rdb_1um;
         private System.Windows.Forms.RadioButton rdb_10um;
         private System.Windows.Forms.RadioButton rdb_100um;
+        private SwComponent.ExButton2 btn_JogP;
+        private SwComponent.ExButton2 btn_JogN;
     }
 }

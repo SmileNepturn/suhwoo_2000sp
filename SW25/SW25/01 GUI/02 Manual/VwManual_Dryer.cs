@@ -75,6 +75,25 @@ namespace SW25.GUI
                 lbl_OutConvY1.Text = aY1?.GetEnc().ToString("F4") ?? "N/A";
                 lbl_OutConvY2.Text = aY2?.GetEnc().ToString("F4") ?? "N/A";
             }
+
+            //Dryer I/o
+            lbl_DryOut.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_OUT_CHECK)];
+            lbl_GuideL_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_GUIDE_L_CLOSE)];
+            lbl_GuideL_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_GUIDE_L_OPEN)];
+            lbl_GuideR_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_GUIDE_R_CLOSE)];
+            lbl_GuideR_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_GUIDE_R_OPEN)];
+            lbl_ShutterL_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_SHUTTER_L_CLOSE)];
+            lbl_ShutterL_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_SHUTTER_L_OPEN)];
+            lbl_ShutterR_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_SHUTTER_R_CLOSE)];
+            lbl_ShutterR_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_SHUTTER_R_OPEN)];
+            lbl_Overload.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_PUSHER_OVERLOAD)];
+
+            //Out Conv I/o
+            lbl_Conv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IN)];
+            lbl_Conv_Out.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_OUT)];
+            lbl_Ionizer_On.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ON)];
+            lbl_Ionizer_Alarm.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ALARM)];
+            lbl_Ionizer_Error.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_LEVEL)];
         }
 
         public void Get()

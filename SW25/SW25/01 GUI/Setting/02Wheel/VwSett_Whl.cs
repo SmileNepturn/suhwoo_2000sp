@@ -113,7 +113,6 @@ namespace SW25.GUI
         {
             _number = Globals.STAGE_1;
 
-
             Data.TempPad[_number].Load(_vwList.WheelName);
 
             if (_number == Globals.STAGE_1)
@@ -137,7 +136,7 @@ namespace SW25.GUI
             Get();
             Data.TempPad[_number].Save();
 
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD{(_number)} -> SAVE Button click");
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD({_number}) -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The pad has been saved successfully.");
         }
     }

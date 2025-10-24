@@ -536,12 +536,21 @@ namespace SW25.Sequence
                     {
 
                         _MoveF(_axZ, PosSystem.Handler.Picker1_PickupRail_Z - 10.0);       // Rail 위치 직전까지 Down 시킨다.
-                        _MoveF(_axRailZ, PosSystem.Handler.InRail_LiftUp_Z);        // Lifter Up
+                        _MoveSingleF(_axisRailZ, PosSystem.Handler.InRail_LiftUp_Z);       // Lifter Up
                         _step++;
                     }
                     break;
 
 
+                case STEP_ACTION1 + 5:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReachSingle(_axisRailZ, PosSystem.Handler.InRail_LiftUp_Z))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
 
 
 

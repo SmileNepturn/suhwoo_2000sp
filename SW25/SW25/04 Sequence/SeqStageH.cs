@@ -36,10 +36,12 @@ namespace SW25.Sequence
         private readonly SwTimer _timerSpl = new SwTimer();
         private readonly SwTimer _timerPrb = new SwTimer();
 
+
+        // SeqBase에서 선언
         /// <summary>
         ///  IO 유닛 상태 변화 추적용
         /// </summary>
-        private readonly Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
+        // private readonly Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
 
         /// <summary>
         /// 웜업 진행시 방향설정  true:E->S  false:S->E
@@ -376,11 +378,6 @@ namespace SW25.Sequence
                 _seq = ESequence.STAGE1; // Stage 시퀀스 index
                 _part = "Stage 1";
             }
-
-
-
-
-
 
             _data = Data.Grind[_number];                // Grinding Data
 

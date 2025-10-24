@@ -139,6 +139,7 @@ namespace SW25
 
             Motion.Initiailize();
             Motion.Manager.Open();
+            Motion.InitAxisID();
 
             Spindle.Initialize();
             Spindle.Manager.Open();

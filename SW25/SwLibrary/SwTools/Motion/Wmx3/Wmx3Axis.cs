@@ -465,6 +465,28 @@ namespace SwTools.Motion.WMX3
             return ((min <= enc) && (enc <= max)) && IsStop();
         }
 
+        // 지정한 위치에 있는가 ?
+        public bool IsInpos(double pos)
+        {
+            double enc = GetEnc();
+            double min = pos - _setting.Init.InPosWidth;
+            double max = pos + _setting.Init.InPosWidth;
+
+            // InPosition 신호가 들어와있고 지정한 위치에 있다면 true
+            return GetInPos() && ((min <= enc) && (enc <= max));
+        }
+
+
+        // 지정한 위치로 이동 지령 후 정상적으로 정지 상태인지 조회한다.
+        // 만약 비정상적으로 정지 하였다면 회신
+        public bool IsAbnormalStop(double pos)
+        {
+            // 축이 정지 상태인데, 비정상적인 정지인지 여부
+            if (GetAlarm()) return true;           // Alarm 상황이면 비정상적인 정지 상태이다.
+
+            return IsStop() && !IsInpos(pos);       // 축 이동은 정지 상태일때 지정 위치가 아니라면 비정상적인 정지 상태이다.
+        }
+
         /// <summary>
         /// 소수점 제거 함수
         /// </summary>

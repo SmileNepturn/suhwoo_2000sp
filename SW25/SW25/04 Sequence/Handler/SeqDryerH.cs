@@ -23,6 +23,27 @@ namespace SW25.Sequence
         public SeqDryer(ESequence seq)
         {
             _seq = seq;
+            _part = "Dryer";
+
+            _io = Io.Manager;
+            _axes = new Dictionary<EAx, SwTools.Motion.IAxis>();
+            _timerAxes = new Dictionary<EAx, SwTimer>();
+            _pos = new Dictionary<EAx, double>();
+
+            // 정의된 축을 불러와 초기화를 수행한다.
+            foreach (EAx axis in SeqManager.Axes[_seq])
+            {
+                if (axis == EAx.NONE) continue;
+
+                _axes.Add(axis, Motion.GetAxis(axis));
+                _timerAxes.Add(axis, new SwTimer());
+                _pos.Add(axis, 0);
+                _axisReached.Add(axis, false);
+            }
+
+            // 시퀀스 관련 초기화
+            _Null();
+
         }
 
         // 각종 변수 초기화

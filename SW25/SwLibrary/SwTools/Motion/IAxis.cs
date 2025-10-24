@@ -192,5 +192,9 @@ namespace SwTools.Motion
 
         bool IsStop();
         bool IsStop(double pos);
+
+        bool IsInpos(double pos);
+
+        bool IsAbnormalStop(double pos);
     }
 }

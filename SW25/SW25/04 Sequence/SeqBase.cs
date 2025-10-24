@@ -104,6 +104,12 @@ namespace SW25.Sequence
         protected IIoManager _io;
 
         /// <summary>
+        ///  IO 유닛 상태 변화 추적용
+        /// </summary>
+        protected Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
+
+
+        /// <summary>
         /// 유닛 함수의 완료 상태
         /// </summary>
         protected EDone _done;
@@ -470,8 +476,8 @@ namespace SW25.Sequence
         }
 
 
-        // 지정 한 축을 직접 이동 지령 시킨다. (고속)
-        protected void _MoveSingleF(IAxis axis, double pos)
+        // 지정 한 축(Sequence내 사용축으로 정의되지 않은)을 직접 이동 지령 시킨다. (고속)
+        protected bool _MoveSingleF(IAxis axis, double pos)
         {
             _pos[(EAx)axis.AxisID] = pos;
 
@@ -480,16 +486,19 @@ namespace SW25.Sequence
             if (axis.LastError != Define.SUCCESS)
             {
                 _Error((EAx)axis.AxisID, axis.LastError);
+                return false;       // 이동 지령 실패
             }
             else
             {
                 _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
                 _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Fast");
             }
+
+            return true;            // 지령 성공
         }
 
-        // 지정 한 축을 직접 이동 지령 시킨다. (저속)
-        protected void _MoveSingleS(IAxis axis, double pos)
+        // 지정 한 축(Sequence내 사용축으로 정의되지 않은)을 직접 이동 지령 시킨다. (저속)
+        protected bool _MoveSingleS(IAxis axis, double pos)
         {
             _pos[(EAx)axis.AxisID] = pos;
 
@@ -498,12 +507,15 @@ namespace SW25.Sequence
             if (axis.LastError != Define.SUCCESS)
             {
                 _Error((EAx)axis.AxisID, axis.LastError);
+                return false;       // 이동 지령 실패
             }
             else
             {
                 _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
                 _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Slow");
             }
+
+            return true;            // 지령 성공
         }
 
 
@@ -639,8 +651,52 @@ namespace SW25.Sequence
                 return true;
             }
 
+            // 비정상적인 정지인가 ?
+            if (_axes[axis].IsAbnormalStop(pos))
+            {
+                _Error(axis, "ERROR : Abnormal Move Stop");
+                _axisReached[axis] = false; // 실패 시 초기화
+                return false;
+            }
+
             // 아직 도달 전이면 false
             _axisReached[axis] = false;
+            return false;
+        }
+
+        // 지정 축 (Sequence내 사용축으로 정의되지 않은)의 완료 여부를 조회한다.
+        protected bool _IsReachSingle(IAxis axis, double pos)
+        {
+            // 
+            if (_timerAxes[(EAx)axis.AxisID].Check())
+            {
+                axis.Stop();                        // 해당 축의 이동을 정지 시킨다.
+                _Error((EAx)axis.AxisID, "ERROR : Move timeout.");
+                _axisReached[(EAx)axis.AxisID] = false; // 실패 시 초기화
+                return false;
+            }
+
+            if ( axis.IsStop(pos) )
+            {
+                if (!_axisReached.ContainsKey((EAx)axis.AxisID) || !_axisReached[(EAx)axis.AxisID])
+                {
+                    _Log($"{(EAx)axis.AxisID} axis move complete.  Encoder:{axis.GetEnc()}mm");
+                    _axisReached[(EAx)axis.AxisID] = true;
+                }
+                return true;
+            }
+
+            // 비정상적인 정지인가 ?
+            if (axis.IsAbnormalStop(pos))
+            {
+                _Error((EAx)axis.AxisID, "ERROR : Abnormal Move Stop");
+                _axisReached[(EAx)axis.AxisID] = false;                 // 실패 시 초기화
+                return false;
+            }
+
+            // 아직 도달 전이면 false
+            _axisReached[(EAx)axis.AxisID] = false;
+
             return false;
         }
 

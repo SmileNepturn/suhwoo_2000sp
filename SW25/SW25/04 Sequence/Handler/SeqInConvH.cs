@@ -43,7 +43,7 @@ namespace SW25.Sequence
         private EAx _axY1 = EAx.IN_CONV_Y1;          // Y1 : Conveyor 폭 조절 출
         private EAx _axY2 = EAx.IN_CONV_Y2;          // Y2 : Conveyor 위치 Shift 이동 축
         private EAx _axR1 = EAx.IN_CONV_R1;          // R1 : Conveyor 회전 Master 축
-        private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
+        // private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
         private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
 
         private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
@@ -51,9 +51,34 @@ namespace SW25.Sequence
 
         private EVisionResult _BCRReasult = EVisionResult.NONE;     // Barcode Reading 결과
 
+        // 연계된  module 참조용
+        private SeqInRail _pSeqInRail;              // InRail 참조용
+
+
+
         public SeqInConv(ESequence seq)
         {
             _seq = seq;
+            _part = "InConveyor";
+
+            _io = Io.Manager;
+            _axes = new Dictionary<EAx, SwTools.Motion.IAxis>();
+            _timerAxes = new Dictionary<EAx, SwTimer>();
+            _pos = new Dictionary<EAx, double>();
+
+            // 정의된 축을 불러와 초기화를 수행한다.
+            foreach (EAx axis in SeqManager.Axes[_seq])
+            {
+                if (axis == EAx.NONE) continue;
+
+                _axes.Add(axis, Motion.GetAxis(axis));
+                _timerAxes.Add(axis, new SwTimer());
+                _pos.Add(axis, 0);
+                _axisReached.Add(axis, false);
+            }
+
+            // 시퀀스 관련 초기화
+            _Null();
         }
 
         // 각종 변수 초기화
@@ -61,7 +86,7 @@ namespace SW25.Sequence
         {
             // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
 
-            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+            _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
 
         }
 

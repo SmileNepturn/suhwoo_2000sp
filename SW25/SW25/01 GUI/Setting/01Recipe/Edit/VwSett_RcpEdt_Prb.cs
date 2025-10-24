@@ -13,12 +13,14 @@ namespace SW25.GUI.RecipeUI
 {
     public partial class VwSett_RcpEdt_Prb : UserControl, IViewControl
     {
+        private int _number = 0;
         private int _index = 0;
         private ExMeasurePanel[] _pnl = new ExMeasurePanel[2];
 
-        public VwSett_RcpEdt_Prb()
+        public VwSett_RcpEdt_Prb(int nStage)
         {
             InitializeComponent();
+            _number = nStage;
 
             for (int i = 0; i < 2; i++)
             {
@@ -79,13 +81,13 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            _pnl[0].Get(Data.EditRecipe.BfPoints);
-            _pnl[1].Get(Data.EditRecipe.AfPoints);
+            _pnl[0].Get(Data.EditRecipe[_number].BfPoints);
+            _pnl[1].Get(Data.EditRecipe[_number].AfPoints);
 
             int top = SwMath.ToInt(txt_Top.Text);
             int bottom = SwMath.ToInt(txt_Bottom.Text);
 
-            var allPoints = Data.EditRecipe.BfPoints.Values.SelectMany(list => list).ToList();
+            var allPoints = Data.EditRecipe[_number].BfPoints.Values.SelectMany(list => list).ToList();
             int count = allPoints.Count;
             if (count < top || count < bottom)
             {
@@ -93,27 +95,27 @@ namespace SW25.GUI.RecipeUI
                 return;
             }
 
-            Data.EditRecipe.TopCount = SwMath.ToInt(txt_Top.Text);
-            Data.EditRecipe.BottomCount = SwMath.ToInt(txt_Bottom.Text);
+            Data.EditRecipe[_number].TopCount = SwMath.ToInt(txt_Top.Text);
+            Data.EditRecipe[_number].BottomCount = SwMath.ToInt(txt_Bottom.Text);
 
             // 화면 갱신용
-            _pnl[0].Set(Data.EditRecipe.Width, Data.EditRecipe.Height, Data.EditRecipe.BfPoints);
-            _pnl[1].Set(Data.EditRecipe.Width, Data.EditRecipe.Height, Data.EditRecipe.AfPoints);
+            _pnl[0].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].BfPoints);
+            _pnl[1].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].AfPoints);
         }
 
         public void Set()
         {
-            _pnl[0].Set(Data.EditRecipe.Width, Data.EditRecipe.Height, Data.EditRecipe.BfPoints);
-            _pnl[1].Set(Data.EditRecipe.Width, Data.EditRecipe.Height, Data.EditRecipe.AfPoints);
+            _pnl[0].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].BfPoints);
+            _pnl[1].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].AfPoints);
 
-            txt_Top.Text = Data.EditRecipe.TopCount.ToString();
-            txt_Bottom.Text = Data.EditRecipe.BottomCount.ToString();
+            txt_Top.Text = Data.EditRecipe[_number].TopCount.ToString();
+            txt_Bottom.Text = Data.EditRecipe[_number].BottomCount.ToString();
 
-            if (Data.EditRecipe.ExistImage())
+            if (Data.EditRecipe[_number].ExistImage())
             {
                 foreach (var pnl in _pnl)
                 {
-                    pnl.SetBackgroundImageFromFile(Data.EditRecipe.GetImagePath());
+                    pnl.SetBackgroundImageFromFile(Data.EditRecipe[_number].GetImagePath());
                 }
             }
         }
@@ -158,7 +160,7 @@ namespace SW25.GUI.RecipeUI
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
                     string filePath = dlg.FileName;
-                    string dstPath = Data.EditRecipe.GetImagePath();
+                    string dstPath = Data.EditRecipe[_number].GetImagePath();
                     if (filePath != dstPath)
                     {
                         File.Copy(filePath, dstPath, true);
@@ -178,7 +180,7 @@ namespace SW25.GUI.RecipeUI
 
             EMeasureType src = (EMeasureType)cmb_Src.SelectedIndex;
             EMeasureType dst = (EMeasureType)cmb_Dst.SelectedIndex;
-            Data.EditRecipe.CopyPoints(src, dst);
+            Data.EditRecipe[_number].CopyPoints(src, dst);
 
             Set();
 

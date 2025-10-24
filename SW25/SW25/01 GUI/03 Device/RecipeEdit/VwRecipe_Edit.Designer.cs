@@ -265,7 +265,7 @@ namespace SW25.GUI.RecipeUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Etc);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(20, 54);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 393);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 638);
             this.flowLayoutPanel1.TabIndex = 1;
             // 
             // radioButton6

@@ -9,11 +9,14 @@ namespace SW25.GUI.RecipeUI
 {
     public partial class VwRecipe_EditGrind : UserControl, IViewControl
     {
+        private int _number = 0;
         private ExNumberPadHelper _padHelper;
 
-        public VwRecipe_EditGrind() 
+        public VwRecipe_EditGrind(int nStage) 
         {
             InitializeComponent();
+
+            _number = nStage;                   // Stage 번호
 
             if (Globals.PAD_OPTION == 1)
             {
@@ -56,7 +59,7 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            Data.EditRecipe.Parm[0] = new GrindParm
+            Data.EditRecipe[_number].Parm[0] = new GrindParm
             {
                 Cycle = SwMath.ToDouble(txt_AirCycle.Text),
                 Depth = SwMath.ToDouble(txt_AirDepth.Text),
@@ -64,9 +67,9 @@ namespace SW25.GUI.RecipeUI
                 Table = SwMath.ToDouble(txt_AirTbl.Text),
                 AirSplLoad = SwMath.ToDouble(txt_AirCurr.Text),                
             };
-            Data.EditRecipe.IsContactFirst = rdb_ContactFirst.Checked;
+            Data.EditRecipe[_number].IsContactFirst = rdb_ContactFirst.Checked;
 
-            Data.EditRecipe.Parm[1] = new GrindParm
+            Data.EditRecipe[_number].Parm[1] = new GrindParm
             {
                 TargetType = (EPadTarget)cmb_Target.SelectedIndex,
                 Direction = (EDirection)cmb_Dir.SelectedIndex,
@@ -76,26 +79,26 @@ namespace SW25.GUI.RecipeUI
                 Spark = SwMath.ToInt(txt_Spark.Text),
                 LoopCnt = 1, //SwMath.ToInt(txt_Loop.Text),
             };
-            Data.EditRecipe.IsContactStep = rdb_ContactStep.Checked;
+            Data.EditRecipe[_number].IsContactStep = rdb_ContactStep.Checked;
         }
 
         public void Set()
         {
-            rdb_ContactFirst.Checked = Data.EditRecipe.IsContactFirst;
-            txt_AirCycle.Text = Data.EditRecipe.Parm[0].Cycle.ToString();
-            txt_AirDepth.Text = Data.EditRecipe.Parm[0].Depth.ToString();
-            txt_AirSpl.Text = Data.EditRecipe.Parm[0].Spindle.ToString();
-            txt_AirTbl.Text = Data.EditRecipe.Parm[0].Table.ToString();
-            txt_AirCurr.Text = Data.EditRecipe.Parm[0].AirSplLoad.ToString();
+            rdb_ContactFirst.Checked    = Data.EditRecipe[_number].IsContactFirst;
+            txt_AirCycle.Text           = Data.EditRecipe[_number].Parm[0].Cycle.ToString();
+            txt_AirDepth.Text           = Data.EditRecipe[_number].Parm[0].Depth.ToString();
+            txt_AirSpl.Text             = Data.EditRecipe[_number].Parm[0].Spindle.ToString();
+            txt_AirTbl.Text             = Data.EditRecipe[_number].Parm[0].Table.ToString();
+            txt_AirCurr.Text            = Data.EditRecipe[_number].Parm[0].AirSplLoad.ToString();
 
-            rdb_ContactStep.Checked = Data.EditRecipe.IsContactStep;
-            cmb_Target.SelectedIndex = (int)Data.EditRecipe.Parm[1].TargetType;
-            cmb_Dir.SelectedIndex = (int)Data.EditRecipe.Parm[1].Direction;
-            txt_Spl.Text = Data.EditRecipe.Parm[1].Spindle.ToString();
-            txt_Tbl.Text = Data.EditRecipe.Parm[1].Table.ToString();
-            txt_Depth.Text = Data.EditRecipe.Parm[1].Depth.ToString();
-            txt_Spark.Text = Data.EditRecipe.Parm[1].Spark.ToString();
-            txt_Loop.Text = Data.EditRecipe.Parm[1].LoopCnt.ToString();
+            rdb_ContactStep.Checked     = Data.EditRecipe[_number].IsContactStep;
+            cmb_Target.SelectedIndex    = (int)Data.EditRecipe[_number].Parm[1].TargetType;
+            cmb_Dir.SelectedIndex       = (int)Data.EditRecipe[_number].Parm[1].Direction;
+            txt_Spl.Text                = Data.EditRecipe[_number].Parm[1].Spindle.ToString();
+            txt_Tbl.Text                = Data.EditRecipe[_number].Parm[1].Table.ToString();
+            txt_Depth.Text              = Data.EditRecipe[_number].Parm[1].Depth.ToString();
+            txt_Spark.Text              = Data.EditRecipe[_number].Parm[1].Spark.ToString();
+            txt_Loop.Text               = Data.EditRecipe[_number].Parm[1].LoopCnt.ToString();
         }
 
         private void rdb_Contact_CheckedChanged(object sender, EventArgs e)

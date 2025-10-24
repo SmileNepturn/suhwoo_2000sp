@@ -40,16 +40,16 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            Data.EditRecipe.IsProbe = rdb_Probe.Checked;
-            Data.EditRecipe.IsWhlLoss = rdb_WhlLossEnable.Checked;
+            Data.EditRecipe[Globals.STAGE_1].IsProbe = rdb_Probe.Checked;
+            Data.EditRecipe[Globals.STAGE_1].IsWhlLoss = rdb_WhlLossEnable.Checked;
         }
 
         public void Set()
         {
-            rdb_Probe.Checked = Data.EditRecipe.IsProbe;
-            rdb_Laser.Checked = !Data.EditRecipe.IsProbe;
-            rdb_WhlLossDisable.Checked = !Data.EditRecipe.IsWhlLoss;
-            rdb_WhlLossEnable.Checked = Data.EditRecipe.IsWhlLoss;
+            rdb_Probe.Checked = Data.EditRecipe[Globals.STAGE_1].IsProbe;
+            rdb_Laser.Checked = !Data.EditRecipe[Globals.STAGE_1].IsProbe;
+            rdb_WhlLossDisable.Checked = !Data.EditRecipe[Globals.STAGE_1].IsWhlLoss;
+            rdb_WhlLossEnable.Checked = Data.EditRecipe[Globals.STAGE_1].IsWhlLoss;
         }
     }
 }

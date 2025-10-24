@@ -21,6 +21,9 @@ namespace SW25.GUI
             EDIT,
         }
 
+
+        private int _number = 0;
+
         private readonly ViewManager<EView> _view;
         private readonly VwSett_RcpLst _vwList = new VwSett_RcpLst();
         private readonly VwSett_RcpEdt _vwEdit = new VwSett_RcpEdt();
@@ -94,7 +97,7 @@ namespace SW25.GUI
         {
             Data.EditGroup = _vwList.Group;
             Data.EditRecipeName = _vwList.Recipe;
-            Data.EditRecipe.Load(_vwList.Group, _vwList.Recipe);
+            Data.EditRecipe[_number].Load(_vwList.Group, _vwList.Recipe);
             _view.Show(EView.EDIT);
             Set();
 
@@ -107,7 +110,7 @@ namespace SW25.GUI
         {
             EView view = _view.Current;
             _view.Get(view);
-            Data.EditRecipe.Save();
+            Data.EditRecipe[_number].Save();
             // 수정한 레시피가 현재 로드된 레시피면 로드된 레시피 리로드
             if (Data.EditGroup == Data.Grind[0].Recipe.Group &&
                 Data.EditRecipeName == Data.Grind[0].Recipe.Name)

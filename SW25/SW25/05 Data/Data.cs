@@ -92,16 +92,18 @@ namespace SW25
 
         public static string EditGroup{ get; set; }
         public static string EditRecipeName{ get; set; }
+
         /// <summary>
         /// 레시피 수정 화면에서 쓰이는 변수 
         /// 절대 시퀀스에서 사용하면 안됨
         /// </summary>
-        public static Recipe EditRecipe = new Recipe();
+        public static Recipe[] EditRecipe = new Recipe[Globals.STAGE_COUNT];
+
         /// <summary>
         /// 패드 수정 화면에서 쓰이는 변수 
         /// 절대 시퀀스에서 사용하면 안됨
         /// </summary>
-        public static Wheel TempPad = new Wheel();
+        public static Wheel[] TempPad = new Wheel[Globals.STAGE_COUNT];
 
         #endregion
         public static DataGrind[] Grind = new DataGrind[Globals.STAGE_COUNT];
@@ -132,6 +134,9 @@ namespace SW25
             {
                 Grind[i] = new DataGrind();
                 Table[i] = new Table();
+
+                EditRecipe[i] = new Recipe();
+                TempPad[i] = new Wheel();
 
                 string group = LastConfig.Data.Group[i];
                 string recipe = LastConfig.Data.Recipe[i];

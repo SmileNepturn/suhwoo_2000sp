@@ -4036,7 +4036,7 @@ namespace SW25.Sequence
                     {
                         _whlCount = 0;
                         if (_isPadRef)
-                        { Data.TempPad.Initial(); }
+                        { Data.TempPad[_number].Initial(); }
                         else
                         { _data.Pad.Initial(); }
                         _step = STEP_ACTION1;
@@ -4051,9 +4051,9 @@ namespace SW25.Sequence
                         {
                             if (_isPadRef)
                             {
-                                Data.TempPad.RefPosition = Data.TempPad.TipPosList.Min();
-                                _Log($"Pad reference position:{Data.TempPad.RefPosition}mm");
-                                Data.TempPad.Save();
+                                Data.TempPad[_number].RefPosition = Data.TempPad[_number].TipPosList.Min();
+                                _Log($"Pad reference position:{Data.TempPad[_number].RefPosition}mm");
+                                Data.TempPad[_number].Save();
                             }
                             else
                             {
@@ -4132,7 +4132,7 @@ namespace SW25.Sequence
                                     double pos = _axes[_axSpl].GetEnc();
                                     if (_isPadRef)
                                     {
-                                        Data.TempPad.TipPosList.Add(pos);
+                                        Data.TempPad[_number].TipPosList.Add(pos);
                                         _Log($"Index:{_whlCount}  Position:{pos}mm");
                                     }
                                     else

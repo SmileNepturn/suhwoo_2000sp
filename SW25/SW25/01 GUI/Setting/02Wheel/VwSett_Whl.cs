@@ -18,12 +18,16 @@ namespace SW25.GUI
         {
             NONE,
             LIST,
-            EDIT,
+            EDIT1,
+            EDIT2,
         }
+
+        private int _number = 0;
 
         private readonly ViewManager<EView> _view;
         private readonly VwSett_WhlLst _vwList = new VwSett_WhlLst();
-        private readonly VwSett_WhlEdt _vwEdit = new VwSett_WhlEdt();
+        private readonly VwSett_WhlEdt _vwEdit1 = new VwSett_WhlEdt(Globals.STAGE_1);
+        private readonly VwSett_WhlEdt _vwEdit2 = new VwSett_WhlEdt(Globals.STAGE_2);
 
         public VwSett_Whl() 
         {
@@ -33,7 +37,8 @@ namespace SW25.GUI
             _view = new ViewManager<EView>(pnl_View);
 
             _view.Register(EView.LIST, _vwList);
-            _view.Register(EView.EDIT, _vwEdit);
+            _view.Register(EView.EDIT1, _vwEdit1);
+            _view.Register(EView.EDIT2, _vwEdit2);
 
             _vwList.GoEdit += _GoEdit;
 
@@ -68,12 +73,26 @@ namespace SW25.GUI
 
         public void Get()
         {
-            _vwEdit.Get();
+            if (_number == Globals.STAGE_1)
+            {
+                _vwEdit1.Get();
+            }
+            else
+            {
+                _vwEdit2.Get();
+            }
         }
 
         public void Set()
         {
-            _vwEdit.Set();
+            if (_number == Globals.STAGE_1)
+            {
+                _vwEdit1.Set();
+            }
+            else
+            {
+                _vwEdit2.Set();
+            }
         }
 
         private void _GoEdit(bool isSelect)
@@ -92,8 +111,20 @@ namespace SW25.GUI
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            Data.TempPad.Load(_vwList.WheelName);
-            _view.Show(EView.EDIT);
+            _number = Globals.STAGE_1;
+
+
+            Data.TempPad[_number].Load(_vwList.WheelName);
+
+            if (_number == Globals.STAGE_1)
+            {
+                _view.Show(EView.EDIT1);
+            }
+            else
+            {
+                _view.Show(EView.EDIT2);
+            }
+
             Set();
 
             btn_List.Visible = true;
@@ -104,9 +135,9 @@ namespace SW25.GUI
         private void btn_Save_Click(object sender, EventArgs e)
         {
             Get();
-            Data.TempPad.Save();
+            Data.TempPad[_number].Save();
 
-            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD -> SAVE Button click");
+            LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD{(_number)} -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The pad has been saved successfully.");
         }
     }

@@ -23,7 +23,7 @@ namespace SW25.GUI
 
         private readonly ViewManager<EView> _view;
         private readonly VwDevice_PADList _vwList = new VwDevice_PADList();
-        private readonly VwDevice_PADEdit _vwEdit = new VwDevice_PADEdit();
+        private readonly VwDevice_PADEdit _vwEdit = new VwDevice_PADEdit(Globals.STAGE_1);
 
         public VwDevice_PAD() 
         {
@@ -92,7 +92,7 @@ namespace SW25.GUI
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            Data.TempPad.Load(_vwList.WheelName);
+            Data.TempPad[Globals.STAGE_1].Load(_vwList.WheelName);
             _view.Show(EView.EDIT);
             Set();
 
@@ -108,7 +108,7 @@ namespace SW25.GUI
         private void btn_Save_Click(object sender, EventArgs e)
         {
             Get();
-            Data.TempPad.Save();
+            Data.TempPad[Globals.STAGE_1].Save();
 
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The pad has been saved successfully.");

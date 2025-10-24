@@ -268,6 +268,7 @@ namespace SW25.GUI
             this.btn_Stop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Stop.FlatAppearance.BorderSize = 2;
+            this.btn_Stop.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Firebrick;
             this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Stop.ForeColor = System.Drawing.Color.White;
@@ -706,6 +707,7 @@ namespace SW25.GUI
             this.btn_ReStart.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_ReStart.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_ReStart.FlatAppearance.BorderSize = 2;
+            this.btn_ReStart.FlatAppearance.MouseDownBackColor = System.Drawing.Color.MidnightBlue;
             this.btn_ReStart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_ReStart.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_ReStart.ForeColor = System.Drawing.Color.White;
@@ -723,6 +725,7 @@ namespace SW25.GUI
             this.btn_ReStop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_ReStop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_ReStop.FlatAppearance.BorderSize = 2;
+            this.btn_ReStop.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Firebrick;
             this.btn_ReStop.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_ReStop.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_ReStop.ForeColor = System.Drawing.Color.White;
@@ -754,7 +757,7 @@ namespace SW25.GUI
             // 
             this.btn_JogN.BackColor = System.Drawing.Color.LightCoral;
             this.btn_JogN.BackColorDisabled = System.Drawing.Color.LightCoral;
-            this.btn_JogN.BackColorDown = System.Drawing.Color.LightCoral;
+            this.btn_JogN.BackColorDown = System.Drawing.Color.Firebrick;
             this.btn_JogN.BackColorHover = System.Drawing.Color.LightCoral;
             this.btn_JogN.BackColorNormal = System.Drawing.Color.LightCoral;
             this.btn_JogN.BorderColor = System.Drawing.Color.Black;
@@ -783,7 +786,7 @@ namespace SW25.GUI
             // 
             this.btn_JogP.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_JogP.BackColorDisabled = System.Drawing.Color.DeepSkyBlue;
-            this.btn_JogP.BackColorDown = System.Drawing.Color.DeepSkyBlue;
+            this.btn_JogP.BackColorDown = System.Drawing.Color.MidnightBlue;
             this.btn_JogP.BackColorHover = System.Drawing.Color.DeepSkyBlue;
             this.btn_JogP.BackColorNormal = System.Drawing.Color.DeepSkyBlue;
             this.btn_JogP.BorderColor = System.Drawing.Color.Black;
@@ -813,7 +816,6 @@ namespace SW25.GUI
             this.rdb_Slow.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_Slow.BackColor = System.Drawing.Color.Gray;
             this.rdb_Slow.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Slow.FlatAppearance.BorderSize = 2;
             this.rdb_Slow.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_Slow.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Slow.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
@@ -836,7 +838,6 @@ namespace SW25.GUI
             this.rdb_Fast.BackColor = System.Drawing.Color.Gray;
             this.rdb_Fast.Checked = true;
             this.rdb_Fast.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Fast.FlatAppearance.BorderSize = 2;
             this.rdb_Fast.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_Fast.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Fast.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
@@ -1767,7 +1768,6 @@ namespace SW25.GUI
             this.rdb_Cus.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_Cus.BackColor = System.Drawing.Color.LightGray;
             this.rdb_Cus.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Cus.FlatAppearance.BorderSize = 2;
             this.rdb_Cus.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_Cus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Cus.Location = new System.Drawing.Point(136, 40);
@@ -1785,6 +1785,7 @@ namespace SW25.GUI
             this.btn_RelMvP.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_RelMvP.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_RelMvP.FlatAppearance.BorderSize = 2;
+            this.btn_RelMvP.FlatAppearance.MouseDownBackColor = System.Drawing.Color.MidnightBlue;
             this.btn_RelMvP.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_RelMvP.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_RelMvP.ForeColor = System.Drawing.Color.White;
@@ -1803,7 +1804,6 @@ namespace SW25.GUI
             this.rdb_1000um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_1000um.Checked = true;
             this.rdb_1000um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_1000um.FlatAppearance.BorderSize = 2;
             this.rdb_1000um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_1000um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_1000um.Location = new System.Drawing.Point(10, 40);
@@ -1822,7 +1822,6 @@ namespace SW25.GUI
             this.rdb_5um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_5um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_5um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_5um.FlatAppearance.BorderSize = 2;
             this.rdb_5um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_5um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_5um.Location = new System.Drawing.Point(262, 86);
@@ -1840,7 +1839,6 @@ namespace SW25.GUI
             this.rdb_50um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_50um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_50um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_50um.FlatAppearance.BorderSize = 2;
             this.rdb_50um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_50um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_50um.Location = new System.Drawing.Point(136, 86);
@@ -1858,7 +1856,6 @@ namespace SW25.GUI
             this.rdb_500um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_500um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_500um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_500um.FlatAppearance.BorderSize = 2;
             this.rdb_500um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_500um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_500um.Location = new System.Drawing.Point(10, 86);
@@ -1876,7 +1873,6 @@ namespace SW25.GUI
             this.rdb_1um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_1um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_1um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_1um.FlatAppearance.BorderSize = 2;
             this.rdb_1um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_1um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_1um.Location = new System.Drawing.Point(262, 132);
@@ -1894,6 +1890,7 @@ namespace SW25.GUI
             this.btn_RelMvN.BackColor = System.Drawing.Color.LightCoral;
             this.btn_RelMvN.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_RelMvN.FlatAppearance.BorderSize = 2;
+            this.btn_RelMvN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Firebrick;
             this.btn_RelMvN.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btn_RelMvN.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_RelMvN.ForeColor = System.Drawing.Color.White;
@@ -1926,7 +1923,6 @@ namespace SW25.GUI
             this.rdb_10um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_10um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_10um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_10um.FlatAppearance.BorderSize = 2;
             this.rdb_10um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_10um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_10um.Location = new System.Drawing.Point(136, 132);
@@ -1944,7 +1940,6 @@ namespace SW25.GUI
             this.rdb_100um.Appearance = System.Windows.Forms.Appearance.Button;
             this.rdb_100um.BackColor = System.Drawing.Color.LightGray;
             this.rdb_100um.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_100um.FlatAppearance.BorderSize = 2;
             this.rdb_100um.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
             this.rdb_100um.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_100um.Location = new System.Drawing.Point(10, 132);

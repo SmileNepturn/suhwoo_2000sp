@@ -49,8 +49,7 @@ namespace SW25.GUI.RecipeUI
         {
             _view.Show(EView.GENERAL);
             rdb_Gen.Checked = true;
-            lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
-            lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
+            
         }
 
         public void Close()

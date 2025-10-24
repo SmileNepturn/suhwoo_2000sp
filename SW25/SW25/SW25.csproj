@@ -1320,6 +1320,7 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\STAGE.png" />
     <None Include="Resources\STAGE1.png" />
     <None Include="Resources\STAGE2.png" />
     <None Include="Resources\INCONV.png" />

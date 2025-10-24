@@ -185,6 +185,5 @@ namespace SW25.GUI
                 }
             }
         }
-
     }
 }

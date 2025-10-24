@@ -40,6 +40,8 @@ namespace SW25.GUI.RecipeUI
         public void Open()
         {
             Set();
+            lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
+            lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
         }
 
         public void Close()

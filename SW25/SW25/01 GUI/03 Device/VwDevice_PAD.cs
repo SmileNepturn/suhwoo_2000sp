@@ -21,6 +21,7 @@ namespace SW25.GUI
             LIST,
             EDIT1,
             EDIT2,
+            
         }
 
         private int _number = 0;
@@ -112,7 +113,7 @@ namespace SW25.GUI
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             Data.TempPad[Globals.STAGE_1].Load(_vwList.WheelName);
-            _view.Show(EView.EDIT);
+            _view.Show(EView.EDIT1);
             Set();
 
             btn_List.Visible = true;

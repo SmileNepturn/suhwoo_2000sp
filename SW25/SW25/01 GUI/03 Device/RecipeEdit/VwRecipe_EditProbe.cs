@@ -51,6 +51,8 @@ namespace SW25.GUI.RecipeUI
             _pnl[_index].ClearPoints();
             Set();
             _pnl[_index].BringToFront();
+            lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
+            lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
         }
 
         public void Close()

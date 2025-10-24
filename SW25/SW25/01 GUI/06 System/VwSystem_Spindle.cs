@@ -31,7 +31,7 @@ namespace SW25.GUI
             InitializeComponent();
 
             lbx_Spindle.DrawMode = DrawMode.OwnerDrawFixed;
-            lbx_Spindle.ItemHeight = 90;
+            lbx_Spindle.ItemHeight = 75;
             lbx_Spindle.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
             lbx_Spindle.DrawItem += _lbx_Spindle_DrawItem;
             lbx_Spindle.SelectedIndexChanged += _lbx_Spindle_SelectedIndexChanged;
@@ -121,9 +121,10 @@ namespace SW25.GUI
 
             Rectangle textRect = new Rectangle(
                 e.Bounds.X + 5,
-                e.Bounds.Y + 5,
+                e.Bounds.Y + 10,
                 e.Bounds.Width - 10,
-                80
+                e.Bounds.Height - 10
+                
             );
 
             Brush bg = (e.State & DrawItemState.Selected) == DrawItemState.Selected

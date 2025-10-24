@@ -664,9 +664,9 @@ namespace SW25.GUI
             // 
             // btn_Stop
             // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop.FlatAppearance.BorderSize = 2;
+            this.btn_Stop.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Firebrick;
             this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Stop.ForeColor = System.Drawing.Color.White;
@@ -681,9 +681,9 @@ namespace SW25.GUI
             // 
             // btn_Test
             // 
-            this.btn_Test.BackColor = System.Drawing.Color.RoyalBlue;
+            this.btn_Test.BackColor = System.Drawing.Color.DeepSkyBlue;
             this.btn_Test.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Test.FlatAppearance.BorderSize = 2;
+            this.btn_Test.FlatAppearance.MouseDownBackColor = System.Drawing.Color.MidnightBlue;
             this.btn_Test.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Test.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Test.ForeColor = System.Drawing.Color.White;

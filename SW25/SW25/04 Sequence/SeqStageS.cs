@@ -355,6 +355,27 @@ namespace SW25.Sequence
 
         #region Check
 
+
+        /// <summary>
+        /// 진공 흡착 상태인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_Vacuum()
+        {
+            return _io.Get((int)_ioX_TableVacumm);                  // Vacuum이 흡착된 상태인지여부
+        }
+
+
+        /// <summary>
+        /// Strip Data가 존재하는가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_ExistStrip()
+        {
+            return false;
+        }
+
+
         public bool Check_TSetterDetect()
         {
             if (Data.IsVirtual) { return false; }

@@ -39,14 +39,23 @@ namespace SW25.Sequence
         private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
         private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
 
-        private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+        private double _dbPosX = 0;                 // X축 목표 위치
+        private double _dbPosZ = 0;                 // Z축 목표 위치
+        private double _dbPosR = 0;                 // R축 목표 위치
+
+
+        private Stopwatch _tmrVacuum = new Stopwatch();        // 자재 진공 흡착과 파기 제한 시간
 
         // 연계된  module 참조용
         private SeqInRail _pSeqInRail;              // InRail 참조용
         private SeqStage _pSeqStage1;               // Stage 1
         private SeqStage _pSeqStage2;               // Stage 2
         private SeqPicker2 _pSeqPicker2;            // Picker2
-        
+        private SeqStage _pTargetStage;             // Pickup / Place의 대상이되는 Stage       
+
+
+        private EErr _LastError = EErr.NONE;        // 마지막으로 발생된 오류
+
 
         public SeqPicker1(ESequence seq)
         {
@@ -105,6 +114,8 @@ namespace SW25.Sequence
             _pSeqStage2    = (SeqStage)SeqManager.GetSeq(ESequence.STAGE2);               // Stage 2
             _pSeqPicker2   = (SeqPicker2)SeqManager.GetSeq(ESequence.PICKER2);            // Picker2
 
+            _pTargetStage   = _pSeqStage1;             // Pickup / Place의 대상이되는 Stage, 기본값으로 Stage 1 지정
+
         }
 
 
@@ -132,6 +143,11 @@ namespace SW25.Sequence
 
             if ( bWithVac )
             {
+                if (Data.IsDryRun)          // DryRun mode인경우 처리
+                {
+                    return bData == _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면
+                }
+
                 return bData == _io.Get((int)EIo.X_PICKER1_VACUUM);
             }
 
@@ -145,9 +161,53 @@ namespace SW25.Sequence
         /// <returns>true:감지됨,  false:미감지</returns>
         public bool Check_Vacuum()
         {
+            if (Data.IsDryRun)          // DryRun mode인경우 처리
+            {
+                return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 
+            }
+
+
             return _io.Get((int)EIo.X_PICKER1_VACUUM);
         }
 
+
+        /// <summary>
+        /// Table에 진공이 형성되었는지 조회
+        /// </summary>
+        /// <returns>true:감지됨,  false:미감지</returns>
+        public bool Check_StageVacuum(int nStage)
+        {
+            if (Data.IsDryRun)          // DryRun mode인경우 처리
+            {
+                return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 
+            }
+
+            if (nStage == Globals.STAGE_1)
+            {
+                return _io.Get((int)EIo.X_STAGE1_TABLE_VACUUM);
+            }
+
+            return _io.Get((int)EIo.X_STAGE2_TABLE_VACUUM);
+        }
+
+
+        /// <summary>
+        /// Load cell Normal 감지를 체크한다.
+        /// </summary>
+        /// <returns>true:감지됨,  false:미감지</returns>
+        public bool Check_LoadCellNormal()
+        {
+            return _io.Get((int)EIo.X_PICKER1_LOADCELL_NORMAL);     //  = 1129,     // [A] Picker-L Loadcell Normal Check
+        }
+
+        /// <summary>
+        /// Load cell High 과압 감지를 체크한다.
+        /// </summary>
+        /// <returns>true:감지됨,  false:미감지</returns>
+        public bool Check_LoadCellHigh()
+        {
+            return _io.Get((int)EIo.X_PICKER1_LOADCELL_HIGH);       // = 1130,     // [A] Picker-L Loadcell High Check
+        }
 
 
         // IO Unit 동작 지령 및 조회 (공통)
@@ -215,6 +275,50 @@ namespace SW25.Sequence
         private bool _Func_LifterVacuum(bool act, bool bCheckAlarm)
         {
             return _ExecIoUnit(EIoUnitID.INRAIL_VACUUM, act, bCheckAlarm, act ? EErr.IN_RAIL_LIFTER_VACUUM_ON_ERROR : EErr.IN_RAIL_LIFTER_VACUUM_OFF_ERROR, $"Lifter Vacuum({act})");
+        }
+
+
+        /// <summary>
+        /// Lifter Plate 진공 파기 동작
+        /// </summary>
+        /// <param name="act">true:진공파기,  false:중지</param>
+        /// <returns>true:지정한 동작 성공완료,  false:지정한 동작 미완료</returns>
+        private bool _Func_LifterEject(bool act, bool bCheckAlarm)
+        {
+            return _ExecIoUnit(EIoUnitID.INRAIL_EJECT, act, bCheckAlarm, act ? EErr.IN_RAIL_LIFTER_VACUUM_OFF_ERROR : EErr.IN_RAIL_LIFTER_VACUUM_OFF_ERROR, $"Lifter Eject({act})");
+        }
+
+
+        /// <summary>
+        /// 지정 Stage의 Talble Vacuum 흡착/파기 동작
+        /// </summary>
+        /// <param name="act">true:진공흡착,  false:진공파기</param>
+        /// <returns>true:지정한 동작 성공완료,  false:지정한 동작 미완료</returns>
+        private bool _Func_StageVacuum(int nStage, bool act, bool bCheckAlarm)
+        {
+            if (nStage == Globals.STAGE_1)
+            {
+                return _ExecIoUnit(EIoUnitID.TABLE1_VACCUM, act, bCheckAlarm, act ? EErr.STAGE1_TABLE_VACUUM_ERROR : EErr.STAGE1_TABLE_EJECT_TIMEOUT, $"Stage1 Talbe Vacuum({act})");
+
+            }
+
+            return _ExecIoUnit(EIoUnitID.TABLE2_VACCUM, act, bCheckAlarm, act ? EErr.STAGE2_TABLE_VACUUM_ERROR : EErr.STAGE2_TABLE_EJECT_TIMEOUT, $"Stage2 Table Vacuum({act})");
+        }
+
+        /// <summary>
+        /// 지정 Stage의 Talble Vacuum 파기 동작
+        /// </summary>
+        /// <param name="act">true:진공흡착,  false:진공파기</param>
+        /// <returns>true:지정한 동작 성공완료,  false:지정한 동작 미완료</returns>
+        private bool _Func_StageEject(int nStage, bool act, bool bCheckAlarm)
+        {
+            if (nStage == Globals.STAGE_1)
+            {
+                return _ExecIoUnit(EIoUnitID.TABLE1_EJECT, act, bCheckAlarm, act ? EErr.STAGE1_TABLE_EJECT_TIMEOUT : EErr.STAGE1_TABLE_EJECT_TIMEOUT, $"Stage1 Talbe Vacuum Break({act})");
+
+            }
+
+            return _ExecIoUnit(EIoUnitID.TABLE2_EJECT, act, bCheckAlarm, act ? EErr.STAGE2_TABLE_EJECT_TIMEOUT : EErr.STAGE2_TABLE_EJECT_TIMEOUT, $"Stage2 Table Vacuum Break ({act})");
         }
 
 

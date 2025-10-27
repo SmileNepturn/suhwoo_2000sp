@@ -115,7 +115,10 @@ namespace SW25.Sequence
         /// <returns>true : 감지됨,  false:미감지</returns>
         public bool Check_InDetect()
         {
-            // if (Data.IsVirtual) { return false; }
+            if (Data.IsDryRun)          // DryRun mode인경우 처리
+            {
+                return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 그 존재 여부를 Gripper 자재 감지센서로 사용한다.
+            }
 
             // In sensor
             return _io.Get((int)EIo.X_INRAIL_IN_CHECK);
@@ -128,7 +131,10 @@ namespace SW25.Sequence
         /// <returns>true : 감지됨,  false:미감지</returns>
         public bool Check_OnRailDetect()
         {
-            // if (Data.IsVirtual) { return false; }
+            if (Data.IsDryRun)          // DryRun mode인경우 처리
+            {
+                return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 그 존재 여부를 Gripper 자재 감지센서로 사용한다.
+            }
 
             return _io.Get((int)EIo.X_INRAIL_ON_CHECK);
         }
@@ -140,6 +146,10 @@ namespace SW25.Sequence
         /// <returns>true : 감지됨,  false:미감지</returns>
         public bool Check_GripperDetect()
         {
+            if (Data.IsDryRun)          // DryRun mode인경우 처리
+            {
+                return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 그 존재 여부를 Gripper 자재 감지센서로 사용한다.
+            }
 
             // In sensor
             return _io.Get((int)EIo.X_INRAIL_GRIP_IN);

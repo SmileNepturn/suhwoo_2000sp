@@ -49,7 +49,9 @@ namespace SW25
 
     public static class Data
     {
-        public static bool IsVirtual = false;
+        public static bool IsVirtual = false;               // H/W 연결없이 시뮬레이션 동작 모드인가 ?
+        public static bool IsDryRun = false;                // 제품없이 물류 진행하는 DryRun mode인가 ?
+
         public static EState State { get; set; } = EState.IDLE;
         public static Dictionary<ESequence, EManual> CurSequence = new Dictionary<ESequence, EManual>();
 

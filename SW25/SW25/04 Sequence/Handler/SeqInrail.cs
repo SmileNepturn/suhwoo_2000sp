@@ -1154,12 +1154,6 @@ namespace SW25.Sequence
                     break;
 
 
-
-
-
-
-
-
                 case STEP_FINISH:
                     {
                         _timer.Stop();

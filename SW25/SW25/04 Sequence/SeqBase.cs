@@ -147,6 +147,12 @@ namespace SW25.Sequence
         protected int _count = 0;
 
         /// <summary>
+        /// DryRun 진행시 Strip이 있는지 여부 표시
+        /// </summary>
+        protected bool _DryRunStrip = false;        
+
+
+        /// <summary>
         /// 동작을 시작하는 함수
         /// 파라메터를 NONE으로 시작하면 오토런
         /// 파라메터를 지정하고 시작하면 메뉴얼런
@@ -664,18 +670,21 @@ namespace SW25.Sequence
             return false;
         }
 
+
         // 지정 축 (Sequence내 사용축으로 정의되지 않은)의 완료 여부를 조회한다.
         protected bool _IsReachSingle(IAxis axis, double pos)
         {
-            // 
+            // Timeout check
             if (_timerAxes[(EAx)axis.AxisID].Check())
             {
                 axis.Stop();                        // 해당 축의 이동을 정지 시킨다.
+
                 _Error((EAx)axis.AxisID, "ERROR : Move timeout.");
                 _axisReached[(EAx)axis.AxisID] = false; // 실패 시 초기화
                 return false;
             }
 
+            // 지정한 위치에 이동을 마쳤다.
             if ( axis.IsStop(pos) )
             {
                 if (!_axisReached.ContainsKey((EAx)axis.AxisID) || !_axisReached[(EAx)axis.AxisID])

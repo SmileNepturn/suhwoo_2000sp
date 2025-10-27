@@ -105,24 +105,24 @@ namespace SW25.GUI.RecipeUI
             this.label10 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.exFlowLayoutPanel1 = new SwComponent.ExFlowLayoutPanel();
-            this.rdb_Stage1 = new System.Windows.Forms.RadioButton();
-            this.rdb_Stage2 = new System.Windows.Forms.RadioButton();
             this.panel10 = new System.Windows.Forms.Panel();
             this.lbl_Group = new System.Windows.Forms.Label();
             this.label55 = new System.Windows.Forms.Label();
             this.panel11 = new System.Windows.Forms.Panel();
             this.lbl_Recipe = new System.Windows.Forms.Label();
             this.label56 = new System.Windows.Forms.Label();
+            this.exFlowLayoutPanel1 = new SwComponent.ExFlowLayoutPanel();
+            this.rdb_Stage1 = new System.Windows.Forms.RadioButton();
+            this.rdb_Stage2 = new System.Windows.Forms.RadioButton();
             this.panel3.SuspendLayout();
             this.panel6.SuspendLayout();
             this.panel5.SuspendLayout();
             this.panel9.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
-            this.exFlowLayoutPanel1.SuspendLayout();
             this.panel10.SuspendLayout();
             this.panel11.SuspendLayout();
+            this.exFlowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label13
@@ -1273,61 +1273,6 @@ namespace SW25.GUI.RecipeUI
             this.panel2.Size = new System.Drawing.Size(1418, 55);
             this.panel2.TabIndex = 361;
             // 
-            // exFlowLayoutPanel1
-            // 
-            this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage1);
-            this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage2);
-            this.exFlowLayoutPanel1.Location = new System.Drawing.Point(1, 0);
-            this.exFlowLayoutPanel1.Name = "exFlowLayoutPanel1";
-            this.exFlowLayoutPanel1.Size = new System.Drawing.Size(449, 55);
-            this.exFlowLayoutPanel1.TabIndex = 389;
-            // 
-            // rdb_Stage1
-            // 
-            this.rdb_Stage1.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Stage1.BackColor = System.Drawing.Color.DimGray;
-            this.rdb_Stage1.Checked = true;
-            this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Stage1.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
-            this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Stage1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Stage1.Location = new System.Drawing.Point(0, 0);
-            this.rdb_Stage1.Margin = new System.Windows.Forms.Padding(0, 0, 5, 20);
-            this.rdb_Stage1.Name = "rdb_Stage1";
-            this.rdb_Stage1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Stage1.Size = new System.Drawing.Size(150, 56);
-            this.rdb_Stage1.TabIndex = 369;
-            this.rdb_Stage1.TabStop = true;
-            this.rdb_Stage1.Tag = "1";
-            this.rdb_Stage1.Text = "STAGE #1";
-            this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Stage1.UseVisualStyleBackColor = false;
-            // 
-            // rdb_Stage2
-            // 
-            this.rdb_Stage2.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
-            this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Stage2.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
-            this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Stage2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Stage2.Location = new System.Drawing.Point(155, 0);
-            this.rdb_Stage2.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
-            this.rdb_Stage2.Name = "rdb_Stage2";
-            this.rdb_Stage2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Stage2.Size = new System.Drawing.Size(150, 56);
-            this.rdb_Stage2.TabIndex = 370;
-            this.rdb_Stage2.Tag = "1";
-            this.rdb_Stage2.Text = "STAGE #2";
-            this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Stage2.UseVisualStyleBackColor = false;
-            // 
             // panel10
             // 
             this.panel10.BackColor = System.Drawing.Color.LightGray;
@@ -1394,6 +1339,63 @@ namespace SW25.GUI.RecipeUI
             this.label56.Text = "Name";
             this.label56.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // exFlowLayoutPanel1
+            // 
+            this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage1);
+            this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage2);
+            this.exFlowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.exFlowLayoutPanel1.Name = "exFlowLayoutPanel1";
+            this.exFlowLayoutPanel1.Size = new System.Drawing.Size(480, 55);
+            this.exFlowLayoutPanel1.TabIndex = 390;
+            // 
+            // rdb_Stage1
+            // 
+            this.rdb_Stage1.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage1.BackColor = System.Drawing.Color.DimGray;
+            this.rdb_Stage1.Checked = true;
+            this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Stage1.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Stage1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Stage1.Location = new System.Drawing.Point(0, 0);
+            this.rdb_Stage1.Margin = new System.Windows.Forms.Padding(0, 0, 5, 20);
+            this.rdb_Stage1.Name = "rdb_Stage1";
+            this.rdb_Stage1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Stage1.Size = new System.Drawing.Size(150, 56);
+            this.rdb_Stage1.TabIndex = 369;
+            this.rdb_Stage1.TabStop = true;
+            this.rdb_Stage1.Tag = "1";
+            this.rdb_Stage1.Text = "STAGE #1";
+            this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage1.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
+            // 
+            // rdb_Stage2
+            // 
+            this.rdb_Stage2.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
+            this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Stage2.FlatAppearance.BorderSize = 0;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Stage2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Stage2.Location = new System.Drawing.Point(155, 0);
+            this.rdb_Stage2.Margin = new System.Windows.Forms.Padding(0, 0, 0, 20);
+            this.rdb_Stage2.Name = "rdb_Stage2";
+            this.rdb_Stage2.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Stage2.Size = new System.Drawing.Size(150, 56);
+            this.rdb_Stage2.TabIndex = 370;
+            this.rdb_Stage2.Tag = "1";
+            this.rdb_Stage2.Text = "STAGE #2";
+            this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Stage2.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
+            // 
             // VwRecipe_EditGrind
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1418,9 +1420,9 @@ namespace SW25.GUI.RecipeUI
             this.panel9.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
-            this.exFlowLayoutPanel1.ResumeLayout(false);
             this.panel10.ResumeLayout(false);
             this.panel11.ResumeLayout(false);
+            this.exFlowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1500,14 +1502,14 @@ namespace SW25.GUI.RecipeUI
         private System.Windows.Forms.RadioButton rdb_ContactStep;
         private System.Windows.Forms.Label label54;
         private System.Windows.Forms.Panel panel2;
-        private SwComponent.ExFlowLayoutPanel exFlowLayoutPanel1;
-        private System.Windows.Forms.RadioButton rdb_Stage1;
-        private System.Windows.Forms.RadioButton rdb_Stage2;
         private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.Label lbl_Group;
         private System.Windows.Forms.Label label55;
         private System.Windows.Forms.Panel panel11;
         private System.Windows.Forms.Label lbl_Recipe;
         private System.Windows.Forms.Label label56;
+        private SwComponent.ExFlowLayoutPanel exFlowLayoutPanel1;
+        private System.Windows.Forms.RadioButton rdb_Stage1;
+        private System.Windows.Forms.RadioButton rdb_Stage2;
     }
 }

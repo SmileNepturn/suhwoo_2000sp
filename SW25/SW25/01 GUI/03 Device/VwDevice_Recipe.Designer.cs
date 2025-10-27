@@ -89,7 +89,7 @@ namespace SW25.GUI
             this.btn_Save.Location = new System.Drawing.Point(0, 70);
             this.btn_Save.Margin = new System.Windows.Forms.Padding(40, 20, 0, 0);
             this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(120, 55);
+            this.btn_Save.Size = new System.Drawing.Size(110, 55);
             this.btn_Save.TabIndex = 351;
             this.btn_Save.Text = "SAVE";
             this.btn_Save.UseVisualStyleBackColor = false;
@@ -106,7 +106,7 @@ namespace SW25.GUI
             this.btn_List.Location = new System.Drawing.Point(0, 0);
             this.btn_List.Margin = new System.Windows.Forms.Padding(40, 20, 0, 0);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(120, 55);
+            this.btn_List.Size = new System.Drawing.Size(110, 55);
             this.btn_List.TabIndex = 351;
             this.btn_List.Text = "LIST";
             this.btn_List.UseVisualStyleBackColor = false;

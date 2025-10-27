@@ -1,6 +1,7 @@
 ﻿using SwComponent;
 using SwComponent.PAD;
 using SwUtil;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -11,10 +12,9 @@ namespace SW25.GUI.RecipeUI
         private int _number = 0;
         private ExNumberPadHelper _padHelper;
 
-        public VwRecipe_EditLaser(int nStage)
+        public VwRecipe_EditLaser()
         {
             InitializeComponent();
-            _number = nStage;                   // Stage 번호
 
             if (Globals.PAD_OPTION == 1)
             {
@@ -25,9 +25,10 @@ namespace SW25.GUI.RecipeUI
 
         public void Open()
         {
+            _number = rdb_Stage1.Checked ? 0 : 1;
             Set();
-            lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
-            lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
+            lbl_Group.Text = Data.EditRecipe[_number].Group;
+            lbl_Recipe.Text = Data.EditRecipe[_number].Name;
         }
 
         public void Close()
@@ -129,6 +130,23 @@ namespace SW25.GUI.RecipeUI
                 Data.EditRecipe[_number].Segment.Segments[i].Start = SwMath.Add(start, Data.EditRecipe[_number].Segment.MeasureGap);
                 Data.EditRecipe[_number].Segment.Segments[i].End = SwMath.Add(Data.EditRecipe[_number].Segment.Segments[i].Start, Data.EditRecipe[_number].Segment.MeasureRange);
             }
+        }
+        private void rdb_Contact_CheckedChanged(object sender, EventArgs e)
+        {
+            //RadioButton rdb = sender as RadioButton;
+            if (!(sender is RadioButton r) || !r.Checked) return;
+
+            // 전 스테이지 편집값 먼저 저장
+            Get();
+
+            // 대상 스테이지 결정
+            int next = rdb_Stage1.Checked ? 0 : 1;
+            if (next == _number) return;
+
+            _number = next;
+
+            // 새 스테이지 값 화면에 로드
+            Set();
         }
     }
 }

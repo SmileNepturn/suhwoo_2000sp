@@ -12,11 +12,9 @@ namespace SW25.GUI.RecipeUI
         private int _number = 0;
         private ExNumberPadHelper _padHelper;
 
-        public VwRecipe_EditGrind(int nStage) 
+        public VwRecipe_EditGrind() 
         {
             InitializeComponent();
-
-            _number = nStage;                   // Stage 번호
 
             if (Globals.PAD_OPTION == 1)
             {
@@ -36,9 +34,20 @@ namespace SW25.GUI.RecipeUI
                 cmb_Dir.Items.Add(item.ToString());
             }
         }
-
+        private void EnsureParm(int stage)
+        {
+            // Parm[0], Parm[1]이 항상 존재하도록 보장
+            var rec = Data.EditRecipe[stage];
+            if (rec.Parm == null || rec.Parm.Length < 2)
+            {
+                rec.Parm = new GrindParm[2];
+            }
+            if (rec.Parm[0] == null) rec.Parm[0] = new GrindParm();
+            if (rec.Parm[1] == null) rec.Parm[1] = new GrindParm();
+        }
         public void Open()
         {
+            _number = rdb_Stage1.Checked ? 0 : 1;
             Set();
             lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
             lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
@@ -56,11 +65,11 @@ namespace SW25.GUI.RecipeUI
 
         public void OnTick()
         {
-
         }
 
         public void Get()
         {
+            EnsureParm(_number);
             Data.EditRecipe[_number].Parm[0] = new GrindParm
             {
                 Cycle = SwMath.ToDouble(txt_AirCycle.Text),
@@ -86,6 +95,7 @@ namespace SW25.GUI.RecipeUI
 
         public void Set()
         {
+            EnsureParm(_number);
             rdb_ContactFirst.Checked    = Data.EditRecipe[_number].IsContactFirst;
             txt_AirCycle.Text           = Data.EditRecipe[_number].Parm[0].Cycle.ToString();
             txt_AirDepth.Text           = Data.EditRecipe[_number].Parm[0].Depth.ToString();
@@ -105,8 +115,20 @@ namespace SW25.GUI.RecipeUI
 
         private void rdb_Contact_CheckedChanged(object sender, EventArgs e)
         {
-            RadioButton rdb = sender as RadioButton;
-            rdb.Text = rdb.Checked ? "Enable" : "Disable";
+            //RadioButton rdb = sender as RadioButton;
+            if (!(sender is RadioButton r) || !r.Checked) return;
+
+            // 전 스테이지 편집값 먼저 저장
+            Get(); 
+
+            // 대상 스테이지 결정
+            int next = rdb_Stage1.Checked ? 0 : 1;
+            if (next == _number) return;
+
+            _number = next;
+
+            // 새 스테이지 값 화면에 로드
+            Set();
         }
     }
 }

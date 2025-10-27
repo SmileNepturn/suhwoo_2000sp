@@ -126,9 +126,6 @@ namespace SW25.GUI
             btn_Save.Visible = false;
         }
 
-
-
-        //
         // 일단 STAGE1으로 고정, 변경필요
 
         private void btn_Edit_Click(object sender, EventArgs e)

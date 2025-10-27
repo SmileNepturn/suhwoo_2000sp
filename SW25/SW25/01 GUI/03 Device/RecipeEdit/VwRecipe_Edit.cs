@@ -30,12 +30,12 @@ namespace SW25.GUI.RecipeUI
             _view = new ViewManager<EView>(pnl_View);
 
             _view.Register(EView.GENERAL, new VwRecipe_EditGeneral());
-            _view.Register(EView.STAGE1, new VwRecipe_EditGrind(Globals.STAGE_1));
-            _view.Register(EView.STAGE2, new VwRecipe_EditGrind(Globals.STAGE_2));
-            _view.Register(EView.PROBE1, new VwRecipe_EditProbe(Globals.STAGE_1));
-            _view.Register(EView.PROBE2, new VwRecipe_EditProbe(Globals.STAGE_2));
-            _view.Register(EView.LASER1, new VwRecipe_EditLaser(Globals.STAGE_1));
-            _view.Register(EView.LASER2, new VwRecipe_EditLaser(Globals.STAGE_2));
+            _view.Register(EView.STAGE1, new VwRecipe_EditGrind());
+            _view.Register(EView.STAGE2, new VwRecipe_EditGrind());
+            _view.Register(EView.PROBE1, new VwRecipe_EditProbe());
+            _view.Register(EView.PROBE2, new VwRecipe_EditProbe());
+            _view.Register(EView.LASER1, new VwRecipe_EditLaser());
+            _view.Register(EView.LASER2, new VwRecipe_EditLaser());
             _view.Register(EView.ETC, new VwRecipe_EditEtc());
 
             rdb_Gen.Tag = EView.GENERAL;

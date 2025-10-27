@@ -17,10 +17,9 @@ namespace SW25.GUI.RecipeUI
         private int _index = 0;
         private ExMeasurePanel[] _pnl = new ExMeasurePanel[2];
 
-        public VwRecipe_EditProbe(int nStage)
+        public VwRecipe_EditProbe()
         {
             InitializeComponent();
-            _number = nStage;                   // Stage 번호
 
             for (int i = 0; i < 2; i++)
             {
@@ -187,6 +186,23 @@ namespace SW25.GUI.RecipeUI
             Set();
 
             MessageManager.ShowNotice(EMessageType.NOTICE, "Points have been successfully copied.");
+        }
+        private void rdb_Contact_CheckedChanged(object sender, EventArgs e)
+        {
+            //RadioButton rdb = sender as RadioButton;
+            if (!(sender is RadioButton r) || !r.Checked) return;
+
+            // 전 스테이지 편집값 먼저 저장
+            Get();
+
+            // 대상 스테이지 결정
+            int next = rdb_Stage1.Checked ? 0 : 1;
+            if (next == _number) return;
+
+            _number = next;
+
+            // 새 스테이지 값 화면에 로드
+            Set();
         }
     }
 }

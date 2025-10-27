@@ -279,7 +279,7 @@ namespace SW25.GUI
             // pnl_Stage1
             // 
             this.pnl_Stage1.BackgroundImage = global::SW25.Properties.Resources.STAGE1;
-            this.pnl_Stage1.Location = new System.Drawing.Point(124, 9);
+            this.pnl_Stage1.Location = new System.Drawing.Point(125, 9);
             this.pnl_Stage1.Name = "pnl_Stage1";
             this.pnl_Stage1.Size = new System.Drawing.Size(325, 485);
             this.pnl_Stage1.TabIndex = 496;
@@ -295,7 +295,7 @@ namespace SW25.GUI
             // pnl_InConv
             // 
             this.pnl_InConv.BackgroundImage = global::SW25.Properties.Resources.INCONV;
-            this.pnl_InConv.Location = new System.Drawing.Point(1, 468);
+            this.pnl_InConv.Location = new System.Drawing.Point(2, 467);
             this.pnl_InConv.Name = "pnl_InConv";
             this.pnl_InConv.Size = new System.Drawing.Size(125, 240);
             this.pnl_InConv.TabIndex = 495;
@@ -303,7 +303,7 @@ namespace SW25.GUI
             // pnl_InRail
             // 
             this.pnl_InRail.BackgroundImage = global::SW25.Properties.Resources.INRAIL_COVER;
-            this.pnl_InRail.Location = new System.Drawing.Point(126, 492);
+            this.pnl_InRail.Location = new System.Drawing.Point(127, 491);
             this.pnl_InRail.Name = "pnl_InRail";
             this.pnl_InRail.Size = new System.Drawing.Size(125, 207);
             this.pnl_InRail.TabIndex = 494;
@@ -311,7 +311,7 @@ namespace SW25.GUI
             // pnl_Picker1
             // 
             this.pnl_Picker1.BackgroundImage = global::SW25.Properties.Resources.PICKER_COVER;
-            this.pnl_Picker1.Location = new System.Drawing.Point(251, 494);
+            this.pnl_Picker1.Location = new System.Drawing.Point(252, 494);
             this.pnl_Picker1.Name = "pnl_Picker1";
             this.pnl_Picker1.Size = new System.Drawing.Size(224, 206);
             this.pnl_Picker1.TabIndex = 493;
@@ -319,7 +319,7 @@ namespace SW25.GUI
             // pnl_Picker2
             // 
             this.pnl_Picker2.BackgroundImage = global::SW25.Properties.Resources.PICKER2_COVER;
-            this.pnl_Picker2.Location = new System.Drawing.Point(475, 492);
+            this.pnl_Picker2.Location = new System.Drawing.Point(475, 491);
             this.pnl_Picker2.Name = "pnl_Picker2";
             this.pnl_Picker2.Size = new System.Drawing.Size(206, 209);
             this.pnl_Picker2.TabIndex = 492;
@@ -327,7 +327,7 @@ namespace SW25.GUI
             // pnl_Dryer
             // 
             this.pnl_Dryer.BackgroundImage = global::SW25.Properties.Resources.DRYER_COVER;
-            this.pnl_Dryer.Location = new System.Drawing.Point(681, 491);
+            this.pnl_Dryer.Location = new System.Drawing.Point(681, 490);
             this.pnl_Dryer.Name = "pnl_Dryer";
             this.pnl_Dryer.Size = new System.Drawing.Size(221, 210);
             this.pnl_Dryer.TabIndex = 491;
@@ -356,7 +356,7 @@ namespace SW25.GUI
             // pnl_OutConv
             // 
             this.pnl_OutConv.BackgroundImage = global::SW25.Properties.Resources.OUT_CONV;
-            this.pnl_OutConv.Location = new System.Drawing.Point(902, 490);
+            this.pnl_OutConv.Location = new System.Drawing.Point(902, 489);
             this.pnl_OutConv.Name = "pnl_OutConv";
             this.pnl_OutConv.Size = new System.Drawing.Size(125, 213);
             this.pnl_OutConv.TabIndex = 490;

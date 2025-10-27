@@ -157,7 +157,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_1stOffset.IsWaterMarkSuppressed = false;
             this.txt_1stOffset.Location = new System.Drawing.Point(300, 35);
             this.txt_1stOffset.Name = "txt_1stOffset";
-            this.txt_1stOffset.Size = new System.Drawing.Size(150, 40);
+            this.txt_1stOffset.Size = new System.Drawing.Size(150, 56);
             this.txt_1stOffset.TabIndex = 313;
             this.txt_1stOffset.Text = "0";
             this.txt_1stOffset.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -248,7 +248,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_MeaRange.IsWaterMarkSuppressed = false;
             this.txt_MeaRange.Location = new System.Drawing.Point(300, 35);
             this.txt_MeaRange.Name = "txt_MeaRange";
-            this.txt_MeaRange.Size = new System.Drawing.Size(150, 40);
+            this.txt_MeaRange.Size = new System.Drawing.Size(150, 56);
             this.txt_MeaRange.TabIndex = 313;
             this.txt_MeaRange.Text = "0";
             this.txt_MeaRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -322,7 +322,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_MeaGap.IsWaterMarkSuppressed = false;
             this.txt_MeaGap.Location = new System.Drawing.Point(300, 35);
             this.txt_MeaGap.Name = "txt_MeaGap";
-            this.txt_MeaGap.Size = new System.Drawing.Size(150, 40);
+            this.txt_MeaGap.Size = new System.Drawing.Size(150, 56);
             this.txt_MeaGap.TabIndex = 313;
             this.txt_MeaGap.Text = "0";
             this.txt_MeaGap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -396,7 +396,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_GapHeight.IsWaterMarkSuppressed = false;
             this.txt_GapHeight.Location = new System.Drawing.Point(300, 20);
             this.txt_GapHeight.Name = "txt_GapHeight";
-            this.txt_GapHeight.Size = new System.Drawing.Size(150, 40);
+            this.txt_GapHeight.Size = new System.Drawing.Size(150, 56);
             this.txt_GapHeight.TabIndex = 313;
             this.txt_GapHeight.Text = "0";
             this.txt_GapHeight.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -470,7 +470,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_SegHeight.IsWaterMarkSuppressed = false;
             this.txt_SegHeight.Location = new System.Drawing.Point(300, 20);
             this.txt_SegHeight.Name = "txt_SegHeight";
-            this.txt_SegHeight.Size = new System.Drawing.Size(150, 40);
+            this.txt_SegHeight.Size = new System.Drawing.Size(150, 56);
             this.txt_SegHeight.TabIndex = 313;
             this.txt_SegHeight.Text = "0";
             this.txt_SegHeight.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -580,7 +580,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_SegCount.IsWaterMarkSuppressed = false;
             this.txt_SegCount.Location = new System.Drawing.Point(300, 20);
             this.txt_SegCount.Name = "txt_SegCount";
-            this.txt_SegCount.Size = new System.Drawing.Size(150, 40);
+            this.txt_SegCount.Size = new System.Drawing.Size(150, 56);
             this.txt_SegCount.TabIndex = 313;
             this.txt_SegCount.Text = "0";
             this.txt_SegCount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -725,7 +725,7 @@ namespace SW25.GUI.RecipeUI
             // 
             this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage1);
             this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage2);
-            this.exFlowLayoutPanel1.Location = new System.Drawing.Point(1, 0);
+            this.exFlowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.exFlowLayoutPanel1.Name = "exFlowLayoutPanel1";
             this.exFlowLayoutPanel1.Size = new System.Drawing.Size(480, 55);
             this.exFlowLayoutPanel1.TabIndex = 389;
@@ -753,6 +753,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage1.Text = "STAGE #1";
             this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Stage1.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
             // 
             // rdb_Stage2
             // 
@@ -775,6 +776,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage2.Text = "STAGE #2";
             this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Stage2.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
             // 
             // panel10
             // 

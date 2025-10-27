@@ -32,8 +32,8 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             this.pnl_Base = new System.Windows.Forms.Panel();
-            this.btn_Save = new System.Windows.Forms.Button();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.btn_Save = new System.Windows.Forms.Button();
             this.btn_List = new System.Windows.Forms.Button();
             this.btn_Edit = new System.Windows.Forms.Button();
             this.pnl_Base.SuspendLayout();
@@ -49,23 +49,6 @@ namespace SW25.GUI
             this.pnl_Base.Size = new System.Drawing.Size(1570, 920);
             this.pnl_Base.TabIndex = 0;
             // 
-            // btn_Save
-            // 
-            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
-            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Save.FlatAppearance.BorderSize = 2;
-            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(0, 105);
-            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(120, 55);
-            this.btn_Save.TabIndex = 351;
-            this.btn_Save.Text = "SAVE";
-            this.btn_Save.UseVisualStyleBackColor = false;
-            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
-            // 
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.Transparent;
@@ -78,6 +61,23 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 355;
             // 
+            // btn_Save
+            // 
+            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Save.FlatAppearance.BorderSize = 2;
+            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Save.ForeColor = System.Drawing.Color.Black;
+            this.btn_Save.Location = new System.Drawing.Point(0, 105);
+            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(110, 55);
+            this.btn_Save.TabIndex = 351;
+            this.btn_Save.Text = "SAVE";
+            this.btn_Save.UseVisualStyleBackColor = false;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
+            // 
             // btn_List
             // 
             this.btn_List.BackColor = System.Drawing.Color.LightSkyBlue;
@@ -89,7 +89,7 @@ namespace SW25.GUI
             this.btn_List.Location = new System.Drawing.Point(0, 0);
             this.btn_List.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(120, 55);
+            this.btn_List.Size = new System.Drawing.Size(110, 55);
             this.btn_List.TabIndex = 353;
             this.btn_List.Text = "LIST";
             this.btn_List.UseVisualStyleBackColor = false;

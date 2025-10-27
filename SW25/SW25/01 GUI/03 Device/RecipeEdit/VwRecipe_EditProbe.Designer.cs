@@ -123,7 +123,7 @@ namespace SW25.GUI.RecipeUI
             "Both"});
             this.cmb_Src.Location = new System.Drawing.Point(12, 448);
             this.cmb_Src.Name = "cmb_Src";
-            this.cmb_Src.Size = new System.Drawing.Size(190, 32);
+            this.cmb_Src.Size = new System.Drawing.Size(190, 40);
             this.cmb_Src.TabIndex = 323;
             // 
             // txt_Bottom
@@ -139,7 +139,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Bottom.IsWaterMarkSuppressed = false;
             this.txt_Bottom.Location = new System.Drawing.Point(12, 382);
             this.txt_Bottom.Name = "txt_Bottom";
-            this.txt_Bottom.Size = new System.Drawing.Size(190, 29);
+            this.txt_Bottom.Size = new System.Drawing.Size(190, 39);
             this.txt_Bottom.TabIndex = 356;
             // 
             // label16
@@ -169,7 +169,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Top.IsWaterMarkSuppressed = false;
             this.txt_Top.Location = new System.Drawing.Point(12, 317);
             this.txt_Top.Name = "txt_Top";
-            this.txt_Top.Size = new System.Drawing.Size(190, 29);
+            this.txt_Top.Size = new System.Drawing.Size(190, 39);
             this.txt_Top.TabIndex = 0;
             // 
             // label5
@@ -231,7 +231,7 @@ namespace SW25.GUI.RecipeUI
             "Both"});
             this.cmb_Dst.Location = new System.Drawing.Point(12, 513);
             this.cmb_Dst.Name = "cmb_Dst";
-            this.cmb_Dst.Size = new System.Drawing.Size(190, 32);
+            this.cmb_Dst.Size = new System.Drawing.Size(190, 40);
             this.cmb_Dst.TabIndex = 325;
             // 
             // label12
@@ -682,8 +682,8 @@ namespace SW25.GUI.RecipeUI
             this.exFlowLayoutPanel1.Controls.Add(this.rdb_Stage2);
             this.exFlowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.exFlowLayoutPanel1.Name = "exFlowLayoutPanel1";
-            this.exFlowLayoutPanel1.Size = new System.Drawing.Size(693, 55);
-            this.exFlowLayoutPanel1.TabIndex = 389;
+            this.exFlowLayoutPanel1.Size = new System.Drawing.Size(480, 55);
+            this.exFlowLayoutPanel1.TabIndex = 391;
             // 
             // rdb_Stage1
             // 
@@ -700,6 +700,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage1.Location = new System.Drawing.Point(0, 0);
             this.rdb_Stage1.Margin = new System.Windows.Forms.Padding(0, 0, 5, 20);
             this.rdb_Stage1.Name = "rdb_Stage1";
+            this.rdb_Stage1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.rdb_Stage1.Size = new System.Drawing.Size(150, 56);
             this.rdb_Stage1.TabIndex = 369;
             this.rdb_Stage1.TabStop = true;
@@ -707,6 +708,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage1.Text = "STAGE #1";
             this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Stage1.UseVisualStyleBackColor = false;
+            this.rdb_Stage1.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
             // 
             // rdb_Stage2
             // 
@@ -729,6 +731,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage2.Text = "STAGE #2";
             this.rdb_Stage2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Stage2.UseVisualStyleBackColor = false;
+            this.rdb_Stage2.CheckedChanged += new System.EventHandler(this.rdb_Contact_CheckedChanged);
             // 
             // panel10
             // 
@@ -865,14 +868,14 @@ namespace SW25.GUI.RecipeUI
         private SwComponent.ExTextBox txt_Bottom;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Panel panel9;
-        private SwComponent.ExFlowLayoutPanel exFlowLayoutPanel1;
-        private System.Windows.Forms.RadioButton rdb_Stage1;
-        private System.Windows.Forms.RadioButton rdb_Stage2;
         private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.Label lbl_Group;
         private System.Windows.Forms.Label label55;
         private System.Windows.Forms.Panel panel11;
         private System.Windows.Forms.Label lbl_Recipe;
         private System.Windows.Forms.Label label56;
+        private SwComponent.ExFlowLayoutPanel exFlowLayoutPanel1;
+        private System.Windows.Forms.RadioButton rdb_Stage1;
+        private System.Windows.Forms.RadioButton rdb_Stage2;
     }
 }

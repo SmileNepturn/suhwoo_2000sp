@@ -23,6 +23,11 @@ namespace SW25
         public static readonly int STAGE_1 = 0;         // Stage 1
         public static readonly int STAGE_2 = 1;         // Stage 2
 
+        //Recipe Stage
+        public static int Number = 0;
+        public static int Number_Grind;
+        public static int Number_Probe;
+        public static int Number_Laser;
 
         /// <summary>
         /// 그라인딩 파라메터 갯수 (0은 에어컷)

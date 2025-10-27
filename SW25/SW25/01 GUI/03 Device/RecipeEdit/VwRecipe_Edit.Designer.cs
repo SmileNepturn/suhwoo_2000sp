@@ -152,7 +152,6 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Etc.Text = "ETC";
             this.rdb_Etc.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Etc.UseVisualStyleBackColor = false;
-            this.rdb_Etc.Visible = false;
             this.rdb_Etc.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // rdb_Lsr
@@ -185,7 +184,7 @@ namespace SW25.GUI.RecipeUI
             this.flowLayoutPanel1.Controls.Add(this.rdb_Prb);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Lsr);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Etc);
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(8, 63);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(8, 62);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(120, 638);
             this.flowLayoutPanel1.TabIndex = 1;

@@ -14,8 +14,6 @@ namespace SW25.GUI
 {
     public partial class VwDevice_Recipe : UserControl, IViewControl
     {
-        private int _number = 0;
-
         private enum EView
         {
             NONE,
@@ -32,7 +30,7 @@ namespace SW25.GUI
         {
             InitializeComponent();
 
-            _number = Globals.STAGE_1;
+            Globals.Number = Globals.STAGE_1;
 
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
@@ -132,7 +130,7 @@ namespace SW25.GUI
         {
             Data.EditGroup = _vwList.Group;
             Data.EditRecipeName = _vwList.Recipe;
-            Data.EditRecipe[_number].Load(_vwList.Group, _vwList.Recipe);
+            Data.EditRecipe[Globals.Number].Load(_vwList.Group, _vwList.Recipe);
 
             ShowScreen(EView.EDIT);
             Set();
@@ -153,12 +151,12 @@ namespace SW25.GUI
         {
             EView view = _view.Current;
             _view.Get(view);
-            Data.EditRecipe[_number].Save();
+            Data.EditRecipe[Globals.Number].Save();
             // 수정한 레시피가 현재 로드된 레시피면 로드된 레시피 리로드
-            if (Data.EditGroup == Data.Grind[_number].Recipe.Group &&
-                Data.EditRecipeName == Data.Grind[_number].Recipe.Name)
+            if (Data.EditGroup == Data.Grind[Globals.Number].Recipe.Group &&
+                Data.EditRecipeName == Data.Grind[Globals.Number].Recipe.Name)
             {
-                Data.Grind[_number].Recipe.Load();
+                Data.Grind[Globals.Number].Recipe.Load();
             }
 
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"RECIPE -> SAVE Button click");

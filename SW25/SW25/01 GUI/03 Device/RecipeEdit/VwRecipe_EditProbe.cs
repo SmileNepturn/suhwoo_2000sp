@@ -13,7 +13,6 @@ namespace SW25.GUI.RecipeUI
 {
     public partial class VwRecipe_EditProbe : UserControl, IViewControl
     {
-        private int _number = 0;
         private int _index = 0;
         private ExMeasurePanel[] _pnl = new ExMeasurePanel[2];
 
@@ -47,11 +46,12 @@ namespace SW25.GUI.RecipeUI
 
         public void Open()
         {
+            Globals.Number = rdb_Stage1.Checked ? 0 : 1;
             _pnl[_index].ClearPoints();
             Set();
             _pnl[_index].BringToFront();
-            lbl_Group.Text = Data.EditRecipe[Globals.STAGE_1].Group;
-            lbl_Recipe.Text = Data.EditRecipe[Globals.STAGE_1].Name;
+            lbl_Group.Text = Data.EditRecipe[Globals.Number].Group;
+            lbl_Recipe.Text = Data.EditRecipe[Globals.Number].Name;
         }
 
         public void Close()
@@ -82,13 +82,13 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            _pnl[0].Get(Data.EditRecipe[_number].BfPoints);
-            _pnl[1].Get(Data.EditRecipe[_number].AfPoints);
+            _pnl[0].Get(Data.EditRecipe[Globals.Number].BfPoints);
+            _pnl[1].Get(Data.EditRecipe[Globals.Number].AfPoints);
 
             int top = SwMath.ToInt(txt_Top.Text);
             int bottom = SwMath.ToInt(txt_Bottom.Text);
 
-            var allPoints = Data.EditRecipe[_number].BfPoints.Values.SelectMany(list => list).ToList();
+            var allPoints = Data.EditRecipe[Globals.Number].BfPoints.Values.SelectMany(list => list).ToList();
             int count = allPoints.Count;
             if (count < top || count < bottom)
             {
@@ -96,27 +96,27 @@ namespace SW25.GUI.RecipeUI
                 return;
             }
 
-            Data.EditRecipe[_number].TopCount = SwMath.ToInt(txt_Top.Text);
-            Data.EditRecipe[_number].BottomCount = SwMath.ToInt(txt_Bottom.Text);
+            Data.EditRecipe[Globals.Number].TopCount = SwMath.ToInt(txt_Top.Text);
+            Data.EditRecipe[Globals.Number].BottomCount = SwMath.ToInt(txt_Bottom.Text);
 
             // 화면 갱신용
-            _pnl[0].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].BfPoints);
-            _pnl[1].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].AfPoints);
+            _pnl[0].Set(Data.EditRecipe[Globals.Number].Width, Data.EditRecipe[Globals.Number].Height, Data.EditRecipe[Globals.Number].BfPoints);
+            _pnl[1].Set(Data.EditRecipe[Globals.Number].Width, Data.EditRecipe[Globals.Number].Height, Data.EditRecipe[Globals.Number].AfPoints);
         }
 
         public void Set()
         {
-            _pnl[0].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].BfPoints);
-            _pnl[1].Set(Data.EditRecipe[_number].Width, Data.EditRecipe[_number].Height, Data.EditRecipe[_number].AfPoints);
+            _pnl[0].Set(Data.EditRecipe[Globals.Number].Width, Data.EditRecipe[Globals.Number].Height, Data.EditRecipe[Globals.Number].BfPoints);
+            _pnl[1].Set(Data.EditRecipe[Globals.Number].Width, Data.EditRecipe[Globals.Number].Height, Data.EditRecipe[Globals.Number].AfPoints);
 
-            txt_Top.Text = Data.EditRecipe[_number].TopCount.ToString();
-            txt_Bottom.Text = Data.EditRecipe[_number].BottomCount.ToString();
+            txt_Top.Text = Data.EditRecipe[Globals.Number].TopCount.ToString();
+            txt_Bottom.Text = Data.EditRecipe[Globals.Number].BottomCount.ToString();
 
-            if (Data.EditRecipe[_number].ExistImage())
+            if (Data.EditRecipe[Globals.Number].ExistImage())
             {
                 foreach (var pnl in _pnl)
                 {
-                    pnl.SetBackgroundImageFromFile(Data.EditRecipe[_number].GetImagePath());
+                    pnl.SetBackgroundImageFromFile(Data.EditRecipe[Globals.Number].GetImagePath());
                 }
             }
         }
@@ -161,7 +161,7 @@ namespace SW25.GUI.RecipeUI
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
                     string filePath = dlg.FileName;
-                    string dstPath = Data.EditRecipe[_number].GetImagePath();
+                    string dstPath = Data.EditRecipe[Globals.Number].GetImagePath();
                     if (filePath != dstPath)
                     {
                         File.Copy(filePath, dstPath, true);
@@ -181,7 +181,7 @@ namespace SW25.GUI.RecipeUI
 
             EMeasureType src = (EMeasureType)cmb_Src.SelectedIndex;
             EMeasureType dst = (EMeasureType)cmb_Dst.SelectedIndex;
-            Data.EditRecipe[_number].CopyPoints(src, dst);
+            Data.EditRecipe[Globals.Number].CopyPoints(src, dst);
 
             Set();
 
@@ -197,9 +197,9 @@ namespace SW25.GUI.RecipeUI
 
             // 대상 스테이지 결정
             int next = rdb_Stage1.Checked ? 0 : 1;
-            if (next == _number) return;
+            if (next == Globals.Number) return;
 
-            _number = next;
+            Globals.Number = next;
 
             // 새 스테이지 값 화면에 로드
             Set();

@@ -34,7 +34,37 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwMain_Auto));
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pnl_Vac1_2 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lbl_Vac1_2 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.pnl_Vac2_2 = new System.Windows.Forms.Panel();
+            this.label8 = new System.Windows.Forms.Label();
+            this.lbl_Vac2_2 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.pnl_InConv = new System.Windows.Forms.Panel();
+            this.pnl_InRail = new System.Windows.Forms.Panel();
+            this.pnl_Stage1 = new System.Windows.Forms.Panel();
+            this.pnl_Stage2 = new System.Windows.Forms.Panel();
+            this.pnl_Dryer = new System.Windows.Forms.Panel();
+            this.pnl_OutConv = new System.Windows.Forms.Panel();
+            this.pnl_Picker2 = new System.Windows.Forms.Panel();
+            this.pnl_Picker1 = new System.Windows.Forms.Panel();
+            this.exPanel2 = new SwComponent.ExPanel();
+            this.lbl_ZStat_2 = new System.Windows.Forms.Label();
+            this.lbl_ZPos_2 = new System.Windows.Forms.Label();
+            this.lbl_ZVel_2 = new System.Windows.Forms.Label();
+            this.lbl_XStat_2 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.lbl_YPos_2 = new System.Windows.Forms.Label();
+            this.lbl_YVel_2 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
             this.exPanel1 = new SwComponent.ExPanel();
+            this.lbl_ZStat = new System.Windows.Forms.Label();
+            this.lbl_ZPos = new System.Windows.Forms.Label();
+            this.lbl_ZVel = new System.Windows.Forms.Label();
+            this.lbl_XStat = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.lbl_YPos = new System.Windows.Forms.Label();
             this.lbl_YVel = new System.Windows.Forms.Label();
@@ -74,38 +104,11 @@ namespace SW25.GUI
             this.label1 = new System.Windows.Forms.Label();
             this.lbl_Air2 = new System.Windows.Forms.Label();
             this.label25 = new System.Windows.Forms.Label();
-            this.lbl_XStat = new System.Windows.Forms.Label();
-            this.lbl_ZStat = new System.Windows.Forms.Label();
-            this.lbl_ZPos = new System.Windows.Forms.Label();
-            this.lbl_ZVel = new System.Windows.Forms.Label();
-            this.exPanel2 = new SwComponent.ExPanel();
-            this.lbl_ZStat_2 = new System.Windows.Forms.Label();
-            this.lbl_ZPos_2 = new System.Windows.Forms.Label();
-            this.lbl_ZVel_2 = new System.Windows.Forms.Label();
-            this.lbl_XStat_2 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.lbl_YPos_2 = new System.Windows.Forms.Label();
-            this.lbl_YVel_2 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.pnl_Picker1 = new System.Windows.Forms.Panel();
-            this.pnl_Picker2 = new System.Windows.Forms.Panel();
-            this.pnl_OutConv = new System.Windows.Forms.Panel();
-            this.pnl_Dryer = new System.Windows.Forms.Panel();
-            this.pnl_Stage2 = new System.Windows.Forms.Panel();
-            this.pnl_Stage1 = new System.Windows.Forms.Panel();
-            this.pnl_InRail = new System.Windows.Forms.Panel();
-            this.pnl_InConv = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.lbl_Vac1_2 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.label8 = new System.Windows.Forms.Label();
-            this.lbl_Vac2_2 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.pnl_Vac1_2.SuspendLayout();
+            this.pnl_Vac2_2.SuspendLayout();
+            this.exPanel2.SuspendLayout();
             this.exPanel1.SuspendLayout();
             this.exPanel11.SuspendLayout();
             this.exPanel5.SuspendLayout();
@@ -115,9 +118,6 @@ namespace SW25.GUI
             this.pnl_Pump2.SuspendLayout();
             this.pnl_Air1.SuspendLayout();
             this.pnl_Air2.SuspendLayout();
-            this.exPanel2.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel2
@@ -134,8 +134,8 @@ namespace SW25.GUI
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel1.BackgroundImage")));
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panel1.Controls.Add(this.panel3);
-            this.panel1.Controls.Add(this.panel4);
+            this.panel1.Controls.Add(this.pnl_Vac1_2);
+            this.panel1.Controls.Add(this.pnl_Vac2_2);
             this.panel1.Controls.Add(this.pnl_InConv);
             this.panel1.Controls.Add(this.pnl_InRail);
             this.panel1.Controls.Add(this.pnl_Stage1);
@@ -154,6 +154,346 @@ namespace SW25.GUI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1432, 804);
             this.panel1.TabIndex = 0;
+            // 
+            // pnl_Vac1_2
+            // 
+            this.pnl_Vac1_2.BackColor = System.Drawing.Color.Gainsboro;
+            this.pnl_Vac1_2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_Vac1_2.Controls.Add(this.label2);
+            this.pnl_Vac1_2.Controls.Add(this.lbl_Vac1_2);
+            this.pnl_Vac1_2.Controls.Add(this.label7);
+            this.pnl_Vac1_2.Location = new System.Drawing.Point(1297, 261);
+            this.pnl_Vac1_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.pnl_Vac1_2.Name = "pnl_Vac1_2";
+            this.pnl_Vac1_2.Size = new System.Drawing.Size(120, 70);
+            this.pnl_Vac1_2.TabIndex = 364;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(85, 20);
+            this.label2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.label2.Size = new System.Drawing.Size(33, 48);
+            this.label2.TabIndex = 354;
+            this.label2.Text = "MPa";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            // 
+            // lbl_Vac1_2
+            // 
+            this.lbl_Vac1_2.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Vac1_2.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbl_Vac1_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Vac1_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Vac1_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Vac1_2.Location = new System.Drawing.Point(0, 20);
+            this.lbl_Vac1_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_Vac1_2.Name = "lbl_Vac1_2";
+            this.lbl_Vac1_2.Size = new System.Drawing.Size(83, 48);
+            this.lbl_Vac1_2.TabIndex = 353;
+            this.lbl_Vac1_2.Text = "00.000";
+            this.lbl_Vac1_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label7
+            // 
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.label7.ForeColor = System.Drawing.Color.Black;
+            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label7.Location = new System.Drawing.Point(0, 0);
+            this.label7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(118, 20);
+            this.label7.TabIndex = 352;
+            this.label7.Text = "Table Vacuum #1";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnl_Vac2_2
+            // 
+            this.pnl_Vac2_2.BackColor = System.Drawing.Color.Gainsboro;
+            this.pnl_Vac2_2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnl_Vac2_2.Controls.Add(this.label8);
+            this.pnl_Vac2_2.Controls.Add(this.lbl_Vac2_2);
+            this.pnl_Vac2_2.Controls.Add(this.label11);
+            this.pnl_Vac2_2.Location = new System.Drawing.Point(1297, 336);
+            this.pnl_Vac2_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.pnl_Vac2_2.Name = "pnl_Vac2_2";
+            this.pnl_Vac2_2.Size = new System.Drawing.Size(120, 70);
+            this.pnl_Vac2_2.TabIndex = 363;
+            // 
+            // label8
+            // 
+            this.label8.BackColor = System.Drawing.Color.Transparent;
+            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.label8.ForeColor = System.Drawing.Color.Black;
+            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label8.Location = new System.Drawing.Point(85, 20);
+            this.label8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label8.Name = "label8";
+            this.label8.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.label8.Size = new System.Drawing.Size(33, 48);
+            this.label8.TabIndex = 354;
+            this.label8.Text = "MPa";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            // 
+            // lbl_Vac2_2
+            // 
+            this.lbl_Vac2_2.BackColor = System.Drawing.Color.Transparent;
+            this.lbl_Vac2_2.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbl_Vac2_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Vac2_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Vac2_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_Vac2_2.Location = new System.Drawing.Point(0, 20);
+            this.lbl_Vac2_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_Vac2_2.Name = "lbl_Vac2_2";
+            this.lbl_Vac2_2.Size = new System.Drawing.Size(83, 48);
+            this.lbl_Vac2_2.TabIndex = 353;
+            this.lbl_Vac2_2.Text = "00.000";
+            this.lbl_Vac2_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label11
+            // 
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.label11.ForeColor = System.Drawing.Color.Black;
+            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label11.Location = new System.Drawing.Point(0, 0);
+            this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(118, 20);
+            this.label11.TabIndex = 352;
+            this.label11.Text = "Table Vacuum #2";
+            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnl_InConv
+            // 
+            this.pnl_InConv.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_InConv.BackgroundImage")));
+            this.pnl_InConv.Location = new System.Drawing.Point(166, 698);
+            this.pnl_InConv.Name = "pnl_InConv";
+            this.pnl_InConv.Size = new System.Drawing.Size(83, 69);
+            this.pnl_InConv.TabIndex = 524;
+            this.pnl_InConv.Visible = false;
+            // 
+            // pnl_InRail
+            // 
+            this.pnl_InRail.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_InRail.BackgroundImage")));
+            this.pnl_InRail.Location = new System.Drawing.Point(292, 698);
+            this.pnl_InRail.Name = "pnl_InRail";
+            this.pnl_InRail.Size = new System.Drawing.Size(83, 69);
+            this.pnl_InRail.TabIndex = 523;
+            this.pnl_InRail.Visible = false;
+            // 
+            // pnl_Stage1
+            // 
+            this.pnl_Stage1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Stage1.BackgroundImage")));
+            this.pnl_Stage1.Location = new System.Drawing.Point(473, 460);
+            this.pnl_Stage1.Name = "pnl_Stage1";
+            this.pnl_Stage1.Size = new System.Drawing.Size(83, 69);
+            this.pnl_Stage1.TabIndex = 522;
+            this.pnl_Stage1.Visible = false;
+            // 
+            // pnl_Stage2
+            // 
+            this.pnl_Stage2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Stage2.BackgroundImage")));
+            this.pnl_Stage2.Location = new System.Drawing.Point(833, 460);
+            this.pnl_Stage2.Name = "pnl_Stage2";
+            this.pnl_Stage2.Size = new System.Drawing.Size(83, 69);
+            this.pnl_Stage2.TabIndex = 521;
+            this.pnl_Stage2.Visible = false;
+            // 
+            // pnl_Dryer
+            // 
+            this.pnl_Dryer.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Dryer.BackgroundImage")));
+            this.pnl_Dryer.Location = new System.Drawing.Point(1080, 698);
+            this.pnl_Dryer.Name = "pnl_Dryer";
+            this.pnl_Dryer.Size = new System.Drawing.Size(83, 69);
+            this.pnl_Dryer.TabIndex = 520;
+            this.pnl_Dryer.Visible = false;
+            // 
+            // pnl_OutConv
+            // 
+            this.pnl_OutConv.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_OutConv.BackgroundImage")));
+            this.pnl_OutConv.Location = new System.Drawing.Point(1211, 698);
+            this.pnl_OutConv.Name = "pnl_OutConv";
+            this.pnl_OutConv.Size = new System.Drawing.Size(83, 69);
+            this.pnl_OutConv.TabIndex = 519;
+            this.pnl_OutConv.Visible = false;
+            // 
+            // pnl_Picker2
+            // 
+            this.pnl_Picker2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Picker2.BackgroundImage")));
+            this.pnl_Picker2.Location = new System.Drawing.Point(833, 698);
+            this.pnl_Picker2.Name = "pnl_Picker2";
+            this.pnl_Picker2.Size = new System.Drawing.Size(83, 69);
+            this.pnl_Picker2.TabIndex = 518;
+            this.pnl_Picker2.Visible = false;
+            // 
+            // pnl_Picker1
+            // 
+            this.pnl_Picker1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Picker1.BackgroundImage")));
+            this.pnl_Picker1.Location = new System.Drawing.Point(473, 698);
+            this.pnl_Picker1.Name = "pnl_Picker1";
+            this.pnl_Picker1.Size = new System.Drawing.Size(83, 69);
+            this.pnl_Picker1.TabIndex = 517;
+            this.pnl_Picker1.Visible = false;
+            // 
+            // exPanel2
+            // 
+            this.exPanel2.BackColor = System.Drawing.Color.Gainsboro;
+            this.exPanel2.BorderColor = System.Drawing.Color.Transparent;
+            this.exPanel2.BorderWidth = 1;
+            this.exPanel2.Controls.Add(this.lbl_ZStat_2);
+            this.exPanel2.Controls.Add(this.lbl_ZPos_2);
+            this.exPanel2.Controls.Add(this.lbl_ZVel_2);
+            this.exPanel2.Controls.Add(this.lbl_XStat_2);
+            this.exPanel2.Controls.Add(this.label9);
+            this.exPanel2.Controls.Add(this.lbl_YPos_2);
+            this.exPanel2.Controls.Add(this.lbl_YVel_2);
+            this.exPanel2.Controls.Add(this.label12);
+            this.exPanel2.Controls.Add(this.label13);
+            this.exPanel2.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exPanel2.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.exPanel2.CornerRadius = 12;
+            this.exPanel2.DrawFill = true;
+            this.exPanel2.ForeColor = System.Drawing.Color.Black;
+            this.exPanel2.Location = new System.Drawing.Point(1098, 17);
+            this.exPanel2.Name = "exPanel2";
+            this.exPanel2.Size = new System.Drawing.Size(319, 89);
+            this.exPanel2.TabIndex = 515;
+            // 
+            // lbl_ZStat_2
+            // 
+            this.lbl_ZStat_2.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_ZStat_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.lbl_ZStat_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZStat_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZStat_2.Location = new System.Drawing.Point(1, 59);
+            this.lbl_ZStat_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZStat_2.Name = "lbl_ZStat_2";
+            this.lbl_ZStat_2.Size = new System.Drawing.Size(108, 29);
+            this.lbl_ZStat_2.TabIndex = 509;
+            this.lbl_ZStat_2.Text = "Z-Axis";
+            this.lbl_ZStat_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_ZPos_2
+            // 
+            this.lbl_ZPos_2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_ZPos_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_ZPos_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZPos_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZPos_2.Location = new System.Drawing.Point(109, 59);
+            this.lbl_ZPos_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZPos_2.Name = "lbl_ZPos_2";
+            this.lbl_ZPos_2.Size = new System.Drawing.Size(104, 29);
+            this.lbl_ZPos_2.TabIndex = 507;
+            this.lbl_ZPos_2.Text = "000.0000";
+            this.lbl_ZPos_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_ZVel_2
+            // 
+            this.lbl_ZVel_2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_ZVel_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_ZVel_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZVel_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZVel_2.Location = new System.Drawing.Point(214, 59);
+            this.lbl_ZVel_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZVel_2.Name = "lbl_ZVel_2";
+            this.lbl_ZVel_2.Size = new System.Drawing.Size(104, 29);
+            this.lbl_ZVel_2.TabIndex = 508;
+            this.lbl_ZVel_2.Text = "000.0000";
+            this.lbl_ZVel_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_XStat_2
+            // 
+            this.lbl_XStat_2.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_XStat_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.lbl_XStat_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_XStat_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_XStat_2.Location = new System.Drawing.Point(1, 29);
+            this.lbl_XStat_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_XStat_2.Name = "lbl_XStat_2";
+            this.lbl_XStat_2.Size = new System.Drawing.Size(108, 29);
+            this.lbl_XStat_2.TabIndex = 506;
+            this.lbl_XStat_2.Text = "Table Y-Axis";
+            this.lbl_XStat_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(3, 3);
+            this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(106, 27);
+            this.label9.TabIndex = 505;
+            this.label9.Text = "STAGE #2 Axis";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_YPos_2
+            // 
+            this.lbl_YPos_2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_YPos_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_YPos_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_YPos_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_YPos_2.Location = new System.Drawing.Point(109, 29);
+            this.lbl_YPos_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_YPos_2.Name = "lbl_YPos_2";
+            this.lbl_YPos_2.Size = new System.Drawing.Size(104, 29);
+            this.lbl_YPos_2.TabIndex = 339;
+            this.lbl_YPos_2.Text = "000.0000";
+            this.lbl_YPos_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_YVel_2
+            // 
+            this.lbl_YVel_2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_YVel_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_YVel_2.ForeColor = System.Drawing.Color.Black;
+            this.lbl_YVel_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_YVel_2.Location = new System.Drawing.Point(214, 29);
+            this.lbl_YVel_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_YVel_2.Name = "lbl_YVel_2";
+            this.lbl_YVel_2.Size = new System.Drawing.Size(104, 29);
+            this.lbl_YVel_2.TabIndex = 339;
+            this.lbl_YVel_2.Text = "000.0000";
+            this.lbl_YVel_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.LightGray;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.Black;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(214, 2);
+            this.label12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(104, 28);
+            this.label12.TabIndex = 504;
+            this.label12.Text = "Velocity[mm/s]";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label13
+            // 
+            this.label13.BackColor = System.Drawing.Color.LightGray;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.label13.ForeColor = System.Drawing.Color.Black;
+            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label13.Location = new System.Drawing.Point(109, 1);
+            this.label13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(104, 29);
+            this.label13.TabIndex = 340;
+            this.label13.Text = "Position[mm]";
+            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // exPanel1
             // 
@@ -178,6 +518,62 @@ namespace SW25.GUI
             this.exPanel1.Name = "exPanel1";
             this.exPanel1.Size = new System.Drawing.Size(319, 89);
             this.exPanel1.TabIndex = 514;
+            // 
+            // lbl_ZStat
+            // 
+            this.lbl_ZStat.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_ZStat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.lbl_ZStat.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZStat.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZStat.Location = new System.Drawing.Point(1, 59);
+            this.lbl_ZStat.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZStat.Name = "lbl_ZStat";
+            this.lbl_ZStat.Size = new System.Drawing.Size(108, 29);
+            this.lbl_ZStat.TabIndex = 509;
+            this.lbl_ZStat.Text = "Z-Axis";
+            this.lbl_ZStat.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lbl_ZPos
+            // 
+            this.lbl_ZPos.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_ZPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_ZPos.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZPos.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZPos.Location = new System.Drawing.Point(109, 59);
+            this.lbl_ZPos.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZPos.Name = "lbl_ZPos";
+            this.lbl_ZPos.Size = new System.Drawing.Size(104, 29);
+            this.lbl_ZPos.TabIndex = 507;
+            this.lbl_ZPos.Text = "000.0000";
+            this.lbl_ZPos.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_ZVel
+            // 
+            this.lbl_ZVel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_ZVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_ZVel.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZVel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_ZVel.Location = new System.Drawing.Point(214, 59);
+            this.lbl_ZVel.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_ZVel.Name = "lbl_ZVel";
+            this.lbl_ZVel.Size = new System.Drawing.Size(104, 29);
+            this.lbl_ZVel.TabIndex = 508;
+            this.lbl_ZVel.Text = "000.0000";
+            this.lbl_ZVel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_XStat
+            // 
+            this.lbl_XStat.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_XStat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.lbl_XStat.ForeColor = System.Drawing.Color.Black;
+            this.lbl_XStat.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lbl_XStat.Location = new System.Drawing.Point(1, 29);
+            this.lbl_XStat.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
+            this.lbl_XStat.Name = "lbl_XStat";
+            this.lbl_XStat.Size = new System.Drawing.Size(108, 29);
+            this.lbl_XStat.TabIndex = 506;
+            this.lbl_XStat.Text = "Table Y-Axis";
+            this.lbl_XStat.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label5
             // 
@@ -742,402 +1138,6 @@ namespace SW25.GUI
             this.label25.Text = "Main Air #2";
             this.label25.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_XStat
-            // 
-            this.lbl_XStat.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_XStat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.lbl_XStat.ForeColor = System.Drawing.Color.Black;
-            this.lbl_XStat.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_XStat.Location = new System.Drawing.Point(1, 29);
-            this.lbl_XStat.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_XStat.Name = "lbl_XStat";
-            this.lbl_XStat.Size = new System.Drawing.Size(108, 29);
-            this.lbl_XStat.TabIndex = 506;
-            this.lbl_XStat.Text = "Table Y-Axis";
-            this.lbl_XStat.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // lbl_ZStat
-            // 
-            this.lbl_ZStat.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_ZStat.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.lbl_ZStat.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZStat.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZStat.Location = new System.Drawing.Point(1, 59);
-            this.lbl_ZStat.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZStat.Name = "lbl_ZStat";
-            this.lbl_ZStat.Size = new System.Drawing.Size(108, 29);
-            this.lbl_ZStat.TabIndex = 509;
-            this.lbl_ZStat.Text = "Z-Axis";
-            this.lbl_ZStat.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // lbl_ZPos
-            // 
-            this.lbl_ZPos.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ZPos.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ZPos.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZPos.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZPos.Location = new System.Drawing.Point(109, 59);
-            this.lbl_ZPos.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZPos.Name = "lbl_ZPos";
-            this.lbl_ZPos.Size = new System.Drawing.Size(104, 29);
-            this.lbl_ZPos.TabIndex = 507;
-            this.lbl_ZPos.Text = "000.0000";
-            this.lbl_ZPos.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_ZVel
-            // 
-            this.lbl_ZVel.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ZVel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ZVel.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZVel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZVel.Location = new System.Drawing.Point(214, 59);
-            this.lbl_ZVel.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZVel.Name = "lbl_ZVel";
-            this.lbl_ZVel.Size = new System.Drawing.Size(104, 29);
-            this.lbl_ZVel.TabIndex = 508;
-            this.lbl_ZVel.Text = "000.0000";
-            this.lbl_ZVel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // exPanel2
-            // 
-            this.exPanel2.BackColor = System.Drawing.Color.Gainsboro;
-            this.exPanel2.BorderColor = System.Drawing.Color.Transparent;
-            this.exPanel2.BorderWidth = 1;
-            this.exPanel2.Controls.Add(this.lbl_ZStat_2);
-            this.exPanel2.Controls.Add(this.lbl_ZPos_2);
-            this.exPanel2.Controls.Add(this.lbl_ZVel_2);
-            this.exPanel2.Controls.Add(this.lbl_XStat_2);
-            this.exPanel2.Controls.Add(this.label9);
-            this.exPanel2.Controls.Add(this.lbl_YPos_2);
-            this.exPanel2.Controls.Add(this.lbl_YVel_2);
-            this.exPanel2.Controls.Add(this.label12);
-            this.exPanel2.Controls.Add(this.label13);
-            this.exPanel2.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exPanel2.CornerOption = SwComponent.CornerOption.TopLeft;
-            this.exPanel2.CornerRadius = 12;
-            this.exPanel2.DrawFill = true;
-            this.exPanel2.ForeColor = System.Drawing.Color.Black;
-            this.exPanel2.Location = new System.Drawing.Point(1098, 17);
-            this.exPanel2.Name = "exPanel2";
-            this.exPanel2.Size = new System.Drawing.Size(319, 89);
-            this.exPanel2.TabIndex = 515;
-            // 
-            // lbl_ZStat_2
-            // 
-            this.lbl_ZStat_2.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_ZStat_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.lbl_ZStat_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZStat_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZStat_2.Location = new System.Drawing.Point(1, 59);
-            this.lbl_ZStat_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZStat_2.Name = "lbl_ZStat_2";
-            this.lbl_ZStat_2.Size = new System.Drawing.Size(108, 29);
-            this.lbl_ZStat_2.TabIndex = 509;
-            this.lbl_ZStat_2.Text = "Z-Axis";
-            this.lbl_ZStat_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // lbl_ZPos_2
-            // 
-            this.lbl_ZPos_2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ZPos_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ZPos_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZPos_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZPos_2.Location = new System.Drawing.Point(109, 59);
-            this.lbl_ZPos_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZPos_2.Name = "lbl_ZPos_2";
-            this.lbl_ZPos_2.Size = new System.Drawing.Size(104, 29);
-            this.lbl_ZPos_2.TabIndex = 507;
-            this.lbl_ZPos_2.Text = "000.0000";
-            this.lbl_ZPos_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_ZVel_2
-            // 
-            this.lbl_ZVel_2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_ZVel_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_ZVel_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZVel_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_ZVel_2.Location = new System.Drawing.Point(214, 59);
-            this.lbl_ZVel_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_ZVel_2.Name = "lbl_ZVel_2";
-            this.lbl_ZVel_2.Size = new System.Drawing.Size(104, 29);
-            this.lbl_ZVel_2.TabIndex = 508;
-            this.lbl_ZVel_2.Text = "000.0000";
-            this.lbl_ZVel_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_XStat_2
-            // 
-            this.lbl_XStat_2.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_XStat_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.lbl_XStat_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_XStat_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_XStat_2.Location = new System.Drawing.Point(1, 29);
-            this.lbl_XStat_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_XStat_2.Name = "lbl_XStat_2";
-            this.lbl_XStat_2.Size = new System.Drawing.Size(108, 29);
-            this.lbl_XStat_2.TabIndex = 506;
-            this.lbl_XStat_2.Text = "Table Y-Axis";
-            this.lbl_XStat_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // label9
-            // 
-            this.label9.BackColor = System.Drawing.Color.Transparent;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(3, 3);
-            this.label9.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(106, 27);
-            this.label9.TabIndex = 505;
-            this.label9.Text = "STAGE #2 Axis";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // lbl_YPos_2
-            // 
-            this.lbl_YPos_2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_YPos_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_YPos_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_YPos_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_YPos_2.Location = new System.Drawing.Point(109, 29);
-            this.lbl_YPos_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_YPos_2.Name = "lbl_YPos_2";
-            this.lbl_YPos_2.Size = new System.Drawing.Size(104, 29);
-            this.lbl_YPos_2.TabIndex = 339;
-            this.lbl_YPos_2.Text = "000.0000";
-            this.lbl_YPos_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_YVel_2
-            // 
-            this.lbl_YVel_2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lbl_YVel_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_YVel_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_YVel_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_YVel_2.Location = new System.Drawing.Point(214, 29);
-            this.lbl_YVel_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_YVel_2.Name = "lbl_YVel_2";
-            this.lbl_YVel_2.Size = new System.Drawing.Size(104, 29);
-            this.lbl_YVel_2.TabIndex = 339;
-            this.lbl_YVel_2.Text = "000.0000";
-            this.lbl_YVel_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label12
-            // 
-            this.label12.BackColor = System.Drawing.Color.LightGray;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label12.Location = new System.Drawing.Point(214, 2);
-            this.label12.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(104, 28);
-            this.label12.TabIndex = 504;
-            this.label12.Text = "Velocity[mm/s]";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label13
-            // 
-            this.label13.BackColor = System.Drawing.Color.LightGray;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label13.Location = new System.Drawing.Point(109, 1);
-            this.label13.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(104, 29);
-            this.label13.TabIndex = 340;
-            this.label13.Text = "Position[mm]";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pnl_Picker1
-            // 
-            this.pnl_Picker1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Picker1.BackgroundImage")));
-            this.pnl_Picker1.Location = new System.Drawing.Point(473, 698);
-            this.pnl_Picker1.Name = "pnl_Picker1";
-            this.pnl_Picker1.Size = new System.Drawing.Size(83, 69);
-            this.pnl_Picker1.TabIndex = 517;
-            this.pnl_Picker1.Visible = false;
-            // 
-            // pnl_Picker2
-            // 
-            this.pnl_Picker2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Picker2.BackgroundImage")));
-            this.pnl_Picker2.Location = new System.Drawing.Point(833, 698);
-            this.pnl_Picker2.Name = "pnl_Picker2";
-            this.pnl_Picker2.Size = new System.Drawing.Size(83, 69);
-            this.pnl_Picker2.TabIndex = 518;
-            this.pnl_Picker2.Visible = false;
-            // 
-            // pnl_OutConv
-            // 
-            this.pnl_OutConv.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_OutConv.BackgroundImage")));
-            this.pnl_OutConv.Location = new System.Drawing.Point(1211, 698);
-            this.pnl_OutConv.Name = "pnl_OutConv";
-            this.pnl_OutConv.Size = new System.Drawing.Size(83, 69);
-            this.pnl_OutConv.TabIndex = 519;
-            this.pnl_OutConv.Visible = false;
-            // 
-            // pnl_Dryer
-            // 
-            this.pnl_Dryer.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Dryer.BackgroundImage")));
-            this.pnl_Dryer.Location = new System.Drawing.Point(1080, 698);
-            this.pnl_Dryer.Name = "pnl_Dryer";
-            this.pnl_Dryer.Size = new System.Drawing.Size(83, 69);
-            this.pnl_Dryer.TabIndex = 520;
-            this.pnl_Dryer.Visible = false;
-            // 
-            // pnl_Stage2
-            // 
-            this.pnl_Stage2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Stage2.BackgroundImage")));
-            this.pnl_Stage2.Location = new System.Drawing.Point(833, 460);
-            this.pnl_Stage2.Name = "pnl_Stage2";
-            this.pnl_Stage2.Size = new System.Drawing.Size(83, 69);
-            this.pnl_Stage2.TabIndex = 521;
-            this.pnl_Stage2.Visible = false;
-            // 
-            // pnl_Stage1
-            // 
-            this.pnl_Stage1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_Stage1.BackgroundImage")));
-            this.pnl_Stage1.Location = new System.Drawing.Point(473, 460);
-            this.pnl_Stage1.Name = "pnl_Stage1";
-            this.pnl_Stage1.Size = new System.Drawing.Size(83, 69);
-            this.pnl_Stage1.TabIndex = 522;
-            this.pnl_Stage1.Visible = false;
-            // 
-            // pnl_InRail
-            // 
-            this.pnl_InRail.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_InRail.BackgroundImage")));
-            this.pnl_InRail.Location = new System.Drawing.Point(292, 698);
-            this.pnl_InRail.Name = "pnl_InRail";
-            this.pnl_InRail.Size = new System.Drawing.Size(83, 69);
-            this.pnl_InRail.TabIndex = 523;
-            this.pnl_InRail.Visible = false;
-            // 
-            // pnl_InConv
-            // 
-            this.pnl_InConv.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("pnl_InConv.BackgroundImage")));
-            this.pnl_InConv.Location = new System.Drawing.Point(166, 698);
-            this.pnl_InConv.Name = "pnl_InConv";
-            this.pnl_InConv.Size = new System.Drawing.Size(83, 69);
-            this.pnl_InConv.TabIndex = 524;
-            this.pnl_InConv.Visible = false;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.Gainsboro;
-            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Controls.Add(this.lbl_Vac1_2);
-            this.panel3.Controls.Add(this.label7);
-            this.panel3.Location = new System.Drawing.Point(1297, 261);
-            this.panel3.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(120, 70);
-            this.panel3.TabIndex = 364;
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(85, 20);
-            this.label2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
-            this.label2.Size = new System.Drawing.Size(33, 48);
-            this.label2.TabIndex = 354;
-            this.label2.Text = "MPa";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            // 
-            // lbl_Vac1_2
-            // 
-            this.lbl_Vac1_2.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Vac1_2.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbl_Vac1_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Vac1_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Vac1_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac1_2.Location = new System.Drawing.Point(0, 20);
-            this.lbl_Vac1_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_Vac1_2.Name = "lbl_Vac1_2";
-            this.lbl_Vac1_2.Size = new System.Drawing.Size(83, 48);
-            this.lbl_Vac1_2.TabIndex = 353;
-            this.lbl_Vac1_2.Text = "00.000";
-            this.lbl_Vac1_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label7
-            // 
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label7.ForeColor = System.Drawing.Color.Black;
-            this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(0, 0);
-            this.label7.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(118, 20);
-            this.label7.TabIndex = 352;
-            this.label7.Text = "Table Vacuum #1";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.Gainsboro;
-            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel4.Controls.Add(this.label8);
-            this.panel4.Controls.Add(this.lbl_Vac2_2);
-            this.panel4.Controls.Add(this.label11);
-            this.panel4.Location = new System.Drawing.Point(1297, 336);
-            this.panel4.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(120, 70);
-            this.panel4.TabIndex = 363;
-            // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.Color.Transparent;
-            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(85, 20);
-            this.label8.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label8.Name = "label8";
-            this.label8.Padding = new System.Windows.Forms.Padding(0, 0, 0, 10);
-            this.label8.Size = new System.Drawing.Size(33, 48);
-            this.label8.TabIndex = 354;
-            this.label8.Text = "MPa";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            // 
-            // lbl_Vac2_2
-            // 
-            this.lbl_Vac2_2.BackColor = System.Drawing.Color.Transparent;
-            this.lbl_Vac2_2.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lbl_Vac2_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Vac2_2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Vac2_2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac2_2.Location = new System.Drawing.Point(0, 20);
-            this.lbl_Vac2_2.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.lbl_Vac2_2.Name = "lbl_Vac2_2";
-            this.lbl_Vac2_2.Size = new System.Drawing.Size(83, 48);
-            this.lbl_Vac2_2.TabIndex = 353;
-            this.lbl_Vac2_2.Text = "00.000";
-            this.lbl_Vac2_2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label11
-            // 
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label11.Location = new System.Drawing.Point(0, 0);
-            this.label11.Margin = new System.Windows.Forms.Padding(5, 5, 0, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(118, 20);
-            this.label11.TabIndex = 352;
-            this.label11.Text = "Table Vacuum #2";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // VwMain_Auto
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1152,6 +1152,9 @@ namespace SW25.GUI
             this.Size = new System.Drawing.Size(1560, 830);
             this.panel2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.pnl_Vac1_2.ResumeLayout(false);
+            this.pnl_Vac2_2.ResumeLayout(false);
+            this.exPanel2.ResumeLayout(false);
             this.exPanel1.ResumeLayout(false);
             this.exPanel11.ResumeLayout(false);
             this.exPanel11.PerformLayout();
@@ -1163,9 +1166,6 @@ namespace SW25.GUI
             this.pnl_Pump2.ResumeLayout(false);
             this.pnl_Air1.ResumeLayout(false);
             this.pnl_Air2.ResumeLayout(false);
-            this.exPanel2.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.panel4.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1236,11 +1236,11 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_ZStat;
         private System.Windows.Forms.Label lbl_ZPos;
         private System.Windows.Forms.Label lbl_ZVel;
-        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel pnl_Vac1_2;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lbl_Vac1_2;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel pnl_Vac2_2;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label lbl_Vac2_2;
         private System.Windows.Forms.Label label11;

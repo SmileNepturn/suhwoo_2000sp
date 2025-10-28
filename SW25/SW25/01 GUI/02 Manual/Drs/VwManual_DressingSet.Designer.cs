@@ -56,7 +56,7 @@ namespace SW25.GUI
             this.rdb_Stage1.Checked = true;
             this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage1.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
@@ -66,6 +66,7 @@ namespace SW25.GUI
             this.rdb_Stage1.Name = "rdb_Stage1";
             this.rdb_Stage1.Size = new System.Drawing.Size(120, 85);
             this.rdb_Stage1.TabIndex = 454;
+            this.rdb_Stage1.TabStop = true;
             this.rdb_Stage1.Tag = "1";
             this.rdb_Stage1.Text = "Stage1";
             this.rdb_Stage1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -95,7 +96,7 @@ namespace SW25.GUI
             this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
             this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage2.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;

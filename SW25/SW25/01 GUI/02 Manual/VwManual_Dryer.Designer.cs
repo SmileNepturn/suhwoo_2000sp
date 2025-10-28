@@ -258,7 +258,7 @@ namespace SW25.GUI
             // lbl_Ionizer_On
             // 
             this.lbl_Ionizer_On.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Ionizer_On.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Ionizer_On.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Ionizer_On.BorderWidth = 1;
             this.lbl_Ionizer_On.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Ionizer_On.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -311,7 +311,7 @@ namespace SW25.GUI
             // exLabel218
             // 
             this.exLabel218.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel218.BorderColor = System.Drawing.Color.Black;
+            this.exLabel218.BorderColor = System.Drawing.Color.Gray;
             this.exLabel218.BorderWidth = 1;
             this.exLabel218.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel218.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -330,7 +330,7 @@ namespace SW25.GUI
             // lbl_Ionizer_Alarm
             // 
             this.lbl_Ionizer_Alarm.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Ionizer_Alarm.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Ionizer_Alarm.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Ionizer_Alarm.BorderWidth = 1;
             this.lbl_Ionizer_Alarm.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Ionizer_Alarm.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -364,7 +364,7 @@ namespace SW25.GUI
             // lbl_Ionizer_Error
             // 
             this.lbl_Ionizer_Error.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Ionizer_Error.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Ionizer_Error.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Ionizer_Error.BorderWidth = 1;
             this.lbl_Ionizer_Error.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Ionizer_Error.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -383,7 +383,7 @@ namespace SW25.GUI
             // exLabel215
             // 
             this.exLabel215.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel215.BorderColor = System.Drawing.Color.Black;
+            this.exLabel215.BorderColor = System.Drawing.Color.Gray;
             this.exLabel215.BorderWidth = 1;
             this.exLabel215.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel215.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -892,7 +892,7 @@ namespace SW25.GUI
             // lbl_DryOut
             // 
             this.lbl_DryOut.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_DryOut.BorderColor = System.Drawing.Color.Black;
+            this.lbl_DryOut.BorderColor = System.Drawing.Color.Gray;
             this.lbl_DryOut.BorderWidth = 1;
             this.lbl_DryOut.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_DryOut.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
@@ -930,11 +930,11 @@ namespace SW25.GUI
             // exLabel26
             // 
             this.exLabel26.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel26.BorderColor = System.Drawing.Color.Black;
+            this.exLabel26.BorderColor = System.Drawing.Color.Gray;
             this.exLabel26.BorderWidth = 1;
             this.exLabel26.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel26.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel26.CornerRadius = 15;
+            this.exLabel26.CornerRadius = 17;
             this.exLabel26.DrawFill = true;
             this.exLabel26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel26.ForeColor = System.Drawing.Color.Black;
@@ -949,7 +949,7 @@ namespace SW25.GUI
             // lbl_Overload
             // 
             this.lbl_Overload.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Overload.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Overload.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Overload.BorderWidth = 1;
             this.lbl_Overload.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Overload.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -990,7 +990,7 @@ namespace SW25.GUI
             // lbl_Conv_Out
             // 
             this.lbl_Conv_Out.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Conv_Out.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Conv_Out.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Conv_Out.BorderWidth = 1;
             this.lbl_Conv_Out.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Conv_Out.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
@@ -1009,7 +1009,7 @@ namespace SW25.GUI
             // lbl_Conv_In
             // 
             this.lbl_Conv_In.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_Conv_In.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Conv_In.BorderColor = System.Drawing.Color.Gray;
             this.lbl_Conv_In.BorderWidth = 1;
             this.lbl_Conv_In.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_Conv_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));

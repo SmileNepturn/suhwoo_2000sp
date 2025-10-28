@@ -60,7 +60,7 @@ namespace SW25.GUI
             this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
             this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage2.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;
@@ -83,7 +83,7 @@ namespace SW25.GUI
             this.rdb_Stage1.Checked = true;
             this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage1.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
@@ -103,6 +103,7 @@ namespace SW25.GUI
             // lbl_Name
             // 
             this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.lbl_Name.ForeColor = System.Drawing.Color.Black;
             this.lbl_Name.Location = new System.Drawing.Point(11, 10);

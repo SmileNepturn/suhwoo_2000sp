@@ -34,8 +34,11 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Loader));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.lbl_INConv_Ionizer_On = new SwComponent.ExLabel2();
             this.lbl_InRail_Air = new SwComponent.ExLabel2();
+            this.lbl_INConv_Ionizer_Alarm = new SwComponent.ExLabel2();
             this.lbl_InRail_Vacuum = new SwComponent.ExLabel2();
+            this.lbl_INConv_Ionizer_Level = new SwComponent.ExLabel2();
             this.label18 = new System.Windows.Forms.Label();
             this.lbl_InRail_VacuumBreak = new SwComponent.ExLabel2();
             this.btn_Loading_InRail = new System.Windows.Forms.Button();
@@ -81,9 +84,6 @@ namespace SW25.GUI
             this.lbl_ClampL_Open = new SwComponent.ExLabel2();
             this.exLabel211 = new SwComponent.ExLabel2();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.lbl_INConv_Ionizer_On = new SwComponent.ExLabel2();
-            this.lbl_INConv_Ionizer_Alarm = new SwComponent.ExLabel2();
-            this.lbl_INConv_Ionizer_Level = new SwComponent.ExLabel2();
             this.lbl_InConv_Arrive = new SwComponent.ExLabel2();
             this.lbl_InConv_In = new SwComponent.ExLabel2();
             this.pnl_View.SuspendLayout();
@@ -136,10 +136,29 @@ namespace SW25.GUI
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
             // 
+            // lbl_INConv_Ionizer_On
+            // 
+            this.lbl_INConv_Ionizer_On.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_INConv_Ionizer_On.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_INConv_Ionizer_On.BorderWidth = 1;
+            this.lbl_INConv_Ionizer_On.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_INConv_Ionizer_On.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_INConv_Ionizer_On.CornerRadius = 15;
+            this.lbl_INConv_Ionizer_On.DrawFill = true;
+            this.lbl_INConv_Ionizer_On.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_INConv_Ionizer_On.ForeColor = System.Drawing.Color.Black;
+            this.lbl_INConv_Ionizer_On.Location = new System.Drawing.Point(209, 651);
+            this.lbl_INConv_Ionizer_On.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.lbl_INConv_Ionizer_On.Name = "lbl_INConv_Ionizer_On";
+            this.lbl_INConv_Ionizer_On.Size = new System.Drawing.Size(105, 26);
+            this.lbl_INConv_Ionizer_On.TabIndex = 519;
+            this.lbl_INConv_Ionizer_On.Text = "Ionizer On";
+            this.lbl_INConv_Ionizer_On.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // lbl_InRail_Air
             // 
             this.lbl_InRail_Air.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_Air.BorderColor = System.Drawing.Color.Black;
+            this.lbl_InRail_Air.BorderColor = System.Drawing.Color.Gray;
             this.lbl_InRail_Air.BorderWidth = 1;
             this.lbl_InRail_Air.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_InRail_Air.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -154,10 +173,29 @@ namespace SW25.GUI
             this.lbl_InRail_Air.Text = "Air";
             this.lbl_InRail_Air.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lbl_INConv_Ionizer_Alarm
+            // 
+            this.lbl_INConv_Ionizer_Alarm.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_INConv_Ionizer_Alarm.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_INConv_Ionizer_Alarm.BorderWidth = 1;
+            this.lbl_INConv_Ionizer_Alarm.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_INConv_Ionizer_Alarm.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_INConv_Ionizer_Alarm.CornerRadius = 15;
+            this.lbl_INConv_Ionizer_Alarm.DrawFill = true;
+            this.lbl_INConv_Ionizer_Alarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_INConv_Ionizer_Alarm.ForeColor = System.Drawing.Color.Black;
+            this.lbl_INConv_Ionizer_Alarm.Location = new System.Drawing.Point(209, 682);
+            this.lbl_INConv_Ionizer_Alarm.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.lbl_INConv_Ionizer_Alarm.Name = "lbl_INConv_Ionizer_Alarm";
+            this.lbl_INConv_Ionizer_Alarm.Size = new System.Drawing.Size(105, 26);
+            this.lbl_INConv_Ionizer_Alarm.TabIndex = 518;
+            this.lbl_INConv_Ionizer_Alarm.Text = "Ionizer Alarm";
+            this.lbl_INConv_Ionizer_Alarm.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // lbl_InRail_Vacuum
             // 
             this.lbl_InRail_Vacuum.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_Vacuum.BorderColor = System.Drawing.Color.Black;
+            this.lbl_InRail_Vacuum.BorderColor = System.Drawing.Color.Gray;
             this.lbl_InRail_Vacuum.BorderWidth = 1;
             this.lbl_InRail_Vacuum.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_InRail_Vacuum.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -171,6 +209,24 @@ namespace SW25.GUI
             this.lbl_InRail_Vacuum.TabIndex = 517;
             this.lbl_InRail_Vacuum.Text = "Vacuum ";
             this.lbl_InRail_Vacuum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_INConv_Ionizer_Level
+            // 
+            this.lbl_INConv_Ionizer_Level.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_INConv_Ionizer_Level.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_INConv_Ionizer_Level.BorderWidth = 1;
+            this.lbl_INConv_Ionizer_Level.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_INConv_Ionizer_Level.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_INConv_Ionizer_Level.CornerRadius = 15;
+            this.lbl_INConv_Ionizer_Level.DrawFill = true;
+            this.lbl_INConv_Ionizer_Level.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_INConv_Ionizer_Level.ForeColor = System.Drawing.Color.Black;
+            this.lbl_INConv_Ionizer_Level.Location = new System.Drawing.Point(209, 713);
+            this.lbl_INConv_Ionizer_Level.Name = "lbl_INConv_Ionizer_Level";
+            this.lbl_INConv_Ionizer_Level.Size = new System.Drawing.Size(105, 26);
+            this.lbl_INConv_Ionizer_Level.TabIndex = 516;
+            this.lbl_INConv_Ionizer_Level.Text = "Ionizer Level Error";
+            this.lbl_INConv_Ionizer_Level.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label18
             // 
@@ -190,7 +246,7 @@ namespace SW25.GUI
             // lbl_InRail_VacuumBreak
             // 
             this.lbl_InRail_VacuumBreak.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_VacuumBreak.BorderColor = System.Drawing.Color.Black;
+            this.lbl_InRail_VacuumBreak.BorderColor = System.Drawing.Color.Gray;
             this.lbl_InRail_VacuumBreak.BorderWidth = 1;
             this.lbl_InRail_VacuumBreak.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_InRail_VacuumBreak.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
@@ -697,14 +753,15 @@ namespace SW25.GUI
             this.btn_BarcodeRead_InConv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_BarcodeRead_InConv.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_BarcodeRead_InConv.ForeColor = System.Drawing.Color.White;
+            this.btn_BarcodeRead_InConv.Image = global::SW25.Properties.Resources.Barcode;
             this.btn_BarcodeRead_InConv.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(214, 815);
+            this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(161, 785);
             this.btn_BarcodeRead_InConv.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_BarcodeRead_InConv.Name = "btn_BarcodeRead_InConv";
-            this.btn_BarcodeRead_InConv.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(100, 80);
+            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(153, 110);
             this.btn_BarcodeRead_InConv.TabIndex = 506;
             this.btn_BarcodeRead_InConv.Text = "Barcode Read";
+            this.btn_BarcodeRead_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_BarcodeRead_InConv.UseVisualStyleBackColor = false;
             // 
             // exLabel2
@@ -816,11 +873,11 @@ namespace SW25.GUI
             // exLabel212
             // 
             this.exLabel212.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel212.BorderColor = System.Drawing.Color.Black;
+            this.exLabel212.BorderColor = System.Drawing.Color.Gray;
             this.exLabel212.BorderWidth = 1;
             this.exLabel212.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel212.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel212.CornerRadius = 15;
+            this.exLabel212.CornerRadius = 17;
             this.exLabel212.DrawFill = true;
             this.exLabel212.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel212.ForeColor = System.Drawing.Color.Black;
@@ -873,11 +930,11 @@ namespace SW25.GUI
             // exLabel211
             // 
             this.exLabel211.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel211.BorderColor = System.Drawing.Color.Black;
+            this.exLabel211.BorderColor = System.Drawing.Color.Gray;
             this.exLabel211.BorderWidth = 1;
             this.exLabel211.CornerMode = SwComponent.CornerMode.Bevel;
             this.exLabel211.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel211.CornerRadius = 15;
+            this.exLabel211.CornerRadius = 17;
             this.exLabel211.DrawFill = true;
             this.exLabel211.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.exLabel211.ForeColor = System.Drawing.Color.Black;
@@ -899,66 +956,10 @@ namespace SW25.GUI
             this.panel2.Size = new System.Drawing.Size(567, 449);
             this.panel2.TabIndex = 487;
             // 
-            // lbl_INConv_Ionizer_On
-            // 
-            this.lbl_INConv_Ionizer_On.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_INConv_Ionizer_On.BorderColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_On.BorderWidth = 1;
-            this.lbl_INConv_Ionizer_On.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_INConv_Ionizer_On.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_INConv_Ionizer_On.CornerRadius = 15;
-            this.lbl_INConv_Ionizer_On.DrawFill = true;
-            this.lbl_INConv_Ionizer_On.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_INConv_Ionizer_On.ForeColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_On.Location = new System.Drawing.Point(209, 651);
-            this.lbl_INConv_Ionizer_On.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.lbl_INConv_Ionizer_On.Name = "lbl_INConv_Ionizer_On";
-            this.lbl_INConv_Ionizer_On.Size = new System.Drawing.Size(105, 26);
-            this.lbl_INConv_Ionizer_On.TabIndex = 519;
-            this.lbl_INConv_Ionizer_On.Text = "Ionizer On";
-            this.lbl_INConv_Ionizer_On.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_INConv_Ionizer_Alarm
-            // 
-            this.lbl_INConv_Ionizer_Alarm.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_INConv_Ionizer_Alarm.BorderColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_Alarm.BorderWidth = 1;
-            this.lbl_INConv_Ionizer_Alarm.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_INConv_Ionizer_Alarm.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_INConv_Ionizer_Alarm.CornerRadius = 15;
-            this.lbl_INConv_Ionizer_Alarm.DrawFill = true;
-            this.lbl_INConv_Ionizer_Alarm.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_INConv_Ionizer_Alarm.ForeColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_Alarm.Location = new System.Drawing.Point(209, 682);
-            this.lbl_INConv_Ionizer_Alarm.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.lbl_INConv_Ionizer_Alarm.Name = "lbl_INConv_Ionizer_Alarm";
-            this.lbl_INConv_Ionizer_Alarm.Size = new System.Drawing.Size(105, 26);
-            this.lbl_INConv_Ionizer_Alarm.TabIndex = 518;
-            this.lbl_INConv_Ionizer_Alarm.Text = "Ionizer Alarm";
-            this.lbl_INConv_Ionizer_Alarm.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_INConv_Ionizer_Level
-            // 
-            this.lbl_INConv_Ionizer_Level.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_INConv_Ionizer_Level.BorderColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_Level.BorderWidth = 1;
-            this.lbl_INConv_Ionizer_Level.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_INConv_Ionizer_Level.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_INConv_Ionizer_Level.CornerRadius = 15;
-            this.lbl_INConv_Ionizer_Level.DrawFill = true;
-            this.lbl_INConv_Ionizer_Level.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_INConv_Ionizer_Level.ForeColor = System.Drawing.Color.Black;
-            this.lbl_INConv_Ionizer_Level.Location = new System.Drawing.Point(209, 713);
-            this.lbl_INConv_Ionizer_Level.Name = "lbl_INConv_Ionizer_Level";
-            this.lbl_INConv_Ionizer_Level.Size = new System.Drawing.Size(105, 26);
-            this.lbl_INConv_Ionizer_Level.TabIndex = 516;
-            this.lbl_INConv_Ionizer_Level.Text = "Ionizer Level Error";
-            this.lbl_INConv_Ionizer_Level.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // lbl_InConv_Arrive
             // 
             this.lbl_InConv_Arrive.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InConv_Arrive.BorderColor = System.Drawing.Color.Black;
+            this.lbl_InConv_Arrive.BorderColor = System.Drawing.Color.Gray;
             this.lbl_InConv_Arrive.BorderWidth = 1;
             this.lbl_InConv_Arrive.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_InConv_Arrive.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
@@ -976,7 +977,7 @@ namespace SW25.GUI
             // lbl_InConv_In
             // 
             this.lbl_InConv_In.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InConv_In.BorderColor = System.Drawing.Color.Black;
+            this.lbl_InConv_In.BorderColor = System.Drawing.Color.Gray;
             this.lbl_InConv_In.BorderWidth = 1;
             this.lbl_InConv_In.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_InConv_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));

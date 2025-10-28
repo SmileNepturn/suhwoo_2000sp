@@ -32,8 +32,8 @@ namespace SW25
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FmMain));
             this.pnl_Top = new System.Windows.Forms.Panel();
-            this.lbl_GemIP = new System.Windows.Forms.Label();
-            this.lbl_Connection = new System.Windows.Forms.Label();
+            this.lbl_Gem_Control = new System.Windows.Forms.Label();
+            this.lbl_Gem_Connection = new System.Windows.Forms.Label();
             this.lbl_Sub = new System.Windows.Forms.Label();
             this.lbl_Date = new System.Windows.Forms.Label();
             this.lbl_Ver = new System.Windows.Forms.Label();
@@ -53,8 +53,8 @@ namespace SW25
             // pnl_Top
             // 
             this.pnl_Top.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.pnl_Top.Controls.Add(this.lbl_GemIP);
-            this.pnl_Top.Controls.Add(this.lbl_Connection);
+            this.pnl_Top.Controls.Add(this.lbl_Gem_Control);
+            this.pnl_Top.Controls.Add(this.lbl_Gem_Connection);
             this.pnl_Top.Controls.Add(this.lbl_Sub);
             this.pnl_Top.Controls.Add(this.lbl_Date);
             this.pnl_Top.Controls.Add(this.lbl_Ver);
@@ -67,27 +67,27 @@ namespace SW25
             this.pnl_Top.Size = new System.Drawing.Size(1900, 110);
             this.pnl_Top.TabIndex = 1;
             // 
-            // lbl_GemIP
+            // lbl_Gem_Control
             // 
-            this.lbl_GemIP.BackColor = System.Drawing.Color.White;
-            this.lbl_GemIP.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_GemIP.Location = new System.Drawing.Point(1350, 10);
-            this.lbl_GemIP.Name = "lbl_GemIP";
-            this.lbl_GemIP.Size = new System.Drawing.Size(334, 25);
-            this.lbl_GemIP.TabIndex = 9;
-            this.lbl_GemIP.Text = "-";
-            this.lbl_GemIP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Gem_Control.BackColor = System.Drawing.Color.LightCoral;
+            this.lbl_Gem_Control.Font = new System.Drawing.Font("Arial Black", 9F);
+            this.lbl_Gem_Control.Location = new System.Drawing.Point(1350, 10);
+            this.lbl_Gem_Control.Name = "lbl_Gem_Control";
+            this.lbl_Gem_Control.Size = new System.Drawing.Size(334, 25);
+            this.lbl_Gem_Control.TabIndex = 9;
+            this.lbl_Gem_Control.Text = "Offline";
+            this.lbl_Gem_Control.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_Connection
+            // lbl_Gem_Connection
             // 
-            this.lbl_Connection.BackColor = System.Drawing.Color.White;
-            this.lbl_Connection.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_Connection.Location = new System.Drawing.Point(1350, 40);
-            this.lbl_Connection.Name = "lbl_Connection";
-            this.lbl_Connection.Size = new System.Drawing.Size(334, 25);
-            this.lbl_Connection.TabIndex = 8;
-            this.lbl_Connection.Text = "-";
-            this.lbl_Connection.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Gem_Connection.BackColor = System.Drawing.Color.LightCoral;
+            this.lbl_Gem_Connection.Font = new System.Drawing.Font("Arial Black", 9F);
+            this.lbl_Gem_Connection.Location = new System.Drawing.Point(1350, 40);
+            this.lbl_Gem_Connection.Name = "lbl_Gem_Connection";
+            this.lbl_Gem_Connection.Size = new System.Drawing.Size(334, 25);
+            this.lbl_Gem_Connection.TabIndex = 8;
+            this.lbl_Gem_Connection.Text = "Disconnected";
+            this.lbl_Gem_Connection.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Sub
             // 
@@ -285,8 +285,8 @@ namespace SW25
         private System.Windows.Forms.RadioButton rdb_Main;
         private System.Windows.Forms.Label lbl_Sub;
         private System.Windows.Forms.Timer tmrShutdown;
-        private System.Windows.Forms.Label lbl_GemIP;
-        private System.Windows.Forms.Label lbl_Connection;
+        private System.Windows.Forms.Label lbl_Gem_Control;
+        private System.Windows.Forms.Label lbl_Gem_Connection;
     }
 }
 

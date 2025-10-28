@@ -327,14 +327,14 @@ namespace SW25
                                 lblConn_Status.BackColor = GEM.clrA_RC[Convert.ToInt32(GemEnum.eConnection.Disconnected)];
                                 lbl_Connection.ForeColor = GEM.clrA_RB[Convert.ToInt32(GemEnum.eConnection.Disconnected)];
                                 UpdateButtonState("Stop");
-                                Globals.nConnStatus = 2;
+                                Globals.nGem_ConnStatus = 2;
                             }
                             else
                             {
                                 lblConn_Status.BackColor = GEM.clrA_RC[Convert.ToInt32(GemEnum.eConnection.Connected)];
                                 lbl_Connection.ForeColor = GEM.clrA_RB[Convert.ToInt32(GemEnum.eConnection.Connected)];
                                 UpdateButtonState("Start");
-                                Globals.nConnStatus = 1;
+                                Globals.nGem_ConnStatus = 1;
                             }
                         }
                         break;
@@ -345,17 +345,17 @@ namespace SW25
                             if (obj.AdditionalInfo.Equals("Remote"))
                             {
                                 GoRemote();
-                                Globals.nControlStatus = 1;
+                                Globals.nGem_ControlStatus = 1;
                             }
                             else if (obj.AdditionalInfo.Equals("Local"))
                             {
                                 GoLocal();
-                                Globals.nControlStatus = 2;
+                                Globals.nGem_ControlStatus = 2;
                             }
                             else
                             {
                                 GoOffline();
-                                Globals.nControlStatus = 3;
+                                Globals.nGem_ControlStatus = 3;
                             }
                         }
                         break;

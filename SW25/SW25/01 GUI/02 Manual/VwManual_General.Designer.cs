@@ -53,10 +53,10 @@ namespace SW25.GUI
             this.pnl_Dryer = new System.Windows.Forms.Panel();
             this.lbl_Stage1 = new SwComponent.ExLabel();
             this.pnl_OutConv = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.btn_WarmUp = new System.Windows.Forms.Button();
+            this.btn_Homming = new System.Windows.Forms.Button();
             this.pnl_View.SuspendLayout();
             this.pnl_All.SuspendLayout();
             this.SuspendLayout();
@@ -72,6 +72,9 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Controls.Add(this.button3);
+            this.pnl_View.Controls.Add(this.button2);
+            this.pnl_View.Controls.Add(this.btn_Homming);
             this.pnl_View.Controls.Add(this.btn_Safety);
             this.pnl_View.Controls.Add(this.button4);
             this.pnl_View.Controls.Add(this.exLabel7);
@@ -81,9 +84,6 @@ namespace SW25.GUI
             this.pnl_View.Controls.Add(this.exLabel3);
             this.pnl_View.Controls.Add(this.exLabel2);
             this.pnl_View.Controls.Add(this.pnl_All);
-            this.pnl_View.Controls.Add(this.button1);
-            this.pnl_View.Controls.Add(this.button2);
-            this.pnl_View.Controls.Add(this.button3);
             this.pnl_View.Controls.Add(this.btn_WarmUp);
             this.pnl_View.Location = new System.Drawing.Point(0, 0);
             this.pnl_View.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
@@ -384,23 +384,6 @@ namespace SW25.GUI
             this.pnl_OutConv.Size = new System.Drawing.Size(125, 209);
             this.pnl_OutConv.TabIndex = 490;
             // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.Gray;
-            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(837, 20);
-            this.button1.Margin = new System.Windows.Forms.Padding(0);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(200, 100);
-            this.button1.TabIndex = 486;
-            this.button1.Text = "ALL HOMING";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.button1.UseVisualStyleBackColor = false;
-            // 
             // button2
             // 
             this.button2.BackColor = System.Drawing.Color.Gray;
@@ -414,7 +397,7 @@ namespace SW25.GUI
             this.button2.Location = new System.Drawing.Point(1057, 20);
             this.button2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(200, 100);
+            this.button2.Size = new System.Drawing.Size(200, 120);
             this.button2.TabIndex = 485;
             this.button2.Text = " ALL  \r\nSERVO\r\nON   ";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -433,7 +416,7 @@ namespace SW25.GUI
             this.button3.Location = new System.Drawing.Point(1277, 20);
             this.button3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(200, 100);
+            this.button3.Size = new System.Drawing.Size(200, 120);
             this.button3.TabIndex = 484;
             this.button3.Text = " ALL  \r\nSERVO\r\nOFF  ";
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -459,6 +442,26 @@ namespace SW25.GUI
             this.btn_WarmUp.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_WarmUp.UseVisualStyleBackColor = false;
             this.btn_WarmUp.Click += new System.EventHandler(this.btn_WarmUp_Click);
+            // 
+            // btn_Homming
+            // 
+            this.btn_Homming.BackColor = System.Drawing.Color.Gray;
+            this.btn_Homming.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Homming.FlatAppearance.BorderSize = 0;
+            this.btn_Homming.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Homming.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Homming.ForeColor = System.Drawing.Color.White;
+            this.btn_Homming.Image = global::SW25.Properties.Resources.initial2;
+            this.btn_Homming.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Homming.Location = new System.Drawing.Point(847, 20);
+            this.btn_Homming.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Homming.Name = "btn_Homming";
+            this.btn_Homming.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Homming.Size = new System.Drawing.Size(190, 120);
+            this.btn_Homming.TabIndex = 504;
+            this.btn_Homming.Text = "ALL HOMING";
+            this.btn_Homming.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Homming.UseVisualStyleBackColor = false;
             // 
             // VwManual_General
             // 
@@ -486,7 +489,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button btn_WarmUp;
         private System.Windows.Forms.Button btn_Safety;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Panel pnl_OutConv;
         private System.Windows.Forms.Panel pnl_All;
@@ -504,5 +506,6 @@ namespace SW25.GUI
         private SwComponent.ExLabel exLabel3;
         private SwComponent.ExLabel exLabel2;
         private SwComponent.ExLabel exLabel1;
+        private System.Windows.Forms.Button btn_Homming;
     }
 }

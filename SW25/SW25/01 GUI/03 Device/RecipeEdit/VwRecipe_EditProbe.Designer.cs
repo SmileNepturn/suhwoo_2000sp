@@ -123,7 +123,7 @@ namespace SW25.GUI.RecipeUI
             "Both"});
             this.cmb_Src.Location = new System.Drawing.Point(12, 448);
             this.cmb_Src.Name = "cmb_Src";
-            this.cmb_Src.Size = new System.Drawing.Size(190, 40);
+            this.cmb_Src.Size = new System.Drawing.Size(190, 32);
             this.cmb_Src.TabIndex = 323;
             // 
             // txt_Bottom
@@ -139,7 +139,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Bottom.IsWaterMarkSuppressed = false;
             this.txt_Bottom.Location = new System.Drawing.Point(12, 382);
             this.txt_Bottom.Name = "txt_Bottom";
-            this.txt_Bottom.Size = new System.Drawing.Size(190, 39);
+            this.txt_Bottom.Size = new System.Drawing.Size(190, 29);
             this.txt_Bottom.TabIndex = 356;
             // 
             // label16
@@ -169,7 +169,7 @@ namespace SW25.GUI.RecipeUI
             this.txt_Top.IsWaterMarkSuppressed = false;
             this.txt_Top.Location = new System.Drawing.Point(12, 317);
             this.txt_Top.Name = "txt_Top";
-            this.txt_Top.Size = new System.Drawing.Size(190, 39);
+            this.txt_Top.Size = new System.Drawing.Size(190, 29);
             this.txt_Top.TabIndex = 0;
             // 
             // label5
@@ -231,7 +231,7 @@ namespace SW25.GUI.RecipeUI
             "Both"});
             this.cmb_Dst.Location = new System.Drawing.Point(12, 513);
             this.cmb_Dst.Name = "cmb_Dst";
-            this.cmb_Dst.Size = new System.Drawing.Size(190, 40);
+            this.cmb_Dst.Size = new System.Drawing.Size(190, 32);
             this.cmb_Dst.TabIndex = 325;
             // 
             // label12
@@ -692,7 +692,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage1.Checked = true;
             this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage1.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage1.ForeColor = System.Drawing.Color.Black;
@@ -716,7 +716,7 @@ namespace SW25.GUI.RecipeUI
             this.rdb_Stage2.BackColor = System.Drawing.Color.DimGray;
             this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.rdb_Stage2.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage2.ForeColor = System.Drawing.Color.Black;

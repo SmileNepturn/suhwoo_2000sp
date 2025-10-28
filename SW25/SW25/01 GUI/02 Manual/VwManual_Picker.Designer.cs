@@ -1081,7 +1081,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.lbl_Loadcell);
             this.panel1.Location = new System.Drawing.Point(266, 180);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(346, 548);
+            this.panel1.Size = new System.Drawing.Size(388, 548);
             this.panel1.TabIndex = 453;
             // 
             // lbl_Loadcell_Low

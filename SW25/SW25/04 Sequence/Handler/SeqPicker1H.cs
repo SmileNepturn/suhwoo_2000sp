@@ -44,7 +44,8 @@ namespace SW25.Sequence
         private double _dbPosR = 0;                 // R축 목표 위치
 
 
-        private Stopwatch _tmrVacuum = new Stopwatch();        // 자재 진공 흡착과 파기 제한 시간
+        private Stopwatch _tmrVacuum = new Stopwatch();     // 자재 진공 흡착과 파기 제한 시간
+        private Stopwatch _tmrMove = new Stopwatch();       // Move 제한 시간
 
         // 연계된  module 참조용
         private SeqInRail _pSeqInRail;              // InRail 참조용
@@ -55,6 +56,7 @@ namespace SW25.Sequence
 
 
         private EErr _LastError = EErr.NONE;        // 마지막으로 발생된 오류
+        private string _LastErrorMsg = "";          // 마지막으로 발생된 오류의 상세 내용
 
 
         public SeqPicker1(ESequence seq)

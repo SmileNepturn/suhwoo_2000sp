@@ -871,24 +871,7 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 7:  // Z축을 Stage 위치로 이동시킨다.
-                    {
-                        _MoveF(_axZ, _dbPosZ - 10);         // 고속 이동 위치로 이동한다.
-                        _step++;
-                    }
-                    break;
-
-
-                case STEP_ACTION1 + 8:  // Z축 고속 이동완료 확인
-                    {
-                        if (_IsReach(_axZ))
-                        {
-                            _step++;
-                        }
-                        break;
-                    }
-
-                case STEP_ACTION1 + 9:  // Z축을 Stage 위치로 이동시킨다.
+                case STEP_ACTION1 + 7:  // Z축을 Stage 위치로 저속 이동시킨다.
                     {
                         // Load Cell 압력 감지를 시작한다.
                         // Table Vacuum을 시도한다.
@@ -900,12 +883,13 @@ namespace SW25.Sequence
                     break;
 
 
-                case STEP_ACTION1 + 10:  // Z축 고속 이동완료 확인
+                case STEP_ACTION1 + 8:  // Z축 저속 이동완료 확인
                     {
                         // Load-Cell 감지를 모니터링 한다.
-                        if ( Check_LoadCellHigh() || Check_LoadCellNormal() || Check_Vacuum() )
+                        if ( Check_LoadCellHigh() || Check_LoadCellNormal() || Check_StageVacuum(_nPlaceStage) )
                         {
-                            _EStop();       // 축 이동을 긴급 정지 시킨다.
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _tmrMove.Restart();     // 축 정지 Timer
 
                             // 진공압이 형성되었다면 정상 처리
                             if ( Check_StageVacuum(_nPlaceStage) )
@@ -915,14 +899,203 @@ namespace SW25.Sequence
                                 break;
                             }
 
+                            // 진공흡착없이 Load 초과가 발생하였다.
                             if (Check_LoadCellHigh() || Check_LoadCellNormal())
                             {
-                                _Log("Detected Load-Cell Limit error, goto Exception process");
-                                _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
+                                _Log("Detected Load-Cell Limit Sensor");
+                                // _Log("Detected Load-Cell Limit error, goto Exception process");
+                                // _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
+                                _step++;
+                                break;
                             }
+
+
                         }
 
                         // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step = STEP_ACTION1 + 10;                     // 축이 완전히 정지된 후에는 축 정지 확인 Step은 건너뛴다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 9:  // Z축이 완전히 정지하였는가 ?
+                    {
+                        // 축 이동이 확실히 멈추었다면
+                        if ( _IsStop(_axZ) )
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step++;
+                            break;
+                        }
+
+                        // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+                            _Error(_axZ, "Z-Axis EStop Timeover");
+                            break;
+                        }
+
+
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 10:  // 진공 흡착이 되었는가 ?
+                    {
+                        // 진공압이 형성되었다면 정상 처리
+                        if ( Check_StageVacuum(_nPlaceStage) )
+                        {
+                            _Log("Detected Table Vacuum On");
+
+                            //
+                            // Data 이동
+                            //
+
+                            _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
+                            _step++;
+                            break;
+                        }
+
+                        // 지정 시간이 경과되었다면 
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrVacuum.Elapsed.TotalMilliseconds > (5 * 1000))   // 
+                        {
+                            _LastError = (_nPlaceStage == Globals.STAGE_1) ?   EErr.STAGE1_TABLE_VACUUM_TIMEOUT : EErr.STAGE1_TABLE_VACUUM_TIMEOUT;     // Table Vacuum On 실패
+
+                            _Log($"Stage {_nPlaceStage} Vacuum timeout : {_tmrVacuum.Elapsed.TotalMilliseconds} of { 5 } sec");          // 소요시간 기록
+
+                            // 예외 처리로 간다.
+                            _step = STEP_EXCEPTION1;        // Place를 포기학고 다시 제품을 집어올린다.
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 11:  // Table의 Vacuum 형성이 되었다. Picker의 진공을 파기한다.
+                    {
+                        // Stage Table 진공 파기
+                        if ( _Func_PickerEject(true, true) )
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 12:      // Z축을 살짝 들어올린다.
+                    {
+                        _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 13:      // Z축 이동이 완료되면 
+                    {
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 14:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 15:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                // 예외 처리, Stage Table의 진공 흡착 실패시 처리
+                case STEP_EXCEPTION1:
+                    {
+                        // Table의 진공을 파기한다.
+                        _Func_StageVacuum(_nPlaceStage, false, false);           // Table 흡착을 파기한다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_EXCEPTION1 + 1:
+                    {
+                        // Table의 진공을 파기하기위해 Eject를 진행한다.
+                        if ( _Func_StageEject(_nPlaceStage, true, true) )          // Table Eject를 실행하여 잔압을 제거한다.\
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 2:      // Z축을 살짝 들어올린다.
+                    {
+                        _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 3:      // Z축 이동이 완료되면 
+                    {
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if ( !Check_Vacuum() )
+                        {
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - in Slow move up");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
+                            break;
+                        }
+
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 4:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 5:  // Z축 이동완료 확인
+                    {
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if (!Check_Vacuum())
+                        {
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - in Fast move up");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
+                            break;
+                        }
+
                         if (_IsReach(_axZ))
                         {
                             _step++;
@@ -931,24 +1104,45 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 11:  // 진공 흡착이 되었는가 ?
+                case STEP_EXCEPTION1 + 6:  // Z축 이동완료 확인
                     {
-                        // 진공압이 형성되었다면 정상 처리
-                        if ( Check_StageVacuum( _nPlaceStage ) )
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if (!Check_Vacuum())
                         {
-                            _Log("Detected Table Vacuum On");
-                            _step++;
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+
+                            //
+                            //
+                            //
+
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - at Move finished");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
                             break;
                         }
-                        
+
+                        //
+                        // 
+                        //
+
+                        _Log($"Place stage {_nPlaceStage} Exception process end, Set Alarm : {_LastError}");       // Exception 처리, Eror 
+                        _Error(_LastError, $"Error on Stage {_nPlaceStage} place process");
+                        break;
                     }
-                    break;
 
 
 
 
 
+                case STEP_FINAL:  // 정상 완료 처리
+                    {
 
+                        //
+                        //
+                        //
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
 
 
                 case STEP_FINISH:
@@ -995,6 +1189,402 @@ namespace SW25.Sequence
                         { _step++; }
                         break;
                     }
+
+
+                case STEP_READY:  // Interlock check
+                    {
+                        // Target 대상 지정
+                        if (nStage == Globals.STAGE_1)
+                        {
+                            _pTargetStage = _pSeqStage1;                        // Pickup / Place의 대상이되는 Stage, 기본값으로 Stage 1 지정
+                            _nPickupStage = Globals.STAGE_1;                    // Pickup 작업을 진행중인 대상 Stage
+
+                            _dbPosX = PosSystem.Handler.Picker1_PlaceS1_X;      // X축 목표 위치 = Stage 1 X축 위치
+                            _dbPosZ = PosSystem.Handler.Picker1_PlaceS1_Z;      // Z축 목표 위치 = Stage 1 Z축 위치
+                            _dbPosR = PosSystem.Handler.Picker1_PlaceS1_R;      // R축 목표 위치 = Stage 1 R축 위치
+                        }
+                        else
+                        {
+                            _pTargetStage = _pSeqStage2;
+                            _nPickupStage = Globals.STAGE_2;                     // Pickup 작업을 진행중인 대상 Stage
+
+                            _dbPosX = PosSystem.Handler.Picker1_PlaceS2_X;       // X축 목표 위치 = Stage 2 X축 위치
+                            _dbPosZ = PosSystem.Handler.Picker1_PlaceS2_Z;       // Z축 목표 위치 = Stage 2 Z축 위치
+                            _dbPosR = PosSystem.Handler.Picker1_PlaceS2_R;       // R축 목표 위치 = Stage 2 R축 위치
+                        }
+
+
+                        // 1. Picker에 제품 정보가 존재하는가 ? -> 작업 불가능
+                        if (Check_StripExist(false))
+                        {
+                            _Log("Already Exist Strip data");
+                            _Error(EErr.PICKER1_DATA_MISSING_ERROR, "Already Exist Strip data");    // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+                            break;
+                        }
+
+                        // 2. Picker에 제품이 존재하는가 ? -> 작업 불가능, Alarm 발생
+                        if (Check_Vacuum())
+                        {
+                            _Log("Already Detected Vacuum on");
+                            _Error(EErr.PICKER1_VACUUM_DETECT_ERROR, "Vacuum state, Already Exist Strip");  // Picker 1 진공이 흡착된 상태 에러, 이미 제품이 존재한다.
+                            break;
+                        }
+
+                        // 3. 지정 Stage에 제품이 감지되지 않는가 ? -> 존재하지 않으면 작업 불가능
+                        if (!_pTargetStage.Check_Vacuum()) // _pTargetStage.Check_ExistStrip() // Data도 확인 필요
+                        {
+                            _Log("Detected Vacuum off, Not Exist Strip on Table");
+
+                            _Error((_nPickupStage == Globals.STAGE_1) ? EErr.STAGE1_TABLE_VACUUM_ERROR : EErr.STAGE1_TABLE_VACUUM_ERROR, $"Not Exist Strip on Stage Table {_nPickupStage}");       
+                            break;
+                        }
+
+                        _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 지정한 Stage 위치로 이동시킨다.
+                    {
+                        _MoveF(_axX, _dbPosX);          // 지정 Stage 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:  // Stage 상태 확인
+                    {
+                        // Y축이 정상 위치인가 ?
+                        // 자재가 존재하고, 진공이 흡착 상태인가 ?
+
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
+                    {
+                        _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 6:  // Z축 고속 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 7:  // Z축을 Stage 위치로 저속 이동시킨다.
+                    {
+                        // Load Cell 압력 감지를 시작한다.
+                        // Table Vacuum을 시도한다.
+                        _Func_PickerVacuum(true, false);           // Pickerr 흡착을 시작한다.
+
+                        _MoveS(_axZ, _dbPosZ);         // 지정 Stage 위치로 이동한다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:  // Z축 저속 이동완료 확인
+                    {
+                        // Load-Cell 감지를 모니터링 한다.
+                        if ( Check_LoadCellHigh() || Check_LoadCellNormal() )
+                        {
+                            // Load-Cell 초과가 발생하였다.
+                            // Load-Cell이 지정한 Load를 넘어섰다면, 지정된 Teaching 위치가 아니더라도 정지 시킨다.
+
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _tmrMove.Restart();     // 축 정지 Timer
+
+                            _Log("Detected Load-Cell Limit Sensor");
+                            // _Log("Detected Load-Cell Limit error, goto Exception process");
+                            // _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
+                            _step++;
+                            break;
+                        }
+
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step = STEP_ACTION1 + 10;                     // 축이 완전히 정지된 후에는 축 정지 확인 Step은 건너뛴다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 9:  // _EStop()에 의해 긴급 정지 후 Z축이 완전히 정지하였는가 ?
+                    {
+                        // 축 이동이 확실히 멈추었다면
+                        if (_IsStop(_axZ))
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step++;
+                        }
+
+                        // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+                            _Error(_axZ, "Z-Axis EStop Timeover");
+                            break;
+                        }
+
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 10:  // 진공 흡착이 되었는가 ?
+                    {
+                        // Picker 진공압이 형성되었다면 정상 처리
+                        if ( Check_Vacuum() )
+                        {
+
+                            //
+                            // Data 이동
+                            //
+
+                            _Log($"Detected Picker Vacuum On, Turn off stage {_nPickupStage} Vacuum");
+
+                            _tmrVacuum.Restart();                                           // Stage 진공 파기 timeout 타이머 동작 시작
+                            _Func_StageVacuum(_nPickupStage, false, false);               // Stage Table의 진공을 꺼준다.
+                            _step++;
+                            break;
+                        }
+
+                        // 지정 시간이 경과되었다면 
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrVacuum.Elapsed.TotalMilliseconds > (5 * 1000))   // 
+                        {
+                            // Picker 1 Stage 1에서 자재를 집어올리는 동작 실패
+                            _LastError = (_nPickupStage == Globals.STAGE_1) ? EErr.PICKER1_PICKUP_STAGE1_ERROR : EErr.PICKER1_PICKUP_STAGE2_ERROR; 
+
+                            _Log($"Picker Vacuum timeout on Stage {_nPlaceStage} : {_tmrVacuum.Elapsed.TotalMilliseconds} of { 5 } sec");          // 소요시간 기록
+
+                            // 예외 처리로 간다.
+                            _step = STEP_EXCEPTION1;        // Place를 포기학고 다시 제품을 집어올린다.
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 11:  // Table의 Vacuum 형성이 되었다. Picker의 진공을 파기한다.
+                    {
+                        // Stage Table 진공 파기, 진공이 파기되지 않으면 Alarm을 발생시킨다.
+                        if ( _Func_StageVacuum(_nPickupStage, true, false) )
+                        {
+                            _step++;
+                        }
+
+                        // Table 진공 파기를 못하고 지정 시간이 경과되었다면 
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrVacuum.Elapsed.TotalMilliseconds > (5 * 1000))   // 
+                        {
+                            // Picker 1 Stage 1에서 자재를 집어올리는 동작 실패
+                            _LastError = (_nPickupStage == Globals.STAGE_1) ? EErr.PICKER1_PICKUP_STAGE1_ERROR : EErr.PICKER1_PICKUP_STAGE2_ERROR;
+
+                            _Log($"Picker Vacuum timeout on Stage {_nPlaceStage} : {_tmrVacuum.Elapsed.TotalMilliseconds} of { 5 } sec");          // 소요시간 기록
+
+                            // 예외 처리로 간다.
+                            _step = STEP_EXCEPTION1;        // Place를 포기학고 다시 제품을 집어올린다.
+                            break;
+                        }
+
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 12:      // Z축을 살짝 들어올린다.
+                    {
+                        _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 13:      // Z축 이동이 완료되면 
+                    {
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 14:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 15:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                // 예외 처리, Stage Table의 진공 흡착 실패시 처리
+                case STEP_EXCEPTION1:
+                    {
+                        // Table의 진공을 파기한다.
+                        _Func_StageVacuum(_nPlaceStage, false, false);           // Table 흡착을 파기한다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_EXCEPTION1 + 1:
+                    {
+                        // Table의 진공을 파기하기위해 Eject를 진행한다.
+                        if (_Func_StageEject(_nPlaceStage, true, true))          // Table Eject를 실행하여 잔압을 제거한다.\
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 2:      // Z축을 살짝 들어올린다.
+                    {
+                        _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 3:      // Z축 이동이 완료되면 
+                    {
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if (!Check_Vacuum())
+                        {
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - in Slow move up");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
+                            break;
+                        }
+
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 4:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_EXCEPTION1 + 5:  // Z축 이동완료 확인
+                    {
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if (!Check_Vacuum())
+                        {
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - in Fast move up");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
+                            break;
+                        }
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_EXCEPTION1 + 6:  // Z축 이동완료 확인
+                    {
+                        // 들어 올리는 동안 Picker의 진공이 파기되지 않는지 감시한다.
+                        if (!Check_Vacuum())
+                        {
+                            //  Picker의 진공이 파기되었다면 즉시 중지
+
+                            //
+                            //
+                            //
+
+                            _Log($"Place stage {_nPlaceStage} Exception process error : Picker vacuumm off - at Move finished");       // Exception 처리중에 오류발생
+                            _Error(EErr.PICKER1_VACUUM_NOT_DETECT_ERROR, $"Error on Stage {_nPlaceStage} place Exception process");
+                            break;
+                        }
+
+                        //
+                        // 
+                        //
+
+                        _Log($"Place stage {_nPlaceStage} Exception process end, Set Alarm : {_LastError}");       // Exception 처리, Eror 
+                        _Error(_LastError, $"Error on Stage {_nPlaceStage} place process");
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 정상 완료 처리
+                    {
+
+                        //
+                        //
+                        //
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
 
                 case STEP_FINISH:
                     {

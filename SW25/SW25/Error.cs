@@ -154,6 +154,11 @@ namespace SW25
         PICKER1_ROTATE0_ERROR,              // Picker 1 0도 회전 실패
         PICKER1_ROTATE90_ERROR,             // Picker 1 90도 회전 실패
 
+        PICKER1_PICKUP_INRAIL_ERROR,        // Picker 1 In-Rail에서 자재를 집어올리는 동작 실패
+        PICKER1_PICKUP_STAGE1_ERROR,        // Picker 1 Stage 1에서 자재를 집어올리는 동작 실패
+        PICKER1_PICKUP_STAGE2_ERROR,        // Picker 1 Stage 2에서 자재를 집어올리는 동작 실패
+        PICKER1_PLACE_STAGE1_ERROR,         // Picker 1 Stage 1로 자재를 내려놓는 동작 실패
+        PICKER1_PLACE_STAGE2_ERROR,         // Picker 1 Stage 2로 자재를 내려놓는 동작 실패
 
 
         // Picker 2
@@ -167,6 +172,19 @@ namespace SW25
         PICKER2_VACUUM_OFF_ERROR,           // Picker 2 진공 파기 실패
         PICKER2_ROTATE0_ERROR,              // Picker 2 0도 회전 실패
         PICKER2_ROTATE90_ERROR,             // Picker 2 90도 회전 실패
+
+        PICKER2_PICKUP_STAGE1_ERROR,        // Picker 2 Stage 1에서 자재를 집어올리는 동작 실패
+        PICKER2_PICKUP_STAGE2_ERROR,        // Picker 2 Stage 2에서 자재를 집어올리는 동작 실패
+        PICKER2_PLACE_STAGE1_ERROR,         // Picker 2 Stage 1로 자재를 내려놓는 동작 실패
+        PICKER2_PLACE_STAGE2_ERROR,         // Picker 2 Stage 2로 자재를 내려놓는 동작 실패
+        PICKER2_PLACE_DRYER_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+
+        PICKER2_SPONGE_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+        PICKER2_BOTTOM_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+
+        PICKER2_VISION_BEFORE_CHECK_ERROR,      // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+        PICKER2_VISION_AFTER_CHECK_ERROR,       // Picker 2 Dryer에 자재를 내려놓은 후 비전 검사 실패
+
 
 
         // Drer

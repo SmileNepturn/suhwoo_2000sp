@@ -96,6 +96,7 @@ namespace SW25
         public double Picker1_PlaceS2_Z;        // PICKER1_Z Stage 2 Table 접촉 위치
         public double Picker1_PlaceS2_R;        // PICKER1_R	90도 위치
 
+
         // Picker 2
         public double Picker2_Wait_X;           // PICKER2_X   Dryer 상단 위치
         public double Picker2_Wait_Z;           // PICKER2_Z 이동 안전 위치

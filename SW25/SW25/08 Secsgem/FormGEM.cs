@@ -319,6 +319,7 @@ namespace SW25
                             lbl_Connection.Text = (string)obj.AdditionalInfo;
                             //lblConn_Status.Text = (string)obj.AdditionalInfo;
 
+                            
                             SetStatusLabel(lblConn_Status, (string)obj.AdditionalInfo);
 
                             if (obj.AdditionalInfo.Equals("Disconnected"))
@@ -326,12 +327,14 @@ namespace SW25
                                 lblConn_Status.BackColor = GEM.clrA_RC[Convert.ToInt32(GemEnum.eConnection.Disconnected)];
                                 lbl_Connection.ForeColor = GEM.clrA_RB[Convert.ToInt32(GemEnum.eConnection.Disconnected)];
                                 UpdateButtonState("Stop");
+                                Globals.nConnStatus = 2;
                             }
                             else
                             {
                                 lblConn_Status.BackColor = GEM.clrA_RC[Convert.ToInt32(GemEnum.eConnection.Connected)];
                                 lbl_Connection.ForeColor = GEM.clrA_RB[Convert.ToInt32(GemEnum.eConnection.Connected)];
                                 UpdateButtonState("Start");
+                                Globals.nConnStatus = 1;
                             }
                         }
                         break;
@@ -342,14 +345,17 @@ namespace SW25
                             if (obj.AdditionalInfo.Equals("Remote"))
                             {
                                 GoRemote();
+                                Globals.nControlStatus = 1;
                             }
                             else if (obj.AdditionalInfo.Equals("Local"))
                             {
                                 GoLocal();
+                                Globals.nControlStatus = 2;
                             }
                             else
                             {
                                 GoOffline();
+                                Globals.nControlStatus = 3;
                             }
                         }
                         break;

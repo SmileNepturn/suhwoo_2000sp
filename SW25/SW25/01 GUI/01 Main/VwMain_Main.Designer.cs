@@ -59,7 +59,7 @@ namespace SW25.GUI
             this.rdb_Main.Checked = true;
             this.rdb_Main.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.rdb_Main.FlatAppearance.BorderSize = 0;
-            this.rdb_Main.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
+            this.rdb_Main.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Main.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Main.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Main.Location = new System.Drawing.Point(200, 10);
@@ -79,7 +79,7 @@ namespace SW25.GUI
             this.rdb_Stage1.BackColor = System.Drawing.Color.Silver;
             this.rdb_Stage1.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.rdb_Stage1.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
+            this.rdb_Stage1.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage1.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage1.Location = new System.Drawing.Point(370, 10);
@@ -98,7 +98,7 @@ namespace SW25.GUI
             this.rdb_Stage2.BackColor = System.Drawing.Color.Silver;
             this.rdb_Stage2.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.rdb_Stage2.FlatAppearance.BorderSize = 0;
-            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.WhiteSmoke;
+            this.rdb_Stage2.FlatAppearance.CheckedBackColor = System.Drawing.Color.Aqua;
             this.rdb_Stage2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.rdb_Stage2.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Stage2.Location = new System.Drawing.Point(540, 10);

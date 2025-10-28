@@ -79,11 +79,9 @@ namespace SW25.GUI
 
         private void rdb_Menu_CheckedChanged(object sender, EventArgs e)
         {
-            if (sender is RadioButton rdb && rdb.Checked)
-            {
-                _view.Show((EView)rdb.Tag);
-            }
+            if (sender is RadioButton rdb && rdb.Checked) { _view.Show((EView)rdb.Tag); }
         }
+
 
         private void btn_Stop_Click(object sender, EventArgs e)
         {

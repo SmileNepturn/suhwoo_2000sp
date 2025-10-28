@@ -64,6 +64,7 @@ namespace SW25.GUI
         {
             MessageManager.ShowSafty();
         }
+        
         //private void ckb_Lamp_Click(object sender, EventArgs e)
         //{
         //    Io.Set(EIo.Y_MAIN_ROOM_LAMP, ckb_Lamp.Checked);

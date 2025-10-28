@@ -68,5 +68,12 @@ namespace SW25
             { false, Color.White },
             { true, Color.LightCoral },
         };
+
+
+        ////////////////////////
+        public static int nGem_ConnStatus = 0;          //1: Connected, 2 Disconnected
+        public static int nGem_ControlStatus = 0;       //1: Remote, 2: Local, 3: Offline  
+
+
     }
 }

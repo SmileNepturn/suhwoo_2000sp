@@ -17,6 +17,8 @@ namespace SW25
 
         private Panel pnl_OverlayMessage;
         private Panel pnl_OverlayError;
+        private int nPreCom = 0;
+        private int nPreControl = 0;
 
         private bool _bCloseFlag = false;           // 종료할지 여부
 
@@ -190,6 +192,45 @@ namespace SW25
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
             _Level();
+            Gem_Connection();
+            Gem_Control();
+        }
+
+        private void Gem_Connection()
+        {
+            if (nPreControl == Globals.nGem_ConnStatus) return; // 전상태와 같은 상태면 갱신 x
+            if (Globals.nGem_ConnStatus == 1)
+            {
+                lbl_Gem_Connection.Text = "Connected";
+                lbl_Gem_Connection.BackColor = Color.LimeGreen;
+            }
+            else
+            {
+                lbl_Gem_Connection.Text = "Disconnected";
+                lbl_Gem_Connection.BackColor = Color.LightCoral;
+            }
+            nPreControl = Globals.nGem_ControlStatus;
+        }
+        private void Gem_Control()
+        {
+            if (nPreCom == Globals.nGem_ControlStatus) return;
+            if (Globals.nGem_ControlStatus == 1)
+            {
+                lbl_Gem_Control.Text = "Remote";
+                lbl_Gem_Control.BackColor = Color.LimeGreen;
+            }
+            else if(Globals.nGem_ControlStatus == 2)
+            {
+                lbl_Gem_Control.Text = "Local";
+                lbl_Gem_Control.BackColor = Color.Yellow;
+            }
+            else
+            {
+                lbl_Gem_Control.Text = "Offline";
+                lbl_Gem_Control.BackColor = Color.LightCoral;
+            }
+
+            nPreCom = Globals.nGem_ControlStatus;
         }
 
         private void _Level()

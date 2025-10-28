@@ -1324,7 +1324,6 @@
     <None Include="Resources\STAGE1.png" />
     <None Include="Resources\STAGE2.png" />
     <None Include="Resources\INCONV.png" />
-    <None Include="Resources\INRAIL_COVER.png" />
     <None Include="Resources\PICKER_COVER.png" />
     <None Include="Resources\PICKER2_COVER.png" />
     <None Include="Resources\DRYER_COVER.png" />
@@ -1336,7 +1335,6 @@
     <None Include="Resources\motor_off.png" />
     <None Include="Resources\motor_on.png" />
     <None Include="Resources\picker.png" />
-    <None Include="Resources\picker1.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />
     <None Include="Resources\black_logo1.png" />

@@ -17,7 +17,6 @@ namespace SW25.GUI
             { false, Color.DarkGray },
             { true, Color.LightGreen },
         };
-
         public VwMain_GrdMain(int nIdx)
         {
             InitializeComponent();
@@ -69,19 +68,19 @@ namespace SW25.GUI
             _UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE1_WATER);
             ckb_Lamp.Checked = Io.Get(EIo.Y_MAIN_ROOM_LAMP);
 
-            lbl_YStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
+            //lbl_YStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
             lbl_YPos.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
             lbl_YVel.Text = Motion.GetAxis(EAx.STAGE1_Y).GetVel().ToString();
-            lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
+            //lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
             lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
             lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
-            lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
+            //lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
             lbl_ZPos.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
             lbl_ZVel.Text = Motion.GetAxis(EAx.STAGE1_Z).GetVel().ToString();
-            lbl_PzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PZ).GetBusy()];
+            //lbl_PzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PZ).GetBusy()];
             lbl_PzPos.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetEnc().ToString();
             lbl_PzVel.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetVel().ToString();
-            lbl_DzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_DZ).GetBusy()];
+            //lbl_DzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_DZ).GetBusy()];
             lbl_DzPos.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetEnc().ToString();
             lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
 
@@ -139,8 +138,8 @@ namespace SW25.GUI
 
         private void _Safty()
         {
-            btn_Grd.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
-            btn_Init.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
+            //btn_Grd.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
+            //btn_Init.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
             ckb_Vac1.Enabled = Data.IsEnable;
             ckb_Vac2.Enabled = Data.IsEnable;
             ckb_Ejt.Enabled = Data.IsEnable;

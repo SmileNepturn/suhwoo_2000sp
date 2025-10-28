@@ -190,6 +190,7 @@ namespace SW25
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
             _Level();
+            //lbl_Connection.Text = (string)obj.AdditionalInfo;
         }
 
         private void _Level()

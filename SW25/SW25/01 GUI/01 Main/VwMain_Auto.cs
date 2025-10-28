@@ -70,12 +70,12 @@ namespace SW25.GUI
             lbl_YVel.Text = Motion.GetAxis(EAx.STAGE1_Y).GetVel().ToString();
             lbl_YPos_2.Text = Motion.GetAxis(EAx.STAGE2_Y).GetEnc().ToString();
             lbl_YVel_2.Text = Motion.GetAxis(EAx.STAGE2_Y).GetVel().ToString();
-            lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
-            lbl_XStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_PX).GetBusy()];
+            //lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
+            //lbl_XStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_PX).GetBusy()];
             //lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
             //lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
-            lbl_ZStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_Z).GetBusy()];
-            lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
+            //lbl_ZStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_Z).GetBusy()];
+            //lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
             lbl_ZPos.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
             lbl_ZVel.Text = Motion.GetAxis(EAx.STAGE1_Z).GetVel().ToString();
             lbl_ZPos_2.Text = Motion.GetAxis(EAx.STAGE2_Z).GetEnc().ToString();

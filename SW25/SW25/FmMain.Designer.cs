@@ -33,7 +33,7 @@ namespace SW25
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FmMain));
             this.pnl_Top = new System.Windows.Forms.Panel();
             this.lbl_GemIP = new System.Windows.Forms.Label();
-            this.lbl_GemStat = new System.Windows.Forms.Label();
+            this.lbl_Connection = new System.Windows.Forms.Label();
             this.lbl_Sub = new System.Windows.Forms.Label();
             this.lbl_Date = new System.Windows.Forms.Label();
             this.lbl_Ver = new System.Windows.Forms.Label();
@@ -54,7 +54,7 @@ namespace SW25
             // 
             this.pnl_Top.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.pnl_Top.Controls.Add(this.lbl_GemIP);
-            this.pnl_Top.Controls.Add(this.lbl_GemStat);
+            this.pnl_Top.Controls.Add(this.lbl_Connection);
             this.pnl_Top.Controls.Add(this.lbl_Sub);
             this.pnl_Top.Controls.Add(this.lbl_Date);
             this.pnl_Top.Controls.Add(this.lbl_Ver);
@@ -78,16 +78,16 @@ namespace SW25
             this.lbl_GemIP.Text = "-";
             this.lbl_GemIP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // lbl_GemStat
+            // lbl_Connection
             // 
-            this.lbl_GemStat.BackColor = System.Drawing.Color.White;
-            this.lbl_GemStat.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_GemStat.Location = new System.Drawing.Point(1350, 40);
-            this.lbl_GemStat.Name = "lbl_GemStat";
-            this.lbl_GemStat.Size = new System.Drawing.Size(334, 25);
-            this.lbl_GemStat.TabIndex = 8;
-            this.lbl_GemStat.Text = "-";
-            this.lbl_GemStat.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Connection.BackColor = System.Drawing.Color.White;
+            this.lbl_Connection.Font = new System.Drawing.Font("Arial Black", 9F);
+            this.lbl_Connection.Location = new System.Drawing.Point(1350, 40);
+            this.lbl_Connection.Name = "lbl_Connection";
+            this.lbl_Connection.Size = new System.Drawing.Size(334, 25);
+            this.lbl_Connection.TabIndex = 8;
+            this.lbl_Connection.Text = "-";
+            this.lbl_Connection.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Sub
             // 
@@ -286,7 +286,7 @@ namespace SW25
         private System.Windows.Forms.Label lbl_Sub;
         private System.Windows.Forms.Timer tmrShutdown;
         private System.Windows.Forms.Label lbl_GemIP;
-        private System.Windows.Forms.Label lbl_GemStat;
+        private System.Windows.Forms.Label lbl_Connection;
     }
 }
 

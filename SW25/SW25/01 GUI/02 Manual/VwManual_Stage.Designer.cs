@@ -162,6 +162,7 @@ namespace SW25.GUI
             this.label7 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.lbl_Title = new System.Windows.Forms.Label();
+            this.lbl_Name = new System.Windows.Forms.Label();
             this.pnl_Motion.SuspendLayout();
             this.pnl_Para.SuspendLayout();
             this.pnl_4.SuspendLayout();
@@ -180,7 +181,7 @@ namespace SW25.GUI
             this.lbl_Pump1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Pump1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pump1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pump1.Location = new System.Drawing.Point(10, 10);
+            this.lbl_Pump1.Location = new System.Drawing.Point(10, 80);
             this.lbl_Pump1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Pump1.Name = "lbl_Pump1";
             this.lbl_Pump1.Size = new System.Drawing.Size(121, 50);
@@ -195,7 +196,7 @@ namespace SW25.GUI
             this.lbl_Pump2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Pump2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Pump2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Pump2.Location = new System.Drawing.Point(10, 70);
+            this.lbl_Pump2.Location = new System.Drawing.Point(10, 140);
             this.lbl_Pump2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Pump2.Name = "lbl_Pump2";
             this.lbl_Pump2.Size = new System.Drawing.Size(121, 50);
@@ -210,7 +211,7 @@ namespace SW25.GUI
             this.lbl_WhlClean.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_WhlClean.ForeColor = System.Drawing.Color.Black;
             this.lbl_WhlClean.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_WhlClean.Location = new System.Drawing.Point(10, 130);
+            this.lbl_WhlClean.Location = new System.Drawing.Point(10, 200);
             this.lbl_WhlClean.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_WhlClean.Name = "lbl_WhlClean";
             this.lbl_WhlClean.Size = new System.Drawing.Size(121, 50);
@@ -225,7 +226,7 @@ namespace SW25.GUI
             this.lbl_GrdWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_GrdWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_GrdWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_GrdWater.Location = new System.Drawing.Point(10, 190);
+            this.lbl_GrdWater.Location = new System.Drawing.Point(10, 260);
             this.lbl_GrdWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_GrdWater.Name = "lbl_GrdWater";
             this.lbl_GrdWater.Size = new System.Drawing.Size(121, 50);
@@ -240,7 +241,7 @@ namespace SW25.GUI
             this.lbl_SplWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_SplWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplWater.Location = new System.Drawing.Point(10, 250);
+            this.lbl_SplWater.Location = new System.Drawing.Point(10, 320);
             this.lbl_SplWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_SplWater.Name = "lbl_SplWater";
             this.lbl_SplWater.Size = new System.Drawing.Size(121, 50);
@@ -255,7 +256,7 @@ namespace SW25.GUI
             this.lbl_Vac1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Vac1.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vac1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac1.Location = new System.Drawing.Point(10, 448);
+            this.lbl_Vac1.Location = new System.Drawing.Point(10, 500);
             this.lbl_Vac1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Vac1.Name = "lbl_Vac1";
             this.lbl_Vac1.Size = new System.Drawing.Size(121, 50);
@@ -270,7 +271,7 @@ namespace SW25.GUI
             this.lbl_Vac2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Vac2.ForeColor = System.Drawing.Color.Black;
             this.lbl_Vac2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Vac2.Location = new System.Drawing.Point(10, 508);
+            this.lbl_Vac2.Location = new System.Drawing.Point(10, 560);
             this.lbl_Vac2.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Vac2.Name = "lbl_Vac2";
             this.lbl_Vac2.Size = new System.Drawing.Size(121, 50);
@@ -285,7 +286,7 @@ namespace SW25.GUI
             this.lbl_TblWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TblWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_TblWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TblWater.Location = new System.Drawing.Point(10, 568);
+            this.lbl_TblWater.Location = new System.Drawing.Point(10, 620);
             this.lbl_TblWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TblWater.Name = "lbl_TblWater";
             this.lbl_TblWater.Size = new System.Drawing.Size(121, 50);
@@ -300,7 +301,7 @@ namespace SW25.GUI
             this.lbl_TCleanerUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerUp.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerUp.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerUp.Location = new System.Drawing.Point(141, 448);
+            this.lbl_TCleanerUp.Location = new System.Drawing.Point(141, 500);
             this.lbl_TCleanerUp.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerUp.Name = "lbl_TCleanerUp";
             this.lbl_TCleanerUp.Size = new System.Drawing.Size(121, 50);
@@ -315,7 +316,7 @@ namespace SW25.GUI
             this.lbl_TCleanerDown.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerDown.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerDown.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerDown.Location = new System.Drawing.Point(141, 508);
+            this.lbl_TCleanerDown.Location = new System.Drawing.Point(141, 560);
             this.lbl_TCleanerDown.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerDown.Name = "lbl_TCleanerDown";
             this.lbl_TCleanerDown.Size = new System.Drawing.Size(121, 50);
@@ -330,7 +331,7 @@ namespace SW25.GUI
             this.lbl_TCleanerWater.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_TCleanerWater.ForeColor = System.Drawing.Color.Black;
             this.lbl_TCleanerWater.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_TCleanerWater.Location = new System.Drawing.Point(141, 568);
+            this.lbl_TCleanerWater.Location = new System.Drawing.Point(141, 620);
             this.lbl_TCleanerWater.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_TCleanerWater.Name = "lbl_TCleanerWater";
             this.lbl_TCleanerWater.Size = new System.Drawing.Size(121, 50);
@@ -345,7 +346,7 @@ namespace SW25.GUI
             this.lbl_PadDetect.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_PadDetect.ForeColor = System.Drawing.Color.Black;
             this.lbl_PadDetect.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_PadDetect.Location = new System.Drawing.Point(141, 10);
+            this.lbl_PadDetect.Location = new System.Drawing.Point(141, 80);
             this.lbl_PadDetect.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_PadDetect.Name = "lbl_PadDetect";
             this.lbl_PadDetect.Size = new System.Drawing.Size(121, 50);
@@ -360,7 +361,7 @@ namespace SW25.GUI
             this.lbl_CoverL.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_CoverL.ForeColor = System.Drawing.Color.Black;
             this.lbl_CoverL.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_CoverL.Location = new System.Drawing.Point(141, 70);
+            this.lbl_CoverL.Location = new System.Drawing.Point(141, 140);
             this.lbl_CoverL.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_CoverL.Name = "lbl_CoverL";
             this.lbl_CoverL.Size = new System.Drawing.Size(121, 50);
@@ -375,7 +376,7 @@ namespace SW25.GUI
             this.lbl_CoverR.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_CoverR.ForeColor = System.Drawing.Color.Black;
             this.lbl_CoverR.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_CoverR.Location = new System.Drawing.Point(141, 130);
+            this.lbl_CoverR.Location = new System.Drawing.Point(141, 200);
             this.lbl_CoverR.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_CoverR.Name = "lbl_CoverR";
             this.lbl_CoverR.Size = new System.Drawing.Size(121, 50);
@@ -390,7 +391,7 @@ namespace SW25.GUI
             this.lbl_SplCool.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_SplCool.ForeColor = System.Drawing.Color.Black;
             this.lbl_SplCool.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_SplCool.Location = new System.Drawing.Point(10, 310);
+            this.lbl_SplCool.Location = new System.Drawing.Point(10, 380);
             this.lbl_SplCool.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_SplCool.Name = "lbl_SplCool";
             this.lbl_SplCool.Size = new System.Drawing.Size(121, 50);
@@ -2097,7 +2098,7 @@ namespace SW25.GUI
             this.lbl_Title.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
             this.lbl_Title.ForeColor = System.Drawing.Color.Black;
             this.lbl_Title.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbl_Title.Location = new System.Drawing.Point(10, 691);
+            this.lbl_Title.Location = new System.Drawing.Point(10, 743);
             this.lbl_Title.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.lbl_Title.Name = "lbl_Title";
             this.lbl_Title.Size = new System.Drawing.Size(121, 50);
@@ -2105,10 +2106,23 @@ namespace SW25.GUI
             this.lbl_Title.Text = "Stage";
             this.lbl_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lbl_Name
+            // 
+            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
+            this.lbl_Name.Name = "lbl_Name";
+            this.lbl_Name.Size = new System.Drawing.Size(252, 60);
+            this.lbl_Name.TabIndex = 453;
+            this.lbl_Name.Text = "Loader";
+            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // VwManual_Stage
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.lbl_Name);
             this.Controls.Add(this.lbl_Title);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.ckb_PrbBlow);
@@ -2291,5 +2305,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.Label lbl_AxisName0;
         private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.Label lbl_Name;
     }
 }

@@ -43,4 +43,10 @@ namespace SW25
         NG,                     // 불량 발생
     }
 
+    // Picker 2의 Sponge를 이용한 Clean 작업 종류
+    public enum ESpongeType
+    {
+        Picker = 0,
+        Strip = 1,
+    }
 }

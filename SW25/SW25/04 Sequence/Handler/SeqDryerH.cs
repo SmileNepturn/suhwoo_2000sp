@@ -19,6 +19,10 @@ namespace SW25.Sequence
         private EAx _axR = EAx.DRYER_R;            // Dryer Rotate R축
         private EAx _axSR = EAx.DRYER_SR;           // Dryer Swing R축
 
+        private IoUnit _ioDryShutter;               // Dryer Shutter L/R
+        private IoUnit _ioDryGuide;                 // Dryer Guide L/R
+
+
 
         public SeqDryer(ESequence seq)
         {
@@ -51,7 +55,9 @@ namespace SW25.Sequence
         {
             // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
 
-            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+            // Dryer 부분
+            _ioDryShutter = IoUnitManager.Get(EIoUnitID.DRYER_SHUTTER);          // Dryer Shutter L/R
+            _ioDryGuide = IoUnitManager.Get(EIoUnitID.DRYER_GUIDE);              // Dryer Guide L/R
 
         }
 
@@ -74,5 +80,29 @@ namespace SW25.Sequence
 
         // == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 
+        /// <summary>
+        /// Swing 축이 안전한 대기 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_SwingWaitPos()
+        {
+            return _IsStop(_axSR, PosSystem.Handler.Dry_Wait_SR);
+        }
+
+
+        /// <summary>
+        /// Z 축이 안전한 대기 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_ZWaitPos()
+        {
+            return _IsStop(_axZ, PosSystem.Handler.Dry_Wait_Z);
+        }
+
+        // Pickup Guide가 
+        public bool Check_GuideOpen()
+        {
+            return true;
+        }
     }
 }

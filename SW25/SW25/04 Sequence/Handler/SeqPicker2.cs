@@ -58,6 +58,12 @@ namespace SW25.Sequence
             _seqSet = EManual.NONE;
             State = EState.ERROR;
             _work = null;
+
+            _ioSponge.Set(false);           // Sponge Water off
+            _ioBTCleanAir.Set(false);        // Air Blower off
+            _ioBTCleanWater.Set(false);      // 물을 중지시킨다.
+            _ioBTCleanSwing.Set(false);      // 초기 상태로 이동시킨다.
+
             _Log($"{err}:{txt}", ELogLevel.ERROR);
             Error.Set(err, txt);
         }
@@ -210,7 +216,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_SpongeClean()
         {
-            _nSpongeType = 0;           // 임시로 고정
+            _nSpongeType = ESpongeType.Strip;           // 임시로 고정
 
             Cycle_SpongeClean(_nSpongeType);
             if (_done == EDone.Finish)
@@ -399,7 +405,69 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
+                        break;
+                    }
+
+
+
+                case STEP_READY:  // Interlock check
+                    {
+                        // 1. 제품이 존재하는가 ? -> 진공 흡착중이면 절대로 진공을 끄면 않된다. (제품 파손 우려)
+                        // 2. 
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Picker1_Wait_R);          // 대기위치로 회전 시킨다.
+                        _MoveF(_axX, PosSystem.Handler.Picker1_Wait_X);          // 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) && _IsReach(_axX))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+                        //
+                        // 
+
+                        _step = STEP_FINISH;
                         break;
                     }
 
@@ -408,7 +476,7 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
@@ -1295,7 +1363,7 @@ namespace SW25.Sequence
         /// Sponge를 통해 바닥 청소를 한다.
         /// </summary>
         /// <param name="nType"> 0 : 자재, 1 : Picker</param>
-        public void Cycle_SpongeClean(int nType)
+        public void Cycle_SpongeClean(ESpongeType nType)
         {
             switch (_step)
             {
@@ -1319,9 +1387,199 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:
+                    {
+                        // 작업 종류별 위치 지정
+                        if (nType == ESpongeType.Picker)
+                        {
+                            // 1. Picker에 제품 정보가 존재 하는가 ? -> 작업 불가능
+                            if (Check_StripExist(false))
+                            {
+                                _Log("Picker Clean error : Exist Strip data");
+                                _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Exist Strip data");    // Picker 2 제품 데이터가 있으면 않된다ㅏ.
+                                break;
+                            }
+
+                            // 2. Picker에 제품이 존재하는가 ? -> 작업 불가능, Alarm 발생
+                            if ( Check_Vacuum() )
+                            {
+                                _Log("Pickerr Clean error : Detected Vacuum on");
+                                _Error(EErr.PICKER2_VACUUM_DETECT_ERROR, "Picker2 Vacuum state, Exist Strip");  // Picker 2 진공 흡착상태 = 제품이 존재하는 상태
+                                break;
+                            }
+
+                            _dbPosX = PosSystem.Handler.Picker2_SpongePicker_X;         // PICKER2_X   Picker Sponge 청소 시작 위치
+                            _dbPosZ = PosSystem.Handler.Picker2_SpongePicker_Z;         // PICKER2_Z Picker Sponge 청소 위치
+                            _dbPosR = PosSystem.Handler.Picker2_Clean_R;                // R축 목표 위치 = Clean 작업 위치
+                            _dbPosEndX = PosSystem.Handler.Picker2_SpongePickerEnd_X;   // X축 기능 종료 위치 - Sponge Clean
+
+                        }
+                        else
+                        {
+                            // Strip 바닥 청소
+
+                            // 1. Picker에 제품 정보가 존재하지 하는가 ? -> 작업 불가능
+                            if (Check_StripExist(false))
+                            {
+                                _Log("Not Exist Strip data");
+                                _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Not Exist Strip data");    // Picker 2 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+                                break;
+                            }
+
+                            // 2. Picker에 제품이 존재하지 않는가 ? -> 작업 불가능, Alarm 발생
+                            if (!Check_Vacuum())
+                            {
+                                _Log("Not Detected Vacuum on");
+                                _Error(EErr.PICKER2_VACUUM_NOT_DETECT_ERROR, "Not Vacuum state, Not Exist Strip");  // Picker 1 진공이 파기된된 상태 에러, 제품이 존재하지 않는다.
+                                break;
+                            }
+
+                            // Strip Clean이다. 
+                            _dbPosX = PosSystem.Handler.Picker2_SpongeStrip_X;          // PICKER2_X  자재 Sponge 청소 시작 위치
+                            _dbPosZ = PosSystem.Handler.Picker2_SpongeStrip_Z;          // PICKER2_Z 자재 Sponge 청소 위치
+                            _dbPosR = PosSystem.Handler.Picker2_Clean_R;                // R축 목표 위치 = Clean 작업 위치
+                            _dbPosEndX = PosSystem.Handler.Picker2_SpongeStrip_X;       // PICKER2_X  자재 Sponge 청소 시작 위치
+                        }
+
+                        _nCleanCount = 0;                   // Sponge Clean Count
+                        _bDirFlag = false;                  // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
+                        _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
+
+                        _ioSponge.Set(true);                // Sponge Water on
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 Sponge Clean 시작 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, _dbPosX);          // 지정 Stage 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 3:          // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_ACTION1 + 4:      // Z축을 Clean 위치로 하강 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, _dbPosZ);      // Clean위치로 하강 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 5:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_LOOP;          // 지정횟수 반복으로 간다.
+                        }
+                    }
+                    break;
+
+
+                // 지정 횟수만큼 반복한다.
+                case STEP_LOOP:     // X축 이동 반복 시작
+                    {
+                        // Start -> End 위치로 이동 차례인 경우
+                        if ( _bDirFlag == false )          // Clean 왕복 운동시 현재 진행중인 방향,)
+                        {
+                            _MoveF(_axX, _dbPosEndX);      // Clean 시작 -> 종료 위치로 X축 이동 시킨다.
+                        }
+                        else
+                        {
+                            _MoveF(_axX, _dbPosX);      // Clean 종료 -> 시작 위치로 X축 이동 시킨다.
+                        }
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_LOOP + 1:  // X축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _nCleanCount++;             // Clean 횟수 증가
+
+                            if ( _nCleanCount >= 2 )    // 지정된 회수를 수행하였다.
+                            {
+                                _Log($"Clean count : {_nCleanCount}, Fnish");
+                                _step = STEP_ACTION2;
+                            }
+                            else
+                            {
+                                 // 아직 지정 횟수 미만인 경우 반복 수행한다.
+                                _Log($"Clean count : {_nCleanCount}, Repeat");
+
+                                _bDirFlag = !_bDirFlag;     // 수행 방향을 반전시켜준다.
+                                _step = STEP_LOOP;          // 지정횟수 반복으로 간다.
+                            }
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION2 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+                // 데이터 처리
+                case STEP_FINAL:   
+                    {
+                        //
+                        // Sponge Clean 완료 처리
+                        //
+
+                        _ioSponge.Set(false);                // Sponge Water off
+
+                        _step++;
+                    }
+                    break;
+
 
                 case STEP_FINISH:
                     {
@@ -1360,12 +1618,194 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:
+                    {
+                        // 작업 종류별 위치 지정
+
+                        //// 1. Picker에 제품 정보가 존재 하는가 ? -> 작업 불가능
+                        //if (Check_StripExist(false))
+                        //{
+                        //    _Log("Picker Clean error : Exist Strip data");
+                        //    _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Exist Strip data");    // Picker 2 제품 데이터가 있으면 않된다ㅏ.
+                        //    break;
+                        //}
+
+                        //// 2. Picker에 제품이 존재하는가 ? -> 작업 불가능, Alarm 발생
+                        //if (Check_Vacuum())
+                        //{
+                        //    _Log("Pickerr Clean error : Detected Vacuum on");
+                        //    _Error(EErr.PICKER2_VACUUM_DETECT_ERROR, "Picker2 Vacuum state, Exist Strip");  // Picker 2 진공 흡착상태 = 제품이 존재하는 상태
+                        //    break;
+                        //}
+
+                        _dbPosX = PosSystem.Handler.Picker2_BtmClean_X;        // PICKER2_X Picker Sponge 청소 종료 위치
+                        _dbPosZ = PosSystem.Handler.Picker2_BtmClean_Z;        // PICKER2_Z 자재 바닥 청소 위치
+                        _dbPosR = PosSystem.Handler.Picker2_Clean_R;           // R축 목표 위치 = Clean 작업 위치
+
+                        _nCleanCount = 0;                   // Sponge Clean Count
+                        _bDirFlag = false;                  // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
+                        _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 Bottom Clean 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, _dbPosX);          // 지정 Stage 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 3:          // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_ACTION1 + 4:      // Z축을 Clean 위치로 하강 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, _dbPosZ);      // Clean위치로 하강 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 5:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            //
+                            // 물과 Air를 사용한다.
+                            //
+                            _ioBTCleanAir.Set(true);        // Air Blower on
+                            _ioBTCleanWater.Set(true);      // 물을 뿜어준다.
+
+                            _step = STEP_LOOP;          // 지정횟수 반복으로 간다.
+                        }
+                    }
+                    break;
+
+
+                // 지정 횟수만큼 반복한다.
+                case STEP_LOOP:     // X축 이동 반복 시작
+                    {
+                        // Swing 이동 지령
+                        _ioBTCleanSwing.Set(!_bDirFlag);    // true : ON,  false : OFF
+                        _tmrMove.Restart();                 // Swing 이동 완료를 감지하기 위한 시간 
+                     
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_LOOP + 1:  // X축 이동완료 확인
+                    {
+                        // Swing 동작이 완료되는 시간을 기다렸다가 다음 동작으로 넘어간다.
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            _nCleanCount++;                 // Clean 횟수 증가
+
+                            if (_nCleanCount >= 4)          // 지정된 회수를 수행하였다.
+                            {
+                                _Log($"Bottom Clean count : {_nCleanCount}, Fnish");
+                                _step = STEP_ACTION2;
+                            }
+                            else
+                            {
+                                // 아직 지정 횟수 미만인 경우 반복 수행한다.
+                                _Log($"Bottom Clean count : {_nCleanCount}, Repeat");
+
+                                _bDirFlag = !_bDirFlag;     // 수행 방향을 반전시켜준다.
+                                _step = STEP_LOOP;          // 지정횟수 반복으로 간다.
+                            }
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2:          // Air와 Water를 꺼주고
+                    {
+                        
+                        _ioBTCleanAir.Set(false);        // Air Blower off
+                        _ioBTCleanWater.Set(false);      // 물을 중지시킨다.
+                        _ioBTCleanSwing.Set(false);      // 초기 상태로 이동시킨다.
+                        _tmrMove.Restart();              // 물이 완전히 Off 되는 시간을 대기하기위해 
+
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 1:          // Air와 Water를 꺼주고 대기
+                    {
+                        // Swing 동작 대기시간만큼 Air + Water가 중지되는 시간으로 삼아서 대기한다.
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+
+                            _step++;
+                        }
+                    }
+                    break;
+
+                case STEP_ACTION2 + 2:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION2 + 3:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+                // 데이터 처리
+                case STEP_FINAL:
+                    {
+                        //
+                        // Sponge Clean 완료 처리
+                        //
+
+                        _step++;
+                    }
+                    break;
 
                 case STEP_FINISH:
                     {
@@ -1407,7 +1847,266 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
+                        break;
+                    }
+
+
+
+                case STEP_READY:  // Interlock check
+                    {
+
+                        // 1. Picker에 제품 정보가 존재하지 않는가 ? -> 작업 불가능
+                        if (!Check_StripExist(false))
+                        {
+                            _Log("Not Exist Strip data");
+                            _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Not Exist Strip data");    // Picker 2 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+                            break;
+                        }
+
+                        // 2. Picker에 제품이 존재하지 않는가 ? -> 작업 불가능, Alarm 발생
+                        if (!Check_Vacuum())
+                        {
+                            _Log("Not Detected Vacuum on");
+                            _Error(EErr.PICKER2_VACUUM_NOT_DETECT_ERROR, "Not Vacuum state, Not Exist Strip");  // Picker 1 진공이 파기된된 상태 에러, 제품이 존재하지 않는다.
+                            break;
+                        }
+
+
+                        // 3. Dryer Z축이 Wait 위치가 아니면 수행 불가
+                        // 4. Dryer Shutter가 Open 상태가 아니면 수행 불가
+                        // 5. Dryer Pickup Guide가 Open 되지 않은면 수행 불가
+
+
+                        // 이동 위치 지정
+                        _dbPosX = PosSystem.Handler.Picker2_PickupS1_X;                 // X축 목표 위치 = Stage 1 X축 위치
+                        _dbPosZ = PosSystem.Handler.Picker2_PickupS1_Z;                 // Z축 목표 위치 = Stage 1 Z축 위치
+                        _dbPosR = PosSystem.Handler.Picker2_PickupS1_R;                 // R축 목표 위치 = Stage 1 R축 위치
+
+
+                        _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 지정한 Stage 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, _dbPosX);          // 지정 Stage 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:  // Stage 상태 확인
+                    {
+                        // Y축이 정상 위치인가 ?
+                        // 자재가 없고, 진공이 파기 상태인가 ?
+
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
+                    {
+                        _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 6:  // Z축 고속 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 7:  // Z축을 Stage 위치로 저속 이동시킨다.
+                    {
+                        // Load Cell 압력 감지를 시작한다.
+                        // Table Vacuum을 시도한다.
+                        _Func_StageVacuum(_nPlaceStage, true, false);           // Table 흡착을 시작한다.
+
+                        _MoveS(_axZ, _dbPosZ);         // 지정 Stage 위치로 이동한다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:  // Z축 저속 이동완료 확인
+                    {
+                        // Load-Cell 감지를 모니터링 한다.
+                        if (Check_LoadCellHigh() || Check_LoadCellNormal() || Check_StageVacuum(_nPlaceStage))
+                        {
+                            _EStop();               // 축 이동을 긴급 정지 시킨다.
+                            _tmrMove.Restart();     // 축 정지 Timer
+
+                            // 진공압이 형성되었다면 정상 처리
+                            if (Check_StageVacuum(_nPlaceStage))
+                            {
+                                _Log($"Detected Table {_nPlaceStage} Vacuum On");
+                                _step++;
+                                break;
+                            }
+
+                            // 진공흡착없이 Load 초과가 발생하였다.
+                            if (Check_LoadCellHigh() || Check_LoadCellNormal())
+                            {
+                                _Log("Detected Load-Cell Limit Sensor");
+                                // _Log("Detected Load-Cell Limit error, goto Exception process");
+                                // _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
+                                _step++;
+                                break;
+                            }
+
+
+                        }
+
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step = STEP_ACTION1 + 10;                     // 축이 완전히 정지된 후에는 축 정지 확인 Step은 건너뛴다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 9:  // Z축이 완전히 정지하였는가 ?
+                    {
+                        // 축 이동이 확실히 멈추었다면
+                        if (_IsStop(_axZ))
+                        {
+                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
+                            _step++;
+                            break;
+                        }
+
+                        // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+                            _Error(_axZ, "Z-Axis EStop Timeover");
+                            break;
+                        }
+
+
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 10:  // 진공 흡착이 되었는가 ?
+                    {
+                        // 진공압이 형성되었다면 정상 처리
+                        if (Check_StageVacuum(_nPlaceStage))
+                        {
+                            _Log("Detected Table Vacuum On");
+
+                            //
+                            // Data 이동
+                            //
+
+                            _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
+                            _step++;
+                            break;
+                        }
+
+                        // 지정 시간이 경과되었다면 
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrVacuum.Elapsed.TotalMilliseconds > (5 * 1000))   // 
+                        {
+                            _LastError = (_nPlaceStage == Globals.STAGE_1) ? EErr.STAGE1_TABLE_VACUUM_TIMEOUT : EErr.STAGE1_TABLE_VACUUM_TIMEOUT;     // Table Vacuum On 실패
+
+                            _Log($"Stage {_nPlaceStage} Vacuum timeout : {_tmrVacuum.Elapsed.TotalMilliseconds} of { 5 } sec");          // 소요시간 기록
+
+                            // 예외 처리로 간다.
+                            _step = STEP_EXCEPTION1;        // Place를 포기학고 다시 제품을 집어올린다.
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 11:  // Table의 Vacuum 형성이 되었다. Picker의 진공을 파기한다.
+                    {
+                        // Stage Table 진공 파기
+                        if (_Func_PickerEject(true, true))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 12:      // Z축을 살짝 들어올린다.
+                    {
+                        _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 13:      // Z축 이동이 완료되면 
+                    {
+                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
+                        if (_IsReach(_axZ))
+                        {
+                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 14:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 15:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;
+                        }
                         break;
                     }
 

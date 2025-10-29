@@ -17,6 +17,7 @@ namespace SW25.Sequence
         private EAx _axX = EAx.PICKER2_X;          // Picker 2 X축
         private EAx _axZ = EAx.PICKER2_Z;          // Picker 2 Z축
         private EAx _axR = EAx.PICKER2_R;          // Picker 2 R축
+        private EAx _axDryZ = EAx.DRYER_Z;         // Dryer Z축
 
         // IO Unit 
         private IoUnit _ioPickerVacuum;             // Pickker 1 진공 흡착
@@ -30,18 +31,30 @@ namespace SW25.Sequence
         private IoUnit _ioStage2Water;              // Stage2 Table Water 배출
 
         private IoUnit _ioBTCleanSwing;             // Bottom Cleaner Swing
+        private IoUnit _ioBTCleanAir;               // Picker 2 Bottom Cleaning Air
+        private IoUnit _ioBTCleanWater;             // Picker 2 Bottom Cleaning Swing Water
+        private IoUnit _ioSponge;                   // Picker 2 Bottom Clean Sponge Water
+
+        // Dryer 부분
+        private IoUnit _ioDryShutter;               // Dryer Shutter L/R
+        private IoUnit _ioDryGuide;                 // Dryer Guide L/R
+
+
 
         private double _dbPosX = 0;                 // X축 목표 위치
         private double _dbPosZ = 0;                 // Z축 목표 위치
         private double _dbPosR = 0;                 // R축 목표 위치
+        private double _dbPosEndX = 0;              // X축 기능 종료 위치 - Sponge Clean
 
         private Stopwatch _tmrVacuum = new Stopwatch();     // 자재 진공 흡착과 파기 제한 시간
         private Stopwatch _tmrMove = new Stopwatch();       // Move 제한 시간
 
         private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
         private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
-        private int _nSpongeType = 0;               // Sponge를 통한 clean 작업의 종류
+        private ESpongeType _nSpongeType = 0;               // Sponge를 통한 clean 작업의 종류
         private int _nCheckType = 0;                // IV를 통한 Vision check 종류
+        private int _nCleanCount = 0;               // Sponge Clean Count
+        private bool _bDirFlag = false;             // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
 
 
         // 연계된  module 참조용
@@ -84,9 +97,19 @@ namespace SW25.Sequence
         // 각종 변수 초기화
         public void Initialize()
         {
-            _ioPickerVacuum = IoUnitManager.Get(EIoUnitID.PICKER1_VACUUM);      // Pickker 1 진공 흡착
-            _ioPickerEject = IoUnitManager.Get(EIoUnitID.PICKER1_EJECT);        // Pickker 1 진공 파기
-            _ioBTCleanSwing = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_SWING);   // Lifter plate vacuum 흡착
+            _ioPickerVacuum = IoUnitManager.Get(EIoUnitID.PICKER2_VACUUM);      // Pickker 2 진공 흡착
+            _ioPickerEject = IoUnitManager.Get(EIoUnitID.PICKER2_EJECT);        // Pickker 2 진공 파기
+            _ioBTCleanSwing = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_SWING);   // Picker 2 Bottom Cleaner Swing Cylinder
+            _ioBTCleanAir = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_AIR);       // Picker 2 Bottom Cleaning Air
+            _ioBTCleanWater = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_WATER);   // Picker 2 Bottom Cleaning Swing Water
+            _ioSponge = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_SPONGE);        // Picker 2 Bottom Clean Sponge Water
+
+
+            // Dryer 부분
+            _ioDryShutter = IoUnitManager.Get(EIoUnitID.DRYER_SHUTTER);          // Dryer Shutter L/R
+            _ioDryGuide = IoUnitManager.Get(EIoUnitID.DRYER_GUIDE);              // Dryer Guide L/R
+
+
 
             _ioStage1Water = IoUnitManager.Get(EIoUnitID.TABLE1_WATER);         // Stage1 Table Water 배출
             _ioStage1Vacuum = IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM);       // Stage1 Table vacuum 흡착
@@ -250,6 +273,13 @@ namespace SW25.Sequence
         {
             return _ExecIoUnit(EIoUnitID.PICKER1_EJECT, act, bCheckAlarm, act ? EErr.PICKER1_VACUUM_OFF_ERROR : EErr.PICKER1_VACUUM_OFF_ERROR, $"Picker1 Eject({act})");
         }
+
+
+
+
+
+
+
 
 
         /// <summary>

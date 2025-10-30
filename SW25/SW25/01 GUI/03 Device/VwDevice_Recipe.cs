@@ -143,7 +143,7 @@ namespace SW25.GUI
             pnl_View.Location = Point.Empty;
 
             // 버튼 위치 조정
-            btn_List.Location = new Point(10, 750);
+            btn_List.Location = new Point(10, 700);
             btn_Save.Location = new Point(10, 820);
         }
 

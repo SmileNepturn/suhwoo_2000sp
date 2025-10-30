@@ -121,7 +121,7 @@ namespace SW25.GUI
             btn_Save.Visible = true;
 
             // 버튼 위치 조정
-            btn_List.Location = new Point(10, 750);
+            btn_List.Location = new Point(130, 820);
             btn_Save.Location = new Point(10, 820);
         }
 

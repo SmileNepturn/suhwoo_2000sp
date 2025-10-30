@@ -525,6 +525,8 @@ namespace SW25
         Y_STAGE1_TOP_CLEAN_SPONGE1 = 10200,        //Y218    [A] Stage-1 Top Cleaner Sponge Water On/Off Sol
         Y_STAGE1_TOP_CLEAN_NOZZLE1 = 10201,        //Y219    [A] Stage-1 Top Cleaner Nozzle Water On/Off Sol
 
+        Y_STAGE1_ROOM_LAMP_ON = 10207,       //Y21F  [A] Stage-1 Room Lamp On
+
         Y_STAGE1_NCG1_AIR1_ON = 10208,        //Y220    [A] Stage-1 NCG-1 Air Blower-1 On Sol
         Y_STAGE1_NCG1_AIR1_OFF = 10209,        //Y221    [A] Stage-1 NCG-1 Air Blower-1 Off Sol
         Y_STAGE1_NCG1_AIR2_ON = 10210,        //Y222    [A] Stage-1 NCG-1 Air Blower-2 On Sol
@@ -584,6 +586,8 @@ namespace SW25
 
         Y_STAGE2_TOP_CLEAN_SPONGE1 = 10328,       //Y318    [A] Stage-2 Top Cleaner Sponge Water On/Off Sol
         Y_STAGE2_TOP_CLEAN_NOZZLE1 = 10329,       //Y319    [A] Stage-2 Top Cleaner Nozzle Water On/Off Sol
+
+        Y_STAGR2_ROOM_LAMP_ON = 10335,       //Y31F    [A] Stage-2 Room Lamp On
 
         Y_STAGE2_NCG1_AIR1_ON = 10336,        //Y320    [A] Stage-1 NCG-1 Air Blower-1 On Sol
         Y_STAGE2_NCG1_AIR1_OFF = 10337,        //Y321    [A] Stage-1 NCG-1 Air Blower-1 Off Sol

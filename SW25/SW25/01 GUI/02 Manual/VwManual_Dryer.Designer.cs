@@ -42,10 +42,8 @@ namespace SW25.GUI
             this.lbl_GuideL_Open = new SwComponent.ExLabel2();
             this.lbl_Ionizer_On = new SwComponent.ExLabel2();
             this.exLabel213 = new SwComponent.ExLabel2();
-            this.label22 = new System.Windows.Forms.Label();
             this.exLabel218 = new SwComponent.ExLabel2();
             this.lbl_Ionizer_Alarm = new SwComponent.ExLabel2();
-            this.label15 = new System.Windows.Forms.Label();
             this.lbl_Ionizer_Error = new SwComponent.ExLabel2();
             this.exLabel215 = new SwComponent.ExLabel2();
             this.btn_Stop_OutConveyor = new System.Windows.Forms.Button();
@@ -115,10 +113,8 @@ namespace SW25.GUI
             this.pnl_View.Controls.Add(this.lbl_GuideL_Open);
             this.pnl_View.Controls.Add(this.lbl_Ionizer_On);
             this.pnl_View.Controls.Add(this.exLabel213);
-            this.pnl_View.Controls.Add(this.label22);
             this.pnl_View.Controls.Add(this.exLabel218);
             this.pnl_View.Controls.Add(this.lbl_Ionizer_Alarm);
-            this.pnl_View.Controls.Add(this.label15);
             this.pnl_View.Controls.Add(this.lbl_Ionizer_Error);
             this.pnl_View.Controls.Add(this.exLabel215);
             this.pnl_View.Controls.Add(this.btn_Stop_OutConveyor);
@@ -293,21 +289,6 @@ namespace SW25.GUI
             this.exLabel213.Text = "Guide-L                                        ";
             this.exLabel213.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label22
-            // 
-            this.label22.BackColor = System.Drawing.Color.LightGray;
-            this.label22.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label22.ForeColor = System.Drawing.Color.Black;
-            this.label22.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label22.Location = new System.Drawing.Point(10, 858);
-            this.label22.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(121, 50);
-            this.label22.TabIndex = 521;
-            this.label22.Text = "Dry Out";
-            this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // exLabel218
             // 
             this.exLabel218.BackColor = System.Drawing.SystemColors.Control;
@@ -345,21 +326,6 @@ namespace SW25.GUI
             this.lbl_Ionizer_Alarm.TabIndex = 535;
             this.lbl_Ionizer_Alarm.Text = "Ionizer Alarm  ";
             this.lbl_Ionizer_Alarm.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // label15
-            // 
-            this.label15.BackColor = System.Drawing.Color.LightGray;
-            this.label15.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label15.ForeColor = System.Drawing.Color.Black;
-            this.label15.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label15.Location = new System.Drawing.Point(10, 798);
-            this.label15.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(121, 50);
-            this.label15.TabIndex = 520;
-            this.label15.Text = "Overload";
-            this.label15.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Ionizer_Error
             // 
@@ -1081,8 +1047,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Wait_OutConveyor;
         private System.Windows.Forms.Button btn_Stop_OutConveyor;
         private System.Windows.Forms.Button btn_stop_Dry;
-        private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.Label label15;
         private SwComponent.ExLabel2 lbl_Overload;
         private SwComponent.ExLabel2 lbl_Ionizer_On;
         private SwComponent.ExLabel2 lbl_Ionizer_Alarm;

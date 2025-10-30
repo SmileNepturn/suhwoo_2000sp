@@ -242,6 +242,7 @@ namespace SW25.GUI
             this.label18.TabIndex = 526;
             this.label18.Text = "Inrail On";
             this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label18.Visible = false;
             // 
             // lbl_InRail_VacuumBreak
             // 
@@ -270,13 +271,14 @@ namespace SW25.GUI
             this.btn_Loading_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Loading_InRail.ForeColor = System.Drawing.Color.White;
             this.btn_Loading_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Loading_InRail.Location = new System.Drawing.Point(892, 815);
+            this.btn_Loading_InRail.Location = new System.Drawing.Point(877, 785);
             this.btn_Loading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Loading_InRail.Name = "btn_Loading_InRail";
             this.btn_Loading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Loading_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Loading_InRail.Size = new System.Drawing.Size(142, 110);
             this.btn_Loading_InRail.TabIndex = 514;
             this.btn_Loading_InRail.Text = "Loading";
+            this.btn_Loading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Loading_InRail.UseVisualStyleBackColor = false;
             // 
             // btn_Wait_InConveyor
@@ -639,6 +641,7 @@ namespace SW25.GUI
             this.label24.TabIndex = 495;
             this.label24.Text = "Inrail In";
             this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label24.Visible = false;
             // 
             // label22
             // 
@@ -654,6 +657,7 @@ namespace SW25.GUI
             this.label22.TabIndex = 497;
             this.label22.Text = "Inrail Gripper In";
             this.label22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label22.Visible = false;
             // 
             // btn_Wait_InRail
             // 
@@ -682,13 +686,14 @@ namespace SW25.GUI
             this.btn_unLoading_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_unLoading_InRail.ForeColor = System.Drawing.Color.White;
             this.btn_unLoading_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_unLoading_InRail.Location = new System.Drawing.Point(1132, 815);
+            this.btn_unLoading_InRail.Location = new System.Drawing.Point(1201, 785);
             this.btn_unLoading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_unLoading_InRail.Name = "btn_unLoading_InRail";
             this.btn_unLoading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_unLoading_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_unLoading_InRail.Size = new System.Drawing.Size(142, 110);
             this.btn_unLoading_InRail.TabIndex = 511;
-            this.btn_unLoading_InRail.Text = "Un\r\nLoading";
+            this.btn_unLoading_InRail.Text = "UnLoading";
+            this.btn_unLoading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_unLoading_InRail.UseVisualStyleBackColor = false;
             // 
             // btn_Loading_InConveyor
@@ -700,13 +705,14 @@ namespace SW25.GUI
             this.btn_Loading_InConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Loading_InConveyor.ForeColor = System.Drawing.Color.White;
             this.btn_Loading_InConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Loading_InConveyor.Location = new System.Drawing.Point(454, 815);
+            this.btn_Loading_InConveyor.Location = new System.Drawing.Point(209, 785);
             this.btn_Loading_InConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Loading_InConveyor.Name = "btn_Loading_InConveyor";
             this.btn_Loading_InConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Loading_InConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_Loading_InConveyor.Size = new System.Drawing.Size(142, 110);
             this.btn_Loading_InConveyor.TabIndex = 510;
             this.btn_Loading_InConveyor.Text = "Loading";
+            this.btn_Loading_InConveyor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Loading_InConveyor.UseVisualStyleBackColor = false;
             // 
             // btn_Send_InRail
@@ -718,13 +724,14 @@ namespace SW25.GUI
             this.btn_Send_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Send_InRail.ForeColor = System.Drawing.Color.White;
             this.btn_Send_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Send_InRail.Location = new System.Drawing.Point(334, 815);
+            this.btn_Send_InRail.Location = new System.Drawing.Point(533, 785);
             this.btn_Send_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Send_InRail.Name = "btn_Send_InRail";
             this.btn_Send_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Send_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Send_InRail.Size = new System.Drawing.Size(142, 110);
             this.btn_Send_InRail.TabIndex = 509;
             this.btn_Send_InRail.Text = "Send In-Rail";
+            this.btn_Send_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Send_InRail.UseVisualStyleBackColor = false;
             // 
             // btn_Align_InRail
@@ -736,13 +743,14 @@ namespace SW25.GUI
             this.btn_Align_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Align_InRail.ForeColor = System.Drawing.Color.White;
             this.btn_Align_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Align_InRail.Location = new System.Drawing.Point(1012, 815);
+            this.btn_Align_InRail.Location = new System.Drawing.Point(1039, 785);
             this.btn_Align_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Align_InRail.Name = "btn_Align_InRail";
             this.btn_Align_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Align_InRail.Size = new System.Drawing.Size(100, 80);
+            this.btn_Align_InRail.Size = new System.Drawing.Size(142, 110);
             this.btn_Align_InRail.TabIndex = 502;
             this.btn_Align_InRail.Text = "Align";
+            this.btn_Align_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Align_InRail.UseVisualStyleBackColor = false;
             // 
             // btn_BarcodeRead_InConv
@@ -755,10 +763,10 @@ namespace SW25.GUI
             this.btn_BarcodeRead_InConv.ForeColor = System.Drawing.Color.White;
             this.btn_BarcodeRead_InConv.Image = global::SW25.Properties.Resources.Barcode;
             this.btn_BarcodeRead_InConv.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(161, 785);
+            this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(371, 785);
             this.btn_BarcodeRead_InConv.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_BarcodeRead_InConv.Name = "btn_BarcodeRead_InConv";
-            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(153, 110);
+            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(142, 110);
             this.btn_BarcodeRead_InConv.TabIndex = 506;
             this.btn_BarcodeRead_InConv.Text = "Barcode Read";
             this.btn_BarcodeRead_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;

@@ -86,6 +86,9 @@ namespace SW25.GUI
             lbl_InRail_Air.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_AIR)];
             lbl_InRail_Vacuum.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_VACUUM)];
             lbl_InRail_VacuumBreak.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_VACBREAK)];
+            lbl_InRail_Gripper_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_IN)];
+            lbl_InRail_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_IN_CHECK)];
+            lbl_InRail_On.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_ON_CHECK)];
 
             //InConv I/O
             lbl_InConv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INCONV_IN)];

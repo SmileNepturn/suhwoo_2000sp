@@ -35,16 +35,16 @@ namespace SW25.GUI
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
             this.lbl_Loadcell_Low2 = new SwComponent.ExLabel2();
+            this.lbl_IV2_All = new SwComponent.ExLabel2();
+            this.lbl_IV2_Error = new SwComponent.ExLabel2();
             this.lbl_Air2 = new SwComponent.ExLabel2();
             this.lbl_Loadcell_Normal2 = new SwComponent.ExLabel2();
+            this.lbl_IV2_Busy = new SwComponent.ExLabel2();
             this.lbl_Vacuum2 = new SwComponent.ExLabel2();
             this.lbl_Loadcell_High2 = new SwComponent.ExLabel2();
             this.lbl_IV1_All = new SwComponent.ExLabel2();
             this.lbl_IV1_Busy = new SwComponent.ExLabel2();
             this.lbl_IV1_Error = new SwComponent.ExLabel2();
-            this.lbl_IV2_All = new SwComponent.ExLabel2();
-            this.lbl_IV2_Busy = new SwComponent.ExLabel2();
-            this.lbl_IV2_Error = new SwComponent.ExLabel2();
             this.lbl_Air1 = new SwComponent.ExLabel2();
             this.lbl_Vacuum1 = new SwComponent.ExLabel2();
             this.exPanel1 = new SwComponent.ExPanel();
@@ -92,6 +92,8 @@ namespace SW25.GUI
             this.lbl_Loadcell_High = new SwComponent.ExLabel2();
             this.lbl_Loadcell_Normal = new SwComponent.ExLabel2();
             this.lbl_Loadcell = new SwComponent.ExLabel2();
+            this.exLabel21 = new SwComponent.ExLabel2();
+            this.exLabel22 = new SwComponent.ExLabel2();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.exPanel1.SuspendLayout();
@@ -112,17 +114,15 @@ namespace SW25.GUI
             // pnl_View
             // 
             this.pnl_View.BackColor = System.Drawing.Color.White;
+            this.pnl_View.Controls.Add(this.exLabel22);
             this.pnl_View.Controls.Add(this.lbl_Loadcell_Low2);
             this.pnl_View.Controls.Add(this.lbl_Air2);
             this.pnl_View.Controls.Add(this.lbl_Loadcell_Normal2);
             this.pnl_View.Controls.Add(this.lbl_Vacuum2);
-            this.pnl_View.Controls.Add(this.lbl_Loadcell_High2);
             this.pnl_View.Controls.Add(this.lbl_IV1_All);
-            this.pnl_View.Controls.Add(this.lbl_IV1_Busy);
             this.pnl_View.Controls.Add(this.lbl_IV1_Error);
-            this.pnl_View.Controls.Add(this.lbl_IV2_All);
-            this.pnl_View.Controls.Add(this.lbl_IV2_Busy);
-            this.pnl_View.Controls.Add(this.lbl_IV2_Error);
+            this.pnl_View.Controls.Add(this.lbl_Loadcell_High2);
+            this.pnl_View.Controls.Add(this.lbl_IV1_Busy);
             this.pnl_View.Controls.Add(this.lbl_Air1);
             this.pnl_View.Controls.Add(this.lbl_Vacuum1);
             this.pnl_View.Controls.Add(this.exPanel1);
@@ -176,6 +176,44 @@ namespace SW25.GUI
             this.lbl_Loadcell_Low2.Text = "LOW";
             this.lbl_Loadcell_Low2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lbl_IV2_All
+            // 
+            this.lbl_IV2_All.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_IV2_All.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_IV2_All.BorderWidth = 1;
+            this.lbl_IV2_All.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_IV2_All.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_IV2_All.CornerRadius = 0;
+            this.lbl_IV2_All.DrawFill = true;
+            this.lbl_IV2_All.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_IV2_All.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IV2_All.Location = new System.Drawing.Point(75, 378);
+            this.lbl_IV2_All.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.lbl_IV2_All.Name = "lbl_IV2_All";
+            this.lbl_IV2_All.Size = new System.Drawing.Size(88, 26);
+            this.lbl_IV2_All.TabIndex = 525;
+            this.lbl_IV2_All.Text = "IV-2 All";
+            this.lbl_IV2_All.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_IV2_Error
+            // 
+            this.lbl_IV2_Error.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_IV2_Error.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_IV2_Error.BorderWidth = 1;
+            this.lbl_IV2_Error.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_IV2_Error.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_IV2_Error.CornerRadius = 0;
+            this.lbl_IV2_Error.DrawFill = true;
+            this.lbl_IV2_Error.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_IV2_Error.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IV2_Error.Location = new System.Drawing.Point(75, 426);
+            this.lbl_IV2_Error.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.lbl_IV2_Error.Name = "lbl_IV2_Error";
+            this.lbl_IV2_Error.Size = new System.Drawing.Size(88, 26);
+            this.lbl_IV2_Error.TabIndex = 523;
+            this.lbl_IV2_Error.Text = "IV-2 Error";
+            this.lbl_IV2_Error.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // lbl_Air2
             // 
             this.lbl_Air2.BackColor = System.Drawing.SystemColors.Control;
@@ -187,7 +225,7 @@ namespace SW25.GUI
             this.lbl_Air2.DrawFill = true;
             this.lbl_Air2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_Air2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Air2.Location = new System.Drawing.Point(787, 315);
+            this.lbl_Air2.Location = new System.Drawing.Point(781, 506);
             this.lbl_Air2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_Air2.Name = "lbl_Air2";
             this.lbl_Air2.Size = new System.Drawing.Size(99, 26);
@@ -214,6 +252,25 @@ namespace SW25.GUI
             this.lbl_Loadcell_Normal2.Text = "NORMAL";
             this.lbl_Loadcell_Normal2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // lbl_IV2_Busy
+            // 
+            this.lbl_IV2_Busy.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_IV2_Busy.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_IV2_Busy.BorderWidth = 1;
+            this.lbl_IV2_Busy.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_IV2_Busy.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_IV2_Busy.CornerRadius = 0;
+            this.lbl_IV2_Busy.DrawFill = true;
+            this.lbl_IV2_Busy.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_IV2_Busy.ForeColor = System.Drawing.Color.Black;
+            this.lbl_IV2_Busy.Location = new System.Drawing.Point(75, 402);
+            this.lbl_IV2_Busy.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.lbl_IV2_Busy.Name = "lbl_IV2_Busy";
+            this.lbl_IV2_Busy.Size = new System.Drawing.Size(88, 26);
+            this.lbl_IV2_Busy.TabIndex = 524;
+            this.lbl_IV2_Busy.Text = "IV-2 Busy";
+            this.lbl_IV2_Busy.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // lbl_Vacuum2
             // 
             this.lbl_Vacuum2.BackColor = System.Drawing.SystemColors.Control;
@@ -225,7 +282,7 @@ namespace SW25.GUI
             this.lbl_Vacuum2.DrawFill = true;
             this.lbl_Vacuum2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_Vacuum2.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Vacuum2.Location = new System.Drawing.Point(787, 344);
+            this.lbl_Vacuum2.Location = new System.Drawing.Point(781, 535);
             this.lbl_Vacuum2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_Vacuum2.Name = "lbl_Vacuum2";
             this.lbl_Vacuum2.Size = new System.Drawing.Size(99, 26);
@@ -259,14 +316,14 @@ namespace SW25.GUI
             this.lbl_IV1_All.BorderWidth = 1;
             this.lbl_IV1_All.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_IV1_All.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV1_All.CornerRadius = 15;
+            this.lbl_IV1_All.CornerRadius = 0;
             this.lbl_IV1_All.DrawFill = true;
             this.lbl_IV1_All.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_IV1_All.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV1_All.Location = new System.Drawing.Point(787, 386);
+            this.lbl_IV1_All.Location = new System.Drawing.Point(1266, 558);
             this.lbl_IV1_All.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_IV1_All.Name = "lbl_IV1_All";
-            this.lbl_IV1_All.Size = new System.Drawing.Size(99, 26);
+            this.lbl_IV1_All.Size = new System.Drawing.Size(88, 26);
             this.lbl_IV1_All.TabIndex = 528;
             this.lbl_IV1_All.Text = "IV-1 All";
             this.lbl_IV1_All.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -278,14 +335,14 @@ namespace SW25.GUI
             this.lbl_IV1_Busy.BorderWidth = 1;
             this.lbl_IV1_Busy.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_IV1_Busy.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV1_Busy.CornerRadius = 15;
+            this.lbl_IV1_Busy.CornerRadius = 0;
             this.lbl_IV1_Busy.DrawFill = true;
             this.lbl_IV1_Busy.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_IV1_Busy.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV1_Busy.Location = new System.Drawing.Point(787, 415);
+            this.lbl_IV1_Busy.Location = new System.Drawing.Point(1266, 582);
             this.lbl_IV1_Busy.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_IV1_Busy.Name = "lbl_IV1_Busy";
-            this.lbl_IV1_Busy.Size = new System.Drawing.Size(99, 26);
+            this.lbl_IV1_Busy.Size = new System.Drawing.Size(88, 26);
             this.lbl_IV1_Busy.TabIndex = 527;
             this.lbl_IV1_Busy.Text = "IV-1 Busy";
             this.lbl_IV1_Busy.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -297,74 +354,17 @@ namespace SW25.GUI
             this.lbl_IV1_Error.BorderWidth = 1;
             this.lbl_IV1_Error.CornerMode = SwComponent.CornerMode.Bevel;
             this.lbl_IV1_Error.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV1_Error.CornerRadius = 15;
+            this.lbl_IV1_Error.CornerRadius = 0;
             this.lbl_IV1_Error.DrawFill = true;
             this.lbl_IV1_Error.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_IV1_Error.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV1_Error.Location = new System.Drawing.Point(787, 444);
+            this.lbl_IV1_Error.Location = new System.Drawing.Point(1266, 606);
             this.lbl_IV1_Error.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_IV1_Error.Name = "lbl_IV1_Error";
-            this.lbl_IV1_Error.Size = new System.Drawing.Size(99, 26);
+            this.lbl_IV1_Error.Size = new System.Drawing.Size(88, 26);
             this.lbl_IV1_Error.TabIndex = 526;
             this.lbl_IV1_Error.Text = "IV-1 Error";
             this.lbl_IV1_Error.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_IV2_All
-            // 
-            this.lbl_IV2_All.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_IV2_All.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_IV2_All.BorderWidth = 1;
-            this.lbl_IV2_All.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_IV2_All.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV2_All.CornerRadius = 15;
-            this.lbl_IV2_All.DrawFill = true;
-            this.lbl_IV2_All.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_IV2_All.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV2_All.Location = new System.Drawing.Point(787, 487);
-            this.lbl_IV2_All.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.lbl_IV2_All.Name = "lbl_IV2_All";
-            this.lbl_IV2_All.Size = new System.Drawing.Size(99, 26);
-            this.lbl_IV2_All.TabIndex = 525;
-            this.lbl_IV2_All.Text = "IV-2 All";
-            this.lbl_IV2_All.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_IV2_Busy
-            // 
-            this.lbl_IV2_Busy.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_IV2_Busy.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_IV2_Busy.BorderWidth = 1;
-            this.lbl_IV2_Busy.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_IV2_Busy.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV2_Busy.CornerRadius = 15;
-            this.lbl_IV2_Busy.DrawFill = true;
-            this.lbl_IV2_Busy.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_IV2_Busy.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV2_Busy.Location = new System.Drawing.Point(787, 516);
-            this.lbl_IV2_Busy.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.lbl_IV2_Busy.Name = "lbl_IV2_Busy";
-            this.lbl_IV2_Busy.Size = new System.Drawing.Size(99, 26);
-            this.lbl_IV2_Busy.TabIndex = 524;
-            this.lbl_IV2_Busy.Text = "IV-2 Busy";
-            this.lbl_IV2_Busy.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_IV2_Error
-            // 
-            this.lbl_IV2_Error.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_IV2_Error.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_IV2_Error.BorderWidth = 1;
-            this.lbl_IV2_Error.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_IV2_Error.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_IV2_Error.CornerRadius = 15;
-            this.lbl_IV2_Error.DrawFill = true;
-            this.lbl_IV2_Error.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_IV2_Error.ForeColor = System.Drawing.Color.Black;
-            this.lbl_IV2_Error.Location = new System.Drawing.Point(787, 545);
-            this.lbl_IV2_Error.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
-            this.lbl_IV2_Error.Name = "lbl_IV2_Error";
-            this.lbl_IV2_Error.Size = new System.Drawing.Size(99, 26);
-            this.lbl_IV2_Error.TabIndex = 523;
-            this.lbl_IV2_Error.Text = "IV-2 Error";
-            this.lbl_IV2_Error.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Air1
             // 
@@ -377,7 +377,7 @@ namespace SW25.GUI
             this.lbl_Air1.DrawFill = true;
             this.lbl_Air1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_Air1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Air1.Location = new System.Drawing.Point(124, 315);
+            this.lbl_Air1.Location = new System.Drawing.Point(118, 506);
             this.lbl_Air1.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_Air1.Name = "lbl_Air1";
             this.lbl_Air1.Size = new System.Drawing.Size(86, 26);
@@ -396,7 +396,7 @@ namespace SW25.GUI
             this.lbl_Vacuum1.DrawFill = true;
             this.lbl_Vacuum1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_Vacuum1.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Vacuum1.Location = new System.Drawing.Point(124, 346);
+            this.lbl_Vacuum1.Location = new System.Drawing.Point(118, 537);
             this.lbl_Vacuum1.Name = "lbl_Vacuum1";
             this.lbl_Vacuum1.Size = new System.Drawing.Size(86, 26);
             this.lbl_Vacuum1.TabIndex = 521;
@@ -713,7 +713,7 @@ namespace SW25.GUI
             this.btn_BottomCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_BottomCleaning_Picker2.ForeColor = System.Drawing.Color.White;
             this.btn_BottomCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_BottomCleaning_Picker2.Location = new System.Drawing.Point(1232, 543);
+            this.btn_BottomCleaning_Picker2.Location = new System.Drawing.Point(1390, 544);
             this.btn_BottomCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_BottomCleaning_Picker2.Name = "btn_BottomCleaning_Picker2";
             this.btn_BottomCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
@@ -732,11 +732,12 @@ namespace SW25.GUI
             this.btn_DryCheck_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_DryCheck_Picker2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_DryCheck_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_DryCheck_Picker2.Image = global::SW25.Properties.Resources.check;
             this.btn_DryCheck_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_DryCheck_Picker2.Location = new System.Drawing.Point(1390, 301);
             this.btn_DryCheck_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_DryCheck_Picker2.Name = "btn_DryCheck_Picker2";
-            this.btn_DryCheck_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_DryCheck_Picker2.Padding = new System.Windows.Forms.Padding(0, 5, 0, 5);
             this.btn_DryCheck_Picker2.Size = new System.Drawing.Size(138, 110);
             this.btn_DryCheck_Picker2.TabIndex = 508;
             this.btn_DryCheck_Picker2.Text = "Check Dryer";
@@ -1023,7 +1024,11 @@ namespace SW25.GUI
             // panel4
             // 
             this.panel4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel4.BackgroundImage")));
+            this.panel4.Controls.Add(this.exLabel21);
+            this.panel4.Controls.Add(this.lbl_IV2_Error);
+            this.panel4.Controls.Add(this.lbl_IV2_All);
             this.panel4.Controls.Add(this.exLabel219);
+            this.panel4.Controls.Add(this.lbl_IV2_Busy);
             this.panel4.Location = new System.Drawing.Point(856, 180);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(363, 549);
@@ -1174,6 +1179,46 @@ namespace SW25.GUI
             this.lbl_Loadcell.Text = "Loadcell ";
             this.lbl_Loadcell.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // exLabel21
+            // 
+            this.exLabel21.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel21.BorderColor = System.Drawing.Color.Gray;
+            this.exLabel21.BorderWidth = 1;
+            this.exLabel21.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel21.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.exLabel21.CornerRadius = 45;
+            this.exLabel21.DrawFill = true;
+            this.exLabel21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel21.ForeColor = System.Drawing.Color.Black;
+            this.exLabel21.Location = new System.Drawing.Point(160, 378);
+            this.exLabel21.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel21.Name = "exLabel21";
+            this.exLabel21.Padding = new System.Windows.Forms.Padding(0, 0, 10, 0);
+            this.exLabel21.Size = new System.Drawing.Size(83, 74);
+            this.exLabel21.TabIndex = 543;
+            this.exLabel21.Text = "IV-2";
+            this.exLabel21.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // exLabel22
+            // 
+            this.exLabel22.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel22.BorderColor = System.Drawing.Color.Gray;
+            this.exLabel22.BorderWidth = 1;
+            this.exLabel22.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel22.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel22.CornerRadius = 45;
+            this.exLabel22.DrawFill = true;
+            this.exLabel22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.exLabel22.ForeColor = System.Drawing.Color.Black;
+            this.exLabel22.Location = new System.Drawing.Point(1185, 558);
+            this.exLabel22.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
+            this.exLabel22.Name = "exLabel22";
+            this.exLabel22.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.exLabel22.Size = new System.Drawing.Size(83, 74);
+            this.exLabel22.TabIndex = 544;
+            this.exLabel22.Text = "IV-1";
+            this.exLabel22.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // VwManual_Picker
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1257,5 +1302,7 @@ namespace SW25.GUI
         private SwComponent.ExLabel2 lbl_Loadcell_Normal2;
         private SwComponent.ExLabel2 lbl_Loadcell_High2;
         private SwComponent.ExLabel2 exLabel219;
+        private SwComponent.ExLabel2 exLabel22;
+        private SwComponent.ExLabel2 exLabel21;
     }
 }

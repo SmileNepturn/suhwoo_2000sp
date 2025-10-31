@@ -1320,6 +1320,12 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\warmup_.png" />
+    <None Include="Resources\check.png" />
+    <None Include="Resources\check_dry.png" />
+    <None Include="Resources\unloading_rail.png" />
+    <None Include="Resources\loading.png" />
+    <None Include="Resources\unloading.png" />
     <None Include="Resources\up.png" />
     <None Include="Resources\Barcode.png" />
     <None Include="Resources\STAGE.png" />

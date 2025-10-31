@@ -34,17 +34,17 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_General));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.btn_Homming = new System.Windows.Forms.Button();
-            this.btn_Safety = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
             this.exLabel7 = new SwComponent.ExLabel();
             this.exLabel6 = new SwComponent.ExLabel();
             this.exLabel5 = new SwComponent.ExLabel();
             this.exLabel4 = new SwComponent.ExLabel();
             this.exLabel3 = new SwComponent.ExLabel();
             this.exLabel2 = new SwComponent.ExLabel();
+            this.button3 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
+            this.btn_Homming = new System.Windows.Forms.Button();
+            this.btn_Safety = new System.Windows.Forms.Button();
+            this.button4 = new System.Windows.Forms.Button();
             this.pnl_All = new System.Windows.Forms.Panel();
             this.exLabel1 = new SwComponent.ExLabel();
             this.pnl_Stage1 = new System.Windows.Forms.Panel();
@@ -90,105 +90,6 @@ namespace SW25.GUI
             this.pnl_View.Name = "pnl_View";
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
-            // 
-            // button3
-            // 
-            this.button3.BackColor = System.Drawing.Color.Gray;
-            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Image = global::SW25.Properties.Resources.motor_off;
-            this.button3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button3.Location = new System.Drawing.Point(1277, 20);
-            this.button3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(200, 120);
-            this.button3.TabIndex = 484;
-            this.button3.Text = " ALL  \r\nSERVO\r\nOFF  ";
-            this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button3.UseVisualStyleBackColor = false;
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.Gray;
-            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Image = global::SW25.Properties.Resources.motor_on;
-            this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(1057, 20);
-            this.button2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(200, 120);
-            this.button2.TabIndex = 485;
-            this.button2.Text = " ALL  \r\nSERVO\r\nON   ";
-            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button2.UseVisualStyleBackColor = false;
-            // 
-            // btn_Homming
-            // 
-            this.btn_Homming.BackColor = System.Drawing.Color.Gray;
-            this.btn_Homming.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Homming.FlatAppearance.BorderSize = 0;
-            this.btn_Homming.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Homming.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Homming.ForeColor = System.Drawing.Color.White;
-            this.btn_Homming.Image = global::SW25.Properties.Resources.initial2;
-            this.btn_Homming.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Homming.Location = new System.Drawing.Point(847, 20);
-            this.btn_Homming.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Homming.Name = "btn_Homming";
-            this.btn_Homming.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Homming.Size = new System.Drawing.Size(190, 120);
-            this.btn_Homming.TabIndex = 504;
-            this.btn_Homming.Text = "ALL HOMING";
-            this.btn_Homming.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_Homming.UseVisualStyleBackColor = false;
-            // 
-            // btn_Safety
-            // 
-            this.btn_Safety.BackColor = System.Drawing.Color.Gray;
-            this.btn_Safety.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Safety.FlatAppearance.BorderSize = 0;
-            this.btn_Safety.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Safety.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Safety.ForeColor = System.Drawing.Color.White;
-            this.btn_Safety.Image = global::SW25.Properties.Resources.Safty_Icon;
-            this.btn_Safety.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_Safety.Location = new System.Drawing.Point(180, 20);
-            this.btn_Safety.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_Safety.Name = "btn_Safety";
-            this.btn_Safety.Padding = new System.Windows.Forms.Padding(0, 10, 0, 5);
-            this.btn_Safety.Size = new System.Drawing.Size(130, 120);
-            this.btn_Safety.TabIndex = 481;
-            this.btn_Safety.Text = "SAFETY";
-            this.btn_Safety.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_Safety.UseVisualStyleBackColor = false;
-            this.btn_Safety.Click += new System.EventHandler(this.btn_Safety_Click);
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.Gray;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Image = ((System.Drawing.Image)(resources.GetObject("button4.Image")));
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button4.Location = new System.Drawing.Point(330, 20);
-            this.button4.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.button4.Name = "button4";
-            this.button4.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.button4.Size = new System.Drawing.Size(130, 120);
-            this.button4.TabIndex = 483;
-            this.button4.Text = "ROOM LAMP";
-            this.button4.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.button4.UseVisualStyleBackColor = false;
             // 
             // exLabel7
             // 
@@ -315,6 +216,105 @@ namespace SW25.GUI
             this.exLabel2.Size = new System.Drawing.Size(145, 24);
             this.exLabel2.TabIndex = 498;
             this.exLabel2.Text = "OUT CONVEYER";
+            // 
+            // button3
+            // 
+            this.button3.BackColor = System.Drawing.Color.Gray;
+            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button3.FlatAppearance.BorderSize = 0;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button3.ForeColor = System.Drawing.Color.White;
+            this.button3.Image = ((System.Drawing.Image)(resources.GetObject("button3.Image")));
+            this.button3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button3.Location = new System.Drawing.Point(1277, 20);
+            this.button3.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(200, 120);
+            this.button3.TabIndex = 484;
+            this.button3.Text = " ALL  \r\nSERVO\r\nOFF  ";
+            this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button3.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.Gray;
+            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button2.FlatAppearance.BorderSize = 0;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button2.ForeColor = System.Drawing.Color.White;
+            this.button2.Image = ((System.Drawing.Image)(resources.GetObject("button2.Image")));
+            this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button2.Location = new System.Drawing.Point(1057, 20);
+            this.button2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(200, 120);
+            this.button2.TabIndex = 485;
+            this.button2.Text = " ALL  \r\nSERVO\r\nON   ";
+            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.button2.UseVisualStyleBackColor = false;
+            // 
+            // btn_Homming
+            // 
+            this.btn_Homming.BackColor = System.Drawing.Color.Gray;
+            this.btn_Homming.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Homming.FlatAppearance.BorderSize = 0;
+            this.btn_Homming.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Homming.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Homming.ForeColor = System.Drawing.Color.White;
+            this.btn_Homming.Image = global::SW25.Properties.Resources.initial2;
+            this.btn_Homming.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Homming.Location = new System.Drawing.Point(847, 20);
+            this.btn_Homming.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Homming.Name = "btn_Homming";
+            this.btn_Homming.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_Homming.Size = new System.Drawing.Size(190, 120);
+            this.btn_Homming.TabIndex = 504;
+            this.btn_Homming.Text = "ALL HOMING";
+            this.btn_Homming.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Homming.UseVisualStyleBackColor = false;
+            // 
+            // btn_Safety
+            // 
+            this.btn_Safety.BackColor = System.Drawing.Color.Gray;
+            this.btn_Safety.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Safety.FlatAppearance.BorderSize = 0;
+            this.btn_Safety.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Safety.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Safety.ForeColor = System.Drawing.Color.White;
+            this.btn_Safety.Image = ((System.Drawing.Image)(resources.GetObject("btn_Safety.Image")));
+            this.btn_Safety.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_Safety.Location = new System.Drawing.Point(180, 20);
+            this.btn_Safety.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Safety.Name = "btn_Safety";
+            this.btn_Safety.Padding = new System.Windows.Forms.Padding(0, 10, 0, 5);
+            this.btn_Safety.Size = new System.Drawing.Size(130, 120);
+            this.btn_Safety.TabIndex = 481;
+            this.btn_Safety.Text = "SAFETY";
+            this.btn_Safety.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Safety.UseVisualStyleBackColor = false;
+            this.btn_Safety.Click += new System.EventHandler(this.btn_Safety_Click);
+            // 
+            // button4
+            // 
+            this.button4.BackColor = System.Drawing.Color.Gray;
+            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.button4.FlatAppearance.BorderSize = 0;
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.button4.ForeColor = System.Drawing.Color.White;
+            this.button4.Image = ((System.Drawing.Image)(resources.GetObject("button4.Image")));
+            this.button4.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.button4.Location = new System.Drawing.Point(330, 20);
+            this.button4.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.button4.Name = "button4";
+            this.button4.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.button4.Size = new System.Drawing.Size(130, 120);
+            this.button4.TabIndex = 483;
+            this.button4.Text = "ROOM LAMP";
+            this.button4.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.button4.UseVisualStyleBackColor = false;
             // 
             // pnl_All
             // 
@@ -450,12 +450,12 @@ namespace SW25.GUI
             this.btn_WarmUp.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_WarmUp.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_WarmUp.ForeColor = System.Drawing.Color.White;
-            this.btn_WarmUp.Image = global::SW25.Properties.Resources.Warm_Icon;
+            this.btn_WarmUp.Image = global::SW25.Properties.Resources.warmup_;
             this.btn_WarmUp.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_WarmUp.Location = new System.Drawing.Point(30, 20);
             this.btn_WarmUp.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_WarmUp.Name = "btn_WarmUp";
-            this.btn_WarmUp.Padding = new System.Windows.Forms.Padding(0, 10, 0, 5);
+            this.btn_WarmUp.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
             this.btn_WarmUp.Size = new System.Drawing.Size(130, 120);
             this.btn_WarmUp.TabIndex = 482;
             this.btn_WarmUp.Text = "WARM UP";

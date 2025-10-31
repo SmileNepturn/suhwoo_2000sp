@@ -69,7 +69,7 @@ namespace SW25.GUI
             this.btn_Edit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Edit.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Edit.ForeColor = System.Drawing.Color.Black;
-            this.btn_Edit.Location = new System.Drawing.Point(30, 800);
+            this.btn_Edit.Location = new System.Drawing.Point(851, 756);
             this.btn_Edit.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Edit.Name = "btn_Edit";
             this.btn_Edit.Size = new System.Drawing.Size(160, 85);
@@ -86,10 +86,10 @@ namespace SW25.GUI
             this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(0, 70);
+            this.btn_Save.Location = new System.Drawing.Point(0, 100);
             this.btn_Save.Margin = new System.Windows.Forms.Padding(40, 20, 0, 0);
             this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(110, 55);
+            this.btn_Save.Size = new System.Drawing.Size(110, 80);
             this.btn_Save.TabIndex = 351;
             this.btn_Save.Text = "SAVE";
             this.btn_Save.UseVisualStyleBackColor = false;
@@ -106,7 +106,7 @@ namespace SW25.GUI
             this.btn_List.Location = new System.Drawing.Point(0, 0);
             this.btn_List.Margin = new System.Windows.Forms.Padding(40, 20, 0, 0);
             this.btn_List.Name = "btn_List";
-            this.btn_List.Size = new System.Drawing.Size(110, 55);
+            this.btn_List.Size = new System.Drawing.Size(110, 80);
             this.btn_List.TabIndex = 351;
             this.btn_List.Text = "LIST";
             this.btn_List.UseVisualStyleBackColor = false;

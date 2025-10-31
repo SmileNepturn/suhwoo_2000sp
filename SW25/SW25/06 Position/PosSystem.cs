@@ -120,7 +120,8 @@ namespace SW25
         public double Picker2_PlaceDry_Z;       // PICKER2_Z Dryer 내려놓는 위치
         public double Picker2_PlaceDry_R;       // PICKER2_R Dryer에 내려놓을 때 회전 위치
         public double Picker2_VisionDry1_X;     // PICKER2_X Dryer 제품 안착 IV 체크 위치1
-        public double Picker2_VisionDry_Z;      // PICKER2_Z
+        public double Picker2_VisionDry_Z;      // PICKER2_Z Dryer 제품 안착 IV 체크 Z축 위치
+        public double Picker2_VisionDry_R;      // PICKER2_R Dryer 제품 안착 IV 체크 R축 위치
         public double Picker2_VisionDry2_X;     // PICKER2_X Dryer 제품 안착 IV 체크 위치2
 
         // Dryer

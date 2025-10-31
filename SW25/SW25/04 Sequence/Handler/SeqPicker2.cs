@@ -655,7 +655,7 @@ namespace SW25.Sequence
                         if (Check_LoadCellHigh() || Check_LoadCellNormal() || Check_StageVacuum(_nPlaceStage))
                         {
                             _EStop();               // 축 이동을 긴급 정지 시킨다.
-                            _tmrMove.Restart();     // 축 정지 Timer
+                            _tmrAction.Restart();     // 축 정지 Timer
 
                             // 진공압이 형성되었다면 정상 처리
                             if (Check_StageVacuum(_nPlaceStage))
@@ -699,9 +699,9 @@ namespace SW25.Sequence
                         }
 
                         // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
-                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (3 * 1000))   // 
                         {
-                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrAction.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
                             _Error(_axZ, "Z-Axis EStop Timeover");
                             break;
                         }
@@ -1097,7 +1097,7 @@ namespace SW25.Sequence
                             // Load-Cell이 지정한 Load를 넘어섰다면, 지정된 Teaching 위치가 아니더라도 정지 시킨다.
 
                             _EStop();               // 축 이동을 긴급 정지 시킨다.
-                            _tmrMove.Restart();     // 축 정지 Timer
+                            _tmrAction.Restart();     // 축 정지 Timer
 
                             _Log("Detected Load-Cell Limit Sensor");
                             // _Log("Detected Load-Cell Limit error, goto Exception process");
@@ -1126,9 +1126,9 @@ namespace SW25.Sequence
                         }
 
                         // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
-                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (3 * 1000))   // 
                         {
-                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrAction.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
                             _Error(_axZ, "Z-Axis EStop Timeover");
                             break;
                         }
@@ -1724,7 +1724,7 @@ namespace SW25.Sequence
                     {
                         // Swing 이동 지령
                         _ioBTCleanSwing.Set(!_bDirFlag);    // true : ON,  false : OFF
-                        _tmrMove.Restart();                 // Swing 이동 완료를 감지하기 위한 시간 
+                        _tmrAction.Restart();                 // Swing 이동 완료를 감지하기 위한 시간 
                      
                         _step++;
                     }
@@ -1734,7 +1734,7 @@ namespace SW25.Sequence
                 case STEP_LOOP + 1:  // X축 이동완료 확인
                     {
                         // Swing 동작이 완료되는 시간을 기다렸다가 다음 동작으로 넘어간다.
-                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (3 * 1000))   // 
                         {
                             _nCleanCount++;                 // Clean 횟수 증가
 
@@ -1762,7 +1762,7 @@ namespace SW25.Sequence
                         _ioBTCleanAir.Set(false);        // Air Blower off
                         _ioBTCleanWater.Set(false);      // 물을 중지시킨다.
                         _ioBTCleanSwing.Set(false);      // 초기 상태로 이동시킨다.
-                        _tmrMove.Restart();              // 물이 완전히 Off 되는 시간을 대기하기위해 
+                        _tmrAction.Restart();              // 물이 완전히 Off 되는 시간을 대기하기위해 
 
                         _step++;
                     }
@@ -1772,7 +1772,7 @@ namespace SW25.Sequence
                 case STEP_ACTION2 + 1:          // Air와 Water를 꺼주고 대기
                     {
                         // Swing 동작 대기시간만큼 Air + Water가 중지되는 시간으로 삼아서 대기한다.
-                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (3 * 1000))   // 
                         {
 
                             _step++;
@@ -1856,7 +1856,15 @@ namespace SW25.Sequence
                 case STEP_READY:  // Interlock check
                     {
 
-                        // 1. Picker에 제품 정보가 존재하지 않는가 ? -> 작업 불가능
+                        // 1. Dryer에 이미 자재 데이터가 존재한다면 수행 불가
+                        if ( _pSeqDryer.Check_StripExist() )
+                        {
+                            _Log("Already Exist Strip data in Dryer");
+                            _Error(EErr.DRYER_DATA_MISSING_ERROR, "Already Exist Strip data in Dryer");    // Dryer 상황과 자재 데이터간에 일치하지 않는다.
+                            break;
+                        }
+
+                        // 2. Picker에 제품 정보가 존재하지 않는가 ? -> 작업 불가능
                         if (!Check_StripExist(false))
                         {
                             _Log("Not Exist Strip data");
@@ -1864,7 +1872,7 @@ namespace SW25.Sequence
                             break;
                         }
 
-                        // 2. Picker에 제품이 존재하지 않는가 ? -> 작업 불가능, Alarm 발생
+                        // 3. Picker에 제품이 존재하지 않는가 ? -> 작업 불가능, Alarm 발생
                         if (!Check_Vacuum())
                         {
                             _Log("Not Detected Vacuum on");
@@ -1873,16 +1881,52 @@ namespace SW25.Sequence
                         }
 
 
-                        // 3. Dryer Z축이 Wait 위치가 아니면 수행 불가
-                        // 4. Dryer Shutter가 Open 상태가 아니면 수행 불가
-                        // 5. Dryer Pickup Guide가 Open 되지 않은면 수행 불가
+                        // 4. Dryer Z축이 Wait 위치가 아니면 수행 불가
+                        if ( !_pSeqDryer.Check_ZWaitPos() )
+                        {
+                            _Log("Dryer Z axis is Not Wait position");
+                            _Error(EErr.DRYER_Z_AXIS_NOT_WAIT_EROR, "Z-Axis Not Saftey wait position");    // Dryer Z축이 대기 위치가 아니다.
+                            break;
+                        }
+
+                        // 5. Dryer Swing축이 Wait 위치가 아니면 수행 불가
+                        if (!_pSeqDryer.Check_SwingWaitPos())
+                        {
+                            _Log("Dryer Swing axis is Not Wait position");
+                            _Error(EErr.DRYER_SWING_NOT_WAIT_EROR, "Swing-Axis Not Saftey wait position");    // Dryer Swing 축이 대기 위치가 아니다.
+                            break;
+                        }
+
+                        // 6. Dryer Pusher축이 Wait 위치가 아니면 수행 불가
+                        if (!_pSeqDryer.Check_PusherWaitPos())
+                        {
+                            _Log("Dryer Pusherr axis is Not Wait position");
+                            _Error(EErr.DRYER_PUSHER_NOT_WAIT_EROR, "Pusher-Axis Not Saftey wait position");    // Dryer Pusher 축이 대기 위치가 아니다.
+                            break;
+                        }
+
+
+                        // 7. Dryer Shutter가 Open 상태가 아니면 수행 불가
+                        if (!_pSeqDryer.Check_ShutterOpen(true))
+                        {
+                            _Log("Dryer Shutter is Not Open");
+                            _Error(EErr.DRYER_SHUTTER_OPEN_ERROR, "Dryer Shutter Not Open state");    // Dryer Shutter가 Open 상태가 아니다.
+                            break;
+                        }
+
+                        // 8. Dryer Pickup Guide가 Open 되지 않은면 수행 불가
+                        if (!_pSeqDryer.Check_GuideOpen(true))
+                        {
+                            _Log("Dryer Pickup Guide is Not Open");
+                            _Error(EErr.DRYER_SHUTTER_OPEN_ERROR, "Dryer Pickup Guide Not Open state");    // Dryer Shutter가 Open 상태가 아니다.
+                            break;
+                        }
 
 
                         // 이동 위치 지정
-                        _dbPosX = PosSystem.Handler.Picker2_PickupS1_X;                 // X축 목표 위치 = Stage 1 X축 위치
-                        _dbPosZ = PosSystem.Handler.Picker2_PickupS1_Z;                 // Z축 목표 위치 = Stage 1 Z축 위치
-                        _dbPosR = PosSystem.Handler.Picker2_PickupS1_R;                 // R축 목표 위치 = Stage 1 R축 위치
-
+                        _dbPosX = PosSystem.Handler.Picker2_PlaceDry_X;       // PICKER2_X Dryer 내려놓는 위치
+                        _dbPosZ = PosSystem.Handler.Picker2_PlaceDry_Z;       // PICKER2_Z Dryer 내려놓는 위치
+                        _dbPosR = PosSystem.Handler.Picker2_PlaceDry_R;       // PICKER2_R Dryer에 내려놓을 때 회전 위치
 
                         _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
 
@@ -1907,7 +1951,7 @@ namespace SW25.Sequence
                         break;
                     }
 
-                case STEP_ACTION1 + 2:  // R축과 X축을 지정한 Stage 위치로 이동시킨다.
+                case STEP_ACTION1 + 2:  // R축과 X축을 Dryer 위치로 이동시킨다.
                     {
 
                         _MoveF(_axX, _dbPosX);          // 지정 Stage 위치로 이동한다.
@@ -1928,9 +1972,9 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 4:  // Stage 상태 확인
+                case STEP_ACTION1 + 4:  // Dryer 상태 확인
                     {
-                        // Y축이 정상 위치인가 ?
+                        // Z축이 정상 위치인가 ?
                         // 자재가 없고, 진공이 파기 상태인가 ?
 
                         _step++;
@@ -1956,13 +2000,9 @@ namespace SW25.Sequence
                     }
 
 
-                case STEP_ACTION1 + 7:  // Z축을 Stage 위치로 저속 이동시킨다.
+                case STEP_ACTION1 + 7:  // Z축을 Dyer 위치로 저속 이동시킨다.
                     {
-                        // Load Cell 압력 감지를 시작한다.
-                        // Table Vacuum을 시도한다.
-                        _Func_StageVacuum(_nPlaceStage, true, false);           // Table 흡착을 시작한다.
-
-                        _MoveS(_axZ, _dbPosZ);         // 지정 Stage 위치로 이동한다.
+                        _MoveS(_axZ, _dbPosZ);         // dryer 위치로 이동한다.
                         _step++;
                     }
                     break;
@@ -1970,110 +2010,43 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 8:  // Z축 저속 이동완료 확인
                     {
-                        // Load-Cell 감지를 모니터링 한다.
-                        if (Check_LoadCellHigh() || Check_LoadCellNormal() || Check_StageVacuum(_nPlaceStage))
-                        {
-                            _EStop();               // 축 이동을 긴급 정지 시킨다.
-                            _tmrMove.Restart();     // 축 정지 Timer
-
-                            // 진공압이 형성되었다면 정상 처리
-                            if (Check_StageVacuum(_nPlaceStage))
-                            {
-                                _Log($"Detected Table {_nPlaceStage} Vacuum On");
-                                _step++;
-                                break;
-                            }
-
-                            // 진공흡착없이 Load 초과가 발생하였다.
-                            if (Check_LoadCellHigh() || Check_LoadCellNormal())
-                            {
-                                _Log("Detected Load-Cell Limit Sensor");
-                                // _Log("Detected Load-Cell Limit error, goto Exception process");
-                                // _step = STEP_EXCEPTION1;            // 예외 처리로 간다.
-                                _step++;
-                                break;
-                            }
-
-
-                        }
-
-                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
                         if (_IsReach(_axZ))
                         {
-                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
-                            _step = STEP_ACTION1 + 10;                     // 축이 완전히 정지된 후에는 축 정지 확인 Step은 건너뛴다.
+                            _Func_PickerVacuum(false, false);           // 제품을 잡고있던 진공을 파기한다.
+                            _step++;
                         }
                         break;
                     }
 
 
-                case STEP_ACTION1 + 9:  // Z축이 완전히 정지하였는가 ?
+                case STEP_ACTION1 + 9:  // Picker 진공파기
                     {
-                        // 축 이동이 확실히 멈추었다면
-                        if (_IsStop(_axZ))
+                        // Picker의 진공이 완전히 파기되었으면 
+                        if ( _Func_PickerEject(true, true) )
                         {
-                            _tmrVacuum.Restart();                          // 진공 흡착 Timer를 재기 시작한다.
                             _step++;
-                            break;
                         }
-
-                        // 이곳에 올 일은 없지만 논리적 빈틈을 방지하기 위한 처리, EStop이후 Z축이 정지 상태가 되지 않을경우 알람처리
-                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
-                        {
-                            _Log($"Picker-Z Axis E-Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
-                            _Error(_axZ, "Z-Axis EStop Timeover");
-                            break;
-                        }
-
 
                     }
                     break;
 
 
-                case STEP_ACTION1 + 10:  // 진공 흡착이 되었는가 ?
+                case STEP_ACTION1 + 10:  // Dryer Pickup Guide를 Close 시킨다.
                     {
-                        // 진공압이 형성되었다면 정상 처리
-                        if (Check_StageVacuum(_nPlaceStage))
+                        // Picker의 진공이 완전히 파기되었으면 
+                        if (_Func_DryerGuide(false, true))          // Dryer의 PickupGuder를 CLose 시켜서 제품을 고정시킨다.
                         {
-                            _Log("Detected Table Vacuum On");
+                            // Guide Close 동작이 완료되면 
+                            _Func_PickerEject(false, false);        // Pickker의 Eject를 꺼준다.
 
-                            //
-                            // Data 이동
-                            //
-
-                            _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
                             _step++;
-                            break;
                         }
 
-                        // 지정 시간이 경과되었다면 
-                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
-                        if (_tmrVacuum.Elapsed.TotalMilliseconds > (5 * 1000))   // 
-                        {
-                            _LastError = (_nPlaceStage == Globals.STAGE_1) ? EErr.STAGE1_TABLE_VACUUM_TIMEOUT : EErr.STAGE1_TABLE_VACUUM_TIMEOUT;     // Table Vacuum On 실패
-
-                            _Log($"Stage {_nPlaceStage} Vacuum timeout : {_tmrVacuum.Elapsed.TotalMilliseconds} of { 5 } sec");          // 소요시간 기록
-
-                            // 예외 처리로 간다.
-                            _step = STEP_EXCEPTION1;        // Place를 포기학고 다시 제품을 집어올린다.
-                            break;
-                        }
                     }
                     break;
 
 
-                case STEP_ACTION1 + 11:  // Table의 Vacuum 형성이 되었다. Picker의 진공을 파기한다.
-                    {
-                        // Stage Table 진공 파기
-                        if (_Func_PickerEject(true, true))
-                        {
-                            _step++;
-                        }
-                    }
-                    break;
-
-
-                case STEP_ACTION1 + 12:      // Z축을 살짝 들어올린다.
+                case STEP_ACTION1 + 11:      // Z축을 살짝 들어올린다.
                     {
                         _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
                         _step++;
@@ -2081,19 +2054,17 @@ namespace SW25.Sequence
                     break;
 
 
-                case STEP_ACTION1 + 13:      // Z축 이동이 완료되면 
+                case STEP_ACTION1 + 12:      // Z축 이동이 완료되면 
                     {
-                        // 진공이 형성되지 않거나 Load-Cell의 Alarm이 으면 지정 위치까지 내려간다.
                         if (_IsReach(_axZ))
                         {
-                            _Func_PickerEject(false, false);            // Picker Eject를 꺼준다.
                             _step++;
                         }
                     }
                     break;
 
 
-                case STEP_ACTION1 + 14:          // Z축을 대기 위치로 상승 이동시킨다.
+                case STEP_ACTION1 + 13:          // Z축을 대기 위치로 상승 이동시킨다.
                     {
 
                         _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
@@ -2127,7 +2098,7 @@ namespace SW25.Sequence
         /// Dryer에 제품안착 여부를 체크한다.
         /// </summary>
         /// <param name="nType"> 0 : Place전 안전여부 확인, 1 : Place 후 정상 안착 확인</param>
-        public void Cycle_CheckDryer(int nType)
+        public void Cycle_CheckDryer(EDryerCheckType nType)
         {
             switch (_step)
             {
@@ -2148,12 +2119,417 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+                case STEP_READY:
+                    {
+                        // 작업 종류별 위치 지정
+                        _nCheckType = nType;                // IV를 통한 Vision check 종류
+
+                        _dbPosX = PosSystem.Handler.Picker2_VisionDry1_X;     // PICKER2_X Dryer 제품 안착 IV 체크 위치1
+                        _dbPosZ = PosSystem.Handler.Picker2_VisionDry_Z;      // PICKER2_Z Dryer 제품 안착 IV 체크 Z축 위치
+                        _dbPosR = PosSystem.Handler.Picker2_VisionDry_R;      // PICKER2_R Dryer 제품 안착 IV 체크 R축 위치
+                        _dbPosEndX = PosSystem.Handler.Picker2_VisionDry1_X;  // PICKER2_X Dryer 제품 안착 IV 체크 위치2
+
+                        _LastError = EErr.NONE;             // 아직 밝생된 알람이 없다.
+
+
+
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:          // Z축을 대기 위치로 상승 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Picker2_Wait_Z);          // 대기위치로 상승 시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Z축 이동완료 확인
+                    {
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 2:  // R축과 X축을 1번째 Vision Check 위치로 이동시킨다.
+                    {
+
+                        // Dryer에 자재를 내려놓기전에 자재 존재 여부를 확인하는 기능인가 ?
+                        if (_nCheckType == EDryerCheckType.BeforePlace)
+                        {
+                            // IV를 통한 Vision check 종류 별로 IV에게 Program를 지정한다.
+                            Set_IV_Program(EIVProgramType.Exist);           // 자재 존재여부 검사 프로그램 지정
+                        }
+                        else
+                        {
+                            Set_IV_Program(EIVProgramType.Front);           // 제대로 안착하였는지 앞쪽 검사 프로그램 지정
+                        }
+
+                        _Log($"Set IV Program : {_nCheckType}, {EIVProgramType.Exist}");
+
+
+                        _MoveF(_axX, _dbPosX);          // 지정 Vision 검사 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            // Step 변경 
+                            if (_nCheckType == EDryerCheckType.AfterPlace)
+                            {
+                                _step = STEP_ACTION2;                           // 별도의 처리로 이동한다.
+                                break;
+                            }
+
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:  // 설정  IV program 확인
+                    {
+                        // IV에 설정된 Vision check 종류를 확인한다.
+                        int nValue = Get_IV_Program();
+                        _Log($"Check apply IV Program : {nValue}");
+
+                        if (nValue < 0 || nValue != (int)EIVProgramType.Exist)
+                        {
+                            _Log($"Set IV Program Fail : {nValue}, {EIVProgramType.Exist} ");
+
+                            _Error(EErr.PICKER2_VISION_PROGRAM_ERROR, $"Set IV Vision program ({EIVProgramType.Exist}) Fail");  // Picker 2 IV Vision program 지정 오류)
+                            break;
+                        }
+
+                        // Vision 검사 Trigger를 보낸다.
+                        Set_IV_Trigger(true);               // Trigger ON
+                        _tmrAction.Restart();               // IV Vision 동작완료 Timeout 처리용
+
+                        _Log("Set IV Vision Trigger");
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 5:  // IV Vision에게 실행 Trigger를 전송한다.
+                    {
+                        // 지정 시간뒤 Trigger를 OFF 시켜준다.
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (0.5 * 1000))   // 
+                        {
+                            Set_IV_Trigger(false);               // Trigger OFF
+
+                            // Vision 처리 결과를 기다릴 Timer를 기동시킨다.
+                            _tmrAction.Restart();
+                            _step++;
+                        }
+
+                        break;
+                    }
+
+                case STEP_ACTION1 + 6:  // 검사 프로그램 지정 확인
+                    {
+
+                        // 지정 시간동안 2개의 IV Camera에서 실행완료를 기다린다.
+                        if (Check_IV_Response( 0 ) && Check_IV_Response( 1 ))
+                        {
+                            // 응답이 도착하였다.
+                            _step++;
+                            break;
+                        }
+
+                        double dbDryerVisionTimeout = 5.0;
+
+                        // 지정 시간동안 응답이 오지 않는다면 알람 표시
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (dbDryerVisionTimeout * 1000))   // 
+                        {
+                            _Log($"IV Vision response timeout, [0]:{Check_IV_Response(0)}, [1]:{Check_IV_Response(1)} ");
+
+                             // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_BEFORE_CHECK_ERROR, "IV Vision Response Timeout");
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 7:  // 검사 결과 확인
+                    {
+                        // 첫번째 IV Camera check가 성공하지 못하였다면,
+                        if ( !Check_IV_OK(0) )
+                        {
+                            _Log($"IV-1 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_BEFORE_CHECK_ERROR, "IV-1 Vision Check NG");
+                            break;
+                        }
+
+                        // 두번째 IV Camera check가 성공하지 못하였다면,
+                        if ( !Check_IV_OK(1) )
+                        {
+                            _Log($"IV-2 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_BEFORE_CHECK_ERROR, "IV-2 Vision Check NG");
+                            break;
+                        }
+
+                        _Log($"IV Camera Before check result OK");
+
+
+                        //
+                        // Before Check OK 처리
+                        //
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+                // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+                // Dryer에 Place 후 안착 정상여부 확인
+
+                case STEP_ACTION2:  // 설정  IV program 확인
+                    {
+                        // IV에 설정된 Vision check 종류를 확인한다.
+                        int nValue = Get_IV_Program();
+                        _Log($"Check apply IV Program : {nValue}");
+
+                        if (nValue < 0 || nValue != (int)EIVProgramType.Front)
+                        {
+                            _Log($"Set IV Program Fail : {nValue}, Not {EIVProgramType.Front} ");
+
+                            _Error(EErr.PICKER2_VISION_PROGRAM_ERROR, $"Set IV Front-Check Vision program Fail");  // Picker 2 IV Vision program 지정 오류)
+                            break;
+                        }
+
+                        // Vision 검사 Trigger를 보낸다.
+                        Set_IV_Trigger(true);               // Trigger ON
+                        _tmrAction.Restart();               // IV Vision 동작완료 Timeout 처리용
+
+                        _Log("Set IV Vision Trigger");
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 1:  // IV Vision에게 실행 Trigger를 전송한다.
+                    {
+                        double dbDryerVisionTrigger = 0.5;
+
+                        // 지정 시간뒤 Trigger를 OFF 시켜준다.
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (dbDryerVisionTrigger * 1000))   // 
+                        {
+                            Set_IV_Trigger(false);               // Trigger OFF
+
+                            // Vision 처리 결과를 기다릴 Timer를 기동시킨다.
+                            _tmrAction.Restart();
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 2:  // 검사 프로그램 지정 확인
+                    {
+
+                        // 지정 시간동안 2개의 IV Camera에서 실행완료를 기다린다.
+                        if (Check_IV_Response(0) && Check_IV_Response(1))
+                        {
+                            // 응답이 도착하였다.
+                            _step++;
+                            break;
+                        }
+
+                        double dbDryerVisionTimeout = 5.0;
+
+                        // 지정 시간동안 응답이 오지 않는다면 알람 표시
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (dbDryerVisionTimeout * 1000))   // 
+                        {
+                            _Log($"IV Vision response timeout, [0]:{Check_IV_Response(0)}, [1]:{Check_IV_Response(1)} ");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV Vision Front-Check Response Timeout");
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 3:  // 검사 결과 확인
+                    {
+                        // 첫번째 IV Camera check가 성공하지 못하였다면,
+                        if (!Check_IV_OK(0))
+                        {
+                            _Log($"IV-1 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV-1 Vision Front-Check NG");
+                            break;
+                        }
+
+                        // 두번째 IV Camera check가 성공하지 못하였다면,
+                        if (!Check_IV_OK(1))
+                        {
+                            _Log($"IV-2 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV-2 Vision Front-Check NG");
+                            break;
+                        }
+
+                        _Log($"IV Camera After place Front-Check result OK");
+
+                        _step++;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION2 + 4:  // R축과 X축을 2번째 Vision Check 위치로 이동시킨다.
+                    {
+
+                         Set_IV_Program(EIVProgramType.Rear);           // 제대로 안착하였는지 뒤쪽 검사 프로그램 지정
+                        _Log($"Set IV Program : {_nCheckType}, {EIVProgramType.Rear}");
+
+                        _MoveF(_axX, _dbPosEndX);       // 지정 Vision 검사 위치로 이동한다.
+                        _MoveF(_axR, _dbPosR);          // 회전
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 5:  // R축, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX) && _IsReach(_axR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 6:  // 설정  IV program 확인
+                    {
+                        // IV에 설정된 Vision check 종류를 확인한다.
+                        int nValue = Get_IV_Program();
+                        _Log($"Check apply IV Program : {nValue}");
+
+                        if (nValue < 0 || nValue != (int)EIVProgramType.Rear)
+                        {
+                            _Log($"Set IV Program Fail : {nValue}, Not {EIVProgramType.Rear} ");
+
+                            _Error(EErr.PICKER2_VISION_PROGRAM_ERROR, $"Set IV Rear-Check Vision program Fail");  // Picker 2 IV Vision program 지정 오류)
+                            break;
+                        }
+
+                        // Vision 검사 Trigger를 보낸다.
+                        Set_IV_Trigger(true);               // Trigger ON
+                        _tmrAction.Restart();               // IV Vision 동작완료 Timeout 처리용
+
+                        _Log("Set IV Vision Trigger");
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 7:  // IV Vision에게 실행 Trigger를 전송한다.
+                    {
+                        double dbDryerVisionTrigger = 0.5;
+
+                        // 지정 시간뒤 Trigger를 OFF 시켜준다.
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (dbDryerVisionTrigger * 1000))   // 
+                        {
+                            Set_IV_Trigger(false);               // Trigger OFF
+
+                            // Vision 처리 결과를 기다릴 Timer를 기동시킨다.
+                            _tmrAction.Restart();
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 8:  // 검사 프로그램 지정 확인
+                    {
+
+                        // 지정 시간동안 2개의 IV Camera에서 실행완료를 기다린다.
+                        if ( Check_IV_Response(0) && Check_IV_Response(1) )
+                        {
+                            // 응답이 도착하였다.
+                            _step++;
+                            break;
+                        }
+
+                        double dbDryerVisionTimeout = 5.0;
+
+                        // 지정 시간동안 응답이 오지 않는다면 알람 표시
+                        if (_tmrAction.Elapsed.TotalMilliseconds > (dbDryerVisionTimeout * 1000))   // 
+                        {
+                            _Log($"IV Vision response timeout, [0]:{Check_IV_Response(0)}, [1]:{Check_IV_Response(1)} ");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV Vision Rear-Check Response Timeout");
+                            break;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 9:  // 검사 결과 확인
+                    {
+                        // 첫번째 IV Camera check가 성공하지 못하였다면,
+                        if (!Check_IV_OK(0))
+                        {
+                            _Log($"IV-1 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV-1 Vision Rear-Check NG");
+                            break;
+                        }
+
+                        // 두번째 IV Camera check가 성공하지 못하였다면,
+                        if (!Check_IV_OK(1))
+                        {
+                            _Log($"IV-2 Camera check result MG");
+
+                            // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+                            _Error(EErr.PICKER2_VISION_AFTER_CHECK_ERROR, "IV-2 Vision Rear-Check NG");
+                            break;
+                        }
+
+                        _Log($"IV Camera After place Rear-Check result OK");
+
+
+                        //
+                        // Before Check OK 처리
+                        //
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
 
                 case STEP_FINISH:
                     {

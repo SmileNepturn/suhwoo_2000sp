@@ -47,12 +47,12 @@ namespace SW25.Sequence
         private double _dbPosEndX = 0;              // X축 기능 종료 위치 - Sponge Clean
 
         private Stopwatch _tmrVacuum = new Stopwatch();     // 자재 진공 흡착과 파기 제한 시간
-        private Stopwatch _tmrMove = new Stopwatch();       // Move 제한 시간
+        private Stopwatch _tmrAction = new Stopwatch();     // 동작완료 제한 시간
 
         private int _nPickupStage = 0;              // Pickup 작업을 진행중인 대상 Stage
         private int _nPlaceStage = 0;               // Place 작업을 진행중인 대상 Stage
-        private ESpongeType _nSpongeType = 0;               // Sponge를 통한 clean 작업의 종류
-        private int _nCheckType = 0;                // IV를 통한 Vision check 종류
+        private ESpongeType _nSpongeType = 0;       // Sponge를 통한 clean 작업의 종류
+        private EDryerCheckType _nCheckType = 0;    // IV를 통한 Vision check 종류
         private int _nCleanCount = 0;               // Sponge Clean Count
         private bool _bDirFlag = false;             // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
 
@@ -142,7 +142,7 @@ namespace SW25.Sequence
             LogManager.Instance.Log(ELogType.SEQUENCE, ELogLevel.INFO, text);
         }
 
-
+        // 현재 Module에 제품 데이터가 존재하는가 ?
         public bool Check_StripExist(bool bWithVac = false)
         {
             // if ( Data가 존재하는가 ? )
@@ -217,6 +217,161 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary>
+        /// IV로 부터 응답이 수신되었는가 ?
+        /// </summary>
+        /// <param name="nIdx">IV Camera Index, 0 or 1</param>
+        /// <returns>true:실행 응답이 수신되었음,     false:아직 응답이 수신되지 않음</returns>
+        public bool Check_IV_Response(int nIdx)
+        {
+            if (nIdx == 0)
+            {
+                return !_io.Get((int)EIo.X_PICKER2_IV_1_BUY) && (_io.Get((int)EIo.X_PICKER2_IV_1_OK) || _io.Get((int)EIo.X_PICKER2_IV_1_ERROR));
+            }
+
+            return !_io.Get((int)EIo.X_PICKER2_IV_2_BUY) && (_io.Get((int)EIo.X_PICKER2_IV_2_OK) || _io.Get((int)EIo.X_PICKER2_IV_2_ERROR));
+        }
+
+        /// <summary>
+        /// IV Camera가 검사 처리중인가 ?
+        /// </summary>
+        /// <param name="nIdx">IV Camera Index, 0 or 1, -1:둘 중 하나라도 Busy 상태인가?</param>
+        /// <returns>true:검사 처리중 ,     false:처리 종료</returns>
+        public bool Check_IV_Busy(int nIdx=-1)
+        {
+            if (nIdx < 0 )
+            {
+                return _io.Get((int)EIo.X_PICKER2_IV_1_BUY) || _io.Get((int)EIo.X_PICKER2_IV_2_BUY);
+            }
+            else if (nIdx == 0)
+            {
+                return _io.Get((int)EIo.X_PICKER2_IV_1_BUY);
+            }
+
+            return _io.Get((int)EIo.X_PICKER2_IV_2_BUY);
+        }
+
+
+        /// <summary>
+        /// IV Camera가 검사 결과가 OK 인가 ?
+        /// </summary>
+        /// <param name="nIdx">IV Camera Index, 0 or 1, -1:둘 중 모두 OK 상태인가?</param>
+        /// <returns>true:2개 모두 OK ,     false:1개 모두 OK가 아니다</returns>
+        public bool Check_IV_OK(int nIdx = -1)
+        {
+            if (nIdx < 0)
+            {
+                // 2개 모두 OK인가 ?
+                return _io.Get((int)EIo.X_PICKER2_IV_1_OK) && _io.Get((int)EIo.X_PICKER2_IV_2_OK);
+            }
+            else if (nIdx == 0)
+            {
+                return _io.Get((int)EIo.X_PICKER2_IV_1_OK);
+            }
+
+            return _io.Get((int)EIo.X_PICKER2_IV_2_OK);
+        }
+
+
+
+        /// <summary>
+        /// IV Camera가 검사 결과가 Error 인가 ?
+        /// </summary>
+        /// <param name="nIdx">IV Camera Index, 0 or 1, -1:둘 중 하나라도 Error 상태인가?</param>
+        /// <returns>true:2개중 한개라도 Error ,     false:1개 모두 Error가 아니다</returns>
+        public bool Check_IV_Error(int nIdx = -1)
+        {
+            if (nIdx < 0)
+            {
+                // 2개 모두 OK인가 ?
+                return _io.Get((int)EIo.X_PICKER2_IV_1_ERROR) || _io.Get((int)EIo.X_PICKER2_IV_2_ERROR);
+            }
+            else if (nIdx == 0)
+            {
+                return _io.Get((int)EIo.X_PICKER2_IV_1_ERROR);
+            }
+
+            return _io.Get((int)EIo.X_PICKER2_IV_2_ERROR);
+        }
+
+
+        /// <summary>
+        /// IV Camera의 기능을 설정한다.
+        /// </summary>
+        /// <param name="nType">Exist:제품 존재여부, Front:앞쪽 Place 확인, Rear:뒷쪽 Place 확인</param>
+        public void Set_IV_Program(EIVProgramType nType)
+        {
+            if (nType == EIVProgramType.Exist)         // 제품 존재여부
+            {
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG0_EXIST, true);    // = 10123,        //Y17B    [A] Picker 2 IV-1 VISION PROG0 EXIST CHK
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG1_PLACE, false);   // = 10121,        //Y179    [A] Picker 2 IV-1 VISION PROG1 PLACE CHK#1
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG2_PLACE, false);   // = 10122,        //Y17A    [A] Picker 2 IV-1 VISION PROG2 PLACE CHK#2
+            }
+            else if (nType == EIVProgramType.Rear)     // 자재를 Dryer에 내려놓은 후 자재 뒤쪽 체크를 위한 검사 프로그램
+            {
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG0_EXIST, false);   // = 10123,        //Y17B    [A] Picker 2 IV-1 VISION PROG0 EXIST CHK
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG1_PLACE, false);    // = 10121,        //Y179    [A] Picker 2 IV-1 VISION PROG1 PLACE CHK#1
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG2_PLACE, true);   // = 10122,        //Y17A    [A] Picker 2 IV-1 VISION PROG2 PLACE CHK#2
+            }
+            else // if (nType == EDryerCheckType.Front)     // 자재를 Dryer에 내려놓은 후 자재 앞쪽 체크를 위한 검사 프로그램
+            {
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG0_EXIST, false);   // = 10123,        //Y17B    [A] Picker 2 IV-1 VISION PROG0 EXIST CHK
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG1_PLACE, true);    // = 10121,        //Y179    [A] Picker 2 IV-1 VISION PROG1 PLACE CHK#1
+                _io.Set((int)EIo.Y_PICKER2_IV1_PG2_PLACE, false);   // = 10122,        //Y17A    [A] Picker 2 IV-1 VISION PROG2 PLACE CHK#2
+            }
+        }
+
+
+        /// <summary>
+        /// 지정된 IV Camera의 프로그램 번호를 조회한다.
+        /// </summary>
+        /// <param name="nType">Exist:제품 존재여부, Front:앞쪽 Place 확인, Rear:뒷쪽 Place 확인</param>
+        /// 
+        public int Get_IV_Program()
+        {
+            // EIo.Y_PICKER2_IV1_PG0_EXIST = 10123,        //Y17B    [A] Picker 2 IV-1 VISION PROG0 EXIST CHK
+            // EIo.Y_PICKER2_IV1_PG1_PLACE = 10121,        //Y179    [A] Picker 2 IV-1 VISION PROG1 PLACE CHK#1
+            // EIo.Y_PICKER2_IV1_PG2_PLACE = 10122,        //Y17A    [A] Picker 2 IV-1 VISION PROG2 PLACE CHK#2
+
+            if ( _io.Get((int)EIo.Y_PICKER2_IV1_PG0_EXIST) && !_io.Get((int)EIo.Y_PICKER2_IV1_PG1_PLACE) && !_io.Get((int)EIo.Y_PICKER2_IV1_PG2_PLACE) )
+            {
+                return (int)EIVProgramType.Exist;
+            }
+
+            if (!_io.Get((int)EIo.Y_PICKER2_IV1_PG0_EXIST) && _io.Get((int)EIo.Y_PICKER2_IV1_PG1_PLACE) && !_io.Get((int)EIo.Y_PICKER2_IV1_PG2_PLACE))
+            {
+                return (int)EIVProgramType.Front;
+            }
+
+            if (!_io.Get((int)EIo.Y_PICKER2_IV1_PG0_EXIST) && !_io.Get((int)EIo.Y_PICKER2_IV1_PG1_PLACE) && _io.Get((int)EIo.Y_PICKER2_IV1_PG2_PLACE))
+            {
+                return (int)EIVProgramType.Rear;
+            }
+
+            return -1;          // 지정 오류
+        }
+
+
+        /// <summary>
+        /// IV Camera 동작 지령
+        /// </summary>
+        /// <param name="bFlag">true:동작 지령, false:초기화</param>
+        /// <param name="nIdx">-1:두개 모두 지령, 0:IV_1만 지령, 1:IV_2만 지령</param>
+        public void Set_IV_Trigger(bool bFlag, int nIdx = -1)
+        {
+            if (nIdx < 0 || (nIdx == 0))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   {
+                _io.Set((int)EIo.Y_PICKER2_IV1_TRIGGER, bFlag);     // = 10120,        //Y178    [A] Picker 2 IV-1 VISION TRIGGER
+            }
+
+            if (nIdx < 0 || (nIdx >= 1))
+            {
+                _io.Set((int)EIo.Y_PICKER2_IV2_TRIGGER, bFlag);     // = 10124,        //Y17C    [A] Picker 2 IV-2 VISION TRIGGER
+            }
+        }
+
+
+        // == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 
         // IO Unit 동작 지령 및 조회 (공통)
         private bool _ExecIoUnit(EIoUnitID id, bool act, bool bIsAlarm, EErr timeoutErr, string label)
@@ -275,13 +430,6 @@ namespace SW25.Sequence
         }
 
 
-
-
-
-
-
-
-
         /// <summary>
         /// 지정 Stage의 Talble Vacuum 흡착/파기 동작
         /// </summary>
@@ -312,6 +460,17 @@ namespace SW25.Sequence
             }
 
             return _ExecIoUnit(EIoUnitID.TABLE2_EJECT, act, bCheckAlarm, act ? EErr.STAGE2_TABLE_EJECT_TIMEOUT : EErr.STAGE2_TABLE_EJECT_TIMEOUT, $"Stage2 Table Vacuum Break ({act})");
+        }
+
+
+        /// <summary>
+        /// Dryer Pickup Guide의 Open/Close 제어
+        /// </summary>
+        /// <param name="act">true:Guide Open,  false:Guide Close</param>
+        /// <returns>true:지정한 동작 성공완료,  false:지정한 동작 미완료</returns>
+        private bool _Func_DryerGuide(bool act, bool bCheckAlarm)
+        {
+            return _ExecIoUnit(EIoUnitID.DRYER_GUIDE, act, bCheckAlarm, act ? EErr.DRYER_GUIDE_OPEN_ERROR : EErr.DRYER_GUIDE_CLOSE_ERROR, $"Dryer Pickup Guide ({act})");
         }
 
 

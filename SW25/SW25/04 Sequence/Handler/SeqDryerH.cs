@@ -80,6 +80,18 @@ namespace SW25.Sequence
 
         // == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 
+
+
+        // 현재 Module에 제품 데이터가 존재하는가 ?
+        public bool Check_StripExist()
+        {
+            // if ( Data가 존재하는가 ? )
+            bool bData = true;
+
+            return bData;
+        }
+
+
         /// <summary>
         /// Swing 축이 안전한 대기 위치인가 ?
         /// </summary>
@@ -99,10 +111,53 @@ namespace SW25.Sequence
             return _IsStop(_axZ, PosSystem.Handler.Dry_Wait_Z);
         }
 
-        // Pickup Guide가 
-        public bool Check_GuideOpen()
+
+        /// <summary>
+        /// Pusher X 축이 안전한 대기 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_PusherWaitPos()
         {
-            return true;
+            return _IsStop(_axX, PosSystem.Handler.Dry_Wait_X);
         }
+
+
+        /// <summary>
+        /// Dryer Rail Out 센서 감지가 되고 있는가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_OutDetect()
+        {
+
+            // X_DRY_PUSHER_OVERLOAD = 1104,     // [A] Dry Overload Check
+            return _io.Get((int)EIo.X_DRY_OUT_CHECK);   // = 1105,     // [A] Dry Out Check);
+        }
+
+
+        /// <summary>
+        /// Dryer Pusher의 Overload 센서가 감지가 되고 있는가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_PusherOverload()
+        {
+            return _io.Get((int)EIo.X_DRY_PUSHER_OVERLOAD); // = 1104,     // [A] Dry Overload Check
+        }
+
+
+        // Pickup Guide가 Open 상태인지 Close상태인지 조사한다.
+        public bool Check_GuideOpen(bool bOpen)
+        {
+            // 현재 Open 상태인지 여부
+            return _ioDryGuide.Get(bOpen); 
+        }
+
+
+        // Dryer Shutter가 Open 상태인지 Close상태인지 조사한다.
+        public bool Check_ShutterOpen(bool bOpen)
+        {
+            // 현재 Open 상태인지 여부
+            return _ioDryShutter.Get(bOpen);
+        }
+
     }
 }

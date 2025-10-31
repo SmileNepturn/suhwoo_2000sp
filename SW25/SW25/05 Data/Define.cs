@@ -49,4 +49,18 @@ namespace SW25
         Picker = 0,
         Strip = 1,
     }
+
+    // Picker2의 Dryer IV Vision Check 종류
+    public enum EDryerCheckType
+    {
+        BeforePlace = 0,        // 자재를 Dryer에 내려놓기 전 자재 존재 여부를 체크하기위한 검사 프로그램
+        AfterPlace = 0,         // 자재를 Dryer에 내려놓은 후 자재 앞쪽 체크를 위한 검사 프로그램
+    }
+
+    public enum EIVProgramType
+    { 
+        Front = 0,             // 자재를 Dryer에 내려놓은 후 자재 앞쪽 체크를 위한 검사 프로그램
+        Rear = 1,              // 자재를 Dryer에 내려놓은 후 자재 뒤쪽 체크를 위한 검사 프로그램
+        Exist = 2,             // 자재를 Dryer에 내려놓기 전 자재 존재 여부를 체크하기위한 검사 프로그램
+    }
 }

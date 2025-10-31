@@ -185,9 +185,9 @@ namespace SW25
         PICKER2_SPONGE_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
         PICKER2_BOTTOM_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
 
-        PICKER2_VISION_BEFORE_CHECK_ERROR,      // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
-        PICKER2_VISION_AFTER_CHECK_ERROR,       // Picker 2 Dryer에 자재를 내려놓은 후 비전 검사 실패
-
+        PICKER2_VISION_PROGRAM_ERROR,       // Picker 2 IV Vision program 지정 오류
+        PICKER2_VISION_BEFORE_CHECK_ERROR,  // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+        PICKER2_VISION_AFTER_CHECK_ERROR,   // Picker 2 Dryer에 자재를 내려놓은 후 비전 검사 실패
 
 
         // Drer
@@ -198,8 +198,16 @@ namespace SW25
         DRYER_SR_AXIS_ERROR,           // Dryer Swing R축
         DRYER_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
 
-        DRYER_SHUTTER_OPEN_ERROR,           // Dryer Shutter Open 실패
-        DRYER_SHUTTER_CLOSE_ERROR,          // Dryer Shutter Close 실패
+        DRYER_DATA_MISSING_ERROR,       // Dryer 상황과 자재 데이터간에 일치하지 않는다.
+        DRYER_STRIP_EXIST_ERROR,        // Dryer에 제품이 존재한다.
+        DRYER_SHUTTER_OPEN_ERROR,       // Dryer Shutter Open 실패
+        DRYER_SHUTTER_CLOSE_ERROR,      // Dryer Shutter Close 실패
+        DRYER_GUIDE_OPEN_ERROR,         // Dryer Pickup Guide Open 실패
+        DRYER_GUIDE_CLOSE_ERROR,        // Dryer Pickup Guide Close 실패
+        DRYER_PUSHER_NOT_WAIT_EROR,     // Dryer Pusher X축이 대기 위치가 아니다.
+        DRYER_Z_AXIS_NOT_WAIT_EROR,     // Dryer Z축이 대기 위치가 아니다.
+        DRYER_SWING_NOT_WAIT_EROR,     // Dryer Swing축이 대기 위치가 아니다.
+
 
 
         // Out Conveyor

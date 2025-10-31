@@ -322,9 +322,122 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+
+                case STEP_READY:  // Interlock check
+                    {
+
+                        // 1. Dryer에 제품 정보가 존재하는가 ? -> 작업 불가능
+                        if ( Check_StripExist() )
+                        {
+                            _Log("Already Exist Strip");
+                            _Error(EErr.DRYER_STRIP_EXIST_ERROR, "Already Exist Strip");  // Dryer에 제품이 존재한다.
+                            break;
+                        }
+
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:          // Shutter를Open 시켜준다.
+                    {
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축ㄱ 대기 위치로 이동
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // Pusher X축을 대기위치로 이동 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                //case STEP_ACTION1:          // Pusher X축을 대기 위치로 이동시킨다.
+                //    {
+                //        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축ㄱ 대기 위치로 이동
+                //        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // Pusher X축을 대기위치로 이동 시킨다.
+                //        _step++;
+                //    }
+                //    break;
+
+
+                case STEP_ACTION1 + 1:  // X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axSR) && _IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);          // 회전축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) )
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // Z축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // R, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 6:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // Z축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+                        //
+                        // 
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+
+
+
 
                 case STEP_FINISH:
                     {

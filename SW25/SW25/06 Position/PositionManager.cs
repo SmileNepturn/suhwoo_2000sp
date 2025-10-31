@@ -579,7 +579,7 @@ namespace SW25
             // Dryer 제품 안착 IV 체크 위치 (높이)
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
-                "Place check Position",
+                "Vision check Position",
                 EAx.PICKER2_Z,
                 () => PosSystem.Handler.Picker2_VisionDry_Z,
                 (val) => PosSystem.Handler.Picker2_VisionDry_Z = val
@@ -623,6 +623,15 @@ namespace SW25
                 EAx.PICKER2_R,
                 () => PosSystem.Handler.Picker2_Clean_R,
                 (val) => PosSystem.Handler.Picker2_Clean_R = val
+            ));
+
+            // Dryer 제품 안착 IV 체크 위치 
+            List[seq].Add(new VwPosItem(
+                EPosType.SYSTEM,
+                "Vision check Position",
+                EAx.PICKER2_R,
+                () => PosSystem.Handler.Picker2_VisionDry_R,
+                (val) => PosSystem.Handler.Picker2_VisionDry_R = val
             ));
 
             //  Dryer에 내려놓을 때 회전 위치

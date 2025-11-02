@@ -61,7 +61,7 @@ namespace SwTools.Laser.Keyence
             _thread = new Thread(() => GetStorageDataAsync());
         }
 
-        public string Open()
+        public string Open(int retry = 3)
         {
             CL3IF_ETHERNET_SETTING setting = new CL3IF_ETHERNET_SETTING
             {
@@ -77,22 +77,23 @@ namespace SwTools.Laser.Keyence
                 return $"ERROR : Invalid connection info.  IP Address : {_setting.Ip}";
             }
 
-            int ret = NativeMethods.CL3IF_OpenEthernetCommunication(ID, ref setting, (uint)_setting.Timeout);
-            if (ret == NativeMethods.CL3IF_RC_OK)
+            int ret = 0;
+            for (int i = 0; i < retry; i++)
             {
-                IsOpen = true;
-                _GetUnit();
-                _SetLog("Communication success.");
-                _SetLog($">> IP : {_setting.Ip}");
-                _SetLog($">> Port : {_setting.Port}");
-            }
-            else
-            {
-                IsOpen = false;
-                return _SetError($"Comunication fail.  Code : {ret}");
+                ret = NativeMethods.CL3IF_OpenEthernetCommunication(ID, ref setting, (uint)_setting.Timeout);
+                if (ret == NativeMethods.CL3IF_RC_OK)
+                {
+                    IsOpen = true;
+                    _GetUnit();
+                    _SetLog("Communication success.");
+                    _SetLog($">> IP : {_setting.Ip}");
+                    _SetLog($">> Port : {_setting.Port}");
+                    return Define.SUCCESS;
+                }
             }
 
-            return Define.SUCCESS;
+            IsOpen = false;
+            return _SetError($"Comunication fail.  Code : {ret}");
         }
 
         public string Close()

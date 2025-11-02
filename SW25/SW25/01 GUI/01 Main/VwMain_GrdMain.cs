@@ -9,7 +9,14 @@ namespace SW25.GUI
     public partial class VwMain_GrdMain : UserControl, IViewControl
     {
         private int _nStage = 0;
-        private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
+       private Dictionary<EPump, Color> _pumpColor = new Dictionary<EPump, Color>
+        {
+            { EPump.IDLE, Color.LightGray},
+            { EPump.RUN, Color.LightGreen},
+            { EPump.FLOW_LOW, Color.LightCoral},
+            { EPump.TEMP_HIGH, Color.LightCoral},
+            { EPump.OVERLOAD, Color.LightCoral},
+        };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private DataGrind _data;
         public Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
@@ -55,6 +62,7 @@ namespace SW25.GUI
             lbl_AirSpl.Text = _data.Recipe.Parm[0].Spindle.ToString();
             lbl_AirTbl.Text = _data.Recipe.Parm[0].Table.ToString();
             lbl_AirCurr.Text = _data.Recipe.Parm[0].AirSplLoad.ToString();
+  //          lbl_AirCnt.Text = $"{_data.CycleCount}/{_data.CycleTotalCount}";
             lbl_GrdTar.Text = _data.Para.TargetType.ToString();
             lbl_GrdDir.Text = _data.Para.Direction.ToString();
             lbl_GrdSpl.Text = _data.Para.Spindle.ToString();
@@ -85,19 +93,20 @@ namespace SW25.GUI
             lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
-            lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
+            lbl_SplLoad.Text = $"{Spindle.Manager.GetSpl(0).GetLoad()}/{_data.SplLoadPeak}";
+            // lbl_SplCurr.Text = $"{Spindle.Manager.GetSpl(0).GetCurrent()}/{_data.SplCurrPeak}";
 
             lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
             lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR2, 3).ToString();
             pnl_Air2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR2)];
 
-            int color = 0;
-            lbl_Pump1.Text = IoUnitManager.PumpState(0, ref color);
-            pnl_Pump1.BackColor = _pumpColor[color];
-            color = 0;
-            lbl_Pump2.Text = IoUnitManager.PumpState(1, ref color);
-            pnl_Pump2.BackColor = _pumpColor[color];
+            EPump pump = IoUnitManager.PumpState(0);
+            lbl_Pump1.Text = pump.ToString();
+            pnl_Pump1.BackColor = _pumpColor[pump];
+            pump = IoUnitManager.PumpState(1);
+            lbl_Pump2.Text = pump.ToString();
+            pnl_Pump2.BackColor = _pumpColor[pump];
 
             lbl_Cool.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_COOLANT_OUT_FLOW).ToString();
             pnl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
@@ -173,6 +182,18 @@ namespace SW25.GUI
                     {
                         IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Set(false);
                         // IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Set(false);
+                    }
+                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM &&
+                             IoUnitManager.PumpState(0) != EPump.RUN)
+                    {
+                        Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 1 error.");
+                        return;
+                    }
+                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM &&
+                            IoUnitManager.PumpState(1) != EPump.RUN)
+                    {
+                        Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 2 error.");
+                        return;
                     }
 
                     EIoUnitStatus stat = await IoUnitManager.Get(id).SetAsync(isAct);

@@ -258,12 +258,8 @@ namespace SW25.Sequence
         /// <returns></returns>
         private bool _Func_LaserPurgeOn(int head, bool act)
         {
-            // Purge가 있는가 ?
-
-            // string text = $"Laser head {head + 1} purge {(act ? "on" : "off")} ";
-            // return _ExecIoUnit(_LASER1_PURGE + head, act, EErr.STAGE1_LASER_ERROR, text);
-
-            return false;
+            string text = $"Laser head {head + 1} purge {(act ? "on" : "off")} ";
+            return _ExecIoUnit(EIoUnitID.LASER1_PURGE1 + head, act, EErr.STAGE1_LASER_ERROR, text);
         }
 
         private bool _Func_LaserPurgeAllOn(bool act)
@@ -420,8 +416,8 @@ namespace SW25.Sequence
                     start = _data.Recipe.Segment.Segments[index].Start;
                     end = _data.Recipe.Segment.Segments[index].End;
 
-                    segs[i].Begin = (int)Math.Ceiling(start * cpm);  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
-                    segs[i].End = (int)Math.Floor(end * cpm);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
+                    segs[i].Begin = (int)Math.Ceiling(SwMath.Sub(start, startTotal) * cpm);  // 계산값보다 올림, 인덱스 벗어남 방지를 위해
+                    segs[i].End = (int)Math.Floor(SwMath.Sub(end, startTotal) * cpm);   // 계산값보다 내림, 인덱스 벗어남 방지를 위해
                     segs[i].Count = segs[i].End - segs[i].Begin + 1;
                 }
             }
@@ -446,7 +442,7 @@ namespace SW25.Sequence
             double temp = SwMath.Mul(distance, index);
             temp = SwMath.Div(temp, dataCount);
             // 시작위치에서 인덱스 길이만큼 더해줘서 절대 좌표 획득
-            return SwMath.Add(startTotal, temp);
+            return SwMath.Add(startTotal + PosBase.GetVal_Prb2Lsr(_number), temp);
         }
 
         /// <summary>
@@ -475,7 +471,7 @@ namespace SW25.Sequence
                         contact = _data.Pad.TipPosList.Min();
                         // 툴세터와 테이블의 차이값만큼 이동
                         pos = SwMath.Sub(contact, _data.GapTs2Tbl); // 휠이 테이블에 닿는 위치 게산
-                        SwMath.Sub(pos, _data.PrbResult[BEFORE].Max); // 휠이 테이블에 닿는 위치에서 자재 두꼐만큼 뺌
+                        pos = SwMath.Sub(pos, _data.PrbResult[BEFORE].Max); // 휠이 테이블에 닿는 위치에서 자재 두꼐만큼 뺌
                         break;
                     }
                 case EGrdType.DRESSING:

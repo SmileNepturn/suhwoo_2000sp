@@ -29,6 +29,11 @@ namespace SW25.Sequence
             {
                 case EManual.GRD_WARMUP:
                     {
+
+                        if (Io.Get(_ioX_TableVacumm))
+                        { 
+                            err = EErr.STAGE1_STRIP_DETECT; 
+                        }
                         break;
                     }
 
@@ -183,8 +188,43 @@ namespace SW25.Sequence
             {
                 _Error(EErr.STAGE1_LEAK_SENSOR_ERROR, "Grind table Right leak sensor.");
             }
-        }
+            //else if (Io.Get(EIo.X_GRIND_PUMP_LEAK))
+            //{
+            //    _Error(EErr.GRIND_PUMP_LEAK, "Pump inside leak sensor.");
+            //}
+            //else if (Io.Get(EIo.X_GRIND_PUMP_WATERBOX_LEAK))
+            //{
+            //    _Error(EErr.GRIND_PUMP_WATERBOX_LEAK, "Pump water box leak sensor.");
+            //}
 
+            //if (_isPumpCheck)
+            //{
+            //    for (int i = 0; i < 2; i++)
+            //    {
+            //        EPump pump = IoUnitManager.PumpState(i);
+            //        if (pump == EPump.IDLE)
+            //        {
+            //            EErr err = i == 0 ? EErr.GRIND_PUMP1_OFF : EErr.GRIND_PUMP2_OFF;
+            //            _Error(err, $"Pump{i + 1} off.");
+            //        }
+            //        else if (pump == EPump.FLOW_LOW)
+            //        {
+            //            EErr err = i == 0 ? EErr.GRIND_PUMP1_FLOW_LOW : EErr.GRIND_PUMP2_FLOW_LOW;
+            //            _Error(err, $"Pump{i + 1} flow low.");
+            //        }
+            //        else if (pump == EPump.TEMP_HIGH)
+            //        {
+            //            EErr err = i == 0 ? EErr.GRIND_PUMP1_TEMP_HIGH : EErr.GRIND_PUMP2_TEMP_HIGH;
+            //            _Error(err, $"Pump{i + 1} temp. high.");
+            //        }
+            //        else if (pump == EPump.OVERLOAD)
+            //        {
+            //            EErr err = i == 0 ? EErr.GRIND_PUMP1_OVERLOAD : EErr.GRIND_PUMP2_OVERLOAD;
+            //            _Error(err, $"Pump{i + 1} overload.");
+            //        }
+            //    }
+            //}
+        }
 
         protected override void _Error(EAx axis, string txt)
         {
@@ -364,7 +404,6 @@ namespace SW25.Sequence
         protected override void _Init_End()
         {
             Data.CurSequence[_seq] = EManual.NONE;
-            _grdType = EGrdType.NONE;
             _isTable = false;
             if (State == EState.AUTO)
             {
@@ -395,6 +434,7 @@ namespace SW25.Sequence
         private void _Work_Manual()
         {
             _workReturn = null;
+            _isPumpCheck = false;
             switch (_seqSet)
             {
                 case EManual.GRD_WAIT:
@@ -408,16 +448,19 @@ namespace SW25.Sequence
                     _work = _Work_CleanTable;
                     break;
                 case EManual.GRD_CLEAN_STRIP:
+                    _isPumpCheck = true;
                     _work = _Work_CleanStrip;
                     break;
 
                 case EManual.GRD_GRINDING:
+                    _isPumpCheck = true;
                     _workStep = 0;
                     _work = _Work_GrindPre;
                     break;
                 case EManual.GRD_DRESSING:
                 case EManual.GRD_DRESSING_TBL:
                     _isTable = _seqSet == EManual.GRD_DRESSING_TBL;
+                    _isPadRef = false;
                     _workStep = 0;
                     _work = _Work_DressingPre;
                     break;
@@ -427,6 +470,7 @@ namespace SW25.Sequence
                     break;
 
                 case EManual.GRD_MEASURE_PROBE:
+                    _isPumpCheck = true;
                     _meaKey = MENUAL;
                     _work = _Work_MeasureProbe;
                     break;
@@ -452,6 +496,7 @@ namespace SW25.Sequence
                     _work = _Work_MeasureTable;
                     break;
                 case EManual.GRD_MEASURE_LASER:
+                    _isPumpCheck = true;
                     _meaKey = MENUAL;
                     _work = _Work_MeasureLaser;
                     break;
@@ -485,7 +530,6 @@ namespace SW25.Sequence
 
                 if (_workReturn == null)
                 {
-                    _grdType = EGrdType.NONE;
                     _Log("[WORK] Wait -> Stop");
                     Stop();
                 }
@@ -585,7 +629,6 @@ namespace SW25.Sequence
                 case 0: // 초기화
                     {
                         _workReturn = _Work_GrindPre;
-                        _grdType = EGrdType.GRINDING;
                         _meaKey = BEFORE;
                         _data.MeaKey.Clear();
                         _meaNumbr = 0;
@@ -698,8 +741,9 @@ namespace SW25.Sequence
                     }
                 case 3: // 프로브측정
                     {
-                        _Log("[WORK] Grinding Wait -> Measure Probe");
-                        _work = _Work_MeasureProbe;
+                        //_Log("[WORK] Grinding Wait -> Measure Probe");
+                        //_work = _Work_MeasureProbe;
+                        _workStep++;
                         break;
                     }
                 case 4: // 레이저측정
@@ -812,7 +856,6 @@ namespace SW25.Sequence
                 case 0:
                     {
                         _workReturn = _Work_DressingPre;
-                        _grdType = EGrdType.DRESSING;
                         _meaKey = BEFORE;
                         _workStep++;
                         break;
@@ -917,7 +960,6 @@ namespace SW25.Sequence
                     {
                         _workReturn = _Work_TableGrindPre;
                         _isTable = true;
-                        _grdType = EGrdType.TABLEGRD;
                         _meaKey = BEFORE;
                         _data.IsMeca = false;
                         _workStep++;
@@ -1416,7 +1458,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -2205,7 +2247,7 @@ namespace SW25.Sequence
                         bool result = _Func_SplWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_GrdWaterOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_WCleanerOn(!Data.Mst.IsVirtualGrinding);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(!Data.Mst.IsVirtualGrinding);
                         result &= _Func_LaserAirAllOn(!Data.Mst.IsVirtualGrinding);
                         if (result)
                             _step++;
@@ -2228,10 +2270,16 @@ namespace SW25.Sequence
                             {
                                 _padStartPos = _Calc_StartPos(EGrdType.GRINDING);
                             }
+                            else
+                            {
+                                _padStartPos = _padContactPos;
+                            }
                             _Log($"Spindle load contact start.  Start position:{_padStartPos}mm");
                             _parm = _data.Recipe.Parm[0].Clone();   // 에어컷 파라 복사
                             _parm.StartPos = PosSystem.Grinds[_number].Tbl_GrdS;
                             _parm.EndPos = PosSystem.Grinds[_number].Tbl_GrdE;
+                            _data.CycleTotalCount = (int)SwMath.Div(_parm.Depth, _parm.Cycle);
+                            _Log($"Air-cut total count:{_data.CycleTotalCount}");
                             _step = STEP_ACTION1;
                         }
                         else
@@ -2294,22 +2342,42 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2:    // [그라인딩 준비] 준비
                     {
-                        _Log("Start position calculate.");
+                        _Log("Final position calculate.");
                         double loss = (_data.Recipe.IsWhlLoss) ? _data.WheelLoss : 0;
-                        double offset = 0;
+                        _Log($">> Wheel loss:{loss}mm");
 
                         // 대표 두께 산출
-                        TMesureResult result = _data.Recipe.IsProbe ? _data.PrbResult[BEFORE] : _data.LsrResult[BEFORE];
-                        double val = result.Max;
+                        TMesureResult result;
                         if (_data.PadGrindCount == 1)
-                        { _data.StdThicknessPre = val; }
+                        {
+                            result = _data.Recipe.IsProbe ? _data.PrbResult[_meaKey] : _data.LsrResult[_meaKey];
+                            _Log($">> Standard :{(_data.Recipe.IsProbe ? "Probe" : "Laser")}");
+                            _data.StdThicknessPre = result.Max;
+                        }
                         else
-                        { _data.StdThicknessPre = _data.StdThickness; }
+                        {
+                            // 스탭 측정시 레이저 측정후 찍은 데이터만 사용
+                            result = new TMesureResult();
+                            result.Max = _data.LsrRaw[_meaKey][0].Results[1].Max;
+                            result.Min = _data.LsrRaw[_meaKey][0].Results[1].Min;
+                            for (int i = 1; i< Globals.LASER_HEAD_COUNT; i++)
+                            {
+                                if (_data.LsrRaw[_meaKey][i].Results[1].Max > result.Max)
+                                { result.Max = _data.LsrRaw[_meaKey][i].Results[1].Max; }
+                                if (_data.LsrRaw[_meaKey][i].Results[1].Min < result.Min)
+                                { result.Min = _data.LsrRaw[_meaKey][i].Results[1].Min; }
+                            }
+                            _data.StdThicknessPre = _data.StdThickness;
+                        }
+                        
+                        double val = result.Max;
                         _data.StdThickness = val;
-                        _Log($"{(_data.Recipe.IsProbe ? "Probe" : "Laser")} standard data.  Thickness-> Pre:{_data.StdThicknessPre}mm  Now:{val}mm");
+                        _Log($">> Thickness Pre:{_data.StdThicknessPre}mm");
+                        _Log($">> Thickness Current:{_data.StdThickness}mm");
 
                         // 타겟 기준에 따른 타겟 조정
-                        if (_data.PadGrindCount == 1)
+                        double offset = 0;
+                        if (_data.PadGrindCount == 1 || _isContact)
                         {                            
                             switch (_data.Para.TargetType)
                             {
@@ -2337,9 +2405,7 @@ namespace SW25.Sequence
 
                         }
 
-                        _Log($">> Thickness:{_data.StdThickness}mm  Pre:{_data.StdThicknessPre}");
                         _Log($">> Offset:{offset}mm");
-                        _Log($">> Wheel loss :{loss}mm");
                         _Log($">> Final position:{_padFinalPos}mm");
 
                         // 진행 방향에 따른 진행 방향 설정
@@ -2353,7 +2419,7 @@ namespace SW25.Sequence
                         {
                             _step = STEP_ACTION3;
                         }
-                        _Log($"Direction:{_data.Para.Direction}");
+                        _Log($">> Direction:{_data.Para.Direction}");
                         break;
                     }
 
@@ -2618,7 +2684,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -2921,7 +2987,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3172,7 +3238,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3470,7 +3536,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3719,7 +3785,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -3991,7 +4057,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -4269,7 +4335,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -4449,7 +4515,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -4860,17 +4926,47 @@ namespace SW25.Sequence
                             if (!_data.LsrRaw[key][i].IsUse) continue;
 
                             int cnt = _data.LsrRaw[key][i].Datas.Length;
+                            double tbl = _data.LsrRaw[key][i].Results[0].Max;
+                            double max = 0;
+                            double min = 999;
                             for (int j = 0; j < cnt; j++)
                             {
                                 TLaserPoint lsr = _data.LsrRaw[key][i].Datas[j];
-                                //if (lsr.Area == 1)
+                                if (lsr.Area == 1)
                                 {
-                                    _data.LsrRaw[key][i].UiStrip.Add(lsr.IsValid ? lsr.Value : double.NaN);
-                                    _data.LsrRaw[key][i].UiFiltered.Add(lsr.IsFilter ? lsr.Value : double.NaN);
+                                    double thickness = SwMath.Sub(lsr.Value, tbl);
+                                    _data.LsrRaw[key][i].UiStrip.Add(lsr.IsValid ? thickness : double.NaN);
+                                    _data.LsrRaw[key][i].UiFiltered.Add(lsr.IsFilter ? SwMath.Sub(lsr.Value, tbl) : double.NaN);
+
+                                    if (lsr.IsValid)
+                                    {
+                                            if (max < thickness)
+                                        {
+                                            max = thickness;
+                                            _data.LsrRaw[key][i].Results[1].MaxIndex = lsr.Index;
+                                        }
+                                            if (min > thickness)
+                                        {
+                                            min = thickness;
+                                            _data.LsrRaw[key][i].Results[1].MinIndex = lsr.Index;
+                                        }
+                                    }
                                 }
                             }
+
+                            if (!_data.LsrResultArray.ContainsKey(key))
+                            {
+                                _data.LsrResultArray.Add(key, new TMesureResult[Globals.LASER_HEAD_COUNT]);
+                            }
+                            double avg = Math.Round(_data.LsrRaw[key][i].UiStrip.Average(), 4);
+                            _data.LsrResultArray[key][i].Max = max;
+                            _data.LsrResultArray[key][i].Min = min;
+                            _data.LsrResultArray[key][i].Avg = avg;
+                            _data.LsrRaw[key][i].Results[1].Max = max;
+                            _data.LsrRaw[key][i].Results[1].Min = min;
+                            _data.LsrRaw[key][i].Results[1].Avg = avg;
                         }
-                        _step = STEP_SAVE;
+                        _step = STEP_LOOP;
                         break;
                     }
 
@@ -4891,7 +4987,7 @@ namespace SW25.Sequence
                 case STEP_LOOP + 1:    // [측정-프로브] Ref 위치로 이동
                     {
                         int index = _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxIndex;
-                        double pos = _Calc_LsrTablePos(_lsr.AsyncData.GetLength(1), index);
+                        double pos = SwMath.Add(PosSystem.GetTblPos_LsrStart(_number), PosBase.GetVal_Prb2Lsr(_number));// _Calc_LsrTablePos(_lsr.AsyncData.GetLength(1), index);
 
                         _MoveF(_axPrb, PosBase.Grinds[_number].Prb_Head[_lsrHeadIndex]);
                         _MoveF(_axTbl, pos);
@@ -4995,7 +5091,7 @@ namespace SW25.Sequence
                         }
 
                         _data.LsrRaw[key][_lsrHeadIndex].Results[1].MinPrb = SwMath.Sub(
-                                                             _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxPrb);
+                                                             _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MinPrb);
                         _Log($"Min measure value:{_prbValue}mm");
                         _step++;
                         break;
@@ -5052,7 +5148,7 @@ namespace SW25.Sequence
                         }
 
                         _data.LsrRaw[key][_lsrHeadIndex].Results[1].MaxPrb = SwMath.Sub(
-                                                        _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MaxPrb);
+                                                        _prbValue, _data.LsrRaw[key][_lsrHeadIndex].Results[0].MinPrb);
                         _Log($"Max measure value:{_prbValue}mm");
                         _step++;
                         break;
@@ -5174,7 +5270,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -5259,7 +5355,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result) _step = STEP_READY;
                         break;
@@ -5465,7 +5561,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;
@@ -5516,7 +5612,8 @@ namespace SW25.Sequence
                     {
                         if (type == EReplaceType.WHEEL)
                         { _spl.SetServo(false); }
-                        _step = STEP_FINISH; break;
+                        _step = STEP_FINISH;
+                        break;
                     }
 
                 case STEP_FINISH:
@@ -5979,7 +6076,7 @@ namespace SW25.Sequence
                     {
                         bool result = _Func_TCleanDown(false);
                         result &= _Func_LaserAirAllOn(false);
-                        // result &= _Func_LaserPurgeAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
                         if (result) _stepSub = STEP_FINISH;
                         return EDone.Run;
                     }

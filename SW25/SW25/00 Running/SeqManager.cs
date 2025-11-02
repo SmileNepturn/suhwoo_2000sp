@@ -483,6 +483,46 @@ namespace SW25
             {
                 Error.Set(EErr.MAIN_POWER_PUMP_OFF, "The pump unit is not receiving power.");
             }
+            else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            {
+                if (Data.State == EState.IDLE)
+                { 
+                    Spindle.Manager.GetSpl(0).Stop(); 
+                }
+
+                Error.Set(EErr.STAGE1_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
+            }
+            else if (Data.State == EState.IDLE)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    bool isOk = true;
+                    EPump pump = IoUnitManager.PumpState(i);
+                    if (pump == EPump.FLOW_LOW)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_FLOW_LOW : EErr.STAGE2_PUMP_FLOW_LOW;
+                        Error.Set(err, $"Pump{i + 1} flow low.");
+                    }
+                    else if (pump == EPump.TEMP_HIGH)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_TEMP_HIGH : EErr.STAGE2_PUMP_TEMP_HIGH;
+                        Error.Set(err, $"Pump{i + 1} temp. high.");
+                    }
+                    else if (pump == EPump.OVERLOAD)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_OVERLOAD : EErr.STAGE2_PUMP_OVERLOAD;
+                        Error.Set(err, $"Pump{i + 1} overload.");
+                    }
+
+                    if (!isOk)
+                    {
+                        Io.Set(i == 0 ? EIo.Y_MAIN_PUMP1_RUN : EIo.Y_MAIN_PUMP2_RUN, false);
+                    }
+                }
+            }
         }
 
         private static void _CheckState()

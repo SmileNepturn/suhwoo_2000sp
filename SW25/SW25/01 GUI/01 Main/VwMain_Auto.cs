@@ -8,7 +8,17 @@ namespace SW25.GUI
 {
     public partial class VwMain_Auto : UserControl, IViewControl
     {
-        private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
+
+        private Dictionary<EPump, Color> _pumpColor = new Dictionary<EPump, Color>
+        {
+            { EPump.IDLE, Color.LightGray},
+            { EPump.RUN, Color.LightGreen},
+            { EPump.FLOW_LOW, Color.LightCoral},
+            { EPump.TEMP_HIGH, Color.LightCoral},
+            { EPump.OVERLOAD, Color.LightCoral},
+        };
+
+        // private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private DataGrind[] _data = new DataGrind[2];
         public Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
@@ -97,12 +107,13 @@ namespace SW25.GUI
             lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR2, 3).ToString();
             pnl_Air2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR2)];
 
-            int color = 0;
-            lbl_Pump1.Text = IoUnitManager.PumpState(0, ref color);
-            pnl_Pump1.BackColor = _pumpColor[color];
-            color = 0;
-            lbl_Pump2.Text = IoUnitManager.PumpState(1, ref color);
-            pnl_Pump2.BackColor = _pumpColor[color];
+
+            EPump pump = IoUnitManager.PumpState(0);
+            lbl_Pump1.Text = pump.ToString();
+            pnl_Pump1.BackColor = _pumpColor[pump];
+            pump = IoUnitManager.PumpState(1);
+            lbl_Pump2.Text = pump.ToString();
+            pnl_Pump2.BackColor = _pumpColor[pump];
 
             //lbl_Cool.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_COOLANT_OUT_FLOW).ToString();
             //pnl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];

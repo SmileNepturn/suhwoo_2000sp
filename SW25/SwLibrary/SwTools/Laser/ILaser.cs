@@ -22,7 +22,7 @@ namespace SwTools.Laser
 
         TLaserDataSingle[,] AsyncData{ get; }
 
-        string Open();
+        string Open(int retry);
 
         string Close();
 

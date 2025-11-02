@@ -267,7 +267,13 @@ namespace SW25.GUI.ToolUI
         private void btn_Jog_MouseDown(object sender, MouseEventArgs e)
         {
             var axis = Motion.Manager.GetAxis(_axis);
-            
+            string ret = Motion.Safty((EAx)_axis);
+            if (ret != Globals.NONE)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, ret);
+                return;
+            }
+
             bool isRev = (bool)(sender as Button).Tag;
             double pos = axis.GetEnc();
             if (!isRev && pos > Motion.Manager.GetRunSetting(_axis).PotLimitPos)

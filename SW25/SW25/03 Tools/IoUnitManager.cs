@@ -6,6 +6,15 @@ using System.Threading.Tasks;
 
 namespace SW25
 {
+    public enum EPump
+    {
+        IDLE,
+        RUN,
+        FLOW_LOW,
+        TEMP_HIGH,
+        OVERLOAD,
+    }
+
     public static class IoUnitManager
     {
         private static Dictionary<EIoUnitID, IoUnit> _map = new Dictionary<EIoUnitID, IoUnit>();
@@ -795,42 +804,68 @@ namespace SW25
         }
 
 
-        // Pump의 상태를 조회한다.
-        public static string PumpState(int num, ref int color)
+        //// Pump의 상태를 조회한다.
+        //public static string PumpState(int num, ref int color)
+        //{
+        //    color = 0;
+
+        //    if (num < 0 || num >= _sPumpState.Length) return "ERROR";
+
+
+        //    //string ret = "READY";
+        //    if (Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_RUN : EIo.X_MAIN_PUMP2_RUN))
+        //    {
+        //        if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_FLOW_LOW : EIo.X_MAIN_PUMP2_FLOW_LOW))
+        //        {
+        //            _sPumpState[num] = "FLOW LOW";
+        //            color = 2;
+        //        }
+        //        else
+        //        {
+        //            _sPumpState[num] = "RUN";
+        //            color = 1;
+        //        }
+        //    }
+        //    else if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_TEMP_HIGH : EIo.X_MAIN_PUMP2_TEMP_HIGH))
+        //    {
+        //        _sPumpState[num] = "TEMP HIGH";
+        //        color = 2;
+        //    }
+        //    else if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_OVERLOAD : EIo.X_MAIN_PUMP2_OVERLOAD))
+        //    {
+        //        _sPumpState[num] = "OVERLOAD";
+        //        color = 2;
+        //    }
+        //    else
+        //        _sPumpState[num] = "READY";
+
+        //    return _sPumpState[num];
+        //}
+
+        public static EPump PumpState(int num)
         {
-            color = 0;
-
-            if (num < 0 || num >= _sPumpState.Length) return "ERROR";
-
-
-            //string ret = "READY";
             if (Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_RUN : EIo.X_MAIN_PUMP2_RUN))
             {
-                if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_FLOW_LOW : EIo.X_MAIN_PUMP2_FLOW_LOW))
-                {
-                    _sPumpState[num] = "FLOW LOW";
-                    color = 2;
-                }
-                else
-                {
-                    _sPumpState[num] = "RUN";
-                    color = 1;
-                }
+                return EPump.RUN;
+            }
+            else if (Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_RUN : EIo.X_MAIN_PUMP1_RUN) &&
+                    !Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_FLOW_LOW : EIo.X_MAIN_PUMP2_FLOW_LOW))
+            {
+                return EPump.FLOW_LOW;
             }
             else if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_TEMP_HIGH : EIo.X_MAIN_PUMP2_TEMP_HIGH))
             {
-                _sPumpState[num] = "TEMP HIGH";
-                color = 2;
+                return EPump.TEMP_HIGH;
             }
             else if (!Io.Get(num == 0 ? EIo.X_MAIN_PUMP1_OVERLOAD : EIo.X_MAIN_PUMP2_OVERLOAD))
             {
-                _sPumpState[num] = "OVERLOAD";
-                color = 2;
+                return EPump.OVERLOAD;
             }
-            else
-                _sPumpState[num] = "READY";
 
-            return _sPumpState[num];
+            return EPump.IDLE;
         }
+
+
+
     }
 }

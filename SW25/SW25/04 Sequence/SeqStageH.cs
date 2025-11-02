@@ -43,6 +43,9 @@ namespace SW25.Sequence
         /// </summary>
         // private readonly Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
 
+        private bool _isPumpCheck;
+
+
         /// <summary>
         /// 웜업 진행시 방향설정  true:E->S  false:S->E
         /// </summary>

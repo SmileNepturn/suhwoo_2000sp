@@ -112,7 +112,8 @@ namespace SwTools.Spindle.Wmx3
             double val = _factory.Load[_number];
             if (val >= ushort.MaxValue - 5)
                 val = 0;
-            return Math.Round((val / 1000) * _setting.Init.MaxCurrent, 3);
+            double ret = Math.Round((val / 1000) * _setting.Init.MaxCurrent, 3);
+            return ret > 4000 ? 0 : ret;
         }
 
         public double GetLoad()

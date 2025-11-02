@@ -215,5 +215,15 @@ namespace SW25
         {
             return SwMath.Add(Grinds[num].Tbl_Ts2Lsr, Grinds[num].Dim_Ts2TblCenter);
         }
+
+        /// <summary>
+        /// 레이저와 프로브의 거리 [mm]
+        /// </summary>
+        /// <param name="num"></param>
+        /// <returns></returns>
+        public static double GetVal_Prb2Lsr(int num)
+        {
+            return SwMath.Sub(Grinds[num].Tbl_Ts2Prb, Grinds[num].Tbl_Ts2Lsr);
+        }
     }
 }

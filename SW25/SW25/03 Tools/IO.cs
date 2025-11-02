@@ -72,7 +72,7 @@ namespace SW25
         X_MAIN_NCGBOX2_DOOR = 1182,     // [A] NCG Box2 Door Open Check
 
 
-        X_MAIN_GPS1_CONTROL_POWER = 1344,     //X278    [A] GPS1 Control Power On Check (G-MC01)
+        X_MAIN_GPS1_CONTROL_POWER = 1344,     //X278    [A] GPS1 Control Power On Check (G1-MC11)
         X_MAIN_GPS1_MOTOR_POWER = 1345,     //X279    [A] GPS1 Servo Motor Power On Check (G-MC100)
         X_MAIN_GPS1_SERVO_POWER = 1346,     //X27A    [A] GPS1 Servo Control Power On Check (G-MC200)
         X_MAIN_GPS1_SPINDLEZ_POWER = 1347,     //X27B    [A] GPS1 Spindle-Z Power On Check (G-MC300)
@@ -82,7 +82,7 @@ namespace SW25
 
 
 
-        // X_MAIN_GPS2_CONTROL_POWER   = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+        X_MAIN_GPS2_CONTROL_POWER   = 1488,     //X378    [A] GPS2 Control Power On Check (G2-MC11)
         X_MAIN_GPS2_MOTOR_POWER = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
         X_MAIN_GPS2_SERVO_POWER = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
         X_MAIN_GPS2_SPINDLEZ_POWER = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)
@@ -773,7 +773,7 @@ namespace SW25
                 Set(EIo.X_STAGE1_MAIN_AIR1, true);
                 Set(EIo.X_STAGE1_MAIN_AIR2, true);
 
-                Set(EIo.X_MAIN_GPS1_CONTROL_POWER, true);       // = 1344,     //X278    [A] GPS1 Control Power On Check (G-MC01)
+                Set(EIo.X_MAIN_GPS1_CONTROL_POWER, true);       // = 1344,     //X278    [A] GPS1 Control Power On Check (G1-MC11)
                 Set(EIo.X_MAIN_GPS1_MOTOR_POWER, true);         // = 1345,     //X279    [A] GPS1 Servo Motor Power On Check (G-MC100)
                 Set(EIo.X_MAIN_GPS1_SERVO_POWER, true);         // = 1346,     //X27A    [A] GPS1 Servo Control Power On Check (G-MC200)
                 Set(EIo.X_MAIN_GPS1_SPINDLEZ_POWER, true);      // = 1347,     //X27B    [A] GPS1 Spindle-Z Power On Check (G-MC300)
@@ -781,7 +781,7 @@ namespace SW25
                 Set(EIo.X_MAIN_GPS1_LDCONTROL_POWER, true);     // = 1349,     //X27D    [A] GPS1 Loader Control Power On Check (G-MC500)
 
 
-                // Set(EIo.X_MAIN_GPS2_CONTROL_POWER, true);       // = 1488,     //X378    [A] GPS2 Control Power On Check (G-MC01)
+                Set(EIo.X_MAIN_GPS2_CONTROL_POWER, true);       // = 1488,     //X378    [A] GPS2 Control Power On Check (G2-MC11)
                 Set(EIo.X_MAIN_GPS2_MOTOR_POWER, true);         // = 1489,     //X379    [A] GPS2 Servo Motor Power On Check (G-MC100)
                 Set(EIo.X_MAIN_GPS2_SERVO_POWER, true);         // = 1490,     //X37A    [A] GPS2 Servo Control Power On Check (G-MC200)
                 Set(EIo.X_MAIN_GPS2_SPINDLEZ_POWER, true);      // = 1491,     //X37B    [A] GPS2 Spindle-Z Power On Check (G-MC300)

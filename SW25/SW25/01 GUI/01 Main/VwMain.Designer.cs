@@ -40,7 +40,6 @@ namespace SW25.GUI
             this.rdb_Device = new System.Windows.Forms.RadioButton();
             this.rdb_Manual = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
-            this.rdb_System = new System.Windows.Forms.RadioButton();
             this.rdb_Vision = new System.Windows.Forms.RadioButton();
             this.rdb_Exit = new SwComponent.ExRadioButton();
             this.panel1.SuspendLayout();

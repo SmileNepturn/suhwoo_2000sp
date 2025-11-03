@@ -37,6 +37,11 @@ namespace SW25.GUI
             this.lbl_Cols = new SwComponent.ExLabel();
             this.btn_GenerateGrid = new SwComponent.ExButton();
             this.btn_ClearGrid = new SwComponent.ExButton();
+            this.lbl_BaseSize = new SwComponent.ExLabel();
+            this.txt_BaseWidth = new SwComponent.ExTextBox();
+            this.txt_BaseHeight = new SwComponent.ExTextBox();
+            this.lbl_BaseWidth = new SwComponent.ExLabel();
+            this.lbl_BaseHeight = new SwComponent.ExLabel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lbl_DieSize = new SwComponent.ExLabel();
             this.txt_DieWidth = new SwComponent.ExTextBox();
@@ -71,12 +76,17 @@ namespace SW25.GUI
             this.groupBox1.Controls.Add(this.txt_GridCols);
             this.groupBox1.Controls.Add(this.lbl_Rows);
             this.groupBox1.Controls.Add(this.lbl_Cols);
+            this.groupBox1.Controls.Add(this.lbl_BaseSize);
+            this.groupBox1.Controls.Add(this.txt_BaseWidth);
+            this.groupBox1.Controls.Add(this.txt_BaseHeight);
+            this.groupBox1.Controls.Add(this.lbl_BaseWidth);
+            this.groupBox1.Controls.Add(this.lbl_BaseHeight);
             this.groupBox1.Controls.Add(this.btn_GenerateGrid);
             this.groupBox1.Controls.Add(this.btn_ClearGrid);
             this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox1.Location = new System.Drawing.Point(1220, 10);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(500, 200);
+            this.groupBox1.Size = new System.Drawing.Size(500, 300);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Grid Setup";
@@ -144,7 +154,7 @@ namespace SW25.GUI
             this.btn_GenerateGrid.CornerMode = SwComponent.CornerMode.Round;
             this.btn_GenerateGrid.CornerRadius = 5;
             this.btn_GenerateGrid.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_GenerateGrid.Location = new System.Drawing.Point(20, 130);
+            this.btn_GenerateGrid.Location = new System.Drawing.Point(20, 240);
             this.btn_GenerateGrid.Name = "btn_GenerateGrid";
             this.btn_GenerateGrid.Size = new System.Drawing.Size(140, 40);
             this.btn_GenerateGrid.TabIndex = 5;
@@ -159,12 +169,67 @@ namespace SW25.GUI
             this.btn_ClearGrid.CornerMode = SwComponent.CornerMode.Round;
             this.btn_ClearGrid.CornerRadius = 5;
             this.btn_ClearGrid.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_ClearGrid.Location = new System.Drawing.Point(180, 130);
+            this.btn_ClearGrid.Location = new System.Drawing.Point(180, 240);
             this.btn_ClearGrid.Name = "btn_ClearGrid";
             this.btn_ClearGrid.Size = new System.Drawing.Size(140, 40);
             this.btn_ClearGrid.TabIndex = 6;
             this.btn_ClearGrid.Text = "Clear Grid";
             this.btn_ClearGrid.UseVisualStyleBackColor = false;
+            //
+            // lbl_BaseSize
+            //
+            this.lbl_BaseSize.BackColor = System.Drawing.Color.LightSteelBlue;
+            this.lbl_BaseSize.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_BaseSize.Location = new System.Drawing.Point(20, 120);
+            this.lbl_BaseSize.Name = "lbl_BaseSize";
+            this.lbl_BaseSize.Size = new System.Drawing.Size(460, 30);
+            this.lbl_BaseSize.TabIndex = 7;
+            this.lbl_BaseSize.Text = "Base Size (mm)";
+            this.lbl_BaseSize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // txt_BaseWidth
+            //
+            this.txt_BaseWidth.BackColor = System.Drawing.Color.White;
+            this.txt_BaseWidth.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.txt_BaseWidth.Location = new System.Drawing.Point(120, 170);
+            this.txt_BaseWidth.Name = "txt_BaseWidth";
+            this.txt_BaseWidth.Size = new System.Drawing.Size(100, 26);
+            this.txt_BaseWidth.TabIndex = 8;
+            this.txt_BaseWidth.Text = "300";
+            this.txt_BaseWidth.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            //
+            // txt_BaseHeight
+            //
+            this.txt_BaseHeight.BackColor = System.Drawing.Color.White;
+            this.txt_BaseHeight.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.txt_BaseHeight.Location = new System.Drawing.Point(360, 170);
+            this.txt_BaseHeight.Name = "txt_BaseHeight";
+            this.txt_BaseHeight.Size = new System.Drawing.Size(100, 26);
+            this.txt_BaseHeight.TabIndex = 9;
+            this.txt_BaseHeight.Text = "300";
+            this.txt_BaseHeight.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            //
+            // lbl_BaseWidth
+            //
+            this.lbl_BaseWidth.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_BaseWidth.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_BaseWidth.Location = new System.Drawing.Point(20, 170);
+            this.lbl_BaseWidth.Name = "lbl_BaseWidth";
+            this.lbl_BaseWidth.Size = new System.Drawing.Size(80, 26);
+            this.lbl_BaseWidth.TabIndex = 10;
+            this.lbl_BaseWidth.Text = "Width";
+            this.lbl_BaseWidth.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // lbl_BaseHeight
+            //
+            this.lbl_BaseHeight.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_BaseHeight.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_BaseHeight.Location = new System.Drawing.Point(260, 170);
+            this.lbl_BaseHeight.Name = "lbl_BaseHeight";
+            this.lbl_BaseHeight.Size = new System.Drawing.Size(80, 26);
+            this.lbl_BaseHeight.TabIndex = 11;
+            this.lbl_BaseHeight.Text = "Height";
+            this.lbl_BaseHeight.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
             // groupBox2
             //
@@ -176,7 +241,7 @@ namespace SW25.GUI
             this.groupBox2.Controls.Add(this.btn_SaveMap);
             this.groupBox2.Controls.Add(this.btn_LoadMap);
             this.groupBox2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox2.Location = new System.Drawing.Point(1220, 220);
+            this.groupBox2.Location = new System.Drawing.Point(1220, 320);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(500, 200);
             this.groupBox2.TabIndex = 2;
@@ -275,7 +340,7 @@ namespace SW25.GUI
             this.groupBox3.Controls.Add(this.txt_TotalDies);
             this.groupBox3.Controls.Add(this.txt_SelectedDie);
             this.groupBox3.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox3.Location = new System.Drawing.Point(1220, 430);
+            this.groupBox3.Location = new System.Drawing.Point(1220, 530);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(500, 150);
             this.groupBox3.TabIndex = 3;
@@ -372,5 +437,10 @@ namespace SW25.GUI
         private SwComponent.ExLabel lbl_SelectedDie;
         private SwComponent.ExTextBox txt_TotalDies;
         private SwComponent.ExTextBox txt_SelectedDie;
+        private SwComponent.ExLabel lbl_BaseSize;
+        private SwComponent.ExTextBox txt_BaseWidth;
+        private SwComponent.ExTextBox txt_BaseHeight;
+        private SwComponent.ExLabel lbl_BaseWidth;
+        private SwComponent.ExLabel lbl_BaseHeight;
     }
 }

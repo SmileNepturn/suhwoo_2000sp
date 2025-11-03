@@ -41,6 +41,8 @@ namespace SW25.GUI
         private int _gridCols = 15;
         private int _dieWidth = 50;
         private int _dieHeight = 50;
+        private int _baseWidth = 300;
+        private int _baseHeight = 300;
         private List<DieInfo> _dieMap;
         private int _selectedDieIndex = -1;
         private Graphics _mapGraphics;
@@ -60,6 +62,8 @@ namespace SW25.GUI
             txt_GridCols.Text = _gridCols.ToString();
             txt_DieWidth.Text = _dieWidth.ToString();
             txt_DieHeight.Text = _dieHeight.ToString();
+            txt_BaseWidth.Text = _baseWidth.ToString();
+            txt_BaseHeight.Text = _baseHeight.ToString();
 
             panel_DieMap.Paint += Panel_DieMap_Paint;
             panel_DieMap.MouseClick += Panel_DieMap_MouseClick;
@@ -79,6 +83,8 @@ namespace SW25.GUI
             txt_GridCols.TextChanged += Txt_Grid_TextChanged;
             txt_DieWidth.TextChanged += Txt_Die_TextChanged;
             txt_DieHeight.TextChanged += Txt_Die_TextChanged;
+            txt_BaseWidth.TextChanged += Txt_Base_TextChanged;
+            txt_BaseHeight.TextChanged += Txt_Base_TextChanged;
         }
 
         private void GenerateGrid()
@@ -86,17 +92,26 @@ namespace SW25.GUI
             _dieMap.Clear();
             _selectedDieIndex = -1;
 
-            int startX = 10;
-            int startY = 10;
-            int spacingX = 5;
-            int spacingY = 5;
+            // Base plate center positioning
+            int baseCenterX = panel_DieMap.Width / 2;
+            int baseCenterY = panel_DieMap.Height / 2;
+            int baseStartX = baseCenterX - (_baseWidth / 2);
+            int baseStartY = baseCenterY - (_baseHeight / 2);
+
+            // Calculate total die grid size
+            int totalGridWidth = _gridCols * _dieWidth;
+            int totalGridHeight = _gridRows * _dieHeight;
+
+            // Center dies on base plate
+            int dieStartX = baseStartX + (_baseWidth - totalGridWidth) / 2;
+            int dieStartY = baseStartY + (_baseHeight - totalGridHeight) / 2;
 
             for (int row = 0; row < _gridRows; row++)
             {
                 for (int col = 0; col < _gridCols; col++)
                 {
-                    int x = startX + col * (_dieWidth + spacingX);
-                    int y = startY + row * (_dieHeight + spacingY);
+                    int x = dieStartX + col * _dieWidth;
+                    int y = dieStartY + row * _dieHeight;
 
                     Rectangle dieBounds = new Rectangle(x, y, _dieWidth, _dieHeight);
                     DieInfo die = new DieInfo(row, col, dieBounds);
@@ -113,6 +128,21 @@ namespace SW25.GUI
             Graphics g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
+            // Draw base plate (dark gray)
+            int baseCenterX = panel_DieMap.Width / 2;
+            int baseCenterY = panel_DieMap.Height / 2;
+            int baseStartX = baseCenterX - (_baseWidth / 2);
+            int baseStartY = baseCenterY - (_baseHeight / 2);
+
+            Rectangle baseRect = new Rectangle(baseStartX, baseStartY, _baseWidth, _baseHeight);
+            using (Brush baseBrush = new SolidBrush(Color.FromArgb(64, 64, 64)))
+            using (Pen basePen = new Pen(Color.DarkGray, 2))
+            {
+                g.FillRectangle(baseBrush, baseRect);
+                g.DrawRectangle(basePen, baseRect);
+            }
+
+            // Draw dies on top of base plate
             foreach (var die in _dieMap)
             {
                 Color dieColor = GetDieColor(die.Status);
@@ -184,15 +214,19 @@ namespace SW25.GUI
             if (int.TryParse(txt_GridRows.Text, out int rows) &&
                 int.TryParse(txt_GridCols.Text, out int cols) &&
                 int.TryParse(txt_DieWidth.Text, out int width) &&
-                int.TryParse(txt_DieHeight.Text, out int height))
+                int.TryParse(txt_DieHeight.Text, out int height) &&
+                int.TryParse(txt_BaseWidth.Text, out int baseWidth) &&
+                int.TryParse(txt_BaseHeight.Text, out int baseHeight))
             {
                 _gridRows = Math.Max(1, Math.Min(50, rows));
                 _gridCols = Math.Max(1, Math.Min(100, cols));
                 _dieWidth = Math.Max(10, Math.Min(100, width));
                 _dieHeight = Math.Max(10, Math.Min(100, height));
+                _baseWidth = Math.Max(50, Math.Min(1000, baseWidth));
+                _baseHeight = Math.Max(50, Math.Min(1000, baseHeight));
 
                 GenerateGrid();
-                MessageBox.Show($"Grid generated: {_gridRows} x {_gridCols} dies", "Grid Generated",
+                MessageBox.Show($"Grid generated: {_gridRows} x {_gridCols} dies\nBase size: {_baseWidth} x {_baseHeight} mm", "Grid Generated",
                               MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
@@ -229,6 +263,11 @@ namespace SW25.GUI
         }
 
         private void Txt_Die_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Txt_Base_TextChanged(object sender, EventArgs e)
         {
 
         }

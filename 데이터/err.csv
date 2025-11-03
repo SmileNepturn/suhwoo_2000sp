@@ -37,3 +37,159 @@ Code,Name,Note
 1025,GRIND_WHEEL_NOT_DETECT,"1. The wheel has not been detected.\n2. Please check whether the wheel is installed.\n3. If the wheel is installed, please check the sensor status."
 1026,GRIND_STRIP_NOT_DETECT,1. The material on the table is not detected.\n2. Please check the condition of the material on the table and verify the vacuum level.
 1027,GRIND_STRIP_DETECT,1. Material has been detected on the table.\n2. Please remove the material and restart the operation.
+1000,STAGE1_ERROR,1. An error has occurred in the STAGE1 area.\n2. Please check the STAGE1.
+1001,STAGE1_Y_AXIS_ERROR,1. An error has occurred on the STAGE1 Y-axis.\n2. Please check the Y-axis servo driver.
+1002,STAGE1_Z_AXIS_ERROR,1. An error has occurred on the STAGE1 Z-axis.\n2. Please check the Z-axis servo driver.
+1003,STAGE1_PX_AXIS_ERROR,1. An error has occurred on the STAGE1 PX-axis.\n2. Please check the PX-axis servo driver.
+1004,STAGE1_PZ_AXIS_ERROR,1. An error has occurred on the STAGE1 PZ-axis.\n2. Please check the PZ-axis servo driver.
+1005,STAGE1_DZ_AXIS_ERROR,1. An error has occurred on the STAGE1 DZ-axis.\n2. Please check the DZ-axis servo driver.
+1006,STAGE1_VX_AXIS_ERROR,1. An error has occurred on the STAGE1 VX-axis.\n2. Please check the VX-axis servo driver.
+1007,STAGE1_INVALID_SEQUENCE_NUMBER,1. An error occurred during the STAGE1 sequence operation.\n2. Please contact our company for assistance.
+1008,STAGE1_SPINDLE_ERROR,1. Spindle error on Stage 1.\n2. Please check the spindle.
+1009,STAGE1_PROBE_ERROR,1. Probe error on Stage 1.\n2. Please check the probe.
+1010,STAGE1_PROBE_BLOWER_ERROR,1. Probe blower error on Stage 1.\n2. Please check the air supply.
+1011,STAGE1_TOPCLEANER_ERROR,1. Top cleaner error on Stage 1.\n2 Please check the top cleaner.
+1012,STAGE1_TOPCLEANER_SPONGE_WATER_ERROR,1. Top cleaner sponge water error on Stage 1.\n2. Please check the top cleaner water supply.
+1013,STAGE1_TOPCLEANER_WATER_KNIFE_ERROR,1. Top cleaner water knife error on Stage 1.\n2. Please check the air and water supply.
+1014,STAGE1_TOPCLEANER_AIR_KNIFE_ERROR,1. Top cleaner Air knife error on Stage 1.\n2. Please check the air supply.
+1015,STAGE1_SPINDLE_COOLANT_ERROR,1. Spindle coolant error on Stage 1.\n2. Please check the coolant supply and flow condition.
+1016,STAGE1_SPINDLE_WATER_ERROR,1. Spindle water error on Stage 1.\n2. Please check the water supply.
+1017,STAGE1_WHEEL_CLEANER_ERROR,1. Wheel cleaner error on Stage 1.\n2. Please check the corresponding solenoid and water supply.
+1018,STAGE1_GRINDING_WATER_ERROR,1. Grinding water error on Stage 1.\n2. Please check the water used for grinding.
+1019,STAGE1_TABLE_VACUUM_TIMEOUT,1. Table vacuum timeout on Stage 1.\n2. Please check the vacuum pressure and pump condition.
+1020,STAGE1_TABLE_VACUUM_ERROR,"1. Table vacuum error on Stage 1.\n2 Please check the strip position, vacuum pressure, and pump condition."
+1021,STAGE1_TABLE_EJECT_TIMEOUT,1. Table eject timeout on Stage 1.\2. Please check the corresponding utility.
+1022,STAGE1_TABLE_WATER_TIMEOUT,1. Table water timeout on Stage 1.\n2. Please check the water supply and the corresponding utility.
+1023,STAGE1_PUMP_ERROR,1. Pump error on Stage 1.\n2. Please check the pump.
+1024,STAGE1_TOOLSETTER_OVERLOAD,1. Tool setter overload on Stage 1.\n2. Please check the tool setter and strip position.
+1025,STAGE1_LASER_ERROR,1. Laser error on Stage 1.\n2. Please check the laser.
+1026,STAGE1_LEAK_SENSOR_ERROR,1. Leak sensor error on Stage 1.\n2. Please check the leak sensor.
+1027,STAGE1_WHEEL_NOT_DETECT,1. Wheel not detected on Stage 1.\n2. Please check the wheel and sensor.
+1028,STAGE1_STRIP_NOT_DETECT,1. Strip not detected on Stage 1.\n2. Please check the strip position and sensor.
+1029,STAGE1_STRIP_DETECT,1. Strip detected on Stage 1.\n2. Please check the strip position and sensor.
+2000,STAGE2_ERROR,1. An error has occurred in the STAGE2 area.\n2. Please check the STAGE2.
+2001,STAGE2_Y_AXIS_ERROR,1. An error has occurred on the STAGE2 Y-axis.\n2. Please check the Y-axis servo driver.
+2002,STAGE2_Z_AXIS_ERROR,1. An error has occurred on the STAGE2 Z-axis.\n2. Please check the Z-axis servo driver.
+2003,STAGE2_PX_AXIS_ERROR,1. An error has occurred on the STAGE2 PX-axis.\n2. Please check the PX-axis servo driver.
+2004,STAGE2_PZ_AXIS_ERROR,1. An error has occurred on the STAGE2 PZ-axis.\n2. Please check the PZ-axis servo driver.
+2005,STAGE2_DZ_AXIS_ERROR,1. An error has occurred on the STAGE2 DZ-axis.\n2. Please check the DZ-axis servo driver.
+2006,STAGE2_VX_AXIS_ERROR,1. An error has occurred on the STAGE2 VX-axis.\n2. Please check the VX-axis servo driver.
+2007,STAGE2_INVALID_SEQUENCE_NUMBER,1. An error occurred during the STAGE2 sequence operation.\n2. Please contact our company for assistance.
+2008,STAGE2_SPINDLE_ERROR,1. Spindle error on STAGE2.\n2. Please check the spindle.
+2009,STAGE2_PROBE_ERROR,1. Probe error on STAGE2.\n2. Please check the probe.
+2010,STAGE2_PROBE_BLOWER_ERROR,1. Probe blower error on STAGE2.\n2. Please check the air supply.
+2011,STAGE2_TOPCLEANER_ERROR,1. Top cleaner error on STAGE2.\n2 Please check the top cleaner.
+2012,STAGE2_TOPCLEANER_SPONGE_WATER_ERROR,1. Top cleaner sponge water error on STAGE2.\n2. Please check the top cleaner water supply.
+2013,STAGE2_TOPCLEANER_WATER_KNIFE_ERROR,1. Top cleaner water knife error on STAGE2.\n2. Please check the air and water supply.
+2014,STAGE2_TOPCLEANER_AIR_KNIFE_ERROR,1. Top cleaner Air knife error on STAGE2.\n2. Please check the air supply.
+2015,STAGE2_SPINDLE_COOLANT_ERROR,1. Spindle coolant error on STAGE2.\n2. Please check the coolant supply and flow condition.
+2016,STAGE2_SPINDLE_WATER_ERROR,1. Spindle water error on STAGE2.\n2. Please check the water supply.
+2017,STAGE2_WHEEL_CLEANER_ERROR,1. Wheel cleaner error on STAGE2.\n2. Please check the corresponding solenoid and water supply.
+2018,STAGE2_GRINDING_WATER_ERROR,1. Grinding water error on STAGE2.\n2. Please check the water used for grinding.
+2019,STAGE2_TABLE_VACUUM_TIMEOUT,1. Table vacuum timeout on STAGE2.\n2. Please check the vacuum pressure and pump condition.
+2020,STAGE2_TABLE_VACUUM_ERROR,"1. Table vacuum error on STAGE2.\n2 Please check the strip position, vacuum pressure, and pump condition."
+2021,STAGE2_TABLE_EJECT_TIMEOUT,1. Table eject timeout on STAGE2.\2. Please check the corresponding utility.
+2022,STAGE2_TABLE_WATER_TIMEOUT,1. Table water timeout on STAGE2.\n2. Please check the water supply and the corresponding utility.
+2023,STAGE2_PUMP_ERROR,1. Pump error on STAGE2.\n2. Please check the pump.
+2024,STAGE2_TOOLSETTER_OVERLOAD,1. Tool setter overload on STAGE2.\n2. Please check the tool setter and strip position.
+2025,STAGE2_LASER_ERROR,1. Laser error on STAGE2.\n2. Please check the laser.
+2026,STAGE2_LEAK_SENSOR_ERROR,1. Leak sensor error on STAGE2.\n2. Please check the leak sensor.
+2027,STAGE2_WHEEL_NOT_DETECT,1. Wheel not detected on STAGE2.\n2. Please check the wheel and sensor.
+2028,STAGE2_STRIP_NOT_DETECT,1. Strip not detected on STAGE2.\n2. Please check the strip position and sensor.
+2029,STAGE2_STRIP_DETECT,1. Strip detected on STAGE2.\n2. Please check the strip position and sensor.
+3000,IN_CONV_ERROR,1. An error has occurred in the InConveyer area.\n2. Please check the InConveyor.
+3001,IN_CONV_R1_AXIS_ERROR,1. An error has occurred on the InConveyer R1-axis.\n2. Please check the R1-axis servo driver.
+3002,IN_CONV_R2_AXIS_ERROR,1. An error has occurred on the InConveyer R2-axis.\n2. Please check the R2-axis servo driver.
+3003,IN_CONV_Y1_AXIS_ERROR,1. An error has occurred on the InConveyer Y1-axis.\n2. Please check the Y1-axis servo driver.
+3004,IN_CONV_Y2_AXIS_ERROR,1. An error has occurred on the InConveyer Y2-axis.\n2. Please check the Y2-axis servo driver.
+3005,IN_CONV_BY_AXIS_ERROR,1. An error has occurred on the InConveyer BCR Y-axis.\n2. Please check the BCR Y-axis servo driver.
+3006,IN_CONV_INVALID_SEQUENCE_NUMBER,1. An error occurred during the InConveyer sequence operation.\n2. Please contact our company for assistance.
+4000,IN_RAIL_ERROR,1. An error has occurred in the InRail area.\n2. Please check the InRail.
+4001,IN_RAIL_Y_AXIS_ERROR,1. An error has occurred on the InRail Y-axis.\n2. Please check the Y-axis servo driver.
+4002,IN_RAIL_X_AXIS_ERROR,1. An error has occurred on the InRail X-axis.\n2. Please check the X-axis servo driver.
+4003,IN_RAIL_Z_AXIS_ERROR,1. An error has occurred on the InRail Z-axis.\n2. Please check the Z-axis servo driver.
+4004,IN_RAIL_INVALID_SEQUENCE_NUMBER,1. An error occurred during the InRail sequence operation.\n2. Please contact our company for assistance.
+5000,PICKER1_ERROR,1. An error has occurred in the PICKER 1 area.\n2. Please check the IN conveyor.
+5001,PICKER1_X_AXIS_ERROR,1. An error has occurred on the PICKER 1 X-axis.\n2. Please check the X-axis servo driver.
+5002,PICKER1_Z_AXIS_ERROR,1. An error has occurred on the PICKER 1 Z-axis.\n2. Please check the Z-axis servo driver.
+5003,PICKER1_R_AXIS_ERROR,1. An error has occurred on the PICKER 1 R-axis.\n2. Please check the R-axis servo driver.
+5004,PICKER1_INVALID_SEQUENCE_NUMBER,1. An error occurred during the PICKER 1 sequence operation.\n2. Please contact our company for assistance.
+6000,PICKER2_ERROR,1. An error has occurred in the PICKER 2 area.\n2. Please check the PICKER 2.
+6001,PICKER2_X_AXIS_ERROR,1. An error has occurred on the PICKER 2 X-axis.\n2. Please check the X-axis servo driver.
+6002,PICKER2_Z_AXIS_ERROR,1. An error has occurred on the PICKER 2 Z-axis.\n2. Please check the Z-axis servo driver.
+6003,PICKER2_R_AXIS_ERROR,1. An error has occurred on the PICKER 2 R-axis.\n2. Please check the R-axis servo driver.
+6004,PICKER2_INVALID_SEQUENCE_NUMBER,1. An error occurred during the PICKER 2 sequence operation.\n2. Please contact our company for assistance.
+7000,DRYER_ERROR,1. An error has occurred in the DRYER area.\n2. Please check the DRYER
+7001,DRYER_X_AXIS_ERROR,1. An error has occurred on the DRYER X-axis.\n2. Please check the X-axis servo driver.
+7002,DRYER_Z_AXIS_ERROR,1. An error has occurred on the DRYER Z-axis.\n2. Please check the Z-axis servo driver.
+7003,DRYER_R_AXIS_ERROR,1. An error has occurred on the DRYER R-axis.\n2. Please check the R-axis servo driver.
+7004,DRYER_SR_AXIS_ERROR,1. An error has occurred on the DRYER SR-axis.\n2. Please check the R-axis servo driver.
+7005,DRYER_INVALID_SEQUENCE_NUMBER,1. An error occurred during the DRYER sequence operation.\n2. Please contact our company for assistance.
+8000,OUT_CONV_ERROR,1. An error has occurred in the OutConveyer area.\n2. Please check the OutConveyer
+8001,OUT_CONV_R1_AXIS_ERROR,1. An error has occurred on the OutConveyer R1-axis.\n2. Please check the X-axis servo driver.
+8002,OUT_CONV_R2_AXIS_ERROR,1. An error has occurred on the OutConveyer R2-axis.\n2. Please check the Z-axis servo driver.
+8003,OUT_CONV_Y1_AXIS_ERROR,1. An error has occurred on the OutConveyer Y1-axis.\n2. Please check the R-axis servo driver.
+8004,OUT_CONV_Y2_AXIS_ERROR,1. An error has occurred on the OutConveyer Y2-axis.\n2. Please check the R-axis servo driver.
+8005,OUT_CONV_INVALID_SEQUENCE_NUMBER,1. An error occurred during the OutConveyer sequence operation.\n2. Please contact our company for assistance.
+3007,IN_CONV_DETECT_IN_ERROR,1. An error has occurred in the InConveyor entry sensor.\n2. Please check the sensor signal and the strip position at the entry point.
+3008,IN_CONV_DETECT_ARRIVE_ERROR,1. The Arrive sensor on the InConveyor is detecting a signal.\n2. Please check whether a strip is actually present.
+3009,IN_CONV_LOADING_TIMEOUT,1. Product loading timeout has occurred.\n2. Arrive sensor not detected.\n3. Please check the product supply and the Arrive sensor on the InConveyor.
+3010,IN_CONV_UNLOADING_TIMEOUT,1. Strip loading timeout has occurred.\n2. Arrive sensor not detected.\n3. Please check the strip supply and the Arrive sensor on the InConveyor.
+3011,IN_CONV_BARCODE_READ_ERROR,1. Failed to read the barcode correctly.\n2. Please check the barcode condition and scanner status.
+4005,IN_RAIL_IN_DETECT_ERROR,1. IN sensor detection error at the entry of the InRail.\n2. Please check the sensor signal and strip position.
+4006,IN_RAIL_STRIP_DETECT_ERROR,1. Strip detection sensor error on the InRail.\n2. Please check the sensor signal and strip position.
+4007,IN_RAIL_STRIP_NOT_DETECT_ERROR,1. Strip detection sensor not detected on the InRail.\n2. Please check the sensor signal and strip position.
+4008,IN_RAIL_GRIPPER_DETECT,1. A strip is detected on the gripper of the InRail.\n2. Please check the gripper.
+4009,IN_RAIL_GRIPPER_NOT_DETECT,1. No strip detected on the gripper of the InRail.\n2. Please check the strip supply and gripper sensor.
+4010,IN_RAIL_GRIPPER_CLAMP_ERROR,1. Gripper clamp operation failure on the InRail.\n2. Please check the gripper actuator and clamp signal.
+4011,IN_RAIL_GRIPPER_UNCLAMP_ERROR,1. Gripper unclamp operation failure on the InRail.\n2. Please check the gripper actuator and unclamp signal.
+4012,IN_RAIL_LIFTER_VACUUM_ON_ERROR,1. Vacuum suction failure on the InRail lifter plate.\n2. Please check the vacuum level and strip position on the lifter plate.
+4013,IN_RAIL_LIFTER_VACUUM_OFF_ERROR,1. Vacuum release failure on InRail.\n2.  Please check the strip condition and vacuum sensor.
+4014,IN_RAIL_CLEANER_ERROR,1. Suction cleaner operation failure on the InRail.\n2. Please check the suction cleaner connection and air pressure.
+4015,IN_RAIL_LOADING_ERROR,1. Failed to load a strip on the In-Rail.\n2. Please check the strip supply and position.
+4016,IN_RAIL_ALIGN_ERROR,1. Failed to align the strip position on the In-Rail.\n2. Please check the strip position.
+4017,IN_RAIL_BARCODE_READ_ERROR,1. Failed to read the barcode on the InRail.\n2. Please check the barcode condition and scanner status.
+5005,PICKER1_VACUUM_ON_ERROR,1. Vacuum suction failure on Picker 1.\n2. Please check the vacuum level and strip condition.
+5006,PICKER1_VACUUM_OFF_ERROR,1. Vacuum release failure on Picker 1.\n2. Please check the strip condition and vacuum sensor.
+5007,PICKER1_ROTATE0_ERROR,1. 0-degree rotation failure on Picker 1.\n2. Please check the R-axis motor and position sensor.
+5008,PICKER1_ROTATE90_ERROR,1. 90-degree rotation failure on Picker 1.\n2. Please check the R-axis motor and position sensor.
+6005,PICKER2_VACUUM_ON_ERROR,1. Vacuum suction failure on Picker 1.\n2. Please check the vacuum level and strip condition.
+6006,PICKER2_VACUUM_OFF_ERROR,1. Vacuum release failure on Picker 1.\n2. Please check the strip condition and vacuum sensor.
+6007,PICKER2_ROTATE0_ERROR,1. 0-degree rotation failure on Picker 2.\n2. Please check the R-axis motor and position sensor.
+6008,PICKER2_ROTATE90_ERROR,1. 90-degree rotation failure on Picker 2.\n2. Please check the R-axis motor and position sensor.
+7006,DRYER_SHUTTER_OPEN_ERROR,1. Dryer shutter open failure.\n2. Please check the shutter.
+7007,DRYER_SHUTTER_CLOSE_ERROR,1. Dryer shutter close failure.\n2. Please check the shutter.
+5007,PICKER1_VACUUM_DETECT_ERROR,1. Vacuum remains ON on Picker 1 though no strip should be present.\n2. Please check the vacuum valve and sensor status.
+5008,PICKER1_DATA_MISSING_ERROR,"1. Data mismatch error on Picker 1.\n2. The vacuum state of Picker 1 does not match the strip data.\n2. Please check the data consistency, confirm whether the strip is held by vacuum, and verify the strip location."
+5008,PICKER1_VACUUM_NOT_DETECT_ERROR,1. Vacuum is OFF on Picker 1 while a strip should be present.\n2. Please check the strip presence and vacuum signal.
+5012,PICKER1_PICKUP_INRAIL_ERROR,1. Failed to pick up a strip from InRail with Picker 1.\n2. Please check the strip position and vacuum suction.
+5013,PICKER1_PICKUP_STAGE1_ERROR,1. Failed to pick up a strip from Stage 1 with Picker 1.\n2. Please check the strip position and vacuum suction.
+5014,PICKER1_PICKUP_STAGE2_ERROR,1. Failed to pick up a strip from Stage 2 with Picker 1.\n2. Please check the strip position and vacuum suction.
+5015,PICKER1_PLACE_STAGE1_ERROR,1. Failed to place a strip on Stage 1 with Picker 1.\n2. Please check the target position and vacuum release operation.
+5016,PICKER1_PLACE_STAGE2_ERROR,1. Failed to place a strip on Stage 2 with Picker 1.\n2. Please check the target position and vacuum release operation.
+6009,PICKER2_PICKUP_STAGE1_ERROR,1. Failed to pick up a strip from Stage 1 with Picker 2.\n2. Please check the strip position and vacuum suction.
+6010,PICKER2_PICKUP_STAGE2_ERROR,1. Failed to pick up a strip from Stage 2 with Picker 2.\n2. Please check the strip position and vacuum suction.
+6011,PICKER2_PLACE_STAGE1_ERROR,1. Failed to place a strip on Stage 1 with Picker 2.\n2. Please check the target position and vacuum release operation.
+6012,PICKER2_PLACE_STAGE2_ERROR,1. Failed to place a strip on Stage 2 with Picker 2.\n2. Please check the target position and vacuum release operation.
+6013,PICKER2_PLACE_DRYER_ERROR,1. Failed to place a strip on the Dryer with Picker 2.\n2. Please check the target position and vacuum release operation.
+6014,PICKER2_SPONGE_CLEAN_ERROR,1. Sponge cleaning error on Picker 2.\n2. Please check the corresponding position.
+6015,PICKER2_BOTTOM_CLEAN_ERROR,1. Bottom cleaning error tt Picker 2.\n2. Please check the corresponding position.
+6016,PICKER2_VISION_BEFORE_CHECK_ERROR,1. A strip is detected in the Dryer area before placement.\n2. Please check the Dryer area.
+6017,PICKER2_VISION_AFTER_CHECK_ERROR,1. Vision inspection after placement shows the strip is not properly positioned.\n2. Please check the strip position.
+6007,PICKER2_VACUUM_DETECT_ERROR,1. Vacuum remains ON on Picker 2 though no strip should be present.\n2. Please check the vacuum valve and sensor status.
+6008,PICKER2_VACUUM_NOT_DETECT_ERROR,1. Vacuum is OFF on Picker 2 while a strip should be present.\n2. Please check the strip presence and vacuum signal.
+6009,PICKER2_DATA_MISSING_ERROR,"1. Data mismatch error on Picker 2.\n2. The vacuum state of Picker 1 does not match the strip data.\n2. Please check the data consistency, confirm whether the strip is held by vacuum, and verify the strip location."
+1024,STAGE1_PUMP_FLOW_LOW,1. Low pump flow on Stage 1.\n2. Please check the pump condition.
+1025,STAGE1_PUMP_TEMP_HIGH,1. High pump temperature on Stage 1.\n2. Please check the pump condition.
+1026,STAGE1_PUMP_OVERLOAD,1. Pump overload on Stage 1.\n2. Please check the pump condition.
+2024,STAGE2_PUMP_FLOW_LOW,1. Low pump flow on Stage 2.\n2. Please check the pump condition.
+2025,STAGE2_PUMP_TEMP_HIGH,1. High pump temperature on Stage 2.\n2. Please check the pump condition.
+2026,STAGE2_PUMP_OVERLOAD,1. Pump overload on Stage 2.\n2. Please check the pump condition.
+6019,PICKER2_VISION_PROGRAM_ERROR,1. IV vision program assignment error on Picker 2.\n2. Please check the vision program setting and file path.
+7006,DRYER_DATA_MISSING_ERROR,1. Data mismatch error on the Dryer. The strip data does not match the actual state.\n2. Please check the data consistency and confirm whether the strip is properly placed on the Dryer.
+7007,DRYER_STRIP_EXIST_ERROR,1. A strip is present in the Dryer.\n2. Please check the Dryer area.
+7010,DRYER_GUIDE_OPEN_ERROR,1. Dryer pickup guide open failure.\n2. Please check the guide operation.
+7011,DRYER_GUIDE_CLOSE_ERROR,1. Dryer pickup guide close failure.\n2. Please check the guide operation.
+7012,DRYER_PUSHER_NOT_WAIT_EROR,1. Dryer pusher is not in the waiting position.\n2. Please check the X-axis position.
+7013,DRYER_Z_AXIS_NOT_WAIT_EROR,1. Dryer Z-axis is not in the waiting position.\n2. Please check the Z-axis position.
+7014,DRYER_SWING_NOT_WAIT_EROR,1. Dryer swing axis is not in the waiting position.\n2. Please check the swing axis position.

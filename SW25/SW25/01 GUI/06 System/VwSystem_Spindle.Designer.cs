@@ -134,7 +134,6 @@ namespace SW25.GUI
             // 
             this.btn_Clear.BackColor = System.Drawing.Color.LightGray;
             this.btn_Clear.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Clear.FlatAppearance.BorderSize = 2;
             this.btn_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Clear.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Clear.ForeColor = System.Drawing.Color.Black;
@@ -151,7 +150,6 @@ namespace SW25.GUI
             // 
             this.btn_SrvOff.BackColor = System.Drawing.Color.LightGray;
             this.btn_SrvOff.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_SrvOff.FlatAppearance.BorderSize = 2;
             this.btn_SrvOff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_SrvOff.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_SrvOff.ForeColor = System.Drawing.Color.Black;
@@ -168,7 +166,6 @@ namespace SW25.GUI
             // 
             this.btn_SrvOn.BackColor = System.Drawing.Color.LightGray;
             this.btn_SrvOn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_SrvOn.FlatAppearance.BorderSize = 2;
             this.btn_SrvOn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_SrvOn.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_SrvOn.ForeColor = System.Drawing.Color.Black;
@@ -183,9 +180,9 @@ namespace SW25.GUI
             // 
             // btn_Stop
             // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.BackColor = System.Drawing.Color.LightCoral;
             this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Stop.FlatAppearance.BorderSize = 2;
+            this.btn_Stop.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Firebrick;
             this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.btn_Stop.ForeColor = System.Drawing.Color.White;
@@ -397,7 +394,6 @@ namespace SW25.GUI
             // 
             this.btn_Run.BackColor = System.Drawing.Color.LightGray;
             this.btn_Run.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Run.FlatAppearance.BorderSize = 2;
             this.btn_Run.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Run.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Run.ForeColor = System.Drawing.Color.Black;
@@ -503,7 +499,7 @@ namespace SW25.GUI
             this.panel8.Controls.Add(this.label2);
             this.panel8.Location = new System.Drawing.Point(10, 10);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(300, 890);
+            this.panel8.Size = new System.Drawing.Size(300, 190);
             this.panel8.TabIndex = 329;
             // 
             // lbx_Spindle
@@ -521,7 +517,7 @@ namespace SW25.GUI
             "C"});
             this.lbx_Spindle.Location = new System.Drawing.Point(0, 30);
             this.lbx_Spindle.Name = "lbx_Spindle";
-            this.lbx_Spindle.Size = new System.Drawing.Size(300, 858);
+            this.lbx_Spindle.Size = new System.Drawing.Size(300, 158);
             this.lbx_Spindle.TabIndex = 337;
             // 
             // label2
@@ -685,7 +681,7 @@ namespace SW25.GUI
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(198)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.panel1.BackColor = System.Drawing.Color.DimGray;
             this.panel1.Controls.Add(this.lbl_ErrorCode);
             this.panel1.Controls.Add(this.label6);
             this.panel1.Location = new System.Drawing.Point(1295, 10);
@@ -698,7 +694,7 @@ namespace SW25.GUI
             // 
             this.lbl_ErrorCode.BackColor = System.Drawing.Color.Transparent;
             this.lbl_ErrorCode.Font = new System.Drawing.Font("Arial Black", 20F, System.Drawing.FontStyle.Bold);
-            this.lbl_ErrorCode.ForeColor = System.Drawing.Color.White;
+            this.lbl_ErrorCode.ForeColor = System.Drawing.Color.Red;
             this.lbl_ErrorCode.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.lbl_ErrorCode.Location = new System.Drawing.Point(10, 40);
             this.lbl_ErrorCode.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
@@ -710,10 +706,10 @@ namespace SW25.GUI
             // 
             // label6
             // 
-            this.label6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(102)))), ((int)(((byte)(102)))));
+            this.label6.BackColor = System.Drawing.Color.DimGray;
             this.label6.Dock = System.Windows.Forms.DockStyle.Top;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.White;
+            this.label6.ForeColor = System.Drawing.Color.LightGray;
             this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label6.Location = new System.Drawing.Point(0, 0);
             this.label6.Name = "label6";

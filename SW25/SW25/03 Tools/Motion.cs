@@ -97,16 +97,10 @@ namespace SW25
                 //if ((int)axis >= 0)
                 {
                     _map.Add((int)axis);
+
                 }
             }
 
-            //{
-            //    (int)EAx.STAGE1_Y,
-            //    (int)EAx.GRIND_Y,
-            //    (int)EAx.STAGE1_Z,
-            //    (int)EAx.STAGE1_PZ,
-            //    (int)EAx.STAGE1_DZ
-            //};
 
             if (Data.IsVirtual)
             { 
@@ -117,12 +111,26 @@ namespace SW25
             }
         }
 
+        // Axis의 정보에 EAx 값을 AxisID로 지정한다.
+        public static void InitAxisID()
+        {
+            IAxis pAxis;
+
+            for (int i = 0; i < _map.Count; i++)
+            {
+                // 축 정보를 가져와서 EAx 값을 대입
+                pAxis = GetAxis((EAx)_map[i]);
+                pAxis.AxisID = _map[i];                   // Axis ID를 대입시켜준다.
+            }
+        }
+
+
         public static IAxis GetAxis(EAx axis)
         {
             return _manager.GetAxis((int)axis);
         }
 
-        public static string Safty(EAx axis, double pos)
+        public static string Safty(EAx axis, double pos = 9999)
         {
             string ret = GetAxis(axis).IsReady(true);
             if (ret != SwTools.Define.SUCCESS)
@@ -130,12 +138,12 @@ namespace SW25
                 return ret;
             }
 
-            if (pos > Manager.GetRunSetting((int)axis).PotLimitPos)
+            if (pos != 9999 && pos > Manager.GetRunSetting((int)axis).PotLimitPos)
             {
                 return "ERROR:The set position has exceeded the maximum limit.";
             }
 
-            if (pos < Manager.GetRunSetting((int)axis).NotLimitPos)
+            if (pos != 9999 && pos < Manager.GetRunSetting((int)axis).NotLimitPos)
             {
                 return "ERROR:The set position is less than the minimum limit.";
             }

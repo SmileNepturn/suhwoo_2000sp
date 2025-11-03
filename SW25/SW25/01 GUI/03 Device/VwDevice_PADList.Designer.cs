@@ -36,11 +36,11 @@ namespace SW25.GUI
             this.panel3 = new System.Windows.Forms.Panel();
             this.btn_Apply = new System.Windows.Forms.Button();
             this.lbx_List = new SwComponent.ExListBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.btn_Copy = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pnl_Summary = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.pnl_Summary = new System.Windows.Forms.Panel();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -53,7 +53,7 @@ namespace SW25.GUI
             this.btn_New.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_New.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_New.ForeColor = System.Drawing.Color.Black;
-            this.btn_New.Location = new System.Drawing.Point(480, 40);
+            this.btn_New.Location = new System.Drawing.Point(20, 51);
             this.btn_New.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_New.Name = "btn_New";
             this.btn_New.Size = new System.Drawing.Size(160, 60);
@@ -70,7 +70,7 @@ namespace SW25.GUI
             this.btn_Del.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Del.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Del.ForeColor = System.Drawing.Color.Black;
-            this.btn_Del.Location = new System.Drawing.Point(480, 180);
+            this.btn_Del.Location = new System.Drawing.Point(20, 191);
             this.btn_Del.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_Del.Name = "btn_Del";
             this.btn_Del.Size = new System.Drawing.Size(160, 60);
@@ -85,13 +85,13 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.btn_Apply);
             this.panel3.Controls.Add(this.lbx_List);
             this.panel3.Controls.Add(this.btn_New);
-            this.panel3.Controls.Add(this.btn_Del);
-            this.panel3.Controls.Add(this.label3);
             this.panel3.Controls.Add(this.btn_Copy);
-            this.panel3.Location = new System.Drawing.Point(690, 0);
+            this.panel3.Controls.Add(this.label3);
+            this.panel3.Controls.Add(this.btn_Del);
+            this.panel3.Location = new System.Drawing.Point(10, 10);
             this.panel3.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(650, 890);
+            this.panel3.Size = new System.Drawing.Size(785, 890);
             this.panel3.TabIndex = 359;
             // 
             // btn_Apply
@@ -102,7 +102,7 @@ namespace SW25.GUI
             this.btn_Apply.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Apply.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Apply.ForeColor = System.Drawing.Color.Black;
-            this.btn_Apply.Location = new System.Drawing.Point(480, 420);
+            this.btn_Apply.Location = new System.Drawing.Point(20, 424);
             this.btn_Apply.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.btn_Apply.Name = "btn_Apply";
             this.btn_Apply.Size = new System.Drawing.Size(160, 60);
@@ -115,7 +115,7 @@ namespace SW25.GUI
             // 
             this.lbx_List.BackColor = System.Drawing.Color.WhiteSmoke;
             this.lbx_List.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.lbx_List.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lbx_List.Dock = System.Windows.Forms.DockStyle.Right;
             this.lbx_List.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.lbx_List.ExBorderColor = System.Drawing.Color.Gray;
             this.lbx_List.ExSelectedBackColor = System.Drawing.Color.Lime;
@@ -124,11 +124,28 @@ namespace SW25.GUI
             this.lbx_List.FormattingEnabled = true;
             this.lbx_List.IntegralHeight = false;
             this.lbx_List.ItemHeight = 50;
-            this.lbx_List.Location = new System.Drawing.Point(0, 30);
+            this.lbx_List.Location = new System.Drawing.Point(265, 30);
             this.lbx_List.Name = "lbx_List";
-            this.lbx_List.Size = new System.Drawing.Size(467, 860);
+            this.lbx_List.Size = new System.Drawing.Size(520, 860);
             this.lbx_List.TabIndex = 311;
             this.lbx_List.SelectedIndexChanged += new System.EventHandler(this.lbx_List_SelectedIndexChanged);
+            // 
+            // btn_Copy
+            // 
+            this.btn_Copy.BackColor = System.Drawing.Color.LightGray;
+            this.btn_Copy.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Copy.FlatAppearance.BorderSize = 2;
+            this.btn_Copy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Copy.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_Copy.ForeColor = System.Drawing.Color.Black;
+            this.btn_Copy.Location = new System.Drawing.Point(20, 121);
+            this.btn_Copy.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.btn_Copy.Name = "btn_Copy";
+            this.btn_Copy.Size = new System.Drawing.Size(160, 60);
+            this.btn_Copy.TabIndex = 357;
+            this.btn_Copy.Text = "SAVE AS";
+            this.btn_Copy.UseVisualStyleBackColor = false;
+            this.btn_Copy.Click += new System.EventHandler(this.btn_Copy_Click);
             // 
             // label3
             // 
@@ -140,46 +157,21 @@ namespace SW25.GUI
             this.label3.Location = new System.Drawing.Point(0, 0);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(650, 30);
+            this.label3.Size = new System.Drawing.Size(785, 30);
             this.label3.TabIndex = 309;
             this.label3.Text = "List";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_Copy
-            // 
-            this.btn_Copy.BackColor = System.Drawing.Color.LightGray;
-            this.btn_Copy.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_Copy.FlatAppearance.BorderSize = 2;
-            this.btn_Copy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Copy.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btn_Copy.ForeColor = System.Drawing.Color.Black;
-            this.btn_Copy.Location = new System.Drawing.Point(480, 110);
-            this.btn_Copy.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.btn_Copy.Name = "btn_Copy";
-            this.btn_Copy.Size = new System.Drawing.Size(160, 60);
-            this.btn_Copy.TabIndex = 357;
-            this.btn_Copy.Text = "SAVE AS";
-            this.btn_Copy.UseVisualStyleBackColor = false;
-            this.btn_Copy.Click += new System.EventHandler(this.btn_Copy_Click);
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.pnl_Summary);
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.panel1.Location = new System.Drawing.Point(810, 10);
+            this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 10, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(680, 890);
+            this.panel1.Size = new System.Drawing.Size(750, 890);
             this.panel1.TabIndex = 354;
-            // 
-            // pnl_Summary
-            // 
-            this.pnl_Summary.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnl_Summary.Location = new System.Drawing.Point(0, 0);
-            this.pnl_Summary.Name = "pnl_Summary";
-            this.pnl_Summary.Size = new System.Drawing.Size(680, 890);
-            this.pnl_Summary.TabIndex = 310;
             // 
             // label1
             // 
@@ -191,10 +183,18 @@ namespace SW25.GUI
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.label1.Size = new System.Drawing.Size(680, 30);
+            this.label1.Size = new System.Drawing.Size(750, 30);
             this.label1.TabIndex = 311;
             this.label1.Text = "SUMMARY";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnl_Summary
+            // 
+            this.pnl_Summary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnl_Summary.Location = new System.Drawing.Point(0, 0);
+            this.pnl_Summary.Name = "pnl_Summary";
+            this.pnl_Summary.Size = new System.Drawing.Size(750, 890);
+            this.pnl_Summary.TabIndex = 310;
             // 
             // VwDevice_PADList
             // 
@@ -205,7 +205,7 @@ namespace SW25.GUI
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwDevice_PADList";
-            this.Size = new System.Drawing.Size(1340, 890);
+            this.Size = new System.Drawing.Size(1570, 920);
             this.panel3.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);

@@ -6,9 +6,12 @@ using System.Threading.Tasks;
 
 namespace SW25.Sequence
 {
-    interface ISequence
+    public interface ISequence
     {
         EState State { get; }
+
+
+        void Initialize();         // 각종 참조 데이터 초기화
 
         EErr PreCheck(EManual manual);
         void Start(EManual seq = EManual.NONE);

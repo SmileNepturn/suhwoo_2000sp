@@ -93,5 +93,31 @@ namespace SW25.GUI
                 _view.Show((EView)rdb.Tag);
             }
         }
+
+        private void btn_Save_Click(object sender, EventArgs e)  // 항목 추가 필요
+        {
+            bool isSkip = false;
+            EView view = _view.Current;
+            _view.Get(view);
+            switch (view)
+            {
+                case EView.MOTION:
+                    Motion.Manager.Save();
+                    break;
+                case EView.SPINDLE:
+                    Spindle.Manager.Save();
+                    break;
+                case EView.PROBE:
+                    Probe.Manager.Save();
+                    break; 
+                
+            }
+
+            if (!isSkip)
+            {
+                LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"TOOLS -> SAVE({view}) Button click");
+                MessageManager.ShowNotice(EMessageType.NOTICE, $"The tools({view.ToString().ToLower()}) has been saved successfully.");
+            }
+        }
     }
 }

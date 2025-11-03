@@ -94,6 +94,7 @@ namespace SW25.GUI
 
         public void Open()
         {
+            lbl_Name.Text = $"Stage {_nStage + 1}";
             lbl_Title.Text = $"Stage {_nStage + 1}";
 
             OnTick();

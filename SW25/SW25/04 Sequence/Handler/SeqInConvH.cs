@@ -2,6 +2,7 @@
 using SwUtil;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -38,10 +39,57 @@ namespace SW25.Sequence
 
 	public partial class SeqInConv : SeqBase, ISequence
     {
+        // Module내 사용하는 축 정의
+        private EAx _axY1 = EAx.IN_CONV_Y1;          // Y1 : Conveyor 폭 조절 출
+        private EAx _axY2 = EAx.IN_CONV_Y2;          // Y2 : Conveyor 위치 Shift 이동 축
+        private EAx _axR1 = EAx.IN_CONV_R1;          // R1 : Conveyor 회전 Master 축
+        // private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
+        private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
+
+        private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+        // private Stopwatch _tmrUnloading = new Stopwatch();      // 자재를 전달할 때, InRail Gripper 자재감지 센서가 감지될때가지 Conveyor가동 제한 시간
+
+        private EVisionResult _BCRReasult = EVisionResult.NONE;     // Barcode Reading 결과
+
+        // 연계된  module 참조용
+        private SeqInRail _pSeqInRail;              // InRail 참조용
+
+
+
         public SeqInConv(ESequence seq)
         {
             _seq = seq;
+            _part = "InConveyor";
+
+            _io = Io.Manager;
+            _axes = new Dictionary<EAx, SwTools.Motion.IAxis>();
+            _timerAxes = new Dictionary<EAx, SwTimer>();
+            _pos = new Dictionary<EAx, double>();
+
+            // 정의된 축을 불러와 초기화를 수행한다.
+            foreach (EAx axis in SeqManager.Axes[_seq])
+            {
+                if (axis == EAx.NONE) continue;
+
+                _axes.Add(axis, Motion.GetAxis(axis));
+                _timerAxes.Add(axis, new SwTimer());
+                _pos.Add(axis, 0);
+                _axisReached.Add(axis, false);
+            }
+
+            // 시퀀스 관련 초기화
+            _Null();
         }
+
+        // 각종 변수 초기화
+        public void Initialize()
+        {
+            // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
+
+            _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+
+        }
+
 
         public EErr PreCheck(EManual manual)
         {
@@ -61,9 +109,74 @@ namespace SW25.Sequence
 
 
 
-		// IO 동작 함수
+        // IO 동작/체크 함수
+
+        /// <summary>
+        /// Conveyor의 Arrive 센서가 감지되는지 조회한다.
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_ArriveDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // Arrive sensor
+            return _io.Get((int)EIo.X_INCONV_ARRIVE);
+        }
+
+
+        /// <summary>
+        /// Conveyor 진입 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_InDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // In sensor
+            return _io.Get((int)EIo.X_INCONV_IN);
+        }
+
+
+        /// <summary>
+        /// InRail Gripper 자재 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_GripperDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // Gripper In sensor
+            return _io.Get((int)EIo.X_INRAIL_GRIP_IN);  // = 1065,     // [A] Inrail Gripper In Check
+        }
 
 
 
-	}
+        // 기타 함수
+
+
+        /// <summary>
+        /// Barcode를 읽도록 지령한다. 
+        /// </summary>
+        /// <returns></returns>
+        public bool Send_BarcodeRead()
+        {
+            _BCRReasult = EVisionResult.Run;     // Barcode Reading 결과
+            return true;
+        }
+
+        /// <summary>
+        /// barcode 읽기 데이터가 수신되었는가 ?
+        /// </summary>
+        /// <returns>0:동작전, 1:응답 미수신, 2:Read OK, 3:Read NG</returns>
+        public EVisionResult Check_BarcodeRead()
+        {
+            if (Data.IsVirtual)
+            {
+                _BCRReasult = EVisionResult.OK;     // Barcode Reading 결과를 OK로 지정한다.
+            }
+
+            return _BCRReasult;           // 정상적으로 바코드를 읽었는가 ?
+        }
+
+    }
 }

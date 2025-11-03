@@ -10,8 +10,12 @@ namespace SW25
 {
     public enum EErr
     {
+        /// <summary>
+        /// 아무런 Error가 없다. 초기값으로 지정된 에러가 없는 경우로 지정.
+        /// </summary>
         NONE,
 
+        // System and Common
         MAIN_PRESSURE1_ERROR = 10,
         MAIN_PRESSURE2_ERROR,
         MAIN_POWER_CONTROL_OFF,
@@ -22,6 +26,8 @@ namespace SW25
         MAIN_POWER_PUMP_OFF,
         MAIN_ELECTRICAL_BOX_SMOKE_DETECT,
 
+
+        // Stage 1
         STAGE1_ERROR = 1000,
         STAGE1_Y_AXIS_ERROR,
         STAGE1_Z_AXIS_ERROR,
@@ -47,6 +53,9 @@ namespace SW25
         STAGE1_TABLE_EJECT_TIMEOUT,
         STAGE1_TABLE_WATER_TIMEOUT,
         STAGE1_PUMP_ERROR,
+        STAGE1_PUMP_FLOW_LOW,
+        STAGE1_PUMP_TEMP_HIGH,
+        STAGE1_PUMP_OVERLOAD,
         STAGE1_TOOLSETTER_OVERLOAD,
         STAGE1_LASER_ERROR,
         STAGE1_LEAK_SENSOR_ERROR,
@@ -54,6 +63,8 @@ namespace SW25
         STAGE1_STRIP_NOT_DETECT,
         STAGE1_STRIP_DETECT,
 
+
+        // Stage 2
         STAGE2_ERROR = 2000,
         STAGE2_Y_AXIS_ERROR,
         STAGE2_Z_AXIS_ERROR,
@@ -79,12 +90,142 @@ namespace SW25
         STAGE2_TABLE_EJECT_TIMEOUT,
         STAGE2_TABLE_WATER_TIMEOUT,
         STAGE2_PUMP_ERROR,
+        STAGE2_PUMP_FLOW_LOW,
+        STAGE2_PUMP_TEMP_HIGH,
+        STAGE2_PUMP_OVERLOAD,
         STAGE2_TOOLSETTER_OVERLOAD,
         STAGE2_LASER_ERROR,
         STAGE2_LEAK_SENSOR_ERROR,
         STAGE2_WHEEL_NOT_DETECT,
         STAGE2_STRIP_NOT_DETECT,
         STAGE2_STRIP_DETECT,
+
+
+        // Handler Alarm 추가
+
+        // In Conveyor
+        IN_CONV_ERROR = 3000,
+        IN_CONV_R1_AXIS_ERROR,                  // In Conveyor 회전 R축 Master
+        IN_CONV_R2_AXIS_ERROR,                  // In Conveyor 회전 R축 Slave
+        IN_CONV_Y1_AXIS_ERROR,                  // In Conveyor 폭 조정 Y축
+        IN_CONV_Y2_AXIS_ERROR,                  // In Conveyor 위치 이동 Y축
+        IN_CONV_BY_AXIS_ERROR,                  // In Conveyor BCR Y축
+        IN_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        IN_CONV_DETECT_IN_ERROR,                // In 감지 센서가 감지되고 있다. 제품이 존재한다.
+        IN_CONV_DETECT_ARRIVE_ERROR,            // Arrive 센서가 감지되고 있다. 제품이 존재한다.
+        IN_CONV_LOADING_TIMEOUT,                // 제품 Loading 제한 시간 초과, Arrive 센서 미감지
+        IN_CONV_UNLOADING_TIMEOUT,              // 제품 Loading 제한 시간 초과, Arrive 센서 감지 혹은 In-Rail Gripper 센서 미감지
+        IN_CONV_BARCODE_READ_ERROR,             // barcode를 정상적으로 읽지 못하였다.
+
+
+
+
+        // In Rail
+        IN_RAIL_ERROR = 4000,
+        IN_RAIL_Y_AXIS_ERROR,                   // In rail 자재 폭 조절 Y축
+        IN_RAIL_X_AXIS_ERROR,                   // In Rail Feeder X축
+        IN_RAIL_Z_AXIS_ERROR,                   // In Rail Lifter Z축
+        IN_RAIL_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        IN_RAIL_IN_DETECT_ERROR,                // In Rail의 진입부 IN 센서 감지 에러
+        IN_RAIL_STRIP_DETECT_ERROR,             // In Rail의 제품 감지센서 감지 에러
+        IN_RAIL_STRIP_NOT_DETECT_ERROR,         // In Rail의 제품 감지센서 미감지 에러
+        IN_RAIL_GRIPPER_DETECT,                 // In Rail의 Gripper에 제품이 감지되고 있다.
+        IN_RAIL_GRIPPER_NOT_DETECT,             // In Rail의 Gripper에 제품 감지가 되지 않는다.
+        IN_RAIL_GRIPPER_CLAMP_ERROR,            // In Rail의 Gripper Clamp 동작 실패
+        IN_RAIL_GRIPPER_UNCLAMP_ERROR,          // In Rail의 Gripper UnClamp 동작 실패
+        IN_RAIL_LIFTER_VACUUM_ON_ERROR,         // In Rail Lifter Plate의 진공 흡착 실패
+        IN_RAIL_LIFTER_VACUUM_OFF_ERROR,        // In Rail Lifter Plate의 진공 파기 실패
+        IN_RAIL_CLEANER_ERROR,                  // In Rail의 Suction Cleaner 동작 실패
+        IN_RAIL_LOADING_ERROR,                  // In Rail에서 제품 Loading에 실패
+        IN_RAIL_ALIGN_ERROR,                    // In Rail에서 제품 정위치 정렬에 실패
+        IN_RAIL_BARCODE_READ_ERROR,             // In Rail에서 Barcode 읽기 실패
+
+
+
+
+        // Picker 1 
+        PICKER1_ERROR = 5000,
+        PICKER1_X_AXIS_ERROR,               // Picker 1 X축
+        PICKER1_Z_AXIS_ERROR,               // Picker 1 Z축
+        PICKER1_R_AXIS_ERROR,               // Picker 1 R축
+        PICKER1_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        PICKER1_VACUUM_ON_ERROR,            // Picker 1 진공 흡착 실패
+        PICKER1_VACUUM_OFF_ERROR,           // Picker 1 진공 파기 실패
+        PICKER1_VACUUM_DETECT_ERROR,        // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+        PICKER1_VACUUM_NOT_DETECT_ERROR,    // Picker 1 진공이 파기된된 상태 에러, 제품이 존재하지 않는다.
+        PICKER1_DATA_MISSING_ERROR,         // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+        PICKER1_ROTATE0_ERROR,              // Picker 1 0도 회전 실패
+        PICKER1_ROTATE90_ERROR,             // Picker 1 90도 회전 실패
+
+        PICKER1_PICKUP_INRAIL_ERROR,        // Picker 1 In-Rail에서 자재를 집어올리는 동작 실패
+        PICKER1_PICKUP_STAGE1_ERROR,        // Picker 1 Stage 1에서 자재를 집어올리는 동작 실패
+        PICKER1_PICKUP_STAGE2_ERROR,        // Picker 1 Stage 2에서 자재를 집어올리는 동작 실패
+        PICKER1_PLACE_STAGE1_ERROR,         // Picker 1 Stage 1로 자재를 내려놓는 동작 실패
+        PICKER1_PLACE_STAGE2_ERROR,         // Picker 1 Stage 2로 자재를 내려놓는 동작 실패
+
+
+        // Picker 2
+        PICKER2_ERROR = 6000,
+        PICKER2_X_AXIS_ERROR,          // Picker 2 X축
+        PICKER2_Z_AXIS_ERROR,          // Picker 2 Z축
+        PICKER2_R_AXIS_ERROR,          // Picker 2 R축
+        PICKER2_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        PICKER2_VACUUM_ON_ERROR,            // Picker 2 진공 흡착 실패
+        PICKER2_VACUUM_OFF_ERROR,           // Picker 2 진공 파기 실패
+        PICKER2_VACUUM_DETECT_ERROR,        // Picker 1 진공이 흡착된 상태 에러, 제품이 없어야 되는데 진공이 흡착되어있다.
+        PICKER2_VACUUM_NOT_DETECT_ERROR,    // Picker 1 진공이 파기된된 상태 에러, 제품이 존재하지 않는다.
+        PICKER2_DATA_MISSING_ERROR,         // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+        PICKER2_ROTATE0_ERROR,              // Picker 2 0도 회전 실패
+        PICKER2_ROTATE90_ERROR,             // Picker 2 90도 회전 실패
+
+        PICKER2_PICKUP_STAGE1_ERROR,        // Picker 2 Stage 1에서 자재를 집어올리는 동작 실패
+        PICKER2_PICKUP_STAGE2_ERROR,        // Picker 2 Stage 2에서 자재를 집어올리는 동작 실패
+        PICKER2_PLACE_STAGE1_ERROR,         // Picker 2 Stage 1로 자재를 내려놓는 동작 실패
+        PICKER2_PLACE_STAGE2_ERROR,         // Picker 2 Stage 2로 자재를 내려놓는 동작 실패
+        PICKER2_PLACE_DRYER_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+
+        PICKER2_SPONGE_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+        PICKER2_BOTTOM_CLEAN_ERROR,          // Picker 2 Dryer로 자재를 내려놓는 동작 실패
+
+        PICKER2_VISION_PROGRAM_ERROR,       // Picker 2 IV Vision program 지정 오류
+        PICKER2_VISION_BEFORE_CHECK_ERROR,  // Picker 2 Dryer에 자재를 내려놓기전 비전 검사 실패
+        PICKER2_VISION_AFTER_CHECK_ERROR,   // Picker 2 Dryer에 자재를 내려놓은 후 비전 검사 실패
+
+
+        // Drer
+        DRYER_ERROR = 7000,
+        DRYER_X_AXIS_ERROR,            // Dryer Pusher X축
+        DRYER_Z_AXIS_ERROR,            // Dryer Z축
+        DRYER_R_AXIS_ERROR,            // Dryer Rotate R축
+        DRYER_SR_AXIS_ERROR,           // Dryer Swing R축
+        DRYER_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+        DRYER_DATA_MISSING_ERROR,       // Dryer 상황과 자재 데이터간에 일치하지 않는다.
+        DRYER_STRIP_EXIST_ERROR,        // Dryer에 제품이 존재한다.
+        DRYER_SHUTTER_OPEN_ERROR,       // Dryer Shutter Open 실패
+        DRYER_SHUTTER_CLOSE_ERROR,      // Dryer Shutter Close 실패
+        DRYER_GUIDE_OPEN_ERROR,         // Dryer Pickup Guide Open 실패
+        DRYER_GUIDE_CLOSE_ERROR,        // Dryer Pickup Guide Close 실패
+        DRYER_PUSHER_NOT_WAIT_EROR,     // Dryer Pusher X축이 대기 위치가 아니다.
+        DRYER_Z_AXIS_NOT_WAIT_EROR,     // Dryer Z축이 대기 위치가 아니다.
+        DRYER_SWING_NOT_WAIT_EROR,     // Dryer Swing축이 대기 위치가 아니다.
+
+
+
+        // Out Conveyor
+        OUT_CONV_ERROR = 8000,
+        OUT_CONV_R1_AXIS_ERROR,          // Out Conveyor 회전 R축 Master
+        OUT_CONV_R2_AXIS_ERROR,          // Out Conveyor 회전 R축 Slave
+        OUT_CONV_Y1_AXIS_ERROR,          // Out Conveyor 폭 조정 Y축
+        OUT_CONV_Y2_AXIS_ERROR,          // Out Conveyor 위치 이동 Y축
+        OUT_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+
+
+
 
 
         //LASER_ERROR,

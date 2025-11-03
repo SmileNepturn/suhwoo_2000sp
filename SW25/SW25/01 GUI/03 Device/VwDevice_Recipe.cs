@@ -30,6 +30,8 @@ namespace SW25.GUI
         {
             InitializeComponent();
 
+            Globals.Number = Globals.STAGE_1;
+
             // Panel 바인딩
             _view = new ViewManager<EView>(pnl_View);
 
@@ -81,39 +83,80 @@ namespace SW25.GUI
         {
             btn_Edit.Visible = isSelect;
         }
+        private void ShowScreen(EView viewType, Size targetSize)
+        {
+            this.AutoScaleMode = AutoScaleMode.None;
+            pnl_View.AutoScroll = false;
+            pnl_View.Dock = DockStyle.None;
+            pnl_View.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnl_View.Padding = Padding.Empty;
+            pnl_View.Margin = Padding.Empty;
+
+            pnl_View.SuspendLayout();
+            pnl_View.Size = targetSize;
+            pnl_View.Location = Point.Empty;
+            pnl_View.ResumeLayout();
+
+            // 화면 전환
+            _view.Show(viewType);
+        }
+
+
+        private void ShowScreen(EView viewType)
+        {
+            this.AutoScaleMode = AutoScaleMode.None;
+            pnl_View.AutoScroll = false;
+            pnl_View.Dock = DockStyle.None;
+            pnl_View.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            pnl_View.Padding = Padding.Empty;
+            pnl_View.Margin = Padding.Empty;
+
+            // 화면 전환만 수행
+            _view.Show(viewType);
+        }
 
         private void btn_List_Click(object sender, EventArgs e)
         {
-            _view.Show(EView.LIST);
+            ShowScreen(EView.LIST);
 
             btn_List.Visible = false;
             btn_Edit.Visible = false;
             btn_Save.Visible = false;
         }
 
+        // 일단 STAGE1으로 고정, 변경필요
+
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             Data.EditGroup = _vwList.Group;
             Data.EditRecipeName = _vwList.Recipe;
-            Data.EditRecipe.Load(_vwList.Group, _vwList.Recipe);
-            _view.Show(EView.EDIT);
+            Data.EditRecipe[Globals.Number].Load(_vwList.Group, _vwList.Recipe);
+
+            ShowScreen(EView.EDIT);
             Set();
 
             btn_List.Visible = true;
             btn_Edit.Visible = false;
             btn_Save.Visible = true;
+
+            // 위치만 초기화 (사이즈 조정 없음)
+            pnl_View.Location = Point.Empty;
+
+            // 버튼 위치 조정
+            btn_List.Location = new Point(10, 700);
+            btn_Save.Location = new Point(10, 820);
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
             EView view = _view.Current;
             _view.Get(view);
-            Data.EditRecipe.Save();
+            Data.EditRecipe[Globals.Number].Save();
             // 수정한 레시피가 현재 로드된 레시피면 로드된 레시피 리로드
-            if (Data.EditGroup == Data.Grind[0].Recipe.Group &&
-                Data.EditRecipeName == Data.Grind[0].Recipe.Name)
+            if (Data.EditGroup == Data.Grind[Globals.Number].Recipe.Group &&
+                Data.EditRecipeName == Data.Grind[Globals.Number].Recipe.Name)
             {
-                Data.Grind[0].Recipe.Load();
+                Data.Grind[Globals.Number].Recipe.Load();
             }
 
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"RECIPE -> SAVE Button click");

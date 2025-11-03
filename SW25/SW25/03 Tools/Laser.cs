@@ -31,7 +31,7 @@ namespace SW25
             // 등록된 laser 수 만큼 장치를 열어준다.
             for (int i = 0; i < Globals.STAGE_COUNT; i++)
             {
-                _manager.GetLaser(i).Open();
+                _manager.GetLaser(i).Open(3);
             }
         }
 

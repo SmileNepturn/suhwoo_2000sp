@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Threading.Tasks;
+using System.Reflection;
 using System.Windows.Forms;
 
 namespace SW25
@@ -17,6 +17,8 @@ namespace SW25
 
         private Panel pnl_OverlayMessage;
         private Panel pnl_OverlayError;
+        private int nPreCom = 0;
+        private int nPreControl = 0;
 
         private bool _bCloseFlag = false;           // 종료할지 여부
 
@@ -53,6 +55,8 @@ namespace SW25
 
             Instance = this;
 
+            lbl_Ver.Text = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+
             pnl_OverlayMessage = new Panel
             {
                 BackColor = Color.Transparent,
@@ -83,14 +87,15 @@ namespace SW25
         private void _Initialize()
         {
             LogManager.Instance.SetDirectory(Paths.LOG);
-            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000MW PROGRAM START ■■■■■");
+            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, "■■■■■ SG2000SP PROGRAM START ■■■■■");
 
             // Tool 폴더에 virtual 폴더 존재지 가상모드로 진행
             if (Directory.Exists(Paths.TOOLS + "virtual"))
             { Data.IsVirtual = true; }
 
             _InitConfig();
-            _InitTools();          
+            _InitTools(); 
+            
             SeqManager.Initialize();
             LampManager.Initialize();
             SwitchManager.Initialize();
@@ -128,8 +133,15 @@ namespace SW25
             Io.Manager.Open();
             IoUnitManager.Initialize();
 
+            // 시작시 곧바로 Purge 시작 ??
+            //IoUnitManager.Get(EIoUnitID.LASER1_PURGE).Set(true);
+            //IoUnitManager.Get(EIoUnitID.LASER2_PURGE).Set(true);
+            //IoUnitManager.Get(EIoUnitID.LASER3_PURGE).Set(true);
+
+
             Motion.Initiailize();
             Motion.Manager.Open();
+            Motion.InitAxisID();
 
             Spindle.Initialize();
             Spindle.Manager.Open();
@@ -180,6 +192,45 @@ namespace SW25
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
             _Level();
+            Gem_Connection();
+            Gem_Control();
+        }
+
+        private void Gem_Connection()
+        {
+            if (nPreControl == Globals.nGem_ConnStatus) return; // 전상태와 같은 상태면 갱신 x
+            if (Globals.nGem_ConnStatus == 1)
+            {
+                lbl_Gem_Connection.Text = "Connected";
+                lbl_Gem_Connection.BackColor = Color.LimeGreen;
+            }
+            else
+            {
+                lbl_Gem_Connection.Text = "Disconnected";
+                lbl_Gem_Connection.BackColor = Color.LightCoral;
+            }
+            nPreControl = Globals.nGem_ControlStatus;
+        }
+        private void Gem_Control()
+        {
+            if (nPreCom == Globals.nGem_ControlStatus) return;
+            if (Globals.nGem_ControlStatus == 1)
+            {
+                lbl_Gem_Control.Text = "Remote";
+                lbl_Gem_Control.BackColor = Color.LimeGreen;
+            }
+            else if(Globals.nGem_ControlStatus == 2)
+            {
+                lbl_Gem_Control.Text = "Local";
+                lbl_Gem_Control.BackColor = Color.Yellow;
+            }
+            else
+            {
+                lbl_Gem_Control.Text = "Offline";
+                lbl_Gem_Control.BackColor = Color.LightCoral;
+            }
+
+            nPreCom = Globals.nGem_ControlStatus;
         }
 
         private void _Level()

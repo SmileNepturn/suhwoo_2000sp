@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace SW25
 {
+
     public enum EIoUnitID
     {
         NONE,
-
 
         // InRail 부분
         INRAIL_VACUUM,          // In Rail Plate Vacuum
@@ -119,35 +119,41 @@ namespace SW25
         /// <summary>
         /// On 신호시 체크해야할 Input
         /// </summary>
-        public Dictionary<EIo, bool> InOn = new Dictionary<EIo, bool>();
+        public Dictionary<EIo, bool> dicInOn = new Dictionary<EIo, bool>();
         /// <summary>
         /// On 신호시 동작해야할 Output
         /// </summary>
-        public Dictionary<EIo, bool> OutOn = new Dictionary<EIo, bool>();
+        public Dictionary<EIo, bool> dicOutOn = new Dictionary<EIo, bool>();
         /// <summary>
         /// Off 신호시 체크해야할 Input
         /// </summary>
-        public Dictionary<EIo, bool> InOff = new Dictionary<EIo, bool>();
+        public Dictionary<EIo, bool> dicInOff = new Dictionary<EIo, bool>();
         /// <summary>
         /// Off 신호시 동작해야할 Output
         /// </summary>
-        public Dictionary<EIo, bool> OutOff = new Dictionary<EIo, bool>();
+        public Dictionary<EIo, bool> dicOutOff = new Dictionary<EIo, bool>();
         /// <summary>
         /// 동작 수행시 타임아웃 시간 [ms]
         /// </summary>
-        public int Timeout = 10000;
+        public int nTimeout = 10000;
         /// <summary>
         /// 반복 동작시 대기시간 [ms]
         /// </summary>
-        public int Delay = 2000;
+        public int nDelay = 2000;
 
         private SwTimer _timer = new SwTimer();
         private SwTimer _timerChk = new SwTimer();
         private CancellationTokenSource _cts;
 
-        private bool _first = true;        // 아직 사이클 무장되지 않음
-        private bool _lastSignal = false;  // 직전 명령 상태 기억
-        private bool _isRunning = false;
+        private bool _bFirst = true;        // 아직 사이클 무장되지 않음
+        private bool _bLastSignal = false;  // 직전 명령 상태 기억
+        private bool _bRunning = false;
+
+
+        public EErr _OnError = EErr.NONE;           // On 실패시 Alarm Code
+        public EErr _OffError = EErr.NONE;          // Off 실패시 Alarm Code
+
+
 
         public IoUnit(EIoUnitID id)
         {
@@ -159,65 +165,111 @@ namespace SW25
         /// </summary>
         public void Init()
         {
-            _first = true;
+            _bFirst = true;
             _timer.Stop();
             _timerChk.Stop();
-            _isRunning = false;
+            _bRunning = false;
             _cts?.Cancel();
         }
 
+        // Timeout 설정
+        public void SetTimeout(int nTime)
+        {
+            nTimeout = nTime;
+        }
+
+
+        // Timeout 조회
+        public int GetTimeout()
+        {
+            return nTimeout;
+        }
+
+        // 지정 동작에 대한 Error Code를 조회한다.
+        public EErr GetAlarmCode(bool bAct)
+        {
+            return bAct ? _OnError : _OffError;
+        }
+
+        // 동작 지정
         public EIoUnitStatus Set(bool isAct)
         {
             Signal = isAct;
+
             // 최초 호출 or 명령 변경(엣지)일 때만 타이머
-            if (_first || isAct != _lastSignal)
+            if (_bFirst || isAct != _bLastSignal)
             {
-                _first = false;
-                _lastSignal = isAct;
+                _bFirst = false;
+                _bLastSignal = isAct;
 
                 // 타이머 완전 초기화 후 재시작
-                _timer.Restart(Timeout);
+                _timer.Restart(nTimeout);
             }
 
             // 출력 설정
-            var output = isAct ? OutOn : OutOff;
-            foreach (var val in output)
+            Dictionary<EIo, bool> output = isAct ? dicOutOn : dicOutOff;
+            foreach (KeyValuePair<EIo, bool> val in output)
+            {
                 Io.Set(val.Key, val.Value);
+            }
 
-            var input = isAct ? InOn : InOff;
+            Dictionary<EIo, bool> input = isAct ? dicInOn : dicInOff;
             // 가상 모드시 Input 활성화
             if (Data.IsVirtual)
             {
-                foreach (var val in input)
+                foreach (KeyValuePair<EIo, bool> val in input)
+                {
                     Io.Set(val.Key, val.Value);
+                }
             }
 
-            bool isDone = (input.Count == 0) || input.All(io => Io.Get(io.Key) == io.Value);
+            
+            // 완료 여부 판단
+            if ( (input.Count == 0) || input.All(io => Io.Get(io.Key) == io.Value) )
+            {
+                _timer.Stop();
+                _bFirst = true;
+                return EIoUnitStatus.DONE;              // 완료로 회신
+            }
 
+            // nTimeout 여부
             if (_timer.Check())
             {
                 _timer.Stop();
-                _first = true;
-                return EIoUnitStatus.ERROR;
+                _bFirst = true;
+                return EIoUnitStatus.ERROR;             // nTimeout 
             }
 
-            if (isDone)
-            {
-                _timer.Stop();
-                _first = true;
-                return EIoUnitStatus.DONE;
-            }
 
-            return EIoUnitStatus.RUN;
+            return EIoUnitStatus.RUN;                   // 동작중
         }
+
+
+
+
+        // 동작 완료 확인
+        public bool Get(bool isAct)
+        {
+            if (isAct)
+            {
+                // ON에 해당되는 센서 조건이 일치하는지 여부
+                return ((dicInOn.Count == 0) || dicInOn.All(io => Io.Get(io.Key) == io.Value));
+            }
+
+            // OFF에 해당되는 센서 조건 일치 여부
+            return ((dicInOff.Count == 0) || dicInOff.All(io => Io.Get(io.Key) == io.Value));
+        }
+
+
+
 
         public async Task<EIoUnitStatus> SetAsync(bool isAct)
         {
-            if (_isRunning)
+            if (_bRunning)
                 return EIoUnitStatus.RUN;
 
             Signal = isAct;
-            _isRunning = true;
+            _bRunning = true;
             _cts?.Cancel(); // 기존 동작이 있다면 중단
             _cts = new CancellationTokenSource();
 
@@ -232,7 +284,7 @@ namespace SW25
             finally
             {
                 _timer.Stop();
-                _isRunning = false;
+                _bRunning = false;
             }
         }
 
@@ -248,22 +300,32 @@ namespace SW25
         /// <returns></returns>
         public bool Check(bool isAct = true)
         {
-            var input = isAct ? InOn : InOff;
-            return input.Count == 0 || input.All(io => Io.Get(io.Key) == io.Value);
+            if (isAct)
+            {
+                // ON 일때의 input 신호와 일치 하는지 여부
+                return dicInOn.Count == 0 || dicInOn.All(io => Io.Get(io.Key) == io.Value);
+            }
+
+            // OFF 일때의 Input신호와 일치 하는지 여부
+            return dicInOff.Count == 0 || dicInOff.All(io => Io.Get(io.Key) == io.Value);
+
+            //var input = isAct ? InOn : InOff;
+            //return input.Count == 0 || input.All(io => Io.Get(io.Key) == io.Value);
         }
 
         /// <summary>
         /// 일정시간동안 상태체크가 되지 않은경우 에러 반환
         /// </summary>
         /// <param name="isAct"></param>
-        /// <param name="timeout"></param>
+        /// <param name="nTimeout"></param>
         /// <returns>정상동작중:RUN  일정시간 동작안함:ERROR</returns>
-        public EIoUnitStatus Check(bool isAct, int timeout)
+        public EIoUnitStatus Check(bool isAct, int nTimeout)
         {
-            _timerChk.Start(timeout);
+            _timerChk.Start(nTimeout);
+
             if (Check(isAct))
             {
-                _timerChk.Restart(timeout);
+                _timerChk.Restart(nTimeout);
             }
             else
             {
@@ -273,17 +335,18 @@ namespace SW25
                     return EIoUnitStatus.ERROR;
                 }
             }
+
             return EIoUnitStatus.RUN;
         }
 
         private async Task<EIoUnitStatus> _SetAsyncInternal(bool isAct, CancellationToken token)
         {
             // 출력 설정
-            var output = isAct ? OutOn : OutOff;
+            var output = isAct ? dicOutOn : dicOutOff;
             foreach (var val in output)
                 Io.Set(val.Key, val.Value);
 
-            var input = isAct ? InOn : InOff;
+            var input = isAct ? dicInOn : dicInOff;
             // 가상 모드시 Input 활성화
             if (Data.IsVirtual)
             {
@@ -291,7 +354,7 @@ namespace SW25
                     Io.Set(val.Key, val.Value);
             }
 
-            _timer.Restart(Timeout);
+            _timer.Restart(nTimeout);
 
             while (!_timer.Check())
             {
@@ -299,7 +362,9 @@ namespace SW25
 
                 bool isDone = true;
                 if (input.Count != 0)
+                {
                     isDone = input.All(io => Io.Get(io.Key) == io.Value);
+                }
 
                 if (isDone)
                 {

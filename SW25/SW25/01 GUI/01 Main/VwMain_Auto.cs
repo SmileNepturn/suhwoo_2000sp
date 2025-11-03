@@ -8,7 +8,17 @@ namespace SW25.GUI
 {
     public partial class VwMain_Auto : UserControl, IViewControl
     {
-        private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
+
+        private Dictionary<EPump, Color> _pumpColor = new Dictionary<EPump, Color>
+        {
+            { EPump.IDLE, Color.LightGray},
+            { EPump.RUN, Color.LightGreen},
+            { EPump.FLOW_LOW, Color.LightCoral},
+            { EPump.TEMP_HIGH, Color.LightCoral},
+            { EPump.OVERLOAD, Color.LightCoral},
+        };
+
+        // private Color[] _pumpColor = new Color[3] { Color.LightGray, Color.LightGreen, Color.LightCoral };
         private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private DataGrind[] _data = new DataGrind[2];
         public Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
@@ -65,60 +75,77 @@ namespace SW25.GUI
             //_UpdateIoCheckBox(ckb_Ejt, EIoUnitID.TABLE1_EJECT);
             //_UpdateIoCheckBox(ckb_Wtr, EIoUnitID.TABLE1_WATER);
 
-            lbl_YStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
+            //lbl_YStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
             lbl_YPos.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
             lbl_YVel.Text = Motion.GetAxis(EAx.STAGE1_Y).GetVel().ToString();
-            lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
-            lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
-            lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
-            lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
+            lbl_YPos_2.Text = Motion.GetAxis(EAx.STAGE2_Y).GetEnc().ToString();
+            lbl_YVel_2.Text = Motion.GetAxis(EAx.STAGE2_Y).GetVel().ToString();
+            //lbl_XStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PX).GetBusy()];
+            //lbl_XStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_PX).GetBusy()];
+            //lbl_PXPos.Text = Motion.GetAxis(EAx.STAGE1_PX).GetEnc().ToString();
+            //lbl_PXVel.Text = Motion.GetAxis(EAx.STAGE1_PX).GetVel().ToString();
+            //lbl_ZStat_2.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE2_Z).GetBusy()];
+            //lbl_ZStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
             lbl_ZPos.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
             lbl_ZVel.Text = Motion.GetAxis(EAx.STAGE1_Z).GetVel().ToString();
-            lbl_PzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PZ).GetBusy()];
-            lbl_PzPos.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetEnc().ToString();
-            lbl_PzVel.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetVel().ToString();
-            lbl_DzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_DZ).GetBusy()];
-            lbl_DzPos.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetEnc().ToString();
-            lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
+            lbl_ZPos_2.Text = Motion.GetAxis(EAx.STAGE2_Z).GetEnc().ToString();
+            lbl_ZVel_2.Text = Motion.GetAxis(EAx.STAGE2_Z).GetVel().ToString();
+            //lbl_PzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_PZ).GetBusy()];
+            //lbl_PzPos.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetEnc().ToString();
+            //lbl_PzVel.Text = Motion.GetAxis(EAx.STAGE1_PZ).GetVel().ToString();
+            //lbl_DzStat.BackColor = COLOR_GL[Motion.GetAxis(EAx.STAGE1_DZ).GetBusy()];
+            //lbl_DzPos.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetEnc().ToString();
+            //lbl_DzVel.Text = Motion.GetAxis(EAx.STAGE1_DZ).GetVel().ToString();
 
             lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
             lbl_SplLoad.Text = Spindle.Manager.GetSpl(0).GetLoad().ToString();
+            lbl_SplVel_2.Text = Spindle.Manager.GetSpl(1).GetVel().ToString();
+            lbl_SplLoad_2.Text = Spindle.Manager.GetSpl(1).GetLoad().ToString();
 
             lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
             lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR2, 3).ToString();
             pnl_Air2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR2)];
 
-            int color = 0;
-            lbl_Pump1.Text = IoUnitManager.PumpState(0, ref color);
-            pnl_Pump1.BackColor = _pumpColor[color];
-            color = 0;
-            lbl_Pump2.Text = IoUnitManager.PumpState(1, ref color);
-            pnl_Pump2.BackColor = _pumpColor[color];
 
-            lbl_Cool.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_COOLANT_OUT_FLOW).ToString();
-            pnl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
+            EPump pump = IoUnitManager.PumpState(0);
+            lbl_Pump1.Text = pump.ToString();
+            pnl_Pump1.BackColor = _pumpColor[pump];
+            pump = IoUnitManager.PumpState(1);
+            lbl_Pump2.Text = pump.ToString();
+            pnl_Pump2.BackColor = _pumpColor[pump];
 
-            lbl_SplWater.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_FLOW).ToString();
-            pnl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
+            //lbl_Cool.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_COOLANT_OUT_FLOW).ToString();
+            //pnl_Cool.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW)];
 
-            lbl_WhlClean.Text = Io.Manager.GetAnalog((int)EIo.AI_WHEEL_CLEANER_FLOW).ToString();
-            pnl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE1_WHEEL_CLEAN_WATER)];
+            //lbl_SplWater.Text = Io.Manager.GetAnalog((int)EIo.AI_SPINDLE_FLOW).ToString();
+            //pnl_SplWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_SPINDLE_WATER_FLOW)];
 
-            lbl_GrdWater.Text = Io.Manager.GetAnalog((int)EIo.AI_GRINDING_FLOW).ToString();
-            pnl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
+            //lbl_WhlClean.Text = Io.Manager.GetAnalog((int)EIo.AI_WHEEL_CLEANER_FLOW).ToString();
+            //pnl_WhlClean.BackColor = Globals.COLOR_GL[Io.Get(EIo.Y_STAGE1_WHEEL_CLEAN_WATER)];
 
-            lbl_TCleanUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
-            lbl_TCleanDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
-            lbl_TCleanFlow.Text = Io.Manager.GetAnalog((int)EIo.AI_TCLEANER_FLOW).ToString();
-            pnl_TCleanFlow.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
+            //lbl_GrdWater.Text = Io.Manager.GetAnalog((int)EIo.AI_GRINDING_FLOW).ToString();
+            //pnl_GrdWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_GRINDING_WATER_FLOW)];
+
+            //lbl_TCleanUp.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_UP)];
+            //lbl_TCleanDown.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_DOWN)];
+            //lbl_TCleanFlow.Text = Io.Manager.GetAnalog((int)EIo.AI_TCLEANER_FLOW).ToString();
+            //pnl_TCleanFlow.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TOP_CLEANER_FLOW)];
 
             lbl_Vac1.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM1, 1).ToString();
             pnl_Vac1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_ON)];
             lbl_Vac2.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM2, 1).ToString();
             pnl_Vac2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VACUUM)];
-            lbl_TblWater.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_FLOW).ToString();
-            pnl_TblWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_CLEAN_FLOW)];
+
+            lbl_Vac1_2.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM1, 1).ToString();
+            pnl_Vac1_2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_ON)];
+            lbl_Vac2_2.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM2, 1).ToString();
+            pnl_Vac2_2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VACUUM)];
+            //lbl_TblWater.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_FLOW).ToString();
+            //pnl_TblWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_CLEAN_FLOW)];
+
+
+            _PnlVisible();
 
             _Safty();
         }
@@ -132,7 +159,59 @@ namespace SW25.GUI
         {
 
         }
-
+        private void _PnlVisible()
+        {
+            if (Io.Get(EIo.X_INCONV_IN))
+            {
+                pnl_InConv.Visible = true;
+            }
+            if (Io.Get(EIo.X_INRAIL_IN_CHECK))
+            {
+                pnl_InConv.Visible = false;
+                pnl_InRail.Visible = true;
+            }
+            if (Io.Get(EIo.X_INRAIL_VACBREAK) && Io.Get(EIo.X_PICKER1_VACUUM))
+            {
+                pnl_InRail.Visible = false;
+                pnl_Picker1.Visible = true;
+            }
+            if (Io.Get(EIo.X_STAGE1_TABLE_VACUUM)) //적용 안됨.
+            {
+                pnl_Picker1.Visible = false;
+                pnl_Stage1.Visible = true;
+            }
+            if (Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_OFF))
+            {
+                pnl_Stage1.Visible = false;
+            }
+            if (Io.Get(EIo.X_PICKER2_VACUUM))
+            {
+                pnl_Picker2.Visible = true;
+            }
+            if (Io.Get(EIo.X_STAGE2_TABLE_VACUUM))
+            {
+                pnl_Picker2.Visible = false;
+                pnl_Stage2.Visible = true;
+            }
+            if (Io.Get(EIo.X_DRY_GUIDE_R_OPEN))
+            {
+                pnl_Picker2.Visible = false;
+                pnl_Dryer.Visible = true;
+            }
+            if (Io.Get(EIo.X_STAGE2_TABLE_VAC_VALVE_OFF))
+            {
+                pnl_Stage2.Visible = false;
+            }
+            if (Io.Get(EIo.X_DRY_OUT_CHECK))
+            {
+                pnl_Dryer.Visible = false;
+                pnl_OutConv.Visible = true;
+            }
+            if (Io.Get(EIo.X_OUTCONV_OUT))
+            {
+                pnl_OutConv.Visible = false;
+            }
+        }
         private void _Safty()
         {
             //btn_Grd.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
@@ -185,6 +264,5 @@ namespace SW25.GUI
                 }
             }
         }
-
     }
 }

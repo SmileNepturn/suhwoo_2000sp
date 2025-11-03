@@ -59,6 +59,8 @@ namespace SW25
         GRD_REPLACE_DRESSER,
     }
 
+
+    // Sequence module 관리자
     public static class SeqManager
     {
         //private static SeqGrind _grind;
@@ -75,6 +77,38 @@ namespace SW25
         private static ESequence _manSeq;
 
         private static bool _isShow = false;
+
+
+        /// <summary>
+        /// 지정 시퀀스에서 사용하는 축의 List를 조회한다.
+        /// </summary>
+        /// <param name="nKey">시퀀스 key</param>
+        /// <returns>지정 시퀀스내에서 사용하는 축 List</returns>
+        public static List<EAx> GetAxesList(ESequence nKey)
+        {
+            if (_seqAxes.ContainsKey(nKey) )
+            {
+                return _seqAxes[nKey];
+            }
+
+            return new List<EAx>();
+        }
+
+        /// <summary>
+        /// 지정한 시퀀스 인스턴스를 조회한다.
+        /// </summary>
+        /// <param name="nKey">시퀀스 Key</param>
+        /// <returns>지정 시퀀스의 인스턴스</returns>
+        public static ISequence GetSeq(ESequence nKey)
+        {
+            if (_seqMap.ContainsKey(nKey))
+            {
+                return _seqMap[nKey];
+            }
+
+            return null;
+        }
+
 
         public static void Initialize()
         {
@@ -93,6 +127,7 @@ namespace SW25
                 EAx.IN_RAIL_Y,          // In rail 자재 폭 조절 Y축
                 EAx.IN_RAIL_X,          // In Rail Feeder X축
                 EAx.IN_RAIL_Z,          // In Rail Lifter Z축
+                // EAx.IN_CONV_R1,         // In Conveyor R축 축 -> IN_RAIL_X 축으로 제품을 Loading시 동시에 회전을 시키도록 한다. (중복지정)
             };
 
             _seqAxes[ESequence.PICKER1] = new List<EAx>
@@ -150,6 +185,16 @@ namespace SW25
             };
 
 
+            // 등록된 모든 축 정보에 EAx 값을 대입시킨다.
+            foreach (List<EAx> axList in _seqAxes.Values)
+            {
+                for (int i = 0; i < axList.Count; i++)
+                {
+
+                }
+            }
+
+
             // 각 Sequence들의 instance를 생성한다.
 
             _seqMap[ESequence.INCONV]   = new SeqInConv(ESequence.INCONV);      // 0,         // In Conveyor
@@ -162,6 +207,13 @@ namespace SW25
             _seqMap[ESequence.PICKER2]  = new SeqPicker2(ESequence.PICKER2);    // 5,        // Picker 2
             _seqMap[ESequence.DRYER]    = new SeqDryer(ESequence.DRYER);        // 6,          // Dryer
             _seqMap[ESequence.OUTCONV]  = new SeqOutConv(ESequence.OUTCONV);    // 7,        // Cout Conveyor
+
+
+            // 소속된 시퀀스들의 Data 초기화를 수행한다.,
+            foreach (ISequence seq in _seqMap.Values)
+            {
+                seq.Initialize();
+            }
 
 
             _thread = new Thread(new ThreadStart(_Loop));
@@ -430,6 +482,46 @@ namespace SW25
             else if (!Io.Get(EIo.X_MAIN_GPS2_PUMP_POWER))
             {
                 Error.Set(EErr.MAIN_POWER_PUMP_OFF, "The pump unit is not receiving power.");
+            }
+            else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            {
+                if (Data.State == EState.IDLE)
+                { 
+                    Spindle.Manager.GetSpl(0).Stop(); 
+                }
+
+                Error.Set(EErr.STAGE1_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
+            }
+            else if (Data.State == EState.IDLE)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    bool isOk = true;
+                    EPump pump = IoUnitManager.PumpState(i);
+                    if (pump == EPump.FLOW_LOW)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_FLOW_LOW : EErr.STAGE2_PUMP_FLOW_LOW;
+                        Error.Set(err, $"Pump{i + 1} flow low.");
+                    }
+                    else if (pump == EPump.TEMP_HIGH)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_TEMP_HIGH : EErr.STAGE2_PUMP_TEMP_HIGH;
+                        Error.Set(err, $"Pump{i + 1} temp. high.");
+                    }
+                    else if (pump == EPump.OVERLOAD)
+                    {
+                        isOk = false;
+                        EErr err = i == 0 ? EErr.STAGE1_PUMP_OVERLOAD : EErr.STAGE2_PUMP_OVERLOAD;
+                        Error.Set(err, $"Pump{i + 1} overload.");
+                    }
+
+                    if (!isOk)
+                    {
+                        Io.Set(i == 0 ? EIo.Y_MAIN_PUMP1_RUN : EIo.Y_MAIN_PUMP2_RUN, false);
+                    }
+                }
             }
         }
 

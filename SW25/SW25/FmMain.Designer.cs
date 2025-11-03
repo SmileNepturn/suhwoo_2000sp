@@ -32,28 +32,30 @@ namespace SW25
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FmMain));
             this.pnl_Top = new System.Windows.Forms.Panel();
+            this.lbl_Gem_Control = new System.Windows.Forms.Label();
+            this.lbl_Gem_Connection = new System.Windows.Forms.Label();
             this.lbl_Sub = new System.Windows.Forms.Label();
-            this.rdb_Sett = new System.Windows.Forms.RadioButton();
-            this.rdb_Main = new System.Windows.Forms.RadioButton();
-            this.btn_Exit = new System.Windows.Forms.Button();
             this.lbl_Date = new System.Windows.Forms.Label();
             this.lbl_Ver = new System.Windows.Forms.Label();
             this.lbl_Level = new System.Windows.Forms.Label();
             this.btn_Login = new System.Windows.Forms.Button();
             this.lbl_MainLogo = new System.Windows.Forms.Label();
             this.lbl_State = new System.Windows.Forms.Label();
+            this.rdb_Sett = new System.Windows.Forms.RadioButton();
+            this.rdb_Main = new System.Windows.Forms.RadioButton();
+            this.btn_Exit = new System.Windows.Forms.Button();
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.tmrShutdown = new System.Windows.Forms.Timer(this.components);
             this.pnl_Top.SuspendLayout();
+            this.pnl_Base.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Top
             // 
             this.pnl_Top.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.pnl_Top.Controls.Add(this.lbl_Gem_Control);
+            this.pnl_Top.Controls.Add(this.lbl_Gem_Connection);
             this.pnl_Top.Controls.Add(this.lbl_Sub);
-            this.pnl_Top.Controls.Add(this.rdb_Sett);
-            this.pnl_Top.Controls.Add(this.rdb_Main);
-            this.pnl_Top.Controls.Add(this.btn_Exit);
             this.pnl_Top.Controls.Add(this.lbl_Date);
             this.pnl_Top.Controls.Add(this.lbl_Ver);
             this.pnl_Top.Controls.Add(this.lbl_Level);
@@ -64,6 +66,28 @@ namespace SW25
             this.pnl_Top.Name = "pnl_Top";
             this.pnl_Top.Size = new System.Drawing.Size(1900, 110);
             this.pnl_Top.TabIndex = 1;
+            // 
+            // lbl_Gem_Control
+            // 
+            this.lbl_Gem_Control.BackColor = System.Drawing.Color.LightCoral;
+            this.lbl_Gem_Control.Font = new System.Drawing.Font("Arial Black", 9F);
+            this.lbl_Gem_Control.Location = new System.Drawing.Point(1350, 10);
+            this.lbl_Gem_Control.Name = "lbl_Gem_Control";
+            this.lbl_Gem_Control.Size = new System.Drawing.Size(334, 25);
+            this.lbl_Gem_Control.TabIndex = 9;
+            this.lbl_Gem_Control.Text = "Offline";
+            this.lbl_Gem_Control.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Gem_Connection
+            // 
+            this.lbl_Gem_Connection.BackColor = System.Drawing.Color.LightCoral;
+            this.lbl_Gem_Connection.Font = new System.Drawing.Font("Arial Black", 9F);
+            this.lbl_Gem_Connection.Location = new System.Drawing.Point(1350, 40);
+            this.lbl_Gem_Connection.Name = "lbl_Gem_Connection";
+            this.lbl_Gem_Connection.Size = new System.Drawing.Size(334, 25);
+            this.lbl_Gem_Connection.TabIndex = 8;
+            this.lbl_Gem_Connection.Text = "Disconnected";
+            this.lbl_Gem_Connection.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_Sub
             // 
@@ -76,63 +100,6 @@ namespace SW25
             this.lbl_Sub.TabIndex = 7;
             this.lbl_Sub.Text = "IDLE";
             this.lbl_Sub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // rdb_Sett
-            // 
-            this.rdb_Sett.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Sett.BackColor = System.Drawing.Color.LightGray;
-            this.rdb_Sett.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.rdb_Sett.FlatAppearance.BorderSize = 2;
-            this.rdb_Sett.FlatAppearance.CheckedBackColor = System.Drawing.Color.SteelBlue;
-            this.rdb_Sett.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Sett.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Sett.Location = new System.Drawing.Point(1430, 10);
-            this.rdb_Sett.Name = "rdb_Sett";
-            this.rdb_Sett.Size = new System.Drawing.Size(110, 90);
-            this.rdb_Sett.TabIndex = 2;
-            this.rdb_Sett.Text = "SETTING";
-            this.rdb_Sett.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.rdb_Sett.UseVisualStyleBackColor = false;
-            this.rdb_Sett.Visible = false;
-            this.rdb_Sett.Click += new System.EventHandler(this.rdb_Menu_Click);
-            // 
-            // rdb_Main
-            // 
-            this.rdb_Main.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Main.BackColor = System.Drawing.Color.LightGray;
-            this.rdb_Main.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.rdb_Main.FlatAppearance.BorderSize = 2;
-            this.rdb_Main.FlatAppearance.CheckedBackColor = System.Drawing.Color.SteelBlue;
-            this.rdb_Main.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Main.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Main.Location = new System.Drawing.Point(1300, 10);
-            this.rdb_Main.Name = "rdb_Main";
-            this.rdb_Main.Size = new System.Drawing.Size(110, 90);
-            this.rdb_Main.TabIndex = 0;
-            this.rdb_Main.Text = "MAIN";
-            this.rdb_Main.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.rdb_Main.UseVisualStyleBackColor = false;
-            this.rdb_Main.Visible = false;
-            this.rdb_Main.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
-            // 
-            // btn_Exit
-            // 
-            this.btn_Exit.BackColor = System.Drawing.Color.Firebrick;
-            this.btn_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btn_Exit.FlatAppearance.BorderSize = 2;
-            this.btn_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.btn_Exit.ForeColor = System.Drawing.Color.White;
-            this.btn_Exit.Location = new System.Drawing.Point(230, 10);
-            this.btn_Exit.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btn_Exit.Name = "btn_Exit";
-            this.btn_Exit.Size = new System.Drawing.Size(110, 90);
-            this.btn_Exit.TabIndex = 6;
-            this.btn_Exit.Text = "EXIT";
-            this.btn_Exit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_Exit.UseVisualStyleBackColor = false;
-            this.btn_Exit.Visible = false;
-            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
             // 
             // lbl_Date
             // 
@@ -169,13 +136,13 @@ namespace SW25
             // 
             // btn_Login
             // 
-            this.btn_Login.BackColor = System.Drawing.Color.LightGray;
+            this.btn_Login.BackColor = System.Drawing.Color.Gainsboro;
             this.btn_Login.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btn_Login.FlatAppearance.BorderSize = 2;
             this.btn_Login.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Login.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Login.ForeColor = System.Drawing.Color.Black;
-            this.btn_Login.Location = new System.Drawing.Point(1560, 10);
+            this.btn_Login.Location = new System.Drawing.Point(1233, 10);
             this.btn_Login.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Login.Name = "btn_Login";
             this.btn_Login.Size = new System.Drawing.Size(110, 90);
@@ -208,9 +175,69 @@ namespace SW25
             this.lbl_State.Text = "IDLE";
             this.lbl_State.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // rdb_Sett
+            // 
+            this.rdb_Sett.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Sett.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_Sett.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.rdb_Sett.FlatAppearance.BorderSize = 2;
+            this.rdb_Sett.FlatAppearance.CheckedBackColor = System.Drawing.Color.SteelBlue;
+            this.rdb_Sett.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Sett.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Sett.Location = new System.Drawing.Point(1633, 19);
+            this.rdb_Sett.Name = "rdb_Sett";
+            this.rdb_Sett.Size = new System.Drawing.Size(110, 90);
+            this.rdb_Sett.TabIndex = 2;
+            this.rdb_Sett.Text = "SETTING";
+            this.rdb_Sett.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rdb_Sett.UseVisualStyleBackColor = false;
+            this.rdb_Sett.Visible = false;
+            this.rdb_Sett.Click += new System.EventHandler(this.rdb_Menu_Click);
+            // 
+            // rdb_Main
+            // 
+            this.rdb_Main.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Main.BackColor = System.Drawing.Color.LightGray;
+            this.rdb_Main.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.rdb_Main.FlatAppearance.BorderSize = 2;
+            this.rdb_Main.FlatAppearance.CheckedBackColor = System.Drawing.Color.SteelBlue;
+            this.rdb_Main.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Main.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Main.Location = new System.Drawing.Point(1506, 19);
+            this.rdb_Main.Name = "rdb_Main";
+            this.rdb_Main.Size = new System.Drawing.Size(110, 90);
+            this.rdb_Main.TabIndex = 0;
+            this.rdb_Main.Text = "MAIN";
+            this.rdb_Main.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rdb_Main.UseVisualStyleBackColor = false;
+            this.rdb_Main.Visible = false;
+            this.rdb_Main.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
+            // btn_Exit
+            // 
+            this.btn_Exit.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btn_Exit.FlatAppearance.BorderSize = 2;
+            this.btn_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Exit.ForeColor = System.Drawing.Color.White;
+            this.btn_Exit.Location = new System.Drawing.Point(214, 19);
+            this.btn_Exit.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_Exit.Name = "btn_Exit";
+            this.btn_Exit.Size = new System.Drawing.Size(110, 90);
+            this.btn_Exit.TabIndex = 6;
+            this.btn_Exit.Text = "EXIT";
+            this.btn_Exit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_Exit.UseVisualStyleBackColor = false;
+            this.btn_Exit.Visible = false;
+            this.btn_Exit.Click += new System.EventHandler(this.btn_Exit_Click);
+            // 
             // pnl_Base
             // 
             this.pnl_Base.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.pnl_Base.Controls.Add(this.rdb_Main);
+            this.pnl_Base.Controls.Add(this.btn_Exit);
+            this.pnl_Base.Controls.Add(this.rdb_Sett);
             this.pnl_Base.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.pnl_Base.Location = new System.Drawing.Point(10, 130);
             this.pnl_Base.Name = "pnl_Base";
@@ -238,6 +265,7 @@ namespace SW25
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FmMain_FormClosing);
             this.pnl_Top.ResumeLayout(false);
+            this.pnl_Base.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -257,6 +285,8 @@ namespace SW25
         private System.Windows.Forms.RadioButton rdb_Main;
         private System.Windows.Forms.Label lbl_Sub;
         private System.Windows.Forms.Timer tmrShutdown;
+        private System.Windows.Forms.Label lbl_Gem_Control;
+        private System.Windows.Forms.Label lbl_Gem_Connection;
     }
 }
 

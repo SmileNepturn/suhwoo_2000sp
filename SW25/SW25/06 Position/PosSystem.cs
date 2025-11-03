@@ -70,6 +70,8 @@ namespace SW25
         public double InConv_Barcode_R;         // IN_CONV_R1
         public double InConv_OutReady_R;        // IN_CONV_R1  InRail로 넘겨주는 위치(Gripper)
         public double InConv_OutEnd_R;          // IN_CONV_R1  InRail로 넘겨주는 최대 위치
+        public double InConv_LoadTimeout;       // IN_CONV_R1 Loading 동작의 시간 제한 (초)
+        public double InConv_UnloadTimeout;     // IN_CONV_R1 Unloading 동작의 시간 제한 (초)
 
         // InRail 에 관련된 위치 정보
         public double InRail_Wait_Y;            //  IN_RAIL_Y   자재 폭 지정 위치
@@ -94,6 +96,7 @@ namespace SW25
         public double Picker1_PlaceS2_Z;        // PICKER1_Z Stage 2 Table 접촉 위치
         public double Picker1_PlaceS2_R;        // PICKER1_R	90도 위치
 
+
         // Picker 2
         public double Picker2_Wait_X;           // PICKER2_X   Dryer 상단 위치
         public double Picker2_Wait_Z;           // PICKER2_Z 이동 안전 위치
@@ -117,7 +120,8 @@ namespace SW25
         public double Picker2_PlaceDry_Z;       // PICKER2_Z Dryer 내려놓는 위치
         public double Picker2_PlaceDry_R;       // PICKER2_R Dryer에 내려놓을 때 회전 위치
         public double Picker2_VisionDry1_X;     // PICKER2_X Dryer 제품 안착 IV 체크 위치1
-        public double Picker2_VisionDry_Z;      // PICKER2_Z
+        public double Picker2_VisionDry_Z;      // PICKER2_Z Dryer 제품 안착 IV 체크 Z축 위치
+        public double Picker2_VisionDry_R;      // PICKER2_R Dryer 제품 안착 IV 체크 R축 위치
         public double Picker2_VisionDry2_X;     // PICKER2_X Dryer 제품 안착 IV 체크 위치2
 
         // Dryer
@@ -137,6 +141,8 @@ namespace SW25
         public double OutConv_OutPass_Y2;       // OUT_CONV_Y2 Convyeor 배출 이동 위치
         public double OutConv_Ready_R;          // OUT_CONV_R1 자재 감지시까지 회전
         public double OutConv_OutEnd_R;         // OUT_CONV_R1 다음 설비로 넘겨주는 최대 위치
+        public double OutConv_LoadTimeout;      // OUT_CONV_R1 Loading 동작의 시간 제한 (초)
+        public double OutConv_UnloadTimeout;    // OUT_CONV_R1 Unloading 동작의 시간 제한 (초)
 
     }
 

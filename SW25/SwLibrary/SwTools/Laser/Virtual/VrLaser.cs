@@ -29,7 +29,7 @@ namespace SwTools.Laser.Keyence
             ID = (id < 0) ? 0 : id;
         }
 
-        public string Open()
+        public string Open(int retry = 1)
         {
             IsOpen = true;
 

@@ -50,14 +50,14 @@ namespace SW25.GUI.RecipeUI
 
         public void Get()
         {
-            Data.EditRecipe.Width = SwMath.ToDouble(txt_Width.Text);
-            Data.EditRecipe.Height = SwMath.ToDouble(txt_Heigth.Text);
+            Data.EditRecipe[Globals.STAGE_1].Width = SwMath.ToDouble(txt_Width.Text);
+            Data.EditRecipe[Globals.STAGE_1].Height = SwMath.ToDouble(txt_Heigth.Text);
         }
 
         public void Set()
         {
-            txt_Width.Text = Data.EditRecipe.Width.ToString();
-            txt_Heigth.Text = Data.EditRecipe.Height.ToString();
+            txt_Width.Text = Data.EditRecipe[Globals.STAGE_1].Width.ToString();
+            txt_Heigth.Text = Data.EditRecipe[Globals.STAGE_1].Height.ToString();
         }
     }
 }

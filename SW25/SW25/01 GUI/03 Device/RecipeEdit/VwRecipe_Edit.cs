@@ -11,9 +11,12 @@ namespace SW25.GUI.RecipeUI
         {
             NONE,
             GENERAL,
-            GRIND,
-            PROBE,
-            LASER,
+            STAGE1,
+            STAGE2,
+            PROBE1,
+            PROBE2,
+            LASER1,
+            LASER2,
             ETC,
         }
 
@@ -27,15 +30,18 @@ namespace SW25.GUI.RecipeUI
             _view = new ViewManager<EView>(pnl_View);
 
             _view.Register(EView.GENERAL, new VwRecipe_EditGeneral());
-            _view.Register(EView.GRIND, new VwRecipe_EditGrind());
-            _view.Register(EView.PROBE, new VwRecipe_EditProbe());
-            _view.Register(EView.LASER, new VwRecipe_EditLaser());
+            _view.Register(EView.STAGE1, new VwRecipe_EditGrind());
+            _view.Register(EView.STAGE2, new VwRecipe_EditGrind());
+            _view.Register(EView.PROBE1, new VwRecipe_EditProbe());
+            _view.Register(EView.PROBE2, new VwRecipe_EditProbe());
+            _view.Register(EView.LASER1, new VwRecipe_EditLaser());
+            _view.Register(EView.LASER2, new VwRecipe_EditLaser());
             _view.Register(EView.ETC, new VwRecipe_EditEtc());
 
             rdb_Gen.Tag = EView.GENERAL;
-            rdb_Grd.Tag = EView.GRIND;
-            rdb_Prb.Tag = EView.PROBE;
-            rdb_Lsr.Tag = EView.LASER;
+            rdb_Grd.Tag = EView.STAGE1;
+            rdb_Prb.Tag = EView.PROBE1;
+            rdb_Lsr.Tag = EView.LASER1;
             rdb_Etc.Tag = EView.ETC;
         }
 
@@ -43,8 +49,7 @@ namespace SW25.GUI.RecipeUI
         {
             _view.Show(EView.GENERAL);
             rdb_Gen.Checked = true;
-            lbl_Group.Text = Data.EditRecipe.Group;
-            lbl_Recipe.Text = Data.EditRecipe.Name;
+            
         }
 
         public void Close()
@@ -78,6 +83,11 @@ namespace SW25.GUI.RecipeUI
             {
                 _view.Show((EView)rdb.Tag);
             }
+        }
+
+        private void VwRecipe_Edit_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

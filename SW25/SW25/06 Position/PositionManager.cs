@@ -97,6 +97,24 @@ namespace SW25
                          (val) => PosSystem.Handler.InConv_Barcode_R = val
                      ));
 
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material loading (sec)",
+                         EAx.IN_CONV_R1,
+                         () => PosSystem.Handler.InConv_LoadTimeout,       // IN_CONV_R1 Loading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.InConv_LoadTimeout = val
+                     ));
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material unloading (sec)",
+                         EAx.IN_CONV_R1,
+                         () => PosSystem.Handler.InConv_UnloadTimeout,       // IN_CONV_R1 Unloading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.InConv_UnloadTimeout = val
+                     ));
+
 
             // Barcode 대기 위치
             List[seq].Add(new VwPosItem(
@@ -167,6 +185,25 @@ namespace SW25
                 () => PosSystem.Handler.OutConv_OutEnd_R,
                 (val) => PosSystem.Handler.OutConv_OutEnd_R = val
             ));
+
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material loading (sec)",
+                         EAx.OUT_CONV_R1,
+                         () => PosSystem.Handler.OutConv_LoadTimeout,       // OUT_CONV_R1 Loading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.OutConv_LoadTimeout = val
+                     ));
+
+            // Conveyor 동작 시간 지정
+            List[seq].Add(new VwPosItem(
+                         EPosType.VALUE,
+                         "Maximum time to material unloading (sec)",
+                         EAx.OUT_CONV_R1,
+                         () => PosSystem.Handler.OutConv_UnloadTimeout,       // OUT_CONV_R1 Unloading 동작의 시간 제한 (초),
+                        (val) => PosSystem.Handler.OutConv_UnloadTimeout = val
+                     ));
 
         }
 
@@ -542,7 +579,7 @@ namespace SW25
             // Dryer 제품 안착 IV 체크 위치 (높이)
             List[seq].Add(new VwPosItem(
                 EPosType.SYSTEM,
-                "Place check Position",
+                "Vision check Position",
                 EAx.PICKER2_Z,
                 () => PosSystem.Handler.Picker2_VisionDry_Z,
                 (val) => PosSystem.Handler.Picker2_VisionDry_Z = val
@@ -586,6 +623,15 @@ namespace SW25
                 EAx.PICKER2_R,
                 () => PosSystem.Handler.Picker2_Clean_R,
                 (val) => PosSystem.Handler.Picker2_Clean_R = val
+            ));
+
+            // Dryer 제품 안착 IV 체크 위치 
+            List[seq].Add(new VwPosItem(
+                EPosType.SYSTEM,
+                "Vision check Position",
+                EAx.PICKER2_R,
+                () => PosSystem.Handler.Picker2_VisionDry_R,
+                (val) => PosSystem.Handler.Picker2_VisionDry_R = val
             ));
 
             //  Dryer에 내려놓을 때 회전 위치

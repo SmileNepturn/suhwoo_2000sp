@@ -13,6 +13,7 @@ namespace SW25.Sequence
 {
     public partial class SeqDryer
     {
+
         /// <summary>
         /// 시퀀스 런 동장 도중 항시 체크해야하는 항목 검사
         /// 에러 발생시 자체적으로 에러 발생
@@ -27,6 +28,25 @@ namespace SW25.Sequence
         protected override void _Error(EAx axis, string txt)
         {
             EErr err = EErr.NONE;
+
+            switch (axis)
+            {
+                case EAx.DRYER_X:           // Dryer Pusher X축
+                    err = EErr.DRYER_X_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_Z:            // Dryer Z축
+                    err = EErr.DRYER_Z_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_R:            // Dryer Rotate R축
+                    err = EErr.DRYER_R_AXIS_ERROR;
+                    break;
+
+                case EAx.DRYER_SR:           // Dryer Swing R축
+                    err = EErr.DRYER_SR_AXIS_ERROR;
+                    break;
+            }
 
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
@@ -135,6 +155,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기 위치로 이동한다.
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -146,6 +169,39 @@ namespace SW25.Sequence
             else if (_done == EDone.Error)
             { _work = null; }
         }
+
+
+        /// <summary>
+        /// 건조 작업을 진행한다.
+        /// </summary>
+        private void _Work_RunDry()
+        {
+            Cycle_RunDry();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Dry -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
+
+        /// <summary>
+        /// 자재를 Out Conveyor로 내보낸다.
+        /// </summary>
+        private void _Work_SendOut()
+        {
+            Cycle_SendOut();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendOut -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
 
         #endregion
 
@@ -241,6 +297,7 @@ namespace SW25.Sequence
             }
         }
 
+        // 대기 위치로 이동한다.
         public void Cycle_Wait()
         {
             switch (_step)
@@ -265,9 +322,122 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+
+
+                case STEP_READY:  // Interlock check
+                    {
+
+                        // 1. Dryer에 제품 정보가 존재하는가 ? -> 작업 불가능
+                        if ( Check_StripExist() )
+                        {
+                            _Log("Already Exist Strip");
+                            _Error(EErr.DRYER_STRIP_EXIST_ERROR, "Already Exist Strip");  // Dryer에 제품이 존재한다.
+                            break;
+                        }
+
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:          // Shutter를Open 시켜준다.
+                    {
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축ㄱ 대기 위치로 이동
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // Pusher X축을 대기위치로 이동 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                //case STEP_ACTION1:          // Pusher X축을 대기 위치로 이동시킨다.
+                //    {
+                //        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축ㄱ 대기 위치로 이동
+                //        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // Pusher X축을 대기위치로 이동 시킨다.
+                //        _step++;
+                //    }
+                //    break;
+
+
+                case STEP_ACTION1 + 1:  // X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axSR) && _IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);          // 회전축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 3:  // R 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) )
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 4:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // Z축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // R, X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 6:          // Z축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // Z축을 대기위치로 회전 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+                        //
+                        // 
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+
+
+
 
                 case STEP_FINISH:
                     {
@@ -280,6 +450,91 @@ namespace SW25.Sequence
                     }
             }
         }
+
+
+        // 건조 동작을 수행한다.
+        public void Cycle_RunDry()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== RUN DRY START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== RUN DRY FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+        // 자재를 Out Converyor쪽으로 배출시킨다.
+        public void Cycle_SendOut()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== SEND OUT START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== SEND OUT FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
 
         /// <summary>
         /// 사이클 함수의 종료 루틴
@@ -308,7 +563,7 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [동작] 전체 축 정지
                     {
-                        _MotStop();
+                        _MoveStop();
                         _stepSub++;
                         return EDone.Run;
                     }

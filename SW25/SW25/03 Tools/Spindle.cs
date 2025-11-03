@@ -24,11 +24,15 @@ namespace SW25
 
         public static void Initialize()
         {
-            List<int> _map = new List<int>
-            {
-                (int)ESpl.STAGE1,
-                (int)ESpl.STAGE2,
-            };
+
+            _map.Add((int)ESpl.STAGE1);
+            _map.Add((int)ESpl.STAGE2);
+
+            //List<int> _map = new List<int>
+            //{
+            //    ,
+            //    (int)ESpl.STAGE2,
+            //};
 
             if (Data.IsVirtual)
             { _manager = new VrSplManager(_map.ToArray(), Paths.TOOLS_SPINDLE); }

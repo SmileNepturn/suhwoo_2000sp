@@ -28,7 +28,9 @@ namespace SW25.Sequence
         protected const int STEP_ACTION4 = 400;
         protected const int STEP_LOOP = 600;
         protected const int STEP_SAVE = 800;
-        protected const int STEP_FINAL = 900;
+        protected const int STEP_EXCEPTION1 = 850;      // 예외처리 동작
+        protected const int STEP_EXCEPTION2 = 900;
+        protected const int STEP_FINAL = 950;
         protected const int STEP_FINISH = 999;
 
         protected const int TIMEOUT = 10000;
@@ -102,6 +104,12 @@ namespace SW25.Sequence
         protected IIoManager _io;
 
         /// <summary>
+        ///  IO 유닛 상태 변화 추적용
+        /// </summary>
+        protected Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
+
+
+        /// <summary>
         /// 유닛 함수의 완료 상태
         /// </summary>
         protected EDone _done;
@@ -137,6 +145,12 @@ namespace SW25.Sequence
         /// 반복 동작시 총 진행 횟수
         /// </summary>
         protected int _count = 0;
+
+        /// <summary>
+        /// DryRun 진행시 Strip이 있는지 여부 표시
+        /// </summary>
+        protected bool _DryRunStrip = false;        
+
 
         /// <summary>
         /// 동작을 시작하는 함수
@@ -260,6 +274,8 @@ namespace SW25.Sequence
 
         protected abstract void _Init_End();
 
+
+ 
         /// <summary>
         /// 시퀀스 내에서 일반적으로 사용되는 로그
         /// </summary>
@@ -465,6 +481,51 @@ namespace SW25.Sequence
             }
         }
 
+
+        // 지정 한 축(Sequence내 사용축으로 정의되지 않은)을 직접 이동 지령 시킨다. (고속)
+        protected bool _MoveSingleF(IAxis axis, double pos)
+        {
+            _pos[(EAx)axis.AxisID] = pos;
+
+            // 지정 위치로 이동 지령
+            axis.LastError = axis.MoveAbsF(pos);
+            if (axis.LastError != Define.SUCCESS)
+            {
+                _Error((EAx)axis.AxisID, axis.LastError);
+                return false;       // 이동 지령 실패
+            }
+            else
+            {
+                _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
+                _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Fast");
+            }
+
+            return true;            // 지령 성공
+        }
+
+        // 지정 한 축(Sequence내 사용축으로 정의되지 않은)을 직접 이동 지령 시킨다. (저속)
+        protected bool _MoveSingleS(IAxis axis, double pos)
+        {
+            _pos[(EAx)axis.AxisID] = pos;
+
+            // 지정 위치로 이동 지령
+            axis.LastError = axis.MoveAbsS(pos);
+            if (axis.LastError != Define.SUCCESS)
+            {
+                _Error((EAx)axis.AxisID, axis.LastError);
+                return false;       // 이동 지령 실패
+            }
+            else
+            {
+                _timerAxes[(EAx)axis.AxisID].Restart(TIMEOUT_MOVE);
+                _Log($"{(EAx)axis.AxisID} axis move position.  Position:{pos}mm  Slow");
+            }
+
+            return true;            // 지령 성공
+        }
+
+
+
         protected void _MoveV(EAx axis, double pos, double vel)
         {
             _pos[axis] = pos;
@@ -512,12 +573,32 @@ namespace SW25.Sequence
             }
         }
 
-        protected void _MotStop(EAx axis)
+
+        // 지정 속도로 JOG 이동을 지령한다.
+        protected void _MoveJog(EAx axis, bool bReverse = false)
+        {
+            // 지정 속도로 Jog 이동 지령
+            _axes[axis].LastError = _axes[axis].JogF(bReverse);
+            if (_axes[axis].LastError != Define.SUCCESS)
+            {
+                _Error(axis, _axes[axis].LastError);
+            }
+            else
+            {
+                _timerAxes[axis].Restart(TIMEOUT_MOVE);
+                _Log($"{axis} axis move jog.  Reverse:{bReverse}");
+            }
+        }
+
+        // 지정 축을 정지 시킨다.
+        protected void _MoveStop(EAx axis)
         {
             _axes[axis].Stop();
         }
 
-        protected void _MotStop()
+
+        // 등록된 모든 축을 정지 시킨다.
+        protected void _MoveStop()
         {
             foreach (var axis in _axes.Values)
             {
@@ -529,6 +610,18 @@ namespace SW25.Sequence
         {
             return _axes[axis].IsStop();
         }
+
+        /// <summary>
+        /// 지정 축이 지정 위치에 정지해 있는지 확인한다.
+        /// </summary>
+        /// <param name="axis">축 지정</param>
+        /// <param name="pos">정지 위치</param>
+        /// <returns>true:지정 위치에 있음, false:지정 위치에 있지않음</returns>
+        protected bool _IsStop(EAx axis, double pos)
+        {
+            return _axes[axis].IsStop(pos);
+        }
+
 
         protected bool _IsStop()
         {
@@ -564,8 +657,55 @@ namespace SW25.Sequence
                 return true;
             }
 
+            // 비정상적인 정지인가 ?
+            if (_axes[axis].IsAbnormalStop(pos))
+            {
+                _Error(axis, "ERROR : Abnormal Move Stop");
+                _axisReached[axis] = false; // 실패 시 초기화
+                return false;
+            }
+
             // 아직 도달 전이면 false
             _axisReached[axis] = false;
+            return false;
+        }
+
+
+        // 지정 축 (Sequence내 사용축으로 정의되지 않은)의 완료 여부를 조회한다.
+        protected bool _IsReachSingle(IAxis axis, double pos)
+        {
+            // Timeout check
+            if (_timerAxes[(EAx)axis.AxisID].Check())
+            {
+                axis.Stop();                        // 해당 축의 이동을 정지 시킨다.
+
+                _Error((EAx)axis.AxisID, "ERROR : Move timeout.");
+                _axisReached[(EAx)axis.AxisID] = false; // 실패 시 초기화
+                return false;
+            }
+
+            // 지정한 위치에 이동을 마쳤다.
+            if ( axis.IsStop(pos) )
+            {
+                if (!_axisReached.ContainsKey((EAx)axis.AxisID) || !_axisReached[(EAx)axis.AxisID])
+                {
+                    _Log($"{(EAx)axis.AxisID} axis move complete.  Encoder:{axis.GetEnc()}mm");
+                    _axisReached[(EAx)axis.AxisID] = true;
+                }
+                return true;
+            }
+
+            // 비정상적인 정지인가 ?
+            if (axis.IsAbnormalStop(pos))
+            {
+                _Error((EAx)axis.AxisID, "ERROR : Abnormal Move Stop");
+                _axisReached[(EAx)axis.AxisID] = false;                 // 실패 시 초기화
+                return false;
+            }
+
+            // 아직 도달 전이면 false
+            _axisReached[(EAx)axis.AxisID] = false;
+
             return false;
         }
 

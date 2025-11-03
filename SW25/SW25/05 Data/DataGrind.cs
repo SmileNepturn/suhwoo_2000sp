@@ -465,10 +465,10 @@ namespace SW25
         /// <returns></returns>
         public void SetLaserThickness(string key)
         {
-            if (!LsrResultArray.ContainsKey(key))
-            { LsrResultArray.Add(key, new TMesureResult[Globals.LASER_HEAD_COUNT]); }
-            else
-            { LsrResultArray[key] = new TMesureResult[Globals.LASER_HEAD_COUNT]; }
+            //if (!LsrResultArray.ContainsKey(key))
+            //{ LsrResultArray.Add(key, new TMesureResult[Globals.LASER_HEAD_COUNT]); }
+            //else
+            //{ LsrResultArray[key] = new TMesureResult[Globals.LASER_HEAD_COUNT]; }
 
             double min = 9999;
             double max = 0;
@@ -529,8 +529,6 @@ namespace SW25
                         colList.Add(col.Offset.X);
                 }
             colList.Sort(); // 오름차순정렬
-            colList.Reverse(); // 내림차순정렬을 위해 반전
-
             if (!Data.Mst.IsProbeCsvReverse)
             {
                 colList.Reverse(); // 내림차순정렬을 위해 반전
@@ -554,27 +552,24 @@ namespace SW25
             line += "\r\n";
 
             int index = 1;  // 행 숫자 표시
-
             foreach (var row in points.Values)
             {
+                line += $"{index},";
+                foreach (var colRef in colList)
                 {
-                    line += $"{index},";
-                    foreach (var colRef in colList)
+                    foreach(var val in row)
                     {
-                        foreach (var val in row)
+                        if (val.Offset.X == colRef)
                         {
-                            if (val.Offset.X == colRef)
-                            {
-                                line += PrbRaw[key].Thickness[val.ID];
-                                break;
-                            }
-                        }
-                        line += ",";
+                            line += PrbRaw[key].Thickness[val.ID];
+                            break;
+                        }                        
                     }
-                    line += "\r\n";
-                    index++;
+                    line += ",";
                 }
-            }
+                line += "\r\n";
+                index++;
+            }            
 
             // Raw데이터 저장 경로
             string path = Path.Combine(Paths.SPC,
@@ -674,7 +669,7 @@ namespace SW25
                     for (int j = 0; j < datas.Keys.Count; j++)
                     {
                         TCalcResult[] arr = datas[j].Results;
-                        data.Append($"{arr[i].NDLvMin}{arr[i].NDLvMax},{arr[i].Min},{arr[i].MinPrb},{arr[i].Max},{arr[i].MaxPrb},{arr[i].Avg},{arr[i].Count},{arr[i].Result}");
+                        data.Append($"{arr[i].NDLvMin},{arr[i].NDLvMax},{arr[i].Min},{arr[i].MinPrb},{arr[i].Max},{arr[i].MaxPrb},{arr[i].Avg},{arr[i].Count},{arr[i].Result},");
                     }
                     data.AppendLine();
                 }

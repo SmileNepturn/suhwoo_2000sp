@@ -38,10 +38,10 @@ namespace SW25.PosUI
         private bool _isJog;
         private double _step = 0;
 
-        private Label[] _lblName;
         private Label[] _lblPos;
         private Label[] _lblStat;
         private RadioButton[] _rdbCtrl;
+
         private List<VwPosItem> _list;
         public VwPosList(ESequence seq, EPosType type)
         {
@@ -51,37 +51,16 @@ namespace SW25.PosUI
             _list = PositionManager.List[seq]
                     .Select(item => new VwPosItem(item))
                     .ToList();
-
-            _lblName = new Label[6] { lbl_AxisName0, lbl_AxisName1, lbl_AxisName2, lbl_AxisName3, lbl_AxisName4, lbl_AxisName5 };
-            _lblPos = new Label[6] { lbl_Pos0, lbl_Pos1, lbl_Pos2, lbl_Pos3, lbl_Pos4, lbl_Pos5 };
-            _lblStat = new Label[6] { lbl_Stat0, lbl_Stat1, lbl_Stat2, lbl_Stat3, lbl_Stat4, lbl_Stat5 };
+    
+            _lblPos = new Label[5] { lbl_Pos0, lbl_Pos1, lbl_Pos2, lbl_Pos3, lbl_Pos4 };
+            _lblStat = new Label[5] { lbl_Stat0, lbl_Stat1, lbl_Stat2, lbl_Stat3, lbl_Stat4 };
             _rdbCtrl = new RadioButton[8] { rdb_100um, rdb_10um, rdb_1um, rdb_500um, rdb_50um, rdb_5um, rdb_Abs, rdb_Cus };
-            
-           
+
             cmb_Axis.Items.Clear();
             foreach (EAx axis in SeqManager.Axes[_seg])
             {
                 cmb_Axis.Items.Add(axis);
             }
-
-            for (int i = 0; i < _lblName.Length; i++) // 저장되어있는 축 이름 적용 및 활성화
-            {
-                if (i < cmb_Axis.Items.Count)
-                {
-                    _lblName[i].Text = cmb_Axis.Items[i].ToString();
-                    _lblName[i].Visible = true;
-                    _lblPos[i].Visible = true;
-                    _lblStat[i].Visible = true;
-                }
-                else
-                {
-                    _lblName[i].Visible = false;
-                    _lblPos[i].Visible = false;
-                    _lblStat[i].Visible = false;
-                }
-            }
-
-
 
             btn_JogN.Tag = 0;
             btn_JogP.Tag = 1;
@@ -89,7 +68,7 @@ namespace SW25.PosUI
             _DrawIO();
             _DrawPos(type);
 
-            if (seq == ESequence.STAGE1 && type == EPosType.BASE)
+            if (seq == ESequence.GRIND1 && type == EPosType.BASE)
             { btn_MeaMeca.Visible = true; }
 
             if (Globals.PAD_OPTION == 1)
@@ -102,7 +81,7 @@ namespace SW25.PosUI
         public void Open()
         {
             cmb_Axis.SelectedIndex = 0;
-            Axis = EAx.STAGE1_Y;
+            Axis = EAx.GRIND_X;
 
             rdb_Jog.Checked = true;
             _isJog = true;
@@ -124,10 +103,7 @@ namespace SW25.PosUI
         public void OnTick()
         {
             if (this.Enabled != Data.IsEnable)
-            {
                 this.Enabled = Data.IsEnable;
-            }
-
             if (Data.IsEnable)
             {
                 foreach (var ctrl in _list)
@@ -147,20 +123,10 @@ namespace SW25.PosUI
                 }
             }
 
-            int nIdx = 0;
-            SwTools.Motion.IAxis pAxis;
-
             foreach (EAx axis in SeqManager.Axes[_seg])
             {
-                if (axis != EAx.NONE)
-                {
-                    pAxis = Motion.GetAxis(axis);
-                    if (pAxis != null)
-                    {
-                        _lblPos[nIdx].Text = pAxis.GetEnc().ToString();
-                        _lblStat[nIdx].Text = pAxis.GetBusy() ? "Running" : "Idle";
-                    }
-                }
+                _lblPos[(int)axis].Text = Motion.GetAxis(axis).GetEnc().ToString();
+                _lblStat[(int)axis].Text = Motion.GetAxis(axis).GetBusy() ? "Running" : "Idle";
             }
 
             foreach (Label lbl in _inLbl)
@@ -188,18 +154,13 @@ namespace SW25.PosUI
 
         public void Set()
         {
-
-
             foreach (var ctrl in _list)
-            { 
-                ctrl.LoadFromData(); 
-            }
+            { ctrl.LoadFromData(); }
         }
 
         private void _DrawIO()
         {
-            var segNo = ((int)_seg + 2).ToString();
-            var inList = Io.Manager.InList.Where(x => x.Group == segNo);
+            var inList = Io.Manager.InList.Where(x => x.Group == _seg.ToString());
             foreach (var input in inList)
             {
                 Label lbl = new Label
@@ -215,8 +176,8 @@ namespace SW25.PosUI
                 _inLbl.Add(lbl);
                 pnl_In.Controls.Add(lbl);
             }
-            
-            var outList = Io.Manager.OutList.Where(x => x.Group == segNo);
+
+            var outList = Io.Manager.OutList.Where(x => x.Group == _seg.ToString());
             foreach (var output in outList)
             {
                 Label lbl = new Label
@@ -314,15 +275,16 @@ namespace SW25.PosUI
         {
             if (_isJog) { return; }
 
+            string ret = Motion.Safty(_axis);
+            if (ret != Globals.NONE)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, ret);
+                return;
+            }
+
             if (rdb_Abs.Checked)
             {
                 double pos = SwMath.ToDouble(txt_Abs.Text);
-                string ret = Motion.Safty(_axis, pos);
-                if (ret != Globals.NONE)
-                {
-                    MessageManager.ShowNotice(EMessageType.ERROR, ret);
-                    return;
-                }
                 Motion.GetAxis(_axis).MoveAbsF(pos);
             }
             else
@@ -339,6 +301,13 @@ namespace SW25.PosUI
         {
             if (!_isJog) { return; }
             int tag = (int)(sender as Button).Tag;
+
+            string ret = Motion.Safty(_axis);
+            if (ret != Globals.NONE)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, ret);
+                return;
+            }
 
             var axis = Motion.GetAxis(_axis);
             if (Data.IsRunAllow)
@@ -367,11 +336,6 @@ namespace SW25.PosUI
         private void btn_Stop_Click_1(object sender, EventArgs e)
         {
             Motion.GetAxis(_axis).Stop();
-        }
-
-        private void VwPosList_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

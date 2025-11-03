@@ -23,6 +23,11 @@ namespace SW25
         public static readonly int STAGE_1 = 0;         // Stage 1
         public static readonly int STAGE_2 = 1;         // Stage 2
 
+        //Recipe Stage
+        public static int Number = 0;
+        public static int Number_Grind;
+        public static int Number_Probe;
+        public static int Number_Laser;
 
         /// <summary>
         /// 그라인딩 파라메터 갯수 (0은 에어컷)
@@ -54,14 +59,21 @@ namespace SW25
 
         public static Dictionary<bool, Color> COLOR_GL = new Dictionary<bool, Color>
         {
-            { false, Color.LightGray },
+            { false, Color.White },
             { true, Color.LightGreen },
         };
 
         public static Dictionary<bool, Color> COLOR_GR = new Dictionary<bool, Color>
         {
-            { false, Color.LightGray },
+            { false, Color.White },
             { true, Color.LightCoral },
         };
+
+
+        ////////////////////////
+        public static int nGem_ConnStatus = 0;          //1: Connected, 2 Disconnected
+        public static int nGem_ControlStatus = 0;       //1: Remote, 2: Local, 3: Offline  
+
+
     }
 }

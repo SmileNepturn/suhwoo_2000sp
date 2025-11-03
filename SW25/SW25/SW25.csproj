@@ -76,6 +76,9 @@
   <PropertyGroup>
     <ApplicationIcon>icon1.ico</ApplicationIcon>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>SW25.Program</StartupObject>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
@@ -480,8 +483,6 @@
     <Compile Include="04 Sequence\Handler\SeqInRail.cs" />
     <Compile Include="04 Sequence\Handler\SeqInConvH.cs" />
     <Compile Include="04 Sequence\Handler\SeqInRailH.cs" />
-    <Compile Include="04 Sequence\Handler\SeqLElevatorH.cs" />
-    <Compile Include="04 Sequence\Handler\SeqLElevator.cs" />
     <Compile Include="06 Position\PositionManager.cs" />
     <Compile Include="01 GUI\Message\VwMsgError.cs">
       <SubType>UserControl</SubType>
@@ -543,10 +544,10 @@
     <Compile Include="06 Position\VwPosItem.Designer.cs">
       <DependentUpon>VwPosItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="06 Position\VwPosList.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwPosList.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="06 Position\VwPosList.Designer.cs">
+    <Compile Include="01 GUI\03 Device\Position\VwPosList.Designer.cs">
       <DependentUpon>VwPosList.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Setting\05Error\VwSett_ErrHist.cs">
@@ -1082,7 +1083,7 @@
     <EmbeddedResource Include="06 Position\VwPosItem.resx">
       <DependentUpon>VwPosItem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="06 Position\VwPosList.resx">
+    <EmbeddedResource Include="01 GUI\03 Device\Position\VwPosList.resx">
       <DependentUpon>VwPosList.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Setting\05Error\VwSett_ErrHist.resx">
@@ -1372,8 +1373,29 @@
     <Content Include="icon_black.ico" />
     <Content Include="icon_rev02.ico" />
     <Content Include="main.ico" />
+    <None Include="Resources\warmup_.png" />
+    <None Include="Resources\check.png" />
+    <None Include="Resources\check_dry.png" />
+    <None Include="Resources\unloading_rail.png" />
+    <None Include="Resources\loading.png" />
+    <None Include="Resources\unloading.png" />
+    <None Include="Resources\up.png" />
+    <None Include="Resources\Barcode.png" />
+    <None Include="Resources\STAGE.png" />
+    <None Include="Resources\STAGE1.png" />
+    <None Include="Resources\STAGE2.png" />
+    <None Include="Resources\INCONV.png" />
+    <None Include="Resources\PICKER_COVER.png" />
+    <None Include="Resources\PICKER2_COVER.png" />
+    <None Include="Resources\DRYER_COVER.png" />
+    <None Include="Resources\OUT_CONV.png" />
+    <None Include="Resources\HOMINGORI.png" />
+    <None Include="Resources\POSITION.png" />
+    <None Include="Resources\POSITION_AXIS.png" />
+    <None Include="Resources\Gemini_Generated_Image_hraaxahraaxahraa.png" />
+    <None Include="Resources\motor_off.png" />
+    <None Include="Resources\motor_on.png" />
     <None Include="Resources\picker.png" />
-    <None Include="Resources\picker1.png" />
     <None Include="Resources\table_measure.png" />
     <None Include="Resources\measure_table.png" />
     <None Include="Resources\black_logo1.png" />

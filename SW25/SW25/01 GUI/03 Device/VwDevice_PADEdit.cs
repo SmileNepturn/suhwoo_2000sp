@@ -6,11 +6,15 @@ using System.Windows.Forms;
 using SwComponent.PAD;
 using System.Drawing;
 using System.Linq;
+using SwTools.Motion;
 
 namespace SW25.GUI
 {
+    // PAD (Wheel) 관련 설정
+    //
     public partial class VwDevice_PADEdit : UserControl, IViewControl
     {
+        private int _number = 0;                 // Stage 번호
         private ExNumberPadHelper _padHelper;
         private Panel[] _pnl = new Panel[5];
         private Panel[] _Prdpnl = new Panel[5];
@@ -18,9 +22,16 @@ namespace SW25.GUI
         private List<double> _whlListPre = new List<double>();
         private List<double> _whlList = new List<double>();
 
-        public VwDevice_PADEdit() 
+        // 사용되는 축 
+        private IAxis _axStageZ;
+        private IAxis _axStageY;
+
+
+        public VwDevice_PADEdit(int nStage) 
         {
             InitializeComponent();
+
+            _number = nStage;
 
             pbx_Step2.Tag = 2;
             pbx_Step3.Tag = 3;
@@ -43,6 +54,18 @@ namespace SW25.GUI
 
         public void Open()
         {
+            if (_number == Globals.STAGE_1)
+            {
+                _axStageY = Motion.GetAxis(EAx.STAGE1_Y);
+                _axStageZ = Motion.GetAxis(EAx.STAGE1_Z);
+            }
+            else
+            {
+                _axStageY = Motion.GetAxis(EAx.STAGE2_Y);
+                _axStageZ = Motion.GetAxis(EAx.STAGE2_Z);
+            }
+
+
             Set();
         }
 
@@ -56,17 +79,17 @@ namespace SW25.GUI
 
         public void OnTick()
         {
-            lbl_StatusX.Text = Motion.GetAxis(EAx.STAGE1_Y).GetBusy() ? "Running" : "Idle";
-            lbl_StatusX.BackColor = Globals.COLOR_GL[Motion.GetAxis(EAx.STAGE1_Y).GetBusy()];
-            lbl_PosX.Text = Motion.GetAxis(EAx.STAGE1_Y).GetEnc().ToString();
-            lbl_StatusZ.Text = Motion.GetAxis(EAx.STAGE1_Z).GetBusy() ? "Running" : "Idle";
-            lbl_StatusZ.BackColor = Globals.COLOR_GL[Motion.GetAxis(EAx.STAGE1_Z).GetBusy()];
-            lbl_PosZ.Text = Motion.GetAxis(EAx.STAGE1_Z).GetEnc().ToString();
+            lbl_StatusX.Text        = _axStageY.GetBusy() ? "Running" : "Idle";
+            lbl_StatusX.BackColor   = Globals.COLOR_GL[_axStageY.GetBusy()];
+            lbl_PosX.Text           = _axStageY.GetEnc().ToString();
+            lbl_StatusZ.Text        = _axStageZ.GetBusy() ? "Running" : "Idle";
+            lbl_StatusZ.BackColor   = Globals.COLOR_GL[_axStageZ.GetBusy()];
+            lbl_PosZ.Text           = _axStageZ.GetEnc().ToString();
 
-            lbl_SplVel.Text = Spindle.Manager.GetSpl(0).GetVel().ToString();
+            lbl_SplVel.Text = Spindle.Manager.GetSpl(_number).GetVel().ToString();
 
-            txt_RefPos.Text = Data.TempPad.RefPosition.ToString();
-            _whlList = new List<double>(Data.TempPad.TipPosList);
+            txt_RefPos.Text = Data.TempPad[_number].RefPosition.ToString();
+            _whlList = new List<double>(Data.TempPad[_number].TipPosList);
 
             if (_whlList.Count > 0 && !_whlList.SequenceEqual(_whlListPre)) // min, max, ttv 값 구하기
             {
@@ -91,23 +114,23 @@ namespace SW25.GUI
 
         public void Get()
         {
-            Data.TempPad.Serial = txt_Serial.Text;
-            Data.TempPad.Outer = SwMath.ToDouble(txt_Outer.Text);
-            Data.TempPad.TipWidth = SwMath.ToDouble(txt_Width.Text);
-            Data.TempPad.RefPosition = SwMath.ToDouble(txt_RefPos.Text);
-            Data.TempPad.RefTip = SwMath.ToDouble(txt_RefTip.Text);
+            Data.TempPad[_number].Serial = txt_Serial.Text;
+            Data.TempPad[_number].Outer = SwMath.ToDouble(txt_Outer.Text);
+            Data.TempPad[_number].TipWidth = SwMath.ToDouble(txt_Width.Text);
+            Data.TempPad[_number].RefPosition = SwMath.ToDouble(txt_RefPos.Text);
+            Data.TempPad[_number].RefTip = SwMath.ToDouble(txt_RefTip.Text);
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {
                 if (i == 0 || i == 1)
                 {
-                    Data.TempPad.ParmInit[i].Use = true;
-                    Data.TempPad.ParmPrd[i].Use = true;
+                    Data.TempPad[_number].ParmInit[i].Use = true;
+                    Data.TempPad[_number].ParmPrd[i].Use = true;
                 }
                 else
                 {
-                    Data.TempPad.ParmInit[i].Use = pnl_Para.Controls[$"pbx_Step{i}"].BackColor == Color.Lime;
-                    Data.TempPad.ParmPrd[i].Use = pnl_Para.Controls[$"pbx_PrdStep{i}"].BackColor == Color.Lime;
+                    Data.TempPad[_number].ParmInit[i].Use = pnl_Para.Controls[$"pbx_Step{i}"].BackColor == Color.Lime;
+                    Data.TempPad[_number].ParmPrd[i].Use = pnl_Para.Controls[$"pbx_PrdStep{i}"].BackColor == Color.Lime;
                 }
                 Panel pnl = (Panel)pnl_Para.Controls[$"pnl_{i}"];
                 if (pnl.Controls[$"txt_Dep{i}"] is TextBox txtDepth &&
@@ -115,10 +138,10 @@ namespace SW25.GUI
                     pnl.Controls[$"txt_Tbl{i}"] is TextBox txtTable &&
                     pnl.Controls[$"txt_Spl{i}"] is TextBox txtSpindle)
                 {
-                    double.TryParse(txtDepth.Text, out Data.TempPad.ParmInit[i].Depth);
-                    double.TryParse(txtCycle.Text, out Data.TempPad.ParmInit[i].Cycle);
-                    double.TryParse(txtTable.Text, out Data.TempPad.ParmInit[i].Table);
-                    int.TryParse(txtSpindle.Text, out Data.TempPad.ParmInit[i].Spindle);
+                    double.TryParse(txtDepth.Text, out Data.TempPad[_number].ParmInit[i].Depth);
+                    double.TryParse(txtCycle.Text, out Data.TempPad[_number].ParmInit[i].Cycle);
+                    double.TryParse(txtTable.Text, out Data.TempPad[_number].ParmInit[i].Table);
+                    int.TryParse(txtSpindle.Text, out Data.TempPad[_number].ParmInit[i].Spindle);
                 }
 
                 pnl = (Panel)pnl_Para.Controls[$"pnl_Prd{i}"];
@@ -127,23 +150,23 @@ namespace SW25.GUI
                     pnl.Controls[$"txt_PrdTbl{i}"] is TextBox table &&
                     pnl.Controls[$"txt_PrdSpl{i}"] is TextBox spindle)
                 {
-                    double.TryParse(depth.Text, out Data.TempPad.ParmPrd[i].Depth);
-                    double.TryParse(cycle.Text, out Data.TempPad.ParmPrd[i].Cycle);
-                    double.TryParse(table.Text, out Data.TempPad.ParmPrd[i].Table);
-                    int.TryParse(spindle.Text, out Data.TempPad.ParmPrd[i].Spindle);
+                    double.TryParse(depth.Text, out Data.TempPad[_number].ParmPrd[i].Depth);
+                    double.TryParse(cycle.Text, out Data.TempPad[_number].ParmPrd[i].Cycle);
+                    double.TryParse(table.Text, out Data.TempPad[_number].ParmPrd[i].Table);
+                    int.TryParse(spindle.Text, out  Data.TempPad[_number].ParmPrd[i].Spindle);
                 }
             }
         }
 
         public void Set()
         {
-            txt_Name.Text = Data.TempPad.Name;
-            txt_Serial.Text = Data.TempPad.Serial;
-            txt_Outer.Text = Data.TempPad.Outer.ToString();
-            txt_Width.Text = Data.TempPad.TipWidth.ToString();
-            txt_CurTip.Text = Data.TempPad.TipThk.ToString();
-            txt_RefPos.Text = Data.TempPad.RefPosition.ToString();
-            txt_RefTip.Text = Data.TempPad.RefTip.ToString();
+            txt_Name.Text   = Data.TempPad[_number].Name;
+            txt_Serial.Text = Data.TempPad[_number].Serial;
+            txt_Outer.Text  = Data.TempPad[_number].Outer.ToString();
+            txt_Width.Text  = Data.TempPad[_number].TipWidth.ToString();
+            txt_CurTip.Text = Data.TempPad[_number].TipThk.ToString();
+            txt_RefPos.Text = Data.TempPad[_number].RefPosition.ToString();
+            txt_RefTip.Text = Data.TempPad[_number].RefTip.ToString();
 
             for (int i = 0; i < Globals.DRESSING_PARA_COUNT; i++)
             {
@@ -155,27 +178,35 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    pnl_Para.Controls[$"pbx_Step{i}"].BackColor = Data.TempPad.ParmInit[i].Use ? Color.Lime : Color.WhiteSmoke;
-                    pnl.Enabled = Data.TempPad.ParmInit[i].Use;
-                    pnl_Para.Controls[$"pbx_PrdStep{i}"].BackColor = Data.TempPad.ParmPrd[i].Use ? Color.Lime : Color.WhiteSmoke;
-                    pnlPrd.Enabled = Data.TempPad.ParmPrd[i].Use;
+                    pnl_Para.Controls[$"pbx_Step{i}"].BackColor = Data.TempPad[_number].ParmInit[i].Use ? Color.Lime : Color.WhiteSmoke;
+                    pnl.Enabled = Data.TempPad[_number].ParmInit[i].Use;
+                    pnl_Para.Controls[$"pbx_PrdStep{i}"].BackColor = Data.TempPad[_number].ParmPrd[i].Use ? Color.Lime : Color.WhiteSmoke;
+                    pnlPrd.Enabled = Data.TempPad[_number].ParmPrd[i].Use;
                 }
 
-                pnl.Controls[$"txt_Dep{i}"].Text = Data.TempPad.ParmInit[i].Depth.ToString();
-                pnl.Controls[$"txt_Cyl{i}"].Text = Data.TempPad.ParmInit[i].Cycle.ToString();
-                pnl.Controls[$"txt_Tbl{i}"].Text = Data.TempPad.ParmInit[i].Table.ToString();
-                pnl.Controls[$"txt_Spl{i}"].Text = Data.TempPad.ParmInit[i].Spindle.ToString();
+                pnl.Controls[$"txt_Dep{i}"].Text = Data.TempPad[_number].ParmInit[i].Depth.ToString();
+                pnl.Controls[$"txt_Cyl{i}"].Text = Data.TempPad[_number].ParmInit[i].Cycle.ToString();
+                pnl.Controls[$"txt_Tbl{i}"].Text = Data.TempPad[_number].ParmInit[i].Table.ToString();
+                pnl.Controls[$"txt_Spl{i}"].Text = Data.TempPad[_number].ParmInit[i].Spindle.ToString();
 
-                pnlPrd.Controls[$"txt_PrdDep{i}"].Text = Data.TempPad.ParmPrd[i].Depth.ToString();
-                pnlPrd.Controls[$"txt_PrdCyl{i}"].Text = Data.TempPad.ParmPrd[i].Cycle.ToString();
-                pnlPrd.Controls[$"txt_PrdTbl{i}"].Text = Data.TempPad.ParmPrd[i].Table.ToString();
-                pnlPrd.Controls[$"txt_PrdSpl{i}"].Text = Data.TempPad.ParmPrd[i].Spindle.ToString();
+                pnlPrd.Controls[$"txt_PrdDep{i}"].Text = Data.TempPad[_number].ParmPrd[i].Depth.ToString();
+                pnlPrd.Controls[$"txt_PrdCyl{i}"].Text = Data.TempPad[_number].ParmPrd[i].Cycle.ToString();
+                pnlPrd.Controls[$"txt_PrdTbl{i}"].Text = Data.TempPad[_number].ParmPrd[i].Table.ToString();
+                pnlPrd.Controls[$"txt_PrdSpl{i}"].Text = Data.TempPad[_number].ParmPrd[i].Spindle.ToString();
             }
         }
 
         private void btn_Mea_Click(object sender, EventArgs e)
         {
-            SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_PAD_REF);
+            if (_number == Globals.STAGE_1)
+            {
+                SeqManager.Manual(ESequence.STAGE1, EManual.GRD_MEASURE_PAD_REF);
+            }
+            else
+            {
+                SeqManager.Manual(ESequence.STAGE2, EManual.GRD_MEASURE_PAD_REF);
+            }
+
         }
 
         private void _pbx_Step_Off(string tag)

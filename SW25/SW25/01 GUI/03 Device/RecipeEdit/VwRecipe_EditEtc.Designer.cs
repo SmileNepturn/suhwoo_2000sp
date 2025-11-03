@@ -43,9 +43,19 @@ namespace SW25.GUI.RecipeUI
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.panel10 = new System.Windows.Forms.Panel();
+            this.lbl_Group = new System.Windows.Forms.Label();
+            this.label55 = new System.Windows.Forms.Label();
+            this.panel11 = new System.Windows.Forms.Panel();
+            this.lbl_Recipe = new System.Windows.Forms.Label();
+            this.label56 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel9.SuspendLayout();
+            this.panel10.SuspendLayout();
+            this.panel11.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -54,7 +64,7 @@ namespace SW25.GUI.RecipeUI
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.label4);
-            this.panel1.Location = new System.Drawing.Point(10, 10);
+            this.panel1.Location = new System.Drawing.Point(5, 61);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(760, 251);
             this.panel1.TabIndex = 326;
@@ -226,18 +236,98 @@ namespace SW25.GUI.RecipeUI
             this.label4.Text = "MEASURE OPTION";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // panel9
+            // 
+            this.panel9.BackColor = System.Drawing.Color.Azure;
+            this.panel9.Controls.Add(this.panel10);
+            this.panel9.Controls.Add(this.panel11);
+            this.panel9.Location = new System.Drawing.Point(0, 0);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(1418, 55);
+            this.panel9.TabIndex = 362;
+            // 
+            // panel10
+            // 
+            this.panel10.BackColor = System.Drawing.Color.LightGray;
+            this.panel10.Controls.Add(this.lbl_Group);
+            this.panel10.Controls.Add(this.label55);
+            this.panel10.Location = new System.Drawing.Point(783, 0);
+            this.panel10.Name = "panel10";
+            this.panel10.Size = new System.Drawing.Size(315, 56);
+            this.panel10.TabIndex = 388;
+            // 
+            // lbl_Group
+            // 
+            this.lbl_Group.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_Group.Font = new System.Drawing.Font("Arial", 12F);
+            this.lbl_Group.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Group.Location = new System.Drawing.Point(110, 5);
+            this.lbl_Group.Name = "lbl_Group";
+            this.lbl_Group.Size = new System.Drawing.Size(197, 46);
+            this.lbl_Group.TabIndex = 1;
+            this.lbl_Group.Text = "Group";
+            this.lbl_Group.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label55
+            // 
+            this.label55.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.label55.ForeColor = System.Drawing.Color.Black;
+            this.label55.Location = new System.Drawing.Point(3, 5);
+            this.label55.Name = "label55";
+            this.label55.Size = new System.Drawing.Size(97, 46);
+            this.label55.TabIndex = 0;
+            this.label55.Text = "Group";
+            this.label55.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // panel11
+            // 
+            this.panel11.BackColor = System.Drawing.Color.LightGray;
+            this.panel11.Controls.Add(this.lbl_Recipe);
+            this.panel11.Controls.Add(this.label56);
+            this.panel11.Location = new System.Drawing.Point(1103, 0);
+            this.panel11.Name = "panel11";
+            this.panel11.Size = new System.Drawing.Size(315, 56);
+            this.panel11.TabIndex = 387;
+            // 
+            // lbl_Recipe
+            // 
+            this.lbl_Recipe.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lbl_Recipe.Font = new System.Drawing.Font("Arial", 12F);
+            this.lbl_Recipe.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Recipe.Location = new System.Drawing.Point(106, 5);
+            this.lbl_Recipe.Name = "lbl_Recipe";
+            this.lbl_Recipe.Size = new System.Drawing.Size(197, 46);
+            this.lbl_Recipe.TabIndex = 1;
+            this.lbl_Recipe.Text = "Recipe";
+            this.lbl_Recipe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label56
+            // 
+            this.label56.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.label56.ForeColor = System.Drawing.Color.Black;
+            this.label56.Location = new System.Drawing.Point(3, 5);
+            this.label56.Name = "label56";
+            this.label56.Size = new System.Drawing.Size(97, 46);
+            this.label56.TabIndex = 0;
+            this.label56.Text = "Name";
+            this.label56.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // VwRecipe_EditEtc
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
+            this.Controls.Add(this.panel9);
             this.Controls.Add(this.panel1);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwRecipe_EditEtc";
-            this.Size = new System.Drawing.Size(1520, 830);
+            this.Size = new System.Drawing.Size(1418, 899);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
+            this.panel9.ResumeLayout(false);
+            this.panel10.ResumeLayout(false);
+            this.panel11.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -256,5 +346,12 @@ namespace SW25.GUI.RecipeUI
         private System.Windows.Forms.RadioButton rdb_WhlLossDisable;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.Label lbl_Group;
+        private System.Windows.Forms.Label label55;
+        private System.Windows.Forms.Panel panel11;
+        private System.Windows.Forms.Label lbl_Recipe;
+        private System.Windows.Forms.Label label56;
     }
 }

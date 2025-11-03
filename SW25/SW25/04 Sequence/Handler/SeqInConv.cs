@@ -28,9 +28,32 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.IN_CONV_Y1:          // Y1 : Conveyor 폭 조절 출
+                    err = EErr.IN_CONV_Y1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_Y2:          // Y2 : Conveyor 위치 Shift 이동 축
+                    err = EErr.IN_CONV_Y2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_R1:          // R1 : Conveyor 회전 Master 축
+                    err = EErr.IN_CONV_R1_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_R2:          // R2 : Conveyor 회전 Slave 축
+                    err = EErr.IN_CONV_R2_AXIS_ERROR;
+                    break;
+
+                case EAx.IN_CONV_BY:          // BY : BCR 이동 Y축
+                    err = EErr.IN_CONV_BY_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
-            _Error(err, txt);
-        }
+                _Error(err, txt);
+            }
 
         protected override void _Error(EErr err, string txt = "")
         {
@@ -135,6 +158,10 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 대기위치로 이동
+        /// </summary>
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -144,14 +171,76 @@ namespace SW25.Sequence
                 Stop();
             }
             else if (_done == EDone.Error)
-            { _work = null; }
+            { 
+                _work = null; 
+            }
         }
 
-        #endregion
+
+        /// <summary>
+        /// Conveyor로 자재를 받아온다.
+        /// </summary>
+        private void _Work_Loading()
+        {
+            Cycle_Loading();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Loading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
 
-        #region Cycle
+        /// <summary>
+        /// Barcode를 읽는다.
+        /// </summary>
+        private void _Work_BarcodeRead()
+        {
+            Cycle_BarcodeRead();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] BarcodeRead -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
 
+
+        /// <summary>
+        /// In-Rail로 제품을 보낸다.
+        /// </summary>
+        private void _Work_SendInRail()
+        {
+            Cycle_SendInRail();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendInRail -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
+
+        #endregion // of Work -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+
+
+        #region Cycle Sequence
+
+        /// <summary>
+        /// Motor Servo On/Off 제어
+        /// </summary>
+        /// <param name="val"></param>
         public void Cycle_Servo(bool val)
         {
             switch (_step)
@@ -202,6 +291,11 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 초기화 수행
+        /// </summary>
+        /// <param name="isForce"></param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
@@ -241,6 +335,10 @@ namespace SW25.Sequence
             }
         }
 
+
+        /// <summary>
+        /// 대기 위치로 이동시킨다. 
+        /// </summary>
         public void Cycle_Wait()
         {
             switch (_step)
@@ -269,6 +367,419 @@ namespace SW25.Sequence
                         break;
                     }
 
+
+
+                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. 제품 센서가 감지되고 있으면 동작 불가
+                        // 2. 제품 데이터가 존재한다면 동작 불가
+                        //
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y2);
+                        _MoveF(_axY2, PosSystem.Handler.InConv_Wait_Y2);
+                        _MoveF(_axBY, PosSystem.Handler.InConv_Wait_BY);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axY1) &&
+                            _IsReach(_axY2) &&
+                            _IsReach(_axBY) )
+                        { 
+                            _step = STEP_FINAL; 
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL :  // 완료 확인
+                    {
+
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+
+                case STEP_FINISH:           // 완료 처리
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== MOVE WAIT FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        /// <summary>
+        /// 자재를 받아들인다. 
+        /// </summary>
+        public void Cycle_Loading()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== LOADING START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { 
+                            _step = STEP_READY; 
+                        }
+                        break;
+                    }
+
+
+                case STEP_READY: // 동작 준비 , 상태 확인용
+                    {
+                        // 이동전 설정
+                        // Arrived Sensor의 감지에 의해 축을 정지시키도록 설정한다.
+                        // 일정 시간이 흐르면 회전을 정지하고 알람을 울리도록 한다.
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1: // Conveyor 이동을 지령한다.
+                    {
+                        // Jog 이동을 지령한다. 
+
+                        _tmrLoading.Restart();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+
+                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
+
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 1:                  // 완료 조건을 검사한다.
+                    {
+                        // 1. Arrive 센서가 감지되면 정지
+                        if ( Check_ArriveDetect() )
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Detected arrive sensor : {_tmrLoading.Elapsed.TotalMilliseconds}");          // 소요시간 기록
+
+                            _step++;
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalMilliseconds > (PosSystem.Handler.InConv_LoadTimeout * 1000))
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Loading timeout : {_tmrLoading.Elapsed.TotalMilliseconds} of {(PosSystem.Handler.InConv_LoadTimeout * 1000):F1} sec");          // 소요시간 기록
+
+                            _Error(EErr.IN_CONV_LOADING_TIMEOUT, "Not detected Arrive-Sensor"); // 제품 Loading 제한 시간 초과, Arrive 센서 미감지)
+                        }
+
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:                  // 완료  데이터 처리
+                    {
+
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== LOADING FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
+        /// <summary>
+        /// 바코드를 읽는다. 
+        /// </summary>
+        public void Cycle_BarcodeRead()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER, $"Cycle_BarcodeRead() Step:{_step}");
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== BARCODE READ START =====");
+
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { 
+                            _step = STEP_READY; 
+                        }
+                        break;
+                    }
+
+
+                case STEP_READY: // 동작 준비 , 상태 확인용
+                    {
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+
+                case STEP_ACTION1:  // Barcode를 읽는 위치로 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axBY, PosSystem.Handler.InConv_Barcode_BY);
+                        _Log($"Move to Barcode reading position : {_axBY}");
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if ( _IsReach(_axBY) )
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:  // Barcode 읽도록 지령한다.
+                    {
+                        // 축 이동 완료 확인
+                        Send_BarcodeRead();
+
+                        _Log("Send barcode read triger");
+                        _tmrLoading.Restart();                  // Reading Timeout을 재기 시작한다.
+
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 3:  // Barcode 결과를 조회한다.
+                    {
+                        // 응답 회신 확인
+                        if ( Check_BarcodeRead() > EVisionResult.Run)         // 결과가 도착하였다면
+                        {
+                            _Log($"Receive barcode result : {_BCRReasult}");
+
+                            if (_BCRReasult == EVisionResult.OK)
+                            {
+                                _step++;
+                            }
+                            else
+                            {
+                                _Error(EErr.IN_CONV_BARCODE_READ_ERROR, "Read Fail"); // barcode를 정상적으로 읽지 못하였다.
+                            }
+
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalMilliseconds > (3 * 1000))
+                        {
+                            _Log($"Barcode read timeout : {_tmrLoading.Elapsed.TotalMilliseconds} of {3} sec");          // 소요시간 기록
+
+                            _Error(EErr.IN_CONV_BARCODE_READ_ERROR, "Read Timeout"); // barcode를 정상적으로 읽지 못하였다.
+                        }
+
+                        break;
+                    }
+
+
+
+                case STEP_ACTION1 + 4:                  // 완료  데이터 처리
+                    {
+
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== BARCODE READ FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+        
+        /// <summary>
+        /// In-Rail로 자재를 보낸다.
+        /// </summary>
+        public void Cycle_SendInRail()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER, $"Cycle_SendInRail() Step:{_step}");
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== Strip Loading Start =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+
+                case STEP_START + 2:  // 
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. InRail의 자재 감지센서가 감지중이면 동작 불가
+                        // 2. InRail의 Gripper가 Loading 위치에 있는지 확인 
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY2, PosSystem.Handler.InConv_InRail_Y2);          // InRail 위치에 맞춘다.
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if ( _IsReach(_axY2) )
+                        {
+                            _step = STEP_ACTION2;       // 2번째 단계로 이동한다.
+                        }
+                        break;
+                    }
+
+
+
+                case STEP_ACTION2: // Gripper 센서가 감지될 때 까지 Conveyor를 동작시킨다.
+                    {
+                        // Jog 이동을 지령한다. 
+
+                        _tmrLoading.Restart();        // Gripper 센서가 감지될때가지 Conveyor가동 제한 시간
+
+                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
+
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 1:                  // 완료 조건을 검사한다.
+                    {
+                        // 1. Arrive 센서가 감지되면 정지
+                        if (Check_GripperDetect())
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Detected arrive sensor : {_tmrLoading.Elapsed.TotalMilliseconds}");          // 소요시간 기록
+
+                            _step++;
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalMilliseconds > (PosSystem.Handler.InConv_UnloadTimeout * 1000))
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Loading timeout : {_tmrLoading.Elapsed.TotalMilliseconds} of {(PosSystem.Handler.InConv_UnloadTimeout * 1000):F1} sec");          // 소요시간 기록
+
+                            _Error(EErr.IN_CONV_UNLOADING_TIMEOUT, "Not detected InRail Griper-Sensor"); // 제품 Unloading 제한 시간 초과, Gripper In 센서 미감지)
+                        }
+
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 2:
+                    {
+
+                        // InRail에게 제품 Loading 요청을 보낸다.
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
                 case STEP_FINISH:
                     {
                         _timer.Stop();
@@ -280,6 +791,10 @@ namespace SW25.Sequence
                     }
             }
         }
+
+
+
+
 
         /// <summary>
         /// 사이클 함수의 종료 루틴
@@ -308,7 +823,7 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [동작] 전체 축 정지
                     {
-                        _MotStop();
+                        _MoveStop();
                         _stepSub++;
                         return EDone.Run;
                     }

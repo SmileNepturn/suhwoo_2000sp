@@ -28,6 +28,25 @@ namespace SW25.Sequence
         {
             EErr err = EErr.NONE;
 
+            switch (axis)
+            {
+                case EAx.OUT_CONV_Y1:          // Y1 : Conveyor 폭 조절 출
+                    err = EErr.OUT_CONV_Y1_AXIS_ERROR;
+                    break;
+
+                case EAx.OUT_CONV_Y2:          // Y2 : Conveyor 위치 Shift 이동 축
+                    err = EErr.OUT_CONV_Y2_AXIS_ERROR;
+                    break;
+
+                case EAx.OUT_CONV_R1:          // R1 : Conveyor 회전 Master 축
+                    err = EErr.OUT_CONV_R1_AXIS_ERROR;
+                    break;
+
+                case EAx.OUT_CONV_R2:          // R2 : Conveyor 회전 Slave 축
+                    err = EErr.OUT_CONV_R2_AXIS_ERROR;
+                    break;
+            }
+
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
@@ -135,6 +154,9 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 대기 위치로 이동시킨다.
+        /// </summary>        
         private void _Work_Wait()
         {
             Cycle_Wait();
@@ -147,11 +169,30 @@ namespace SW25.Sequence
             { _work = null; }
         }
 
+
+        /// <summary>
+        /// 제품을 다음 설비로 내보낸다.
+        /// </summary>
+        private void _Work_SendOut()
+        {
+            Cycle_SendOut();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendOut -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
         #endregion
 
 
-        #region Cycle
 
+
+        #region Cycle Sequence
+
+        // Servo On/Off 제어
         public void Cycle_Servo(bool val)
         {
             switch (_step)
@@ -202,6 +243,10 @@ namespace SW25.Sequence
             }
         }
 
+        /// <summary>
+        /// 초기화 수행
+        /// </summary>
+        /// <param name="isForce"></param>
         public void Cycle_Initial(bool isForce = false)
         {
             switch (_step)
@@ -234,13 +279,17 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== INITIAL FINISH =====");
                         _step = 0;
                         break;
                     }
             }
         }
 
+
+        /// <summary> 
+        /// 대기위치 (Dryer Rail 위치)로 이동한다.
+        /// </summary> 
         public void Cycle_Wait()
         {
             switch (_step)
@@ -274,12 +323,58 @@ namespace SW25.Sequence
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== FINISH =====");
+                        _Log("===== MOVE WAIT FINISH =====");
                         _step = 0;
                         break;
                     }
             }
         }
+
+        /// <summary>
+        /// 다음 설비로 제품을 내보낸다.
+        /// </summary>
+        public void Cycle_SendOut()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== SEND OUT START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== SEND OUT FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
+
 
         /// <summary>
         /// 사이클 함수의 종료 루틴
@@ -308,7 +403,7 @@ namespace SW25.Sequence
 
                 case STEP_START + 1:    // [동작] 전체 축 정지
                     {
-                        _MotStop();
+                        _MoveStop();
                         _stepSub++;
                         return EDone.Run;
                     }

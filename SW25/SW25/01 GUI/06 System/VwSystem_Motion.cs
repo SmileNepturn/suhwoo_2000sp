@@ -113,8 +113,62 @@ namespace SW25.GUI
             lbl_Vel.Text = axis.GetVel().ToString("0.0");
             lbl_Load.Text = axis.GetLoad().ToString("0.00");
             lbl_Err.Text = axis.GetError().ToString();
+            
+            ButtonChange();
+            ButtonChange_Right();
+        }
+        public void ButtonChange()
+        {
+
+            if (btn_JogN.Text == "UP")
+            {
+                btn_JogN.CornerOption = BtnCornerOption.Top;
+                btn_JogN.Padding = new Padding(0, 30, 0, 0);
+                btn_JogN.Location = new Point(51, 58);
+                btn_JogN.Size = new Size(138, 140);
+            }
+            else if(btn_JogN.Text == "DOWN")
+            {
+                btn_JogN.CornerOption = BtnCornerOption.Bottom;
+                btn_JogN.Padding = new Padding(0, 0, 0, 30);
+                btn_JogN.Location = new Point(51, 58);
+                btn_JogN.Size = new Size(138, 141);
+            }
+            else 
+            {
+                btn_JogN.CornerOption = BtnCornerOption.Left;
+                btn_JogN.Padding = new Padding(20, 0, 0, 0);
+                btn_JogN.Location = new Point(49, 58);
+                btn_JogN.Size = new Size(140, 140);
+            }
         }
 
+        public void ButtonChange_Right()
+        {
+
+            if (btn_JogP.Text == "DOWN")
+            {
+                btn_JogP.CornerOption = BtnCornerOption.Bottom;
+                btn_JogP.Padding = new Padding(0, 0, 0, 30);
+                btn_JogP.Location = new Point(369, 57);
+                btn_JogP.Size = new Size(138, 141);
+            }
+            else if(btn_JogP.Text == "UP")
+            {
+                btn_JogP.CornerOption =  BtnCornerOption.Top;
+                btn_JogP.Padding = new Padding(0, 30, 0, 0);
+                btn_JogP.Location = new  Point(369, 57);
+                btn_JogP.Size = new Size(138, 140);
+            }
+            else
+            {
+                btn_JogP.CornerOption = BtnCornerOption.Right;
+                btn_JogP.Padding = new Padding(0, 0, 20, 0);
+                btn_JogP.Location = new Point(369, 58);
+                btn_JogP.Size = new Size(140, 140);
+            }
+        }
+        
         public void Get()
         {
             var runSet = Motion.Manager.GetRunSetting(Axis);
@@ -154,6 +208,7 @@ namespace SW25.GUI
             btn_JogP.Text = initSet.PosName;
             btn_RelMvN.Text = initSet.NegName;
             btn_RelMvP.Text = initSet.PosName;
+
         }
                
         private void _lbx_Axis_DrawItem(object sender, DrawItemEventArgs e)

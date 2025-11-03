@@ -31,6 +31,7 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwSystem_IOValue));
             this.pnl_List = new System.Windows.Forms.FlowLayoutPanel();
             this.pnl_0 = new System.Windows.Forms.Panel();
             this.lbl_Val0 = new System.Windows.Forms.Label();
@@ -937,12 +938,12 @@ namespace SW25.GUI
             this.btn_Prev.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Prev.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Prev.ForeColor = System.Drawing.Color.White;
+            this.btn_Prev.Image = ((System.Drawing.Image)(resources.GetObject("btn_Prev.Image")));
             this.btn_Prev.Location = new System.Drawing.Point(656, 8);
             this.btn_Prev.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Prev.Name = "btn_Prev";
             this.btn_Prev.Size = new System.Drawing.Size(95, 90);
             this.btn_Prev.TabIndex = 3;
-            this.btn_Prev.Text = "UP";
             this.btn_Prev.UseVisualStyleBackColor = false;
             this.btn_Prev.Click += new System.EventHandler(this.btn_Prev_Click);
             // 
@@ -954,12 +955,12 @@ namespace SW25.GUI
             this.btn_Next.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Next.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Next.ForeColor = System.Drawing.Color.White;
+            this.btn_Next.Image = ((System.Drawing.Image)(resources.GetObject("btn_Next.Image")));
             this.btn_Next.Location = new System.Drawing.Point(656, 750);
             this.btn_Next.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Next.Name = "btn_Next";
             this.btn_Next.Size = new System.Drawing.Size(95, 90);
             this.btn_Next.TabIndex = 4;
-            this.btn_Next.Text = "DOWN";
             this.btn_Next.UseVisualStyleBackColor = false;
             this.btn_Next.Click += new System.EventHandler(this.btn_Next_Click);
             // 

@@ -104,16 +104,16 @@ namespace SW25.PosUI
             double.TryParse(txt_Pos.Text, out double pos);
             if (pos == enc) return;
 
+            string ret = Motion.Safty(Axis, pos);
+            if (ret != Globals.NONE)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, ret);
+                return;
+            }
+
             string txt = $"Do you want to move the {Motion.GetAxis(Axis).GetName()} to the '{pos}mm' position?";
             if (await MessageManager.ShowDialogAsync(txt))
             {
-                string ret = Motion.Safty(Axis, pos);
-                if (ret != Globals.NONE)
-                {
-                    MessageManager.ShowNotice(EMessageType.ERROR, ret);
-                    return;
-                }
-
                 Motion.GetAxis(Axis).MoveAbsF(pos);
             }
         }

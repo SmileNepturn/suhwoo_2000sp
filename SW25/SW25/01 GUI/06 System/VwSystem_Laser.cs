@@ -100,8 +100,8 @@ namespace SW25.GUI
         }
         private void btn_Open_Click(object sender, EventArgs e)
         {
-            Laser.Manager.GetLaser(0).Open();
-            Laser.Manager.GetLaser(1).Open();
+            Laser.Manager.GetLaser(0).Open(3);
+            Laser.Manager.GetLaser(1).Open(3);
         }
 
         private void btn_Close_Click(object sender, EventArgs e)

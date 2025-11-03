@@ -203,8 +203,8 @@ namespace SW25.GUI
                 CreateStepRow(i, yOffset + (i * rowHeight));
             }
 
-            groupBox1.Height = yOffset + (_stepCount * rowHeight) + 20;
-            groupBox2.Location = new System.Drawing.Point(1220, groupBox1.Bottom + 10);
+            //groupBox1.Height = yOffset + (_stepCount * rowHeight) + 20;
+            //groupBox2.Location = new System.Drawing.Point(1220, groupBox1.Bottom + 10);
         }
 
         private void ClearDynamicControls()

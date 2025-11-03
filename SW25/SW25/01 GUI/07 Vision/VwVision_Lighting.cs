@@ -170,11 +170,6 @@ namespace SW25.GUI
             trackBar_Ch1.Maximum = 100;
             trackBar_Ch1.Value = 0;
 
-            // Ch2, Ch3, Ch4는 White 조명 단일 채널로 변경으로 인해 비활성화
-            trackBar_Ch2.Visible = false;
-            trackBar_Ch3.Visible = false;
-            trackBar_Ch4.Visible = false;
-
             LoadDefaultPatterns();
             UpdateAllChannelValues();
         }

@@ -52,7 +52,6 @@ namespace SW25.GUI
             rdb_System.Tag = EViewMain.SYSTEM;
             rdb_Vision.Tag = EViewMain.VISION;
 
-
         }
 
 

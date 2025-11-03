@@ -1026,6 +1026,9 @@
     <EmbeddedResource Include="01 GUI\07 Vision\VwVision.resx">
       <DependentUpon>VwVision.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_DieMap.resx">
+      <DependentUpon>VwVision_DieMap.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Lighting.resx">
       <DependentUpon>VwVision_Lighting.cs</DependentUpon>
     </EmbeddedResource>
@@ -1034,6 +1037,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\07 Vision\VwVision_KeyenceTest.resx">
       <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Result.resx">
+      <DependentUpon>VwVision_Result.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">
       <DependentUpon>VwMsgDrs.cs</DependentUpon>

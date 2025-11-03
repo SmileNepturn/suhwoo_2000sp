@@ -36,12 +36,12 @@ namespace SW25.GUI
             this.panel1 = new System.Windows.Forms.Panel();
             this.rdb_Main = new System.Windows.Forms.RadioButton();
             this.rdb_System = new System.Windows.Forms.RadioButton();
+            this.rdb_Exit = new SwComponent.ExRadioButton();
             this.rdb_Report = new System.Windows.Forms.RadioButton();
             this.rdb_Device = new System.Windows.Forms.RadioButton();
             this.rdb_Manual = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
             this.rdb_Vision = new System.Windows.Forms.RadioButton();
-            this.rdb_Exit = new SwComponent.ExRadioButton();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,6 +62,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.rdb_Device);
             this.panel1.Controls.Add(this.rdb_Manual);
             this.panel1.Controls.Add(this.rdb_Option);
+            this.panel1.Controls.Add(this.rdb_Vision);
             this.panel1.Location = new System.Drawing.Point(3, 10);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(159, 920);
@@ -116,6 +117,35 @@ namespace SW25.GUI
             this.rdb_System.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.rdb_System.UseVisualStyleBackColor = false;
             this.rdb_System.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
+            // rdb_Exit
+            // 
+            this.rdb_Exit.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Exit.BackColor = System.Drawing.Color.Sienna;
+            this.rdb_Exit.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Exit.BorderWidth = 0;
+            this.rdb_Exit.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_Exit.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_Exit.CornerRadius = 5;
+            this.rdb_Exit.FlatAppearance.BorderSize = 0;
+            this.rdb_Exit.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Exit.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Exit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Exit.Location = new System.Drawing.Point(6, 850);
+            this.rdb_Exit.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.rdb_Exit.Name = "rdb_Exit";
+            this.rdb_Exit.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Exit.Size = new System.Drawing.Size(145, 60);
+            this.rdb_Exit.TabIndex = 187;
+            this.rdb_Exit.TabStop = true;
+            this.rdb_Exit.Text = "EXIT";
+            this.rdb_Exit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Exit.UseVisualStyleBackColor = false;
+            this.rdb_Exit.Click += new System.EventHandler(this.rdb_Exit_Click);
             // 
             // rdb_Report
             // 
@@ -213,34 +243,29 @@ namespace SW25.GUI
             this.rdb_Option.UseVisualStyleBackColor = false;
             this.rdb_Option.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
-            // rdb_Exit
+            // rdb_Vision
             // 
-            this.rdb_Exit.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Exit.BackColor = System.Drawing.Color.Sienna;
-            this.rdb_Exit.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Exit.BorderWidth = 0;
-            this.rdb_Exit.CornerMode = SwComponent.CornerMode.Round;
-            this.rdb_Exit.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.rdb_Exit.CornerRadius = 5;
-            this.rdb_Exit.FlatAppearance.BorderSize = 0;
-            this.rdb_Exit.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.rdb_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Exit.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Exit.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Exit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Exit.Location = new System.Drawing.Point(6, 850);
-            this.rdb_Exit.Margin = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.rdb_Exit.Name = "rdb_Exit";
-            this.rdb_Exit.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Exit.Size = new System.Drawing.Size(145, 60);
-            this.rdb_Exit.TabIndex = 187;
-            this.rdb_Exit.TabStop = true;
-            this.rdb_Exit.Text = "EXIT";
-            this.rdb_Exit.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Exit.UseVisualStyleBackColor = false;
-            this.rdb_Exit.Click += new System.EventHandler(this.rdb_Exit_Click);
+            this.rdb_Vision.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Vision.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Vision.FlatAppearance.BorderSize = 0;
+            this.rdb_Vision.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Vision.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Vision.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Vision.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Vision.Image = ((System.Drawing.Image)(resources.GetObject("rdb_Vision.Image")));
+            this.rdb_Vision.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.rdb_Vision.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Vision.Location = new System.Drawing.Point(3, 601);
+            this.rdb_Vision.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_Vision.Name = "rdb_Vision";
+            this.rdb_Vision.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Vision.Size = new System.Drawing.Size(150, 90);
+            this.rdb_Vision.TabIndex = 188;
+            this.rdb_Vision.Tag = "2";
+            this.rdb_Vision.Text = "VISION";
+            this.rdb_Vision.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.rdb_Vision.UseVisualStyleBackColor = false;
+            this.rdb_Vision.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // VwMain
             // 
@@ -263,8 +288,9 @@ namespace SW25.GUI
         private System.Windows.Forms.RadioButton rdb_Report;
         private System.Windows.Forms.RadioButton rdb_Option;
         private System.Windows.Forms.RadioButton rdb_System;
-        private System.Windows.Forms.RadioButton rdb_Vision;
+        //private System.Windows.Forms.RadioButton rdb_Vision;
         private SwComponent.ExRadioButton rdb_Exit;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.RadioButton rdb_Vision;
     }
 }

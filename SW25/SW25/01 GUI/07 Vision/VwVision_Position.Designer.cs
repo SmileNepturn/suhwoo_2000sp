@@ -28,15 +28,11 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
-            this.pictureBox_Position = new System.Windows.Forms.PictureBox();
             this.groupBox_StepConfig = new System.Windows.Forms.GroupBox();
-            this.lbl_StepCount = new SwComponent.ExLabel();
             this.num_StepCount = new System.Windows.Forms.NumericUpDown();
-            this.btn_ApplySteps = new SwComponent.ExButton();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.lbl_X_Header = new SwComponent.ExLabel();
-            this.lbl_Y_Header = new SwComponent.ExLabel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.pictureBox_Position = new System.Windows.Forms.PictureBox();
             this.lbl_ROI_Title = new SwComponent.ExLabel();
             this.txt_ROI_X = new SwComponent.ExTextBox();
             this.txt_ROI_Y = new SwComponent.ExTextBox();
@@ -47,23 +43,16 @@ namespace SW25.GUI
             this.lbl_ROI_Width = new SwComponent.ExLabel();
             this.lbl_ROI_Height = new SwComponent.ExLabel();
             this.btn_SetROI = new SwComponent.ExButton();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Position)).BeginInit();
+            this.lbl_X_Header = new SwComponent.ExLabel();
+            this.lbl_Y_Header = new SwComponent.ExLabel();
+            this.lbl_StepCount = new SwComponent.ExLabel();
+            this.btn_ApplySteps = new SwComponent.ExButton();
             this.groupBox_StepConfig.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.num_StepCount)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Position)).BeginInit();
             this.SuspendLayout();
-            // 
-            // pictureBox_Position
-            // 
-            this.pictureBox_Position.BackColor = System.Drawing.Color.Gray;
-            this.pictureBox_Position.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox_Position.Location = new System.Drawing.Point(10, 10);
-            this.pictureBox_Position.Name = "pictureBox_Position";
-            this.pictureBox_Position.Size = new System.Drawing.Size(1200, 780);
-            this.pictureBox_Position.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox_Position.TabIndex = 0;
-            this.pictureBox_Position.TabStop = false;
             // 
             // groupBox_StepConfig
             // 
@@ -71,32 +60,12 @@ namespace SW25.GUI
             this.groupBox_StepConfig.Controls.Add(this.num_StepCount);
             this.groupBox_StepConfig.Controls.Add(this.btn_ApplySteps);
             this.groupBox_StepConfig.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox_StepConfig.Location = new System.Drawing.Point(1220, 10);
+            this.groupBox_StepConfig.Location = new System.Drawing.Point(1048, 10);
             this.groupBox_StepConfig.Name = "groupBox_StepConfig";
             this.groupBox_StepConfig.Size = new System.Drawing.Size(500, 60);
             this.groupBox_StepConfig.TabIndex = 3;
             this.groupBox_StepConfig.TabStop = false;
             this.groupBox_StepConfig.Text = "Step Configuration";
-            // 
-            // lbl_StepCount
-            // 
-            this.lbl_StepCount.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_StepCount.BorderColor = System.Drawing.Color.Black;
-            this.lbl_StepCount.BorderWidth = 1;
-            this.lbl_StepCount.CornerMode = SwComponent.CornerMode.Round;
-            this.lbl_StepCount.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_StepCount.CornerRadius = 7;
-            this.lbl_StepCount.DrawFill = true;
-            this.lbl_StepCount.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
-            this.lbl_StepCount.ForeColor = System.Drawing.Color.Black;
-            this.lbl_StepCount.Location = new System.Drawing.Point(20, 25);
-            this.lbl_StepCount.Name = "lbl_StepCount";
-            this.lbl_StepCount.Size = new System.Drawing.Size(100, 23);
-            this.lbl_StepCount.TabIndex = 0;
-            this.lbl_StepCount.Text = "Step Count:";
-            this.lbl_StepCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // num_StepCount
             // 
@@ -122,77 +91,17 @@ namespace SW25.GUI
             0,
             0});
             // 
-            // btn_ApplySteps
-            // 
-            this.btn_ApplySteps.BackColor = System.Drawing.Color.SkyBlue;
-            this.btn_ApplySteps.BorderColor = System.Drawing.Color.Black;
-            this.btn_ApplySteps.BorderWidth = 1;
-            this.btn_ApplySteps.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_ApplySteps.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_ApplySteps.CornerRadius = 5;
-            this.btn_ApplySteps.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_ApplySteps.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_ApplySteps.Location = new System.Drawing.Point(200, 22);
-            this.btn_ApplySteps.Name = "btn_ApplySteps";
-            this.btn_ApplySteps.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_ApplySteps.Size = new System.Drawing.Size(80, 28);
-            this.btn_ApplySteps.TabIndex = 2;
-            this.btn_ApplySteps.Text = "APPLY";
-            this.btn_ApplySteps.UseVisualStyleBackColor = false;
-            // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.lbl_X_Header);
             this.groupBox1.Controls.Add(this.lbl_Y_Header);
             this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox1.Location = new System.Drawing.Point(1220, 80);
+            this.groupBox1.Location = new System.Drawing.Point(1048, 80);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(500, 540);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Step Position Control";
-            // 
-            // lbl_X_Header
-            // 
-            this.lbl_X_Header.BackColor = System.Drawing.Color.DarkGray;
-            this.lbl_X_Header.BorderColor = System.Drawing.Color.Black;
-            this.lbl_X_Header.BorderWidth = 1;
-            this.lbl_X_Header.CornerMode = SwComponent.CornerMode.Round;
-            this.lbl_X_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_X_Header.CornerRadius = 7;
-            this.lbl_X_Header.DrawFill = true;
-            this.lbl_X_Header.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_X_Header.ForeColor = System.Drawing.Color.White;
-            this.lbl_X_Header.Location = new System.Drawing.Point(100, 25);
-            this.lbl_X_Header.Name = "lbl_X_Header";
-            this.lbl_X_Header.Size = new System.Drawing.Size(80, 30);
-            this.lbl_X_Header.TabIndex = 0;
-            this.lbl_X_Header.Text = "X (mm)";
-            this.lbl_X_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_Y_Header
-            // 
-            this.lbl_Y_Header.BackColor = System.Drawing.Color.DarkGray;
-            this.lbl_Y_Header.BorderColor = System.Drawing.Color.Black;
-            this.lbl_Y_Header.BorderWidth = 1;
-            this.lbl_Y_Header.CornerMode = SwComponent.CornerMode.Round;
-            this.lbl_Y_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_Y_Header.CornerRadius = 7;
-            this.lbl_Y_Header.DrawFill = true;
-            this.lbl_Y_Header.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Y_Header.ForeColor = System.Drawing.Color.White;
-            this.lbl_Y_Header.Location = new System.Drawing.Point(190, 25);
-            this.lbl_Y_Header.Name = "lbl_Y_Header";
-            this.lbl_Y_Header.Size = new System.Drawing.Size(80, 30);
-            this.lbl_Y_Header.TabIndex = 1;
-            this.lbl_Y_Header.Text = "Y (mm)";
-            this.lbl_Y_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // groupBox2
             // 
@@ -207,12 +116,23 @@ namespace SW25.GUI
             this.groupBox2.Controls.Add(this.lbl_ROI_Height);
             this.groupBox2.Controls.Add(this.btn_SetROI);
             this.groupBox2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox2.Location = new System.Drawing.Point(1220, 630);
+            this.groupBox2.Location = new System.Drawing.Point(1048, 626);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(500, 300);
+            this.groupBox2.Size = new System.Drawing.Size(500, 291);
             this.groupBox2.TabIndex = 2;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "ROI Setting";
+            // 
+            // pictureBox_Position
+            // 
+            this.pictureBox_Position.BackColor = System.Drawing.Color.Gray;
+            this.pictureBox_Position.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBox_Position.Location = new System.Drawing.Point(10, 10);
+            this.pictureBox_Position.Name = "pictureBox_Position";
+            this.pictureBox_Position.Size = new System.Drawing.Size(950, 648);
+            this.pictureBox_Position.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox_Position.TabIndex = 0;
+            this.pictureBox_Position.TabStop = false;
             // 
             // lbl_ROI_Title
             // 
@@ -388,16 +308,17 @@ namespace SW25.GUI
             // 
             // btn_SetROI
             // 
-            this.btn_SetROI.BackColor = System.Drawing.Color.Orange;
+            this.btn_SetROI.BackColor = System.Drawing.Color.White;
             this.btn_SetROI.BorderColor = System.Drawing.Color.Black;
-            this.btn_SetROI.BorderWidth = 1;
+            this.btn_SetROI.BorderWidth = 0;
             this.btn_SetROI.CornerMode = SwComponent.CornerMode.Round;
             this.btn_SetROI.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
             | SwComponent.CornerOption.BottomRight) 
             | SwComponent.CornerOption.BottomLeft)));
             this.btn_SetROI.CornerRadius = 5;
             this.btn_SetROI.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_SetROI.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_SetROI.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_SetROI.ForeColor = System.Drawing.Color.Black;
             this.btn_SetROI.Location = new System.Drawing.Point(200, 180);
             this.btn_SetROI.Name = "btn_SetROI";
             this.btn_SetROI.PressColor = System.Drawing.Color.DarkGray;
@@ -405,6 +326,87 @@ namespace SW25.GUI
             this.btn_SetROI.TabIndex = 9;
             this.btn_SetROI.Text = "Set ROI";
             this.btn_SetROI.UseVisualStyleBackColor = false;
+            // 
+            // lbl_X_Header
+            // 
+            this.lbl_X_Header.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_X_Header.BorderColor = System.Drawing.Color.Black;
+            this.lbl_X_Header.BorderWidth = 1;
+            this.lbl_X_Header.CornerMode = SwComponent.CornerMode.Round;
+            this.lbl_X_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_X_Header.CornerRadius = 7;
+            this.lbl_X_Header.DrawFill = true;
+            this.lbl_X_Header.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_X_Header.ForeColor = System.Drawing.Color.White;
+            this.lbl_X_Header.Location = new System.Drawing.Point(100, 25);
+            this.lbl_X_Header.Name = "lbl_X_Header";
+            this.lbl_X_Header.Size = new System.Drawing.Size(80, 30);
+            this.lbl_X_Header.TabIndex = 0;
+            this.lbl_X_Header.Text = "X (mm)";
+            this.lbl_X_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_Y_Header
+            // 
+            this.lbl_Y_Header.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_Y_Header.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Y_Header.BorderWidth = 1;
+            this.lbl_Y_Header.CornerMode = SwComponent.CornerMode.Round;
+            this.lbl_Y_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_Y_Header.CornerRadius = 7;
+            this.lbl_Y_Header.DrawFill = true;
+            this.lbl_Y_Header.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_Y_Header.ForeColor = System.Drawing.Color.White;
+            this.lbl_Y_Header.Location = new System.Drawing.Point(190, 25);
+            this.lbl_Y_Header.Name = "lbl_Y_Header";
+            this.lbl_Y_Header.Size = new System.Drawing.Size(80, 30);
+            this.lbl_Y_Header.TabIndex = 1;
+            this.lbl_Y_Header.Text = "Y (mm)";
+            this.lbl_Y_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_StepCount
+            // 
+            this.lbl_StepCount.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_StepCount.BorderColor = System.Drawing.Color.Black;
+            this.lbl_StepCount.BorderWidth = 1;
+            this.lbl_StepCount.CornerMode = SwComponent.CornerMode.Round;
+            this.lbl_StepCount.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_StepCount.CornerRadius = 7;
+            this.lbl_StepCount.DrawFill = true;
+            this.lbl_StepCount.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_StepCount.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StepCount.Location = new System.Drawing.Point(20, 25);
+            this.lbl_StepCount.Name = "lbl_StepCount";
+            this.lbl_StepCount.Size = new System.Drawing.Size(100, 23);
+            this.lbl_StepCount.TabIndex = 0;
+            this.lbl_StepCount.Text = "Step Count:";
+            this.lbl_StepCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // btn_ApplySteps
+            // 
+            this.btn_ApplySteps.BackColor = System.Drawing.Color.White;
+            this.btn_ApplySteps.BorderColor = System.Drawing.Color.Black;
+            this.btn_ApplySteps.BorderWidth = 0;
+            this.btn_ApplySteps.CornerMode = SwComponent.CornerMode.Round;
+            this.btn_ApplySteps.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.btn_ApplySteps.CornerRadius = 5;
+            this.btn_ApplySteps.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ApplySteps.Font = new System.Drawing.Font("Arial Black", 9F, System.Drawing.FontStyle.Bold);
+            this.btn_ApplySteps.ForeColor = System.Drawing.Color.Black;
+            this.btn_ApplySteps.Location = new System.Drawing.Point(200, 22);
+            this.btn_ApplySteps.Name = "btn_ApplySteps";
+            this.btn_ApplySteps.PressColor = System.Drawing.Color.DarkGray;
+            this.btn_ApplySteps.Size = new System.Drawing.Size(80, 28);
+            this.btn_ApplySteps.TabIndex = 2;
+            this.btn_ApplySteps.Text = "APPLY";
+            this.btn_ApplySteps.UseVisualStyleBackColor = false;
             // 
             // VwVision_Position
             // 
@@ -415,20 +417,18 @@ namespace SW25.GUI
             this.Controls.Add(this.groupBox_StepConfig);
             this.Controls.Add(this.pictureBox_Position);
             this.Name = "VwVision_Position";
-            this.Size = new System.Drawing.Size(1730, 860);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Position)).EndInit();
+            this.Size = new System.Drawing.Size(1570, 920);
             this.groupBox_StepConfig.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.num_StepCount)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox_Position)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.PictureBox pictureBox_Position;
         private System.Windows.Forms.GroupBox groupBox1;
         private SwComponent.ExLabel lbl_X_Header;
         private SwComponent.ExLabel lbl_Y_Header;
@@ -447,5 +447,6 @@ namespace SW25.GUI
         private SwComponent.ExLabel lbl_StepCount;
         private System.Windows.Forms.NumericUpDown num_StepCount;
         private SwComponent.ExButton btn_ApplySteps;
+        private System.Windows.Forms.PictureBox pictureBox_Position;
     }
 }

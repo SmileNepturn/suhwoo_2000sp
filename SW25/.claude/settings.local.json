@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[JAYTECH]/**)",
-      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[KEYENCE]/**)"
+      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[KEYENCE]/**)",
+      "Bash(nul)",
+      "Bash(dir /s /b \"*VwVision*\" \"*VwReport*\" 2)",
+      "Bash(msbuild:*)"
     ],
     "deny": [],
     "ask": []

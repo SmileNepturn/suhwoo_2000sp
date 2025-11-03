@@ -477,9 +477,229 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+                case STEP_READY: // Interlock check
+                    {
+
+
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+
+                        // Guide를 Close 한 것을 확인한다.
+                        if ( _Func_Guide(true, true) ) 
+                        {
+                            _step++;
+                        }
+
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 1:  // Swing R축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);          // Swing R축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // Swing R축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axSR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:  // Z축을 Dry 실행시킬 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_DryRun_Z);          // Dry 위치로 Down 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 4:  // Z축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;           // 회전 동작으로 간다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 5:      // Shutter 닫기
+                    {
+                        if (_Func_Shutter(true, true))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 6:              // 회전을 시키도록 한다.
+                    {
+                        _tmrMove.Restart();     // Timer
+
+                        _MoveJog(_axR);         // 회전을 시작한다.
+                        _Log("Dry run start");
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 7:   // Dry R축이 회전하는 동안 Swing R축 이동을 지령한다.
+                    {
+                        // Dry 종료 여부 확인 
+                        double dbDryRunTime = 10.0;
+
+                        // 지정한 시간 동안 Dry 회전을 시켜준다.
+                        if (_tmrMove.Elapsed.TotalSeconds > dbDryRunTime)
+                        {
+                            //_MoveStop(_axR1);       // 이동 정지
+                            _Log($"Dry run finish : {_tmrMove.Elapsed.TotalSeconds} of { dbDryRunTime } sec");          // 소요시간 기록
+
+                            _tmrMove.Restart();             // 회전 정지 Timer 구동
+
+                            _MoveStop(_axR);                // 회전을 정지 시킨다.
+                            _MoveStop(_axSR);               // Swing을 정지 시킨다.
+
+                            _step = STEP_ACTION2;           // 종료 처리로 간다.
+                            break;
+                        }
+
+                        _step++;            // Swing 동작으로 간다.
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:      // Swing 동작
+                    {
+
+                        // Swing R축의 동작이 멈추었다면
+                        if (_IsStop(_axSR))
+                        {
+                            // Start -> End 위치로 이동 할 차례인가 ?
+                            if (_bDirFlag == false)
+                            {
+                                _bDirFlag = true;           // 다음에는 End -> Start 위치로 이동 순서
+
+                                // Swing R축을 기동시켜준다.
+                                _MoveF(_axSR, PosSystem.Handler.Dry_End_SR);          // Swing 동작 지령
+                            }
+                            else
+                            {
+                                _bDirFlag = false;           // 다음에는 Start -> end 위치로 이동 순서
+
+                                // Swing R축을 기동시켜준다.
+                                _MoveF(_axSR, PosSystem.Handler.Dry_Start_SR);          // Swing 동작 지령
+                            }
+                        }
+
+
+                        _step = STEP_ACTION1 + 6;       // 종료 시간을 재는 곳으로 되돌아간다.
+                    }
+                    break;
+
+
+
+                    // Dry 회전을 정지하고 종료 처리하니다.
+                case STEP_ACTION2:  // R축 회전완료 확인
+                    {
+                        // 회전 축이 정지 하였다면 
+                        if (_IsStop(_axR) && _IsStop(_axSR))
+                        {
+                            _step++;        
+                            break;
+                        }
+
+                        // Timeout을 체크한다.
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            //_MoveStop(_axR1);       // 이동 정지
+                            _Log($"Dry Rotate R-Axis Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+
+                            _Error(_axR, "Roate R-Axis Stop timout");               // 지정 시간동안 정지를 하지 못하였다고 Alarm을 일으켜준다.
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 1:  // R축을 대기 위치로 이동시킨ㅏ.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);         // 회전축을 대기 위치로 이동시킨다.
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축을 대기 위치로 
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 2:  // R, SR축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) && _IsReach(_axSR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 3:  // Shutter 개방
+                    {
+                        if ( _Func_Shutter(false, true) )
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 4:  // Z축을 대기 위치로 올린다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // 대기 위치로 Up
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 5:  // Z축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;           // 완료 처리로 간다.
+                        }
+                    }
+                    break;
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+
+                        _step = STEP_FINISH; 
+                    }
+                    break;
 
                 case STEP_FINISH:
                     {
@@ -515,12 +735,63 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+                case STEP_READY: // Interlock check
+                    {
+                        // 1. 자재 데이터가 없다면 수행 불가
+                        // 2. Out Conveyr가 받을 준비가 되지 않았다면 수행 불가
+                        // 3. Out Convyer에 제품이 존재하면 수행불가
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+
+                        // Guide를 Open 한 것을 확인한다.
+                        if (_Func_Guide(false, true))
+                        {
+                            _step++;
+                        }
+
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 1:  // Pusher X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);          // X축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // X축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+
+
+
+
 
                 case STEP_FINISH:
                     {

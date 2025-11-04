@@ -199,7 +199,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -253,7 +253,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -311,10 +311,55 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
                         { _step++; }
+                        break;
+                    }
+
+
+
+                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. 제품 센서가 감지되고 있으면 동작 불가
+                        // 2. 제품 데이터가 존재한다면 동작 불가
+                        //
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY1, PosSystem.Handler.OutConv_Wait_Y1);
+                        _MoveF(_axY2, PosSystem.Handler.OutConv_Wait_Y2);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if ( _IsReach(_axY1) && _IsReach(_axY2) )
+                        {
+                            _step = STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 완료 확인
+                    {
+
+
+                        _step = STEP_FINISH;
                         break;
                     }
 
@@ -330,6 +375,113 @@ namespace SW25.Sequence
             }
         }
 
+
+
+        /// <summary>
+        /// 자재를 받아들인다. 
+        /// </summary>
+        public void Cycle_Loading()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== LOADING START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        {
+                            _step = STEP_READY;
+                        }
+                        break;
+                    }
+
+
+                case STEP_READY: // 동작 준비 , 상태 확인용
+                    {
+                        // 이동전 설정
+                        // Arrived Sensor의 감지에 의해 축을 정지시키도록 설정한다.
+                        // 일정 시간이 흐르면 회전을 정지하고 알람을 울리도록 한다.
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1: // Conveyor 이동을 지령한다.
+                    {
+                        // Jog 이동을 지령한다. 
+
+                        _tmrLoading.Restart();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
+
+                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
+
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 1:                  // 완료 조건을 검사한다.
+                    {
+                        // 1. Arrive 센서가 감지되면 정지
+                        if (Check_ArriveDetect())
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Detected arrive sensor : {_tmrLoading.Elapsed.TotalSeconds}");          // 소요시간 기록
+
+                            _step++;
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalSeconds > (PosSystem.Handler.OutConv_LoadTimeout * 1000))
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Loading timeout : {_tmrLoading.Elapsed.TotalSeconds} of {PosSystem.Handler.OutConv_LoadTimeout:F1} sec");          // 소요시간 기록
+
+                            _Error(EErr.OUT_CONV_LOADING_TIMEOUT, "Not detected Arrive-Sensor"); // 제품 Loading 제한 시간 초과, Arrive 센서 미감지)
+                        }
+
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 2:                  // 완료  데이터 처리
+                    {
+
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== LOADING FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
+
+
         /// <summary>
         /// 다음 설비로 제품을 내보낸다.
         /// </summary>
@@ -339,7 +491,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -354,12 +506,93 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
                         { _step++; }
                         break;
                     }
+
+
+                case STEP_START + 2:  // 
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. Arrive 센서가 감지되지 않는다면 동작 불가
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY2, PosSystem.Handler.OutConv_OutPass_Y2);          // 배출 Conveyor 위치에 맞춘다.
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axY2))
+                        {
+                            _step = STEP_ACTION2;       // 2번째 단계로 이동한다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2: // Arrive 센서가 감지되지 않을 때까지 Conveyor를 동작시킨다.
+                    {
+                        // Jog 이동을 지령한다. 
+
+                        _tmrLoading.Restart();        // Arrive 센서가 감지되지않을때가지 Conveyor가동 제한 시간
+
+                        _MoveJog(_axR1);            // Jog 이동을 지령한다.
+
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 1:                  // 완료 조건을 검사한다.
+                    {
+                        // 1. Arrive 센서가 감지되지 않으면 정지
+                        if ( !Check_ArriveDetect() )
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Detected arrive sensor : {_tmrLoading.Elapsed.TotalSeconds}");          // 소요시간 기록
+
+                            _step++;
+                            break;
+                        }
+
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrLoading.Elapsed.TotalSeconds > (PosSystem.Handler.OutConv_UnloadTimeout))
+                        {
+                            _MoveStop(_axR1);       // 이동 정지
+                            _Log($"Loading timeout : {_tmrLoading.Elapsed.TotalSeconds} of {PosSystem.Handler.OutConv_UnloadTimeout:F1} sec");          // 소요시간 기록
+
+                            _Error(EErr.OUT_CONV_UNLOADING_TIMEOUT, "Still detected Conveyor Arrive Sensor"); // 제품 Unloading 제한 시간 초과, Gripper In 센서 미감지)
+                        }
+
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 2:
+                    {
+
+                        // 동작 완료 처리
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
 
                 case STEP_FINISH:
                     {

@@ -207,7 +207,7 @@ namespace SW25.GUI
                 pnl_Dryer.Visible = false;
                 pnl_OutConv.Visible = true;
             }
-            if (Io.Get(EIo.X_OUTCONV_OUT))
+            if (Io.Get(EIo.X_OUTCONV_IN))
             {
                 pnl_OutConv.Visible = false;
             }

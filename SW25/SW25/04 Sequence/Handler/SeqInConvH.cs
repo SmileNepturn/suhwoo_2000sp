@@ -112,6 +112,19 @@ namespace SW25.Sequence
         // IO 동작/체크 함수
 
         /// <summary>
+        /// Conveyor 진입 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_InDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // In sensor
+            return _io.Get((int)EIo.X_INCONV_IN);
+        }
+
+
+        /// <summary>
         /// Conveyor의 Arrive 센서가 감지되는지 조회한다.
         /// </summary>
         /// <returns>true : 감지됨,  false: 미감지</returns>
@@ -124,17 +137,6 @@ namespace SW25.Sequence
         }
 
 
-        /// <summary>
-        /// Conveyor 진입 감지 센서 감지 조회
-        /// </summary>
-        /// <returns>true : 감지됨,  false: 미감지</returns>
-        public bool Check_InDetect()
-        {
-            // if (Data.IsVirtual) { return false; }
-
-            // In sensor
-            return _io.Get((int)EIo.X_INCONV_IN);
-        }
 
 
         /// <summary>

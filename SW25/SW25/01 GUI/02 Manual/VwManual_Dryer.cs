@@ -89,8 +89,8 @@ namespace SW25.GUI
             lbl_Overload.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_PUSHER_OVERLOAD)];
 
             //Out Conv I/o
-            lbl_Conv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IN)];
-            lbl_Conv_Out.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_OUT)];
+            lbl_Conv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_ARRIVE)];
+            lbl_Conv_Out.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IN)];
             lbl_Ionizer_On.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ON)];
             lbl_Ionizer_Alarm.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ALARM)];
             lbl_Ionizer_Error.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_LEVEL)];

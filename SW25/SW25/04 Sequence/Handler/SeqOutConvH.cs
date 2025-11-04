@@ -19,6 +19,7 @@ namespace SW25.Sequence
 
         private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
 
+
         public SeqOutConv(ESequence seq)
         {
             _seq = seq;
@@ -69,5 +70,36 @@ namespace SW25.Sequence
             string text = $"{State}\t{Data.CurSequence[_seq]}\tStep:{_step:D3}\tSubStep:{_stepSub:D3}\t{msg} Pos:{pos}mm";
             LogManager.Instance.Log(ELogType.SEQUENCE, ELogLevel.INFO, text);
         }
+
+
+
+        // IO 동작/체크 함수
+
+        /// <summary>
+        /// Conveyor 진입 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_InDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // In sensor
+            return _io.Get((int)EIo.X_OUTCONV_IN);
+        }
+
+
+        /// <summary>
+        /// Conveyor의 Arrive 센서가 감지되는지 조회한다. 진입 완료
+        /// </summary>
+        /// <returns>true : 감지됨,  false: 미감지</returns>
+        public bool Check_ArriveDetect()
+        {
+            // if (Data.IsVirtual) { return false; }
+
+            // Arrive sensor
+            return _io.Get((int)EIo.X_OUTCONV_ARRIVE);
+        }
+
+
     }
 }

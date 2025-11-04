@@ -801,7 +801,7 @@ namespace SW25.Sequence
                         // Overload 센서가 감짇되면 즉시 중지 하도록 한다.
                         if ( Check_PusherOverload() )
                         {
-                            _MoveStop(_axX, true);                // Pusher X를 정지 시킨다.
+                            _MoveStop(_axX, true);                // Pusher X를 비상 정지 시킨다.
                             _Log("Detected Dry Pusher Overload sensor");
 
                             _Error(EErr.DRYER_PUSHER_OVERLOAD_ERROR, "Detected pusher overload on Fast move");
@@ -809,8 +809,7 @@ namespace SW25.Sequence
                         }
 
 
-
-                        // Dryer Out 센서가 감지되면 정지시키고
+                        // Dryer Out 센서가 감지되면 Push를 정지시키고
 
                         if ( Check_OutDetect() )
                         {
@@ -845,6 +844,18 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 6:  // X축 이동완료 확인
                     {
+
+                        // Overload 센서가 감짇되면 즉시 중지 하도록 한다.
+                        if (Check_PusherOverload())
+                        {
+                            _MoveStop(_axX, true);                // Pusher X를 비상 정지 시킨다.
+                            _MoveStop(_axConvR);                  // Out Conveyor R축을 정지 시킨다.
+                            _Log("Detected Dry Pusher Overload sensor");
+
+                            _Error(EErr.DRYER_PUSHER_OVERLOAD_ERROR, "Detected pusher overload on Slow move");
+                            break;
+                        }
+
                         // 지정된 Push 종료 위치에 도달하였다면
                         if (_IsReach(_axX))
                         {

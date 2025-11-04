@@ -247,7 +247,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -302,7 +302,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -345,7 +345,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -437,7 +437,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -543,7 +543,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER, $"Cycle_BarcodeRead() Step:{_step}");
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER, $"Cycle_BarcodeRead() Step:{_step}");
                         break;
                     }
 
@@ -676,13 +676,13 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER, $"Cycle_SendInRail() Step:{_step}");
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER, $"Cycle_SendInRail() Step:{_step}");
                         break;
                     }
 
                 case STEP_START:
                     {
-                        _Log("===== Strip Loading Start =====");
+                        _Log("===== STRIP LOADING START =====");
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;

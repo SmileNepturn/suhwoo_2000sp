@@ -181,7 +181,7 @@ namespace SW25.Sequence
             //}
 
             // In sensor
-            return _io.Get((int)EIo.X_OUTCONV_OUT);      // = 1113,     // [A] Out Buffer Conveyer Out Check
+            return _io.Get((int)EIo.X_OUTCONV_ARRIVE);      // = 1113,     // [A] Out Buffer Conveyer ARRIVE Check
         }
 
 

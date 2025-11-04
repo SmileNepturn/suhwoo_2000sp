@@ -178,8 +178,8 @@ namespace SW25
 
 
         // Out Conveyor
-        X_OUTCONV_IN = 1112,     // [A] Out Buffer Conveyer In Check
-        X_OUTCONV_OUT = 1113,     // [A] Out Buffer Conveyer Out Check
+        X_OUTCONV_IN        = 1112,     // [A] Out Buffer Conveyer In Check
+        X_OUTCONV_ARRIVE    = 1113,     // [A] Out Buffer Conveyer Arrive Check
 
         X_OUTCONV_IONIZER_ON = 1148,     // [B] Buffer Conveyer In Ionizer On Check
         X_OUTCONV_IONIZER_ALARM = 1149,     // [A] Buffer Conveyer In Ionizer Alarm

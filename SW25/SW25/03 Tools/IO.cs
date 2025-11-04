@@ -149,13 +149,13 @@ namespace SW25
         X_PICKER2_LOADCELL_NORMAL = 1133,     // [A] Picker-R Loadcell Normal Check
         X_PICKER2_LOADCELL_HIGH = 1134,     // [A] Picker-R Loadcell High Check
 
-        X_PICKER2_IV_1_OK = 1136,     //X188    [A] Picker-2 IV-1 All OK
-        X_PICKER2_IV_1_BUY = 1137,     //X189    [A] Picker-2 IV-1 Busy
-        X_PICKER2_IV_1_ERROR = 1138,     //X18A    [A] Picker-2 IV-1 Error
+        X_PICKER2_IV_1_OK = 1136,     //X188    [A] Picker-X2-1 IV1 All OK
+        X_PICKER2_IV_1_BUY = 1137,     //X189    [A] Picker-X2-1 IV1 Busy
+        X_PICKER2_IV_1_ERROR = 1138,     //X18A    [A] Picker-X2-1 IV1 Error
 
-        X_PICKER2_IV_2_OK = 1140,     //X18C    [A] Picker-2 IV-2 All OK
-        X_PICKER2_IV_2_BUY = 1141,     //X18D    [A] Picker-2 IV-2 Busy
-        X_PICKER2_IV_2_ERROR = 1142,     //X18E    [A] Picker-2 IV-2 Error
+        X_PICKER2_IV_2_OK = 1140,     //X18C    [A] Picker-X2-2 IV1 All OK
+        X_PICKER2_IV_2_BUY = 1141,     //X18D    [A] Picker-X2-2 IV1 Busy
+        X_PICKER2_IV_2_ERROR = 1142,     //X18E    [A] Picker-X2-2 IV1 Error
 
 
 
@@ -216,7 +216,7 @@ namespace SW25
         X_STAGE1_SPINDLE_WATER_FLOW = 1276,     //X234    [A] Stage-1 Spindle Water Flow Check
         X_STAGE1_TABLE_CLEAN_FLOW = 1277,     //X235    [A] Stage-1 Chuck Table Cleaning Flow Check
         X_STAGE1_SPINDLE_PCW_FLOW = 1278,     //X236    [A] Stage-1 Spindle PCW Water Out Flow Check
-
+264
         X_STAGE1_MAIN_AIR1 = 1280,     //X238    [A] Stage-1 Main Air 1 Press Check
         X_STAGE1_MAIN_AIR2 = 1281,     //X239    [A] Stage-1 Main Air 2 Press Check
 
@@ -237,9 +237,9 @@ namespace SW25
 
         X_STAGE1_LEFT_LEAK = 1320,     //X260    [A] Stage-1 Grind Left Leak Check
         X_STAGE1_RIGHT_LEAK = 1321,     //X261    [A] Stage-1 Grind Right Leak Check
-        X_STAGE1_WATER_COVER_LEAK1 = 1324,     //X264    [A] Stage-1 Water Cover#1 Leak Check
-        X_STAGE1_WATER_COVER_LEAK2 = 1325,     //X265    [A] Stage-1 Water Cover#2 Leak Check
-        X_STAGE1_WATER_COVER_LEAK3 = 1326,     //X266    [A] Stage-1 Water Cover#3 Leak Check
+        X_STAGE1_WATER_COVER_LEAK1 = 1324,     //X264    [B] Stage-1 Water Cover#1 Leak Check
+        X_STAGE1_WATER_COVER_LEAK2 = 1325,     //X265    [B] Stage-1 Water Cover#2 Leak Check
+        X_STAGE1_WATER_COVER_LEAK3 = 1326,     //X266    [B] Stage-1 Water Cover#3 Leak Check
 
         X_STAGE1_SMOKE_DETECT = 1336,     //X270    [A] Stage Box1 Smoke Detect Check
         X_STAGE1_BOX_TEMP = 1337,     //X271    [A] Stage Box1 Temp 40℃ Alarm Check
@@ -288,9 +288,9 @@ namespace SW25
 
         X_STAGE2_LEFT_LEAK = 1464,     //X360    [A] Stage-2 Grind Left Leak Check
         X_STAGE2_RIGHT_LEAK = 1465,     //X361    [A] Stage-2 Grind Right Leak Check
-        X_STAGE2_WATER_COVER_LEAK1 = 1468,     //X364    [A] Stage-2 Water Cover#1 Leak Check
-        X_STAGE2_WATER_COVER_LEAK2 = 1469,     //X365    [A] Stage-2 Water Cover#2 Leak Check
-        X_STAGE2_WATER_COVER_LEAK3 = 1470,     //X366    [A] Stage-2 Water Cover#3 Leak Check
+        X_STAGE2_WATER_COVER_LEAK1 = 1468,     //X364    [B] Stage-2 Water Cover#1 Leak Check
+        X_STAGE2_WATER_COVER_LEAK2 = 1469,     //X365    [B] Stage-2 Water Cover#2 Leak Check
+        X_STAGE2_WATER_COVER_LEAK3 = 1470,     //X366    [B] Stage-2 Water Cover#3 Leak Check
         X_STAGE2_SMOKE_DETECT = 1480,     //X370    [A] Stage Box2 Smoke Detect Check
         X_STAGE2_BOX_TEMP = 1481,     //X371    [A] Stage Box2 Temp 40℃ Alarm Check
         X_STAGE2_BOX_DOOR_OPEN = 1482,     //X372    [A] Stage Box2 Door Open Check

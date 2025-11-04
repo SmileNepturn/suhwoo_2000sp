@@ -34,6 +34,7 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Loader));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.lbl_InRail_In = new SwComponent.ExLabel2();
             this.lbl_INConv_Ionizer_On = new SwComponent.ExLabel2();
             this.lbl_InRail_Air = new SwComponent.ExLabel2();
             this.lbl_INConv_Ionizer_Alarm = new SwComponent.ExLabel2();
@@ -74,6 +75,8 @@ namespace SW25.GUI
             this.exLabel1 = new SwComponent.ExLabel();
             this.lbl_Name = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lbl_InRail_Gripper_In = new SwComponent.ExLabel2();
+            this.lbl_InRail_On = new SwComponent.ExLabel2();
             this.lbl_ClampR_Close = new SwComponent.ExLabel2();
             this.lbl_ClampR_Open = new SwComponent.ExLabel2();
             this.exLabel212 = new SwComponent.ExLabel2();
@@ -83,9 +86,6 @@ namespace SW25.GUI
             this.panel2 = new System.Windows.Forms.Panel();
             this.lbl_InConv_Arrive = new SwComponent.ExLabel2();
             this.lbl_InConv_In = new SwComponent.ExLabel2();
-            this.lbl_InRail_In = new SwComponent.ExLabel2();
-            this.lbl_InRail_On = new SwComponent.ExLabel2();
-            this.lbl_InRail_Gripper_In = new SwComponent.ExLabel2();
             this.pnl_View.SuspendLayout();
             this.exPanel1.SuspendLayout();
             this.exPanel10.SuspendLayout();
@@ -133,6 +133,25 @@ namespace SW25.GUI
             this.pnl_View.Name = "pnl_View";
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
+            // 
+            // lbl_InRail_In
+            // 
+            this.lbl_InRail_In.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_InRail_In.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_InRail_In.BorderWidth = 1;
+            this.lbl_InRail_In.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_InRail_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_InRail_In.CornerRadius = 15;
+            this.lbl_InRail_In.DrawFill = true;
+            this.lbl_InRail_In.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InRail_In.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InRail_In.Location = new System.Drawing.Point(864, 358);
+            this.lbl_InRail_In.Name = "lbl_InRail_In";
+            this.lbl_InRail_In.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.lbl_InRail_In.Size = new System.Drawing.Size(95, 26);
+            this.lbl_InRail_In.TabIndex = 527;
+            this.lbl_InRail_In.Text = "In-Rail In";
+            this.lbl_InRail_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_INConv_Ionizer_On
             // 
@@ -252,6 +271,7 @@ namespace SW25.GUI
             this.btn_Loading_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Loading_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Loading_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Loading_InRail.Image = ((System.Drawing.Image)(resources.GetObject("btn_Loading_InRail.Image")));
             this.btn_Loading_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_Loading_InRail.Location = new System.Drawing.Point(877, 785);
             this.btn_Loading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
@@ -695,6 +715,7 @@ namespace SW25.GUI
             this.btn_Align_InRail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Align_InRail.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Align_InRail.ForeColor = System.Drawing.Color.White;
+            this.btn_Align_InRail.Image = ((System.Drawing.Image)(resources.GetObject("btn_Align_InRail.Image")));
             this.btn_Align_InRail.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_Align_InRail.Location = new System.Drawing.Point(1039, 785);
             this.btn_Align_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
@@ -794,6 +815,42 @@ namespace SW25.GUI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(599, 466);
             this.panel1.TabIndex = 486;
+            // 
+            // lbl_InRail_Gripper_In
+            // 
+            this.lbl_InRail_Gripper_In.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_InRail_Gripper_In.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_InRail_Gripper_In.BorderWidth = 1;
+            this.lbl_InRail_Gripper_In.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_InRail_Gripper_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_InRail_Gripper_In.CornerRadius = 15;
+            this.lbl_InRail_Gripper_In.DrawFill = true;
+            this.lbl_InRail_Gripper_In.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InRail_Gripper_In.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InRail_Gripper_In.Location = new System.Drawing.Point(247, 51);
+            this.lbl_InRail_Gripper_In.Name = "lbl_InRail_Gripper_In";
+            this.lbl_InRail_Gripper_In.Size = new System.Drawing.Size(95, 26);
+            this.lbl_InRail_Gripper_In.TabIndex = 553;
+            this.lbl_InRail_Gripper_In.Text = "In-Rail Gripper In";
+            this.lbl_InRail_Gripper_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_InRail_On
+            // 
+            this.lbl_InRail_On.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_InRail_On.BorderColor = System.Drawing.Color.Gray;
+            this.lbl_InRail_On.BorderWidth = 1;
+            this.lbl_InRail_On.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_InRail_On.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
+            this.lbl_InRail_On.CornerRadius = 15;
+            this.lbl_InRail_On.DrawFill = true;
+            this.lbl_InRail_On.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.lbl_InRail_On.ForeColor = System.Drawing.Color.Black;
+            this.lbl_InRail_On.Location = new System.Drawing.Point(147, 82);
+            this.lbl_InRail_On.Name = "lbl_InRail_On";
+            this.lbl_InRail_On.Size = new System.Drawing.Size(95, 26);
+            this.lbl_InRail_On.TabIndex = 528;
+            this.lbl_InRail_On.Text = "In-Rail On";
+            this.lbl_InRail_On.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_ClampR_Close
             // 
@@ -956,61 +1013,6 @@ namespace SW25.GUI
             this.lbl_InConv_In.TabIndex = 514;
             this.lbl_InConv_In.Text = "Conveyer In   ";
             this.lbl_InConv_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_InRail_In
-            // 
-            this.lbl_InRail_In.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_In.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_InRail_In.BorderWidth = 1;
-            this.lbl_InRail_In.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_InRail_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_InRail_In.CornerRadius = 15;
-            this.lbl_InRail_In.DrawFill = true;
-            this.lbl_InRail_In.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InRail_In.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InRail_In.Location = new System.Drawing.Point(864, 358);
-            this.lbl_InRail_In.Name = "lbl_InRail_In";
-            this.lbl_InRail_In.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.lbl_InRail_In.Size = new System.Drawing.Size(95, 26);
-            this.lbl_InRail_In.TabIndex = 527;
-            this.lbl_InRail_In.Text = "In-Rail In";
-            this.lbl_InRail_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_InRail_On
-            // 
-            this.lbl_InRail_On.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_On.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_InRail_On.BorderWidth = 1;
-            this.lbl_InRail_On.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_InRail_On.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_InRail_On.CornerRadius = 15;
-            this.lbl_InRail_On.DrawFill = true;
-            this.lbl_InRail_On.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InRail_On.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InRail_On.Location = new System.Drawing.Point(147, 82);
-            this.lbl_InRail_On.Name = "lbl_InRail_On";
-            this.lbl_InRail_On.Size = new System.Drawing.Size(95, 26);
-            this.lbl_InRail_On.TabIndex = 528;
-            this.lbl_InRail_On.Text = "In-Rail On";
-            this.lbl_InRail_On.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_InRail_Gripper_In
-            // 
-            this.lbl_InRail_Gripper_In.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_InRail_Gripper_In.BorderColor = System.Drawing.Color.Gray;
-            this.lbl_InRail_Gripper_In.BorderWidth = 1;
-            this.lbl_InRail_Gripper_In.CornerMode = SwComponent.CornerMode.Bevel;
-            this.lbl_InRail_Gripper_In.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopRight | SwComponent.CornerOption.BottomRight)));
-            this.lbl_InRail_Gripper_In.CornerRadius = 15;
-            this.lbl_InRail_Gripper_In.DrawFill = true;
-            this.lbl_InRail_Gripper_In.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.lbl_InRail_Gripper_In.ForeColor = System.Drawing.Color.Black;
-            this.lbl_InRail_Gripper_In.Location = new System.Drawing.Point(247, 51);
-            this.lbl_InRail_Gripper_In.Name = "lbl_InRail_Gripper_In";
-            this.lbl_InRail_Gripper_In.Size = new System.Drawing.Size(95, 26);
-            this.lbl_InRail_Gripper_In.TabIndex = 553;
-            this.lbl_InRail_Gripper_In.Text = "In-Rail Gripper In";
-            this.lbl_InRail_Gripper_In.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwManual_Loader
             // 

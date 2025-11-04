@@ -984,7 +984,7 @@ namespace SW25.Sequence
                         if (Check_StripExist(false))
                         {
                             _Log("Already Exist Strip data");
-                            _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Already Exist Strip data");    // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+                            _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Already Exist Strip data");    // Picker 2 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
                             break;
                         }
 

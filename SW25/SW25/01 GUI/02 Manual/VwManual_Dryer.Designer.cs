@@ -391,14 +391,16 @@ namespace SW25.GUI
             this.btn_SendOut_OutConveyor.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_SendOut_OutConveyor.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_SendOut_OutConveyor.ForeColor = System.Drawing.Color.White;
+            this.btn_SendOut_OutConveyor.Image = global::SW25.Properties.Resources.unloading;
             this.btn_SendOut_OutConveyor.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_SendOut_OutConveyor.Location = new System.Drawing.Point(1288, 742);
+            this.btn_SendOut_OutConveyor.Location = new System.Drawing.Point(1246, 742);
             this.btn_SendOut_OutConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_SendOut_OutConveyor.Name = "btn_SendOut_OutConveyor";
             this.btn_SendOut_OutConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_SendOut_OutConveyor.Size = new System.Drawing.Size(100, 80);
+            this.btn_SendOut_OutConveyor.Size = new System.Drawing.Size(142, 110);
             this.btn_SendOut_OutConveyor.TabIndex = 494;
             this.btn_SendOut_OutConveyor.Text = "Send Out";
+            this.btn_SendOut_OutConveyor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_SendOut_OutConveyor.UseVisualStyleBackColor = false;
             // 
             // btn_stop_Dry
@@ -755,14 +757,16 @@ namespace SW25.GUI
             this.btn_SendOut_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_SendOut_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_SendOut_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_SendOut_Dry.Image = ((System.Drawing.Image)(resources.GetObject("btn_SendOut_Dry.Image")));
             this.btn_SendOut_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btn_SendOut_Dry.Location = new System.Drawing.Point(656, 742);
             this.btn_SendOut_Dry.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_SendOut_Dry.Name = "btn_SendOut_Dry";
             this.btn_SendOut_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_SendOut_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_SendOut_Dry.Size = new System.Drawing.Size(142, 110);
             this.btn_SendOut_Dry.TabIndex = 496;
             this.btn_SendOut_Dry.Text = "Send Out";
+            this.btn_SendOut_Dry.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_SendOut_Dry.UseVisualStyleBackColor = false;
             // 
             // btn_RunDry_Dry
@@ -773,14 +777,16 @@ namespace SW25.GUI
             this.btn_RunDry_Dry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_RunDry_Dry.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_RunDry_Dry.ForeColor = System.Drawing.Color.White;
+            this.btn_RunDry_Dry.Image = ((System.Drawing.Image)(resources.GetObject("btn_RunDry_Dry.Image")));
             this.btn_RunDry_Dry.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_RunDry_Dry.Location = new System.Drawing.Point(536, 742);
+            this.btn_RunDry_Dry.Location = new System.Drawing.Point(494, 742);
             this.btn_RunDry_Dry.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_RunDry_Dry.Name = "btn_RunDry_Dry";
             this.btn_RunDry_Dry.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_RunDry_Dry.Size = new System.Drawing.Size(100, 80);
+            this.btn_RunDry_Dry.Size = new System.Drawing.Size(142, 110);
             this.btn_RunDry_Dry.TabIndex = 495;
             this.btn_RunDry_Dry.Text = "Run Dry";
+            this.btn_RunDry_Dry.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_RunDry_Dry.UseVisualStyleBackColor = false;
             // 
             // exLabel2
@@ -831,7 +837,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.lbl_GuideR_Open);
             this.panel1.Controls.Add(this.exLabel26);
             this.panel1.Controls.Add(this.lbl_Overload);
-            this.panel1.Location = new System.Drawing.Point(208, 234);
+            this.panel1.Location = new System.Drawing.Point(206, 234);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(580, 480);
             this.panel1.TabIndex = 453;
@@ -847,7 +853,7 @@ namespace SW25.GUI
             this.lbl_GuideR_Close.DrawFill = true;
             this.lbl_GuideR_Close.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_GuideR_Close.ForeColor = System.Drawing.Color.Black;
-            this.lbl_GuideR_Close.Location = new System.Drawing.Point(416, 179);
+            this.lbl_GuideR_Close.Location = new System.Drawing.Point(475, 179);
             this.lbl_GuideR_Close.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_GuideR_Close.Name = "lbl_GuideR_Close";
             this.lbl_GuideR_Close.Size = new System.Drawing.Size(50, 26);
@@ -885,7 +891,7 @@ namespace SW25.GUI
             this.lbl_GuideR_Open.DrawFill = true;
             this.lbl_GuideR_Open.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.lbl_GuideR_Open.ForeColor = System.Drawing.Color.Black;
-            this.lbl_GuideR_Open.Location = new System.Drawing.Point(365, 179);
+            this.lbl_GuideR_Open.Location = new System.Drawing.Point(424, 179);
             this.lbl_GuideR_Open.Margin = new System.Windows.Forms.Padding(3, 0, 3, 5);
             this.lbl_GuideR_Open.Name = "lbl_GuideR_Open";
             this.lbl_GuideR_Open.Size = new System.Drawing.Size(50, 26);
@@ -909,8 +915,8 @@ namespace SW25.GUI
             this.exLabel26.Name = "exLabel26";
             this.exLabel26.Size = new System.Drawing.Size(190, 32);
             this.exLabel26.TabIndex = 532;
-            this.exLabel26.Text = "                                        Guide-R";
-            this.exLabel26.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.exLabel26.Text = "        Guide-R";
+            this.exLabel26.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lbl_Overload
             // 

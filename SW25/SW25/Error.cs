@@ -210,9 +210,10 @@ namespace SW25
         DRYER_SHUTTER_CLOSE_ERROR,      // Dryer Shutter Close 실패
         DRYER_GUIDE_OPEN_ERROR,         // Dryer Pickup Guide Open 실패
         DRYER_GUIDE_CLOSE_ERROR,        // Dryer Pickup Guide Close 실패
-        DRYER_PUSHER_NOT_WAIT_EROR,     // Dryer Pusher X축이 대기 위치가 아니다.
-        DRYER_Z_AXIS_NOT_WAIT_EROR,     // Dryer Z축이 대기 위치가 아니다.
-        DRYER_SWING_NOT_WAIT_EROR,     // Dryer Swing축이 대기 위치가 아니다.
+        DRYER_PUSHER_NOT_WAIT_ERROR,     // Dryer Pusher X축이 대기 위치가 아니다.
+        DRYER_PUSHER_OVERLOAD_ERROR,     // Dryer Pusher Overload 감지
+        DRYER_Z_AXIS_NOT_WAIT_ERROR,     // Dryer Z축이 대기 위치가 아니다.
+        DRYER_SWING_NOT_WAIT_ERROR,     // Dryer Swing축이 대기 위치가 아니다.
 
 
 

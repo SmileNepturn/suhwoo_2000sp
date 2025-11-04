@@ -591,21 +591,38 @@ namespace SW25.Sequence
         }
 
         // 지정 축을 정지 시킨다.
-        protected void _MoveStop(EAx axis)
+        // IsEMG : 비상정지 여부
+        protected void _MoveStop(EAx axis, bool IsEMG=false)
         {
-            _axes[axis].Stop();
+            if (IsEMG)
+            {
+                _axes[axis].EStop();            // 비상 정지
+            }
+            else
+            {
+                _axes[axis].Stop();             // 일반적인 감속정지
+            }
         }
 
 
         // 등록된 모든 축을 정지 시킨다.
-        protected void _MoveStop()
+        protected void _MoveStop(bool IsEMG = false)
         {
             foreach (var axis in _axes.Values)
             {
-                axis.Stop();
+                if (IsEMG)
+                {
+                    axis.EStop();            // 비상 정지
+                }
+                else
+                {
+                    axis.Stop();             // 일반적인 감속정지
+
+                }
             }
         }
 
+        // 축이 정지하였는가 ?
         protected bool _IsStop(EAx axis)
         {
             return _axes[axis].IsStop();

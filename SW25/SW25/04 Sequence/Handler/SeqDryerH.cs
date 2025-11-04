@@ -19,6 +19,7 @@ namespace SW25.Sequence
         private EAx _axZ = EAx.DRYER_Z;            // Dryer Z축
         private EAx _axR = EAx.DRYER_R;            // Dryer Rotate R축
         private EAx _axSR = EAx.DRYER_SR;           // Dryer Swing R축
+        private EAx _axConvR = EAx.OUT_CONV_R1;     // Out Conveyor R 축
 
         private IoUnit _ioDryShutter;               // Dryer Shutter L/R
         private IoUnit _ioDryGuide;                 // Dryer Guide L/R
@@ -47,6 +48,11 @@ namespace SW25.Sequence
                 _pos.Add(axis, 0);
                 _axisReached.Add(axis, false);
             }
+
+            // Conveyor 관련 추가
+            _timerAxes.Add(_axConvR, new SwTimer());
+            _pos.Add(_axConvR, 0);
+            _axisReached.Add(_axConvR, false);
 
             // 시퀀스 관련 초기화
             _Null();
@@ -144,6 +150,38 @@ namespace SW25.Sequence
         public bool Check_PusherOverload()
         {
             return _io.Get((int)EIo.X_DRY_PUSHER_OVERLOAD); // = 1104,     // [A] Dry Overload Check
+        }
+
+
+        /// <summary>
+        /// Out Conveyor 진입 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false:미감지</returns>
+        public bool Check_ConveyorInDetect()
+        {
+            //if (Data.IsDryRun)          // DryRun mode인경우 처리
+            //{
+            //    return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 그 존재 여부를 Gripper 자재 감지센서로 사용한다.
+            //}
+
+            // In sensor
+            return _io.Get((int)EIo.X_OUTCONV_IN);      // = 1112,     // [A] Out Buffer Conveyer In Check
+        }
+
+
+        /// <summary>
+        /// Out Conveyor 진입 완료 감지 센서 감지 조회
+        /// </summary>
+        /// <returns>true : 감지됨,  false:미감지</returns>
+        public bool Check_ConveyorOutDetect()
+        {
+            //if (Data.IsDryRun)          // DryRun mode인경우 처리
+            //{
+            //    return _DryRunStrip;    // DryRun mode에서 Strip이 존재한다면 그 존재 여부를 Gripper 자재 감지센서로 사용한다.
+            //}
+
+            // In sensor
+            return _io.Get((int)EIo.X_OUTCONV_OUT);      // = 1113,     // [A] Out Buffer Conveyer Out Check
         }
 
 

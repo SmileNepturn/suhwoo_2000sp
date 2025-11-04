@@ -1885,7 +1885,7 @@ namespace SW25.Sequence
                         if ( !_pSeqDryer.Check_ZWaitPos() )
                         {
                             _Log("Dryer Z axis is Not Wait position");
-                            _Error(EErr.DRYER_Z_AXIS_NOT_WAIT_EROR, "Z-Axis Not Saftey wait position");    // Dryer Z축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_Z_AXIS_NOT_WAIT_ERROR, "Z-Axis Not Saftey wait position");    // Dryer Z축이 대기 위치가 아니다.
                             break;
                         }
 
@@ -1893,7 +1893,7 @@ namespace SW25.Sequence
                         if (!_pSeqDryer.Check_SwingWaitPos())
                         {
                             _Log("Dryer Swing axis is Not Wait position");
-                            _Error(EErr.DRYER_SWING_NOT_WAIT_EROR, "Swing-Axis Not Saftey wait position");    // Dryer Swing 축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_SWING_NOT_WAIT_ERROR, "Swing-Axis Not Saftey wait position");    // Dryer Swing 축이 대기 위치가 아니다.
                             break;
                         }
 
@@ -1901,7 +1901,7 @@ namespace SW25.Sequence
                         if (!_pSeqDryer.Check_PusherWaitPos())
                         {
                             _Log("Dryer Pusherr axis is Not Wait position");
-                            _Error(EErr.DRYER_PUSHER_NOT_WAIT_EROR, "Pusher-Axis Not Saftey wait position");    // Dryer Pusher 축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_PUSHER_NOT_WAIT_ERROR, "Pusher-Axis Not Saftey wait position");    // Dryer Pusher 축이 대기 위치가 아니다.
                             break;
                         }
 

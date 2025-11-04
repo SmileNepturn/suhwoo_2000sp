@@ -748,6 +748,7 @@ namespace SW25.Sequence
                         // 1. 자재 데이터가 없다면 수행 불가
                         // 2. Out Conveyr가 받을 준비가 되지 않았다면 수행 불가
                         // 3. Out Convyer에 제품이 존재하면 수행불가
+                        // 4. Out Conveyr Rail Shift 축이 Dryer 위치가 아니라면 수행 불가
 
                         _step = STEP_ACTION1;
                     }
@@ -756,13 +757,11 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:
                     {
-
                         // Guide를 Open 한 것을 확인한다.
                         if (_Func_Guide(false, true))
                         {
                             _step++;
                         }
-
                     }
                     break;
 
@@ -779,7 +778,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:  // X축 이동완료 확인
                     {
-
                         if (_IsReach(_axX))
                         {
                             _step++;
@@ -788,9 +786,106 @@ namespace SW25.Sequence
                     }
 
 
+                case STEP_ACTION1 + 3:  // Pusher X축을 고속 배출 위치로 보낸다.
+                    {
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_PushFast_X);         // X축을 고속 Push 위치로 이동시킨다.
+                        _MoveJog(_axConvR);                                     // Out Conveyor를 가동 시킨다.            
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 4:  // X축 이동완료 확인
+                    {
+                        // Overload 센서가 감짇되면 즉시 중지 하도록 한다.
+                        if ( Check_PusherOverload() )
+                        {
+                            _MoveStop(_axX, true);                // Pusher X를 정지 시킨다.
+                            _Log("Detected Dry Pusher Overload sensor");
+
+                            _Error(EErr.DRYER_PUSHER_OVERLOAD_ERROR, "Detected pusher overload on Fast move");
+                            break;
+                        }
 
 
 
+                        // Dryer Out 센서가 감지되면 정지시키고
+
+                        if ( Check_OutDetect() )
+                        {
+                            _MoveStop(_axX);                // Pusher X를 정지 시킨다.
+                            _Log("Detected Dry out sensor");
+                            _step++;
+                            break;
+                        }
+
+                        // 혹은 지정된 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:
+                    {
+                        // 축이 정지하였다면,
+
+                        if ( _IsStop(_axX) )
+                        {
+                            _MoveS(_axX, PosSystem.Handler.Dry_PushEnd_X);          // 끝까지 저속으로 밀어준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 6:  // X축 이동완료 확인
+                    {
+                        // 지정된 Push 종료 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _MoveStop(_axConvR);                // Out Conveyor R축을 정지 시킨다.
+                            _Log("Pusher X-Axis move End, Out-Conveyor R-Axis Stop");
+
+
+                            //
+                            //  데이터 이동
+                            //
+
+
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 7:  // X축을 원래 위치로 이동 시킨다.
+                    {
+                        //
+                        // Out Conveyor에게 제품을 Loading 하라는 신호를 보낸다.
+                        // 
+
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // X축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 8:  // X축 이동완료 확인
+                    {
+                        // 지정된 Push 종료 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINISH;
+                        }
+                    }
+                    break;
 
 
                 case STEP_FINISH:

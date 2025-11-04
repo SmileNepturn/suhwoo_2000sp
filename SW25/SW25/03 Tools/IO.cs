@@ -216,7 +216,7 @@ namespace SW25
         X_STAGE1_SPINDLE_WATER_FLOW = 1276,     //X234    [A] Stage-1 Spindle Water Flow Check
         X_STAGE1_TABLE_CLEAN_FLOW = 1277,     //X235    [A] Stage-1 Chuck Table Cleaning Flow Check
         X_STAGE1_SPINDLE_PCW_FLOW = 1278,     //X236    [A] Stage-1 Spindle PCW Water Out Flow Check
-264
+
         X_STAGE1_MAIN_AIR1 = 1280,     //X238    [A] Stage-1 Main Air 1 Press Check
         X_STAGE1_MAIN_AIR2 = 1281,     //X239    [A] Stage-1 Main Air 2 Press Check
 

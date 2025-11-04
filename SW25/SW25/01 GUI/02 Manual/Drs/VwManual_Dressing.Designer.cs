@@ -325,7 +325,7 @@ namespace SW25.GUI
             // 
             // btn_MeaWhl
             // 
-            this.btn_MeaWhl.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_MeaWhl.BackColor = System.Drawing.Color.Gray;
             this.btn_MeaWhl.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_MeaWhl.FlatAppearance.BorderSize = 0;
             this.btn_MeaWhl.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -416,7 +416,7 @@ namespace SW25.GUI
             // 
             // btn_Drs
             // 
-            this.btn_Drs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Drs.BackColor = System.Drawing.Color.Gray;
             this.btn_Drs.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Drs.FlatAppearance.BorderSize = 0;
             this.btn_Drs.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -955,7 +955,7 @@ namespace SW25.GUI
             // 
             // btn_Stop
             // 
-            this.btn_Stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_Stop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.btn_Stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Stop.FlatAppearance.BorderSize = 0;
             this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -1948,7 +1948,7 @@ namespace SW25.GUI
             // 
             // btn_MeaDrs
             // 
-            this.btn_MeaDrs.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_MeaDrs.BackColor = System.Drawing.Color.Gray;
             this.btn_MeaDrs.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_MeaDrs.FlatAppearance.BorderSize = 0;
             this.btn_MeaDrs.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

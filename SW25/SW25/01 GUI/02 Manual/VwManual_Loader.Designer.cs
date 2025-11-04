@@ -277,7 +277,7 @@ namespace SW25.GUI
             this.btn_Loading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Loading_InRail.Name = "btn_Loading_InRail";
             this.btn_Loading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Loading_InRail.Size = new System.Drawing.Size(142, 110);
+            this.btn_Loading_InRail.Size = new System.Drawing.Size(146, 110);
             this.btn_Loading_InRail.TabIndex = 514;
             this.btn_Loading_InRail.Text = "Loading";
             this.btn_Loading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -661,7 +661,7 @@ namespace SW25.GUI
             this.btn_unLoading_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_unLoading_InRail.Name = "btn_unLoading_InRail";
             this.btn_unLoading_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_unLoading_InRail.Size = new System.Drawing.Size(142, 110);
+            this.btn_unLoading_InRail.Size = new System.Drawing.Size(146, 110);
             this.btn_unLoading_InRail.TabIndex = 511;
             this.btn_unLoading_InRail.Text = "UnLoading";
             this.btn_unLoading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -681,7 +681,7 @@ namespace SW25.GUI
             this.btn_Loading_InConveyor.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Loading_InConveyor.Name = "btn_Loading_InConveyor";
             this.btn_Loading_InConveyor.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Loading_InConveyor.Size = new System.Drawing.Size(142, 110);
+            this.btn_Loading_InConveyor.Size = new System.Drawing.Size(146, 110);
             this.btn_Loading_InConveyor.TabIndex = 510;
             this.btn_Loading_InConveyor.Text = "Loading";
             this.btn_Loading_InConveyor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -701,7 +701,7 @@ namespace SW25.GUI
             this.btn_Send_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Send_InRail.Name = "btn_Send_InRail";
             this.btn_Send_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Send_InRail.Size = new System.Drawing.Size(142, 110);
+            this.btn_Send_InRail.Size = new System.Drawing.Size(146, 110);
             this.btn_Send_InRail.TabIndex = 509;
             this.btn_Send_InRail.Text = "Send In-Rail";
             this.btn_Send_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -721,7 +721,7 @@ namespace SW25.GUI
             this.btn_Align_InRail.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Align_InRail.Name = "btn_Align_InRail";
             this.btn_Align_InRail.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_Align_InRail.Size = new System.Drawing.Size(142, 110);
+            this.btn_Align_InRail.Size = new System.Drawing.Size(146, 110);
             this.btn_Align_InRail.TabIndex = 502;
             this.btn_Align_InRail.Text = "Align";
             this.btn_Align_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -740,7 +740,7 @@ namespace SW25.GUI
             this.btn_BarcodeRead_InConv.Location = new System.Drawing.Point(371, 785);
             this.btn_BarcodeRead_InConv.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_BarcodeRead_InConv.Name = "btn_BarcodeRead_InConv";
-            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(142, 110);
+            this.btn_BarcodeRead_InConv.Size = new System.Drawing.Size(146, 110);
             this.btn_BarcodeRead_InConv.TabIndex = 506;
             this.btn_BarcodeRead_InConv.Text = "Barcode Read";
             this.btn_BarcodeRead_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;

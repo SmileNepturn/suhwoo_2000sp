@@ -371,6 +371,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.OUTCONV_WAIT; //FmMain 화면에 표시하기 위함
                         // 이동 명령 지령
                         _MoveF(_axY1, PosSystem.Handler.OutConv_Wait_Y1);
                         _MoveF(_axY2, PosSystem.Handler.OutConv_Wait_Y2);
@@ -458,6 +459,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1: // Conveyor 이동을 지령한다.
                     {
+                        Data.CurSequence[_seq] = EManual.OUTCONV_LOADING; //FmMain 화면에 표시하기 위함
                         // Jog 이동을 지령한다. 
 
                         _tmrLoading.Restart();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
@@ -582,6 +584,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2: // Arrive 센서가 감지되지 않을 때까지 Conveyor를 동작시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.OUTCONV_MOVE_UNLOAD; //FmMain 화면에 표시하기 위함
                         // Jog 이동을 지령한다. 
 
                         _tmrLoading.Restart();        // Arrive 센서가 감지되지않을때가지 Conveyor가동 제한 시간
@@ -620,7 +623,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2 + 2:
                     {
-
+                        Data.CurSequence[_seq] = EManual.OUTCONV_UNLOADING; //FmMain 화면에 표시하기 위함
                         // 동작 완료 처리
 
                         _step = STEP_FINISH;

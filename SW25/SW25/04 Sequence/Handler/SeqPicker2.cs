@@ -423,7 +423,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
                     {
-
+                        Data.CurSequence[_seq] = EManual.PICKER2_WAIT; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
                         _step++;
                     }
@@ -621,6 +621,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = (_nPlaceStage == Globals.STAGE_1) ? EManual.PICKER2_PLACE_STAGE1 : EManual.PICKER2_PLACE_STAGE2; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }
@@ -1060,6 +1061,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = (_nPlaceStage == Globals.STAGE_1) ? EManual.PICKER2_PICK_STAGE1 : EManual.PICKER2_PICK_STAGE2; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }
@@ -1984,6 +1986,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER2_PLACE_DRYER; // FmMain 화면에 표시를 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }

@@ -393,6 +393,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.DRYER_WAIT; //FmMain 화면에 표시되는 내용
 
                         _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);          // 회전축을 대기위치로 회전 시킨다.
                         _step++;
@@ -572,6 +573,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 6:              // 회전을 시키도록 한다.
                     {
+                        Data.CurSequence[_seq] = EManual.DRYER_DRY; //FmMain 화면에 표시하기 위함
                         _tmrMove.Restart();     // Timer
 
                         _MoveJog(_axR);         // 회전을 시작한다.
@@ -804,6 +806,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 3:  // Pusher X축을 고속 배출 위치로 보낸다.
                     {
+                        Data.CurSequence[_seq] = EManual.DRYER_SENDOUT; // FmMain 화면에 표시를 위해 지정
 
                         _MoveF(_axX, PosSystem.Handler.Dry_PushFast_X);         // X축을 고속 Push 위치로 이동시킨다.
                         _MoveJog(_axConvR);                                     // Out Conveyor를 가동 시킨다.            

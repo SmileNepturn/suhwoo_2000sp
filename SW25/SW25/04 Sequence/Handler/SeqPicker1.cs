@@ -368,7 +368,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
                     {
-                       
+                        Data.CurSequence[_seq] = EManual.PICKER1_WAIT; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
                         _step++;
                     }
@@ -654,6 +654,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 12:      // InRail Lifter Z 축과 Picker Z축을 동시에 이동 시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER1_PICK_RAIL; // FmMain 화면에  표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);                 // 대기 위치로 올린다.
                         _MoveSingleF(_axisRailZ, PosSystem.Handler.InRail_Wait_Z);      // Lifter Down
                         _step++;
@@ -855,6 +856,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = (_nPlaceStage == Globals.STAGE_1) ? EManual.PICKER1_PLACE_STAGE1 : EManual.PICKER1_PLACE_STAGE2; //FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }
@@ -1038,7 +1040,7 @@ namespace SW25.Sequence
                 case STEP_EXCEPTION1 + 1:
                     {
                         // Table의 진공을 파기하기위해 Eject를 진행한다.
-                        if ( _Func_StageEject(_nPlaceStage, true, true) )          // Table Eject를 실행하여 잔압을 제거한다.\
+                        if ( _Func_StageEject(_nPlaceStage, true, true) )          // Table Eject를 실행하여 잔압을 제거한다.
                         {
                             _step++;
                         }
@@ -1437,6 +1439,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 12:      // Z축을 살짝 들어올린다.
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER1_PICK_STAGE1; // FmMain 화면에 표시를 위함
                         _MoveS(_axZ, _dbPosZ - 10);         // 천천히 Picker를 들어올린다.
                         _step++;
                     }

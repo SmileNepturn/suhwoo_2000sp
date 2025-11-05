@@ -150,8 +150,30 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.INCONV_WAIT:            // In-Conveyor 대기 위치로 이동
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.INCONV_MOVE_UNLOAD:     // In-Conveyor 배출 위치로 이동
+                    _work = Cycle_MoveUnload;
+                    break;
+
+                case EManual.INCONV_LOADING:         // In-Conveyor 제품 Loadding
+                    _work = _Work_Loading;
+                    break;
+
+                case EManual.INCONV_UNLOADING:       // In-Conveyor 제품 InRail로 Unloading
+                    _work = _Work_SendInRail;
+                    break;
+
+                case EManual.INCONV_BARCODE:         // In-Conveyor 제품의 바코드를 읽는 작업
+                    _work = _Work_BarcodeRead;
+                    break;
+
                 default:
                     _Null();
                     break;
@@ -219,6 +241,23 @@ namespace SW25.Sequence
         private void _Work_SendInRail()
         {
             Cycle_SendInRail();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] SendInRail -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
+        /// <summary>
+        /// Conveyor를 Unloaind하는 In-Rail 위치로 이동시켜준다.
+        /// </summary>
+        private void _Work_MoveUnload()
+        {
+            Cycle_MoveUnload();
             if (_done == EDone.Finish)
             {
                 _Log("[WORK] SendInRail -> Stop");
@@ -682,7 +721,7 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
-                        _Log("===== STRIP LOADING START =====");
+                        _Log("===== SEND INRAIL START =====");
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -794,6 +833,82 @@ namespace SW25.Sequence
 
 
 
+
+        /// <summary>
+        /// Unload 위치인 In-Rail 위치로 Rail을 이동시킨다.
+        /// </summary>
+        public void Cycle_MoveUnload()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_CONV_INVALID_SEQUENCE_NUMBER, $"Cycle_MoveUnload() Step:{_step}");
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== MOVE UNLOAD START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+
+                case STEP_START + 2:  // 
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+                        //
+                        // 1. InRail의 자재 감지센서가 감지중이면 동작 불가
+                        // 2. InRail의 Gripper가 Loading 위치에 있는지 확인 
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axY2, PosSystem.Handler.InConv_InRail_Y2);          // InRail 위치에 맞춘다.
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axY2))
+                        {
+                            _step = STEP_FINISH;      // 종료단계
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
 
 
         /// <summary>

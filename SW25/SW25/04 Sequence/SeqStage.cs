@@ -676,6 +676,7 @@ namespace SW25.Sequence
                     {
                         _data.WheelLoss = 0;
                         _data.CurrentStep = 0;
+                        _data.CycleCount = 0;
                         _Log("[WORK] Grinding Pre -> Grind");
                         _work = _Work_Grind;
                         break;
@@ -794,6 +795,7 @@ namespace SW25.Sequence
                     {
                         _isContact = _data.Recipe.IsContactStep;
                         _workStep = 0;
+                        _data.CycleCount = 0;
                         _Log("[WORK] Grinding Wait -> Grind");
                         _work = _Work_Grind;
                         break;
@@ -820,25 +822,28 @@ namespace SW25.Sequence
                         _workStep++;
                         break;
                     }
+                //case 1:
+                //    {
+                //        _Log("[WORK] Grinding Post -> Clean Strip");
+                //        _work = _Work_CleanStrip;
+                //        break;
+                //    }
+
                 case 1:
-                    {
-                        _Log("[WORK] Grinding Post -> Clean Strip");
-                        _work = _Work_CleanStrip;
-                        break;
-                    }
-                case 2:
                     {
                         _Log("[WORK] Grinding Post -> Measure Probe After");
                         _work = _Work_MeasureProbe;
                         break;
                     }
-                case 3:
+
+                case 2:
                     {
                         _Log("[WORK] Grinding Post -> Measure Laser After");
                         _work = _Work_MeasureLaser;
                         break;
                     }
-                case 4:
+
+                case 3:
                     {
                         _workReturn = null;
                         _data.CurrentStep = 0;
@@ -1239,7 +1244,7 @@ namespace SW25.Sequence
         private void _Work_MeasureOrigin()
         {
             Data.CurSequence[_seq] = EManual.GRD_MEASURE_ORIGIN;
-            Cycle_MeasureMeca();
+            Cycle_MeasureOrigin();
             if (_done == EDone.Finish)
             {
                 if (State == EState.ToSTOP)
@@ -3193,6 +3198,13 @@ namespace SW25.Sequence
 
         public void Cycle_MeasureProbe(string key)
         {
+            // 동작중 실시간 체크
+            if (!IoUnitManager.Get(_TABLE_VACCUM).Check(true))
+            {
+                _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
+                _Error(EErr.STAGE1_TABLE_VACUUM_ERROR, "A problem has occurred with the table vacuum during grinding.");
+            }
+
             switch (_step)
             {
                 default:
@@ -4659,12 +4671,12 @@ namespace SW25.Sequence
         public void Cycle_MeasureLaser(string key)
         {
             // 동작중 실시간 체크
-            if (!IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Check(true) )
-                // || !IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Check(true))
+            if ( !IoUnitManager.Get(_TABLE_VACCUM).Check(true) )
             {
                 _err = EErr.STAGE1_TABLE_VACUUM_ERROR;
                 _errTxt = "A problem has occurred with the table vacuum during grinding.";
                 _Log($"Vacuum 1 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM1)} MPa  Vacuum 2 : {Io.GetAnalog(EIo.AI_TABLE_VACUUM2)} MPa");
+                _Error(EErr.STAGE1_TABLE_VACUUM_ERROR, "A problem has occurred with the table vacuum during grinding.");
             }
 
             if (_err != EErr.NONE)
@@ -5300,7 +5312,7 @@ namespace SW25.Sequence
             }
         }
 
-        public void Cycle_MeasureMeca()
+        public void Cycle_MeasureOrigin()
         {
             if (Check_TSetterOverloadDetect())
             {
@@ -5318,7 +5330,7 @@ namespace SW25.Sequence
 
                 case STEP_START:    // [공통] 시작
                     {
-                        _Log("===== MECA MEASURE START =====");
+                        _Log("===== ORIGIN MEASURE START =====");
 
                         _data.IsMeca = false;
 
@@ -5478,6 +5490,13 @@ namespace SW25.Sequence
                         // 테이블과 핀의 높이차
                         _data.GapTs2Tbl = SwMath.Sub(_prbValue, PosBase.Grinds[_number].Val_Pin2Prb);
                         _Log($"Height difference between toolsetter and table:{_data.GapTs2Tbl}mm");
+
+                        if (Data.Mst.TsTblGap >= _data.GapTs2Tbl)
+                        {
+                            _err = EErr.STAGE1_TS_TABLE_GAP_LIMIT_OVER;
+                            _errTxt = "The height difference between the tool setter and the table is below the limit.";
+                        }
+
                         _step = STEP_FINAL;
                         break;
                     }

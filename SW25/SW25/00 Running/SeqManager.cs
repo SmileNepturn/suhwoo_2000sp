@@ -89,6 +89,9 @@ namespace SW25
         PICKER2_PLACE_DRYER,        // Picker 2 Dryer에 제품을 내려놓는다.
         PICKER2_BEFORE_CHECK,       // Picker 2 Dryer에 제품을 내려놓기전 Vision 검사
         PICKER2_AFTER_CHECK,        // Picker 2 Dryer에 제품을 내려놓은 후 Vision 검사
+        PICKER2_SPONGE_STRIP,       // Picker 2 Strip 밑면 Sponge Clean
+        PICKER2_SPONGE_PICKER,      // Picker 2 Pickker 밑면 Sponge Clean
+        PICKER2_BOTTOM_CLEAN,       // Picker 2 Strip Bottom clean 
 
         // Dryer
         DRYER_WAIT,             // Dryer 대기 위치로 이동
@@ -573,14 +576,24 @@ namespace SW25
             {
                 Error.Set(EErr.MAIN_POWER_PUMP_OFF, "The pump unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            //old else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            else if (IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Check(true, 3000) == EIoUnitStatus.ERROR)
             {
-                if (Data.State == EState.IDLE)
-                { 
-                    Spindle.Manager.GetSpl(0).Stop(); 
-                }
+                // if (Data.State == EState.IDLE)
+                // { 
+                Spindle.Manager.GetSpl(0).Stop(); 
+                // }
 
                 Error.Set(EErr.STAGE1_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
+            }
+            else if (IoUnitManager.Get(EIoUnitID.SPINDLE2_COOLANT).Check(true, 3000) == EIoUnitStatus.ERROR)
+            {
+                // if (Data.State == EState.IDLE)
+                // { 
+                Spindle.Manager.GetSpl(1).Stop();
+                // }
+
+                Error.Set(EErr.STAGE2_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
             }
             else if (Data.State == EState.IDLE)
             {

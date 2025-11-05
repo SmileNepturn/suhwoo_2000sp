@@ -145,15 +145,31 @@ namespace SW25.Sequence
             }
         }
 
+        // Manual 동작 분류 실행
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.DRYER_WAIT:             // Dryer 대기 위치로 이동:
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.DRYER_DRY:              // Dryer 건조 기능 수행
+                    _work = _Work_RunDry;
+                    break;
+
+                case EManual.DRYER_SENDOUT:          // Dryer 자재를 Out Conveyor로 Unloading 한다.
+                    _work = _Work_SendOut;
+                    break;
+
                 default:
                     _Null();
                     break;
             }
         }
+
 
         /// <summary>
         /// 대기 위치로 이동한다.

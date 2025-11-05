@@ -150,8 +150,30 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.INRAIL_WAIT:            // InRail 대기 위치로 이동
+                    _work = _Work_Wait;
+                    break;
+
+                //case EManual.INRAIL_MOVE_LOAD:       // InRail 제품을 받아들이는 위치로 이동
+                //    _work = Cycle_MoveUnload;
+                //    break;
+
+                //case EManual.INRAIL_LOADING:         // InRail 제품을 받는 동장
+                //    _work = _Work_Loading;
+                //    break;
+
+                //case EManual.INRAIL_ALIGN:           // InRail 제품을 정위치로 정렬
+                //    _work = _Work_SendInRail;
+                //    break;
+
+                //case EManual.INRAIL_BARCODE:         // InRail 제품의 바ㅏ코드를 읽는 작업
+                //    _work = _Work_BarcodeRead;
+                //    break;
+
                 default:
                     _Null();
                     break;

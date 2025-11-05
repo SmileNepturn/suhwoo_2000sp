@@ -10,7 +10,7 @@ namespace SW25.Files
     public class Master
     {
         public bool IsSplLoadContact = false;
-        public bool IsVirtualGrinding = true;
+        public bool IsVirtualGrinding = false;
         public double VirtualGrindingDepth = 70;
 
         /// <summary>
@@ -20,6 +20,7 @@ namespace SW25.Files
         /// 파일에서 역순으로 저장하고 싶을때 사용
         /// </summary>
         public bool IsProbeCsvReverse = false;
+        public double TsTblGap = 0.4;
 
         public void Save()
         {

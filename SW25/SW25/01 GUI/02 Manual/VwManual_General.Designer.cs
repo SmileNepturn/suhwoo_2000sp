@@ -34,6 +34,7 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_General));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.lbl_Name = new System.Windows.Forms.Label();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.btn_Homming = new System.Windows.Forms.Button();
@@ -57,7 +58,6 @@ namespace SW25.GUI
             this.lbl_Stage1 = new SwComponent.ExLabel();
             this.pnl_OutConv = new System.Windows.Forms.Panel();
             this.btn_WarmUp = new System.Windows.Forms.Button();
-            this.lbl_Name = new System.Windows.Forms.Label();
             this.pnl_View.SuspendLayout();
             this.pnl_All.SuspendLayout();
             this.SuspendLayout();
@@ -92,6 +92,18 @@ namespace SW25.GUI
             this.pnl_View.Name = "pnl_View";
             this.pnl_View.Size = new System.Drawing.Size(1570, 920);
             this.pnl_View.TabIndex = 189;
+            // 
+            // lbl_Name
+            // 
+            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
+            this.lbl_Name.Name = "lbl_Name";
+            this.lbl_Name.Size = new System.Drawing.Size(174, 60);
+            this.lbl_Name.TabIndex = 516;
+            this.lbl_Name.Text = "GENERAL";
+            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // button3
             // 
@@ -470,18 +482,6 @@ namespace SW25.GUI
             this.btn_WarmUp.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_WarmUp.UseVisualStyleBackColor = false;
             this.btn_WarmUp.Click += new System.EventHandler(this.btn_WarmUp_Click);
-            // 
-            // lbl_Name
-            // 
-            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
-            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Name.Location = new System.Drawing.Point(10, 10);
-            this.lbl_Name.Name = "lbl_Name";
-            this.lbl_Name.Size = new System.Drawing.Size(174, 60);
-            this.lbl_Name.TabIndex = 516;
-            this.lbl_Name.Text = "GENERAL";
-            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // VwManual_General
             // 

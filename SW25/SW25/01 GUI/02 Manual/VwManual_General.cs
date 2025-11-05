@@ -18,6 +18,12 @@ namespace SW25.GUI
         public VwManual_General() : base()
         {
             InitializeComponent();
+
+            //사진이 많아 버퍼링 걸리는걸 줄이기 위해 사용
+            this.DoubleBuffered = true;
+            this.SetStyle(ControlStyles.AllPaintingInWmPaint |
+                          ControlStyles.UserPaint |
+                          ControlStyles.OptimizedDoubleBuffer, true);
         }
 
         public void Open()

@@ -178,7 +178,7 @@ namespace SW25.GUI
             this.checkBox6.Size = new System.Drawing.Size(120, 130);
             this.checkBox6.TabIndex = 547;
             this.checkBox6.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox6.Text = "90° ROTATION";
+            this.checkBox6.Text = "0° ROTATION";
             this.checkBox6.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.checkBox6.UseVisualStyleBackColor = false;
             // 
@@ -199,7 +199,7 @@ namespace SW25.GUI
             this.checkBox5.Size = new System.Drawing.Size(120, 130);
             this.checkBox5.TabIndex = 546;
             this.checkBox5.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox5.Text = "90° ROTATION";
+            this.checkBox5.Text = "0° ROTATION";
             this.checkBox5.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.checkBox5.UseVisualStyleBackColor = false;
             // 

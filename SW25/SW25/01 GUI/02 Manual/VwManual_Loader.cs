@@ -122,12 +122,20 @@ namespace SW25.GUI
         {
             Button btn = sender as Button;
             EManual manual = (EManual)btn.Tag;
+
             if (btn != null && btn.Name.ToLower().Contains("inconv"))
-            { _seg = ESequence.INCONV; }
+            { 
+                _seg = ESequence.INCONV; 
+            }
             else if (btn != null && btn.Name.ToLower().Contains("inrail"))
-            { _seg = ESequence.INRAIL; }
+            { 
+                _seg = ESequence.INRAIL; 
+            }
             else
-            { MessageBox.Show("Button connection failed."); }
+            { 
+                MessageBox.Show("Button connection failed."); 
+            }
+
             // Manual 동작 지정
             SeqManager.Manual(_seg, manual);
         }

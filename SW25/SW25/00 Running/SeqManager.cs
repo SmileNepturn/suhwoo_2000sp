@@ -127,6 +127,9 @@ namespace SW25
 
         private static bool _isShow = false;
 
+        private static int _nManualSeq = -1;
+        public static int CurrentManualSeq => _nManualSeq;     // 현재 Manual 실행중인 Sequence
+
 
         /// <summary>
         /// 지정 시퀀스에서 사용하는 축의 List를 조회한다.
@@ -305,6 +308,8 @@ namespace SW25
                 Error.Set(err, "");
                 return;
             }
+
+            _nManualSeq = (int)seq;             // 현재 Manual 수행중인 시퀀스
 
             _seqMap[seq].Start(manual);
             _isChekcFinish = true;

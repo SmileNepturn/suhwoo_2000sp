@@ -158,21 +158,21 @@ namespace SW25.Sequence
                     _work = _Work_Wait;
                     break;
 
-                //case EManual.INRAIL_MOVE_LOAD:       // InRail 제품을 받아들이는 위치로 이동
-                //    _work = Cycle_MoveUnload;
-                //    break;
+                case EManual.INRAIL_MOVE_LOAD:       // InRail 제품을 받아들이는 위치로 이동
+                    _work = _Work_LoadWait;
+                    break;
 
-                //case EManual.INRAIL_LOADING:         // InRail 제품을 받는 동장
-                //    _work = _Work_Loading;
-                //    break;
+                case EManual.INRAIL_LOADING:         // InRail 제품을 받는 동장
+                    _work = _Work_Loading;
+                    break;
 
-                //case EManual.INRAIL_ALIGN:           // InRail 제품을 정위치로 정렬
-                //    _work = _Work_SendInRail;
-                //    break;
+                case EManual.INRAIL_ALIGN:           // InRail 제품을 정위치로 정렬
+                    _work = _Work_Align;
+                    break;
 
-                //case EManual.INRAIL_BARCODE:         // InRail 제품의 바ㅏ코드를 읽는 작업
-                //    _work = _Work_BarcodeRead;
-                //    break;
+                case EManual.INRAIL_BARCODE:         // InRail 제품의 바코드를 읽는 작업
+                    _work = _Work_ReadBarcode;
+                    break;
 
                 default:
                     _Null();
@@ -196,6 +196,25 @@ namespace SW25.Sequence
                 _work = null; 
             }
         }
+
+
+        /// <summary>
+        /// 제품을 받을 수 있도록 Gripper를 Load 대기위치로 이동시킨다.
+        /// </summary>
+        private void _Work_LoadWait()
+        {
+            Cycle_LoadWait();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] LoadWait -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
 
 
         /// <summary>
@@ -243,6 +262,23 @@ namespace SW25.Sequence
             if (_done == EDone.Finish)
             {
                 _Log("[WORK] Unloading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            {
+                _work = null;
+            }
+        }
+
+        /// <summary>
+        /// 제품의 바코드를 읽는 처리를 수행한다.
+        /// </summary>
+        private void _Work_ReadBarcode()
+        {
+            Cycle_ReadBarcode();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Align -> Stop");
                 Stop();
             }
             else if (_done == EDone.Error)
@@ -1190,6 +1226,191 @@ namespace SW25.Sequence
 
 
 
+
+
+        // 아직 미구현, 바코드가 어던식으로 인쇄되는지 미정으로 스펙이 확정되면 그에맞게 구현 필요 2025-11-05
+
+        /// <summary>
+        /// In Conveyor와 연계동작으로 Barcode를 읽는다.
+        /// </summary>
+        public void Cycle_ReadBarcode()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.IN_RAIL_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== READ BARCODE START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step = STEP_READY; }
+                        break;
+                    }
+
+
+                case STEP_READY:            // 작업 전 Interlock check
+                    {
+                        // 1. Lifter 진공이 흡착되어있는가 ? 제품이 존재하는가 ?
+                        // 2. Lifter 가 Wait 위치에 있는가 ?
+                        //
+                        // 3. Gripper에 자재가 감지되는가 ? 감지가 되어야 수행가능
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+                        // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
+
+                        //old _MoveS(_axX, PosSystem.Handler.InRail_Ready_X + 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
+                        _MoveSI(_axX, 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 1:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // Gripper Clamp 지령
+                    {
+                        // Clamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(true, true))
+                        {
+                            _step++;       // Gripper를 Clamp 하였다.
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:
+                    {
+                        // 이동 명령 지령
+                        _MoveF(_axX, PosSystem.Handler.InRail_Align_X);     // Gripper를 Unloading이 가능한 위치로 이동 시킨다.
+                        _MoveJog(_axConvR);                                  // In Conveyor의 R축을 Jog 이동을 지령한다.
+
+                        _step++;
+                    }
+                    break;
+
+                case STEP_ACTION1 + 4:  // Gripper Loading Ready 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if (!Check_GripperDetect())
+                        {
+                            _MoveStop();                            // 모든 축을 정지 시킨다.
+
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_LOADING_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _MoveStop(_axConvR);                            // Conveyor도 정지 시킨다.
+                            _step++;                             // 완료 처리로
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:  // Gripper Align 위치 이동 완료 확인
+                    {
+
+                        //
+                        // Gripper의 자재 감지센서가 지속적으로 감지되고 있는지 Check한다./
+                        if (!Check_GripperDetect())
+                        {
+                            _Log("Gripper In-Sensor Not Detect error");
+
+                            // 제품 Loading 중 In Rail의 Gripper에 제품 감지가 되지 않는다.
+                            _Error(EErr.IN_RAIL_LOADING_ERROR, "Gripper In Sensor Not Detected");                  // In Rail에서 제품 Loading에 실패
+                            break;
+                        }
+
+                        // 제품이 감지되고 있으면 정상으로 Loading 되었다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 6:  // Gripper Unclamp 지령
+                    {
+                        // UnClamp 완료가 되면 다음 Step으로 넘어간다.
+                        if (_Func_GripperClamp(false, true))
+                        {
+                            _step++;       // Gripper를 UnClamp 하였다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 7:
+                    {
+                        _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper를 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:  // Gripper Wait 위치 이동 완료 확인
+                    {
+                        // 축 이동 완료 확인
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINAL;
+                        }
+                    }
+                    break;
+
+
+                case STEP_FINAL:  // 제품 Loading 완료 처리
+                    {
+
+                        _step = STEP_FINISH;
+                    }
+                    break;
+
+
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== READ BARCODE FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
 
         /// <summary>
         /// 사이클 함수의 종료 루틴

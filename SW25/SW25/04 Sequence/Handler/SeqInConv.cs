@@ -159,7 +159,7 @@ namespace SW25.Sequence
                     break;
 
                 case EManual.INCONV_MOVE_UNLOAD:     // In-Conveyor 배출 위치로 이동
-                    _work = Cycle_MoveUnload;
+                    _work = _Work_MoveUnload;
                     break;
 
                 case EManual.INCONV_LOADING:         // In-Conveyor 제품 Loadding

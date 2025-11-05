@@ -381,6 +381,9 @@ namespace SW25
                     case EManual.PICKER2_PLACE_DRYER:   return "PICKER2 PLACE DRYER";           // Picker 2 Dryer에 제품을 내려놓는다.
                     case EManual.PICKER2_BEFORE_CHECK:  return "PICKER2 BEFORE VISION CHECK";   // Picker 2 Dryer에 제품을 내려놓기전 Vision 검사
                     case EManual.PICKER2_AFTER_CHECK:   return "PICKER2 AFTER VISON CHECK";     // Picker 2 Dryer에 제품을 내려놓은 후 Vision 검사
+                    case EManual.PICKER2_SPONGE_STRIP:  return "PICKER2 STRIP SPONGE CLEAN";    // Picker 2 Strip 밑면 Sponge Clean
+                    case EManual.PICKER2_SPONGE_PICKER: return "PICKER2 PICKER SPONGE CLEAN";   // Picker 2 Pickker 밑면 Sponge Clean
+                    case EManual.PICKER2_BOTTOM_CLEAN:  return "PICKER2 BOTTOM CLEAN";          // Picker 2 Strip Bottom clean 
 
                     // Dryer
                     case EManual.DRYER_WAIT:            return "DRYER MOVE WAIT";               // Dryer 대기 위치로 이동

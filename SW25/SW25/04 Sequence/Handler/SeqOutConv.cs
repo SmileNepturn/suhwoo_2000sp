@@ -146,8 +146,26 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.OUTCONV_WAIT:           // Out-Conveyor 대기 위치로 이동
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.OUTCONV_MOVE_UNLOAD:    // Out-Conveyor 배출 위치로 이동
+                    _work = _Work_Loading;
+                    break;
+
+                case EManual.OUTCONV_LOADING:        // Out-Conveyor 제품을 Conveyor에 받아들인다.
+                    _work = _Work_Loading;
+                    break;
+
+                case EManual.OUTCONV_UNLOADING:      // Out-Conveyor 제품을 다음 설비로 내보낸다.
+                    _work = _Work_SendOut;
+                    break;
+
                 default:
                     _Null();
                     break;
@@ -169,6 +187,22 @@ namespace SW25.Sequence
             { _work = null; }
         }
 
+
+
+        /// <summary>
+        /// 제품을 Dryer로부터 받아온다.
+        /// </summary>
+        private void _Work_Loading()
+        {
+            Cycle_Loading();
+            if (_done == EDone.Finish)
+            {
+                _Log("[WORK] Loading -> Stop");
+                Stop();
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
 
         /// <summary>
         /// 제품을 다음 설비로 내보낸다.

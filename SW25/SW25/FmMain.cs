@@ -187,7 +187,9 @@ namespace SW25
         private void _timer_Tick(object sender, EventArgs e)
         {
             lbl_State.Text = Data.State.ToString();
+            //lbl_Sub.Text = SeqManager.GetManualName(Data.CurSequence[ESequence.STAGE1]);
             lbl_Sub.Text = SeqManager.GetManualName(Data.CurSequence[ESequence.STAGE1]);
+
             lbl_Date.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];

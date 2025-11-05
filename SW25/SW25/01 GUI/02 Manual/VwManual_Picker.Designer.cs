@@ -34,6 +34,8 @@ namespace SW25.GUI
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwManual_Picker));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_View = new System.Windows.Forms.Panel();
+            this.checkBox6 = new System.Windows.Forms.CheckBox();
+            this.checkBox5 = new System.Windows.Forms.CheckBox();
             this.exLabel22 = new SwComponent.ExLabel2();
             this.lbl_Loadcell_Low2 = new SwComponent.ExLabel2();
             this.lbl_Air2 = new SwComponent.ExLabel2();
@@ -68,6 +70,7 @@ namespace SW25.GUI
             this.btn_BottomCleaning_Picker2 = new System.Windows.Forms.Button();
             this.btn_DryCheck_Picker2 = new System.Windows.Forms.Button();
             this.btn_PickUpStage1_Picker2 = new System.Windows.Forms.Button();
+            this.btn_SpongeCleaning_Picker2 = new System.Windows.Forms.Button();
             this.btn_PlaceStage2_Picker2 = new System.Windows.Forms.Button();
             this.exLabel3 = new SwComponent.ExLabel();
             this.checkBox4 = new System.Windows.Forms.CheckBox();
@@ -93,9 +96,6 @@ namespace SW25.GUI
             this.lbl_Loadcell_High = new SwComponent.ExLabel2();
             this.lbl_Loadcell_Normal = new SwComponent.ExLabel2();
             this.lbl_Loadcell = new SwComponent.ExLabel2();
-            this.btn_SpongeCleaning_Picker2 = new System.Windows.Forms.Button();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.checkBox6 = new System.Windows.Forms.CheckBox();
             this.pnl_Base.SuspendLayout();
             this.pnl_View.SuspendLayout();
             this.exPanel1.SuspendLayout();
@@ -160,6 +160,48 @@ namespace SW25.GUI
             this.pnl_View.Name = "pnl_View";
             this.pnl_View.Size = new System.Drawing.Size(1565, 920);
             this.pnl_View.TabIndex = 189;
+            // 
+            // checkBox6
+            // 
+            this.checkBox6.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox6.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox6.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox6.FlatAppearance.BorderSize = 2;
+            this.checkBox6.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox6.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox6.Image = ((System.Drawing.Image)(resources.GetObject("checkBox6.Image")));
+            this.checkBox6.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.checkBox6.Location = new System.Drawing.Point(1276, 765);
+            this.checkBox6.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox6.Name = "checkBox6";
+            this.checkBox6.Size = new System.Drawing.Size(120, 130);
+            this.checkBox6.TabIndex = 547;
+            this.checkBox6.Tag = "TABLE\\nVACUUM\\n";
+            this.checkBox6.Text = "90° ROTATION";
+            this.checkBox6.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.checkBox6.UseVisualStyleBackColor = false;
+            // 
+            // checkBox5
+            // 
+            this.checkBox5.Appearance = System.Windows.Forms.Appearance.Button;
+            this.checkBox5.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.checkBox5.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.checkBox5.FlatAppearance.BorderSize = 2;
+            this.checkBox5.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
+            this.checkBox5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox5.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.checkBox5.Image = ((System.Drawing.Image)(resources.GetObject("checkBox5.Image")));
+            this.checkBox5.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.checkBox5.Location = new System.Drawing.Point(601, 765);
+            this.checkBox5.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.checkBox5.Name = "checkBox5";
+            this.checkBox5.Size = new System.Drawing.Size(120, 130);
+            this.checkBox5.TabIndex = 546;
+            this.checkBox5.Tag = "TABLE\\nVACUUM\\n";
+            this.checkBox5.Text = "90° ROTATION";
+            this.checkBox5.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.checkBox5.UseVisualStyleBackColor = false;
             // 
             // exLabel22
             // 
@@ -633,6 +675,7 @@ namespace SW25.GUI
             this.btn_PickUpStage2_Picker2.Text = "Pick Up Stage2";
             this.btn_PickUpStage2_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PickUpStage2_Picker2.UseVisualStyleBackColor = false;
+            this.btn_PickUpStage2_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_Wait_Picker2
             // 
@@ -651,7 +694,7 @@ namespace SW25.GUI
             this.btn_Wait_Picker2.TabIndex = 473;
             this.btn_Wait_Picker2.Text = "MOVE WAIT";
             this.btn_Wait_Picker2.UseVisualStyleBackColor = false;
-            this.btn_Wait_Picker2.Click += new System.EventHandler(this.button5_Click);
+            this.btn_Wait_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_Stop_Picker2
             // 
@@ -689,7 +732,7 @@ namespace SW25.GUI
             this.btn_BottomCleaning_Picker2.Text = "Bottom Cleaning";
             this.btn_BottomCleaning_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_BottomCleaning_Picker2.UseVisualStyleBackColor = false;
-            this.btn_BottomCleaning_Picker2.Click += new System.EventHandler(this.button4_Click);
+            this.btn_BottomCleaning_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_DryCheck_Picker2
             // 
@@ -710,6 +753,7 @@ namespace SW25.GUI
             this.btn_DryCheck_Picker2.Text = "Check Dryer";
             this.btn_DryCheck_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_DryCheck_Picker2.UseVisualStyleBackColor = false;
+            this.btn_DryCheck_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_PickUpStage1_Picker2
             // 
@@ -730,6 +774,28 @@ namespace SW25.GUI
             this.btn_PickUpStage1_Picker2.Text = "PickUp Stage1";
             this.btn_PickUpStage1_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PickUpStage1_Picker2.UseVisualStyleBackColor = false;
+            this.btn_PickUpStage1_Picker2.Click += new System.EventHandler(this.btn_Click);
+            // 
+            // btn_SpongeCleaning_Picker2
+            // 
+            this.btn_SpongeCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
+            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderSize = 0;
+            this.btn_SpongeCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SpongeCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.btn_SpongeCleaning_Picker2.ForeColor = System.Drawing.Color.White;
+            this.btn_SpongeCleaning_Picker2.Image = ((System.Drawing.Image)(resources.GetObject("btn_SpongeCleaning_Picker2.Image")));
+            this.btn_SpongeCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btn_SpongeCleaning_Picker2.Location = new System.Drawing.Point(1232, 423);
+            this.btn_SpongeCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_SpongeCleaning_Picker2.Name = "btn_SpongeCleaning_Picker2";
+            this.btn_SpongeCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btn_SpongeCleaning_Picker2.Size = new System.Drawing.Size(146, 110);
+            this.btn_SpongeCleaning_Picker2.TabIndex = 510;
+            this.btn_SpongeCleaning_Picker2.Text = "Sponge Cleaning";
+            this.btn_SpongeCleaning_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btn_SpongeCleaning_Picker2.UseVisualStyleBackColor = false;
+            this.btn_SpongeCleaning_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_PlaceStage2_Picker2
             // 
@@ -750,6 +816,7 @@ namespace SW25.GUI
             this.btn_PlaceStage2_Picker2.Text = "Place Stage2";
             this.btn_PlaceStage2_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PlaceStage2_Picker2.UseVisualStyleBackColor = false;
+            this.btn_PlaceStage2_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // exLabel3
             // 
@@ -854,7 +921,7 @@ namespace SW25.GUI
             this.btn_PlaceDry_Picker2.Text = "Place Dry";
             this.btn_PlaceDry_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PlaceDry_Picker2.UseVisualStyleBackColor = false;
-            this.btn_PlaceDry_Picker2.Click += new System.EventHandler(this.button1_Click);
+            this.btn_PlaceDry_Picker2.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_PlaceStage1_Picker1
             // 
@@ -875,7 +942,7 @@ namespace SW25.GUI
             this.btn_PlaceStage1_Picker1.Text = "Place Stage1";
             this.btn_PlaceStage1_Picker1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PlaceStage1_Picker1.UseVisualStyleBackColor = false;
-            this.btn_PlaceStage1_Picker1.Click += new System.EventHandler(this.button2_Click);
+            this.btn_PlaceStage1_Picker1.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_Stop_Picker1
             // 
@@ -894,7 +961,6 @@ namespace SW25.GUI
             this.btn_Stop_Picker1.TabIndex = 465;
             this.btn_Stop_Picker1.Text = "STOP";
             this.btn_Stop_Picker1.UseVisualStyleBackColor = false;
-            this.btn_Stop_Picker1.Click += new System.EventHandler(this.btn_stop_Click);
             // 
             // btn_PickUpRail_Picker1
             // 
@@ -915,7 +981,7 @@ namespace SW25.GUI
             this.btn_PickUpRail_Picker1.Text = "Pick Up Rail";
             this.btn_PickUpRail_Picker1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_PickUpRail_Picker1.UseVisualStyleBackColor = false;
-            this.btn_PickUpRail_Picker1.Click += new System.EventHandler(this.btn_TClean_Click);
+            this.btn_PickUpRail_Picker1.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_Wait_Picker1
             // 
@@ -934,7 +1000,7 @@ namespace SW25.GUI
             this.btn_Wait_Picker1.TabIndex = 466;
             this.btn_Wait_Picker1.Text = "MOVE WAIT";
             this.btn_Wait_Picker1.UseVisualStyleBackColor = false;
-            this.btn_Wait_Picker1.Click += new System.EventHandler(this.btn_Wait_Click);
+            this.btn_Wait_Picker1.Click += new System.EventHandler(this.btn_Click);
             // 
             // checkBox1
             // 
@@ -1216,68 +1282,6 @@ namespace SW25.GUI
             this.lbl_Loadcell.TabIndex = 524;
             this.lbl_Loadcell.Text = "Loadcell ";
             this.lbl_Loadcell.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_SpongeCleaning_Picker2
-            // 
-            this.btn_SpongeCleaning_Picker2.BackColor = System.Drawing.Color.Gray;
-            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.btn_SpongeCleaning_Picker2.FlatAppearance.BorderSize = 0;
-            this.btn_SpongeCleaning_Picker2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_SpongeCleaning_Picker2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_SpongeCleaning_Picker2.ForeColor = System.Drawing.Color.White;
-            this.btn_SpongeCleaning_Picker2.Image = ((System.Drawing.Image)(resources.GetObject("btn_SpongeCleaning_Picker2.Image")));
-            this.btn_SpongeCleaning_Picker2.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btn_SpongeCleaning_Picker2.Location = new System.Drawing.Point(1232, 423);
-            this.btn_SpongeCleaning_Picker2.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.btn_SpongeCleaning_Picker2.Name = "btn_SpongeCleaning_Picker2";
-            this.btn_SpongeCleaning_Picker2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
-            this.btn_SpongeCleaning_Picker2.Size = new System.Drawing.Size(146, 110);
-            this.btn_SpongeCleaning_Picker2.TabIndex = 510;
-            this.btn_SpongeCleaning_Picker2.Text = "Sponge Cleaning";
-            this.btn_SpongeCleaning_Picker2.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btn_SpongeCleaning_Picker2.UseVisualStyleBackColor = false;
-            // 
-            // checkBox5
-            // 
-            this.checkBox5.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox5.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox5.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox5.FlatAppearance.BorderSize = 2;
-            this.checkBox5.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox5.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox5.Image = ((System.Drawing.Image)(resources.GetObject("checkBox5.Image")));
-            this.checkBox5.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.checkBox5.Location = new System.Drawing.Point(601, 765);
-            this.checkBox5.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(120, 130);
-            this.checkBox5.TabIndex = 546;
-            this.checkBox5.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox5.Text = "90° ROTATION";
-            this.checkBox5.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.checkBox5.UseVisualStyleBackColor = false;
-            // 
-            // checkBox6
-            // 
-            this.checkBox6.Appearance = System.Windows.Forms.Appearance.Button;
-            this.checkBox6.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.checkBox6.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.checkBox6.FlatAppearance.BorderSize = 2;
-            this.checkBox6.FlatAppearance.CheckedBackColor = System.Drawing.Color.Lime;
-            this.checkBox6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.checkBox6.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.checkBox6.Image = ((System.Drawing.Image)(resources.GetObject("checkBox6.Image")));
-            this.checkBox6.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.checkBox6.Location = new System.Drawing.Point(1276, 765);
-            this.checkBox6.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
-            this.checkBox6.Name = "checkBox6";
-            this.checkBox6.Size = new System.Drawing.Size(120, 130);
-            this.checkBox6.TabIndex = 547;
-            this.checkBox6.Tag = "TABLE\\nVACUUM\\n";
-            this.checkBox6.Text = "90° ROTATION";
-            this.checkBox6.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.checkBox6.UseVisualStyleBackColor = false;
             // 
             // VwManual_Picker
             // 

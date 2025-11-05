@@ -17,9 +17,17 @@ namespace SW25.GUI
     
     public partial class VwManual_Dryer : UserControl, IViewControl
     {
+        private ESequence _seg;
         public VwManual_Dryer() : base()
         {
             InitializeComponent();
+
+            btn_Wait_Dry.Tag = EManual.DRYER_WAIT;
+            btn_RunDry_Dry.Tag = EManual.DRYER_DRY;
+            btn_SendOut_Dry.Tag = EManual.DRYER_SENDOUT;
+
+            btn_Wait_OutConveyor.Tag = EManual.OUTCONV_WAIT;
+            btn_SendOut_OutConveyor.Tag = EManual.OUTCONV_UNLOADING;
         }
 
         public void Open()
@@ -105,6 +113,18 @@ namespace SW25.GUI
         {
 
         }
-
+        private void btn_Click(object sender, EventArgs e) 
+        {
+            Button btn = sender as Button;
+            EManual manual = (EManual)btn.Tag;
+            if (btn != null && btn.Name.ToLower().Contains("dry")) 
+            { _seg = ESequence.DRYER; } 
+            else if (btn != null && btn.Name.ToLower().Contains("outconveyor")) 
+            { _seg = ESequence.OUTCONV; }
+            else
+            { MessageBox.Show("Button connection failed."); }
+            // Manual 동작 지정
+            SeqManager.Manual(_seg, manual);
+        }
     }
 }

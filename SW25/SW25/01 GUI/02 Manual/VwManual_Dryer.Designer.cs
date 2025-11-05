@@ -402,6 +402,7 @@ namespace SW25.GUI
             this.btn_SendOut_OutConveyor.Text = "Send Out";
             this.btn_SendOut_OutConveyor.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_SendOut_OutConveyor.UseVisualStyleBackColor = false;
+            this.btn_SendOut_OutConveyor.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_stop_Dry
             // 
@@ -438,6 +439,7 @@ namespace SW25.GUI
             this.btn_Wait_Dry.TabIndex = 467;
             this.btn_Wait_Dry.Text = "MOVE WAIT";
             this.btn_Wait_Dry.UseVisualStyleBackColor = false;
+            this.btn_Wait_Dry.Click += new System.EventHandler(this.btn_Click);
             // 
             // exPanel3
             // 
@@ -602,6 +604,7 @@ namespace SW25.GUI
             this.btn_Wait_OutConveyor.TabIndex = 468;
             this.btn_Wait_OutConveyor.Text = "MOVE WAIT";
             this.btn_Wait_OutConveyor.UseVisualStyleBackColor = false;
+            this.btn_Wait_OutConveyor.Click += new System.EventHandler(this.btn_Click);
             // 
             // exPanel9
             // 
@@ -768,6 +771,7 @@ namespace SW25.GUI
             this.btn_SendOut_Dry.Text = "Send Out";
             this.btn_SendOut_Dry.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_SendOut_Dry.UseVisualStyleBackColor = false;
+            this.btn_SendOut_Dry.Click += new System.EventHandler(this.btn_Click);
             // 
             // btn_RunDry_Dry
             // 
@@ -788,6 +792,7 @@ namespace SW25.GUI
             this.btn_RunDry_Dry.Text = "Run Dry";
             this.btn_RunDry_Dry.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_RunDry_Dry.UseVisualStyleBackColor = false;
+            this.btn_RunDry_Dry.Click += new System.EventHandler(this.btn_Click);
             // 
             // exLabel2
             // 

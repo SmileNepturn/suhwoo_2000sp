@@ -15,10 +15,21 @@ namespace SW25.GUI
     
     public partial class VwManual_Picker : UserControl, IViewControl
     {
+        private ESequence _seg;
         public VwManual_Picker() : base()
         {
             InitializeComponent();
 
+            btn_PickUpRail_Picker1.Tag = EManual.PICKER1_PICK_RAIL;
+            btn_PlaceStage1_Picker1.Tag = EManual.PICKER1_PLACE_STAGE1;
+            btn_Wait_Picker1.Tag = EManual.PICKER1_WAIT;
+
+            btn_Wait_Picker2.Tag = EManual.PICKER2_WAIT;
+            btn_PickUpStage1_Picker2.Tag = EManual.PICKER2_PICK_STAGE1;
+            btn_PlaceStage2_Picker2.Tag = EManual.PICKER2_PLACE_STAGE2;
+            btn_PickUpStage2_Picker2.Tag = EManual.PICKER2_PICK_STAGE2;
+            btn_DryCheck_Picker2.Tag = EManual.PICKER2_BEFORE_CHECK;
+            btn_PlaceDry_Picker2.Tag = EManual.PICKER2_PLACE_DRYER;
         }
 
         public void Open()
@@ -85,45 +96,18 @@ namespace SW25.GUI
         {
 
         }
-
-        private void btn_stop_Click(object sender, EventArgs e)
+        private void btn_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void btn_TClean_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn_Wait_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-
+            Button btn = sender as Button;
+            EManual manual = (EManual)btn.Tag;
+            if (btn != null && btn.Name.ToLower().Contains("picker1"))
+            { _seg = ESequence.PICKER1; }
+            else if (btn != null && btn.Name.ToLower().Contains("picker2"))
+            { _seg = ESequence.PICKER2; }
+            else
+            { MessageBox.Show("Button connection failed."); }
+            // Manual 동작 지정
+            SeqManager.Manual(_seg, manual);
         }
     }
 }

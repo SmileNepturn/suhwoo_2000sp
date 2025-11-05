@@ -424,6 +424,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_WAIT; // FmMain 화면 표시를 위함
                         // 이동 명령 지령
                         _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y2);
                         _MoveF(_axY2, PosSystem.Handler.InConv_Wait_Y2);
@@ -514,6 +515,8 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1: // Conveyor 이동을 지령한다.
                     {
+
+                        Data.CurSequence[_seq] = EManual.INCONV_LOADING; // FmMain 화면에 표시하기 위함
                         // Jog 이동을 지령한다. 
 
                         _tmrLoading.Restart();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
@@ -619,6 +622,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // Barcode를 읽는 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_BARCODE;
                         // 이동 명령 지령
                         _MoveF(_axBY, PosSystem.Handler.InConv_Barcode_BY);
                         _Log($"Move to Barcode reading position : {_axBY}");
@@ -773,6 +777,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2: // Gripper 센서가 감지될 때 까지 Conveyor를 동작시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_UNLOADING; //FmMain 화면 표시를 위함
                         // Jog 이동을 지령한다. 
 
                         _tmrLoading.Restart();        // Gripper 센서가 감지될때가지 Conveyor가동 제한 시간
@@ -881,6 +886,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_MOVE_UNLOAD;
                         // 이동 명령 지령
                         _MoveF(_axY2, PosSystem.Handler.InConv_InRail_Y2);          // InRail 위치에 맞춘다.
                         _step++;

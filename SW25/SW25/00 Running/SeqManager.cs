@@ -361,9 +361,9 @@ namespace SW25
                     // In-Rail
                     case EManual.INRAIL_WAIT:           return "INRAIL MOVE WAIT";          // InRail 대기 위치로 이동
                     case EManual.INRAIL_MOVE_LOAD:      return "INRAIL MOVE LOAD";          // InRail 제품을 받아들이는 위치로 이동
-                    case EManual.INRAIL_LOADING:        return "INRAIL LOADING";            // InRail 제품을 받는 동장
+                    case EManual.INRAIL_LOADING:        return "INRAIL LOADING";            // InRail 제품을 받는 동작
                     case EManual.INRAIL_ALIGN:          return "INRAIL ALIGN";              // InRail 제품을 정위치로 정렬
-                    case EManual.INRAIL_BARCODE:        return "INRAIL READ BARCODE";       // InRail 제품의 바ㅏ코드를 읽는 작업
+                    case EManual.INRAIL_BARCODE:        return "INRAIL READ BARCODE";       // InRail 제품의 바코드를 읽는 작업
                     
                     // Picker 1
                     case EManual.PICKER1_WAIT:          return "PICKER1 MOVE WAIT";             // Picker 1 대기 위치로 이동

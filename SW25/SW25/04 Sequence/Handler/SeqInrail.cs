@@ -444,6 +444,8 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 4:  // Gripper Wait 위치로 이동
                     {
+                        Data.CurSequence[_seq] = EManual.INRAIL_WAIT; // FmMain 화면에 표시를 위함
+
                         // 이동 명령 지령
                         _MoveF(_axX, PosSystem.Handler.InRail_Wait_X);          // Gripper  대기위치로 복귀시킨다.
                         _step++;
@@ -641,6 +643,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:
                     {
+                        Data.CurSequence[_seq] = EManual.INRAIL_MOVE_LOAD; // FmMain 화면에 표시를 위함
                         // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
 
                         //old _MoveS(_axX, PosSystem.Handler.InRail_Ready_X + 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
@@ -672,6 +675,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 3:
                     {
+                        Data.CurSequence[_seq] = EManual.INRAIL_LOADING; //FmMain 화면에 표시를 위함
                         // 이동 명령 지령
                         _MoveF(_axX, PosSystem.Handler.InRail_Align_X);     // Gripper를 Unloading이 가능한 위치로 이동 시킨다.
                         _MoveJog(_axConvR);                                  // In Conveyor의 R축을 Jog 이동을 지령한다.
@@ -900,6 +904,7 @@ namespace SW25.Sequence
                     // 제품을 집고 Align 위치까지 이동시킨다.
                 case STEP_ACTION2:
                     {
+                        Data.CurSequence[_seq] = EManual.INRAIL_ALIGN; // FmMain 화면에 표시를 위함
                         // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
 
                         _MoveSI(_axX, 2.0);          // Gripper를  지정한 offet 만큼 전진시킨다.

@@ -266,6 +266,7 @@ namespace SW25
     {
         public int Code;
         public string Name;
+        public string Image;                // 알람 화면에 보여줄 이미지 이름
         public string Note;
     }
 
@@ -302,7 +303,8 @@ namespace SW25
                         {
                             Code = int.Parse(parts[0]),
                             Name = parts[1],
-                            Note = parts[2]
+                            Image = parts[2],
+                            Note = parts[3]
                         };
                     }
                 }
@@ -323,11 +325,12 @@ namespace SW25
                     {
                         Code = (int)err,
                         Name = err.ToString(),
+                        Image = "",
                         Note = ""
                     };
 
                     _errMap[err] = data;
-                    lines.Add($"{data.Code},{data.Name},{data.Note}");
+                    lines.Add($"{data.Code},{data.Name},{data.Image},{data.Note}");
                     added = true;
                 }
             }

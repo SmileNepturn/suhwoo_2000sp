@@ -145,14 +145,39 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.PICKER1_WAIT:               // Picker 1 대기 위치로 이동
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.PICKER1_PICK_RAIL:          // Picker 1 InRail에서 제품을 집어 올린다.
+                    _work = _Work_PickupRail;
+                    break;
+
+                case EManual.PICKER1_PLACE_STAGE1:          // Picker 1 Stage1에 제품을 내려놓는다.
+                    _nPlaceStage = Globals.STAGE_1;         // Stage 1을 작업대상으로 삼는다.
+                    _work = _Work_PlaceStage;
+                    break;
+
+                case EManual.PICKER1_PLACE_STAGE2:          // Picker 1 Stage2에 제품을 내려놓는다.
+                    _nPlaceStage = Globals.STAGE_2;         // Stage 2를 작업대상으로 삼는다.
+                    _work = _Work_PlaceStage;
+                    break;
+
+                case EManual.PICKER1_PICK_STAGE1:           // Picker 1 Stage1에서 제품을 집어올린다.
+                    _nPickupStage = Globals.STAGE_1;        // Stage 1을 작업대상으로 삼는다.
+                    _work = _Work_PickupStage;
+                    break;
+
                 default:
                     _Null();
                     break;
             }
         }
-
+            
         // 대기 위치로 이동한다.
         private void _Work_Wait()
         {
@@ -211,7 +236,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PlaceStage()
         {
-            _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
+            // _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
 
             Cycle_PickupStage(_nPlaceStage);
             if (_done == EDone.Finish)

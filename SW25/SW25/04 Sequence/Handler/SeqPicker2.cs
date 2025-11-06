@@ -434,6 +434,8 @@ namespace SW25.Sequence
 
         /// <summary>
         /// 대기 위치로 이동한다.
+        /// 
+        /// 
         /// </summary>
         public void Cycle_Wait()
         {

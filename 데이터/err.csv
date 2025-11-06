@@ -67,6 +67,18 @@ Code,Name,Note
 1027,STAGE1_WHEEL_NOT_DETECT,1. Wheel not detected on Stage 1.\n2. Please check the wheel and sensor.
 1028,STAGE1_STRIP_NOT_DETECT,1. Strip not detected on Stage 1.\n2. Please check the strip position and sensor.
 1029,STAGE1_STRIP_DETECT,1. Strip detected on Stage 1.\n2. Please check the strip position and sensor.
+1030,STAGE1_PUMP_LEAK,1. Pump leak on Stage 1.\n2. Please check the pump.
+1031,STAGE1_PUMP_WATERBOX_LEAK,1. Pump water box leak on Stage 1.\n 2. Please check the pump and water box.
+1032,STAGE1_PUMP1_OFF,1. Pump 1 Off on Stage 1.\n2. Please check the pump.
+1033,STAGE1_PUMP1_FLOW_LOW,1. Low pump 1 flow on Stage 1.\n2. Please check the pump condition.
+1034,STAGE1_PUMP1_TEMP_HIGH,1. High pump 1 temperature on Stage 1.\n2. Please check the temperature.
+1035,STAGE1_PUMP1_OVERLOAD,1. Pump 1 overload on Stage 1. \n2. Please check the load rate.
+1036,STAGE1_PUMP2_OFF,1. Pump 2 Off on Stage 1.\n2. Please check the pump.
+1037,STAGE1_PUMP2_FLOW_LOW,1. Low pump 2 flow on Stage 1.\n2. Please check the pump condition.
+1038,STAGE1_PUMP2_TEMP_HIGH,1. High pump 2 temperature on Stage 1.\n2. Please check the temperature.
+1039,STAGE1_PUMP2_OVERLOAD,1. Pump 2 overload on Stage 1.\n2. Please check the load rate.
+1040,STAGE1_BELLOWS_UP,1. Bellows up error on Stage 1.\n2. Please check the bellows operation.
+1041,STAGE1_TS_TABLE_GAP_LIMIT_OVER,1. Tool setter table gap limit over on Stage 1. Please check the table gap and tool setter condition.
 2000,STAGE2_ERROR,1. An error has occurred in the STAGE2 area.\n2. Please check the STAGE2.
 2001,STAGE2_Y_AXIS_ERROR,1. An error has occurred on the STAGE2 Y-axis.\n2. Please check the Y-axis servo driver.
 2002,STAGE2_Z_AXIS_ERROR,1. An error has occurred on the STAGE2 Z-axis.\n2. Please check the Z-axis servo driver.
@@ -97,6 +109,18 @@ Code,Name,Note
 2027,STAGE2_WHEEL_NOT_DETECT,1. Wheel not detected on STAGE2.\n2. Please check the wheel and sensor.
 2028,STAGE2_STRIP_NOT_DETECT,1. Strip not detected on STAGE2.\n2. Please check the strip position and sensor.
 2029,STAGE2_STRIP_DETECT,1. Strip detected on STAGE2.\n2. Please check the strip position and sensor.
+2030,STAGE2_PUMP_LEAK,1. Pump leak on Stage 2.\n2. Please check the pump.
+2031,STAGE2_PUMP_WATERBOX_LEAK,1. Pump water box leak on Stage 2.\n 2. Please check the pump and water box.
+2032,STAGE2_PUMP1_OFF,1. Pump 1 Off on Stage 1.\n2. Please check the pump.
+2033,STAGE2_PUMP1_FLOW_LOW,1. Low pump 1 flow on Stage 2.\n2. Please check the pump condition.
+2034,STAGE2_PUMP1_TEMP_HIGH,1. High pump 1 temperature on Stage 2.\n2. Please check the temperature.
+2035,STAGE2_PUMP1_OVERLOAD,1. Pump 1 overload on Stage 2. \n2. Please check the load rate.
+2036,STAGE2_PUMP2_OFF,1. Pump 2 Off on Stage 2.\n2. Please check the pump.
+2037,STAGE2_PUMP2_FLOW_LOW,1. Low pump 2 flow on Stage 2.\n2. Please check the pump condition.
+2038,STAGE2_PUMP2_TEMP_HIGH,1. High pump 2 temperature on Stage 2.\n2. Please check the temperature.
+2039,STAGE2_PUMP2_OVERLOAD,1. Pump 2 overload on Stage 2.\n2. Please check the load rate.
+2040,STAGE2_BELLOWS_UP,1. Bellows up error on Stage 2.\n2. Please check the bellows operation.
+2041,STAGE2_TS_TABLE_GAP_LIMIT_OVER,1. Tool setter table gap limit over on Stage 2. Please check the table gap and tool setter condition.
 3000,IN_CONV_ERROR,1. An error has occurred in the InConveyer area.\n2. Please check the InConveyor.
 3001,IN_CONV_R1_AXIS_ERROR,1. An error has occurred on the InConveyer R1-axis.\n2. Please check the R1-axis servo driver.
 3002,IN_CONV_R2_AXIS_ERROR,1. An error has occurred on the InConveyer R2-axis.\n2. Please check the R2-axis servo driver.

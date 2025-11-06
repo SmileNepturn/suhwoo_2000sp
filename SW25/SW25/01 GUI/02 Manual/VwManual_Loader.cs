@@ -88,7 +88,7 @@ namespace SW25.GUI
                 lbl_RailZ.Text = axZ?.GetEnc().ToString("F4") ?? "N/A";
             }
 
-            //In-Rail I/o
+            //In-Rail I/O
             lbl_ClampL_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_ON)];
             lbl_ClampL_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_OFF)];
             lbl_ClampR_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_RCLAMP_ON)];

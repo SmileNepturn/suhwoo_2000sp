@@ -147,6 +147,12 @@ namespace SW25.GUI
         private int _selectedGroupIndex = -1;
         private DieLayoutData _selectedDieLayout = null;
 
+        // 렌더링 최적화 (리소스 캐싱)
+        private Font _dieIndexFont = null;
+        private Brush _baseBrush = null;
+        private Pen _basePen = null;
+        private Pen _diePen = null;
+
         // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
         {
@@ -165,6 +171,12 @@ namespace SW25.GUI
             // Base 크기 초기화 (mm 단위)
             _baseWidthMM = 240f;
             _baseHeightMM = 241f;
+
+            // 렌더링 리소스 캐싱 (성능 최적화)
+            _dieIndexFont = new Font("Arial", 8, FontStyle.Bold);
+            _baseBrush = new SolidBrush(Color.FromArgb(64, 64, 64));
+            _basePen = new Pen(Color.DarkGray, 2);
+            _diePen = new Pen(Color.White, 1);
 
             // 초기 그룹 1개 추가
             DieGroup initialGroup = new DieGroup(_currentGroupId, "Group1");
@@ -222,12 +234,8 @@ namespace SW25.GUI
 
             // 1. Base 사각형 렌더링 (240×241mm)
             Rectangle baseRect = new Rectangle(baseStartX, baseStartY, _baseWidthPixels, _baseHeightPixels);
-            using (Brush baseBrush = new SolidBrush(Color.FromArgb(64, 64, 64)))
-            using (Pen basePen = new Pen(Color.DarkGray, 2))
-            {
-                g.FillRectangle(baseBrush, baseRect);
-                g.DrawRectangle(basePen, baseRect);
-            }
+            g.FillRectangle(_baseBrush, baseRect);
+            g.DrawRectangle(_basePen, baseRect);
 
             // 2. 각 Group의 Die 렌더링
             foreach (var group in _dieGroups)
@@ -256,23 +264,19 @@ namespace SW25.GUI
                             if (!baseRect.IntersectsWith(dieRect))
                                 continue;
 
-                            // Die 채우기 및 테두리
+                            // Die 채우기 및 테두리 (캐싱된 펜 사용)
                             using (Brush dieBrush = new SolidBrush(group.Color))
-                            using (Pen diePen = new Pen(Color.White, 1))
                             {
                                 g.FillRectangle(dieBrush, dieRect);
-                                g.DrawRectangle(diePen, dieRect);
+                                g.DrawRectangle(_diePen, dieRect);
                             }
 
-                            // Index 텍스트 표시
+                            // Index 텍스트 표시 (캐싱된 폰트 사용)
                             string dieText = layout.Index.ToString();
-                            using (Font font = new Font("Arial", 8, FontStyle.Bold))
-                            {
-                                SizeF textSize = g.MeasureString(dieText, font);
-                                float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
-                                float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
-                                g.DrawString(dieText, font, Brushes.Black, textX, textY);
-                            }
+                            SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
+                            float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
+                            float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
+                            g.DrawString(dieText, _dieIndexFont, Brushes.Black, textX, textY);
                         }
                     }
                 }
@@ -1051,6 +1055,11 @@ namespace SW25.GUI
 
         public void Release()
         {
+            // 캐싱된 렌더링 리소스 정리 (성능 최적화)
+            _dieIndexFont?.Dispose();
+            _baseBrush?.Dispose();
+            _basePen?.Dispose();
+            _diePen?.Dispose();
         }
 
         public void OnTick()

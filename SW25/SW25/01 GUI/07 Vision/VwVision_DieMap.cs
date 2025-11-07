@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 using SwComponent;
 
 namespace SW25.GUI
@@ -21,32 +22,132 @@ namespace SW25.GUI
             Selected
         }
 
-        private struct DieInfo
+        // Die 레이아웃 데이터 클래스
+        public class DieLayoutData
         {
-            public int Row;
-            public int Col;
-            public Rectangle Bounds;
-            public DieStatus Status;
+            public int Index { get; set; }              // Die 인덱스 (0~9)
+            public float PositionX { get; set; }        // 원점으로부터 X 거리 (mm)
+            public float PositionY { get; set; }        // 원점으로부터 Y 거리 (mm)
+            public float Width { get; set; }            // Die 가로 크기 (mm)
+            public float Height { get; set; }           // Die 세로 크기 (mm)
 
-            public DieInfo(int row, int col, Rectangle bounds)
+            public DieLayoutData()
             {
-                Row = row;
-                Col = col;
-                Bounds = bounds;
-                Status = DieStatus.Unknown;
+                Index = 0;
+                PositionX = 0f;
+                PositionY = 0f;
+                Width = 2.5f;
+                Height = 2.5f;
+            }
+
+            public DieLayoutData(int index, float posX, float posY, float width, float height)
+            {
+                Index = index;
+                PositionX = posX;
+                PositionY = posY;
+                Width = width;
+                Height = height;
             }
         }
 
-        private int _gridRows = 10;
-        private int _gridCols = 15;
-        private int _dieWidth = 50;
-        private int _dieHeight = 50;
-        private int _baseWidth = 300;
-        private int _baseHeight = 300;
-        private List<DieInfo> _dieMap;
-        private int _selectedDieIndex = -1;
-        private Graphics _mapGraphics;
+        // 그룹 정보를 담는 클래스 (재설계)
+        public class DieGroup
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public Point Origin { get; set; }           // 그룹의 원점 (왼쪽 상단) - mm 단위
 
+            // Color는 직렬화하기 복잡하므로 RGB 값으로 저장
+            public int ColorR { get; set; }
+            public int ColorG { get; set; }
+            public int ColorB { get; set; }
+
+            public Color Color
+            {
+                get { return Color.FromArgb(ColorR, ColorG, ColorB); }
+                set
+                {
+                    ColorR = value.R;
+                    ColorG = value.G;
+                    ColorB = value.B;
+                }
+            }
+
+            // Die 레이아웃 데이터 (새로운 구조)
+            public int DieCount { get; set; }                          // 그룹 내 Die 개수 (1~10)
+            public List<DieLayoutData> DieLayouts { get; set; }       // 각 Die 상세 정보
+
+            // 그룹 복사 설정
+            public int ReplicationRows { get; set; }                   // 세로 복사 개수
+            public int ReplicationCols { get; set; }                   // 가로 복사 개수
+            public float ReplicationDistanceX { get; set; }            // X축 복사 간격 (mm)
+            public float ReplicationDistanceY { get; set; }            // Y축 복사 간격 (mm)
+
+            public DieGroup(int id, string name)
+            {
+                Id = id;
+                Name = name;
+                Origin = new Point(0, 0);
+                Color = GetRandomGroupColor(id);
+                DieCount = 1;
+                DieLayouts = new List<DieLayoutData>();
+                ReplicationRows = 1;
+                ReplicationCols = 1;
+                ReplicationDistanceX = 10f;
+                ReplicationDistanceY = 10f;
+
+                // 기본 Die 1개 추가
+                DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));
+            }
+
+            private static Color GetRandomGroupColor(int id)
+            {
+                Color[] colors = { Color.LightBlue, Color.LightGreen, Color.LightYellow,
+                                  Color.LightCyan, Color.LightPink, Color.LightCoral,
+                                  Color.LightSteelBlue, Color.Khaki, Color.Plum, Color.Wheat };
+                return colors[id % colors.Length];
+            }
+        }
+
+        // Die Map Recipe 데이터 모델
+        public class DieMapRecipe
+        {
+            public string Name { get; set; }
+            public DateTime CreatedDate { get; set; }
+            public List<DieGroup> Groups { get; set; }
+            public float BaseWidth { get; set; }        // 240mm
+            public float BaseHeight { get; set; }       // 241mm
+
+            public DieMapRecipe()
+            {
+                Name = "Untitled Recipe";
+                CreatedDate = DateTime.Now;
+                Groups = new List<DieGroup>();
+                BaseWidth = 240f;   // 240mm
+                BaseHeight = 241f;  // 241mm
+            }
+        }
+
+        // ==================== 멤버 변수 ====================
+        // Base 크기 (mm 단위)
+        private float _baseWidthMM = 240f;    // 240mm
+        private float _baseHeightMM = 241f;   // 241mm
+
+        // 렌더링 관련 변수
+        private int _baseWidthPixels = 300;   // Panel에서의 픽셀 크기 (동적으로 조정)
+        private int _baseHeightPixels = 300;  // Panel에서의 픽셀 크기 (동적으로 조정)
+
+        // 그룹 관련 변수
+        private List<DieGroup> _dieGroups = new List<DieGroup>();
+        private int _currentGroupId = 0;
+        private int _selectedGroupId = -1;
+        private DieMapRecipe _currentRecipe = new DieMapRecipe();
+
+        // 선택 관련 변수
+        private int _selectedGroupIndex = -1;
+        private DieLayoutData _selectedDieLayout = null;
+
+        // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
         {
             InitializeComponent();
@@ -56,85 +157,71 @@ namespace SW25.GUI
 
         private void InitializeDieMapSystem()
         {
-            _dieMap = new List<DieInfo>();
-
-            txt_GridRows.Text = _gridRows.ToString();
-            txt_GridCols.Text = _gridCols.ToString();
-            txt_DieWidth.Text = _dieWidth.ToString();
-            txt_DieHeight.Text = _dieHeight.ToString();
-            txt_BaseWidth.Text = _baseWidth.ToString();
-            txt_BaseHeight.Text = _baseHeight.ToString();
-
+            // Panel 이벤트 등록
             panel_DieMap.Paint += Panel_DieMap_Paint;
             panel_DieMap.MouseClick += Panel_DieMap_MouseClick;
             panel_DieMap.Resize += Panel_DieMap_Resize;
 
-            GenerateGrid();
+            // Base 크기 초기화 (mm 단위)
+            _baseWidthMM = 240f;
+            _baseHeightMM = 241f;
+
+            // 초기 그룹 1개 추가
+            DieGroup initialGroup = new DieGroup(_currentGroupId, "Group1");
+            _dieGroups.Add(initialGroup);
+            _currentGroupId++;
+            _selectedGroupIndex = 0;
+
+            // UI 컨트롤 초기화
+            nud_DieCount.Value = initialGroup.DieCount;
+            nud_RepRows.Value = initialGroup.ReplicationRows;
+            nud_RepCols.Value = initialGroup.ReplicationCols;
+            txt_RepDistX.Text = initialGroup.ReplicationDistanceX.ToString("F1");
+            txt_RepDistY.Text = initialGroup.ReplicationDistanceY.ToString("F1");
+
+            // DataGridView 초기 로드
+            UpdateDieLayoutGrid(initialGroup);
+
+            // ListBox 초기화 (그룹 선택)
+            RefreshGroupListBox();
         }
 
         private void InitializeEventHandlers()
         {
-            btn_GenerateGrid.Click += Btn_GenerateGrid_Click;
-            btn_ClearGrid.Click += Btn_ClearGrid_Click;
+            // Save/Load 이벤트 (유지)
             btn_SaveMap.Click += Btn_SaveMap_Click;
             btn_LoadMap.Click += Btn_LoadMap_Click;
 
-            txt_GridRows.TextChanged += Txt_Grid_TextChanged;
-            txt_GridCols.TextChanged += Txt_Grid_TextChanged;
-            txt_DieWidth.TextChanged += Txt_Die_TextChanged;
-            txt_DieHeight.TextChanged += Txt_Die_TextChanged;
-            txt_BaseWidth.TextChanged += Txt_Base_TextChanged;
-            txt_BaseHeight.TextChanged += Txt_Base_TextChanged;
+            // Die Count Configuration 이벤트
+            nud_DieCount.ValueChanged += Nud_DieCount_ValueChanged;
+            btn_UpdateDieCount.Click += Btn_UpdateDieCount_Click;
+
+            // DataGridView 이벤트
+            dgv_DieLayout.CellValueChanged += Dgv_DieLayout_CellValueChanged;
+
+            // Group Replication 이벤트
+            btn_ApplyReplication.Click += Btn_ApplyReplication_Click;
+
+            // Group Selection 이벤트
+            listbox_Groups.SelectedIndexChanged += Listbox_Groups_SelectedIndexChanged;
+            btn_AddGroup.Click += Btn_AddGroup_Click;
+            btn_RemoveGroup.Click += Btn_RemoveGroup_Click;
         }
 
-        private void GenerateGrid()
-        {
-            _dieMap.Clear();
-            _selectedDieIndex = -1;
-
-            // Base plate center positioning
-            int baseCenterX = panel_DieMap.Width / 2;
-            int baseCenterY = panel_DieMap.Height / 2;
-            int baseStartX = baseCenterX - (_baseWidth / 2);
-            int baseStartY = baseCenterY - (_baseHeight / 2);
-
-            // Calculate total die grid size
-            int totalGridWidth = _gridCols * _dieWidth;
-            int totalGridHeight = _gridRows * _dieHeight;
-
-            // Center dies on base plate
-            int dieStartX = baseStartX + (_baseWidth - totalGridWidth) / 2;
-            int dieStartY = baseStartY + (_baseHeight - totalGridHeight) / 2;
-
-            for (int row = 0; row < _gridRows; row++)
-            {
-                for (int col = 0; col < _gridCols; col++)
-                {
-                    int x = dieStartX + col * _dieWidth;
-                    int y = dieStartY + row * _dieHeight;
-
-                    Rectangle dieBounds = new Rectangle(x, y, _dieWidth, _dieHeight);
-                    DieInfo die = new DieInfo(row, col, dieBounds);
-                    _dieMap.Add(die);
-                }
-            }
-
-            UpdateDieCountDisplay();
-            panel_DieMap.Invalidate();
-        }
-
+        // ==================== 렌더링 메서드 ====================
         private void Panel_DieMap_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            // Draw base plate (dark gray)
+            // Base 위치 및 크기 계산
             int baseCenterX = panel_DieMap.Width / 2;
             int baseCenterY = panel_DieMap.Height / 2;
-            int baseStartX = baseCenterX - (_baseWidth / 2);
-            int baseStartY = baseCenterY - (_baseHeight / 2);
+            int baseStartX = baseCenterX - (_baseWidthPixels / 2);
+            int baseStartY = baseCenterY - (_baseHeightPixels / 2);
 
-            Rectangle baseRect = new Rectangle(baseStartX, baseStartY, _baseWidth, _baseHeight);
+            // 1. Base 사각형 렌더링 (240×241mm)
+            Rectangle baseRect = new Rectangle(baseStartX, baseStartY, _baseWidthPixels, _baseHeightPixels);
             using (Brush baseBrush = new SolidBrush(Color.FromArgb(64, 64, 64)))
             using (Pen basePen = new Pen(Color.DarkGray, 2))
             {
@@ -142,209 +229,840 @@ namespace SW25.GUI
                 g.DrawRectangle(basePen, baseRect);
             }
 
-            // Draw dies on top of base plate
-            foreach (var die in _dieMap)
+            // 2. 각 Group의 Die 렌더링
+            foreach (var group in _dieGroups)
             {
-                Color dieColor = GetDieColor(die.Status);
-                Brush brush = new SolidBrush(dieColor);
-                Pen pen = new Pen(Color.White, 1);
+                if (group.DieLayouts == null || group.DieLayouts.Count == 0)
+                    continue;
 
-                g.FillRectangle(brush, die.Bounds);
-                g.DrawRectangle(pen, die.Bounds);
-
-                if (die.Status == DieStatus.Selected || _dieMap.IndexOf(die) == _selectedDieIndex)
+                // Replication을 적용하여 Die 렌더링
+                for (int repRow = 0; repRow < group.ReplicationRows; repRow++)
                 {
-                    Pen selectedPen = new Pen(Color.Yellow, 3);
-                    g.DrawRectangle(selectedPen, die.Bounds);
-                    selectedPen.Dispose();
+                    for (int repCol = 0; repCol < group.ReplicationCols; repCol++)
+                    {
+                        foreach (var layout in group.DieLayouts)
+                        {
+                            // Die 스크린 위치 계산
+                            Point diePos = CalculateDieScreenPosition(baseStartX, baseStartY, group, layout, repRow, repCol);
+
+                            // Die 픽셀 크기 계산
+                            float scale = GetPixelScale();
+                            int diePixelWidth = (int)(layout.Width * scale);
+                            int diePixelHeight = (int)(layout.Height * scale);
+
+                            Rectangle dieRect = new Rectangle(diePos.X, diePos.Y, diePixelWidth, diePixelHeight);
+
+                            // Base 범위 내에만 렌더링 (Clipping)
+                            if (!baseRect.IntersectsWith(dieRect))
+                                continue;
+
+                            // Die 채우기 및 테두리
+                            using (Brush dieBrush = new SolidBrush(group.Color))
+                            using (Pen diePen = new Pen(Color.White, 1))
+                            {
+                                g.FillRectangle(dieBrush, dieRect);
+                                g.DrawRectangle(diePen, dieRect);
+                            }
+
+                            // Index 텍스트 표시
+                            string dieText = layout.Index.ToString();
+                            using (Font font = new Font("Arial", 8, FontStyle.Bold))
+                            {
+                                SizeF textSize = g.MeasureString(dieText, font);
+                                float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
+                                float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
+                                g.DrawString(dieText, font, Brushes.Black, textX, textY);
+                            }
+                        }
+                    }
                 }
-
-                string dieText = $"{die.Row},{die.Col}";
-                Font font = new Font("Arial", 8, FontStyle.Bold);
-                SizeF textSize = g.MeasureString(dieText, font);
-
-                float textX = die.Bounds.X + (die.Bounds.Width - textSize.Width) / 2;
-                float textY = die.Bounds.Y + (die.Bounds.Height - textSize.Height) / 2;
-
-                g.DrawString(dieText, font, Brushes.Black, textX, textY);
-
-                brush.Dispose();
-                pen.Dispose();
-                font.Dispose();
             }
         }
 
+        // ==================== 좌표 변환 메서드 ====================
+        /// <summary>
+        /// mm 단위 좌표를 픽셀 좌표로 변환
+        /// </summary>
+        private Point CalculateDieScreenPosition(int baseStartX, int baseStartY, DieGroup group, DieLayoutData layout, int repRow, int repCol)
+        {
+            float scale = GetPixelScale();
+
+            // Group Origin (mm) → Pixel
+            int originPixelX = baseStartX + (int)(group.Origin.X * scale);
+            int originPixelY = baseStartY + (int)(group.Origin.Y * scale);
+
+            // Die Layout Position (mm) → Pixel
+            int layoutPixelX = (int)(layout.PositionX * scale);
+            int layoutPixelY = (int)(layout.PositionY * scale);
+
+            // Replication offset (mm) → Pixel
+            int repPixelX = (int)(repCol * group.ReplicationDistanceX * scale);
+            int repPixelY = (int)(repRow * group.ReplicationDistanceY * scale);
+
+            // 최종 위치
+            int finalX = originPixelX + layoutPixelX + repPixelX;
+            int finalY = originPixelY + layoutPixelY + repPixelY;
+
+            return new Point(finalX, finalY);
+        }
+
+        /// <summary>
+        /// 현재 Panel 크기에 따른 픽셀 스케일 계산
+        /// (240mm = _baseWidthPixels)
+        /// </summary>
+        private float GetPixelScale()
+        {
+            return (float)_baseWidthPixels / _baseWidthMM;
+        }
+
+        // ==================== 이벤트 핸들러 ====================
         private void Panel_DieMap_MouseClick(object sender, MouseEventArgs e)
         {
-            for (int i = 0; i < _dieMap.Count; i++)
-            {
-                if (_dieMap[i].Bounds.Contains(e.Location))
-                {
-                    _selectedDieIndex = i;
-                    UpdateSelectedDieDisplay(i);
-                    panel_DieMap.Invalidate();
-                    break;
-                }
-            }
+            // TODO: Die 선택 로직 (Phase 3에서 구현)
         }
 
         private void Panel_DieMap_Resize(object sender, EventArgs e)
         {
-            panel_DieMap.Invalidate();
-        }
+            // Panel 크기 변경 시 Base 크기도 동적으로 조정
+            _baseWidthPixels = (int)(panel_DieMap.Width * 0.8f);  // Panel 너비의 80%
+            _baseHeightPixels = (int)(panel_DieMap.Height * 0.8f); // Panel 높이의 80%
 
-        private Color GetDieColor(DieStatus status)
-        {
-            switch (status)
+            // 비율 유지 (240mm x 241mm)
+            float aspectRatio = _baseHeightMM / _baseWidthMM;
+            int calculatedHeight = (int)(_baseWidthPixels * aspectRatio);
+            if (calculatedHeight <= _baseHeightPixels)
             {
-                case DieStatus.Good:
-                    return Color.LightGreen;
-                case DieStatus.Bad:
-                    return Color.LightCoral;
-                case DieStatus.Selected:
-                    return Color.LightBlue;
-                case DieStatus.Unknown:
-                default:
-                    return Color.LightGray;
-            }
-        }
-
-        private void Btn_GenerateGrid_Click(object sender, EventArgs e)
-        {
-            if (int.TryParse(txt_GridRows.Text, out int rows) &&
-                int.TryParse(txt_GridCols.Text, out int cols) &&
-                int.TryParse(txt_DieWidth.Text, out int width) &&
-                int.TryParse(txt_DieHeight.Text, out int height) &&
-                int.TryParse(txt_BaseWidth.Text, out int baseWidth) &&
-                int.TryParse(txt_BaseHeight.Text, out int baseHeight))
-            {
-                _gridRows = Math.Max(1, Math.Min(50, rows));
-                _gridCols = Math.Max(1, Math.Min(100, cols));
-                _dieWidth = Math.Max(10, Math.Min(100, width));
-                _dieHeight = Math.Max(10, Math.Min(100, height));
-                _baseWidth = Math.Max(50, Math.Min(1000, baseWidth));
-                _baseHeight = Math.Max(50, Math.Min(1000, baseHeight));
-
-                GenerateGrid();
-                MessageBox.Show($"Grid generated: {_gridRows} x {_gridCols} dies\nBase size: {_baseWidth} x {_baseHeight} mm", "Grid Generated",
-                              MessageBoxButtons.OK, MessageBoxIcon.Information);
+                _baseHeightPixels = calculatedHeight;
             }
             else
             {
-                MessageBox.Show("Please enter valid numeric values for grid parameters.", "Invalid Input",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _baseWidthPixels = (int)(_baseHeightPixels / aspectRatio);
             }
-        }
 
-        private void Btn_ClearGrid_Click(object sender, EventArgs e)
-        {
-            _dieMap.Clear();
-            _selectedDieIndex = -1;
-            UpdateDieCountDisplay();
-            UpdateSelectedDieDisplay(-1);
             panel_DieMap.Invalidate();
         }
 
+        // ==================== Save/Load 메서드 ====================
         private void Btn_SaveMap_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Die Map saved successfully!", "Save Complete",
-                          MessageBoxButtons.OK, MessageBoxIcon.Information);
+            SaveFileDialog saveDialog = new SaveFileDialog();
+            saveDialog.Filter = "Die Map Recipe Files (*.dmr)|*.dmr|All files (*.*)|*.*";
+            saveDialog.Title = "Save Die Map Recipe";
+            saveDialog.FileName = $"DieMap_{DateTime.Now:yyyyMMdd_HHmmss}.dmr";
+
+            if (saveDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    // 현재 레시피 데이터 생성
+                    _currentRecipe.Name = Path.GetFileNameWithoutExtension(saveDialog.FileName);
+                    _currentRecipe.CreatedDate = DateTime.Now;
+                    _currentRecipe.BaseWidth = _baseWidthMM;
+                    _currentRecipe.BaseHeight = _baseHeightMM;
+                    _currentRecipe.Groups.Clear();
+
+                    // 현재 그룹 정보 복사
+                    foreach (var group in _dieGroups)
+                    {
+                        DieGroup newGroup = new DieGroup(group.Id, group.Name)
+                        {
+                            Origin = group.Origin,
+                            Color = group.Color,
+                            DieCount = group.DieCount,
+                            ReplicationRows = group.ReplicationRows,
+                            ReplicationCols = group.ReplicationCols,
+                            ReplicationDistanceX = group.ReplicationDistanceX,
+                            ReplicationDistanceY = group.ReplicationDistanceY
+                        };
+
+                        // Die Layouts 복사
+                        foreach (var layout in group.DieLayouts)
+                        {
+                            newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
+                        }
+
+                        _currentRecipe.Groups.Add(newGroup);
+                    }
+
+                    // JSON 파일로 저장
+                    string json = SerializeToJson(_currentRecipe);
+                    File.WriteAllText(saveDialog.FileName, json);
+
+                    MessageBox.Show($"Die Map Recipe saved successfully!\nFile: {saveDialog.FileName}",
+                                  "Save Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error saving Die Map Recipe: {ex.Message}",
+                                  "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void Btn_LoadMap_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Die Map loaded successfully!", "Load Complete",
-                          MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
+            OpenFileDialog openDialog = new OpenFileDialog();
+            openDialog.Filter = "Die Map Recipe Files (*.dmr)|*.dmr|All files (*.*)|*.*";
+            openDialog.Title = "Load Die Map Recipe";
 
-        private void Txt_Grid_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Txt_Die_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Txt_Base_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void UpdateDieCountDisplay()
-        {
-            txt_TotalDies.Text = _dieMap.Count.ToString();
-        }
-
-        private void UpdateSelectedDieDisplay(int index)
-        {
-            if (index >= 0 && index < _dieMap.Count)
+            if (openDialog.ShowDialog() == DialogResult.OK)
             {
-                DieInfo selectedDie = _dieMap[index];
-                txt_SelectedDie.Text = $"[{selectedDie.Row},{selectedDie.Col}]";
-            }
-            else
-            {
-                txt_SelectedDie.Text = "None";
-            }
-        }
-
-        public void SetDieStatus(int row, int col, DieStatus status)
-        {
-            for (int i = 0; i < _dieMap.Count; i++)
-            {
-                DieInfo die = _dieMap[i];
-                if (die.Row == row && die.Col == col)
+                try
                 {
-                    die.Status = status;
-                    _dieMap[i] = die;
-                    panel_DieMap.Invalidate();
-                    break;
+                    // JSON 파일에서 레시피 로드
+                    string json = File.ReadAllText(openDialog.FileName);
+                    DieMapRecipe loadedRecipe = DeserializeFromJson(json);
+
+                    if (loadedRecipe != null)
+                    {
+                        // 레시피 데이터 적용
+                        _currentRecipe = loadedRecipe;
+                        _baseWidthMM = loadedRecipe.BaseWidth;
+                        _baseHeightMM = loadedRecipe.BaseHeight;
+
+                        // 그룹 로드
+                        _dieGroups.Clear();
+                        _currentGroupId = 0;
+
+                        foreach (var loadedGroup in loadedRecipe.Groups)
+                        {
+                            DieGroup newGroup = new DieGroup(_currentGroupId, loadedGroup.Name)
+                            {
+                                Origin = loadedGroup.Origin,
+                                Color = loadedGroup.Color,
+                                DieCount = loadedGroup.DieCount,
+                                ReplicationRows = loadedGroup.ReplicationRows,
+                                ReplicationCols = loadedGroup.ReplicationCols,
+                                ReplicationDistanceX = loadedGroup.ReplicationDistanceX,
+                                ReplicationDistanceY = loadedGroup.ReplicationDistanceY
+                            };
+
+                            // Die Layouts 복사
+                            newGroup.DieLayouts.Clear();
+                            foreach (var layout in loadedGroup.DieLayouts)
+                            {
+                                newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
+                            }
+
+                            _dieGroups.Add(newGroup);
+                            _currentGroupId++;
+                        }
+
+                        _selectedGroupIndex = _dieGroups.Count > 0 ? 0 : -1;
+                        panel_DieMap.Invalidate();
+
+                        MessageBox.Show($"Die Map Recipe loaded successfully!\nRecipe: {loadedRecipe.Name}\nGroups: {loadedRecipe.Groups.Count}\nCreated: {loadedRecipe.CreatedDate}",
+                                      "Load Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading Die Map Recipe: {ex.Message}",
+                                  "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+        }
+
+        // ==================== JSON 직렬화 메서드 ====================
+        private string SerializeToJson(DieMapRecipe recipe)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("{");
+            sb.Append($"\"Name\":\"{EscapeJson(recipe.Name)}\",");
+            sb.Append($"\"CreatedDate\":\"{recipe.CreatedDate:yyyy-MM-ddTHH:mm:ss}\",");
+            sb.Append($"\"BaseWidth\":{recipe.BaseWidth},");
+            sb.Append($"\"BaseHeight\":{recipe.BaseHeight},");
+            sb.Append("\"Groups\":[");
+
+            for (int i = 0; i < recipe.Groups.Count; i++)
+            {
+                var group = recipe.Groups[i];
+                sb.Append("{");
+                sb.Append($"\"Id\":{group.Id},");
+                sb.Append($"\"Name\":\"{EscapeJson(group.Name)}\",");
+                sb.Append($"\"Origin\":{{\"X\":{group.Origin.X},\"Y\":{group.Origin.Y}}},");
+                sb.Append($"\"ColorR\":{group.ColorR},");
+                sb.Append($"\"ColorG\":{group.ColorG},");
+                sb.Append($"\"ColorB\":{group.ColorB},");
+                sb.Append($"\"DieCount\":{group.DieCount},");
+                sb.Append($"\"ReplicationRows\":{group.ReplicationRows},");
+                sb.Append($"\"ReplicationCols\":{group.ReplicationCols},");
+                sb.Append($"\"ReplicationDistanceX\":{group.ReplicationDistanceX},");
+                sb.Append($"\"ReplicationDistanceY\":{group.ReplicationDistanceY},");
+                sb.Append("\"DieLayouts\":[");
+
+                for (int j = 0; j < group.DieLayouts.Count; j++)
+                {
+                    var layout = group.DieLayouts[j];
+                    sb.Append("{");
+                    sb.Append($"\"Index\":{layout.Index},");
+                    sb.Append($"\"PositionX\":{layout.PositionX},");
+                    sb.Append($"\"PositionY\":{layout.PositionY},");
+                    sb.Append($"\"Width\":{layout.Width},");
+                    sb.Append($"\"Height\":{layout.Height}");
+                    sb.Append("}");
+                    if (j < group.DieLayouts.Count - 1) sb.Append(",");
+                }
+
+                sb.Append("]");
+                sb.Append("}");
+                if (i < recipe.Groups.Count - 1) sb.Append(",");
+            }
+
+            sb.Append("]");
+            sb.Append("}");
+
+            return sb.ToString();
+        }
+
+        private DieMapRecipe DeserializeFromJson(string json)
+        {
+            DieMapRecipe recipe = new DieMapRecipe();
+
+            try
+            {
+                // Name 파싱
+                int nameStart = json.IndexOf("\"Name\":") + 8;
+                int nameEnd = json.IndexOf("\"", nameStart);
+                recipe.Name = json.Substring(nameStart, nameEnd - nameStart);
+
+                // CreatedDate 파싱
+                int dateStart = json.IndexOf("\"CreatedDate\":") + 15;
+                int dateEnd = json.IndexOf("\"", dateStart + 1);
+                string dateStr = json.Substring(dateStart, dateEnd - dateStart);
+                recipe.CreatedDate = DateTime.Parse(dateStr);
+
+                // BaseWidth, BaseHeight 파싱
+                recipe.BaseWidth = ParseFloatValue(json, "BaseWidth");
+                recipe.BaseHeight = ParseFloatValue(json, "BaseHeight");
+
+                // Groups 파싱
+                recipe.Groups = new List<DieGroup>();
+                int groupsStart = json.IndexOf("\"Groups\":[") + 10;
+                int groupsEnd = FindMatchingBracket(json, groupsStart - 1, '[', ']');
+
+                string groupsJson = json.Substring(groupsStart, groupsEnd - groupsStart);
+                int pos = 0;
+
+                while (pos < groupsJson.Length && groupsJson[pos] == '{')
+                {
+                    int groupStart = pos;
+                    int groupEnd = FindMatchingBracket(groupsJson, groupStart, '{', '}');
+
+                    if (groupEnd > 0)
+                    {
+                        string groupJson = groupsJson.Substring(groupStart, groupEnd - groupStart + 1);
+                        DieGroup group = ParseGroupFromJson(groupJson);
+                        if (group != null)
+                        {
+                            recipe.Groups.Add(group);
+                        }
+                    }
+
+                    pos = groupEnd + 1;
+                    if (pos < groupsJson.Length && groupsJson[pos] == ',')
+                    {
+                        pos++;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"JSON 파싱 오류: {ex.Message}", "파싱 오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+
+            return recipe;
+        }
+
+        private DieGroup ParseGroupFromJson(string groupJson)
+        {
+            try
+            {
+                DieGroup group = new DieGroup(0, "");
+                group.Id = ParseIntValue(groupJson, "Id");
+                group.DieCount = ParseIntValue(groupJson, "DieCount");
+                group.ReplicationRows = ParseIntValue(groupJson, "ReplicationRows");
+                group.ReplicationCols = ParseIntValue(groupJson, "ReplicationCols");
+                group.ReplicationDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");
+                group.ReplicationDistanceY = ParseFloatValue(groupJson, "ReplicationDistanceY");
+                group.ColorR = ParseIntValue(groupJson, "ColorR");
+                group.ColorG = ParseIntValue(groupJson, "ColorG");
+                group.ColorB = ParseIntValue(groupJson, "ColorB");
+
+                // Name 파싱
+                int nameStart = groupJson.IndexOf("\"Name\":") + 8;
+                int nameEnd = groupJson.IndexOf("\"", nameStart);
+                if (nameStart > 7 && nameEnd > nameStart)
+                {
+                    group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
+                }
+
+                // Origin 파싱
+                int originStart = groupJson.IndexOf("\"Origin\":{");
+                if (originStart >= 0)
+                {
+                    originStart += 10;
+                    int originEnd = groupJson.IndexOf("}", originStart);
+                    if (originEnd > originStart)
+                    {
+                        string originJson = groupJson.Substring(originStart, originEnd - originStart);
+                        int x = ParseIntValue(originJson, "X");
+                        int y = ParseIntValue(originJson, "Y");
+                        group.Origin = new Point(x, y);
+                    }
+                }
+
+                // DieLayouts 파싱
+                group.DieLayouts.Clear();
+                int layoutsStart = groupJson.IndexOf("\"DieLayouts\":[");
+                if (layoutsStart >= 0)
+                {
+                    layoutsStart += 14;
+                    int layoutsEnd = FindMatchingBracket(groupJson, layoutsStart - 1, '[', ']');
+
+                    string layoutsJson = groupJson.Substring(layoutsStart, layoutsEnd - layoutsStart);
+                    int pos = 0;
+
+                    while (pos < layoutsJson.Length && layoutsJson[pos] == '{')
+                    {
+                        int layoutStart = pos;
+                        int layoutEnd = FindMatchingBracket(layoutsJson, layoutStart, '{', '}');
+
+                        if (layoutEnd > 0)
+                        {
+                            string layoutJson = layoutsJson.Substring(layoutStart, layoutEnd - layoutStart + 1);
+                            int index = ParseIntValue(layoutJson, "Index");
+                            float posX = ParseFloatValue(layoutJson, "PositionX");
+                            float posY = ParseFloatValue(layoutJson, "PositionY");
+                            float width = ParseFloatValue(layoutJson, "Width");
+                            float height = ParseFloatValue(layoutJson, "Height");
+                            group.DieLayouts.Add(new DieLayoutData(index, posX, posY, width, height));
+                        }
+
+                        pos = layoutEnd + 1;
+                        if (pos < layoutsJson.Length && layoutsJson[pos] == ',')
+                        {
+                            pos++;
+                        }
+                    }
+                }
+
+                return group;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private int ParseIntValue(string json, string key)
+        {
+            int start = json.IndexOf($"\"{key}\":") + key.Length + 3;
+            if (start > key.Length + 2)
+            {
+                int end = start;
+                while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-'))
+                {
+                    end++;
+                }
+
+                if (end > start)
+                {
+                    string valueStr = json.Substring(start, end - start);
+                    if (int.TryParse(valueStr, out int result))
+                    {
+                        return result;
+                    }
+                }
+            }
+            return 0;
+        }
+
+        private float ParseFloatValue(string json, string key)
+        {
+            int start = json.IndexOf($"\"{key}\":") + key.Length + 3;
+            if (start > key.Length + 2)
+            {
+                int end = start;
+                while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-' || json[end] == '.'))
+                {
+                    end++;
+                }
+
+                if (end > start)
+                {
+                    string valueStr = json.Substring(start, end - start);
+                    if (float.TryParse(valueStr, out float result))
+                    {
+                        return result;
+                    }
+                }
+            }
+            return 0f;
+        }
+
+        private int FindMatchingBracket(string text, int start, char openBracket, char closeBracket)
+        {
+            int count = 1;
+            for (int i = start + 1; i < text.Length; i++)
+            {
+                if (text[i] == openBracket)
+                {
+                    count++;
+                }
+                else if (text[i] == closeBracket)
+                {
+                    count--;
+                    if (count == 0)
+                    {
+                        return i;
+                    }
+                }
+            }
+            return -1;
+        }
+
+        private string EscapeJson(string text)
+        {
+            return text?.Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") ?? "";
+        }
+
+        // ==================== 새로운 이벤트 핸들러 ====================
+        /// <summary>
+        /// Die Count 변경 이벤트
+        /// </summary>
+        private void Nud_DieCount_ValueChanged(object sender, EventArgs e)
+        {
+            // TODO: Phase 3에서 구현 (DataGridView 업데이트)
+        }
+
+        /// <summary>
+        /// Die Count Update 버튼 클릭
+        /// </summary>
+        private void Btn_UpdateDieCount_Click(object sender, EventArgs e)
+        {
+            if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+            {
+                MessageBox.Show("No group selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+                int newDieCount = (int)nud_DieCount.Value;
+
+                // Die Count 업데이트
+                selectedGroup.DieCount = newDieCount;
+
+                // DieLayouts 재구성
+                selectedGroup.DieLayouts.Clear();
+                for (int i = 0; i < newDieCount; i++)
+                {
+                    selectedGroup.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
+                }
+
+                // DataGridView 업데이트
+                UpdateDieLayoutGrid(selectedGroup);
+
+                // 화면 업데이트
+                panel_DieMap.Invalidate();
+
+                MessageBox.Show($"Die count updated to {newDieCount}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating die count: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Die Layout DataGridView 업데이트
+        /// </summary>
+        private void UpdateDieLayoutGrid(DieGroup group)
+        {
+            dgv_DieLayout.Rows.Clear();
+
+            if (group == null || group.DieLayouts == null)
+                return;
+
+            foreach (var layout in group.DieLayouts)
+            {
+                int rowIndex = dgv_DieLayout.Rows.Add();
+                dgv_DieLayout.Rows[rowIndex].Cells[0].Value = layout.Index;
+                dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
+                dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F2");
+                dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F2");
+                dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F2");
+                dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F2");
+            }
+        }
+
+        /// <summary>
+        /// DataGridView 셀 값 변경 이벤트
+        /// </summary>
+        private void Dgv_DieLayout_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+                return;
+
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            try
+            {
+                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+                if (e.RowIndex >= selectedGroup.DieLayouts.Count)
+                    return;
+
+                DieLayoutData layout = selectedGroup.DieLayouts[e.RowIndex];
+                var cell = dgv_DieLayout.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                string value = cell.Value?.ToString() ?? "0";
+
+                // Column 0은 Index (읽기 전용)
+                if (e.ColumnIndex == 0)
+                    return;
+
+                // 숫자 파싱
+                if (!float.TryParse(value, out float numValue))
+                    numValue = 0f;
+
+                // 각 컬럼별로 값 업데이트
+                switch (e.ColumnIndex)
+                {
+                    case 1: // Pos X
+                        layout.PositionX = numValue;
+                        break;
+                    case 2: // Pos Y
+                        layout.PositionY = numValue;
+                        break;
+                    case 3: // Width
+                        layout.Width = Math.Max(0.1f, numValue);
+                        break;
+                    case 4: // Height
+                        layout.Height = Math.Max(0.1f, numValue);
+                        break;
+                }
+
+                // 화면 업데이트
+                panel_DieMap.Invalidate();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating cell: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Group Replication 적용 버튼 클릭
+        /// </summary>
+        private void Btn_ApplyReplication_Click(object sender, EventArgs e)
+        {
+            if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+            {
+                MessageBox.Show("No group selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+
+                // Replication 설정 값 파싱
+                int repRows = (int)nud_RepRows.Value;
+                int repCols = (int)nud_RepCols.Value;
+                if (!float.TryParse(txt_RepDistX.Text, out float distX))
+                    distX = 10f;
+                if (!float.TryParse(txt_RepDistY.Text, out float distY))
+                    distY = 10f;
+
+                // Replication 설정 적용
+                selectedGroup.ReplicationRows = repRows;
+                selectedGroup.ReplicationCols = repCols;
+                selectedGroup.ReplicationDistanceX = distX;
+                selectedGroup.ReplicationDistanceY = distY;
+
+                // 화면 업데이트
+                panel_DieMap.Invalidate();
+
+                MessageBox.Show($"Replication applied: {repRows} rows × {repCols} cols, Distance({distX}, {distY})mm",
+                              "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error applying replication: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // ==================== Group Selection 메서드 ====================
+        /// <summary>
+        /// ListBox에서 그룹이 선택되었을 때 호출
+        /// </summary>
+        private void Listbox_Groups_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int selectedIndex = listbox_Groups.SelectedIndex;
+            if (selectedIndex < 0 || selectedIndex >= _dieGroups.Count)
+                return;
+
+            // Phase 3-T8: 그룹 선택 시 UI 자동 로드 (Grid 동기화)
+            LoadGroupToUI(selectedIndex);
+        }
+
+        /// <summary>
+        /// 그룹을 UI에 로드 (Phase 3-T8)
+        /// </summary>
+        private void LoadGroupToUI(int groupIndex)
+        {
+            if (groupIndex < 0 || groupIndex >= _dieGroups.Count)
+                return;
+
+            DieGroup selectedGroup = _dieGroups[groupIndex];
+            _selectedGroupIndex = groupIndex;
+
+            // UI 컨트롤에 그룹 데이터 로드
+            nud_DieCount.Value = selectedGroup.DieCount;
+            nud_RepRows.Value = selectedGroup.ReplicationRows;
+            nud_RepCols.Value = selectedGroup.ReplicationCols;
+            txt_RepDistX.Text = selectedGroup.ReplicationDistanceX.ToString("F1");
+            txt_RepDistY.Text = selectedGroup.ReplicationDistanceY.ToString("F1");
+
+            // DataGridView 업데이트
+            UpdateDieLayoutGrid(selectedGroup);
+
+            // 화면 업데이트
+            panel_DieMap.Invalidate();
+        }
+
+        /// <summary>
+        /// Add Group 버튼 클릭 (Phase 3-T7)
+        /// </summary>
+        private void Btn_AddGroup_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // 새로운 그룹 생성
+                string groupName = $"Group{_currentGroupId}";
+                DieGroup newGroup = new DieGroup(_currentGroupId, groupName);
+                _dieGroups.Add(newGroup);
+                _currentGroupId++;
+
+                // ListBox 업데이트
+                RefreshGroupListBox();
+
+                // 새로 추가된 그룹 선택
+                listbox_Groups.SelectedIndex = _dieGroups.Count - 1;
+
+                MessageBox.Show($"Group '{groupName}' added successfully.", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error adding group: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Remove Group 버튼 클릭 (Phase 3-T7)
+        /// </summary>
+        private void Btn_RemoveGroup_Click(object sender, EventArgs e)
+        {
+            int selectedIndex = listbox_Groups.SelectedIndex;
+            if (selectedIndex < 0)
+            {
+                MessageBox.Show("No group selected.", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 그룹이 1개뿐이면 삭제 불가
+            if (_dieGroups.Count <= 1)
+            {
+                MessageBox.Show("Cannot remove the last group.", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                string groupName = _dieGroups[selectedIndex].Name;
+                _dieGroups.RemoveAt(selectedIndex);
+
+                // ListBox 업데이트
+                RefreshGroupListBox();
+
+                // 첫 번째 그룹 선택 (또는 마지막)
+                int newIndex = Math.Min(selectedIndex, _dieGroups.Count - 1);
+                listbox_Groups.SelectedIndex = newIndex;
+
+                MessageBox.Show($"Group '{groupName}' removed successfully.", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error removing group: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// ListBox를 그룹 목록으로 갱신 (Phase 3-T6)
+        /// </summary>
+        private void RefreshGroupListBox()
+        {
+            listbox_Groups.Items.Clear();
+            for (int i = 0; i < _dieGroups.Count; i++)
+            {
+                string displayText = $"{i + 1}. {_dieGroups[i].Name} ({_dieGroups[i].DieCount} dies)";
+                listbox_Groups.Items.Add(displayText);
+            }
+
+            // 이전 선택 인덱스 유지
+            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < listbox_Groups.Items.Count)
+            {
+                listbox_Groups.SelectedIndex = _selectedGroupIndex;
+            }
+            else if (listbox_Groups.Items.Count > 0)
+            {
+                listbox_Groups.SelectedIndex = 0;
+            }
+        }
+
+        // ==================== IViewControl 구현 ====================
+        public void SetDieStatus(int row, int col, DieStatus status)
+        {
+            // TODO: Die 상태 설정 (향후 구현)
         }
 
         public DieStatus GetDieStatus(int row, int col)
         {
-            foreach (var die in _dieMap)
-            {
-                if (die.Row == row && die.Col == col)
-                {
-                    return die.Status;
-                }
-            }
             return DieStatus.Unknown;
         }
 
         public void Open()
         {
-            GenerateGrid();
+            panel_DieMap.Invalidate();
         }
 
         public void Close()
         {
-
         }
 
         public void Release()
         {
-
         }
 
         public void OnTick()
         {
-
         }
 
         public void Get()
         {
-
         }
 
         public void Set()
         {
-
         }
     }
 }

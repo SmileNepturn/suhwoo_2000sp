@@ -53,8 +53,10 @@ namespace SW25.GUI.MasterUI
             double.TryParse(txt_VgrdDep.Text, out Data.Mst.VirtualGrindingDepth);
 
             Data.Grind[0].IsSplLog = rdb_SplLogEn.Checked;
-
             Data.Mst.IsProbeCsvReverse = rdb_Csv.Checked;
+
+            double.TryParse(txt_TsTblGap.Text, out Data.Mst.TsTblGap);
+
         }
 
         public void Set()
@@ -67,6 +69,7 @@ namespace SW25.GUI.MasterUI
             rdb_SplLogDn.Checked = !Data.Grind[0].IsSplLog;
 
             rdb_Csv.Checked = Data.Mst.IsProbeCsvReverse;
+            txt_TsTblGap.Text = Data.Mst.TsTblGap.ToString();
         }
 
         private void rdb_CheckedChanged(object sender, EventArgs e)

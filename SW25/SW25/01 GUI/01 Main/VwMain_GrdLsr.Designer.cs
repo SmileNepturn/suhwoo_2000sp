@@ -440,7 +440,7 @@ namespace SW25.GUI
             // 
             // btn_Lsr
             // 
-            this.btn_Lsr.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Lsr.BackColor = System.Drawing.Color.Gray;
             this.btn_Lsr.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Lsr.FlatAppearance.BorderSize = 0;
             this.btn_Lsr.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

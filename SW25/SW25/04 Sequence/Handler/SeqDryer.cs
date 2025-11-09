@@ -145,15 +145,31 @@ namespace SW25.Sequence
             }
         }
 
+        // Manual 동작 분류 실행
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.DRYER_WAIT:             // Dryer 대기 위치로 이동:
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.DRYER_DRY:              // Dryer 건조 기능 수행
+                    _work = _Work_RunDry;
+                    break;
+
+                case EManual.DRYER_SENDOUT:          // Dryer 자재를 Out Conveyor로 Unloading 한다.
+                    _work = _Work_SendOut;
+                    break;
+
                 default:
                     _Null();
                     break;
             }
         }
+
 
         /// <summary>
         /// 대기 위치로 이동한다.
@@ -377,6 +393,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:          // R축과 X축을 대기 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.DRYER_WAIT; //FmMain 화면에 표시되는 내용
 
                         _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);          // 회전축을 대기위치로 회전 시킨다.
                         _step++;
@@ -477,9 +494,230 @@ namespace SW25.Sequence
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+                case STEP_READY: // Interlock check
+                    {
+
+
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+
+                        // Guide를 Close 한 것을 확인한다.
+                        if ( _Func_Guide(true, true) ) 
+                        {
+                            _step++;
+                        }
+
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 1:  // Swing R축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);          // Swing R축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // Swing R축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axSR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+                case STEP_ACTION1 + 3:  // Z축을 Dry 실행시킬 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_DryRun_Z);          // Dry 위치로 Down 시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 4:  // Z축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step++;           // 회전 동작으로 간다.
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 5:      // Shutter 닫기
+                    {
+                        if (_Func_Shutter(true, true))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 6:              // 회전을 시키도록 한다.
+                    {
+                        Data.CurSequence[_seq] = EManual.DRYER_DRY; //FmMain 화면에 표시하기 위함
+                        _tmrMove.Restart();     // Timer
+
+                        _MoveJog(_axR);         // 회전을 시작한다.
+                        _Log("Dry run start");
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 7:   // Dry R축이 회전하는 동안 Swing R축 이동을 지령한다.
+                    {
+                        // Dry 종료 여부 확인 
+                        double dbDryRunTime = 10.0;
+
+                        // 지정한 시간 동안 Dry 회전을 시켜준다.
+                        if (_tmrMove.Elapsed.TotalSeconds > dbDryRunTime)
+                        {
+                            //_MoveStop(_axR1);       // 이동 정지
+                            _Log($"Dry run finish : {_tmrMove.Elapsed.TotalSeconds} of { dbDryRunTime } sec");          // 소요시간 기록
+
+                            _tmrMove.Restart();             // 회전 정지 Timer 구동
+
+                            _MoveStop(_axR);                // 회전을 정지 시킨다.
+                            _MoveStop(_axSR);               // Swing을 정지 시킨다.
+
+                            _step = STEP_ACTION2;           // 종료 처리로 간다.
+                            break;
+                        }
+
+                        _step++;            // Swing 동작으로 간다.
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 8:      // Swing 동작
+                    {
+
+                        // Swing R축의 동작이 멈추었다면
+                        if (_IsStop(_axSR))
+                        {
+                            // Start -> End 위치로 이동 할 차례인가 ?
+                            if (_bDirFlag == false)
+                            {
+                                _bDirFlag = true;           // 다음에는 End -> Start 위치로 이동 순서
+
+                                // Swing R축을 기동시켜준다.
+                                _MoveF(_axSR, PosSystem.Handler.Dry_End_SR);          // Swing 동작 지령
+                            }
+                            else
+                            {
+                                _bDirFlag = false;           // 다음에는 Start -> end 위치로 이동 순서
+
+                                // Swing R축을 기동시켜준다.
+                                _MoveF(_axSR, PosSystem.Handler.Dry_Start_SR);          // Swing 동작 지령
+                            }
+                        }
+
+
+                        _step = STEP_ACTION1 + 6;       // 종료 시간을 재는 곳으로 되돌아간다.
+                    }
+                    break;
+
+
+
+                    // Dry 회전을 정지하고 종료 처리하니다.
+                case STEP_ACTION2:  // R축 회전완료 확인
+                    {
+                        // 회전 축이 정지 하였다면 
+                        if (_IsStop(_axR) && _IsStop(_axSR))
+                        {
+                            _step++;        
+                            break;
+                        }
+
+                        // Timeout을 체크한다.
+                        // 시간을 초과하였다면 정지하고 Alarm을 일으켜준다.
+                        if (_tmrMove.Elapsed.TotalMilliseconds > (3 * 1000))   // 
+                        {
+                            //_MoveStop(_axR1);       // 이동 정지
+                            _Log($"Dry Rotate R-Axis Stop timeout : {_tmrMove.Elapsed.TotalMilliseconds} of { 3 } sec");          // 소요시간 기록
+
+                            _Error(_axR, "Roate R-Axis Stop timout");               // 지정 시간동안 정지를 하지 못하였다고 Alarm을 일으켜준다.
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 1:  // R축을 대기 위치로 이동시킨ㅏ.
+                    {
+
+                        _MoveF(_axR, PosSystem.Handler.Dry_Wait_R);         // 회전축을 대기 위치로 이동시킨다.
+                        _MoveF(_axSR, PosSystem.Handler.Dry_Wait_SR);       // Swing 축을 대기 위치로 
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 2:  // R, SR축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axR) && _IsReach(_axSR))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 3:  // Shutter 개방
+                    {
+                        if ( _Func_Shutter(false, true) )
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION2 + 4:  // Z축을 대기 위치로 올린다.
+                    {
+
+                        _MoveF(_axZ, PosSystem.Handler.Dry_Wait_Z);          // 대기 위치로 Up
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION2 + 5:  // Z축 이동완료 확인
+                    {
+
+                        if (_IsReach(_axZ))
+                        {
+                            _step = STEP_FINAL;           // 완료 처리로 간다.
+                        }
+                    }
+                    break;
+
+
+                case STEP_FINAL:  // 완료 처리
+                    {
+
+                        _step = STEP_FINISH; 
+                    }
+                    break;
 
                 case STEP_FINISH:
                     {
@@ -515,12 +753,170 @@ namespace SW25.Sequence
                         break;
                     }
 
+
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
-                        { _step++; }
+                        { _step = STEP_READY; }
                         break;
                     }
+
+                case STEP_READY: // Interlock check
+                    {
+                        // 1. 자재 데이터가 없다면 수행 불가
+                        // 2. Out Conveyr가 받을 준비가 되지 않았다면 수행 불가
+                        // 3. Out Convyer에 제품이 존재하면 수행불가
+                        // 4. Out Conveyr Rail Shift 축이 Dryer 위치가 아니라면 수행 불가
+
+                        _step = STEP_ACTION1;
+                    }
+                    break;
+
+
+                case STEP_ACTION1:
+                    {
+                        // Guide를 Open 한 것을 확인한다.
+                        if (_Func_Guide(false, true))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 1:  // Pusher X축을 대기 위치로 이동시킨다.
+                    {
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);          // X축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 2:  // X축 이동완료 확인
+                    {
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                        break;
+                    }
+
+
+                case STEP_ACTION1 + 3:  // Pusher X축을 고속 배출 위치로 보낸다.
+                    {
+                        Data.CurSequence[_seq] = EManual.DRYER_SENDOUT; // FmMain 화면에 표시를 위해 지정
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_PushFast_X);         // X축을 고속 Push 위치로 이동시킨다.
+                        _MoveJog(_axConvR);                                     // Out Conveyor를 가동 시킨다.            
+                        _step++;
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 4:  // X축 이동완료 확인
+                    {
+                        // Overload 센서가 감짇되면 즉시 중지 하도록 한다.
+                        if ( Check_PusherOverload() )
+                        {
+                            _MoveStop(_axX, true);                // Pusher X를 비상 정지 시킨다.
+                            _Log("Detected Dry Pusher Overload sensor");
+
+                            _Error(EErr.DRYER_PUSHER_OVERLOAD_ERROR, "Detected pusher overload on Fast move");
+                            break;
+                        }
+
+
+                        // Dryer Out 센서가 감지되면 Push를 정지시키고
+
+                        if ( Check_OutDetect() )
+                        {
+                            _MoveStop(_axX);                // Pusher X를 정지 시킨다.
+                            _Log("Detected Dry out sensor");
+                            _step++;
+                            break;
+                        }
+
+                        // 혹은 지정된 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 5:
+                    {
+                        // 축이 정지하였다면,
+
+                        if ( _IsStop(_axX) )
+                        {
+                            _MoveS(_axX, PosSystem.Handler.Dry_PushEnd_X);          // 끝까지 저속으로 밀어준다.
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 6:  // X축 이동완료 확인
+                    {
+
+                        // Overload 센서가 감짇되면 즉시 중지 하도록 한다.
+                        if (Check_PusherOverload())
+                        {
+                            _MoveStop(_axX, true);                // Pusher X를 비상 정지 시킨다.
+                            _MoveStop(_axConvR);                  // Out Conveyor R축을 정지 시킨다.
+                            _Log("Detected Dry Pusher Overload sensor");
+
+                            _Error(EErr.DRYER_PUSHER_OVERLOAD_ERROR, "Detected pusher overload on Slow move");
+                            break;
+                        }
+
+                        // 지정된 Push 종료 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _MoveStop(_axConvR);                // Out Conveyor R축을 정지 시킨다.
+                            _Log("Pusher X-Axis move End, Out-Conveyor R-Axis Stop");
+
+
+                            //
+                            //  데이터 이동
+                            //
+
+
+                            _step++;
+                        }
+                    }
+                    break;
+
+
+                case STEP_ACTION1 + 7:  // X축을 원래 위치로 이동 시킨다.
+                    {
+                        //
+                        // Out Conveyor에게 제품을 Loading 하라는 신호를 보낸다.
+                        // 
+
+
+                        _MoveF(_axX, PosSystem.Handler.Dry_Wait_X);         // X축을 대기 위치로 이동시킨다.
+                        _step++;
+                    }
+                    break;
+
+
+
+                case STEP_ACTION1 + 8:  // X축 이동완료 확인
+                    {
+                        // 지정된 Push 종료 위치에 도달하였다면
+                        if (_IsReach(_axX))
+                        {
+                            _step = STEP_FINISH;
+                        }
+                    }
+                    break;
+
 
                 case STEP_FINISH:
                     {

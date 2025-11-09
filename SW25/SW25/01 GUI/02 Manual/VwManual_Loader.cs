@@ -15,9 +15,19 @@ namespace SW25.GUI
     
     public partial class VwManual_Loader : UserControl, IViewControl
     {
+        private ESequence _seg;
         public VwManual_Loader() : base()
         {
             InitializeComponent();
+
+            btn_Align_InRail.Tag = EManual.INRAIL_ALIGN;
+            btn_Loading_InRail.Tag = EManual.INRAIL_LOADING;
+            btn_Wait_InRail.Tag = EManual.INRAIL_WAIT;
+
+            btn_Wait_InConv.Tag = EManual.INCONV_WAIT;
+            btn_Send_InConv.Tag = EManual.INCONV_UNLOADING;
+            btn_BarcodeRead_InConv.Tag = EManual.INCONV_BARCODE;
+            btn_Loading_InConv.Tag = EManual.INCONV_LOADING;
         }
 
         public void Open()
@@ -78,7 +88,7 @@ namespace SW25.GUI
                 lbl_RailZ.Text = axZ?.GetEnc().ToString("F4") ?? "N/A";
             }
 
-            //In-Rail I/o
+            //In-Rail I/O
             lbl_ClampL_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_ON)];
             lbl_ClampL_Close.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_LCLAMP_OFF)];
             lbl_ClampR_Open.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_INRAIL_GRIP_RCLAMP_ON)];
@@ -108,6 +118,26 @@ namespace SW25.GUI
         {
 
         }
+        private void btn_Click(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            EManual manual = (EManual)btn.Tag;
 
+            if (btn != null && btn.Name.ToLower().Contains("inconv"))
+            { 
+                _seg = ESequence.INCONV; 
+            }
+            else if (btn != null && btn.Name.ToLower().Contains("inrail"))
+            { 
+                _seg = ESequence.INRAIL; 
+            }
+            else
+            { 
+                MessageBox.Show("Button connection failed."); 
+            }
+
+            // Manual 동작 지정
+            SeqManager.Manual(_seg, manual);
+        }
     }
 }

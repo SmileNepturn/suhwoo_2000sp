@@ -148,8 +148,62 @@ namespace SW25.Sequence
 
         private void _Work_Manual()
         {
+            _workReturn = null;
+
             switch (_seqSet)
             {
+                case EManual.PICKER2_WAIT:               // Picker 2 대기 위치로 이동
+                    _work = _Work_Wait;
+                    break;
+
+                case EManual.PICKER2_PICK_STAGE1:           // Picker 2 Stage1에서 제품을 집어올린다.
+                    _nPickupStage = Globals.STAGE_1;        // Stage 1을 작업대상으로 삼는다.
+                    _work = _Work_PickupStage;
+                    break;
+
+                case EManual.PICKER2_PICK_STAGE2:           // Picker 2 Stage2에서 제품을 집어올린다.
+                    _nPickupStage = Globals.STAGE_2;        // Stage 2을 작업대상으로 삼는다.
+                    _work = _Work_PickupStage;
+                    break;
+
+                case EManual.PICKER2_PLACE_STAGE1:          // Picker 2 Stage1에 제품을 내려놓는다.
+                    _nPlaceStage = Globals.STAGE_1;         // Stage 1을 작업대상으로 삼는다.
+                    _work = _Work_PlaceStage;
+                    break;
+
+                case EManual.PICKER2_PLACE_STAGE2:          // Picker 2 Stage2에 제품을 내려놓는다.
+                    _nPlaceStage = Globals.STAGE_2;         // Stage 2을 작업대상으로 삼는다.
+                    _work = _Work_PickupStage;
+                    break;
+
+                case EManual.PICKER2_PLACE_DRYER:           // Picker 2 Dryer에 제품을 내려놓는다.
+                    _work = _Work_PlaceDryer;
+                    break;
+
+                case EManual.PICKER2_BEFORE_CHECK:              // Picker 2 Dryer에 제품을 내려놓기전 Vision 검사
+                    _nCheckType = EDryerCheckType.BeforePlace;  // IV를 통한 Vision check 종류
+                    _work = _Work_CheckDryer;
+                    break;
+
+                case EManual.PICKER2_AFTER_CHECK:               // Picker 2 Dryer에 제품을 내려놓은 후 Vision 검사
+                    _nCheckType = EDryerCheckType.AfterPlace;   // IV를 통한 Vision check 종류
+                    _work = _Work_CheckDryer;
+                    break;
+
+                case EManual.PICKER2_SPONGE_STRIP:          // Picker 2 Strip 밑면 Sponge Clean
+                    _nSpongeType = ESpongeType.Strip;       // Sponge를 통한 clean 작업의 종류
+                    _work = _Work_SpongeClean;
+                    break;
+
+                case EManual.PICKER2_SPONGE_PICKER:         // Picker 2 Pickker 밑면 Sponge Clean
+                    _nSpongeType = ESpongeType.Picker;       // Sponge를 통한 clean 작업의 종류
+                    _work = _Work_SpongeClean;
+                    break;
+
+                case EManual.PICKER2_BOTTOM_CLEAN:          // Picker 2 Strip Bottom clean 
+                    _work = _Work_BottomClean;
+                    break;
+
                 default:
                     _Null();
                     break;
@@ -178,7 +232,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PickupStage()
         {
-            _nPickupStage = Globals.STAGE_1;        // 임시로 고정
+            // _nPickupStage = Globals.STAGE_1;        // 임시로 고정
 
             Cycle_PickupStage(_nPickupStage);
             if (_done == EDone.Finish)
@@ -196,7 +250,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PlaceStage()
         {
-            _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
+            // _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
 
             Cycle_PickupStage(_nPlaceStage);
             if (_done == EDone.Finish)
@@ -216,7 +270,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_SpongeClean()
         {
-            _nSpongeType = ESpongeType.Strip;           // 임시로 고정
+            // _nSpongeType = ESpongeType.Strip;           // 임시로 고정
 
             Cycle_SpongeClean(_nSpongeType);
             if (_done == EDone.Finish)
@@ -250,7 +304,7 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_CheckDryer()
         {
-            _nCheckType = 0; // 임시로 고정
+           //  _nCheckType = 0; // 임시로 고정
 
             Cycle_CheckDryer(_nCheckType);
             if (_done == EDone.Finish)
@@ -380,6 +434,8 @@ namespace SW25.Sequence
 
         /// <summary>
         /// 대기 위치로 이동한다.
+        /// 
+        /// 
         /// </summary>
         public void Cycle_Wait()
         {
@@ -423,7 +479,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
                     {
-
+                        Data.CurSequence[_seq] = EManual.PICKER2_WAIT; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
                         _step++;
                     }
@@ -621,6 +677,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = (_nPlaceStage == Globals.STAGE_1) ? EManual.PICKER2_PLACE_STAGE1 : EManual.PICKER2_PLACE_STAGE2; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }
@@ -984,7 +1041,7 @@ namespace SW25.Sequence
                         if (Check_StripExist(false))
                         {
                             _Log("Already Exist Strip data");
-                            _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Already Exist Strip data");    // Picker 1 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
+                            _Error(EErr.PICKER2_DATA_MISSING_ERROR, "Already Exist Strip data");    // Picker 2 진공이 흡착된 상태와 제품 데이터의 상태와 일치하지 않음
                             break;
                         }
 
@@ -1060,6 +1117,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = (_nPlaceStage == Globals.STAGE_1) ? EManual.PICKER2_PICK_STAGE1 : EManual.PICKER2_PICK_STAGE2; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }
@@ -1885,7 +1943,7 @@ namespace SW25.Sequence
                         if ( !_pSeqDryer.Check_ZWaitPos() )
                         {
                             _Log("Dryer Z axis is Not Wait position");
-                            _Error(EErr.DRYER_Z_AXIS_NOT_WAIT_EROR, "Z-Axis Not Saftey wait position");    // Dryer Z축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_Z_AXIS_NOT_WAIT_ERROR, "Z-Axis Not Saftey wait position");    // Dryer Z축이 대기 위치가 아니다.
                             break;
                         }
 
@@ -1893,7 +1951,7 @@ namespace SW25.Sequence
                         if (!_pSeqDryer.Check_SwingWaitPos())
                         {
                             _Log("Dryer Swing axis is Not Wait position");
-                            _Error(EErr.DRYER_SWING_NOT_WAIT_EROR, "Swing-Axis Not Saftey wait position");    // Dryer Swing 축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_SWING_NOT_WAIT_ERROR, "Swing-Axis Not Saftey wait position");    // Dryer Swing 축이 대기 위치가 아니다.
                             break;
                         }
 
@@ -1901,7 +1959,7 @@ namespace SW25.Sequence
                         if (!_pSeqDryer.Check_PusherWaitPos())
                         {
                             _Log("Dryer Pusherr axis is Not Wait position");
-                            _Error(EErr.DRYER_PUSHER_NOT_WAIT_EROR, "Pusher-Axis Not Saftey wait position");    // Dryer Pusher 축이 대기 위치가 아니다.
+                            _Error(EErr.DRYER_PUSHER_NOT_WAIT_ERROR, "Pusher-Axis Not Saftey wait position");    // Dryer Pusher 축이 대기 위치가 아니다.
                             break;
                         }
 
@@ -1984,6 +2042,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 5:  // Z축을 Stage 위치로 이동시킨다.
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER2_PLACE_DRYER; // FmMain 화면에 표시를 위함
                         _MoveF(_axZ, _dbPosZ - 10);         // 지정 Stage 위치로 이동한다.
                         _step++;
                     }

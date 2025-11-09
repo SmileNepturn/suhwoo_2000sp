@@ -46,15 +46,22 @@ namespace SW25.GUI.MasterUI
             this.rdb_SplLogDn = new System.Windows.Forms.RadioButton();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.rdb_Csv = new System.Windows.Forms.RadioButton();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.txt_TsTblGap = new SwComponent.ExTextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
             this.pnl_Base.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnl_Base
@@ -63,6 +70,7 @@ namespace SW25.GUI.MasterUI
             this.pnl_Base.Controls.Add(this.panel2);
             this.pnl_Base.Controls.Add(this.panel1);
             this.pnl_Base.Controls.Add(this.panel3);
+            this.pnl_Base.Controls.Add(this.panel4);
             this.pnl_Base.Location = new System.Drawing.Point(0, 0);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(830, 900);
@@ -284,14 +292,6 @@ namespace SW25.GUI.MasterUI
             this.label5.Text = "Spindle Log";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
-            this.flowLayoutPanel1.TabIndex = 1;
-            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -352,6 +352,103 @@ namespace SW25.GUI.MasterUI
             this.label2.Text = "Probe CSV Column Reverse";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(830, 0);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(830, 900);
+            this.flowLayoutPanel1.TabIndex = 1;
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Controls.Add(this.label3);
+            this.panel4.Controls.Add(this.label6);
+            this.panel4.Controls.Add(this.txt_TsTblGap);
+            this.panel4.Controls.Add(this.label12);
+            this.panel4.Controls.Add(this.label14);
+            this.panel4.Location = new System.Drawing.Point(0, 506);
+            this.panel4.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(820, 130);
+            this.panel4.TabIndex = 323;
+            // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Transparent;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(600, 57);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(150, 20);
+            this.label3.TabIndex = 319;
+            this.label3.Text = "min:0.4";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.BottomRight;
+            // 
+            // label6
+            // 
+            this.label6.BackColor = System.Drawing.Color.Transparent;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.DimGray;
+            this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label6.Location = new System.Drawing.Point(750, 87);
+            this.label6.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(50, 30);
+            this.label6.TabIndex = 318;
+            this.label6.Text = "mm";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txt_TsTblGap
+            // 
+            this.txt_TsTblGap.ExMax = 9999D;
+            this.txt_TsTblGap.ExMin = 0.4D;
+            this.txt_TsTblGap.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_TsTblGap.ExType = SwComponent.ExTextBoxType.DOUBLE;
+            this.txt_TsTblGap.ExWaterMark = "0";
+            this.txt_TsTblGap.Font = new System.Drawing.Font("Arial", 21F);
+            this.txt_TsTblGap.ForeColor = System.Drawing.Color.Black;
+            this.txt_TsTblGap.IsPadEditing = false;
+            this.txt_TsTblGap.IsWaterMarkSuppressed = false;
+            this.txt_TsTblGap.Location = new System.Drawing.Point(600, 77);
+            this.txt_TsTblGap.Name = "txt_TsTblGap";
+            this.txt_TsTblGap.Size = new System.Drawing.Size(150, 40);
+            this.txt_TsTblGap.TabIndex = 316;
+            this.txt_TsTblGap.Text = "0";
+            this.txt_TsTblGap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.DimGray;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(10, 40);
+            this.label12.Name = "label12";
+            this.label12.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label12.Size = new System.Drawing.Size(570, 70);
+            this.label12.TabIndex = 312;
+            this.label12.Text = "툴세터와 테이블의 차이값 리미트";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label14
+            // 
+            this.label14.BackColor = System.Drawing.Color.Transparent;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label14.ForeColor = System.Drawing.Color.Black;
+            this.label14.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label14.Location = new System.Drawing.Point(10, 10);
+            this.label14.Name = "label14";
+            this.label14.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.label14.Size = new System.Drawing.Size(450, 30);
+            this.label14.TabIndex = 310;
+            this.label14.Text = "Tool Setter - Table Gap";
+            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // VwSett_Mst1
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -366,6 +463,8 @@ namespace SW25.GUI.MasterUI
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
+            this.panel4.ResumeLayout(false);
+            this.panel4.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -392,5 +491,11 @@ namespace SW25.GUI.MasterUI
         private System.Windows.Forms.RadioButton rdb_Csv;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label6;
+        private SwComponent.ExTextBox txt_TsTblGap;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label14;
     }
 }

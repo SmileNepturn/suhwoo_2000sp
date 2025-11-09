@@ -175,7 +175,6 @@ namespace SW25.GUI
             this.lbl_Use3 = new System.Windows.Forms.Label();
             this.lbl_Use4 = new System.Windows.Forms.Label();
             this.pnl_Pad = new System.Windows.Forms.Panel();
-            this.exLabel1 = new SwComponent.ExLabel();
             this.lbl_WhlLoss = new System.Windows.Forms.Label();
             this.lbl_WhlAf = new System.Windows.Forms.Label();
             this.lbl_WhlBf = new System.Windows.Forms.Label();
@@ -193,6 +192,7 @@ namespace SW25.GUI
             this.lbl_DrsLoss = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label70 = new System.Windows.Forms.Label();
+            this.exLabel1 = new SwComponent.ExLabel();
             this.panel8.SuspendLayout();
             this.panel1.SuspendLayout();
             this.pnl_Motion.SuspendLayout();
@@ -1548,7 +1548,7 @@ namespace SW25.GUI
             // 
             // btn_Mea
             // 
-            this.btn_Mea.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Mea.BackColor = System.Drawing.Color.Gray;
             this.btn_Mea.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Mea.FlatAppearance.BorderSize = 0;
             this.btn_Mea.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -1569,7 +1569,7 @@ namespace SW25.GUI
             // 
             // btn_Grd
             // 
-            this.btn_Grd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_Grd.BackColor = System.Drawing.Color.Gray;
             this.btn_Grd.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Grd.FlatAppearance.BorderSize = 0;
             this.btn_Grd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -2128,7 +2128,7 @@ namespace SW25.GUI
             // 
             // btn_stop
             // 
-            this.btn_stop.BackColor = System.Drawing.Color.Firebrick;
+            this.btn_stop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.btn_stop.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_stop.FlatAppearance.BorderSize = 0;
             this.btn_stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -2492,25 +2492,6 @@ namespace SW25.GUI
             this.pnl_Pad.Size = new System.Drawing.Size(440, 200);
             this.pnl_Pad.TabIndex = 469;
             // 
-            // exLabel1
-            // 
-            this.exLabel1.BackColor = System.Drawing.SystemColors.Control;
-            this.exLabel1.BorderColor = System.Drawing.Color.Silver;
-            this.exLabel1.BorderWidth = 1;
-            this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;
-            this.exLabel1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.exLabel1.CornerRadius = 12;
-            this.exLabel1.DrawFill = true;
-            this.exLabel1.ForeColor = System.Drawing.Color.Black;
-            this.exLabel1.Location = new System.Drawing.Point(290, 63);
-            this.exLabel1.Name = "exLabel1";
-            this.exLabel1.Size = new System.Drawing.Size(140, 102);
-            this.exLabel1.TabIndex = 417;
-            this.exLabel1.Text = "exLabel1";
-            this.exLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // lbl_WhlLoss
             // 
             this.lbl_WhlLoss.BackColor = System.Drawing.Color.LightGray;
@@ -2756,6 +2737,25 @@ namespace SW25.GUI
             this.label70.Text = "DRESSER";
             this.label70.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // exLabel1
+            // 
+            this.exLabel1.BackColor = System.Drawing.SystemColors.Control;
+            this.exLabel1.BorderColor = System.Drawing.Color.Silver;
+            this.exLabel1.BorderWidth = 1;
+            this.exLabel1.CornerMode = SwComponent.CornerMode.Bevel;
+            this.exLabel1.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.exLabel1.CornerRadius = 12;
+            this.exLabel1.DrawFill = true;
+            this.exLabel1.ForeColor = System.Drawing.Color.Black;
+            this.exLabel1.Location = new System.Drawing.Point(290, 63);
+            this.exLabel1.Name = "exLabel1";
+            this.exLabel1.Size = new System.Drawing.Size(140, 102);
+            this.exLabel1.TabIndex = 417;
+            this.exLabel1.Text = "exLabel1";
+            this.exLabel1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // VwManual_Table
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -2929,7 +2929,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label50;
         private System.Windows.Forms.Label label51;
         private SwComponent.ExTextBox txt_Offset;
-        private SwComponent.ExLabel exLabel1;
         private System.Windows.Forms.Label lbl_Vel5;
         private System.Windows.Forms.Label lbl_Pos5;
         private System.Windows.Forms.Label lbl_Status5;
@@ -2957,5 +2956,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Label lbl_AxisName0;
         private System.Windows.Forms.Label label37;
+        private SwComponent.ExLabel exLabel1;
     }
 }

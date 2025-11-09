@@ -192,8 +192,8 @@ namespace SW25.GUI
             this.lbl_Val2 = new System.Windows.Forms.Label();
             this.label96 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.label15 = new System.Windows.Forms.Label();
             this.pnl_pbtn.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -375,7 +375,7 @@ namespace SW25.GUI
             // 
             // label2
             // 
-            this.label2.BackColor = System.Drawing.Color.DimGray;
+            this.label2.BackColor = System.Drawing.Color.Gray;
             this.label2.Dock = System.Windows.Forms.DockStyle.Top;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.White;
@@ -390,7 +390,7 @@ namespace SW25.GUI
             // 
             // panel4
             // 
-            this.panel4.BackColor = System.Drawing.Color.DimGray;
+            this.panel4.BackColor = System.Drawing.Color.Gray;
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.lbl_Val);
             this.panel4.Controls.Add(this.label22);
@@ -430,7 +430,7 @@ namespace SW25.GUI
             // 
             // label22
             // 
-            this.label22.BackColor = System.Drawing.Color.DimGray;
+            this.label22.BackColor = System.Drawing.Color.Gray;
             this.label22.Dock = System.Windows.Forms.DockStyle.Top;
             this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label22.ForeColor = System.Drawing.Color.LightGray;
@@ -1253,7 +1253,7 @@ namespace SW25.GUI
             // 
             // label36
             // 
-            this.label36.BackColor = System.Drawing.Color.DimGray;
+            this.label36.BackColor = System.Drawing.Color.Gray;
             this.label36.Dock = System.Windows.Forms.DockStyle.Top;
             this.label36.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label36.ForeColor = System.Drawing.Color.White;
@@ -1351,7 +1351,7 @@ namespace SW25.GUI
             // 
             // btn_MeaStart
             // 
-            this.btn_MeaStart.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_MeaStart.BackColor = System.Drawing.Color.Gray;
             this.btn_MeaStart.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_MeaStart.FlatAppearance.BorderSize = 0;
             this.btn_MeaStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -1420,7 +1420,7 @@ namespace SW25.GUI
             // 
             // label4
             // 
-            this.label4.BackColor = System.Drawing.Color.DimGray;
+            this.label4.BackColor = System.Drawing.Color.Gray;
             this.label4.Dock = System.Windows.Forms.DockStyle.Top;
             this.label4.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.White;
@@ -1601,7 +1601,7 @@ namespace SW25.GUI
             // 
             // label93
             // 
-            this.label93.BackColor = System.Drawing.Color.DimGray;
+            this.label93.BackColor = System.Drawing.Color.Gray;
             this.label93.Dock = System.Windows.Forms.DockStyle.Top;
             this.label93.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label93.ForeColor = System.Drawing.Color.White;
@@ -2424,7 +2424,7 @@ namespace SW25.GUI
             // 
             // label80
             // 
-            this.label80.BackColor = System.Drawing.Color.DimGray;
+            this.label80.BackColor = System.Drawing.Color.Gray;
             this.label80.Dock = System.Windows.Forms.DockStyle.Top;
             this.label80.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label80.ForeColor = System.Drawing.Color.White;
@@ -2522,7 +2522,7 @@ namespace SW25.GUI
             // 
             // btn_MeaStart2
             // 
-            this.btn_MeaStart2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.btn_MeaStart2.BackColor = System.Drawing.Color.Gray;
             this.btn_MeaStart2.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_MeaStart2.FlatAppearance.BorderSize = 0;
             this.btn_MeaStart2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -2591,7 +2591,7 @@ namespace SW25.GUI
             // 
             // label88
             // 
-            this.label88.BackColor = System.Drawing.Color.DimGray;
+            this.label88.BackColor = System.Drawing.Color.Gray;
             this.label88.Dock = System.Windows.Forms.DockStyle.Top;
             this.label88.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label88.ForeColor = System.Drawing.Color.White;
@@ -2606,7 +2606,7 @@ namespace SW25.GUI
             // 
             // panel6
             // 
-            this.panel6.BackColor = System.Drawing.Color.DimGray;
+            this.panel6.BackColor = System.Drawing.Color.Gray;
             this.panel6.Controls.Add(this.label94);
             this.panel6.Controls.Add(this.lbl_Val2);
             this.panel6.Controls.Add(this.label96);
@@ -2646,7 +2646,7 @@ namespace SW25.GUI
             // 
             // label96
             // 
-            this.label96.BackColor = System.Drawing.Color.DimGray;
+            this.label96.BackColor = System.Drawing.Color.Gray;
             this.label96.Dock = System.Windows.Forms.DockStyle.Top;
             this.label96.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.label96.ForeColor = System.Drawing.Color.LightGray;
@@ -2672,6 +2672,21 @@ namespace SW25.GUI
             this.panel1.Size = new System.Drawing.Size(768, 902);
             this.panel1.TabIndex = 527;
             // 
+            // label3
+            // 
+            this.label3.BackColor = System.Drawing.Color.Gray;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.ForeColor = System.Drawing.Color.White;
+            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label3.Location = new System.Drawing.Point(0, 0);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.label3.Size = new System.Drawing.Size(766, 30);
+            this.label3.TabIndex = 367;
+            this.label3.Text = "Probe #1";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // panel5
             // 
             this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -2685,24 +2700,9 @@ namespace SW25.GUI
             this.panel5.Size = new System.Drawing.Size(784, 902);
             this.panel5.TabIndex = 528;
             // 
-            // label3
-            // 
-            this.label3.BackColor = System.Drawing.Color.DimGray;
-            this.label3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label3.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(0, 0);
-            this.label3.Name = "label3";
-            this.label3.Padding = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.label3.Size = new System.Drawing.Size(766, 30);
-            this.label3.TabIndex = 367;
-            this.label3.Text = "Probe #1";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // label15
             // 
-            this.label15.BackColor = System.Drawing.Color.DimGray;
+            this.label15.BackColor = System.Drawing.Color.Gray;
             this.label15.Dock = System.Windows.Forms.DockStyle.Top;
             this.label15.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label15.ForeColor = System.Drawing.Color.White;

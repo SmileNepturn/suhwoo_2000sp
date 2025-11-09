@@ -1,0 +1,39 @@
+Code,Name,Note
+0,NONE,
+10,MAIN_PRESSURE1_ERROR,1. Check the main air pressure sensor 1.\n2. Make sure the air pressure valve supplying the equipment is open.
+11,MAIN_PRESSURE2_ERROR,1. Check the main air pressure sensor 2.\n2. Make sure the air pressure valve supplying the equipment is open.
+12,MAIN_POWER_CONTROL_OFF,"1. Check the POWER ON button on the front of the equipment.\n2. If the button is not lit, press the RESET button once and then press the POWER ON button."
+13,MAIN_POWER_SERVO_OFF,1. Check the power supplied to the servo driver.
+14,MAIN_POWER_SERVO_CONTROL_OFF,1. Check the power supplied to the servo driver.
+15,MAIN_POWER_SPINDLE_Z_OFF,1. Check the power supplied to the spindle Z-axis driver.
+16,MAIN_POWER_SPINDLE_OFF,1. Check the power supplied to the spindle inverter.
+17,MAIN_POWER_PUMP_OFF,"1. Check the power supplied to the pump.\n2. Also, check the power switch installed on the pump."
+18,MAIN_ELECTRICAL_BOX_SMOKE_DETECT,1. Immediately shut off the power.\n2. Open the electrical box and check for smoke.\n3. If smoke is present identify the cause of the smoke.\n4. It is recommended to replace the component that produced the smoke.
+1000,GRIND_ERROR,1. An error has occurred in the grinder area.
+1001,GRIND_X_AXIS_ERROR,1. An error has occurred on the grinder X-axis.\n2. Please check the X-axis servo driver.
+1002,GRIND_Y_AXIS_ERROR,1. An error has occurred on the grinder Y-axis.\n2. Please check the Y-axis servo driver.
+1003,GRIND_Z_AXIS_ERROR,1. An error has occurred on the grinder Z-axis.\n2. Please check the Z-axis servo driver.
+1004,GRIND_PZ_AXIS_ERROR,1. An error has occurred on the grinder PZ-axis.\n2. Please check the PZ-axis servo driver.
+1005,GRIND_DZ_AXIS_ERROR,1. An error has occurred on the grinder DZ-axis.\n2. Please check the DZ-axis servo driver.
+1006,GRIND_INVALID_SEQUENCE_NUMBER,1. A problem has occurred during sequence operation.\n2. Please contact our company for assistance.
+1007,GRIND_SPINDLE_ERROR,1. An error has occurred in the spindle.\n2. Please check the inverter and the motor.
+1008,GRIND_PROBE_ERROR,1. An error has occurred in the probe device.\n2. Please check the probe connection status.
+1009,GRIND_PROBE_BLOWER_ERROR,1. An error has occurred in the probe blow device.\n2. Please check the air pressure status on the blow side.
+1010,GRIND_TOPCLEANER_ERROR,1. An error has occurred during the movement of the top cleaner.\n2. Please check the cylinder air pressure.
+1011,GRIND_TOPCLEANER_SPONGE_WATER_ERROR,1. An error has occurred in the top cleaner sponge.\n2. Please check the status of the water supply.
+1012,GRIND_TOPCLEANER_WATER_KNIFE_ERROR,1. An error has occurred in the top cleaner water knife.\n2. Please check the status of the water supply.
+1013,GRIND_TOPCLEANER_AIR_KNIFE_ERROR,1. An error has occurred in the top cleaner air knife.\n2. Please check the status of the air supply.
+1014,GRIND_SPINDLE_COOLANT_ERROR,"1. A problem has occurred with the coolant supplied to the spindle.\n2. Please check the inlet and outlet valves, and make sure the coolant supply is flowing properly.\n3. Check the current water flow rate on the screen."
+1015,GRIND_SPINDLE_WATER_ERROR,1. A problem has occurred with the cutting fluid discharged from the spindle.\n2. Please check the cutting fluid valve and sensor.\n3. Check the current water flow rate on the screen.
+1016,GRIND_WHEEL_CLEANER_ERROR,1. A problem has occurred with the wheel cleaner.\n2. Please check the cutting fluid valve and sensor.\n3. Check the current water flow rate on the screen.
+1017,GRIND_GRINDING_WATER_ERROR,1. A problem has occurred with the grinding water.\n2. Please check the cutting fluid valve and sensor.\n3. Check the current water flow rate on the screen.
+1018,GRIND_TABLE_VACUUM_ERROR,1. A problem has occurred with material suction on the table.\n2. Please check the vacuum level and inspect the condition of the material on the table.
+1019,GRIND_TABLE_EJECT_TIMEOUT,1. A problem has occurred with material ejection on the table.\n2. Please check the air pressure valve and its status.
+1020,GRIND_TABLE_WATER_TIMEOUT,1. A problem has occurred with water discharge on the table.\n2. Please check the water supply valve and verify the water flow rate shown on the screen.
+1021,GRIND_PUMP_ERROR,1. A problem has occurred with the pump operation.\n2. Please check the water supplied to the pump.
+1022,GRIND_TOOLSETTER_OVERLOAD,1. A tool setter overload has occurred.\n2. Please check the condition of the tool setter.
+1023,GRIND_LASER_ERROR,1. A problem has occurred during laser measurement.\n2. Please check the laser communication status.
+1024,GRIND_LEAK_SENSOR_ERROR,1. A leak has been detected by the sensor at the bottom of the equipment.\n2. Please check the area where the leak occurred and take appropriate action.
+1025,GRIND_WHEEL_NOT_DETECT,"1. The wheel has not been detected.\n2. Please check whether the wheel is installed.\n3. If the wheel is installed, please check the sensor status."
+1026,GRIND_STRIP_NOT_DETECT,1. The material on the table is not detected.\n2. Please check the condition of the material on the table and verify the vacuum level.
+1027,GRIND_STRIP_DETECT,1. Material has been detected on the table.\n2. Please remove the material and restart the operation.

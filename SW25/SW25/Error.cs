@@ -63,6 +63,19 @@ namespace SW25
         STAGE1_STRIP_NOT_DETECT,
         STAGE1_STRIP_DETECT,
 
+        STAGE1_PUMP_LEAK,
+        STAGE1_PUMP_WATERBOX_LEAK,
+        STAGE1_PUMP1_OFF,
+        STAGE1_PUMP1_FLOW_LOW,
+        STAGE1_PUMP1_TEMP_HIGH,
+        STAGE1_PUMP1_OVERLOAD,
+        STAGE1_PUMP2_OFF,
+        STAGE1_PUMP2_FLOW_LOW,
+        STAGE1_PUMP2_TEMP_HIGH,
+        STAGE1_PUMP2_OVERLOAD,
+        STAGE1_BELLOWS_UP,
+        STAGE1_TS_TABLE_GAP_LIMIT_OVER,
+
 
         // Stage 2
         STAGE2_ERROR = 2000,
@@ -99,6 +112,19 @@ namespace SW25
         STAGE2_WHEEL_NOT_DETECT,
         STAGE2_STRIP_NOT_DETECT,
         STAGE2_STRIP_DETECT,
+
+        STAGE2_PUMP_LEAK,
+        STAGE2_PUMP_WATERBOX_LEAK,
+        STAGE2_PUMP1_OFF,
+        STAGE2_PUMP1_FLOW_LOW,
+        STAGE2_PUMP1_TEMP_HIGH,
+        STAGE2_PUMP1_OVERLOAD,
+        STAGE2_PUMP2_OFF,
+        STAGE2_PUMP2_FLOW_LOW,
+        STAGE2_PUMP2_TEMP_HIGH,
+        STAGE2_PUMP2_OVERLOAD,
+        STAGE2_BELLOWS_UP,
+        STAGE2_TS_TABLE_GAP_LIMIT_OVER,
 
 
         // Handler Alarm 추가
@@ -210,20 +236,25 @@ namespace SW25
         DRYER_SHUTTER_CLOSE_ERROR,      // Dryer Shutter Close 실패
         DRYER_GUIDE_OPEN_ERROR,         // Dryer Pickup Guide Open 실패
         DRYER_GUIDE_CLOSE_ERROR,        // Dryer Pickup Guide Close 실패
-        DRYER_PUSHER_NOT_WAIT_EROR,     // Dryer Pusher X축이 대기 위치가 아니다.
-        DRYER_Z_AXIS_NOT_WAIT_EROR,     // Dryer Z축이 대기 위치가 아니다.
-        DRYER_SWING_NOT_WAIT_EROR,     // Dryer Swing축이 대기 위치가 아니다.
+        DRYER_PUSHER_NOT_WAIT_ERROR,     // Dryer Pusher X축이 대기 위치가 아니다.
+        DRYER_PUSHER_OVERLOAD_ERROR,     // Dryer Pusher Overload 감지
+        DRYER_Z_AXIS_NOT_WAIT_ERROR,     // Dryer Z축이 대기 위치가 아니다.
+        DRYER_SWING_NOT_WAIT_ERROR,     // Dryer Swing축이 대기 위치가 아니다.
 
 
 
         // Out Conveyor
         OUT_CONV_ERROR = 8000,
-        OUT_CONV_R1_AXIS_ERROR,          // Out Conveyor 회전 R축 Master
-        OUT_CONV_R2_AXIS_ERROR,          // Out Conveyor 회전 R축 Slave
-        OUT_CONV_Y1_AXIS_ERROR,          // Out Conveyor 폭 조정 Y축
-        OUT_CONV_Y2_AXIS_ERROR,          // Out Conveyor 위치 이동 Y축
-        OUT_CONV_INVALID_SEQUENCE_NUMBER,        // Invaild Sequence step number
+        OUT_CONV_R1_AXIS_ERROR,             // Out Conveyor 회전 R축 Master
+        OUT_CONV_R2_AXIS_ERROR,             // Out Conveyor 회전 R축 Slave
+        OUT_CONV_Y1_AXIS_ERROR,             // Out Conveyor 폭 조정 Y축
+        OUT_CONV_Y2_AXIS_ERROR,             // Out Conveyor 위치 이동 Y축
+        OUT_CONV_INVALID_SEQUENCE_NUMBER,   // Out Conveyor Invaild Sequence step number
 
+        OUT_CONV_DETECT_IN_ERROR,           // Out Conveyor의 In 감지 센서가 감지되고 있다. 제품이 존재한다.
+        OUT_CONV_DETECT_ARRIVE_ERROR,       // Out Conveyor의 Arrive 센서가 감지되고 있다. 제품이 존재한다.
+        OUT_CONV_LOADING_TIMEOUT,           // Out Conveyor의 제품 Loading 제한 시간 초과, Arrive 센서 미감지
+        OUT_CONV_UNLOADING_TIMEOUT,         // Out Conveyor의 제품 Loading 제한 시간 초과, Arrive 센서 감지 혹은 In-Rail Gripper 센서 미감지
 
 
 
@@ -235,6 +266,7 @@ namespace SW25
     {
         public int Code;
         public string Name;
+        public string Image;                // 알람 화면에 보여줄 이미지 이름
         public string Note;
     }
 
@@ -271,7 +303,8 @@ namespace SW25
                         {
                             Code = int.Parse(parts[0]),
                             Name = parts[1],
-                            Note = parts[2]
+                            Image = parts[2],
+                            Note = parts[3]
                         };
                     }
                 }
@@ -292,11 +325,12 @@ namespace SW25
                     {
                         Code = (int)err,
                         Name = err.ToString(),
+                        Image = "",
                         Note = ""
                     };
 
                     _errMap[err] = data;
-                    lines.Add($"{data.Code},{data.Name},{data.Note}");
+                    lines.Add($"{data.Code},{data.Name},{data.Image},{data.Note}");
                     added = true;
                 }
             }

@@ -183,23 +183,37 @@ namespace SW25.GUI
                         IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Set(false);
                         // IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Set(false);
                     }
-                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM &&
-                             IoUnitManager.PumpState(0) != EPump.RUN)
+                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM ) // &&IoUnitManager.PumpState(0) != EPump.RUN)
                     {
-                        Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 1 error.");
-                        return;
+                        // old 
+                        //Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 1 error.");
+                        //return;
+
+                        var ret = await IoUnitManager.Get(EIoUnitID.PUMP1_RUN).SetAsync(true);
+                        if (ret == EIoUnitStatus.ERROR)
+                        {
+                            MessageManager.ShowNotice(EMessageType.ERROR, $"Pump #1 Error.  ERR:{IoUnitManager.PumpState(0)}");
+                            return;
+                        }
                     }
-                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM &&
-                            IoUnitManager.PumpState(1) != EPump.RUN)
+                    else if (isAct && id == EIoUnitID.TABLE2_VACCUM ) // && IoUnitManager.PumpState(1) != EPump.RUN)
                     {
-                        Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 2 error.");
-                        return;
+                        // Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 2 error.");
+                        // return;
+
+                        var ret = await IoUnitManager.Get(EIoUnitID.PUMP2_RUN).SetAsync(true);
+                        if (ret == EIoUnitStatus.ERROR)
+                        {
+                            MessageManager.ShowNotice(EMessageType.ERROR, $"Pump #2 Error.  ERR:{IoUnitManager.PumpState(1)}");
+                            return;
+                        }
                     }
 
                     EIoUnitStatus stat = await IoUnitManager.Get(id).SetAsync(isAct);
                     if (stat == EIoUnitStatus.ERROR)
                     {
                         ckb.Checked = !isAct;
+                        MessageManager.ShowNotice(EMessageType.ERROR, $"{id} Fail.");
                     }
                 }
                 finally

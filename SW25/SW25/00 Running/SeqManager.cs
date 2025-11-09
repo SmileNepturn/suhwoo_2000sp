@@ -33,6 +33,7 @@ namespace SW25
     {
         NONE,
 
+        // Stage Manual function
         GRD_SERVO_ON = 100,
         GRD_SERVO_OFF,
         GRD_INITIAL,
@@ -57,6 +58,54 @@ namespace SW25
         GRD_MEASURE_ORIGIN,
         GRD_REPLACE_WHEEL,
         GRD_REPLACE_DRESSER,
+
+        // In-Conveyor
+        INCONV_WAIT,            // In-Conveyor 대기 위치로 이동
+        INCONV_MOVE_UNLOAD,     // In-Conveyor 배출 위치로 이동
+        INCONV_LOADING,         // In-Conveyor 제품 Loadding
+        INCONV_UNLOADING,       // In-Conveyor 제품 InRail로 Unloading
+        INCONV_BARCODE,         // In-Conveyor 제품의 바코드를 읽는 작업
+
+        // In-Rail
+        INRAIL_WAIT,            // InRail 대기 위치로 이동
+        INRAIL_MOVE_LOAD,       // InRail 제품을 받아들이는 위치로 이동
+        INRAIL_LOADING,         // InRail 제품을 받는 동장
+        INRAIL_ALIGN,           // InRail 제품을 정위치로 정렬
+        INRAIL_BARCODE,         // InRail 제품의 바ㅏ코드를 읽는 작업
+
+        // Picker 1
+        PICKER1_WAIT,               // Picker 1 대기 위치로 이동
+        PICKER1_PICK_RAIL,          // Picker 1 InRail에서 제품을 집어 올린다.
+        PICKER1_PLACE_STAGE1,       // Picker 1 Stage1에 제품을 내려놓는다.
+        PICKER1_PLACE_STAGE2,       // Picker 1 Stage2에 제품을 내려놓는다.
+        PICKER1_PICK_STAGE1,        // Picker 1 Stage1에서 제품을 집어올린다.
+
+        // Picker 2
+        PICKER2_WAIT,               // Picker 2 대기 위치로 이동
+        PICKER2_PICK_STAGE1,        // Picker 2 Stage1에서 제품을 집어올린다.
+        PICKER2_PICK_STAGE2,        // Picker 2 Stage2에서 제품을 집어올린다.
+        PICKER2_PLACE_STAGE1,       // Picker 2 Stage1에 제품을 내려놓는다.
+        PICKER2_PLACE_STAGE2,       // Picker 2 Stage2에 제품을 내려놓는다.
+        PICKER2_PLACE_DRYER,        // Picker 2 Dryer에 제품을 내려놓는다.
+        PICKER2_BEFORE_CHECK,       // Picker 2 Dryer에 제품을 내려놓기전 Vision 검사
+        PICKER2_AFTER_CHECK,        // Picker 2 Dryer에 제품을 내려놓은 후 Vision 검사
+        PICKER2_SPONGE_STRIP,       // Picker 2 Strip 밑면 Sponge Clean
+        PICKER2_SPONGE_PICKER,      // Picker 2 Pickker 밑면 Sponge Clean
+        PICKER2_BOTTOM_CLEAN,       // Picker 2 Strip Bottom clean 
+
+        // Dryer
+        DRYER_WAIT,             // Dryer 대기 위치로 이동
+        DRYER_DRY,              // Dryer 건조 기능 수행
+        DRYER_SENDOUT,          // Dryer 자재를 Out Conveyor로 Unloading 한다.
+
+        // Out Conveyor
+        OUTCONV_WAIT,           // Out-Conveyor 대기 위치로 이동
+        OUTCONV_MOVE_UNLOAD,    // Out-Conveyor 배출 위치로 이동
+        OUTCONV_LOADING,        // Out-Conveyor 제품을 Conveyor에 받아들인다.
+        OUTCONV_UNLOADING,      // Out-Conveyor 제품을 다음 설비로 내보낸다.
+
+
+
     }
 
 
@@ -77,6 +126,9 @@ namespace SW25
         private static ESequence _manSeq;
 
         private static bool _isShow = false;
+
+        private static int _nManualSeq = -1;
+        public static int CurrentManualSeq => _nManualSeq;     // 현재 Manual 실행중인 Sequence
 
 
         /// <summary>
@@ -257,6 +309,8 @@ namespace SW25
                 return;
             }
 
+            _nManualSeq = (int)seq;             // 현재 Manual 수행중인 시퀀스
+
             _seqMap[seq].Start(manual);
             _isChekcFinish = true;
             _preManual = manual;
@@ -295,6 +349,53 @@ namespace SW25
                     case EManual.GRD_MEASURE_TABLE: return "MEASURE TABLE";
                     case EManual.GRD_MEASURE_LASER: return "MEASURE LASER";
                     case EManual.GRD_MEASURE_ORIGIN: return "MEASURE ORIGIN";
+
+
+                        // In-Conveyor
+                    case EManual.INCONV_WAIT:           return "IN-CONVEYOR MOVE WAIT";         // In-Conveyor 대기 위치로 이동
+                    case EManual.INCONV_MOVE_UNLOAD:    return "IN-CONVEYOR MOVEE UNLOAD";      // In-Conveyor 배출 위치로 이동
+                    case EManual.INCONV_LOADING:        return "IN-CONVEYOR LOADING";           // In-Conveyor 제품 Loadding
+                    case EManual.INCONV_UNLOADING:      return "IN-CONVEYOR UNLOADING";         // In-Conveyor 제품 InRail로 Unloading
+                    case EManual.INCONV_BARCODE:        return "IN-CONVEYOR READ BARCODE";      // In-Conveyor 제품의 바코드를 읽는 작업
+                    
+                    // In-Rail
+                    case EManual.INRAIL_WAIT:           return "INRAIL MOVE WAIT";          // InRail 대기 위치로 이동
+                    case EManual.INRAIL_MOVE_LOAD:      return "INRAIL MOVE LOAD";          // InRail 제품을 받아들이는 위치로 이동
+                    case EManual.INRAIL_LOADING:        return "INRAIL LOADING";            // InRail 제품을 받는 동작
+                    case EManual.INRAIL_ALIGN:          return "INRAIL ALIGN";              // InRail 제품을 정위치로 정렬
+                    case EManual.INRAIL_BARCODE:        return "INRAIL READ BARCODE";       // InRail 제품의 바코드를 읽는 작업
+                    
+                    // Picker 1
+                    case EManual.PICKER1_WAIT:          return "PICKER1 MOVE WAIT";             // Picker 1 대기 위치로 이동
+                    case EManual.PICKER1_PICK_RAIL:     return "PICKER1 PICKUP RAIL";           // Picker 1 InRail에서 제품을 집어 올린다.
+                    case EManual.PICKER1_PLACE_STAGE1:  return "PICKER1 PLACE STAGE1";          // Picker 1 Stage1에 제품을 내려놓는다.
+                    case EManual.PICKER1_PLACE_STAGE2:  return "PICKER1 PLACE STAGE2";          // Picker 1 Stage2에 제품을 내려놓는다.
+                    case EManual.PICKER1_PICK_STAGE1:   return "PICKER1 PICKUP STAGE1";         // Picker 1 Stage1에서 제품을 집어올린다.
+                    
+                    // Picker 2
+                    case EManual.PICKER2_WAIT:          return "PICKER2 MOVE WAIT";             // Picker 2 대기 위치로 이동
+                    case EManual.PICKER2_PICK_STAGE1:   return "PICKER2 PICKUP STAGE1";         // Picker 2 Stage1에서 제품을 집어올린다.
+                    case EManual.PICKER2_PICK_STAGE2:   return "PICKER2 PICKUP STAGE2";         // Picker 2 Stage2에서 제품을 집어올린다.
+                    case EManual.PICKER2_PLACE_STAGE1:  return "PICKER2 PLACE STAGE1";          // Picker 2 Stage1에 제품을 내려놓는다.
+                    case EManual.PICKER2_PLACE_STAGE2:  return "PICKER2 PLACE STAGE2";          // Picker 2 Stage2에 제품을 내려놓는다.
+                    case EManual.PICKER2_PLACE_DRYER:   return "PICKER2 PLACE DRYER";           // Picker 2 Dryer에 제품을 내려놓는다.
+                    case EManual.PICKER2_BEFORE_CHECK:  return "PICKER2 BEFORE VISION CHECK";   // Picker 2 Dryer에 제품을 내려놓기전 Vision 검사
+                    case EManual.PICKER2_AFTER_CHECK:   return "PICKER2 AFTER VISON CHECK";     // Picker 2 Dryer에 제품을 내려놓은 후 Vision 검사
+                    case EManual.PICKER2_SPONGE_STRIP:  return "PICKER2 STRIP SPONGE CLEAN";    // Picker 2 Strip 밑면 Sponge Clean
+                    case EManual.PICKER2_SPONGE_PICKER: return "PICKER2 PICKER SPONGE CLEAN";   // Picker 2 Pickker 밑면 Sponge Clean
+                    case EManual.PICKER2_BOTTOM_CLEAN:  return "PICKER2 BOTTOM CLEAN";          // Picker 2 Strip Bottom clean 
+
+                    // Dryer
+                    case EManual.DRYER_WAIT:            return "DRYER MOVE WAIT";               // Dryer 대기 위치로 이동
+                    case EManual.DRYER_DRY:             return "DRYER DRYING";                  // Dryer 건조 기능 수행
+                    case EManual.DRYER_SENDOUT:         return "DRYER SEND OUT";                // Dryer 자재를 Out Conveyor로 Unloading 한다.
+                    
+                    // Out Conveyor
+                    case EManual.OUTCONV_WAIT:          return "OUT-CONVEYOR MOVE WAIT";        // Out-Conveyor 대기 위치로 이동
+                    case EManual.OUTCONV_MOVE_UNLOAD:   return "OUT-CONVEYOR MOVE UNLOADING";   // Out-Conveyor 배출 위치로 이동
+                    case EManual.OUTCONV_LOADING:       return "OUT-CONVEYOR LOADING";          // Out-Conveyor 제품을 Conveyor에 받아들인다.
+                    case EManual.OUTCONV_UNLOADING:     return "OUT-CONVEYOR UNLOADING";        // Out-Conveyor 제품을 다음 설비로 내보낸다.
+
                     default: return seg.ToString();
                 }
             }
@@ -483,14 +584,24 @@ namespace SW25
             {
                 Error.Set(EErr.MAIN_POWER_PUMP_OFF, "The pump unit is not receiving power.");
             }
-            else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            //old else if (!Io.Get(EIo.X_STAGE1_SPINDLE_PCW_FLOW))
+            else if (IoUnitManager.Get(EIoUnitID.SPINDLE1_COOLANT).Check(true, 3000) == EIoUnitStatus.ERROR)
             {
-                if (Data.State == EState.IDLE)
-                { 
-                    Spindle.Manager.GetSpl(0).Stop(); 
-                }
+                // if (Data.State == EState.IDLE)
+                // { 
+                Spindle.Manager.GetSpl(0).Stop(); 
+                // }
 
                 Error.Set(EErr.STAGE1_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
+            }
+            else if (IoUnitManager.Get(EIoUnitID.SPINDLE2_COOLANT).Check(true, 3000) == EIoUnitStatus.ERROR)
+            {
+                // if (Data.State == EState.IDLE)
+                // { 
+                Spindle.Manager.GetSpl(1).Stop();
+                // }
+
+                Error.Set(EErr.STAGE2_SPINDLE_COOLANT_ERROR, "Spindle coolant low.");
             }
             else if (Data.State == EState.IDLE)
             {

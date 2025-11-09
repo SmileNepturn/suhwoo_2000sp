@@ -114,6 +114,14 @@ namespace SW25.GUI
             btn_MeaDrs.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
             btn_Drs.Enabled = Data.IsRunAllow && Data.State == EState.IDLE;
             ckb_TcDown.Enabled = Data.State == EState.IDLE;
+
+
+            ckb_TcSponge.Enabled = Data.State == EState.IDLE;
+            ckb_TcWKnife.Enabled = Data.State == EState.IDLE;
+            ckb_TcAKnife.Enabled = Data.State == EState.IDLE;
+            ckb_PrbBlow.Enabled = Data.State == EState.IDLE;
+            // ckb_LsrAllBlow.Enabled = Data.State == EState.IDLE;
+            // ckb_LsrAllPurge.Enabled = Data.State == EState.IDLE;
         }
 
         private void _TickIo()

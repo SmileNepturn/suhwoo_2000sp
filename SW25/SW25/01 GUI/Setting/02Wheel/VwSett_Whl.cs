@@ -136,6 +136,12 @@ namespace SW25.GUI
             Get();
             Data.TempPad[_number].Save();
 
+            // 수정한 패드가 현재 로드된 패드면 로드된 패드 리로드
+            if (Data.TempPad[_number].Name == Data.Grind[_number].Pad.Name)
+            {
+                Data.Grind[_number].Pad.Load(Data.Grind[_number].Pad.Name);
+            }
+
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"PAD({_number}) -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The pad has been saved successfully.");
         }

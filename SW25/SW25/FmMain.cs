@@ -19,6 +19,7 @@ namespace SW25
         private Panel pnl_OverlayError;
         private int nPreCom = 0;
         private int nPreControl = 0;
+        private ESequence nCurrentManualSeq;            // 현재 Manual 실행중인 시퀀스
 
         private bool _bCloseFlag = false;           // 종료할지 여부
 
@@ -187,7 +188,18 @@ namespace SW25
         private void _timer_Tick(object sender, EventArgs e)
         {
             lbl_State.Text = Data.State.ToString();
-            lbl_Sub.Text = SeqManager.GetManualName(Data.CurSequence[ESequence.STAGE1]);
+            //lbl_Sub.Text = SeqManager.GetManualName(Data.CurSequence[ESequence.STAGE1]);
+
+            if (SeqManager.CurrentManualSeq >= 0)
+            {
+                nCurrentManualSeq = (ESequence)SeqManager.CurrentManualSeq;
+                lbl_Sub.Text = SeqManager.GetManualName( Data.CurSequence[nCurrentManualSeq] );
+            }
+            else
+            {
+                lbl_Sub.Text = "";
+            }
+
             lbl_Date.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             lbl_Level.Text = Data.Level.ToString();
             lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];

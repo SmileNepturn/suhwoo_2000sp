@@ -57,7 +57,8 @@ namespace SW25.GUI
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
-            Get();            
+            Get();
+            Data.Mst.Save();
 
             LogManager.Instance.Log(ELogType.UI, ELogLevel.INFO, $"MASTER -> SAVE Button click");
             MessageManager.ShowNotice(EMessageType.NOTICE, "The master has been saved successfully.");

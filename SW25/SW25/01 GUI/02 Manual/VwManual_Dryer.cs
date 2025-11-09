@@ -17,9 +17,17 @@ namespace SW25.GUI
     
     public partial class VwManual_Dryer : UserControl, IViewControl
     {
+        private ESequence _seg;
         public VwManual_Dryer() : base()
         {
             InitializeComponent();
+
+            btn_Wait_Dry.Tag = EManual.DRYER_WAIT;
+            btn_RunDry_Dry.Tag = EManual.DRYER_DRY;
+            btn_SendOut_Dry.Tag = EManual.DRYER_SENDOUT;
+
+            btn_Wait_OutConveyor.Tag = EManual.OUTCONV_WAIT;
+            btn_SendOut_OutConveyor.Tag = EManual.OUTCONV_UNLOADING;
         }
 
         public void Open()
@@ -89,8 +97,8 @@ namespace SW25.GUI
             lbl_Overload.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_DRY_PUSHER_OVERLOAD)];
 
             //Out Conv I/o
-            lbl_Conv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IN)];
-            lbl_Conv_Out.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_OUT)];
+            lbl_Conv_In.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_ARRIVE)];
+            lbl_Conv_Out.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IN)];
             lbl_Ionizer_On.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ON)];
             lbl_Ionizer_Alarm.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_ALARM)];
             lbl_Ionizer_Error.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_OUTCONV_IONIZER_LEVEL)];
@@ -105,6 +113,18 @@ namespace SW25.GUI
         {
 
         }
-
+        private void btn_Click(object sender, EventArgs e) 
+        {
+            Button btn = sender as Button;
+            EManual manual = (EManual)btn.Tag;
+            if (btn != null && btn.Name.ToLower().Contains("dry")) 
+            { _seg = ESequence.DRYER; } 
+            else if (btn != null && btn.Name.ToLower().Contains("outconveyor")) 
+            { _seg = ESequence.OUTCONV; }
+            else
+            { MessageBox.Show("Button connection failed."); }
+            // Manual 동작 지정
+            SeqManager.Manual(_seg, manual);
+        }
     }
 }

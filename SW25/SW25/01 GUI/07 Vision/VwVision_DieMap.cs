@@ -1235,8 +1235,8 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// GroupSettings Grid 업데이트 (Phase 10)
-        /// 선택된 그룹의 Replication Rows/Cols와 Offset X/Y를 표시
+        /// GroupSettings Grid 업데이트 (Phase 10 수정)
+        /// 선택된 그룹의 Replication Distance X/Y와 Offset X/Y를 표시
         /// </summary>
         private void UpdateGroupSettingsGrid(DieGroup group)
         {
@@ -1249,9 +1249,9 @@ namespace SW25.GUI
             int rowIndex = dgv_GroupSettings.Rows.Add();
 
             // 각 셀에 값 설정
-            dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = group.Name;           // Group Name (읽기 전용)
-            dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationRows.ToString();  // Rows
-            dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationCols.ToString();  // Cols
+            dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = group.Name;                           // Group Name (읽기 전용)
+            dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationDistanceX.ToString("F1");  // Dist X (변경됨)
+            dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationDistanceY.ToString("F1");  // Dist Y (변경됨)
             dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");     // Offset X
             dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");     // Offset Y
         }
@@ -1324,6 +1324,44 @@ namespace SW25.GUI
             catch (Exception ex)
             {
                 MessageBox.Show($"Error removing group: {ex.Message}", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Update Group Count 버튼 클릭
+        /// nud_RepRows, nud_RepCols 값으로 dgv_GroupSettings 업데이트
+        /// </summary>
+        private void Btn_UpdateGroupCount_Click(object sender, EventArgs e)
+        {
+            int selectedIndex = listbox_Groups.SelectedIndex;
+            if (selectedIndex < 0)
+            {
+                MessageBox.Show("No group selected.", "Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                DieGroup selectedGroup = _dieGroups[selectedIndex];
+
+                // nud_RepRows와 nud_RepCols 값으로 그룹 설정 업데이트
+                selectedGroup.ReplicationRows = (int)nud_RepRows.Value;
+                selectedGroup.ReplicationCols = (int)nud_RepCols.Value;
+
+                // 그룹 설정 업데이트 (GroupSettings Grid 재생성)
+                UpdateGroupSettingsGrid(selectedGroup);
+
+                // 화면 업데이트
+                panel_DieMap.Invalidate();
+
+                MessageBox.Show($"Group count updated successfully.\nRows: {selectedGroup.ReplicationRows}, Cols: {selectedGroup.ReplicationCols}", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating group count: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

@@ -178,14 +178,14 @@ namespace SW25.GUI
             this.col_GroupName.Width = 80;
             // 
             // col_SettingRepRows
-            // 
-            this.col_SettingRepRows.HeaderText = "Rows";
+            //
+            this.col_SettingRepRows.HeaderText = "Dist X";
             this.col_SettingRepRows.Name = "col_SettingRepRows";
             this.col_SettingRepRows.Width = 70;
-            // 
+            //
             // col_SettingRepCols
-            // 
-            this.col_SettingRepCols.HeaderText = "Cols";
+            //
+            this.col_SettingRepCols.HeaderText = "Dist Y";
             this.col_SettingRepCols.Name = "col_SettingRepCols";
             this.col_SettingRepCols.Width = 70;
             // 
@@ -745,6 +745,7 @@ namespace SW25.GUI
             this.listbox_Groups.SelectedIndexChanged += new System.EventHandler(this.Listbox_Groups_SelectedIndexChanged);
             this.btn_AddGroup.Click += new System.EventHandler(this.Btn_AddGroup_Click);
             this.btn_RemoveGroup.Click += new System.EventHandler(this.Btn_RemoveGroup_Click);
+            this.btn_UpdateGroupCount.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
 
             // Zoom 이벤트
             this.btn_ZoomReset.Click += new System.EventHandler(this.Btn_ZoomReset_Click);

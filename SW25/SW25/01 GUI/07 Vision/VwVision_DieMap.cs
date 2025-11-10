@@ -443,12 +443,21 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// 마우스 아래버튼 누름: 팬닝 시작
+        /// 마우스 버튼 누름: 팬닝 시작
+        /// 팬닝 방법:
+        /// 1. 마우스 중간 버튼 + 드래그
+        /// 2. 마우스 우측 버튼 + 드래그
+        /// 3. 마우스 좌측 버튼 + Ctrl 키 + 드래그
         /// </summary>
         private void Panel_DieMap_MouseDown(object sender, MouseEventArgs e)
         {
-            // 마우스 중간 버튼 또는 우측 버튼으로 팬닝
-            if (e.Button == MouseButtons.Middle || e.Button == MouseButtons.Right)
+            // 중간 버튼 또는 우측 버튼으로 팬닝
+            bool isMiddleOrRight = (e.Button == MouseButtons.Middle || e.Button == MouseButtons.Right);
+
+            // 좌측 버튼 + Ctrl 키로 팬닝
+            bool isLeftWithCtrl = (e.Button == MouseButtons.Left && Control.ModifierKeys == Keys.Control);
+
+            if (isMiddleOrRight || isLeftWithCtrl)
             {
                 _isPanning = true;
                 _lastMousePos = e.Location;

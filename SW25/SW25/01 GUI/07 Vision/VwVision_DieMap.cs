@@ -175,17 +175,10 @@ namespace SW25.GUI
         {
             InitializeComponent();
             InitializeDieMapSystem();
-            InitializeEventHandlers();
         }
 
         private void InitializeDieMapSystem()
         {
-            // Panel 이벤트 등록
-            panel_DieMap.Paint += Panel_DieMap_Paint;
-            panel_DieMap.MouseClick += Panel_DieMap_MouseClick;
-            panel_DieMap.Resize += Panel_DieMap_Resize;
-            panel_DieMap.MouseWheel += Panel_DieMap_MouseWheel;
-
             // Base 크기 초기화 (mm 단위)
             _baseWidthMM = 240f;
             _baseHeightMM = 241f;
@@ -230,40 +223,6 @@ namespace SW25.GUI
 
             // ListBox 초기화 (그룹 선택)
             RefreshGroupListBox();
-        }
-
-        private void InitializeEventHandlers()
-        {
-            // Save/Load 이벤트 (유지)
-            btn_SaveMap.Click += Btn_SaveMap_Click;
-            btn_LoadMap.Click += Btn_LoadMap_Click;
-
-            // Die Count Configuration 이벤트
-            nud_DieCount.ValueChanged += Nud_DieCount_ValueChanged;
-            btn_UpdateDieCount.Click += Btn_UpdateDieCount_Click;
-
-            // DataGridView 이벤트
-            dgv_DieLayout.CellValueChanged += Dgv_DieLayout_CellValueChanged;
-            dgv_GroupSettings.CellValueChanged += Dgv_GroupSettings_CellValueChanged;
-
-            // Group Replication 이벤트
-            btn_ApplyReplication.Click += Btn_ApplyReplication_Click;
-
-            // Group Selection 이벤트
-            listbox_Groups.SelectedIndexChanged += Listbox_Groups_SelectedIndexChanged;
-            btn_AddGroup.Click += Btn_AddGroup_Click;
-            btn_RemoveGroup.Click += Btn_RemoveGroup_Click;
-
-            // Zoom 이벤트
-            btn_ZoomReset.Click += Btn_ZoomReset_Click;
-            btn_Zoom100.Click += Btn_Zoom100_Click;
-            btn_Zoom150.Click += Btn_Zoom150_Click;
-            btn_Zoom200.Click += Btn_Zoom200_Click;
-
-            // 팬닝 이벤트
-            panel_DieMap.MouseDown += Panel_DieMap_MouseDown;
-            panel_DieMap.MouseMove += Panel_DieMap_MouseMove;
-            panel_DieMap.MouseUp += Panel_DieMap_MouseUp;
         }
 
         // ==================== 렌더링 메서드 ====================

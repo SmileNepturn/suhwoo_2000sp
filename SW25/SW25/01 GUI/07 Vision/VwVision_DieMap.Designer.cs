@@ -42,7 +42,6 @@ namespace SW25.GUI
             this.col_SettingRepCols = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_OffsetX = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_OffsetY = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.listbox_Groups = new System.Windows.Forms.ListBox();
             this.nud_RepRows = new System.Windows.Forms.NumericUpDown();
             this.nud_RepCols = new System.Windows.Forms.NumericUpDown();
             this.label38 = new System.Windows.Forms.Label();
@@ -60,7 +59,6 @@ namespace SW25.GUI
             this.btn_UpdateGroupCount = new System.Windows.Forms.Button();
             this.pnl_Die = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label5 = new System.Windows.Forms.Label();
             this.btn_ZoomReset = new System.Windows.Forms.Button();
             this.btn_Zoom100 = new System.Windows.Forms.Button();
             this.btn_Zoom150 = new System.Windows.Forms.Button();
@@ -133,6 +131,7 @@ namespace SW25.GUI
             this.dgv_DieLayout.RowHeadersWidth = 40;
             this.dgv_DieLayout.Size = new System.Drawing.Size(559, 203);
             this.dgv_DieLayout.TabIndex = 7;
+            this.dgv_DieLayout.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_DieLayout_CellClick);
             this.dgv_DieLayout.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_DieLayout_CellValueChanged);
             // 
             // col_Index
@@ -176,11 +175,13 @@ namespace SW25.GUI
             this.dgv_GroupSettings.Location = new System.Drawing.Point(3, 74);
             this.dgv_GroupSettings.Name = "dgv_GroupSettings";
             this.dgv_GroupSettings.RowHeadersWidth = 40;
+            this.dgv_GroupSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgv_GroupSettings.Size = new System.Drawing.Size(562, 176);
             this.dgv_GroupSettings.TabIndex = 8;
+            this.dgv_GroupSettings.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
             this.dgv_GroupSettings.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
             this.dgv_GroupSettings.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
-            //
+            // 
             // col_GroupName
             // 
             this.col_GroupName.HeaderText = "Group";
@@ -207,17 +208,6 @@ namespace SW25.GUI
             // 
             this.col_OffsetY.HeaderText = "Offset Y";
             this.col_OffsetY.Name = "col_OffsetY";
-            // 
-            // listbox_Groups
-            // 
-            this.listbox_Groups.BackColor = System.Drawing.Color.White;
-            this.listbox_Groups.Font = new System.Drawing.Font("Arial", 9F);
-            this.listbox_Groups.ItemHeight = 15;
-            this.listbox_Groups.Location = new System.Drawing.Point(1000, 656);
-            this.listbox_Groups.Name = "listbox_Groups";
-            this.listbox_Groups.Size = new System.Drawing.Size(235, 199);
-            this.listbox_Groups.TabIndex = 19;
-            this.listbox_Groups.SelectedIndexChanged += new System.EventHandler(this.Listbox_Groups_SelectedIndexChanged);
             // 
             // nud_RepRows
             // 
@@ -537,21 +527,6 @@ namespace SW25.GUI
             this.panel1.Size = new System.Drawing.Size(570, 300);
             this.panel1.TabIndex = 522;
             // 
-            // label5
-            // 
-            this.label5.BackColor = System.Drawing.Color.DimGray;
-            this.label5.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(998, 621);
-            this.label5.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
-            this.label5.Name = "label5";
-            this.label5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label5.Size = new System.Drawing.Size(561, 32);
-            this.label5.TabIndex = 519;
-            this.label5.Text = "Group Selection";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // btn_ZoomReset
             // 
             this.btn_ZoomReset.BackColor = System.Drawing.Color.LightGray;
@@ -567,7 +542,7 @@ namespace SW25.GUI
             this.btn_ZoomReset.TabIndex = 520;
             this.btn_ZoomReset.Text = "RESET ZOOM";
             this.btn_ZoomReset.UseVisualStyleBackColor = false;
-            this.btn_ZoomReset.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            this.btn_ZoomReset.Click += new System.EventHandler(this.Btn_ZoomReset_Click);
             // 
             // btn_Zoom100
             // 
@@ -584,7 +559,7 @@ namespace SW25.GUI
             this.btn_Zoom100.TabIndex = 520;
             this.btn_Zoom100.Text = "100%";
             this.btn_Zoom100.UseVisualStyleBackColor = false;
-            this.btn_Zoom100.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            this.btn_Zoom100.Click += new System.EventHandler(this.Btn_Zoom100_Click);
             // 
             // btn_Zoom150
             // 
@@ -601,7 +576,7 @@ namespace SW25.GUI
             this.btn_Zoom150.TabIndex = 520;
             this.btn_Zoom150.Text = "150%";
             this.btn_Zoom150.UseVisualStyleBackColor = false;
-            this.btn_Zoom150.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            this.btn_Zoom150.Click += new System.EventHandler(this.Btn_Zoom150_Click);
             // 
             // btn_Zoom200
             // 
@@ -618,7 +593,7 @@ namespace SW25.GUI
             this.btn_Zoom200.TabIndex = 520;
             this.btn_Zoom200.Text = "200%";
             this.btn_Zoom200.UseVisualStyleBackColor = false;
-            this.btn_Zoom200.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            this.btn_Zoom200.Click += new System.EventHandler(this.Btn_Zoom200_Click);
             // 
             // VwVision_DieMap
             // 
@@ -630,9 +605,7 @@ namespace SW25.GUI
             this.Controls.Add(this.btn_ZoomReset);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btn_RemoveGroup);
-            this.Controls.Add(this.label5);
             this.Controls.Add(this.btn_AddGroup);
-            this.Controls.Add(this.listbox_Groups);
             this.Controls.Add(this.lbl_ZoomLevel);
             this.Controls.Add(this.dgv_DieLayout);
             this.Controls.Add(this.btn_LoadMap);
@@ -672,7 +645,6 @@ namespace SW25.GUI
         private System.Windows.Forms.DataGridViewTextBoxColumn col_SettingRepCols;
         private System.Windows.Forms.DataGridViewTextBoxColumn col_OffsetX;
         private System.Windows.Forms.DataGridViewTextBoxColumn col_OffsetY;
-        private System.Windows.Forms.ListBox listbox_Groups;
         private SwComponent.ExButton btn_AddGroup;
         private SwComponent.ExButton btn_RemoveGroup;
         private System.Windows.Forms.NumericUpDown nud_RepRows;
@@ -688,7 +660,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_UpdateGroupCount;
         private System.Windows.Forms.Panel pnl_Die;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button btn_ZoomReset;
         private System.Windows.Forms.Button btn_Zoom100;
         private System.Windows.Forms.Button btn_Zoom150;

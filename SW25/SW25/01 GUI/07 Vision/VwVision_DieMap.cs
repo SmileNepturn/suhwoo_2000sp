@@ -254,8 +254,15 @@ namespace SW25.GUI
             // DataGridView 초기 로드
             UpdateDieLayoutGrid(initialGroup);
 
-            // ListBox 초기화 (그룹 선택)
-            RefreshGroupListBox();
+            // GroupSettings Grid 초기 로드
+            UpdateGroupSettingsGrid();
+
+            // 초기화 후 첫 번째 행 선택 (무한 재귀 방지)
+            if (dgv_GroupSettings.Rows.Count > 0)
+            {
+                dgv_GroupSettings.ClearSelection();
+                dgv_GroupSettings.Rows[0].Selected = true;
+            }
         }
 
         // ==================== 렌더링 메서드 ====================
@@ -1149,6 +1156,20 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// DieLayout Grid 셀 클릭 이벤트
+        /// 클릭한 행을 명시적으로 선택 (SelectionMode가 제대로 작동하도록)
+        /// </summary>
+        private void Dgv_DieLayout_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            // 클릭한 행을 명시적으로 선택
+            dgv_DieLayout.ClearSelection();
+            dgv_DieLayout.Rows[e.RowIndex].Selected = true;
+        }
+
+        /// <summary>
         /// DataGridView 셀 값 변경 이벤트
         /// </summary>
         private void Dgv_DieLayout_CellValueChanged(object sender, DataGridViewCellEventArgs e)
@@ -1272,6 +1293,20 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// GroupSettings Grid 셀 클릭 이벤트
+        /// 클릭한 행을 명시적으로 선택 (SelectionMode가 제대로 작동하도록)
+        /// </summary>
+        private void Dgv_GroupSettings_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            // 클릭한 행을 명시적으로 선택
+            dgv_GroupSettings.ClearSelection();
+            dgv_GroupSettings.Rows[e.RowIndex].Selected = true;
+        }
+
+        /// <summary>
         /// GroupSettings Grid 행 선택 변경 이벤트
         /// Grid의 행을 클릭하면 ListBox에서도 해당 그룹을 선택하도록 동기화
         /// </summary>
@@ -1280,20 +1315,22 @@ namespace SW25.GUI
             if (dgv_GroupSettings.SelectedRows.Count == 0)
                 return;
 
-            // GroupSettings Grid의 모든 행은 현재 선택된 그룹의 인스턴스들을 나타냄
-            // Grid의 어느 행을 선택하든, 현재 선택된 그룹(_selectedGroupIndex)은 변하지 않음
-            // 따라서 Grid 선택 시 ListBox에서도 현재 그룹을 명확히 선택 상태로 만듦
-            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < listbox_Groups.Items.Count)
+            // 선택된 행의 Tag에서 그룹 인덱스와 인스턴스 인덱스 추출
+            DataGridViewRow selectedRow = dgv_GroupSettings.SelectedRows[0];
+            if (selectedRow.Tag != null)
             {
-                // 이미 선택된 상태면 무시 (무한 루프 방지)
-                if (listbox_Groups.SelectedIndex != _selectedGroupIndex)
+                string[] parts = selectedRow.Tag.ToString().Split(',');
+                if (parts.Length == 2 &&
+                    int.TryParse(parts[0], out int groupIndex) &&
+                    int.TryParse(parts[1], out int _))  // instanceIndex는 향후 인스턴스별 설정에 사용 가능
                 {
-                    listbox_Groups.SelectedIndex = _selectedGroupIndex;
-                }
-                else
-                {
-                    // 이미 선택된 상태면 화면만 업데이트
-                    panel_DieMap.Invalidate();
+                    // 그룹 인덱스가 유효한지 확인
+                    if (groupIndex >= 0 && groupIndex < _dieGroups.Count)
+                    {
+                        // LoadGroupToUI로 그룹 선택 시 필요한 모든 UI 업데이트 처리
+                        // (nud_DieCount, nud_RepRows, nud_RepCols, dgv_DieLayout, _selectedGroupId 등)
+                        LoadGroupToUI(groupIndex);
+                    }
                 }
             }
         }
@@ -1332,19 +1369,6 @@ namespace SW25.GUI
 
         // ==================== Group Selection 메서드 ====================
         /// <summary>
-        /// ListBox에서 그룹이 선택되었을 때 호출
-        /// </summary>
-        private void Listbox_Groups_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            int selectedIndex = listbox_Groups.SelectedIndex;
-            if (selectedIndex < 0 || selectedIndex >= _dieGroups.Count)
-                return;
-
-            // Phase 3-T8: 그룹 선택 시 UI 자동 로드 (Grid 동기화)
-            LoadGroupToUI(selectedIndex);
-        }
-
-        /// <summary>
         /// 그룹을 UI에 로드 (Phase 3-T8 + Phase 10: GroupSettings Grid 동기화)
         /// </summary>
         private void LoadGroupToUI(int groupIndex)
@@ -1364,65 +1388,86 @@ namespace SW25.GUI
             // DataGridView 업데이트
             UpdateDieLayoutGrid(selectedGroup);
 
-            // GroupSettings Grid 업데이트 (Phase 10)
-            UpdateGroupSettingsGrid(selectedGroup);
-
             // 화면 업데이트
             panel_DieMap.Invalidate();
         }
 
         /// <summary>
-        /// GroupSettings Grid 업데이트 (각 인스턴스의 개별 Dist X/Y, Offset X/Y 편집 가능)
-        /// ReplicationRows × ReplicationCols 만큼의 그룹 인스턴스를 그리드에 표시
+        /// GroupSettings Grid 업데이트 (모든 그룹의 인스턴스들을 그리드에 표시)
+        /// 각 그룹의 ReplicationRows × ReplicationCols 만큼 행 추가
         /// 각 행은 (GroupName_Index, Dist X, Dist Y, Offset X, Offset Y)를 포함
+        /// Row.Tag에 그룹 인덱스 저장하여 선택 시 그룹 식별 가능
         /// </summary>
-        private void UpdateGroupSettingsGrid(DieGroup group)
+        private void UpdateGroupSettingsGrid()
         {
             // Grid를 초기화
             dgv_GroupSettings.Rows.Clear();
 
-            if (group == null)
+            if (_dieGroups == null || _dieGroups.Count == 0)
                 return;
 
-            // InstanceSettings 리스트 크기를 ReplicationRows × ReplicationCols로 맞추기
-            int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
-            while (group.InstanceSettings.Count < expectedInstanceCount)
+            // 모든 그룹의 인스턴스들을 Grid에 추가
+            for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
             {
-                // 새 인스턴스는 기본 그룹의 Replication Distance를 상속받음
-                group.InstanceSettings.Add(new GroupInstanceSettings(
-                    group.ReplicationDistanceX,
-                    group.ReplicationDistanceY,
-                    0f, 0f));
-            }
-            while (group.InstanceSettings.Count > expectedInstanceCount)
-            {
-                group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
-            }
+                DieGroup group = _dieGroups[groupIdx];
 
-            // ReplicationRows × ReplicationCols 만큼 행 생성
-            int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
-            for (int row = 0; row < group.ReplicationRows; row++)
-            {
-                for (int col = 0; col < group.ReplicationCols; col++)
+                if (group.DieLayouts == null || group.DieLayouts.Count == 0)
+                    continue;
+
+                // InstanceSettings 리스트 크기를 ReplicationRows × ReplicationCols로 맞추기
+                int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+                while (group.InstanceSettings.Count < expectedInstanceCount)
                 {
-                    int rowIndex = dgv_GroupSettings.Rows.Add();
+                    // 새 인스턴스는 기본 그룹의 Replication Distance를 상속받음
+                    group.InstanceSettings.Add(new GroupInstanceSettings(
+                        group.ReplicationDistanceX,
+                        group.ReplicationDistanceY,
+                        0f, 0f));
+                }
+                while (group.InstanceSettings.Count > expectedInstanceCount)
+                {
+                    group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
+                }
 
-                    // 각 인스턴스의 설정 가져오기
-                    GroupInstanceSettings instanceSettings = group.InstanceSettings[groupInstanceIndex];
+                // 각 그룹의 ReplicationRows × ReplicationCols 만큼 행 생성
+                int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
+                for (int row = 0; row < group.ReplicationRows; row++)
+                {
+                    for (int col = 0; col < group.ReplicationCols; col++)
+                    {
+                        int rowIndex = dgv_GroupSettings.Rows.Add();
+                        DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
 
-                    // 각 셀에 값 설정
-                    // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
-                    // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
-                    dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
-                    // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
-                    dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
-                    // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
-                    dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
-                    // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
-                    dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
+                        // 행의 Tag에 그룹 인덱스와 인스턴스 인덱스를 저장 (행 선택 시 그룹과 인스턴스 식별용)
+                        // 형식: "groupIdx,instanceIdx"
+                        gridRow.Tag = $"{groupIdx},{groupInstanceIndex}";
 
-                    groupInstanceIndex++;  // 다음 인덱스로 증가
+                        // 각 인스턴스의 설정 가져오기
+                        GroupInstanceSettings instanceSettings = group.InstanceSettings[groupInstanceIndex];
+
+                        // 각 셀에 값 설정
+                        // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
+                        gridRow.Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
+                        // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
+                        gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
+                        // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
+                        gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
+                        // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
+                        gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
+                        // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
+                        gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
+
+                        groupInstanceIndex++;  // 다음 인덱스로 증가
+                    }
+                }
+            }
+
+            // 모든 행의 높이를 명시적으로 설정 (클릭 가능한 영역 확보)
+            if (dgv_GroupSettings.Rows.Count > 0)
+            {
+                foreach (DataGridViewRow row in dgv_GroupSettings.Rows)
+                {
+                    row.Height = 25;  // 행 높이를 25px로 설정
                 }
             }
         }
@@ -1440,11 +1485,13 @@ namespace SW25.GUI
                 _dieGroups.Add(newGroup);
                 _currentGroupId++;
 
-                // ListBox 업데이트
-                RefreshGroupListBox();
+                // GroupSettings Grid 업데이트
+                UpdateGroupSettingsGrid();
 
                 // 새로 추가된 그룹 선택
-                listbox_Groups.SelectedIndex = _dieGroups.Count - 1;
+                _selectedGroupIndex = _dieGroups.Count - 1;
+                LoadGroupToUI(_selectedGroupIndex);
+                panel_DieMap.Invalidate();
             }
             catch (Exception ex)
             {
@@ -1457,8 +1504,7 @@ namespace SW25.GUI
         /// </summary>
         private void Btn_RemoveGroup_Click(object sender, EventArgs e)
         {
-            int selectedIndex = listbox_Groups.SelectedIndex;
-            if (selectedIndex < 0)
+            if (_selectedGroupIndex < 0)
             {
                 MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
@@ -1473,15 +1519,17 @@ namespace SW25.GUI
 
             try
             {
-                string groupName = _dieGroups[selectedIndex].Name;
-                _dieGroups.RemoveAt(selectedIndex);
+                string groupName = _dieGroups[_selectedGroupIndex].Name;
+                _dieGroups.RemoveAt(_selectedGroupIndex);
 
-                // ListBox 업데이트
-                RefreshGroupListBox();
+                // GroupSettings Grid 업데이트
+                UpdateGroupSettingsGrid();
 
                 // 첫 번째 그룹 선택 (또는 마지막)
-                int newIndex = Math.Min(selectedIndex, _dieGroups.Count - 1);
-                listbox_Groups.SelectedIndex = newIndex;
+                int newIndex = Math.Min(_selectedGroupIndex, _dieGroups.Count - 1);
+                _selectedGroupIndex = newIndex;
+                LoadGroupToUI(_selectedGroupIndex);
+                panel_DieMap.Invalidate();
             }
             catch (Exception ex)
             {
@@ -1495,8 +1543,7 @@ namespace SW25.GUI
         /// </summary>
         private void Btn_UpdateGroupCount_Click(object sender, EventArgs e)
         {
-            int selectedIndex = listbox_Groups.SelectedIndex;
-            if (selectedIndex < 0)
+            if (_selectedGroupIndex < 0)
             {
                 MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
@@ -1504,14 +1551,14 @@ namespace SW25.GUI
 
             try
             {
-                DieGroup selectedGroup = _dieGroups[selectedIndex];
+                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
 
                 // nud_RepRows와 nud_RepCols 값으로 그룹 설정 업데이트
                 selectedGroup.ReplicationRows = (int)nud_RepRows.Value;
                 selectedGroup.ReplicationCols = (int)nud_RepCols.Value;
 
-                // 그룹 설정 업데이트 (GroupSettings Grid 재생성)
-                UpdateGroupSettingsGrid(selectedGroup);
+                // 그룹 설정 업데이트 (GroupSettings Grid 재생성 - 모든 그룹 표시)
+                UpdateGroupSettingsGrid();
 
                 // 화면 업데이트
                 panel_DieMap.Invalidate();
@@ -1519,29 +1566,6 @@ namespace SW25.GUI
             catch (Exception ex)
             {
                 MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating group count: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// ListBox를 그룹 목록으로 갱신 (Phase 3-T6)
-        /// </summary>
-        private void RefreshGroupListBox()
-        {
-            listbox_Groups.Items.Clear();
-            for (int i = 0; i < _dieGroups.Count; i++)
-            {
-                string displayText = $"{i + 1}. {_dieGroups[i].Name} ({_dieGroups[i].DieCount} dies)";
-                listbox_Groups.Items.Add(displayText);
-            }
-
-            // 이전 선택 인덱스 유지
-            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < listbox_Groups.Items.Count)
-            {
-                listbox_Groups.SelectedIndex = _selectedGroupIndex;
-            }
-            else if (listbox_Groups.Items.Count > 0)
-            {
-                listbox_Groups.SelectedIndex = 0;
             }
         }
 

@@ -303,8 +303,8 @@ namespace SW25
                         {
                             Code = int.Parse(parts[0]),
                             Name = parts[1],
-                            Image = parts[2],
-                            Note = parts[3]
+                            Image = parts.Length > 2 ? parts[2] : "",  // 안전한 접근
+                            Note = parts.Length > 3 ? parts[3] : ""    // 안전한 접근
                         };
                     }
                 }

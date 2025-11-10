@@ -1237,6 +1237,7 @@ namespace SW25.GUI
                 return;
 
             // ReplicationRows × ReplicationCols 만큼 행 생성
+            int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
             for (int row = 0; row < group.ReplicationRows; row++)
             {
                 for (int col = 0; col < group.ReplicationCols; col++)
@@ -1244,8 +1245,8 @@ namespace SW25.GUI
                     int rowIndex = dgv_GroupSettings.Rows.Add();
 
                     // 각 셀에 값 설정
-                    // Group Name: GroupName_Row_Col 형식 (읽기 전용)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = $"{group.Name}_{row}_{col}";
+                    // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
                     // Dist X: ReplicationDistanceX (읽기 전용, 참고용)
                     dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationDistanceX.ToString("F1");
                     // Dist Y: ReplicationDistanceY (읽기 전용, 참고용)
@@ -1254,6 +1255,8 @@ namespace SW25.GUI
                     dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");
                     // Offset Y (편집 가능)
                     dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");
+
+                    groupInstanceIndex++;  // 다음 인덱스로 증가
                 }
             }
         }

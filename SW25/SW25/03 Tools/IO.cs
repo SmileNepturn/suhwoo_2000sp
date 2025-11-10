@@ -144,6 +144,7 @@ namespace SW25
         // Picker 2
         X_PICKER2_AIR = 1088,     // [A] Picker-R Air Press Check
         X_PICKER2_VACUUM = 1089,     // [A] Picker-R Vacuum Press Check
+        X_PICKER_COLLISION_AVOIDANCE = 1095, // [A] Picker Collision Avoidance Check
 
         X_PICKER2_LOADCELL_LOW = 1132,     // [A] Picker-R Loadcell Low Check
         X_PICKER2_LOADCELL_NORMAL = 1133,     // [A] Picker-R Loadcell Normal Check

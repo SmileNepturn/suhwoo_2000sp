@@ -660,7 +660,6 @@
     </Compile>
     <Compile Include="08 Secsgem\Manager\CLotManager.cs" />
     <Compile Include="Error.cs" />
-    <Compile Include="ErrorDataStore.cs" />
     <Compile Include="FmMain.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -37,6 +37,7 @@ namespace SW25.GUI
             this.rdb_Alarm = new SwComponent.ExRadioButton();
             this.rdb_SPC = new SwComponent.ExRadioButton();
             this.rdb_ErrorList = new SwComponent.ExRadioButton();
+            this.btn_Save = new System.Windows.Forms.Button();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -57,7 +58,7 @@ namespace SW25.GUI
             this.pnl_SubMenu.Controls.Add(this.rdb_ErrorList);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
-            this.pnl_SubMenu.Size = new System.Drawing.Size(150, 920);
+            this.pnl_SubMenu.Size = new System.Drawing.Size(150, 772);
             this.pnl_SubMenu.TabIndex = 194;
             // 
             // lbl_Name
@@ -154,10 +155,28 @@ namespace SW25.GUI
             this.rdb_ErrorList.UseVisualStyleBackColor = false;
             this.rdb_ErrorList.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // btn_Save
+            // 
+            this.btn_Save.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Save.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Save.FlatAppearance.BorderSize = 2;
+            this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Save.ForeColor = System.Drawing.Color.Black;
+            this.btn_Save.Location = new System.Drawing.Point(10, 805);
+            this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(142, 80);
+            this.btn_Save.TabIndex = 352;
+            this.btn_Save.Text = "SAVE";
+            this.btn_Save.UseVisualStyleBackColor = false;
+            this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
+            // 
             // VwReport
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.DimGray;
+            this.Controls.Add(this.btn_Save);
             this.Controls.Add(this.pnl_View);
             this.Controls.Add(this.pnl_SubMenu);
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -176,5 +195,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_SPC;
         private System.Windows.Forms.Label lbl_Name;
         private SwComponent.ExRadioButton rdb_ErrorList;
+        private System.Windows.Forms.Button btn_Save;
     }
 }

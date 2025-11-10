@@ -14,6 +14,7 @@ namespace SW25.GUI
 {
     public partial class VwReport : UserControl, IViewControl
     {
+        private VwReport_ErrorList _vwErrorList;
         private enum EView
         {
             NONE,
@@ -33,11 +34,14 @@ namespace SW25.GUI
 
             _view.Register(EView.ALARM, new VwReport_Alarm());
             _view.Register(EView.SPC, new VwReport_SPC());
-            _view.Register(EView.ERROR_LIST, new VwReport_ErrorList());
+
+            _vwErrorList = new VwReport_ErrorList();
+            _view.Register(EView.ERROR_LIST, _vwErrorList);
 
             rdb_Alarm.Tag = EView.ALARM;
             rdb_SPC.Tag = EView.SPC;
             rdb_ErrorList.Tag = EView.ERROR_LIST;
+           
         }
 
         public void Open()
@@ -58,7 +62,14 @@ namespace SW25.GUI
 
         public void OnTick()
         {
-
+            if (Data.Level == ELevel.MASTER)
+            {
+                btn_Save.Visible = true;
+            }
+            else
+            {
+                btn_Save.Visible = false;
+            }
         }
 
         public void Get()
@@ -77,6 +88,12 @@ namespace SW25.GUI
             {
                 _view.Show((EView)rdb.Tag);
             }
+        }
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            if (_vwErrorList == null) return;   // 안전
+            _vwErrorList.SaveChanges();                // Save() 호출 (Error.List 갱신)
+            MessageManager.ShowNotice(EMessageType.NOTICE, "Saved to Error.List");
         }
     }
 }

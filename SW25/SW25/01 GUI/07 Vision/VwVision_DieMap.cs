@@ -83,6 +83,10 @@ namespace SW25.GUI
             public float ReplicationDistanceX { get; set; }            // X축 복사 간격 (mm)
             public float ReplicationDistanceY { get; set; }            // Y축 복사 간격 (mm)
 
+            // 그룹 위치 조정
+            public float OffsetX { get; set; }                         // X축 추가 오프셋 (mm)
+            public float OffsetY { get; set; }                         // Y축 추가 오프셋 (mm)
+
             public DieGroup(int id, string name)
             {
                 Id = id;
@@ -95,6 +99,8 @@ namespace SW25.GUI
                 ReplicationCols = 1;
                 ReplicationDistanceX = 10f;
                 ReplicationDistanceY = 10f;
+                OffsetX = 0f;
+                OffsetY = 0f;
 
                 // 기본 Die 1개 추가
                 DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));
@@ -238,6 +244,7 @@ namespace SW25.GUI
 
             // DataGridView 이벤트
             dgv_DieLayout.CellValueChanged += Dgv_DieLayout_CellValueChanged;
+            dgv_GroupSettings.CellValueChanged += Dgv_GroupSettings_CellValueChanged;
 
             // Group Replication 이벤트
             btn_ApplyReplication.Click += Btn_ApplyReplication_Click;
@@ -249,6 +256,9 @@ namespace SW25.GUI
 
             // Zoom 이벤트
             btn_ZoomReset.Click += Btn_ZoomReset_Click;
+            btn_Zoom100.Click += Btn_Zoom100_Click;
+            btn_Zoom150.Click += Btn_Zoom150_Click;
+            btn_Zoom200.Click += Btn_Zoom200_Click;
 
             // 팬닝 이벤트
             panel_DieMap.MouseDown += Panel_DieMap_MouseDown;
@@ -329,7 +339,7 @@ namespace SW25.GUI
 
         // ==================== 좌표 변환 메서드 ====================
         /// <summary>
-        /// mm 단위 좌표를 픽셀 좌표로 변환
+        /// mm 단위 좌표를 픽셀 좌표로 변환 (Phase 10: Offset 포함)
         /// </summary>
         private Point CalculateDieScreenPosition(int baseStartX, int baseStartY, DieGroup group, DieLayoutData layout, int repRow, int repCol)
         {
@@ -347,9 +357,13 @@ namespace SW25.GUI
             int repPixelX = (int)(repCol * group.ReplicationDistanceX * scale);
             int repPixelY = (int)(repRow * group.ReplicationDistanceY * scale);
 
-            // 최종 위치
-            int finalX = originPixelX + layoutPixelX + repPixelX;
-            int finalY = originPixelY + layoutPixelY + repPixelY;
+            // Group Offset (Phase 10) - 그룹별 추가 위치 조정
+            int offsetPixelX = (int)(group.OffsetX * scale);
+            int offsetPixelY = (int)(group.OffsetY * scale);
+
+            // 최종 위치 (Origin + LayoutPosition + ReplicationOffset + GroupOffset)
+            int finalX = originPixelX + layoutPixelX + repPixelX + offsetPixelX;
+            int finalY = originPixelY + layoutPixelY + repPixelY + offsetPixelY;
 
             return new Point(finalX, finalY);
         }
@@ -391,11 +405,15 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// 마우스 스크롤 이벤트: 확대/축소 (Zoom) 기능
+        /// 마우스 스크롤 이벤트: 확대/축소 (Zoom) 기능 - 마우스 중심점 기반
         /// 마우스 휠을 올리면 확대, 내리면 축소
+        /// 마우스 포인터 위치를 중심으로 확대/축소됨
         /// </summary>
         private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
         {
+            // 이전 줌 레벨 저장
+            float oldZoomLevel = _zoomLevel;
+
             // Scroll 방향에 따라 줌 레벨 조정
             if (e.Delta > 0)
             {
@@ -406,6 +424,12 @@ namespace SW25.GUI
             {
                 // 아래로 스크롤: 축소
                 _zoomLevel = Math.Max(_zoomLevel - _zoomStep, _minZoom);
+            }
+
+            // 마우스 중심점 확대/축소 처리
+            if (_zoomLevel != oldZoomLevel)
+            {
+                AdjustPanOffsetForMouseCenteredZoom(e.Location, oldZoomLevel);
             }
 
             // 줌 레벨 UI 업데이트 (Label이 있으면)
@@ -419,6 +443,47 @@ namespace SW25.GUI
 
             // 스크롤 이벤트 처리 완료
             ((HandledMouseEventArgs)e).Handled = true;
+        }
+
+        /// <summary>
+        /// 마우스 중심점 확대/축소 시 팬닝 오프셋 조정
+        /// 마우스가 항상 같은 위치에 있도록 유지함
+        /// </summary>
+        private void AdjustPanOffsetForMouseCenteredZoom(Point mousePos, float oldZoomLevel)
+        {
+            // Panel 중심 좌표
+            int panelCenterX = panel_DieMap.Width / 2;
+            int panelCenterY = panel_DieMap.Height / 2;
+
+            // 현재 Base 크기 (Zoom 적용 전)
+            float oldScale = ((float)_baseWidthPixels / _baseWidthMM) * oldZoomLevel;
+            int oldZoomedBaseWidthPixels = (int)(_baseWidthMM * oldScale);
+            int oldZoomedBaseHeightPixels = (int)(_baseHeightMM * oldScale);
+
+            // 새 Base 크기 (Zoom 적용 후)
+            float newScale = GetPixelScale();
+            int newZoomedBaseWidthPixels = (int)(_baseWidthMM * newScale);
+            int newZoomedBaseHeightPixels = (int)(_baseHeightMM * newScale);
+
+            // 마우스 위치에서 Base 중심까지의 상대 거리 (이전 줌 레벨 기준)
+            int oldBaseStartX = panelCenterX - (oldZoomedBaseWidthPixels / 2) + _panOffset.X;
+            int oldBaseStartY = panelCenterY - (oldZoomedBaseHeightPixels / 2) + _panOffset.Y;
+
+            // 마우스의 상대 위치 (Base 중심으로부터의 거리)
+            int mouseRelX = mousePos.X - panelCenterX;
+            int mouseRelY = mousePos.Y - panelCenterY;
+
+            // 새 줌 레벨에서 Base가 Panel 중심에 있을 때의 마우스 좌표
+            int newBaseStartX = panelCenterX - (newZoomedBaseWidthPixels / 2);
+            int newBaseStartY = panelCenterY - (newZoomedBaseHeightPixels / 2);
+
+            // 스케일 변환 비율
+            float scaleRatio = newScale / oldScale;
+
+            // 조정된 팬 오프셋 계산
+            // 마우스 포인트가 같은 화면 위치에 있도록 유지하기 위해
+            _panOffset.X = (int)((_panOffset.X + mouseRelX) * scaleRatio - mouseRelX);
+            _panOffset.Y = (int)((_panOffset.Y + mouseRelY) * scaleRatio - mouseRelY);
         }
 
         /// <summary>
@@ -443,6 +508,59 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// 100% Zoom 버튼 클릭 이벤트
+        /// </summary>
+        private void Btn_Zoom100_Click(object sender, EventArgs e)
+        {
+            SetZoomLevel(1.0f);
+        }
+
+        /// <summary>
+        /// 150% Zoom 버튼 클릭 이벤트
+        /// </summary>
+        private void Btn_Zoom150_Click(object sender, EventArgs e)
+        {
+            SetZoomLevel(1.5f);
+        }
+
+        /// <summary>
+        /// 200% Zoom 버튼 클릭 이벤트
+        /// </summary>
+        private void Btn_Zoom200_Click(object sender, EventArgs e)
+        {
+            SetZoomLevel(2.0f);
+        }
+
+        /// <summary>
+        /// Zoom 레벨 설정 (Panel 중심점 기준)
+        /// </summary>
+        private void SetZoomLevel(float targetZoom)
+        {
+            // 이전 줌 레벨 저장
+            float oldZoomLevel = _zoomLevel;
+
+            // 대상 줌 레벨로 제한
+            _zoomLevel = Math.Min(Math.Max(targetZoom, _minZoom), _maxZoom);
+
+            // Panel 중심을 기준으로 팬닝 오프셋 조정
+            if (_zoomLevel != oldZoomLevel)
+            {
+                // Panel 중심점
+                Point panelCenter = new Point(panel_DieMap.Width / 2, panel_DieMap.Height / 2);
+                AdjustPanOffsetForMouseCenteredZoom(panelCenter, oldZoomLevel);
+            }
+
+            // UI 업데이트
+            if (lbl_ZoomLevel != null)
+            {
+                lbl_ZoomLevel.Text = $"Zoom: {(_zoomLevel * 100):F0}%";
+            }
+
+            // 화면 다시 그리기
+            panel_DieMap.Invalidate();
+        }
+
+        /// <summary>
         /// 마우스 버튼 누름: 팬닝 시작
         /// 팬닝 방법:
         /// 1. 마우스 중간 버튼 + 드래그
@@ -452,7 +570,7 @@ namespace SW25.GUI
         private void Panel_DieMap_MouseDown(object sender, MouseEventArgs e)
         {
             // 중간 버튼 또는 우측 버튼으로 팬닝
-            bool isMiddleOrRight = (e.Button == MouseButtons.Middle || e.Button == MouseButtons.Right);
+            bool isMiddleOrRight = (e.Button == MouseButtons.Middle || e.Button == MouseButtons.Left);
 
             // 좌측 버튼 + Ctrl 키로 팬닝
             bool isLeftWithCtrl = (e.Button == MouseButtons.Left && Control.ModifierKeys == Keys.Control);
@@ -645,6 +763,8 @@ namespace SW25.GUI
                 sb.Append($"\"ReplicationCols\":{group.ReplicationCols},");
                 sb.Append($"\"ReplicationDistanceX\":{group.ReplicationDistanceX},");
                 sb.Append($"\"ReplicationDistanceY\":{group.ReplicationDistanceY},");
+                sb.Append($"\"OffsetX\":{group.OffsetX},");
+                sb.Append($"\"OffsetY\":{group.OffsetY},");
                 sb.Append("\"DieLayouts\":[");
 
                 for (int j = 0; j < group.DieLayouts.Count; j++)
@@ -742,6 +862,8 @@ namespace SW25.GUI
                 group.ReplicationCols = ParseIntValue(groupJson, "ReplicationCols");
                 group.ReplicationDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");
                 group.ReplicationDistanceY = ParseFloatValue(groupJson, "ReplicationDistanceY");
+                group.OffsetX = ParseFloatValue(groupJson, "OffsetX");
+                group.OffsetY = ParseFloatValue(groupJson, "OffsetY");
                 group.ColorR = ParseIntValue(groupJson, "ColorR");
                 group.ColorG = ParseIntValue(groupJson, "ColorG");
                 group.ColorB = ParseIntValue(groupJson, "ColorB");
@@ -1011,6 +1133,66 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// 그룹 설정 Grid 셀 값 변경 이벤트 (Rows, Cols, Offset X/Y)
+        /// </summary>
+        private void Dgv_GroupSettings_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+                return;
+
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            try
+            {
+                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+                var cell = dgv_GroupSettings.Rows[0].Cells[e.ColumnIndex];
+                string value = cell.Value?.ToString() ?? "0";
+
+                // Column 0은 Group Name (읽기 전용)
+                if (e.ColumnIndex == 0)
+                    return;
+
+                // 숫자 파싱
+                if (!int.TryParse(value, out int intValue) && !float.TryParse(value, out float floatValue))
+                {
+                    intValue = 1;
+                    floatValue = 0f;
+                }
+
+                // 각 컬럼별로 값 업데이트
+                switch (e.ColumnIndex)
+                {
+                    case 1: // Rows (복사 행 수)
+                        selectedGroup.ReplicationRows = Math.Max(1, intValue);
+                        dgv_GroupSettings.Rows[0].Cells[1].Value = selectedGroup.ReplicationRows.ToString();
+                        break;
+                    case 2: // Cols (복사 열 수)
+                        selectedGroup.ReplicationCols = Math.Max(1, intValue);
+                        dgv_GroupSettings.Rows[0].Cells[2].Value = selectedGroup.ReplicationCols.ToString();
+                        break;
+                    case 3: // Offset X
+                        if (float.TryParse(value, out floatValue))
+                            selectedGroup.OffsetX = floatValue;
+                        dgv_GroupSettings.Rows[0].Cells[3].Value = selectedGroup.OffsetX.ToString("F1");
+                        break;
+                    case 4: // Offset Y
+                        if (float.TryParse(value, out floatValue))
+                            selectedGroup.OffsetY = floatValue;
+                        dgv_GroupSettings.Rows[0].Cells[4].Value = selectedGroup.OffsetY.ToString("F1");
+                        break;
+                }
+
+                // 화면 업데이트
+                panel_DieMap.Invalidate();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error updating group settings: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
         /// Group Replication 적용 버튼 클릭
         /// </summary>
         private void Btn_ApplyReplication_Click(object sender, EventArgs e)
@@ -1066,7 +1248,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// 그룹을 UI에 로드 (Phase 3-T8)
+        /// 그룹을 UI에 로드 (Phase 3-T8 + Phase 10: GroupSettings Grid 동기화)
         /// </summary>
         private void LoadGroupToUI(int groupIndex)
         {
@@ -1086,8 +1268,33 @@ namespace SW25.GUI
             // DataGridView 업데이트
             UpdateDieLayoutGrid(selectedGroup);
 
+            // GroupSettings Grid 업데이트 (Phase 10)
+            UpdateGroupSettingsGrid(selectedGroup);
+
             // 화면 업데이트
             panel_DieMap.Invalidate();
+        }
+
+        /// <summary>
+        /// GroupSettings Grid 업데이트 (Phase 10)
+        /// 선택된 그룹의 Replication Rows/Cols와 Offset X/Y를 표시
+        /// </summary>
+        private void UpdateGroupSettingsGrid(DieGroup group)
+        {
+            // Grid를 초기화하고 1행만 추가 (현재 선택된 그룹 정보)
+            dgv_GroupSettings.Rows.Clear();
+
+            if (group == null)
+                return;
+
+            int rowIndex = dgv_GroupSettings.Rows.Add();
+
+            // 각 셀에 값 설정
+            dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = group.Name;           // Group Name (읽기 전용)
+            dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationRows.ToString();  // Rows
+            dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationCols.ToString();  // Cols
+            dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");     // Offset X
+            dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");     // Offset Y
         }
 
         /// <summary>

@@ -50,6 +50,31 @@ namespace SW25.GUI
             }
         }
 
+        // 그룹 인스턴스의 개별 설정 (각 복제마다 서로 다른 값 가능)
+        public class GroupInstanceSettings
+        {
+            public float DistanceX { get; set; }        // X축 복사 간격 (mm) - 인스턴스별 개별 설정
+            public float DistanceY { get; set; }        // Y축 복사 간격 (mm) - 인스턴스별 개별 설정
+            public float OffsetX { get; set; }          // X축 추가 오프셋 (mm) - 인스턴스별 개별 설정
+            public float OffsetY { get; set; }          // Y축 추가 오프셋 (mm) - 인스턴스별 개별 설정
+
+            public GroupInstanceSettings()
+            {
+                DistanceX = 10f;
+                DistanceY = 10f;
+                OffsetX = 0f;
+                OffsetY = 0f;
+            }
+
+            public GroupInstanceSettings(float distX, float distY, float offsetX, float offsetY)
+            {
+                DistanceX = distX;
+                DistanceY = distY;
+                OffsetX = offsetX;
+                OffsetY = offsetY;
+            }
+        }
+
         // 그룹 정보를 담는 클래스 (재설계)
         public class DieGroup
         {
@@ -83,9 +108,12 @@ namespace SW25.GUI
             public float ReplicationDistanceX { get; set; }            // X축 복사 간격 (mm)
             public float ReplicationDistanceY { get; set; }            // Y축 복사 간격 (mm)
 
-            // 그룹 위치 조정
-            public float OffsetX { get; set; }                         // X축 추가 오프셋 (mm)
-            public float OffsetY { get; set; }                         // Y축 추가 오프셋 (mm)
+            // 그룹 위치 조정 (기본값, 레거시 지원)
+            public float OffsetX { get; set; }                         // X축 추가 오프셋 (mm) - 전체 그룹 오프셋 (호환성)
+            public float OffsetY { get; set; }                         // Y축 추가 오프셋 (mm) - 전체 그룹 오프셋 (호환성)
+
+            // 각 인스턴스의 개별 설정 (Dist X/Y, Offset X/Y)
+            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // 각 복제 인스턴스의 개별 설정
 
             public DieGroup(int id, string name)
             {
@@ -101,9 +129,13 @@ namespace SW25.GUI
                 ReplicationDistanceY = 10f;
                 OffsetX = 0f;
                 OffsetY = 0f;
+                InstanceSettings = new List<GroupInstanceSettings>();
 
                 // 기본 Die 1개 추가
                 DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));
+
+                // 기본 인스턴스 설정 초기화 (1x1 = 1개)
+                InstanceSettings.Add(new GroupInstanceSettings(10f, 10f, 0f, 0f));
             }
 
             private static Color GetRandomGroupColor(int id)
@@ -170,6 +202,9 @@ namespace SW25.GUI
         private Point _lastMousePos = new Point(0, 0);     // 마지막 마우스 위치
         private bool _isPanning = false;                    // 팬닝 진행 중 여부
 
+        // 그룹 선택 하이라이트 관련 변수
+        private Color _highlightColor = Color.Gold;         // 선택된 그룹의 Die 하이라이트 색상
+
         // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
         {
@@ -215,8 +250,6 @@ namespace SW25.GUI
             nud_DieCount.Value = initialGroup.DieCount;
             nud_RepRows.Value = initialGroup.ReplicationRows;
             nud_RepCols.Value = initialGroup.ReplicationCols;
-            txt_RepDistX.Text = initialGroup.ReplicationDistanceX.ToString("F1");
-            txt_RepDistY.Text = initialGroup.ReplicationDistanceY.ToString("F1");
 
             // DataGridView 초기 로드
             UpdateDieLayoutGrid(initialGroup);
@@ -277,8 +310,11 @@ namespace SW25.GUI
                             if (!baseRect.IntersectsWith(dieRect))
                                 continue;
 
+                            // 선택된 그룹인지 확인하여 색상 결정
+                            Color dieColor = (group.Id == _selectedGroupId) ? _highlightColor : group.Color;
+
                             // Die 채우기 및 테두리 (캐싱된 펜 사용)
-                            using (Brush dieBrush = new SolidBrush(group.Color))
+                            using (Brush dieBrush = new SolidBrush(dieColor))
                             {
                                 g.FillRectangle(dieBrush, dieRect);
                                 g.DrawRectangle(_diePen, dieRect);
@@ -298,7 +334,7 @@ namespace SW25.GUI
 
         // ==================== 좌표 변환 메서드 ====================
         /// <summary>
-        /// mm 단위 좌표를 픽셀 좌표로 변환 (Phase 10: Offset 포함)
+        /// mm 단위 좌표를 픽셀 좌표로 변환 (각 인스턴스의 개별 Distance 및 Offset 포함)
         /// </summary>
         private Point CalculateDieScreenPosition(int baseStartX, int baseStartY, DieGroup group, DieLayoutData layout, int repRow, int repCol)
         {
@@ -312,15 +348,27 @@ namespace SW25.GUI
             int layoutPixelX = (int)(layout.PositionX * scale);
             int layoutPixelY = (int)(layout.PositionY * scale);
 
-            // Replication offset (mm) → Pixel
-            int repPixelX = (int)(repCol * group.ReplicationDistanceX * scale);
-            int repPixelY = (int)(repRow * group.ReplicationDistanceY * scale);
+            // 현재 인스턴스의 개별 설정 가져오기
+            int instanceIndex = repRow * group.ReplicationCols + repCol;
+            GroupInstanceSettings instanceSettings = null;
+            if (instanceIndex < group.InstanceSettings.Count)
+            {
+                instanceSettings = group.InstanceSettings[instanceIndex];
+            }
 
-            // Group Offset (Phase 10) - 그룹별 추가 위치 조정
-            int offsetPixelX = (int)(group.OffsetX * scale);
-            int offsetPixelY = (int)(group.OffsetY * scale);
+            // Replication offset (mm) → Pixel (각 인스턴스의 개별 Distance 사용)
+            float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : group.ReplicationDistanceX;
+            float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : group.ReplicationDistanceY;
+            int repPixelX = (int)(repCol * distanceX * scale);
+            int repPixelY = (int)(repRow * distanceY * scale);
 
-            // 최종 위치 (Origin + LayoutPosition + ReplicationOffset + GroupOffset)
+            // 인스턴스 Offset (mm) → Pixel (각 인스턴스의 개별 Offset 사용)
+            float offsetX = (instanceSettings != null) ? instanceSettings.OffsetX : group.OffsetX;
+            float offsetY = (instanceSettings != null) ? instanceSettings.OffsetY : group.OffsetY;
+            int offsetPixelX = (int)(offsetX * scale);
+            int offsetPixelY = (int)(offsetY * scale);
+
+            // 최종 위치 (Origin + LayoutPosition + ReplicationOffset + InstanceOffset)
             int finalX = originPixelX + layoutPixelX + repPixelX + offsetPixelX;
             int finalY = originPixelY + layoutPixelY + repPixelY + offsetPixelY;
 
@@ -605,7 +653,9 @@ namespace SW25.GUI
                             ReplicationRows = group.ReplicationRows,
                             ReplicationCols = group.ReplicationCols,
                             ReplicationDistanceX = group.ReplicationDistanceX,
-                            ReplicationDistanceY = group.ReplicationDistanceY
+                            ReplicationDistanceY = group.ReplicationDistanceY,
+                            OffsetX = group.OffsetX,
+                            OffsetY = group.OffsetY
                         };
 
                         // Die Layouts 복사
@@ -614,20 +664,22 @@ namespace SW25.GUI
                             newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                         }
 
+                        // Instance Settings 복사 (각 인스턴스의 개별 설정)
+                        foreach (var instanceSetting in group.InstanceSettings)
+                        {
+                            newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
+                        }
+
                         _currentRecipe.Groups.Add(newGroup);
                     }
 
                     // JSON 파일로 저장
                     string json = SerializeToJson(_currentRecipe);
                     File.WriteAllText(saveDialog.FileName, json);
-
-                    MessageBox.Show($"Die Map Recipe saved successfully!\nFile: {saveDialog.FileName}",
-                                  "Save Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Error saving Die Map Recipe: {ex.Message}",
-                                  "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.ERROR, $"Error saving Die Map Recipe: {ex.Message}");
                 }
             }
         }
@@ -667,7 +719,9 @@ namespace SW25.GUI
                                 ReplicationRows = loadedGroup.ReplicationRows,
                                 ReplicationCols = loadedGroup.ReplicationCols,
                                 ReplicationDistanceX = loadedGroup.ReplicationDistanceX,
-                                ReplicationDistanceY = loadedGroup.ReplicationDistanceY
+                                ReplicationDistanceY = loadedGroup.ReplicationDistanceY,
+                                OffsetX = loadedGroup.OffsetX,
+                                OffsetY = loadedGroup.OffsetY
                             };
 
                             // Die Layouts 복사
@@ -677,21 +731,31 @@ namespace SW25.GUI
                                 newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                             }
 
+                            // Instance Settings 복사 (각 인스턴스의 개별 설정)
+                            newGroup.InstanceSettings.Clear();
+                            foreach (var instanceSetting in loadedGroup.InstanceSettings)
+                            {
+                                newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
+                            }
+
                             _dieGroups.Add(newGroup);
                             _currentGroupId++;
                         }
 
                         _selectedGroupIndex = _dieGroups.Count > 0 ? 0 : -1;
-                        panel_DieMap.Invalidate();
 
-                        MessageBox.Show($"Die Map Recipe loaded successfully!\nRecipe: {loadedRecipe.Name}\nGroups: {loadedRecipe.Groups.Count}\nCreated: {loadedRecipe.CreatedDate}",
-                                      "Load Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        // 선택된 그룹의 UI 로드
+                        if (_selectedGroupIndex >= 0)
+                        {
+                            LoadGroupToUI(_selectedGroupIndex);
+                        }
+
+                        panel_DieMap.Invalidate();
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Error loading Die Map Recipe: {ex.Message}",
-                                  "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.ERROR, $"Error loading Die Map Recipe: {ex.Message}");
                 }
             }
         }
@@ -737,6 +801,22 @@ namespace SW25.GUI
                     sb.Append($"\"Height\":{layout.Height}");
                     sb.Append("}");
                     if (j < group.DieLayouts.Count - 1) sb.Append(",");
+                }
+
+                sb.Append("],");
+                sb.Append("\"InstanceSettings\":[");
+
+                // 각 인스턴스의 개별 설정 직렬화
+                for (int j = 0; j < group.InstanceSettings.Count; j++)
+                {
+                    var instanceSetting = group.InstanceSettings[j];
+                    sb.Append("{");
+                    sb.Append($"\"DistanceX\":{instanceSetting.DistanceX},");
+                    sb.Append($"\"DistanceY\":{instanceSetting.DistanceY},");
+                    sb.Append($"\"OffsetX\":{instanceSetting.OffsetX},");
+                    sb.Append($"\"OffsetY\":{instanceSetting.OffsetY}");
+                    sb.Append("}");
+                    if (j < group.InstanceSettings.Count - 1) sb.Append(",");
                 }
 
                 sb.Append("]");
@@ -803,7 +883,7 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"JSON 파싱 오류: {ex.Message}", "파싱 오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"JSON 파싱 오류: {ex.Message}");
                 return null;
             }
 
@@ -879,6 +959,40 @@ namespace SW25.GUI
 
                         pos = layoutEnd + 1;
                         if (pos < layoutsJson.Length && layoutsJson[pos] == ',')
+                        {
+                            pos++;
+                        }
+                    }
+                }
+
+                // InstanceSettings 파싱 (각 인스턴스의 개별 설정)
+                group.InstanceSettings.Clear();
+                int instanceSettingsStart = groupJson.IndexOf("\"InstanceSettings\":[");
+                if (instanceSettingsStart >= 0)
+                {
+                    instanceSettingsStart += 20;
+                    int instanceSettingsEnd = FindMatchingBracket(groupJson, instanceSettingsStart - 1, '[', ']');
+
+                    string instanceSettingsJson = groupJson.Substring(instanceSettingsStart, instanceSettingsEnd - instanceSettingsStart);
+                    int pos = 0;
+
+                    while (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == '{')
+                    {
+                        int settingStart = pos;
+                        int settingEnd = FindMatchingBracket(instanceSettingsJson, settingStart, '{', '}');
+
+                        if (settingEnd > 0)
+                        {
+                            string settingJson = instanceSettingsJson.Substring(settingStart, settingEnd - settingStart + 1);
+                            float distX = ParseFloatValue(settingJson, "DistanceX");
+                            float distY = ParseFloatValue(settingJson, "DistanceY");
+                            float offsetX = ParseFloatValue(settingJson, "OffsetX");
+                            float offsetY = ParseFloatValue(settingJson, "OffsetY");
+                            group.InstanceSettings.Add(new GroupInstanceSettings(distX, distY, offsetX, offsetY));
+                        }
+
+                        pos = settingEnd + 1;
+                        if (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == ',')
                         {
                             pos++;
                         }
@@ -981,7 +1095,7 @@ namespace SW25.GUI
         {
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
             {
-                MessageBox.Show("No group selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
             }
 
@@ -1005,12 +1119,10 @@ namespace SW25.GUI
 
                 // 화면 업데이트
                 panel_DieMap.Invalidate();
-
-                MessageBox.Show($"Die count updated to {newDieCount}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error updating die count: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating die count: {ex.Message}");
             }
         }
 
@@ -1087,12 +1199,13 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error updating cell: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating cell: {ex.Message}");
             }
         }
 
         /// <summary>
-        /// 그룹 설정 Grid 셀 값 변경 이벤트 (Rows, Cols, Offset X/Y)
+        /// 그룹 설정 Grid 셀 값 변경 이벤트
+        /// 각 인스턴스(행)별로 개별적으로 Dist X/Y, Offset X/Y를 설정 가능
         /// </summary>
         private void Dgv_GroupSettings_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
@@ -1105,12 +1218,19 @@ namespace SW25.GUI
             try
             {
                 DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+
+                // Column 0은 읽기 전용 (Group Name)
+                if (e.ColumnIndex == 0)
+                    return;
+
+                // 해당 인스턴스 설정 가져오기
+                if (e.RowIndex >= selectedGroup.InstanceSettings.Count)
+                    return;
+
+                GroupInstanceSettings instanceSettings = selectedGroup.InstanceSettings[e.RowIndex];
+
                 var cell = dgv_GroupSettings.Rows[e.RowIndex].Cells[e.ColumnIndex];
                 string value = cell.Value?.ToString() ?? "0";
-
-                // Column 0, 1, 2는 읽기 전용 (Group Name, Dist X, Dist Y)
-                if (e.ColumnIndex <= 2)
-                    return;
 
                 // 숫자 파싱
                 if (!float.TryParse(value, out float floatValue))
@@ -1118,16 +1238,27 @@ namespace SW25.GUI
                     floatValue = 0f;
                 }
 
-                // 각 컬럼별로 값 업데이트 (Offset X, Y만 편집 가능)
+                // 각 컬럼별로 값 업데이트 (모두 개별 적용)
                 switch (e.ColumnIndex)
                 {
-                    case 3: // Offset X (편집 가능)
-                        selectedGroup.OffsetX = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[3].Value = selectedGroup.OffsetX.ToString("F1");
+                    case 1: // Dist X - 각 인스턴스의 개별 Distance X
+                        instanceSettings.DistanceX = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[1].Value = floatValue.ToString("F3");
                         break;
-                    case 4: // Offset Y (편집 가능)
-                        selectedGroup.OffsetY = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[4].Value = selectedGroup.OffsetY.ToString("F1");
+
+                    case 2: // Dist Y - 각 인스턴스의 개별 Distance Y
+                        instanceSettings.DistanceY = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[2].Value = floatValue.ToString("F3");
+                        break;
+
+                    case 3: // Offset X - 각 인스턴스의 개별 Offset X
+                        instanceSettings.OffsetX = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[3].Value = floatValue.ToString("F3");
+                        break;
+
+                    case 4: // Offset Y - 각 인스턴스의 개별 Offset Y
+                        instanceSettings.OffsetY = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[4].Value = floatValue.ToString("F3");
                         break;
                 }
 
@@ -1136,7 +1267,7 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error updating group settings: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating group settings: {ex.Message}");
             }
         }
 
@@ -1147,7 +1278,7 @@ namespace SW25.GUI
         {
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
             {
-                MessageBox.Show("No group selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
             }
 
@@ -1158,26 +1289,17 @@ namespace SW25.GUI
                 // Replication 설정 값 파싱
                 int repRows = (int)nud_RepRows.Value;
                 int repCols = (int)nud_RepCols.Value;
-                if (!float.TryParse(txt_RepDistX.Text, out float distX))
-                    distX = 10f;
-                if (!float.TryParse(txt_RepDistY.Text, out float distY))
-                    distY = 10f;
 
                 // Replication 설정 적용
                 selectedGroup.ReplicationRows = repRows;
                 selectedGroup.ReplicationCols = repCols;
-                selectedGroup.ReplicationDistanceX = distX;
-                selectedGroup.ReplicationDistanceY = distY;
 
                 // 화면 업데이트
                 panel_DieMap.Invalidate();
-
-                MessageBox.Show($"Replication applied: {repRows} rows × {repCols} cols, Distance({distX}, {distY})mm",
-                              "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error applying replication: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error applying replication: {ex.Message}");
             }
         }
 
@@ -1205,13 +1327,12 @@ namespace SW25.GUI
 
             DieGroup selectedGroup = _dieGroups[groupIndex];
             _selectedGroupIndex = groupIndex;
+            _selectedGroupId = selectedGroup.Id;  // 선택된 그룹 ID 업데이트 (Die 하이라이트용)
 
             // UI 컨트롤에 그룹 데이터 로드
             nud_DieCount.Value = selectedGroup.DieCount;
             nud_RepRows.Value = selectedGroup.ReplicationRows;
             nud_RepCols.Value = selectedGroup.ReplicationCols;
-            txt_RepDistX.Text = selectedGroup.ReplicationDistanceX.ToString("F1");
-            txt_RepDistY.Text = selectedGroup.ReplicationDistanceY.ToString("F1");
 
             // DataGridView 업데이트
             UpdateDieLayoutGrid(selectedGroup);
@@ -1224,9 +1345,9 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// GroupSettings Grid 업데이트 (Phase 10 수정)
+        /// GroupSettings Grid 업데이트 (각 인스턴스의 개별 Dist X/Y, Offset X/Y 편집 가능)
         /// ReplicationRows × ReplicationCols 만큼의 그룹 인스턴스를 그리드에 표시
-        /// 각 행은 (GroupName_Row_Col, Offset X, Offset Y)를 포함
+        /// 각 행은 (GroupName_Index, Dist X, Dist Y, Offset X, Offset Y)를 포함
         /// </summary>
         private void UpdateGroupSettingsGrid(DieGroup group)
         {
@@ -1236,6 +1357,21 @@ namespace SW25.GUI
             if (group == null)
                 return;
 
+            // InstanceSettings 리스트 크기를 ReplicationRows × ReplicationCols로 맞추기
+            int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+            while (group.InstanceSettings.Count < expectedInstanceCount)
+            {
+                // 새 인스턴스는 기본 그룹의 Replication Distance를 상속받음
+                group.InstanceSettings.Add(new GroupInstanceSettings(
+                    group.ReplicationDistanceX,
+                    group.ReplicationDistanceY,
+                    0f, 0f));
+            }
+            while (group.InstanceSettings.Count > expectedInstanceCount)
+            {
+                group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
+            }
+
             // ReplicationRows × ReplicationCols 만큼 행 생성
             int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
             for (int row = 0; row < group.ReplicationRows; row++)
@@ -1244,17 +1380,20 @@ namespace SW25.GUI
                 {
                     int rowIndex = dgv_GroupSettings.Rows.Add();
 
+                    // 각 인스턴스의 설정 가져오기
+                    GroupInstanceSettings instanceSettings = group.InstanceSettings[groupInstanceIndex];
+
                     // 각 셀에 값 설정
                     // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
                     dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
-                    // Dist X: ReplicationDistanceX (읽기 전용, 참고용)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationDistanceX.ToString("F1");
-                    // Dist Y: ReplicationDistanceY (읽기 전용, 참고용)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationDistanceY.ToString("F1");
-                    // Offset X (편집 가능)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");
-                    // Offset Y (편집 가능)
-                    dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");
+                    // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
+                    dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
+                    // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
+                    dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
+                    // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
+                    dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
+                    // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
+                    dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
 
                     groupInstanceIndex++;  // 다음 인덱스로 증가
                 }
@@ -1279,14 +1418,10 @@ namespace SW25.GUI
 
                 // 새로 추가된 그룹 선택
                 listbox_Groups.SelectedIndex = _dieGroups.Count - 1;
-
-                MessageBox.Show($"Group '{groupName}' added successfully.", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error adding group: {ex.Message}", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error adding group: {ex.Message}");
             }
         }
 
@@ -1298,16 +1433,14 @@ namespace SW25.GUI
             int selectedIndex = listbox_Groups.SelectedIndex;
             if (selectedIndex < 0)
             {
-                MessageBox.Show("No group selected.", "Warning",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
             }
 
             // 그룹이 1개뿐이면 삭제 불가
             if (_dieGroups.Count <= 1)
             {
-                MessageBox.Show("Cannot remove the last group.", "Warning",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageManager.ShowNotice(EMessageType.WARNING, "Cannot remove the last group.");
                 return;
             }
 
@@ -1322,14 +1455,10 @@ namespace SW25.GUI
                 // 첫 번째 그룹 선택 (또는 마지막)
                 int newIndex = Math.Min(selectedIndex, _dieGroups.Count - 1);
                 listbox_Groups.SelectedIndex = newIndex;
-
-                MessageBox.Show($"Group '{groupName}' removed successfully.", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error removing group: {ex.Message}", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error removing group: {ex.Message}");
             }
         }
 
@@ -1342,8 +1471,7 @@ namespace SW25.GUI
             int selectedIndex = listbox_Groups.SelectedIndex;
             if (selectedIndex < 0)
             {
-                MessageBox.Show("No group selected.", "Warning",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageManager.ShowNotice(EMessageType.WARNING, "No group selected.");
                 return;
             }
 
@@ -1360,14 +1488,10 @@ namespace SW25.GUI
 
                 // 화면 업데이트
                 panel_DieMap.Invalidate();
-
-                MessageBox.Show($"Group count updated successfully.\nRows: {selectedGroup.ReplicationRows}, Cols: {selectedGroup.ReplicationCols}", "Success",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error updating group count: {ex.Message}", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating group count: {ex.Message}");
             }
         }
 

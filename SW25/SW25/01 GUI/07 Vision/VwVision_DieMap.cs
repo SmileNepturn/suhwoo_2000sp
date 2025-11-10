@@ -153,6 +153,12 @@ namespace SW25.GUI
         private Pen _basePen = null;
         private Pen _diePen = null;
 
+        // 확대/축소 (Zoom) 관련 변수
+        private float _zoomLevel = 1.0f;           // 확대/축소 배율 (1.0 = 100%)
+        private float _minZoom = 0.5f;             // 최소 축소율 (50%)
+        private float _maxZoom = 5.0f;             // 최대 확대율 (500%)
+        private float _zoomStep = 0.1f;            // 한 번에 증/감할 배율 (10%)
+
         // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
         {
@@ -167,10 +173,27 @@ namespace SW25.GUI
             panel_DieMap.Paint += Panel_DieMap_Paint;
             panel_DieMap.MouseClick += Panel_DieMap_MouseClick;
             panel_DieMap.Resize += Panel_DieMap_Resize;
+            panel_DieMap.MouseWheel += Panel_DieMap_MouseWheel;
 
             // Base 크기 초기화 (mm 단위)
             _baseWidthMM = 240f;
             _baseHeightMM = 241f;
+
+            // Base 픽셀 크기 초기화 (Panel 크기의 99%)
+            _baseWidthPixels = (int)(panel_DieMap.Width * 0.99f);
+            _baseHeightPixels = (int)(panel_DieMap.Height * 0.99f);
+
+            // 비율 유지 (240mm x 241mm)
+            float aspectRatio = _baseHeightMM / _baseWidthMM;
+            int calculatedHeight = (int)(_baseWidthPixels * aspectRatio);
+            if (calculatedHeight <= _baseHeightPixels)
+            {
+                _baseHeightPixels = calculatedHeight;
+            }
+            else
+            {
+                _baseWidthPixels = (int)(_baseHeightPixels / aspectRatio);
+            }
 
             // 렌더링 리소스 캐싱 (성능 최적화)
             _dieIndexFont = new Font("Arial", 8, FontStyle.Bold);
@@ -218,6 +241,9 @@ namespace SW25.GUI
             listbox_Groups.SelectedIndexChanged += Listbox_Groups_SelectedIndexChanged;
             btn_AddGroup.Click += Btn_AddGroup_Click;
             btn_RemoveGroup.Click += Btn_RemoveGroup_Click;
+
+            // Zoom 이벤트
+            btn_ZoomReset.Click += Btn_ZoomReset_Click;
         }
 
         // ==================== 렌더링 메서드 ====================
@@ -226,14 +252,22 @@ namespace SW25.GUI
             Graphics g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            // Base 위치 및 크기 계산
+            // Base 위치 및 크기 계산 (Zoom 레벨 적용)
             int baseCenterX = panel_DieMap.Width / 2;
             int baseCenterY = panel_DieMap.Height / 2;
-            int baseStartX = baseCenterX - (_baseWidthPixels / 2);
-            int baseStartY = baseCenterY - (_baseHeightPixels / 2);
 
-            // 1. Base 사각형 렌더링 (240×241mm)
-            Rectangle baseRect = new Rectangle(baseStartX, baseStartY, _baseWidthPixels, _baseHeightPixels);
+            // 스케일 가져오기 (이미 Zoom 레벨이 포함됨)
+            float scale = GetPixelScale();
+
+            // Zoom이 적용된 Base 크기 계산 (mm → 픽셀)
+            int zoomedBaseWidthPixels = (int)(_baseWidthMM * scale);
+            int zoomedBaseHeightPixels = (int)(_baseHeightMM * scale);
+
+            int baseStartX = baseCenterX - (zoomedBaseWidthPixels / 2);
+            int baseStartY = baseCenterY - (zoomedBaseHeightPixels / 2);
+
+            // 1. Base 사각형 렌더링 (240×241mm, Zoom 적용)
+            Rectangle baseRect = new Rectangle(baseStartX, baseStartY, zoomedBaseWidthPixels, zoomedBaseHeightPixels);
             g.FillRectangle(_baseBrush, baseRect);
             g.DrawRectangle(_basePen, baseRect);
 
@@ -312,11 +346,11 @@ namespace SW25.GUI
 
         /// <summary>
         /// 현재 Panel 크기에 따른 픽셀 스케일 계산
-        /// (240mm = _baseWidthPixels)
+        /// (240mm = _baseWidthPixels) × _zoomLevel
         /// </summary>
         private float GetPixelScale()
         {
-            return (float)_baseWidthPixels / _baseWidthMM;
+            return ((float)_baseWidthPixels / _baseWidthMM) * _zoomLevel;
         }
 
         // ==================== 이벤트 핸들러 ====================
@@ -328,8 +362,8 @@ namespace SW25.GUI
         private void Panel_DieMap_Resize(object sender, EventArgs e)
         {
             // Panel 크기 변경 시 Base 크기도 동적으로 조정
-            _baseWidthPixels = (int)(panel_DieMap.Width * 0.8f);  // Panel 너비의 80%
-            _baseHeightPixels = (int)(panel_DieMap.Height * 0.8f); // Panel 높이의 80%
+            _baseWidthPixels = (int)(panel_DieMap.Width * 0.99f);  // Panel 너비의 99% (거의 꽉참)
+            _baseHeightPixels = (int)(panel_DieMap.Height * 0.99f); // Panel 높이의 99% (거의 꽉참)
 
             // 비율 유지 (240mm x 241mm)
             float aspectRatio = _baseHeightMM / _baseWidthMM;
@@ -343,6 +377,55 @@ namespace SW25.GUI
                 _baseWidthPixels = (int)(_baseHeightPixels / aspectRatio);
             }
 
+            panel_DieMap.Invalidate();
+        }
+
+        /// <summary>
+        /// 마우스 스크롤 이벤트: 확대/축소 (Zoom) 기능
+        /// 마우스 휠을 올리면 확대, 내리면 축소
+        /// </summary>
+        private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
+        {
+            // Scroll 방향에 따라 줌 레벨 조정
+            if (e.Delta > 0)
+            {
+                // 위로 스크롤: 확대
+                _zoomLevel = Math.Min(_zoomLevel + _zoomStep, _maxZoom);
+            }
+            else if (e.Delta < 0)
+            {
+                // 아래로 스크롤: 축소
+                _zoomLevel = Math.Max(_zoomLevel - _zoomStep, _minZoom);
+            }
+
+            // 줌 레벨 UI 업데이트 (Label이 있으면)
+            if (lbl_ZoomLevel != null)
+            {
+                lbl_ZoomLevel.Text = $"Zoom: {(_zoomLevel * 100):F0}%";
+            }
+
+            // 화면 다시 그리기
+            panel_DieMap.Invalidate();
+
+            // 스크롤 이벤트 처리 완료
+            ((HandledMouseEventArgs)e).Handled = true;
+        }
+
+        /// <summary>
+        /// Zoom 리셋 버튼 클릭 이벤트
+        /// </summary>
+        private void Btn_ZoomReset_Click(object sender, EventArgs e)
+        {
+            // Zoom 레벨을 100%로 리셋
+            _zoomLevel = 1.0f;
+
+            // UI 업데이트
+            if (lbl_ZoomLevel != null)
+            {
+                lbl_ZoomLevel.Text = "Zoom: 100%";
+            }
+
+            // 화면 다시 그리기
             panel_DieMap.Invalidate();
         }
 

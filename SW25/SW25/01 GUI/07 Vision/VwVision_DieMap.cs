@@ -1272,6 +1272,33 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// GroupSettings Grid 행 선택 변경 이벤트
+        /// Grid의 행을 클릭하면 ListBox에서도 해당 그룹을 선택하도록 동기화
+        /// </summary>
+        private void Dgv_GroupSettings_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgv_GroupSettings.SelectedRows.Count == 0)
+                return;
+
+            // GroupSettings Grid의 모든 행은 현재 선택된 그룹의 인스턴스들을 나타냄
+            // Grid의 어느 행을 선택하든, 현재 선택된 그룹(_selectedGroupIndex)은 변하지 않음
+            // 따라서 Grid 선택 시 ListBox에서도 현재 그룹을 명확히 선택 상태로 만듦
+            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < listbox_Groups.Items.Count)
+            {
+                // 이미 선택된 상태면 무시 (무한 루프 방지)
+                if (listbox_Groups.SelectedIndex != _selectedGroupIndex)
+                {
+                    listbox_Groups.SelectedIndex = _selectedGroupIndex;
+                }
+                else
+                {
+                    // 이미 선택된 상태면 화면만 업데이트
+                    panel_DieMap.Invalidate();
+                }
+            }
+        }
+
+        /// <summary>
         /// Group Replication 적용 버튼 클릭
         /// </summary>
         private void Btn_ApplyReplication_Click(object sender, EventArgs e)

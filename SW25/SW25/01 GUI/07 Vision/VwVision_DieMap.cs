@@ -159,6 +159,11 @@ namespace SW25.GUI
         private float _maxZoom = 5.0f;             // 최대 확대율 (500%)
         private float _zoomStep = 0.1f;            // 한 번에 증/감할 배율 (10%)
 
+        // 팬닝 (Panning) 관련 변수
+        private Point _panOffset = new Point(0, 0);        // Base 위치 오프셋 (픽셀)
+        private Point _lastMousePos = new Point(0, 0);     // 마지막 마우스 위치
+        private bool _isPanning = false;                    // 팬닝 진행 중 여부
+
         // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
         {
@@ -244,6 +249,11 @@ namespace SW25.GUI
 
             // Zoom 이벤트
             btn_ZoomReset.Click += Btn_ZoomReset_Click;
+
+            // 팬닝 이벤트
+            panel_DieMap.MouseDown += Panel_DieMap_MouseDown;
+            panel_DieMap.MouseMove += Panel_DieMap_MouseMove;
+            panel_DieMap.MouseUp += Panel_DieMap_MouseUp;
         }
 
         // ==================== 렌더링 메서드 ====================
@@ -252,7 +262,7 @@ namespace SW25.GUI
             Graphics g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            // Base 위치 및 크기 계산 (Zoom 레벨 적용)
+            // Base 위치 및 크기 계산 (Zoom + Panning 레벨 적용)
             int baseCenterX = panel_DieMap.Width / 2;
             int baseCenterY = panel_DieMap.Height / 2;
 
@@ -263,8 +273,9 @@ namespace SW25.GUI
             int zoomedBaseWidthPixels = (int)(_baseWidthMM * scale);
             int zoomedBaseHeightPixels = (int)(_baseHeightMM * scale);
 
-            int baseStartX = baseCenterX - (zoomedBaseWidthPixels / 2);
-            int baseStartY = baseCenterY - (zoomedBaseHeightPixels / 2);
+            // Base 위치에 팬닝 오프셋 적용
+            int baseStartX = baseCenterX - (zoomedBaseWidthPixels / 2) + _panOffset.X;
+            int baseStartY = baseCenterY - (zoomedBaseHeightPixels / 2) + _panOffset.Y;
 
             // 1. Base 사각형 렌더링 (240×241mm, Zoom 적용)
             Rectangle baseRect = new Rectangle(baseStartX, baseStartY, zoomedBaseWidthPixels, zoomedBaseHeightPixels);
@@ -418,6 +429,9 @@ namespace SW25.GUI
             // Zoom 레벨을 100%로 리셋
             _zoomLevel = 1.0f;
 
+            // 팬닝 오프셋도 초기화
+            _panOffset = new Point(0, 0);
+
             // UI 업데이트
             if (lbl_ZoomLevel != null)
             {
@@ -426,6 +440,53 @@ namespace SW25.GUI
 
             // 화면 다시 그리기
             panel_DieMap.Invalidate();
+        }
+
+        /// <summary>
+        /// 마우스 아래버튼 누름: 팬닝 시작
+        /// </summary>
+        private void Panel_DieMap_MouseDown(object sender, MouseEventArgs e)
+        {
+            // 마우스 중간 버튼 또는 우측 버튼으로 팬닝
+            if (e.Button == MouseButtons.Middle || e.Button == MouseButtons.Right)
+            {
+                _isPanning = true;
+                _lastMousePos = e.Location;
+            }
+        }
+
+        /// <summary>
+        /// 마우스 이동: 팬닝 적용
+        /// </summary>
+        private void Panel_DieMap_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_isPanning)
+            {
+                // 마우스 이동량 계산
+                int deltaX = e.X - _lastMousePos.X;
+                int deltaY = e.Y - _lastMousePos.Y;
+
+                // 팬닝 오프셋 업데이트
+                _panOffset.X += deltaX;
+                _panOffset.Y += deltaY;
+
+                // 마지막 마우스 위치 업데이트
+                _lastMousePos = e.Location;
+
+                // 화면 다시 그리기
+                panel_DieMap.Invalidate();
+            }
+        }
+
+        /// <summary>
+        /// 마우스 버튼 떼기: 팬닝 종료
+        /// </summary>
+        private void Panel_DieMap_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (_isPanning)
+            {
+                _isPanning = false;
+            }
         }
 
         // ==================== Save/Load 메서드 ====================

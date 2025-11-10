@@ -47,11 +47,18 @@ namespace SW25
         MAX_COUNT = 26,     // Enum item count
     };
 
+
+    // Program Main Data Class
     public static class Data
     {
+        // 설비 설정 모드
         public static bool IsVirtual = false;               // H/W 연결없이 시뮬레이션 동작 모드인가 ?
         public static bool IsDryRun = false;                // 제품없이 물류 진행하는 DryRun mode인가 ?
+        public static bool IsVirtualGrind = false;          // 제품없이 Grinding 동작을 수행하는 mode인가 ?
+        public static bool IsStandAlone = false;            // 상/하 물류없이 단독으로 제품을 처리하는 모드인가 ?
 
+
+        // 설비 운영 상태 조회
         public static EState State { get; set; } = EState.IDLE;
         public static Dictionary<ESequence, EManual> CurSequence = new Dictionary<ESequence, EManual>();
 

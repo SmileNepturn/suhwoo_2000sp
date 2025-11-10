@@ -8,7 +8,46 @@ namespace SW25
 
     public enum EStripEvent
     {
+        InConv_Loading      = 0,        // IN Conveyor에서 제품이 Loading 됨
+        InConv_Barcode,                 // In Conveyor에서 Barcode 읽기
+        InConv_Unloading,               // In Conveyor에서 InRail로 제품 이송
 
+        InRail_Loading,                 // In Rail로 제품을 받아들임
+        InRail_Align,                   // In Rail에서 정위치 정렬 작업 수행
+
+        Picker1_Pickup,                 // Picker 1으로 제품을 집어올림
+        Picker1_PlaceStage1,            // Picker 1에서 Stage 1으로 제품을 내려놓음
+
+        Stage1_BeforeProbe,            // Stage1에서 Probe 측정 수행
+        Stage1_BeforeLaser,            // Stage1에서 Laser 측정 수행
+        Stage1_Grinding,                // Stage1에서 제품 Grinding 수행
+        Stage1_VisionCheck,             // Stage1에서 Vision Check 수행
+        Stage1_AfterProbe,              // Stage1에서 Grinding 후 Probe 측정 수행
+        Stage1_AfterLaser,              // Stage1에서 Grinding 후 Laser 측정 수행
+        Stage1_TopClean,                // Stage1에서 Top Clean 수행
+
+        Picker2_PickupStage1,           // Picker 2로 Stage1에세 제품을 집어올림
+        Picker2_PlaceStage2,            // Picker 2로 Stage에 제품을 내려놓음
+
+        Stage2_BeforeProbe,            // Stage1에서 Probe 측정 수행
+        Stage2_BeforeLaser,            // Stage1에서 Laser 측정 수행
+        Stage2_Grinding,                // Stage1에서 제품 Grinding 수행
+        Stage2_AfterProbe,              // Stage1에서 Grinding 후 Probe 측정 수행
+        Stage2_AfterLaser,              // Stage1에서 Grinding 후 Laser 측정 수행
+        Stage2_TopClean,                // Stage1에서 Top Clean 수행
+
+        Picker2_PickupStage2,           // Picker 2로 Stage2에서 제품을 집어올림
+        Picker2_SpongeClean,            // Picker 2로 Sponge Clean 수행
+        Picker2_BottomClean,            // Picker 2로 제품 바닥 Clean 수행
+        Picker2_BeforeCheck,            // Picker 2로 Dryer로 내려놓기 전에 제품 유무 체크
+        Picker2_PlaceDryer,             // Picker 2로 Dryer로 제품을 내려놓음
+        Picker2_AfterCheck,             // Picker 2로 Dryer로 제품을 내려놓은 뒤 안착 여부를 체크
+
+        Dryer_RunDry,                   // Dryer 건조작업 수행
+        Dryer_SendOut,                  // Dryer 에서 Out Conveyor 쪽으로 제품을 내보낸다.
+
+        OutConv_Loading,                // Dryer에서 Out Conveyor로 제품을 이송 함
+        OutConv_Unloading,              // Out Conveyor에서 다음 설비로 제품을 내보낸다.
     }
 
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -71,7 +110,7 @@ namespace SW25
         // 생성자
         public CStripItem()
         {
-            arrEvents = new CEventItem[20];     // Event 배열
+            arrEvents = new CEventItem[Enum.GetValues(typeof(EStripEvent)).Length];     // Event 배열 할당
             for (int i = 0; i < arrEvents.Length; i++)
             {
                 arrEvents[i] = new CEventItem();            // 실제 인스턴스를 생성한다.
@@ -121,6 +160,37 @@ namespace SW25
             {
                 arrEvents[nEvent].SetEnd();               // 지정 Event 종료 지정
             }
+        }
+
+        // 지정 Event의 소요 시간을 조회한다. (초 단위로 조회)
+        public double GetEventElapse(int nEvent)
+        {
+            // 지정 Event Index가 정상적일 때만 기능 수행
+            if (nEvent >= 0 && nEvent < arrEvents.Length)
+            {
+                // 시작과 종료 Event가 지정되어야 정상저인 값 사용 가능
+                if (arrEvents[nEvent].StartFlag && arrEvents[nEvent].EndFlag)
+                {
+                    return arrEvents[nEvent].tsElapse.TotalSeconds;         // 종료시각 - 시작시각 
+                }
+            }
+
+            return 0;
+        }
+
+        // 지정 Event의 소요 시간을 조회한다. (밀리초 단위로 조회)
+        public double GetEventElapseMS(int nEvent)
+        {
+            // 지정 Event Index가 정상적일 때만 기능 수행
+            if (nEvent >= 0 && nEvent < arrEvents.Length)
+            {
+                if (arrEvents[nEvent].StartFlag && arrEvents[nEvent].EndFlag)
+                {
+                    return arrEvents[nEvent].tsElapse.TotalMilliseconds;         // 종료시각 - 시작시각 
+                }
+            }
+
+            return 0;
         }
 
 
@@ -199,7 +269,7 @@ namespace SW25
         public static CStripData[] arrModule;
 
        // 장비의 Module Count를 지정하여 초기화를 수행한다.
-        public static void Initial(int nModCount = 8)
+        public static void Initialize(int nModCount = 8)
         {
             arrModule = new CStripData[nModCount];          // 지정한 Module수 만큼 할당한다.
             for (int i = 0; i < arrModule.Length; i++)
@@ -265,6 +335,43 @@ namespace SW25
 
 
         /// <summary>
+        /// 지정 Strip의 Barcode를 지정한다.
+        /// </summary>
+        public static bool SetBarcode(string sID, string sBarcode)
+        {
+            // 정상적으로 등록되어있는 Strip 정보라면
+            if ( dicStripData.ContainsKey(sID) )
+            {
+                dicStripData[sID].Barcode = sBarcode;       // 지정 Inner ID를 가지는 Strip의 바코드 값을 지정한다.
+                return true;
+            }
+
+            return false;               // 지정ㅇ InnerID를 찾을 수 없다.
+        }
+
+
+        /// <summary>
+        /// 지정 Module의 Strip에 Barcode를 지정한다.
+        /// </summary>
+        public static bool SetBarcode(int nIdx, string sBarcode)
+        {
+            if (nIdx >= 0 && nIdx < arrModule.Length)
+            {
+                if (arrModule[nIdx].InnerID != string.Empty)
+                {
+                    // 정상적으로 등록되어있는 Strip 정보라면
+                    if (dicStripData.ContainsKey(arrModule[nIdx].InnerID))
+                    {
+                        dicStripData[arrModule[nIdx].InnerID].Barcode = sBarcode;       // 지정 Inner ID를 가지는 Strip의 바코드 값을 지정한다.
+                        return true;
+                    }
+                }
+            }
+
+            return false;               // 지정ㅇ InnerID를 찾을 수 없다.
+        }
+
+        /// <summary>
         /// 지정 Module의 Barcode를 조회한다.
         /// </summary>
         public static string GetBarcode(int nIdx)
@@ -307,7 +414,7 @@ namespace SW25
 
 
         /// <summary>
-        /// 새로운 Strip 정보를 지정 Modul에서 생성한다.
+        /// 새로운 Strip 정보를 지정 Module에서 생성한다.
         /// </summary>
         public static CStripItem CreateStripItem(int nIdx)
         {
@@ -339,7 +446,7 @@ namespace SW25
 
 
         /// <summary>
-        /// 지정 Strip을 삭제하낟.
+        /// 지정 Strip을 삭제한다.
         /// </summary>
         public static bool DeleteStipItem(string sID)
         {
@@ -366,8 +473,10 @@ namespace SW25
                     DeleteStipItem(arrModule[nIdx].InnerID);      // 지정된 Module의 Strip 정보를 삭제한다.
                 }
 
-                arrModule[nIdx].InnerID = string.Empty;         // InnerID 초기화
-                arrModule[nIdx].Exist = false;                  // 제품이 존재한다고 지정
+                arrModule[nIdx].Clear();                            // 내용 초기화
+
+                //arrModule[nIdx].InnerID = string.Empty;         // InnerID 초기화
+                //arrModule[nIdx].Exist = false;                  // 제품이 존재한지 않는다고 지정
                 return true;       // 삭제성공
             }
 

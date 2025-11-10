@@ -46,6 +46,11 @@ namespace SW25
             this.btn_Exit = new System.Windows.Forms.Button();
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.tmrShutdown = new System.Windows.Forms.Timer(this.components);
+            this.lbl_StateVirtualMachine = new SwComponent.ExLabel();
+            this.lbl_StateDryrun = new SwComponent.ExLabel();
+            this.lbl_StateVirtualGrind = new SwComponent.ExLabel();
+            this.lbl_StateStandAlone = new SwComponent.ExLabel();
+            this.tmrUpdate = new System.Windows.Forms.Timer(this.components);
             this.pnl_Top.SuspendLayout();
             this.pnl_Base.SuspendLayout();
             this.SuspendLayout();
@@ -53,6 +58,10 @@ namespace SW25
             // pnl_Top
             // 
             this.pnl_Top.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.pnl_Top.Controls.Add(this.lbl_StateStandAlone);
+            this.pnl_Top.Controls.Add(this.lbl_StateVirtualGrind);
+            this.pnl_Top.Controls.Add(this.lbl_StateDryrun);
+            this.pnl_Top.Controls.Add(this.lbl_StateVirtualMachine);
             this.pnl_Top.Controls.Add(this.lbl_Gem_Control);
             this.pnl_Top.Controls.Add(this.lbl_Gem_Connection);
             this.pnl_Top.Controls.Add(this.lbl_Sub);
@@ -248,6 +257,83 @@ namespace SW25
             // 
             this.tmrShutdown.Tick += new System.EventHandler(this.tmrShutdown_Tick);
             // 
+            // lbl_StateVirtualMachine
+            // 
+            this.lbl_StateVirtualMachine.BackColor = System.Drawing.Color.Aqua;
+            this.lbl_StateVirtualMachine.BorderColor = System.Drawing.Color.Maroon;
+            this.lbl_StateVirtualMachine.BorderWidth = 1;
+            this.lbl_StateVirtualMachine.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_StateVirtualMachine.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.lbl_StateVirtualMachine.CornerRadius = 5;
+            this.lbl_StateVirtualMachine.DrawFill = true;
+            this.lbl_StateVirtualMachine.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_StateVirtualMachine.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StateVirtualMachine.Location = new System.Drawing.Point(216, 81);
+            this.lbl_StateVirtualMachine.Name = "lbl_StateVirtualMachine";
+            this.lbl_StateVirtualMachine.Size = new System.Drawing.Size(150, 25);
+            this.lbl_StateVirtualMachine.TabIndex = 10;
+            this.lbl_StateVirtualMachine.Text = "Virtual Machine";
+            this.lbl_StateVirtualMachine.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_StateDryrun
+            // 
+            this.lbl_StateDryrun.BackColor = System.Drawing.Color.Aqua;
+            this.lbl_StateDryrun.BorderColor = System.Drawing.Color.Maroon;
+            this.lbl_StateDryrun.BorderWidth = 1;
+            this.lbl_StateDryrun.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_StateDryrun.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.lbl_StateDryrun.CornerRadius = 5;
+            this.lbl_StateDryrun.DrawFill = true;
+            this.lbl_StateDryrun.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_StateDryrun.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StateDryrun.Location = new System.Drawing.Point(216, 3);
+            this.lbl_StateDryrun.Name = "lbl_StateDryrun";
+            this.lbl_StateDryrun.Size = new System.Drawing.Size(150, 25);
+            this.lbl_StateDryrun.TabIndex = 11;
+            this.lbl_StateDryrun.Text = "Dry-Run Mode";
+            this.lbl_StateDryrun.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_StateVirtualGrind
+            // 
+            this.lbl_StateVirtualGrind.BackColor = System.Drawing.Color.Aqua;
+            this.lbl_StateVirtualGrind.BorderColor = System.Drawing.Color.Maroon;
+            this.lbl_StateVirtualGrind.BorderWidth = 1;
+            this.lbl_StateVirtualGrind.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_StateVirtualGrind.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.lbl_StateVirtualGrind.CornerRadius = 5;
+            this.lbl_StateVirtualGrind.DrawFill = true;
+            this.lbl_StateVirtualGrind.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_StateVirtualGrind.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StateVirtualGrind.Location = new System.Drawing.Point(216, 29);
+            this.lbl_StateVirtualGrind.Name = "lbl_StateVirtualGrind";
+            this.lbl_StateVirtualGrind.Size = new System.Drawing.Size(150, 25);
+            this.lbl_StateVirtualGrind.TabIndex = 12;
+            this.lbl_StateVirtualGrind.Text = "Virtual Grinding";
+            this.lbl_StateVirtualGrind.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_StateStandAlone
+            // 
+            this.lbl_StateStandAlone.BackColor = System.Drawing.Color.Aqua;
+            this.lbl_StateStandAlone.BorderColor = System.Drawing.Color.Maroon;
+            this.lbl_StateStandAlone.BorderWidth = 1;
+            this.lbl_StateStandAlone.CornerMode = SwComponent.CornerMode.Bevel;
+            this.lbl_StateStandAlone.CornerOption = SwComponent.CornerOption.TopLeft;
+            this.lbl_StateStandAlone.CornerRadius = 5;
+            this.lbl_StateStandAlone.DrawFill = true;
+            this.lbl_StateStandAlone.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_StateStandAlone.ForeColor = System.Drawing.Color.Black;
+            this.lbl_StateStandAlone.Location = new System.Drawing.Point(216, 55);
+            this.lbl_StateStandAlone.Name = "lbl_StateStandAlone";
+            this.lbl_StateStandAlone.Size = new System.Drawing.Size(150, 25);
+            this.lbl_StateStandAlone.TabIndex = 13;
+            this.lbl_StateStandAlone.Text = "Stand Alone";
+            this.lbl_StateStandAlone.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // tmrUpdate
+            // 
+            this.tmrUpdate.Interval = 1000;
+            this.tmrUpdate.Tick += new System.EventHandler(this.tmrUpdate_Tick);
+            // 
             // FmMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -287,6 +373,11 @@ namespace SW25
         private System.Windows.Forms.Timer tmrShutdown;
         private System.Windows.Forms.Label lbl_Gem_Control;
         private System.Windows.Forms.Label lbl_Gem_Connection;
+        private SwComponent.ExLabel lbl_StateStandAlone;
+        private SwComponent.ExLabel lbl_StateVirtualGrind;
+        private SwComponent.ExLabel lbl_StateDryrun;
+        private SwComponent.ExLabel lbl_StateVirtualMachine;
+        private System.Windows.Forms.Timer tmrUpdate;
     }
 }
 

@@ -30,7 +30,7 @@ namespace SW25.MessageUI
 
         private void btn_Close_Click(object sender, EventArgs e)
         {
-            pnl_Img.BackgroundImage.Dispose();
+            // pnl_Img.BackgroundImage.Dispose();
             CloseRequested?.Invoke(this, EventArgs.Empty);
         }
     }

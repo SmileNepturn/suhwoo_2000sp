@@ -176,17 +176,19 @@ namespace SW25.GUI
             this.col_GroupName.Name = "col_GroupName";
             this.col_GroupName.ReadOnly = true;
             this.col_GroupName.Width = 80;
-            // 
+            //
             // col_SettingRepRows
             //
             this.col_SettingRepRows.HeaderText = "Dist X";
             this.col_SettingRepRows.Name = "col_SettingRepRows";
+            this.col_SettingRepRows.ReadOnly = true;
             this.col_SettingRepRows.Width = 70;
             //
             // col_SettingRepCols
             //
             this.col_SettingRepCols.HeaderText = "Dist Y";
             this.col_SettingRepCols.Name = "col_SettingRepCols";
+            this.col_SettingRepCols.ReadOnly = true;
             this.col_SettingRepCols.Width = 70;
             // 
             // col_OffsetX

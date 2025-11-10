@@ -1105,40 +1105,29 @@ namespace SW25.GUI
             try
             {
                 DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
-                var cell = dgv_GroupSettings.Rows[0].Cells[e.ColumnIndex];
+                var cell = dgv_GroupSettings.Rows[e.RowIndex].Cells[e.ColumnIndex];
                 string value = cell.Value?.ToString() ?? "0";
 
-                // Column 0은 Group Name (읽기 전용)
-                if (e.ColumnIndex == 0)
+                // Column 0, 1, 2는 읽기 전용 (Group Name, Dist X, Dist Y)
+                if (e.ColumnIndex <= 2)
                     return;
 
                 // 숫자 파싱
-                if (!int.TryParse(value, out int intValue) && !float.TryParse(value, out float floatValue))
+                if (!float.TryParse(value, out float floatValue))
                 {
-                    intValue = 1;
                     floatValue = 0f;
                 }
 
-                // 각 컬럼별로 값 업데이트
+                // 각 컬럼별로 값 업데이트 (Offset X, Y만 편집 가능)
                 switch (e.ColumnIndex)
                 {
-                    case 1: // Rows (복사 행 수)
-                        selectedGroup.ReplicationRows = Math.Max(1, intValue);
-                        dgv_GroupSettings.Rows[0].Cells[1].Value = selectedGroup.ReplicationRows.ToString();
+                    case 3: // Offset X (편집 가능)
+                        selectedGroup.OffsetX = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[3].Value = selectedGroup.OffsetX.ToString("F1");
                         break;
-                    case 2: // Cols (복사 열 수)
-                        selectedGroup.ReplicationCols = Math.Max(1, intValue);
-                        dgv_GroupSettings.Rows[0].Cells[2].Value = selectedGroup.ReplicationCols.ToString();
-                        break;
-                    case 3: // Offset X
-                        if (float.TryParse(value, out floatValue))
-                            selectedGroup.OffsetX = floatValue;
-                        dgv_GroupSettings.Rows[0].Cells[3].Value = selectedGroup.OffsetX.ToString("F1");
-                        break;
-                    case 4: // Offset Y
-                        if (float.TryParse(value, out floatValue))
-                            selectedGroup.OffsetY = floatValue;
-                        dgv_GroupSettings.Rows[0].Cells[4].Value = selectedGroup.OffsetY.ToString("F1");
+                    case 4: // Offset Y (편집 가능)
+                        selectedGroup.OffsetY = floatValue;
+                        dgv_GroupSettings.Rows[e.RowIndex].Cells[4].Value = selectedGroup.OffsetY.ToString("F1");
                         break;
                 }
 
@@ -1236,24 +1225,37 @@ namespace SW25.GUI
 
         /// <summary>
         /// GroupSettings Grid 업데이트 (Phase 10 수정)
-        /// 선택된 그룹의 Replication Distance X/Y와 Offset X/Y를 표시
+        /// ReplicationRows × ReplicationCols 만큼의 그룹 인스턴스를 그리드에 표시
+        /// 각 행은 (GroupName_Row_Col, Offset X, Offset Y)를 포함
         /// </summary>
         private void UpdateGroupSettingsGrid(DieGroup group)
         {
-            // Grid를 초기화하고 1행만 추가 (현재 선택된 그룹 정보)
+            // Grid를 초기화
             dgv_GroupSettings.Rows.Clear();
 
             if (group == null)
                 return;
 
-            int rowIndex = dgv_GroupSettings.Rows.Add();
+            // ReplicationRows × ReplicationCols 만큼 행 생성
+            for (int row = 0; row < group.ReplicationRows; row++)
+            {
+                for (int col = 0; col < group.ReplicationCols; col++)
+                {
+                    int rowIndex = dgv_GroupSettings.Rows.Add();
 
-            // 각 셀에 값 설정
-            dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = group.Name;                           // Group Name (읽기 전용)
-            dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationDistanceX.ToString("F1");  // Dist X (변경됨)
-            dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationDistanceY.ToString("F1");  // Dist Y (변경됨)
-            dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");     // Offset X
-            dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");     // Offset Y
+                    // 각 셀에 값 설정
+                    // Group Name: GroupName_Row_Col 형식 (읽기 전용)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[0].Value = $"{group.Name}_{row}_{col}";
+                    // Dist X: ReplicationDistanceX (읽기 전용, 참고용)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[1].Value = group.ReplicationDistanceX.ToString("F1");
+                    // Dist Y: ReplicationDistanceY (읽기 전용, 참고용)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[2].Value = group.ReplicationDistanceY.ToString("F1");
+                    // Offset X (편집 가능)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[3].Value = group.OffsetX.ToString("F1");
+                    // Offset Y (편집 가능)
+                    dgv_GroupSettings.Rows[rowIndex].Cells[4].Value = group.OffsetY.ToString("F1");
+                }
+            }
         }
 
         /// <summary>

@@ -155,7 +155,8 @@ namespace SW25.GUI
             this.col_Height.Name = "col_Height";
             // 
             // dgv_GroupSettings
-            // 
+            //
+            this.dgv_GroupSettings.AllowUserToAddRows = false;
             this.dgv_GroupSettings.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_GroupSettings.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.col_GroupName,

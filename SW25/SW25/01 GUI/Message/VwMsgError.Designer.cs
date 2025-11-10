@@ -31,7 +31,6 @@ namespace SW25.MessageUI
         {
             this.btn_Close = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.pib_Image = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.lbl_How = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -41,8 +40,8 @@ namespace SW25.MessageUI
             this.label7 = new System.Windows.Forms.Label();
             this.lbl_Code = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.pnl_Img = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pib_Image)).BeginInit();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -66,21 +65,12 @@ namespace SW25.MessageUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.LightGray;
-            this.panel1.Controls.Add(this.pib_Image);
+            this.panel1.Controls.Add(this.pnl_Img);
             this.panel1.Location = new System.Drawing.Point(20, 70);
             this.panel1.Margin = new System.Windows.Forms.Padding(0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(700, 700);
             this.panel1.TabIndex = 314;
-            // 
-            // pib_Image
-            // 
-            this.pib_Image.BackColor = System.Drawing.Color.White;
-            this.pib_Image.Location = new System.Drawing.Point(20, 20);
-            this.pib_Image.Name = "pib_Image";
-            this.pib_Image.Size = new System.Drawing.Size(660, 660);
-            this.pib_Image.TabIndex = 0;
-            this.pib_Image.TabStop = false;
             // 
             // panel2
             // 
@@ -219,6 +209,16 @@ namespace SW25.MessageUI
             this.label5.Text = "Code";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // pnl_Img
+            // 
+            this.pnl_Img.BackColor = System.Drawing.Color.White;
+            this.pnl_Img.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pnl_Img.Location = new System.Drawing.Point(20, 20);
+            this.pnl_Img.Margin = new System.Windows.Forms.Padding(0);
+            this.pnl_Img.Name = "pnl_Img";
+            this.pnl_Img.Size = new System.Drawing.Size(660, 660);
+            this.pnl_Img.TabIndex = 316;
+            // 
             // VwMsgError
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -231,7 +231,6 @@ namespace SW25.MessageUI
             this.Name = "VwMsgError";
             this.Size = new System.Drawing.Size(1400, 900);
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pib_Image)).EndInit();
             this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -240,7 +239,6 @@ namespace SW25.MessageUI
         #endregion
         private System.Windows.Forms.Button btn_Close;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.PictureBox pib_Image;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label lbl_How;
         private System.Windows.Forms.Label label8;
@@ -250,5 +248,6 @@ namespace SW25.MessageUI
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label lbl_Code;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Panel pnl_Img;
     }
 }

@@ -287,8 +287,7 @@ namespace SW25.GUI
                             // Die 스크린 위치 계산
                             Point diePos = CalculateDieScreenPosition(baseStartX, baseStartY, group, layout, repRow, repCol);
 
-                            // Die 픽셀 크기 계산
-                            float scale = GetPixelScale();
+                            // Die 픽셀 크기 계산 (scale은 위에서 이미 계산됨)
                             int diePixelWidth = (int)(layout.Width * scale);
                             int diePixelHeight = (int)(layout.Height * scale);
 

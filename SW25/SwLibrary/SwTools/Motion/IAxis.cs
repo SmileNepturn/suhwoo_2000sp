@@ -188,7 +188,14 @@ namespace SwTools.Motion
 
         string Resume();
 
-        string IsReady(bool isHome = false);
+        /// <summary>
+        /// 모션 이동전 체크 사항
+        /// </summary>
+        /// <param name="isHome">홈동작 파악 여부</param>
+        /// <param name="isLimit">리밋 센서 파악 여부</param>
+        /// <param name="isFwd">진행방향 true:Positive  false:Negative</param>
+        /// <returns></returns>
+        string IsReady(bool isHome, bool isLimit, bool isFwd);
 
         bool IsStop();
         bool IsStop(double pos);

@@ -129,23 +129,30 @@ namespace SW25
         {
             return _manager.GetAxis((int)axis);
         }
-
         public static string Safty(EAx axis, double pos = 9999)
         {
-            string ret = GetAxis(axis).IsReady(true);
+            bool isLimit = false;
+            bool isFwd = false;
+            if (pos != 9999)
+            {
+                if (pos > Manager.GetRunSetting((int)axis).PotLimitPos)
+                {
+                    return "ERROR:The set position has exceeded the maximum limit.";
+                }
+
+                if (pos < Manager.GetRunSetting((int)axis).NotLimitPos)
+                {
+                    return "ERROR:The set position is less than the minimum limit.";
+                }
+
+                isLimit = true;
+                isFwd = pos >= GetAxis(axis).GetEnc();
+            }
+
+            string ret = GetAxis(axis).IsReady(true, isLimit, isFwd);
             if (ret != SwTools.Define.SUCCESS)
             {
                 return ret;
-            }
-
-            if (pos != 9999 && pos > Manager.GetRunSetting((int)axis).PotLimitPos)
-            {
-                return "ERROR:The set position has exceeded the maximum limit.";
-            }
-
-            if (pos != 9999 && pos < Manager.GetRunSetting((int)axis).NotLimitPos)
-            {
-                return "ERROR:The set position is less than the minimum limit.";
             }
 
 

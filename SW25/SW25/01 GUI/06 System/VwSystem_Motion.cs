@@ -403,7 +403,7 @@ namespace SW25.GUI
         {
             if (_isCus) double.TryParse(txt_Cus.Text, out _step);
 
-            string ret = Motion.Manager.GetAxis(_axis).IsReady(true);
+            string ret = Motion.Manager.GetAxis(_axis).IsReady(true, false, false);
             if (ret != SwTools.Define.SUCCESS)
             {
                 MessageManager.ShowNotice(EMessageType.ERROR, ret);
@@ -417,7 +417,7 @@ namespace SW25.GUI
         {
             if (_isCus) double.TryParse(txt_Cus.Text, out _step);
 
-            string ret = Motion.Manager.GetAxis(_axis).IsReady(true);
+            string ret = Motion.Manager.GetAxis(_axis).IsReady(true, false, false);
             if (ret != SwTools.Define.SUCCESS)
             {
                 MessageManager.ShowNotice(EMessageType.ERROR, ret);

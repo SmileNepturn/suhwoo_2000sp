@@ -391,7 +391,7 @@ namespace SW25.Sequence
         {
             foreach (var axis in _axes)
             {
-                string txt = axis.Value.IsReady(isHD);
+                string txt = axis.Value.IsReady(isHD, false, false);
                 if (txt != Define.SUCCESS)
                 {
                     _Error(axis.Key, txt);
@@ -419,7 +419,7 @@ namespace SW25.Sequence
             }
 
             // 이동이 가능한 상태인지 체크한다.
-            _axes[axis].LastError = _axes[axis].IsReady(isHD);
+            _axes[axis].LastError = _axes[axis].IsReady(isHD, false, false);
             if (_axes[axis].LastError != Define.SUCCESS)
             {
                 _Error(axis, _axes[axis].LastError);

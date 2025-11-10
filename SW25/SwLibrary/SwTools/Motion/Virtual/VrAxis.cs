@@ -359,7 +359,7 @@ namespace SwTools.Motion
             return Define.SUCCESS;
         }
 
-        public string IsReady(bool isHome = false)
+        public string IsReady(bool isHome, bool isLimit, bool isFwd)
         {
             if (!_setting.Init.Use)
             { return $"ERROR : Do not use axis."; }
@@ -371,9 +371,9 @@ namespace SwTools.Motion
             { return $"ERROR : The axis is running."; }
             if (isHome && !GetHomeDone())
             { return $"ERROR : Home done is not performed."; }
-            if (GetNOT())
+            if (isLimit && !isFwd && GetNOT())
             { return $"ERROR : NOT detected."; }
-            if (GetPOT())
+            if (isLimit && isFwd && GetPOT())
             { return $"ERROR : POT detected."; }
 
             return Define.SUCCESS;

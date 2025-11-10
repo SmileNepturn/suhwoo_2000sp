@@ -16,6 +16,7 @@ namespace SW25
         public static readonly string ERR = @"D:\LOG\SG2000SP\Error\";
         public static readonly string ERR_DB = BASE + @"Error\error.db";
         public static readonly string ERR_CSV = BASE + @"Error\";
+        public static readonly string ERR_IMG = ERR + @"Image\";
         /// <summary>
         /// 레서피 파일 경로
         /// </summary>

@@ -20,6 +20,7 @@ namespace SW25.GUI
             dgv_List.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             
             dgv_List.AllowUserToAddRows = false;
+            dgv_List.CellDoubleClick += dgv_List_CellDoubleClick;
 
         }
 
@@ -145,24 +146,44 @@ namespace SW25.GUI
 
             string s = input.Trim();
 
-            //이미 감싸져 있는 큰따옴표 제거 (중복 방지)
-            if (s.StartsWith("\"") && s.EndsWith("\""))
-                s = s.Substring(1, s.Length - 2);
-
-            //줄바꿈 -> \n 치환
+            // 줄바꿈을 \n으로 변환
             s = s.Replace("\r\n", "\\n")
                  .Replace("\r", "\\n")
                  .Replace("\n", "\\n");
 
-            //내부 따옴표만 이스케이프 ( "" )
-            s = s.Replace("\"", "\"\"");
-
-            //CSV 특수문자 포함 시만 감싸기
-            if (s.Contains(",") || s.Contains("\"") || s.Contains("\\n"))
-                s = "\"" + s + "\"";
+            // 따옴표 전부 제거
+            s = s.Replace("\"", "");
 
             return s;
         }
+
+        private void dgv_List_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // 유효한 셀인지 확인
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            // 컬럼 이름이 "Image"인 경우에만 파일 선택창 띄우기
+            if (dgv_List.Columns[e.ColumnIndex].HeaderText == "IMAGE" ||
+                dgv_List.Columns[e.ColumnIndex].Name == "col_IMAGE")
+            {
+                using (OpenFileDialog ofd = new OpenFileDialog())
+                {
+                    ofd.Title = "이미지 파일 선택";
+                    ofd.Filter = "이미지 파일|*.png;*.jpg;*.jpeg;*.bmp;*.gif";
+
+                    if (ofd.ShowDialog() == DialogResult.OK)
+                    {
+                        // 파일 이름만 추출 (경로 제외)
+                        string fileName = Path.GetFileNameWithoutExtension(ofd.FileName);
+
+                        // 셀 값 변경
+                        dgv_List.Rows[e.RowIndex].Cells[e.ColumnIndex].Value = fileName;
+                    }
+                }
+            }
+        }
+
     }
 }
 

@@ -119,5 +119,10 @@ namespace SW25.GUI
                 CSecsGem.Instance.formGEM.Display();
             }
         }
+
+        private void btn_Start_Click(object sender, EventArgs e)
+        {
+            Data.IsButton[0] = true;
+        }
     }
 }

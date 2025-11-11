@@ -37,11 +37,12 @@ namespace SW25.GUI
             this.rdb_Stage1 = new System.Windows.Forms.RadioButton();
             this.rdb_Stage2 = new System.Windows.Forms.RadioButton();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lbl_Name = new System.Windows.Forms.Label();
             this.btn_GEM = new System.Windows.Forms.Button();
             this.btn_Grren = new System.Windows.Forms.Button();
             this.btn_Stop = new System.Windows.Forms.Button();
             this.btn_Reset = new System.Windows.Forms.Button();
-            this.lbl_Name = new System.Windows.Forms.Label();
+            this.btn_Start = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -115,6 +116,7 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.DimGray;
+            this.panel1.Controls.Add(this.btn_Start);
             this.panel1.Controls.Add(this.lbl_Name);
             this.panel1.Controls.Add(this.btn_GEM);
             this.panel1.Controls.Add(this.btn_Grren);
@@ -124,6 +126,18 @@ namespace SW25.GUI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(160, 920);
             this.panel1.TabIndex = 357;
+            // 
+            // lbl_Name
+            // 
+            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
+            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
+            this.lbl_Name.Location = new System.Drawing.Point(13, 10);
+            this.lbl_Name.Name = "lbl_Name";
+            this.lbl_Name.Size = new System.Drawing.Size(139, 40);
+            this.lbl_Name.TabIndex = 454;
+            this.lbl_Name.Text = "MAIN";
+            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // btn_GEM
             // 
@@ -173,7 +187,7 @@ namespace SW25.GUI
             this.btn_Stop.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Stop.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_Stop.ForeColor = System.Drawing.Color.Black;
-            this.btn_Stop.Location = new System.Drawing.Point(20, 640);
+            this.btn_Stop.Location = new System.Drawing.Point(20, 660);
             this.btn_Stop.Margin = new System.Windows.Forms.Padding(10, 0, 0, 10);
             this.btn_Stop.Name = "btn_Stop";
             this.btn_Stop.Size = new System.Drawing.Size(120, 120);
@@ -189,7 +203,7 @@ namespace SW25.GUI
             this.btn_Reset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Reset.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
             this.btn_Reset.ForeColor = System.Drawing.Color.Black;
-            this.btn_Reset.Location = new System.Drawing.Point(20, 770);
+            this.btn_Reset.Location = new System.Drawing.Point(20, 790);
             this.btn_Reset.Margin = new System.Windows.Forms.Padding(10, 0, 0, 10);
             this.btn_Reset.Name = "btn_Reset";
             this.btn_Reset.Size = new System.Drawing.Size(120, 120);
@@ -198,17 +212,21 @@ namespace SW25.GUI
             this.btn_Reset.UseVisualStyleBackColor = false;
             this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
             // 
-            // lbl_Name
+            // btn_Start
             // 
-            this.lbl_Name.BackColor = System.Drawing.Color.DarkOrange;
-            this.lbl_Name.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Name.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Name.Location = new System.Drawing.Point(13, 10);
-            this.lbl_Name.Name = "lbl_Name";
-            this.lbl_Name.Size = new System.Drawing.Size(139, 40);
-            this.lbl_Name.TabIndex = 454;
-            this.lbl_Name.Text = "MAIN";
-            this.lbl_Name.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_Start.BackColor = System.Drawing.Color.LightGreen;
+            this.btn_Start.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Start.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Start.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
+            this.btn_Start.ForeColor = System.Drawing.Color.Black;
+            this.btn_Start.Location = new System.Drawing.Point(20, 530);
+            this.btn_Start.Margin = new System.Windows.Forms.Padding(10, 0, 0, 10);
+            this.btn_Start.Name = "btn_Start";
+            this.btn_Start.Size = new System.Drawing.Size(120, 120);
+            this.btn_Start.TabIndex = 455;
+            this.btn_Start.Text = "START";
+            this.btn_Start.UseVisualStyleBackColor = false;
+            this.btn_Start.Click += new System.EventHandler(this.btn_Start_Click);
             // 
             // VwMain_Main
             // 
@@ -238,5 +256,6 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Grren;
         private System.Windows.Forms.Button btn_GEM;
         private System.Windows.Forms.Label lbl_Name;
+        private System.Windows.Forms.Button btn_Start;
     }
 }

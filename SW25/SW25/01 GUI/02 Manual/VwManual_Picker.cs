@@ -38,6 +38,10 @@ namespace SW25.GUI
             ckb_Vac2.Tag = EIoUnitID.PICKER2_VACUUM;
             ckb_Ejt1.Tag = EIoUnitID.PICKER1_EJECT;
             ckb_Ejt2.Tag = EIoUnitID.PICKER2_EJECT;
+            //ckb_0R1.Tag = EIoUnitID.PICKER1_0_ROTATION;
+            //ckb_0R2.Tag = EIoUnitID.PICKER2_0_ROTATION;
+            //ckb_90R1.Tag = EIoUnitID.PICKER1_90_ROTATION;
+            //ckb_90R2.Tag = EIoUnitID.PICKER2_90_ROTATION;
         }
 
         public void Open()

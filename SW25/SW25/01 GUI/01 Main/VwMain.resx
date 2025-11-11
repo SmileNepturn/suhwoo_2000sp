@@ -121,54 +121,6 @@
     <value>True</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="rdb_Vision.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAA4qEECAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wgAADsIBFShKgAAACelJREFUeF7tmnmQXFUVxs937lu6e3qmM0mGmZGRIMQtgiJB1CoxUmVYC1E0In+I
-        qFEpUAhGStDCQAoNgQpglChVWBaC4gLRYglEs5hYxCgqQXZwQYMiJEJCAE0gjPW9Pnfy5k33DItVdE/u
-        r+pWd9+t3zvvvHPPOfeKBAKBQCAQCAQCgUAgEAgEAoFAIBDIqFQq/XC4SFVXqeptqngALMCDQPbpv/vf
-        twH4JYCvVqvVnuJ8gQbEcTwdwBYA20Vkhwi2iMj3xyhPA/gPgJ0ANsVx/KbivIHhlAH8E8BdXV1dE0Xk
-        elVdXuxUBMBvAVzZ0dHRC+BPAP4yVSQt9huXRFH0LufcBQC+B2A1gGVxHL+52C+Pqp4tkMEkSV5nVatV
-        dQ2/DA4OolkBcAeAn7IftRmCQVX93LDJxyMUFIDnAfwLwHoAS0Xk7wA2FLqWpSJ9SZJMc84dLiLPWt8M
-        AJcDoCQ3A/j3KIV9LsiNWybAliiKDuno6Nhj6N/GE9OmTUsijebx5lXjk5xzH1TV2QB+QcU07b7THsJ/
-        TUi+PJYkyWv9XNWqTFaRM0Rkvoic16TMV9XPikinHxfH8f4AtuXmfZjCB3C+c+64Uqk0ZeiC241JkyZ1
-        ArgUwFbeXCZUkZ1AJlxq9yMAfm/29AYAVwD4mqqeypuPougdZpf/L1QqlT7n3BGqeiaAawDcC4BvjBf+
-        j9tO23nB5mbxBr7unDvMOXdsHMfHd3Z2TqrVahNmzJgRFce9GEql0l58GCIyU0QOpdZy3mK/MSgnSfJG
-        VZ0L4Blqerlc3rPYqWUBsBLAE2ma7svffP0BvR3Q+1X1y8X+nrFe4SiKDgLwbfNE8ibGF74p62k6RhP6
-        9OnT41mzZrl8XblcHhDJbP+v8vUtSxzHb+VNO+fe5+sAXE+z0NPTU1XVbSIjhQDgPPrKAC4utqVpOhXA
-        jSZMmpyFzrmZ1MYJEyZM4QONouhtqvoJAMut39Oqenp+nh6RKlTvUtWnVPVJFgBP0VazndfMsbyH/LiW
-        RFVPA7BjypQppVzdyQDuA3Ctqq7m8xg+KhM0Aw0K6Ef5elU90QS30Tl3NH1j59xRAL4BYK2I3A7gd3Tn
-        VPUMCp9vhrVz3FraZ5suUdV5InK5iCwRkW8JZAkfGhsHBgbotz9ri2nLQ9OwuVhJ4Yzly9LXzv9W1S+Z
-        sC6lKVDVz1NTrY5u4hKInEtXDsB1AB61thVJkrwhjuMDGRnyLeBbkZ+7GVy87R5anjn1UFlW5gpduWtF
-        5IcicrOI/FxEfiIiN1j7CqtnHT9vFJGbKDRVPcUivHvs95mVSuXAJEmOVdWvmOYuUtVPlsvlg9PUHWYP
-        gX1P7+/vrzCyBPC4zc9ryV9bvqwSkeek7kK2PJmgFbpcVW9hyJwV/q7XsfCGqHlbVfXmeh2Wa2ZfdZkC
-        97KdCyddPPMI1tMWm2l63NtrBTZYmP2c1S1lwKOqn7Lfi+jhmG3nnLuuaWThQ6CgeQ8tz1kisqlYmSeO
-        Yy5aO/l6F9sIw2xm4Pjdgos1tVqt24IbCm9h0RTQtDjnZgG4n33MpXyvfyvqng8Gk8R9KD+uCIAn7R5a
-        Hl4kbTSKDYYzu0kzMgLn3DF1gWRh+yWM6Aa6BqjVDG6Yidu/OKaAAlhswn4PhSzAYLVanQzguwzRGy3G
-        hG4f/6+dBM2baSjoNE33MSHMKrYR+rEA1jGwsX4fsMVukGN9P3o1qnqCc+5iVT2HC19hnu9wjAVPtNHX
-        lcvlV9mcx+T7esaVoOnv0v6KyIxim5kHvuofNg/j0STppGaz7lTfjy4cgD+bGaG99vb5ktx0FBoTTFd4
-        /9jsPYXe8G1qR0E3NR1RFB1sgj60QdsM09zXmG9Mb2IOXTo2W7eq2e174jg+gBXd3d011egseyDn+Pno
-        dbCumiTTGAyZWWJg9PDQn+ZoR0G/EI0eIWjL6m23V3ybanwCgFuYdMr1yQKiKIro2t3pw3wC4DJqd60m
-        WeTJfIiZiiNte2sBE1bswyjVj/OMN0E31WhL7myq5x1kRyYgkbtFsND3scDk17bQ3Zqm6d6+rVLJtr0G
-        oyh6p1XFkCwU/zgjTufc1WmaZp6IiPT7cZ7dR9AitMubS6XSq03QDLX/COAi3wfA1QD+OnxknSiK3m6C
-        5ltDKGjmNT7G8B8OV6ZpOpN9KhXxYfkQ7Sjol2SjTSA7qNEWzHzUkkk35frQnFCYnGcYzJcwuBGpmwXm
-        OMzmH2Hu4bmq+hH+ByPG4ngTdFv50S9Jo71GMpCxMPoyJnjqwhvyfSkMJpK2cXHjQmi2mFk/LoYn+/lU
-        9STO19HRsZ8thnxDFnGzdte/7mK3EbTU8xI7KCAT8BMWuAzbXDVNpb/tc9D8ZJ8v5KcD8BCAq7h9lnkf
-        1WoPhczAJd/Ps/sIui4cbmttoKaa8GbTZTNNH9o/JM45zjGHi53Z9SF8kNPV1cVcNlO01/gw3MaNoN0E
-        /cUxBN3UvSPel2aozdwxv1OIzHdQw+M4fktxTBH/YFT1+CiKMl/aIs2lAP7W7NrGm6BH1WhC941aaN/v
-        ZsmS90CWOgVwYTGpNHXq1NSSSGtNyCcyseTfCv6vafNx+XF52s3rGEvQo2o08XaZbh1zGnYU4QHbSD0l
-        lyb9h0WQdAG5LZXtqHBRze3MLORDkPqGAfPcTWk3jfbuXUPMzlLQo+7LcXvJtHFub29vh2k5f88rl8sH
-        uSRh/oK7KzymsJiLZ6lUereNW2V9T7MHRS8lS7uOhe2wnF2sb0XmisgzEFkg9cITQ74s4Jk4E/QPGrQP
-        FRWhnX2IfQF80zZ2P007bZp6K3dXoihiv/PtrAZPP7FtJZP/dnCGeQ3WXWUHbEb8l10Hr+1CkewwJe+h
-        teEGqWQHZbLET7FsZIgtIs9D8Jj9LvbJF2baqI0U1CPOuffb5uzhltdYJyL3QYSm42fR8M1ZHt7x5uUP
-        tgtTnL9YNvLa22Iry9Kb24vnJjyWcWNkd0ixrRlJkrzejixQcEx9LqbQmYOuVqvchN2P85nvzTMl7Mcc
-        x1weSSvO1wxeM6/dlKW14Q3zRpsJ0ofFDLeLbWNB144RoGlnFqQUCs9Er1HVz4x2gKYZTFTZtfukVEvD
-        rSSea3uQ5++KjQTAb3jmrlj/Iumw47zTReSAl3uUywIkRpJ3NPOYWg6ee2YozcWJURvPKNdqtX26urr2
-        5WecprNtgZrPyI31vq1RadC+98SJE/fs7e3do7+/f3JfX19PT09PX3d39175/i+k2I4506g8ZraVZqp4
-        Py2NCXtdg9c7K+Z5jKh/BcuKYhDUVtiRgqNFhGfxfOHm6FEN6l+JcmR+lyYQCAQCgUAgEAgEAoFAIBAI
-        BAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQaFf+ByKO6+yaI7uPAAAAAElFTkSuQmCC
-</value>
-  </data>
   <data name="rdb_Main.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAEAAAABLCAYAAADAroEdAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO

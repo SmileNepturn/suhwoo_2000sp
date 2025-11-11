@@ -51,11 +51,6 @@ namespace SW25.GUI
             this.btn_ApplyReplication = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.btn_RemoveGroup = new SwComponent.ExButton();
-            this.btn_AddGroup = new SwComponent.ExButton();
-            this.lbl_ZoomLevel = new SwComponent.ExLabel();
-            this.btn_LoadMap = new SwComponent.ExButton();
-            this.btn_SaveMap = new SwComponent.ExButton();
             this.btn_UpdateGroupCount = new System.Windows.Forms.Button();
             this.pnl_Die = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -63,6 +58,12 @@ namespace SW25.GUI
             this.btn_Zoom100 = new System.Windows.Forms.Button();
             this.btn_Zoom150 = new System.Windows.Forms.Button();
             this.btn_Zoom200 = new System.Windows.Forms.Button();
+            this.lbl_ZoomLevel = new SwComponent.ExLabel();
+            this.listBox_DieMapFiles = new System.Windows.Forms.ListBox();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label5 = new System.Windows.Forms.Label();
+            this.btn_SaveMap = new System.Windows.Forms.Button();
+            this.btn_LoadMap = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.nud_DieCount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_DieLayout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_GroupSettings)).BeginInit();
@@ -70,6 +71,7 @@ namespace SW25.GUI
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepCols)).BeginInit();
             this.pnl_Die.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel_DieMap
@@ -78,7 +80,7 @@ namespace SW25.GUI
             this.panel_DieMap.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_DieMap.Location = new System.Drawing.Point(10, 10);
             this.panel_DieMap.Name = "panel_DieMap";
-            this.panel_DieMap.Size = new System.Drawing.Size(969, 907);
+            this.panel_DieMap.Size = new System.Drawing.Size(791, 867);
             this.panel_DieMap.TabIndex = 0;
             this.panel_DieMap.Paint += new System.Windows.Forms.PaintEventHandler(this.Panel_DieMap_Paint);
             this.panel_DieMap.MouseClick += new System.Windows.Forms.MouseEventHandler(this.Panel_DieMap_MouseClick);
@@ -126,9 +128,11 @@ namespace SW25.GUI
             this.col_Width,
             this.col_Height});
             this.dgv_DieLayout.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.dgv_DieLayout.Location = new System.Drawing.Point(1000, 88);
+            this.dgv_DieLayout.Location = new System.Drawing.Point(7, 82);
+            this.dgv_DieLayout.MultiSelect = false;
             this.dgv_DieLayout.Name = "dgv_DieLayout";
             this.dgv_DieLayout.RowHeadersWidth = 40;
+            this.dgv_DieLayout.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.dgv_DieLayout.Size = new System.Drawing.Size(559, 203);
             this.dgv_DieLayout.TabIndex = 7;
             this.dgv_DieLayout.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_DieLayout_CellClick);
@@ -173,9 +177,10 @@ namespace SW25.GUI
             this.col_OffsetY});
             this.dgv_GroupSettings.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.dgv_GroupSettings.Location = new System.Drawing.Point(3, 74);
+            this.dgv_GroupSettings.MultiSelect = false;
             this.dgv_GroupSettings.Name = "dgv_GroupSettings";
             this.dgv_GroupSettings.RowHeadersWidth = 40;
-            this.dgv_GroupSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgv_GroupSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.dgv_GroupSettings.Size = new System.Drawing.Size(562, 176);
             this.dgv_GroupSettings.TabIndex = 8;
             this.dgv_GroupSettings.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
@@ -295,7 +300,7 @@ namespace SW25.GUI
             this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(1000, 52);
+            this.label1.Location = new System.Drawing.Point(7, 45);
             this.label1.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -366,119 +371,6 @@ namespace SW25.GUI
             this.label4.Text = "COL COUNT";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // btn_RemoveGroup
-            // 
-            this.btn_RemoveGroup.BackColor = System.Drawing.Color.White;
-            this.btn_RemoveGroup.BorderColor = System.Drawing.Color.Black;
-            this.btn_RemoveGroup.BorderWidth = 0;
-            this.btn_RemoveGroup.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_RemoveGroup.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_RemoveGroup.CornerRadius = 5;
-            this.btn_RemoveGroup.FlatAppearance.BorderSize = 0;
-            this.btn_RemoveGroup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_RemoveGroup.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_RemoveGroup.ForeColor = System.Drawing.Color.Black;
-            this.btn_RemoveGroup.Location = new System.Drawing.Point(1328, 696);
-            this.btn_RemoveGroup.Name = "btn_RemoveGroup";
-            this.btn_RemoveGroup.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_RemoveGroup.Size = new System.Drawing.Size(80, 30);
-            this.btn_RemoveGroup.TabIndex = 21;
-            this.btn_RemoveGroup.Text = "- Remove";
-            this.btn_RemoveGroup.UseVisualStyleBackColor = false;
-            this.btn_RemoveGroup.Click += new System.EventHandler(this.Btn_RemoveGroup_Click);
-            // 
-            // btn_AddGroup
-            // 
-            this.btn_AddGroup.BackColor = System.Drawing.Color.White;
-            this.btn_AddGroup.BorderColor = System.Drawing.Color.Black;
-            this.btn_AddGroup.BorderWidth = 0;
-            this.btn_AddGroup.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_AddGroup.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_AddGroup.CornerRadius = 5;
-            this.btn_AddGroup.FlatAppearance.BorderSize = 0;
-            this.btn_AddGroup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_AddGroup.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_AddGroup.ForeColor = System.Drawing.Color.Black;
-            this.btn_AddGroup.Location = new System.Drawing.Point(1328, 656);
-            this.btn_AddGroup.Name = "btn_AddGroup";
-            this.btn_AddGroup.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_AddGroup.Size = new System.Drawing.Size(80, 30);
-            this.btn_AddGroup.TabIndex = 20;
-            this.btn_AddGroup.Text = "+ Add";
-            this.btn_AddGroup.UseVisualStyleBackColor = false;
-            this.btn_AddGroup.Click += new System.EventHandler(this.Btn_AddGroup_Click);
-            // 
-            // lbl_ZoomLevel
-            // 
-            this.lbl_ZoomLevel.AutoSize = true;
-            this.lbl_ZoomLevel.BackColor = System.Drawing.SystemColors.Control;
-            this.lbl_ZoomLevel.BorderColor = System.Drawing.Color.Black;
-            this.lbl_ZoomLevel.BorderWidth = 1;
-            this.lbl_ZoomLevel.CornerMode = SwComponent.CornerMode.None;
-            this.lbl_ZoomLevel.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_ZoomLevel.CornerRadius = 7;
-            this.lbl_ZoomLevel.DrawFill = true;
-            this.lbl_ZoomLevel.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.lbl_ZoomLevel.Font = new System.Drawing.Font("Arial", 15F, System.Drawing.FontStyle.Bold);
-            this.lbl_ZoomLevel.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ZoomLevel.Location = new System.Drawing.Point(1003, 884);
-            this.lbl_ZoomLevel.Name = "lbl_ZoomLevel";
-            this.lbl_ZoomLevel.Size = new System.Drawing.Size(125, 24);
-            this.lbl_ZoomLevel.TabIndex = 18;
-            this.lbl_ZoomLevel.Text = "Zoom: 100%";
-            // 
-            // btn_LoadMap
-            // 
-            this.btn_LoadMap.BackColor = System.Drawing.Color.White;
-            this.btn_LoadMap.BorderColor = System.Drawing.Color.Black;
-            this.btn_LoadMap.BorderWidth = 0;
-            this.btn_LoadMap.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_LoadMap.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_LoadMap.CornerRadius = 5;
-            this.btn_LoadMap.FlatAppearance.BorderSize = 0;
-            this.btn_LoadMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_LoadMap.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_LoadMap.ForeColor = System.Drawing.Color.Black;
-            this.btn_LoadMap.Location = new System.Drawing.Point(1171, 1003);
-            this.btn_LoadMap.Name = "btn_LoadMap";
-            this.btn_LoadMap.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_LoadMap.Size = new System.Drawing.Size(100, 40);
-            this.btn_LoadMap.TabIndex = 2;
-            this.btn_LoadMap.Text = "Load";
-            this.btn_LoadMap.UseVisualStyleBackColor = false;
-            this.btn_LoadMap.Click += new System.EventHandler(this.Btn_LoadMap_Click);
-            // 
-            // btn_SaveMap
-            // 
-            this.btn_SaveMap.BackColor = System.Drawing.Color.White;
-            this.btn_SaveMap.BorderColor = System.Drawing.Color.Black;
-            this.btn_SaveMap.BorderWidth = 0;
-            this.btn_SaveMap.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_SaveMap.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_SaveMap.CornerRadius = 5;
-            this.btn_SaveMap.FlatAppearance.BorderSize = 0;
-            this.btn_SaveMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_SaveMap.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.btn_SaveMap.ForeColor = System.Drawing.Color.Black;
-            this.btn_SaveMap.Location = new System.Drawing.Point(1061, 1003);
-            this.btn_SaveMap.Name = "btn_SaveMap";
-            this.btn_SaveMap.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_SaveMap.Size = new System.Drawing.Size(100, 40);
-            this.btn_SaveMap.TabIndex = 1;
-            this.btn_SaveMap.Text = "Save";
-            this.btn_SaveMap.UseVisualStyleBackColor = false;
-            this.btn_SaveMap.Click += new System.EventHandler(this.Btn_SaveMap_Click);
-            // 
             // btn_UpdateGroupCount
             // 
             this.btn_UpdateGroupCount.BackColor = System.Drawing.Color.LightGray;
@@ -503,7 +395,9 @@ namespace SW25.GUI
             this.pnl_Die.Controls.Add(this.label38);
             this.pnl_Die.Controls.Add(this.nud_DieCount);
             this.pnl_Die.Controls.Add(this.btn_UpdateDieCount);
-            this.pnl_Die.Location = new System.Drawing.Point(992, 7);
+            this.pnl_Die.Controls.Add(this.label1);
+            this.pnl_Die.Controls.Add(this.dgv_DieLayout);
+            this.pnl_Die.Location = new System.Drawing.Point(836, 10);
             this.pnl_Die.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Die.Name = "pnl_Die";
             this.pnl_Die.Size = new System.Drawing.Size(570, 290);
@@ -521,7 +415,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.nud_RepRows);
             this.panel1.Controls.Add(this.dgv_GroupSettings);
             this.panel1.Controls.Add(this.nud_RepCols);
-            this.panel1.Location = new System.Drawing.Point(992, 300);
+            this.panel1.Location = new System.Drawing.Point(836, 309);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(570, 300);
@@ -535,7 +429,7 @@ namespace SW25.GUI
             this.btn_ZoomReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_ZoomReset.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_ZoomReset.ForeColor = System.Drawing.Color.Black;
-            this.btn_ZoomReset.Location = new System.Drawing.Point(1410, 879);
+            this.btn_ZoomReset.Location = new System.Drawing.Point(1258, 846);
             this.btn_ZoomReset.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_ZoomReset.Name = "btn_ZoomReset";
             this.btn_ZoomReset.Size = new System.Drawing.Size(148, 35);
@@ -552,7 +446,7 @@ namespace SW25.GUI
             this.btn_Zoom100.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Zoom100.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Zoom100.ForeColor = System.Drawing.Color.Black;
-            this.btn_Zoom100.Location = new System.Drawing.Point(1140, 879);
+            this.btn_Zoom100.Location = new System.Drawing.Point(988, 847);
             this.btn_Zoom100.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Zoom100.Name = "btn_Zoom100";
             this.btn_Zoom100.Size = new System.Drawing.Size(87, 35);
@@ -569,7 +463,7 @@ namespace SW25.GUI
             this.btn_Zoom150.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Zoom150.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Zoom150.ForeColor = System.Drawing.Color.Black;
-            this.btn_Zoom150.Location = new System.Drawing.Point(1230, 879);
+            this.btn_Zoom150.Location = new System.Drawing.Point(1078, 847);
             this.btn_Zoom150.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Zoom150.Name = "btn_Zoom150";
             this.btn_Zoom150.Size = new System.Drawing.Size(87, 35);
@@ -586,7 +480,7 @@ namespace SW25.GUI
             this.btn_Zoom200.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Zoom200.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Zoom200.ForeColor = System.Drawing.Color.Black;
-            this.btn_Zoom200.Location = new System.Drawing.Point(1321, 879);
+            this.btn_Zoom200.Location = new System.Drawing.Point(1169, 847);
             this.btn_Zoom200.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Zoom200.Name = "btn_Zoom200";
             this.btn_Zoom200.Size = new System.Drawing.Size(87, 35);
@@ -595,26 +489,116 @@ namespace SW25.GUI
             this.btn_Zoom200.UseVisualStyleBackColor = false;
             this.btn_Zoom200.Click += new System.EventHandler(this.Btn_Zoom200_Click);
             // 
+            // lbl_ZoomLevel
+            // 
+            this.lbl_ZoomLevel.AutoSize = true;
+            this.lbl_ZoomLevel.BackColor = System.Drawing.SystemColors.Control;
+            this.lbl_ZoomLevel.BorderColor = System.Drawing.Color.Black;
+            this.lbl_ZoomLevel.BorderWidth = 1;
+            this.lbl_ZoomLevel.CornerMode = SwComponent.CornerMode.None;
+            this.lbl_ZoomLevel.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_ZoomLevel.CornerRadius = 7;
+            this.lbl_ZoomLevel.DrawFill = true;
+            this.lbl_ZoomLevel.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.lbl_ZoomLevel.Font = new System.Drawing.Font("Arial", 15F, System.Drawing.FontStyle.Bold);
+            this.lbl_ZoomLevel.ForeColor = System.Drawing.Color.Black;
+            this.lbl_ZoomLevel.Location = new System.Drawing.Point(851, 853);
+            this.lbl_ZoomLevel.Name = "lbl_ZoomLevel";
+            this.lbl_ZoomLevel.Size = new System.Drawing.Size(125, 24);
+            this.lbl_ZoomLevel.TabIndex = 18;
+            this.lbl_ZoomLevel.Text = "Zoom: 100%";
+            // 
+            // listBox_DieMapFiles
+            // 
+            this.listBox_DieMapFiles.BackColor = System.Drawing.Color.White;
+            this.listBox_DieMapFiles.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.listBox_DieMapFiles.Font = new System.Drawing.Font("Arial", 10F);
+            this.listBox_DieMapFiles.FormattingEnabled = true;
+            this.listBox_DieMapFiles.ItemHeight = 16;
+            this.listBox_DieMapFiles.Location = new System.Drawing.Point(12, 35);
+            this.listBox_DieMapFiles.Name = "listBox_DieMapFiles";
+            this.listBox_DieMapFiles.Size = new System.Drawing.Size(250, 178);
+            this.listBox_DieMapFiles.TabIndex = 0;
+            this.listBox_DieMapFiles.DoubleClick += new System.EventHandler(this.ListBox_DieMapFiles_DoubleClick);
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel2.Controls.Add(this.btn_LoadMap);
+            this.panel2.Controls.Add(this.btn_SaveMap);
+            this.panel2.Controls.Add(this.label5);
+            this.panel2.Controls.Add(this.listBox_DieMapFiles);
+            this.panel2.Location = new System.Drawing.Point(836, 612);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(567, 231);
+            this.panel2.TabIndex = 523;
+            // 
+            // label5
+            // 
+            this.label5.BackColor = System.Drawing.Color.DimGray;
+            this.label5.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(3, 0);
+            this.label5.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label5.Name = "label5";
+            this.label5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label5.Size = new System.Drawing.Size(561, 32);
+            this.label5.TabIndex = 520;
+            this.label5.Text = "FILE MANAGEMENT";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // btn_SaveMap
+            // 
+            this.btn_SaveMap.BackColor = System.Drawing.Color.LightGray;
+            this.btn_SaveMap.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_SaveMap.FlatAppearance.BorderSize = 2;
+            this.btn_SaveMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_SaveMap.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_SaveMap.ForeColor = System.Drawing.Color.Black;
+            this.btn_SaveMap.Location = new System.Drawing.Point(270, 157);
+            this.btn_SaveMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_SaveMap.Name = "btn_SaveMap";
+            this.btn_SaveMap.Size = new System.Drawing.Size(145, 56);
+            this.btn_SaveMap.TabIndex = 520;
+            this.btn_SaveMap.Text = "SAVE";
+            this.btn_SaveMap.UseVisualStyleBackColor = false;
+            this.btn_SaveMap.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            // 
+            // btn_LoadMap
+            // 
+            this.btn_LoadMap.BackColor = System.Drawing.Color.LightGray;
+            this.btn_LoadMap.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_LoadMap.FlatAppearance.BorderSize = 2;
+            this.btn_LoadMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_LoadMap.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_LoadMap.ForeColor = System.Drawing.Color.Black;
+            this.btn_LoadMap.Location = new System.Drawing.Point(419, 157);
+            this.btn_LoadMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_LoadMap.Name = "btn_LoadMap";
+            this.btn_LoadMap.Size = new System.Drawing.Size(145, 56);
+            this.btn_LoadMap.TabIndex = 520;
+            this.btn_LoadMap.Text = "LOAD";
+            this.btn_LoadMap.UseVisualStyleBackColor = false;
+            this.btn_LoadMap.Click += new System.EventHandler(this.Btn_UpdateGroupCount_Click);
+            // 
             // VwVision_DieMap
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Transparent;
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.btn_Zoom200);
             this.Controls.Add(this.btn_Zoom150);
             this.Controls.Add(this.btn_Zoom100);
             this.Controls.Add(this.btn_ZoomReset);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.btn_RemoveGroup);
-            this.Controls.Add(this.btn_AddGroup);
             this.Controls.Add(this.lbl_ZoomLevel);
-            this.Controls.Add(this.dgv_DieLayout);
-            this.Controls.Add(this.btn_LoadMap);
-            this.Controls.Add(this.btn_SaveMap);
             this.Controls.Add(this.panel_DieMap);
             this.Controls.Add(this.pnl_Die);
             this.Controls.Add(this.panel1);
             this.Name = "VwVision_DieMap";
-            this.Size = new System.Drawing.Size(1570, 920);
+            this.Size = new System.Drawing.Size(1410, 880);
             ((System.ComponentModel.ISupportInitialize)(this.nud_DieCount)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_DieLayout)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_GroupSettings)).EndInit();
@@ -622,6 +606,7 @@ namespace SW25.GUI
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepCols)).EndInit();
             this.pnl_Die.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -630,8 +615,6 @@ namespace SW25.GUI
         #endregion
 
         private System.Windows.Forms.Panel panel_DieMap;
-        private SwComponent.ExButton btn_SaveMap;
-        private SwComponent.ExButton btn_LoadMap;
         private System.Windows.Forms.NumericUpDown nud_DieCount;
         private System.Windows.Forms.DataGridView dgv_DieLayout;
         private System.Windows.Forms.DataGridViewTextBoxColumn col_Index;
@@ -645,8 +628,6 @@ namespace SW25.GUI
         private System.Windows.Forms.DataGridViewTextBoxColumn col_SettingRepCols;
         private System.Windows.Forms.DataGridViewTextBoxColumn col_OffsetX;
         private System.Windows.Forms.DataGridViewTextBoxColumn col_OffsetY;
-        private SwComponent.ExButton btn_AddGroup;
-        private SwComponent.ExButton btn_RemoveGroup;
         private System.Windows.Forms.NumericUpDown nud_RepRows;
         private System.Windows.Forms.NumericUpDown nud_RepCols;
         private SwComponent.ExLabel lbl_ZoomLevel;
@@ -664,5 +645,10 @@ namespace SW25.GUI
         private System.Windows.Forms.Button btn_Zoom100;
         private System.Windows.Forms.Button btn_Zoom150;
         private System.Windows.Forms.Button btn_Zoom200;
+        private System.Windows.Forms.ListBox listBox_DieMapFiles;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button btn_LoadMap;
+        private System.Windows.Forms.Button btn_SaveMap;
+        private System.Windows.Forms.Label label5;
     }
 }

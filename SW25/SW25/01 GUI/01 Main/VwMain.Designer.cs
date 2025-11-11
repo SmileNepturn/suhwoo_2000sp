@@ -41,7 +41,6 @@ namespace SW25.GUI
             this.rdb_Device = new System.Windows.Forms.RadioButton();
             this.rdb_Manual = new System.Windows.Forms.RadioButton();
             this.rdb_Option = new System.Windows.Forms.RadioButton();
-            this.rdb_Vision = new System.Windows.Forms.RadioButton();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,7 +61,6 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.rdb_Device);
             this.panel1.Controls.Add(this.rdb_Manual);
             this.panel1.Controls.Add(this.rdb_Option);
-            this.panel1.Controls.Add(this.rdb_Vision);
             this.panel1.Location = new System.Drawing.Point(3, 10);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(159, 920);
@@ -243,30 +241,6 @@ namespace SW25.GUI
             this.rdb_Option.UseVisualStyleBackColor = false;
             this.rdb_Option.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
-            // rdb_Vision
-            // 
-            this.rdb_Vision.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Vision.BackColor = System.Drawing.Color.Gray;
-            this.rdb_Vision.FlatAppearance.BorderSize = 0;
-            this.rdb_Vision.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
-            this.rdb_Vision.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Vision.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Vision.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Vision.Image = ((System.Drawing.Image)(resources.GetObject("rdb_Vision.Image")));
-            this.rdb_Vision.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.rdb_Vision.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Vision.Location = new System.Drawing.Point(3, 601);
-            this.rdb_Vision.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
-            this.rdb_Vision.Name = "rdb_Vision";
-            this.rdb_Vision.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
-            this.rdb_Vision.Size = new System.Drawing.Size(150, 90);
-            this.rdb_Vision.TabIndex = 188;
-            this.rdb_Vision.Tag = "2";
-            this.rdb_Vision.Text = "VISION";
-            this.rdb_Vision.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.rdb_Vision.UseVisualStyleBackColor = false;
-            this.rdb_Vision.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
-            // 
             // VwMain
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -288,9 +262,7 @@ namespace SW25.GUI
         private System.Windows.Forms.RadioButton rdb_Report;
         private System.Windows.Forms.RadioButton rdb_Option;
         private System.Windows.Forms.RadioButton rdb_System;
-        //private System.Windows.Forms.RadioButton rdb_Vision;
         private SwComponent.ExRadioButton rdb_Exit;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.RadioButton rdb_Vision;
     }
 }

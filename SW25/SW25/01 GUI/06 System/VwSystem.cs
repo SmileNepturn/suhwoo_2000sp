@@ -25,6 +25,7 @@ namespace SW25.GUI
             LASER,
             TOWER,
             MASTER,
+            VISION,
         }
 
         private readonly ViewManager<EView> _view;
@@ -44,7 +45,8 @@ namespace SW25.GUI
             _view.Register(EView.LASER, new VwSystem_Laser());
             _view.Register(EView.TOWER, new VwSystem_Tower());
             _view.Register(EView.MASTER, new VwSystem_Master());
-
+            _view.Register(EView.VISION, new VwVision())
+;
             rdb_DIO.Tag = EView.DIO;
             rdb_AIO.Tag = EView.AIO;
             rdb_Motion.Tag = EView.MOTION;
@@ -53,6 +55,7 @@ namespace SW25.GUI
             rdb_Laser.Tag = EView.LASER;
             rdb_Tower.Tag = EView.TOWER;
             rdb_Master.Tag = EView.MASTER;
+            rdb_Vision.Tag = EView.VISION;
         }
 
         public void Open()

@@ -29,16 +29,16 @@ namespace SW25.GUI
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.lbl_Ch1_Title = new SwComponent.ExLabel();
             this.trackBar_Ch1 = new System.Windows.Forms.TrackBar();
-            this.txt_Ch1_Value = new SwComponent.ExTextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.comboBox_Pattern = new System.Windows.Forms.ComboBox();
+            this.pictureBox_Lighting = new System.Windows.Forms.PictureBox();
             this.btn_AllOn = new SwComponent.ExButton();
             this.btn_AllOff = new SwComponent.ExButton();
             this.btn_SavePattern = new SwComponent.ExButton();
             this.btn_LoadPattern = new SwComponent.ExButton();
-            this.comboBox_Pattern = new System.Windows.Forms.ComboBox();
-            this.pictureBox_Lighting = new System.Windows.Forms.PictureBox();
+            this.lbl_Ch1_Title = new SwComponent.ExLabel();
+            this.txt_Ch1_Value = new SwComponent.ExTextBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar_Ch1)).BeginInit();
             this.groupBox2.SuspendLayout();
@@ -47,36 +47,17 @@ namespace SW25.GUI
             // 
             // groupBox1
             // 
+            this.groupBox1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.groupBox1.Controls.Add(this.lbl_Ch1_Title);
             this.groupBox1.Controls.Add(this.trackBar_Ch1);
             this.groupBox1.Controls.Add(this.txt_Ch1_Value);
             this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox1.Location = new System.Drawing.Point(1056, 10);
+            this.groupBox1.Location = new System.Drawing.Point(910, 10);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(500, 122);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "White Lighting Control";
-            // 
-            // lbl_Ch1_Title
-            // 
-            this.lbl_Ch1_Title.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_Ch1_Title.BorderColor = System.Drawing.Color.Black;
-            this.lbl_Ch1_Title.BorderWidth = 1;
-            this.lbl_Ch1_Title.CornerMode = SwComponent.CornerMode.Round;
-            this.lbl_Ch1_Title.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_Ch1_Title.CornerRadius = 7;
-            this.lbl_Ch1_Title.DrawFill = true;
-            this.lbl_Ch1_Title.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Ch1_Title.ForeColor = System.Drawing.Color.White;
-            this.lbl_Ch1_Title.Location = new System.Drawing.Point(20, 40);
-            this.lbl_Ch1_Title.Name = "lbl_Ch1_Title";
-            this.lbl_Ch1_Title.Size = new System.Drawing.Size(80, 30);
-            this.lbl_Ch1_Title.TabIndex = 0;
-            this.lbl_Ch1_Title.Text = "WHITE";
-            this.lbl_Ch1_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // trackBar_Ch1
             // 
@@ -87,38 +68,48 @@ namespace SW25.GUI
             this.trackBar_Ch1.TabIndex = 1;
             this.trackBar_Ch1.TickStyle = System.Windows.Forms.TickStyle.None;
             // 
-            // txt_Ch1_Value
-            // 
-            this.txt_Ch1_Value.BackColor = System.Drawing.Color.White;
-            this.txt_Ch1_Value.ExMax = 9999D;
-            this.txt_Ch1_Value.ExMin = 0D;
-            this.txt_Ch1_Value.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_Ch1_Value.ExType = SwComponent.ExTextBoxType.STRING;
-            this.txt_Ch1_Value.ExWaterMark = null;
-            this.txt_Ch1_Value.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
-            this.txt_Ch1_Value.IsPadEditing = false;
-            this.txt_Ch1_Value.IsWaterMarkSuppressed = false;
-            this.txt_Ch1_Value.Location = new System.Drawing.Point(420, 45);
-            this.txt_Ch1_Value.Name = "txt_Ch1_Value";
-            this.txt_Ch1_Value.Size = new System.Drawing.Size(60, 26);
-            this.txt_Ch1_Value.TabIndex = 2;
-            this.txt_Ch1_Value.Text = "0";
-            this.txt_Ch1_Value.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // groupBox2
             // 
+            this.groupBox2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.groupBox2.Controls.Add(this.btn_AllOn);
             this.groupBox2.Controls.Add(this.btn_AllOff);
             this.groupBox2.Controls.Add(this.btn_SavePattern);
             this.groupBox2.Controls.Add(this.btn_LoadPattern);
             this.groupBox2.Controls.Add(this.comboBox_Pattern);
             this.groupBox2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox2.Location = new System.Drawing.Point(1056, 151);
+            this.groupBox2.Location = new System.Drawing.Point(910, 155);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(500, 200);
             this.groupBox2.TabIndex = 2;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Pattern Control";
+            // 
+            // comboBox_Pattern
+            // 
+            this.comboBox_Pattern.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.comboBox_Pattern.FormattingEnabled = true;
+            this.comboBox_Pattern.Items.AddRange(new object[] {
+            "Full Bright",
+            "High Bright",
+            "Medium Bright",
+            "Low Bright",
+            "Very Low",
+            "Off"});
+            this.comboBox_Pattern.Location = new System.Drawing.Point(20, 90);
+            this.comboBox_Pattern.Name = "comboBox_Pattern";
+            this.comboBox_Pattern.Size = new System.Drawing.Size(260, 24);
+            this.comboBox_Pattern.TabIndex = 4;
+            // 
+            // pictureBox_Lighting
+            // 
+            this.pictureBox_Lighting.BackColor = System.Drawing.Color.White;
+            this.pictureBox_Lighting.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBox_Lighting.Location = new System.Drawing.Point(10, 10);
+            this.pictureBox_Lighting.Name = "pictureBox_Lighting";
+            this.pictureBox_Lighting.Size = new System.Drawing.Size(890, 840);
+            this.pictureBox_Lighting.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox_Lighting.TabIndex = 0;
+            this.pictureBox_Lighting.TabStop = false;
             // 
             // btn_AllOn
             // 
@@ -212,42 +203,53 @@ namespace SW25.GUI
             this.btn_LoadPattern.Text = "Load Pattern";
             this.btn_LoadPattern.UseVisualStyleBackColor = false;
             // 
-            // comboBox_Pattern
+            // lbl_Ch1_Title
             // 
-            this.comboBox_Pattern.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.comboBox_Pattern.FormattingEnabled = true;
-            this.comboBox_Pattern.Items.AddRange(new object[] {
-            "Full Bright",
-            "High Bright",
-            "Medium Bright",
-            "Low Bright",
-            "Very Low",
-            "Off"});
-            this.comboBox_Pattern.Location = new System.Drawing.Point(20, 90);
-            this.comboBox_Pattern.Name = "comboBox_Pattern";
-            this.comboBox_Pattern.Size = new System.Drawing.Size(260, 24);
-            this.comboBox_Pattern.TabIndex = 4;
+            this.lbl_Ch1_Title.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_Ch1_Title.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Ch1_Title.BorderWidth = 1;
+            this.lbl_Ch1_Title.CornerMode = SwComponent.CornerMode.Round;
+            this.lbl_Ch1_Title.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_Ch1_Title.CornerRadius = 7;
+            this.lbl_Ch1_Title.DrawFill = true;
+            this.lbl_Ch1_Title.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_Ch1_Title.ForeColor = System.Drawing.Color.White;
+            this.lbl_Ch1_Title.Location = new System.Drawing.Point(20, 40);
+            this.lbl_Ch1_Title.Name = "lbl_Ch1_Title";
+            this.lbl_Ch1_Title.Size = new System.Drawing.Size(80, 30);
+            this.lbl_Ch1_Title.TabIndex = 0;
+            this.lbl_Ch1_Title.Text = "WHITE";
+            this.lbl_Ch1_Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // pictureBox_Lighting
+            // txt_Ch1_Value
             // 
-            this.pictureBox_Lighting.BackColor = System.Drawing.Color.White;
-            this.pictureBox_Lighting.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox_Lighting.Location = new System.Drawing.Point(10, 10);
-            this.pictureBox_Lighting.Name = "pictureBox_Lighting";
-            this.pictureBox_Lighting.Size = new System.Drawing.Size(1027, 840);
-            this.pictureBox_Lighting.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox_Lighting.TabIndex = 0;
-            this.pictureBox_Lighting.TabStop = false;
+            this.txt_Ch1_Value.BackColor = System.Drawing.Color.White;
+            this.txt_Ch1_Value.ExMax = 9999D;
+            this.txt_Ch1_Value.ExMin = 0D;
+            this.txt_Ch1_Value.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Ch1_Value.ExType = SwComponent.ExTextBoxType.STRING;
+            this.txt_Ch1_Value.ExWaterMark = null;
+            this.txt_Ch1_Value.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold);
+            this.txt_Ch1_Value.IsPadEditing = false;
+            this.txt_Ch1_Value.IsWaterMarkSuppressed = false;
+            this.txt_Ch1_Value.Location = new System.Drawing.Point(420, 45);
+            this.txt_Ch1_Value.Name = "txt_Ch1_Value";
+            this.txt_Ch1_Value.Size = new System.Drawing.Size(60, 26);
+            this.txt_Ch1_Value.TabIndex = 2;
+            this.txt_Ch1_Value.Text = "0";
+            this.txt_Ch1_Value.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // VwVision_Lighting
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.pictureBox_Lighting);
             this.Name = "VwVision_Lighting";
-            this.Size = new System.Drawing.Size(1570, 920);
+            this.Size = new System.Drawing.Size(1410, 880);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar_Ch1)).EndInit();

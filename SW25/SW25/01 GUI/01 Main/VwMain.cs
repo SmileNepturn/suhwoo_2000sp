@@ -22,8 +22,7 @@ namespace SW25.GUI
             REPORT,
             OPTION,
             SYSTEM,
-            VISION,
-
+            
         }
 
         private readonly ViewManager<EViewMain> _viewManager;
@@ -42,7 +41,6 @@ namespace SW25.GUI
             _viewManager.Register(EViewMain.REPORT, new VwReport());
             _viewManager.Register(EViewMain.OPTION, new VwOption());
             _viewManager.Register(EViewMain.SYSTEM, new VwSystem());
-            _viewManager.Register(EViewMain.VISION, new VwVision());
 
             rdb_Main.Tag = EViewMain.MAIN;
             rdb_Manual.Tag = EViewMain.MANUAL;
@@ -50,8 +48,6 @@ namespace SW25.GUI
             rdb_Report.Tag = EViewMain.REPORT;
             rdb_Option.Tag = EViewMain.OPTION;
             rdb_System.Tag = EViewMain.SYSTEM;
-            rdb_Vision.Tag = EViewMain.VISION;
-
         }
 
 

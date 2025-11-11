@@ -396,42 +396,42 @@
     <Compile Include="01 GUI\06 System\VwSystem.Designer.cs">
       <DependentUpon>VwSystem.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision.Designer.cs">
       <DependentUpon>VwVision.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Position.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Position.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Position.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Position.Designer.cs">
       <DependentUpon>VwVision_Position.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Lighting.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Lighting.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Lighting.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Lighting.Designer.cs">
       <DependentUpon>VwVision_Lighting.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\LightingSettingsForm.cs" />
-    <Compile Include="01 GUI\07 Vision\SimpleLightingController.cs" />
-    <Compile Include="01 GUI\07 Vision\VwVision_DieMap.cs">
+    <Compile Include="01 GUI\06 System\Vision\LightingSettingsForm.cs" />
+    <Compile Include="01 GUI\06 System\Vision\SimpleLightingController.cs" />
+    <Compile Include="01 GUI\06 System\Vision\VwVision_DieMap.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_DieMap.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_DieMap.Designer.cs">
       <DependentUpon>VwVision_DieMap.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Result.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Result.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_Result.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_Result.Designer.cs">
       <DependentUpon>VwVision_Result.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_KeyenceTest.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_KeyenceTest.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="01 GUI\07 Vision\VwVision_KeyenceTest.Designer.cs">
+    <Compile Include="01 GUI\06 System\Vision\VwVision_KeyenceTest.Designer.cs">
       <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\Message\VwMsgDrs.cs">
@@ -1024,22 +1024,22 @@
     <EmbeddedResource Include="01 GUI\06 System\VwSystem.resx">
       <DependentUpon>VwSystem.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision.resx">
       <DependentUpon>VwVision.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_DieMap.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_DieMap.resx">
       <DependentUpon>VwVision_DieMap.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Lighting.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_Lighting.resx">
       <DependentUpon>VwVision_Lighting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Position.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_Position.resx">
       <DependentUpon>VwVision_Position.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_KeyenceTest.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_KeyenceTest.resx">
       <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\07 Vision\VwVision_Result.resx">
+    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_Result.resx">
       <DependentUpon>VwVision_Result.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\Message\VwMsgDrs.resx">

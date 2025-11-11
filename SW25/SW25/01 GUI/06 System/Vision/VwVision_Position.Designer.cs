@@ -28,50 +28,32 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
-            this.txt_StepCount = new SwComponent.ExTextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.pnl_StepPosition = new System.Windows.Forms.Panel();
             this.lbl_StepPositionHeader = new System.Windows.Forms.Label();
-            this.lbl_X_Header = new SwComponent.ExLabel();
-            this.lbl_Y_Header = new SwComponent.ExLabel();
             this.lbl_StepSelect = new System.Windows.Forms.Label();
             this.cmb_StepSelect = new System.Windows.Forms.ComboBox();
             this.lbl_MoveAmount = new System.Windows.Forms.Label();
-            this.btn_Move001 = new SwComponent.ExButton();
-            this.btn_Move01 = new SwComponent.ExButton();
-            this.btn_Move1 = new SwComponent.ExButton();
             this.lbl_XControl = new System.Windows.Forms.Label();
-            this.btn_XLeft = new SwComponent.ExButton();
-            this.btn_XRight = new SwComponent.ExButton();
             this.lbl_YControl = new System.Windows.Forms.Label();
-            this.btn_YUp = new SwComponent.ExButton();
-            this.btn_YDown = new SwComponent.ExButton();
             this.pnl_Stat = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
+            this.btn_Move001 = new SwComponent.ExButton();
+            this.btn_Move01 = new SwComponent.ExButton();
+            this.btn_Move1 = new SwComponent.ExButton();
+            this.btn_XRight = new SwComponent.ExButton();
+            this.btn_XLeft = new SwComponent.ExButton();
+            this.btn_YUp = new SwComponent.ExButton();
+            this.btn_YDown = new SwComponent.ExButton();
+            this.lbl_X_Header = new SwComponent.ExLabel();
+            this.lbl_Y_Header = new SwComponent.ExLabel();
+            this.txt_StepCount = new SwComponent.ExTextBox();
             this.pnl_StepPosition.SuspendLayout();
             this.pnl_Stat.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // txt_StepCount
-            // 
-            this.txt_StepCount.ExMax = 10D;
-            this.txt_StepCount.ExMin = 1D;
-            this.txt_StepCount.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
-            this.txt_StepCount.ExType = SwComponent.ExTextBoxType.INT;
-            this.txt_StepCount.ExWaterMark = "4";
-            this.txt_StepCount.Font = new System.Drawing.Font("Arial", 15F);
-            this.txt_StepCount.ForeColor = System.Drawing.Color.Black;
-            this.txt_StepCount.IsPadEditing = false;
-            this.txt_StepCount.IsWaterMarkSuppressed = false;
-            this.txt_StepCount.Location = new System.Drawing.Point(140, 46);
-            this.txt_StepCount.Name = "txt_StepCount";
-            this.txt_StepCount.Size = new System.Drawing.Size(55, 30);
-            this.txt_StepCount.TabIndex = 1;
-            this.txt_StepCount.Text = "4";
-            this.txt_StepCount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label12
             // 
@@ -114,46 +96,6 @@ namespace SW25.GUI
             this.lbl_StepPositionHeader.Text = "STEP POSITION CONTROL";
             this.lbl_StepPositionHeader.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lbl_X_Header
-            // 
-            this.lbl_X_Header.BackColor = System.Drawing.Color.DarkGray;
-            this.lbl_X_Header.BorderColor = System.Drawing.Color.Black;
-            this.lbl_X_Header.BorderWidth = 1;
-            this.lbl_X_Header.CornerMode = SwComponent.CornerMode.None;
-            this.lbl_X_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_X_Header.CornerRadius = 7;
-            this.lbl_X_Header.DrawFill = true;
-            this.lbl_X_Header.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_X_Header.ForeColor = System.Drawing.Color.White;
-            this.lbl_X_Header.Location = new System.Drawing.Point(100, 55);
-            this.lbl_X_Header.Name = "lbl_X_Header";
-            this.lbl_X_Header.Size = new System.Drawing.Size(123, 30);
-            this.lbl_X_Header.TabIndex = 0;
-            this.lbl_X_Header.Text = "X (mm)";
-            this.lbl_X_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbl_Y_Header
-            // 
-            this.lbl_Y_Header.BackColor = System.Drawing.Color.DarkGray;
-            this.lbl_Y_Header.BorderColor = System.Drawing.Color.Black;
-            this.lbl_Y_Header.BorderWidth = 1;
-            this.lbl_Y_Header.CornerMode = SwComponent.CornerMode.None;
-            this.lbl_Y_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.lbl_Y_Header.CornerRadius = 7;
-            this.lbl_Y_Header.DrawFill = true;
-            this.lbl_Y_Header.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lbl_Y_Header.ForeColor = System.Drawing.Color.White;
-            this.lbl_Y_Header.Location = new System.Drawing.Point(229, 55);
-            this.lbl_Y_Header.Name = "lbl_Y_Header";
-            this.lbl_Y_Header.Size = new System.Drawing.Size(123, 30);
-            this.lbl_Y_Header.TabIndex = 1;
-            this.lbl_Y_Header.Text = "Y (mm)";
-            this.lbl_Y_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // lbl_StepSelect
             // 
             this.lbl_StepSelect.BackColor = System.Drawing.Color.LightGray;
@@ -188,6 +130,96 @@ namespace SW25.GUI
             this.lbl_MoveAmount.TabIndex = 5;
             this.lbl_MoveAmount.Text = "Move Step:";
             this.lbl_MoveAmount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_XControl
+            // 
+            this.lbl_XControl.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_XControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_XControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_XControl.ForeColor = System.Drawing.Color.Black;
+            this.lbl_XControl.Location = new System.Drawing.Point(22, 130);
+            this.lbl_XControl.Name = "lbl_XControl";
+            this.lbl_XControl.Size = new System.Drawing.Size(90, 90);
+            this.lbl_XControl.TabIndex = 7;
+            this.lbl_XControl.Text = "X AXIS:";
+            this.lbl_XControl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbl_YControl
+            // 
+            this.lbl_YControl.BackColor = System.Drawing.Color.LightGray;
+            this.lbl_YControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbl_YControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.lbl_YControl.ForeColor = System.Drawing.Color.Black;
+            this.lbl_YControl.Location = new System.Drawing.Point(348, 129);
+            this.lbl_YControl.Name = "lbl_YControl";
+            this.lbl_YControl.Size = new System.Drawing.Size(90, 90);
+            this.lbl_YControl.TabIndex = 11;
+            this.lbl_YControl.Text = "Y AXIS:";
+            this.lbl_YControl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pnl_Stat
+            // 
+            this.pnl_Stat.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.pnl_Stat.Controls.Add(this.txt_StepCount);
+            this.pnl_Stat.Controls.Add(this.label1);
+            this.pnl_Stat.Controls.Add(this.label12);
+            this.pnl_Stat.Location = new System.Drawing.Point(28, 10);
+            this.pnl_Stat.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.pnl_Stat.Name = "pnl_Stat";
+            this.pnl_Stat.Size = new System.Drawing.Size(537, 95);
+            this.pnl_Stat.TabIndex = 311;
+            // 
+            // label1
+            // 
+            this.label1.BackColor = System.Drawing.Color.DimGray;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.Name = "label1";
+            this.label1.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.label1.Size = new System.Drawing.Size(537, 30);
+            this.label1.TabIndex = 309;
+            this.label1.Text = "STEP CONFIGRATION";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.lbl_StepSelect);
+            this.panel1.Controls.Add(this.cmb_StepSelect);
+            this.panel1.Controls.Add(this.btn_Move001);
+            this.panel1.Controls.Add(this.btn_Move01);
+            this.panel1.Controls.Add(this.btn_Move1);
+            this.panel1.Controls.Add(this.btn_XRight);
+            this.panel1.Controls.Add(this.lbl_XControl);
+            this.panel1.Controls.Add(this.btn_XLeft);
+            this.panel1.Controls.Add(this.lbl_MoveAmount);
+            this.panel1.Controls.Add(this.lbl_YControl);
+            this.panel1.Controls.Add(this.btn_YUp);
+            this.panel1.Controls.Add(this.btn_YDown);
+            this.panel1.Location = new System.Drawing.Point(593, 131);
+            this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(728, 255);
+            this.panel1.TabIndex = 324;
+            // 
+            // label2
+            // 
+            this.label2.BackColor = System.Drawing.Color.DimGray;
+            this.label2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label2.Location = new System.Drawing.Point(0, 0);
+            this.label2.Name = "label2";
+            this.label2.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.label2.Size = new System.Drawing.Size(728, 37);
+            this.label2.TabIndex = 309;
+            this.label2.Text = "JOG CONTROL - Select Step and Move Motor";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btn_Move001
             // 
@@ -258,42 +290,6 @@ namespace SW25.GUI
             this.btn_Move1.UseVisualStyleBackColor = false;
             this.btn_Move1.Click += new System.EventHandler(this.btn_MoveAmount_Click);
             // 
-            // lbl_XControl
-            // 
-            this.lbl_XControl.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_XControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_XControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.lbl_XControl.ForeColor = System.Drawing.Color.Black;
-            this.lbl_XControl.Location = new System.Drawing.Point(22, 130);
-            this.lbl_XControl.Name = "lbl_XControl";
-            this.lbl_XControl.Size = new System.Drawing.Size(90, 90);
-            this.lbl_XControl.TabIndex = 7;
-            this.lbl_XControl.Text = "X AXIS:";
-            this.lbl_XControl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_XLeft
-            // 
-            this.btn_XLeft.BackColor = System.Drawing.Color.LightGray;
-            this.btn_XLeft.BorderColor = System.Drawing.Color.Black;
-            this.btn_XLeft.BorderWidth = 1;
-            this.btn_XLeft.CornerMode = SwComponent.CornerMode.Round;
-            this.btn_XLeft.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
-            | SwComponent.CornerOption.BottomLeft)));
-            this.btn_XLeft.CornerRadius = 10;
-            this.btn_XLeft.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_XLeft.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
-            this.btn_XLeft.ForeColor = System.Drawing.Color.Black;
-            this.btn_XLeft.Location = new System.Drawing.Point(128, 130);
-            this.btn_XLeft.Name = "btn_XLeft";
-            this.btn_XLeft.PressColor = System.Drawing.Color.DarkGray;
-            this.btn_XLeft.Size = new System.Drawing.Size(90, 90);
-            this.btn_XLeft.TabIndex = 8;
-            this.btn_XLeft.Text = "◀";
-            this.btn_XLeft.UseVisualStyleBackColor = false;
-            this.btn_XLeft.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_XLeft_MouseDown);
-            this.btn_XLeft.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_XLeft_MouseUp);
-            // 
             // btn_XRight
             // 
             this.btn_XRight.BackColor = System.Drawing.Color.LightGray;
@@ -317,18 +313,28 @@ namespace SW25.GUI
             this.btn_XRight.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_XRight_MouseDown);
             this.btn_XRight.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_XRight_MouseUp);
             // 
-            // lbl_YControl
+            // btn_XLeft
             // 
-            this.lbl_YControl.BackColor = System.Drawing.Color.LightGray;
-            this.lbl_YControl.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbl_YControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.lbl_YControl.ForeColor = System.Drawing.Color.Black;
-            this.lbl_YControl.Location = new System.Drawing.Point(348, 129);
-            this.lbl_YControl.Name = "lbl_YControl";
-            this.lbl_YControl.Size = new System.Drawing.Size(90, 90);
-            this.lbl_YControl.TabIndex = 11;
-            this.lbl_YControl.Text = "Y AXIS:";
-            this.lbl_YControl.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btn_XLeft.BackColor = System.Drawing.Color.LightGray;
+            this.btn_XLeft.BorderColor = System.Drawing.Color.Black;
+            this.btn_XLeft.BorderWidth = 1;
+            this.btn_XLeft.CornerMode = SwComponent.CornerMode.Round;
+            this.btn_XLeft.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.btn_XLeft.CornerRadius = 10;
+            this.btn_XLeft.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_XLeft.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.btn_XLeft.ForeColor = System.Drawing.Color.Black;
+            this.btn_XLeft.Location = new System.Drawing.Point(128, 130);
+            this.btn_XLeft.Name = "btn_XLeft";
+            this.btn_XLeft.PressColor = System.Drawing.Color.DarkGray;
+            this.btn_XLeft.Size = new System.Drawing.Size(90, 90);
+            this.btn_XLeft.TabIndex = 8;
+            this.btn_XLeft.Text = "◀";
+            this.btn_XLeft.UseVisualStyleBackColor = false;
+            this.btn_XLeft.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_XLeft_MouseDown);
+            this.btn_XLeft.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_XLeft_MouseUp);
             // 
             // btn_YUp
             // 
@@ -376,79 +382,73 @@ namespace SW25.GUI
             this.btn_YDown.MouseDown += new System.Windows.Forms.MouseEventHandler(this.btn_YDown_MouseDown);
             this.btn_YDown.MouseUp += new System.Windows.Forms.MouseEventHandler(this.btn_YDown_MouseUp);
             // 
-            // pnl_Stat
+            // lbl_X_Header
             // 
-            this.pnl_Stat.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.pnl_Stat.Controls.Add(this.txt_StepCount);
-            this.pnl_Stat.Controls.Add(this.label1);
-            this.pnl_Stat.Controls.Add(this.label12);
-            this.pnl_Stat.Location = new System.Drawing.Point(28, 10);
-            this.pnl_Stat.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.pnl_Stat.Name = "pnl_Stat";
-            this.pnl_Stat.Size = new System.Drawing.Size(537, 95);
-            this.pnl_Stat.TabIndex = 311;
+            this.lbl_X_Header.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_X_Header.BorderColor = System.Drawing.Color.Black;
+            this.lbl_X_Header.BorderWidth = 1;
+            this.lbl_X_Header.CornerMode = SwComponent.CornerMode.None;
+            this.lbl_X_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_X_Header.CornerRadius = 7;
+            this.lbl_X_Header.DrawFill = true;
+            this.lbl_X_Header.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_X_Header.ForeColor = System.Drawing.Color.White;
+            this.lbl_X_Header.Location = new System.Drawing.Point(100, 55);
+            this.lbl_X_Header.Name = "lbl_X_Header";
+            this.lbl_X_Header.Size = new System.Drawing.Size(123, 30);
+            this.lbl_X_Header.TabIndex = 0;
+            this.lbl_X_Header.Text = "X (mm)";
+            this.lbl_X_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label1
+            // lbl_Y_Header
             // 
-            this.label1.BackColor = System.Drawing.Color.DimGray;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.label1.Size = new System.Drawing.Size(537, 30);
-            this.label1.TabIndex = 309;
-            this.label1.Text = "STEP CONFIGRATION";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbl_Y_Header.BackColor = System.Drawing.Color.DarkGray;
+            this.lbl_Y_Header.BorderColor = System.Drawing.Color.Black;
+            this.lbl_Y_Header.BorderWidth = 1;
+            this.lbl_Y_Header.CornerMode = SwComponent.CornerMode.None;
+            this.lbl_Y_Header.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
+            | SwComponent.CornerOption.BottomRight) 
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_Y_Header.CornerRadius = 7;
+            this.lbl_Y_Header.DrawFill = true;
+            this.lbl_Y_Header.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_Y_Header.ForeColor = System.Drawing.Color.White;
+            this.lbl_Y_Header.Location = new System.Drawing.Point(229, 55);
+            this.lbl_Y_Header.Name = "lbl_Y_Header";
+            this.lbl_Y_Header.Size = new System.Drawing.Size(123, 30);
+            this.lbl_Y_Header.TabIndex = 1;
+            this.lbl_Y_Header.Text = "Y (mm)";
+            this.lbl_Y_Header.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel1
+            // txt_StepCount
             // 
-            this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.lbl_StepSelect);
-            this.panel1.Controls.Add(this.cmb_StepSelect);
-            this.panel1.Controls.Add(this.btn_Move001);
-            this.panel1.Controls.Add(this.btn_Move01);
-            this.panel1.Controls.Add(this.btn_Move1);
-            this.panel1.Controls.Add(this.btn_XRight);
-            this.panel1.Controls.Add(this.lbl_XControl);
-            this.panel1.Controls.Add(this.btn_XLeft);
-            this.panel1.Controls.Add(this.lbl_MoveAmount);
-            this.panel1.Controls.Add(this.lbl_YControl);
-            this.panel1.Controls.Add(this.btn_YUp);
-            this.panel1.Controls.Add(this.btn_YDown);
-            this.panel1.Location = new System.Drawing.Point(593, 131);
-            this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(728, 255);
-            this.panel1.TabIndex = 324;
-            // 
-            // label2
-            // 
-            this.label2.BackColor = System.Drawing.Color.DimGray;
-            this.label2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(0, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.label2.Size = new System.Drawing.Size(728, 37);
-            this.label2.TabIndex = 309;
-            this.label2.Text = "JOG CONTROL - Select Step and Move Motor";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txt_StepCount.ExMax = 10D;
+            this.txt_StepCount.ExMin = 1D;
+            this.txt_StepCount.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_StepCount.ExType = SwComponent.ExTextBoxType.INT;
+            this.txt_StepCount.ExWaterMark = "4";
+            this.txt_StepCount.Font = new System.Drawing.Font("Arial", 15F);
+            this.txt_StepCount.ForeColor = System.Drawing.Color.Black;
+            this.txt_StepCount.IsPadEditing = false;
+            this.txt_StepCount.IsWaterMarkSuppressed = false;
+            this.txt_StepCount.Location = new System.Drawing.Point(140, 46);
+            this.txt_StepCount.Name = "txt_StepCount";
+            this.txt_StepCount.Size = new System.Drawing.Size(55, 30);
+            this.txt_StepCount.TabIndex = 1;
+            this.txt_StepCount.Text = "4";
+            this.txt_StepCount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // VwVision_Position
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pnl_StepPosition);
             this.Controls.Add(this.pnl_Stat);
             this.Name = "VwVision_Position";
-            this.Size = new System.Drawing.Size(1570, 920);
+            this.Size = new System.Drawing.Size(1410, 880);
             this.pnl_StepPosition.ResumeLayout(false);
             this.pnl_Stat.ResumeLayout(false);
             this.pnl_Stat.PerformLayout();

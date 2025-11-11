@@ -16,10 +16,9 @@ namespace SW25.GUI
         private enum EViewVision
         {
             NONE,
-            POSITION,
-            LIGHTING,
             DIEMAP,
             RESULT,
+            LIGHTING,
             KEYENCE,
         }
 
@@ -30,13 +29,11 @@ namespace SW25.GUI
             InitializeComponent();
 
             _viewManager = new ViewManager<EViewVision>(pnl_View);
-            _viewManager.Register(EViewVision.POSITION, new VwVision_Position());
             _viewManager.Register(EViewVision.LIGHTING, new VwVision_Lighting());
             _viewManager.Register(EViewVision.DIEMAP, new VwVision_DieMap());
             _viewManager.Register(EViewVision.RESULT, new VwVision_Result());
             _viewManager.Register(EViewVision.KEYENCE, new VwVision_KeyenceTest());
 
-            rdb_Position.Tag = EViewVision.POSITION;
             rdb_Lighting.Tag = EViewVision.LIGHTING;
             rdb_DieMap.Tag = EViewVision.DIEMAP;
             rdb_Result.Tag = EViewVision.RESULT;
@@ -45,8 +42,8 @@ namespace SW25.GUI
 
         public void Open()
         {
-            _viewManager.Show(EViewVision.POSITION);
-            rdb_Position.Checked = true;
+            _viewManager.Show(EViewVision.DIEMAP);
+            rdb_DieMap.Checked = true;
         }
 
         public void Close()
@@ -77,7 +74,10 @@ namespace SW25.GUI
         private void rdb_Tab_CheckedChanged(object sender, EventArgs e)
         {
             RadioButton rdb = sender as RadioButton;
-            _viewManager.Show((EViewVision)rdb.Tag);
+            if (rdb == null || !(rdb.Tag is EViewVision))
+                return;
+
+            _viewManager?.Show((EViewVision)rdb.Tag);
         }
     }
 }

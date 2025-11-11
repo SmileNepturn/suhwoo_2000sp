@@ -16,7 +16,7 @@ Vision DieMap 에 Grid Control 기반의 Die Layout 설정 시스템을 구현�
 ## 2. 요구사항 분석
 
 ### 2.1 하드웨어 기준 (Physical Layout)
-- **Base 크기**: 240mm × 241mm (사각형)
+- **Base 크기**: 240,000um × 241,000um (사각형)
 - **중앙 배치**: Panel 내 중앙에 위치
 - **화면 배율에 맞게 조정**: 화면 panel size에 맞게 base 배율 조정 (나머지 die 배치할때도 배율 자동 적용)
 
@@ -28,19 +28,19 @@ Vision DieMap 에 Grid Control 기반의 Die Layout 설정 시스템을 구현�
 2. **Die 레이아웃 입력 (DataGridView)**
    - 각 Die별로 다음 정보 입력:
      - `Index` (0~9) - 읽기 전용, 자동 생성
-     - `Position X` - 원점(0,0)으로부터 X축 거리 (mm)
-     - `Position Y` - 원점(0,0)으로부터 Y축 거리 (mm)
-     - `Die Width` - Die 가로 크기 (mm)
-     - `Die Height` - Die 세로 크기 (mm)
+     - `Position X` - 원점(0,0)으로부터 X축 거리 (um)
+     - `Position Y` - 원점(0,0)으로부터 Y축 거리 (um)
+     - `Die Width` - Die 가로 크기 (um)
+     - `Die Height` - Die 세로 크기 (um)
 
 3. **그룹 복사 설정**
    - `Row Count` - 세로 복사 개수 (1~20)
    - `Col Count` - 가로 복사 개수 (1~20)
-   - `Distance X` - X축 간격 (mm)
-   - `Distance Y` - Y축 간격 (mm)
+   - `Distance X` - X축 간격 (um)
+   - `Distance Y` - Y축 간격 (um)
 
 4. **시각화**
-   - Base 사각형 (240×241mm) 렌더링
+   - Base 사각형 (240,000×241,000um) 렌더링
    - 모든 Die를 사각형으로 렌더링 (그룹별 다른 색상)
    - 마우스 클릭으로 Die 선택/정보 표시
    - 각 Die에 Index 텍스트 표시
@@ -74,8 +74,8 @@ public class DieGroup
     public List<DieLayoutData> DieLayouts { get; set; }   // 각 Die 상세 정보
     public int ReplicationRows { get; set; }               // 복사 행 수
     public int ReplicationCols { get; set; }               // 복사 열 수
-    public float ReplicationDistanceX { get; set; }        // X축 복사 간격
-    public float ReplicationDistanceY { get; set; }        // Y축 복사 간격
+    public float ReplicationDistanceX { get; set; }        // X축 복사 간격 (um)
+    public float ReplicationDistanceY { get; set; }        // Y축 복사 간격 (um)
 }
 ```
 
@@ -85,10 +85,10 @@ public class DieGroup
 public class DieLayoutData
 {
     public int Index { get; set; }              // Die 인덱스 (0~99)
-    public float PositionX { get; set; }        // 원점으로부터 X 거리 (mm)
-    public float PositionY { get; set; }        // 원점으로부터 Y 거리 (mm)
-    public float Width { get; set; }            // Die 가로 크기 (mm)
-    public float Height { get; set; }           // Die 세로 크기 (mm)
+    public float PositionX { get; set; }        // 원점으로부터 X 거리 (um)
+    public float PositionY { get; set; }        // 원점으로부터 Y 거리 (um)
+    public float Width { get; set; }            // Die 가로 크기 (um)
+    public float Height { get; set; }           // Die 세로 크기 (um)
 }
 ```
 
@@ -97,11 +97,11 @@ public class DieLayoutData
 #### 픽셀 vs 물리 단위 변환
 
 ```
-물리 좌표 (mm) → 픽셀 좌표
-Pixel_X = Base_Start_X + OriginX_mm + LayoutData_X_mm + (ColIdx × Distance_X_mm)
-Pixel_Y = Base_Start_Y + OriginY_mm + LayoutData_Y_mm + (RowIdx × Distance_Y_mm)
+물리 좌표 (um) → 픽셀 좌표
+Pixel_X = Base_Start_X + OriginX_um + LayoutData_X_um + (ColIdx × Distance_X_um)
+Pixel_Y = Base_Start_Y + OriginY_um + LayoutData_Y_um + (RowIdx × Distance_Y_um)
 
-변환 스케일: 1mm = 약 2~4 픽셀 (Panel 크기에 따라 동적)
+변환 스케일: 240,000um (Base Width) = 화면 너비 픽셀 (Panel 크기에 따라 동적)
 ```
 
 #### Die 렌더링 위치 계산
@@ -116,8 +116,8 @@ private Point CalculateDieScreenPosition(DieGroup group, int layoutIndex, int re
     // 2. 레이아웃 데이터 가져오기
     var layout = group.DieLayouts[layoutIndex];
 
-    // 3. 스케일 계산 (240mm = Base Width in pixels)
-    float scale = _baseWidth / 240f;
+    // 3. 스케일 계산 (240,000um = Base Width in pixels)
+    float scale = _baseWidth / 240000f;
 
     // 4. 최종 위치 계산
     int screenX = baseStartX +
@@ -164,10 +164,10 @@ private Point CalculateDieScreenPosition(DieGroup group, int layoutIndex, int re
 - **NumericUpDown**: `nud_RepRows` - Min=1, Max=20, Value=1
 - **Label**: `lbl_RepCols` - "Col Count (Horizontal)"
 - **NumericUpDown**: `nud_RepCols` - Min=1, Max=20, Value=1
-- **Label**: `lbl_RepDistX` - "Distance X (mm)"
-- **TextBox**: `txt_RepDistX` - Default="10"
-- **Label**: `lbl_RepDistY` - "Distance Y (mm)"
-- **TextBox**: `txt_RepDistY` - Default="10"
+- **Label**: `lbl_RepDistX` - "Distance X (um)"
+- **TextBox**: `txt_RepDistX` - Default="10000"
+- **Label**: `lbl_RepDistY` - "Distance Y (um)"
+- **TextBox**: `txt_RepDistY` - Default="10000"
 - **Button**: `btn_ApplyReplication` - "Apply Replication"
 
 ### 4.2 레이아웃 배치
@@ -188,14 +188,14 @@ private Point CalculateDieScreenPosition(DieGroup group, int layoutIndex, int re
 │                                     │  │                        │
 │ Group Die Count: [  1 ] Update      │  │ Row Count:    [  1 ]   │
 │                                     │  │ Col Count:    [  1 ]   │
-│ ┌─────────────────────────────────┐ │  │ Dist X (mm):  [ 10 ]   │
-│ │ Die Layout Configuration        │ │  │ Dist Y (mm):  [ 10 ]   │
+│ ┌─────────────────────────────────┐ │  │ Dist X (um): [10000]   │
+│ │ Die Layout Configuration        │ │  │ Dist Y (um): [10000]   │
 │ ├─────┬──────┬──────┬──────┬──────┤ │  │                        │
 │ │Index│PosX  │PosY  │Width │Height│ │  │ [Apply Replication]    │
 │ ├─────┼──────┼──────┼──────┼──────┤ │  └────────────────────────┘
-│ │  0  │ 0.0  │ 0.0  │ 2.5  │ 2.5  │ │
-│ │  1  │ 5.0  │ 0.0  │ 2.5  │ 2.5  │ │
-│ │  2  │10.0  │ 0.0  │ 2.5  │ 2.5  │ │
+│ │  0  │  0   │  0   │ 2500 │ 2500 │ │
+│ │  1  │ 5000 │  0   │ 2500 │ 2500 │ │
+│ │  2  │10000 │  0   │ 2500 │ 2500 │ │
 │ │ ... │ ...  │ ...  │ ...  │ ...  │ │
 │ └─────┴──────┴──────┴──────┴──────┘ │
 └─────────────────────────────────────┘
@@ -313,11 +313,11 @@ private void UpdateDieLayoutGrid()
         dgv_DieLayout.Rows[rowIndex].Cells[0].Value = i;
         dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
 
-        // 나머지 열 기본값 설정
-        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = 0f;  // PosX
-        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = 0f;  // PosY
-        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = 2.5f; // Width
-        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = 2.5f; // Height
+        // 나머지 열 기본값 설정 (um 단위)
+        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = 0f;    // PosX
+        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = 0f;    // PosY
+        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = 2500f; // Width (2500um = 2.5mm)
+        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = 2500f; // Height (2500um = 2.5mm)
     }
 }
 ```
@@ -358,8 +358,8 @@ private List<DieLayoutData> ExtractDieLayoutsFromGrid()
             Index = (int)row.Cells[0].Value,
             PositionX = float.Parse(row.Cells[1].Value?.ToString() ?? "0"),
             PositionY = float.Parse(row.Cells[2].Value?.ToString() ?? "0"),
-            Width = float.Parse(row.Cells[3].Value?.ToString() ?? "2.5"),
-            Height = float.Parse(row.Cells[4].Value?.ToString() ?? "2.5")
+            Width = float.Parse(row.Cells[3].Value?.ToString() ?? "2500"),   // um 단위
+            Height = float.Parse(row.Cells[4].Value?.ToString() ?? "2500")   // um 단위
         };
         layouts.Add(layout);
     }
@@ -401,8 +401,8 @@ private float _zoomStep = 0.1f;            // 한 번에 증/감할 배율 (10%)
 
 private float GetPixelScale()
 {
-    // Base 240mm를 화면 너비로 맞추되, Zoom 레벨을 적용
-    return (_baseWidth / 240f) * _zoomLevel;
+    // Base 240,000um를 화면 너비로 맞추되, Zoom 레벨을 적용
+    return (_baseWidth / 240000f) * _zoomLevel;
 }
 
 private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
@@ -488,42 +488,42 @@ private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
   "CreatedDate": "2025-11-07T12:00:00",
   "TotalRows": 10,
   "TotalCols": 10,
-  "BaseWidth": 240,
-  "BaseHeight": 241,
+  "BaseWidth": 240000,
+  "BaseHeight": 241000,
   "Groups": [
     {
       "Id": 0,
       "Name": "Group1",
-      "Origin": {"X": 10, "Y": 10},
+      "Origin": {"X": 10000, "Y": 10000},
       "ColorR": 173,
       "ColorG": 216,
       "ColorB": 230,
       "DieCount": 3,
       "ReplicationRows": 2,
       "ReplicationCols": 2,
-      "ReplicationDistanceX": 10.0,
-      "ReplicationDistanceY": 10.0,
+      "ReplicationDistanceX": 10000.0,
+      "ReplicationDistanceY": 10000.0,
       "DieLayouts": [
         {
           "Index": 0,
           "PositionX": 0.0,
           "PositionY": 0.0,
-          "Width": 2.5,
-          "Height": 2.5
+          "Width": 2500,
+          "Height": 2500
         },
         {
           "Index": 1,
-          "PositionX": 5.0,
+          "PositionX": 5000.0,
           "PositionY": 0.0,
-          "Width": 2.5,
-          "Height": 2.5
+          "Width": 2500,
+          "Height": 2500
         },
         {
           "Index": 2,
-          "PositionX": 10.0,
+          "PositionX": 10000.0,
           "PositionY": 0.0,
-          "Width": 2.5,
-          "Height": 2.5
+          "Width": 2500,
+          "Height": 2500
         }
       ]
     }
@@ -546,25 +546,25 @@ private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
 │   │              PANEL (Die Visualization)        │     │
 │   │                                               │     │
 │   │          ┌─────────────────────┐              │     │
-│   │          │   Base 240×241mm    │              │     │
+│   │          │ Base 240000×241000um │              │     │
 │   │          │  ┌─┬─┬─┬─┬─┬─┬─┐    │              │     │
 │   │          │  │0│1│2│3│4│5│6│    │              │     │
 │   │          │  ├─┼─┼─┼─┼─┼─┼─┤    │  Row: 2     │     │
 │   │          │  │7│8│9│A│B│C│D│    │  Col: 2     │     │
-│   │          │  └─┴─┴─┴─┴─┴─┴─┘    │  X: 10.0    │     │
-│   │          │                     │  Y: 10.0    │     │
+│   │          │  └─┴─┴─┴─┴─┴─┴─┘    │  X: 10000   │     │
+│   │          │                     │  Y: 10000   │     │
 │   │          └─────────────────────┘              │     │
 │   │                                               │     │
 │   └───────────────────────────────────────────────┘     │
 │                                                          │
 │  Die Count: [ 3 ] Update   [Apply Replication]         │
-│  ┌─────┬──────┬──────┬──────┬──────┐                    │
-│  │Idx  │PosX  │PosY  │Width │Height│                    │
-│  ├─────┼──────┼──────┼──────┼──────┤                    │
-│  │  0  │ 0.0  │ 0.0  │ 2.5  │ 2.5  │                    │
-│  │  1  │ 5.0  │ 0.0  │ 2.5  │ 2.5  │                    │
-│  │  2  │10.0  │ 0.0  │ 2.5  │ 2.5  │                    │
-│  └─────┴──────┴──────┴──────┴──────┘                    │
+│  ┌─────┬───────┬───────┬───────┬───────┐               │
+│  │Idx  │PosX   │PosY   │Width  │Height │               │
+│  ├─────┼───────┼───────┼───────┼───────┤               │
+│  │  0  │    0  │    0  │ 2500  │ 2500  │               │
+│  │  1  │  5000 │    0  │ 2500  │ 2500  │               │
+│  │  2  │ 10000 │    0  │ 2500  │ 2500  │               │
+│  └─────┴───────┴───────┴───────┴───────┘               │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -573,8 +573,8 @@ private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
 ## 9. 주의사항 및 제약사항
 
 - **Base 범위**: 모든 Die는 Base 범위 내에 그려져야 함 (Clipping 적용)
-- **단위**: 모든 거리/크기는 **mm 단위**로 입력받음
-- **스케일**: Panel 크기에 따라 동적으로 스케일 조정
+- **단위**: 모든 거리/크기는 **um(마이크로미터) 단위**로 입력받음
+- **스케일**: Panel 크기에 따라 동적으로 스케일 조정 (Base 240,000um)
 - **최대 Die 개수**: Group당 최대 100개 (DieCount 필드)
 - **최대 복사 횟수**: 행/열 각 최대 20회 (총 400개 Die까지 가능)
 - **데이터 검증**: DataGridView 입력값 유효성 검증 필수
@@ -900,11 +900,11 @@ private void Panel_DieMap_MouseWheel(object sender, MouseEventArgs e)
 
 ### 📝 참고자료
 
-- 기본 Base 크기: 240mm × 241mm (비율: 1:1.004)
+- 기본 Base 크기: 240,000um × 241,000um (비율: 1:1.004)
 - UI 컨트롤: System.Windows.Forms 기반
 - 렌더링: GDI+ (System.Drawing)
 - 데이터 저장: JSON 텍스트 형식 (*.dmr 확장자)
 - 색상 관리: RGB 값으로 저장 (10가지 기본 색상)
 - Zoom 범위: 50% (최소) ~ 500% (최대)
 - Zoom 스텝: 10% (마우스 휠 한 번당)
-- **그룹 Offset**: 그룹별 추가 X/Y 위치 조정 (mm 단위)
+- **그룹 Offset**: 그룹별 추가 X/Y 위치 조정 (um 단위)

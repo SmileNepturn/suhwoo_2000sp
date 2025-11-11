@@ -59,6 +59,7 @@ namespace SW25.GUI
             // 
             // _groupConnection
             // 
+            this._groupConnection.BackColor = System.Drawing.Color.WhiteSmoke;
             this._groupConnection.Controls.Add(this._lblIpAddress);
             this._groupConnection.Controls.Add(this._txtIpAddress);
             this._groupConnection.Controls.Add(this._lblPort);
@@ -165,6 +166,7 @@ namespace SW25.GUI
             // 
             // _groupCommands
             // 
+            this._groupCommands.BackColor = System.Drawing.Color.WhiteSmoke;
             this._groupCommands.Controls.Add(this.lblCommand);
             this._groupCommands.Controls.Add(this._cmbCommands);
             this._groupCommands.Controls.Add(this.lblParameters);
@@ -307,6 +309,7 @@ namespace SW25.GUI
             // 
             // _groupMonitor
             // 
+            this._groupMonitor.BackColor = System.Drawing.Color.WhiteSmoke;
             this._groupMonitor.Controls.Add(this._lblLastResponse);
             this._groupMonitor.Controls.Add(this._txtLog);
             this._groupMonitor.Controls.Add(this._btnClearLog);
@@ -357,12 +360,12 @@ namespace SW25.GUI
             // VwVision_KeyenceTest
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this._groupMonitor);
             this.Controls.Add(this._groupCommands);
             this.Controls.Add(this._groupConnection);
             this.Name = "VwVision_KeyenceTest";
-            this.Size = new System.Drawing.Size(1570, 920);
+            this.Size = new System.Drawing.Size(1410, 880);
             this._groupConnection.ResumeLayout(false);
             this._groupConnection.PerformLayout();
             this._groupCommands.ResumeLayout(false);

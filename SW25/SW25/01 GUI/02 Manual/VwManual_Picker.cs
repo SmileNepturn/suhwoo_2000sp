@@ -15,6 +15,7 @@ namespace SW25.GUI
     
     public partial class VwManual_Picker : UserControl, IViewControl
     {
+        private static HashSet<EIoUnitID> _runningUnits = new HashSet<EIoUnitID>();
         private ESequence _seg;
         public VwManual_Picker() : base()
         {
@@ -30,6 +31,13 @@ namespace SW25.GUI
             btn_PickUpStage2_Picker2.Tag = EManual.PICKER2_PICK_STAGE2;
             btn_DryCheck_Picker2.Tag = EManual.PICKER2_BEFORE_CHECK;
             btn_PlaceDry_Picker2.Tag = EManual.PICKER2_PLACE_DRYER;
+            btn_SpongeCleaning_Picker2.Tag = EManual.PICKER2_SPONGE_PICKER;
+            btn_Strip_Sponge_Picker2.Tag = EManual.PICKER2_SPONGE_STRIP;
+
+            ckb_Vac1.Tag = EIoUnitID.PICKER1_VACUUM;
+            ckb_Vac2.Tag = EIoUnitID.PICKER2_VACUUM;
+            ckb_Ejt1.Tag = EIoUnitID.PICKER1_EJECT;
+            ckb_Ejt2.Tag = EIoUnitID.PICKER2_EJECT;
         }
 
         public void Open()
@@ -96,7 +104,7 @@ namespace SW25.GUI
         {
 
         }
-        private void btn_Click(object sender, EventArgs e)
+        private void btn_Manual_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             EManual manual = (EManual)btn.Tag;
@@ -108,6 +116,68 @@ namespace SW25.GUI
             { MessageBox.Show("Button connection failed."); }
             // Manual 동작 지정
             SeqManager.Manual(_seg, manual);
+        }
+
+        private async void ckb_Click(object sender, EventArgs e)
+        {
+            if (Data.State != EState.IDLE) { return; }
+
+            if (sender is CheckBox ckb && ckb.Tag is EIoUnitID id)
+            {
+                if (_runningUnits.Contains(id)) return;
+
+                _runningUnits.Add(id);
+                ckb.Enabled = false;
+
+                try
+                {
+                    bool isAct = !IoUnitManager.Get(id).Signal;
+
+                    // Eject 또는 Water 키는 동작시 베큠 꺼줌
+                    if (isAct && (id == EIoUnitID.TABLE1_EJECT || id == EIoUnitID.TABLE1_WATER))
+                    {
+                        IoUnitManager.Get(EIoUnitID.TABLE1_VACCUM).Set(false);
+                        // IoUnitManager.Get(EIoUnitID.TABLE_VACCUM2).Set(false);
+                    }
+                    else if (isAct && id == EIoUnitID.TABLE1_VACCUM) // &&IoUnitManager.PumpState(0) != EPump.RUN)
+                    {
+                        // old 
+                        //Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 1 error.");
+                        //return;
+
+                        var ret = await IoUnitManager.Get(EIoUnitID.PUMP1_RUN).SetAsync(true);
+                        if (ret == EIoUnitStatus.ERROR)
+                        {
+                            MessageManager.ShowNotice(EMessageType.ERROR, $"Pump #1 Error.  ERR:{IoUnitManager.PumpState(0)}");
+                            return;
+                        }
+                    }
+                    else if (isAct && id == EIoUnitID.TABLE2_VACCUM) // && IoUnitManager.PumpState(1) != EPump.RUN)
+                    {
+                        // Error.Set(EErr.STAGE1_PUMP_ERROR, "Pump 2 error.");
+                        // return;
+
+                        var ret = await IoUnitManager.Get(EIoUnitID.PUMP2_RUN).SetAsync(true);
+                        if (ret == EIoUnitStatus.ERROR)
+                        {
+                            MessageManager.ShowNotice(EMessageType.ERROR, $"Pump #2 Error.  ERR:{IoUnitManager.PumpState(1)}");
+                            return;
+                        }
+                    }
+
+                    EIoUnitStatus stat = await IoUnitManager.Get(id).SetAsync(isAct);
+                    if (stat == EIoUnitStatus.ERROR)
+                    {
+                        ckb.Checked = !isAct;
+                        MessageManager.ShowNotice(EMessageType.ERROR, $"{id} Fail.");
+                    }
+                }
+                finally
+                {
+                    _runningUnits.Remove(id);
+                    ckb.Enabled = true;
+                }
+            }
         }
     }
 }

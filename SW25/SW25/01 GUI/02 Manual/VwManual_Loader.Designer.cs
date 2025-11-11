@@ -282,7 +282,7 @@ namespace SW25.GUI
             this.btn_Loading_InRail.Text = "Loading";
             this.btn_Loading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Loading_InRail.UseVisualStyleBackColor = false;
-            this.btn_Loading_InRail.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Loading_InRail.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_Wait_InConv
             // 
@@ -301,7 +301,7 @@ namespace SW25.GUI
             this.btn_Wait_InConv.TabIndex = 468;
             this.btn_Wait_InConv.Text = "MOVE WAIT";
             this.btn_Wait_InConv.UseVisualStyleBackColor = false;
-            this.btn_Wait_InConv.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Wait_InConv.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // exPanel1
             // 
@@ -648,7 +648,7 @@ namespace SW25.GUI
             this.btn_Wait_InRail.TabIndex = 467;
             this.btn_Wait_InRail.Text = "MOVE WAIT";
             this.btn_Wait_InRail.UseVisualStyleBackColor = false;
-            this.btn_Wait_InRail.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Wait_InRail.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_unLoading_InRail
             // 
@@ -669,7 +669,7 @@ namespace SW25.GUI
             this.btn_unLoading_InRail.Text = "UnLoading";
             this.btn_unLoading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_unLoading_InRail.UseVisualStyleBackColor = false;
-            this.btn_unLoading_InRail.Click += new System.EventHandler(this.btn_Click);
+            this.btn_unLoading_InRail.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_Loading_InConv
             // 
@@ -690,7 +690,7 @@ namespace SW25.GUI
             this.btn_Loading_InConv.Text = "Loading";
             this.btn_Loading_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Loading_InConv.UseVisualStyleBackColor = false;
-            this.btn_Loading_InConv.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Loading_InConv.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_Send_InConv
             // 
@@ -711,7 +711,7 @@ namespace SW25.GUI
             this.btn_Send_InConv.Text = "Send In-Rail";
             this.btn_Send_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Send_InConv.UseVisualStyleBackColor = false;
-            this.btn_Send_InConv.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Send_InConv.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_Align_InRail
             // 
@@ -732,7 +732,7 @@ namespace SW25.GUI
             this.btn_Align_InRail.Text = "Align";
             this.btn_Align_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_Align_InRail.UseVisualStyleBackColor = false;
-            this.btn_Align_InRail.Click += new System.EventHandler(this.btn_Click);
+            this.btn_Align_InRail.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_BarcodeRead_InConv
             // 
@@ -752,7 +752,7 @@ namespace SW25.GUI
             this.btn_BarcodeRead_InConv.Text = "Barcode Read";
             this.btn_BarcodeRead_InConv.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_BarcodeRead_InConv.UseVisualStyleBackColor = false;
-            this.btn_BarcodeRead_InConv.Click += new System.EventHandler(this.btn_Click);
+            this.btn_BarcodeRead_InConv.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // exLabel2
             // 

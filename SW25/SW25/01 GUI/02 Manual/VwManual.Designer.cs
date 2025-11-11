@@ -42,6 +42,7 @@ namespace SW25.GUI
             this.rdb_Dryer = new SwComponent.ExRadioButton();
             this.rdb_Dressing = new SwComponent.ExRadioButton();
             this.rdb_Table = new SwComponent.ExRadioButton();
+            this.btn_Reset = new System.Windows.Forms.Button();
             this.pnl_SubMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -67,7 +68,7 @@ namespace SW25.GUI
             this.pnl_SubMenu.Controls.Add(this.rdb_Table);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
             this.pnl_SubMenu.Name = "pnl_SubMenu";
-            this.pnl_SubMenu.Size = new System.Drawing.Size(150, 920);
+            this.pnl_SubMenu.Size = new System.Drawing.Size(150, 695);
             this.pnl_SubMenu.TabIndex = 194;
             // 
             // lbl_Name
@@ -298,10 +299,27 @@ namespace SW25.GUI
             this.rdb_Table.UseVisualStyleBackColor = false;
             this.rdb_Table.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
+            // btn_Reset
+            // 
+            this.btn_Reset.BackColor = System.Drawing.Color.SteelBlue;
+            this.btn_Reset.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Reset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Reset.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
+            this.btn_Reset.ForeColor = System.Drawing.Color.Black;
+            this.btn_Reset.Location = new System.Drawing.Point(10, 762);
+            this.btn_Reset.Margin = new System.Windows.Forms.Padding(10, 0, 0, 10);
+            this.btn_Reset.Name = "btn_Reset";
+            this.btn_Reset.Size = new System.Drawing.Size(140, 115);
+            this.btn_Reset.TabIndex = 324;
+            this.btn_Reset.Text = "RESET";
+            this.btn_Reset.UseVisualStyleBackColor = false;
+            this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
+            // 
             // VwManual
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.DimGray;
+            this.Controls.Add(this.btn_Reset);
             this.Controls.Add(this.pnl_View);
             this.Controls.Add(this.pnl_SubMenu);
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -325,5 +343,6 @@ namespace SW25.GUI
         private SwComponent.ExRadioButton rdb_Dryer;
         private SwComponent.ExRadioButton rdb_Dressing;
         private SwComponent.ExRadioButton rdb_Table;
+        private System.Windows.Forms.Button btn_Reset;
     }
 }

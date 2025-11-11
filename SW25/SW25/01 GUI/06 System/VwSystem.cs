@@ -59,6 +59,7 @@ namespace SW25.GUI
         {
             rdb_DIO.Checked = true;
             _view.Show(EView.DIO);
+            btn_Save.Visible = false;
         }
 
         public void Close()
@@ -91,6 +92,14 @@ namespace SW25.GUI
             if (sender is RadioButton rdb && rdb.Checked)
             {
                 _view.Show((EView)rdb.Tag);
+                if((EView)rdb.Tag == EView.DIO)
+                {
+                    btn_Save.Visible = false;
+                }
+                else
+                {
+                    btn_Save.Visible = true;
+                }
             }
         }
 
@@ -109,8 +118,11 @@ namespace SW25.GUI
                     break;
                 case EView.PROBE:
                     Probe.Manager.Save();
-                    break; 
-                
+                    break;
+                //case EView.LASER:
+                //    Laser.Manager.Save();
+                //    break;
+                    
             }
 
             if (!isSkip)

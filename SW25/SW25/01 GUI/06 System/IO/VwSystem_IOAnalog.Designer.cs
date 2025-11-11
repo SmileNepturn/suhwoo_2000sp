@@ -31,6 +31,7 @@ namespace SW25.GUI
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VwSystem_IOAnalog));
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.pnl_Cur14 = new System.Windows.Forms.Panel();
             this.lbl_Cur14 = new System.Windows.Forms.Label();
@@ -189,6 +190,9 @@ namespace SW25.GUI
             this.label1 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label39 = new System.Windows.Forms.Label();
+            this.lbl_Count = new System.Windows.Forms.Label();
+            this.btn_Next = new System.Windows.Forms.Button();
+            this.btn_Prev = new System.Windows.Forms.Button();
             this.pnl_Base.SuspendLayout();
             this.pnl_Cur14.SuspendLayout();
             this.pnl_Cur13.SuspendLayout();
@@ -262,7 +266,7 @@ namespace SW25.GUI
             this.pnl_Base.Controls.Add(this.label1);
             this.pnl_Base.Controls.Add(this.label5);
             this.pnl_Base.Controls.Add(this.label39);
-            this.pnl_Base.Location = new System.Drawing.Point(100, 10);
+            this.pnl_Base.Location = new System.Drawing.Point(46, 10);
             this.pnl_Base.Name = "pnl_Base";
             this.pnl_Base.Size = new System.Drawing.Size(1375, 900);
             this.pnl_Base.TabIndex = 360;
@@ -2617,10 +2621,55 @@ namespace SW25.GUI
             this.label39.Text = "LIST";
             this.label39.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // lbl_Count
+            // 
+            this.lbl_Count.Font = new System.Drawing.Font("Arial", 13F);
+            this.lbl_Count.Location = new System.Drawing.Point(1453, 440);
+            this.lbl_Count.Name = "lbl_Count";
+            this.lbl_Count.Size = new System.Drawing.Size(95, 32);
+            this.lbl_Count.TabIndex = 363;
+            this.lbl_Count.Text = "00/00";
+            this.lbl_Count.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // btn_Next
+            // 
+            this.btn_Next.BackColor = System.Drawing.Color.DimGray;
+            this.btn_Next.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Next.FlatAppearance.BorderSize = 2;
+            this.btn_Next.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Next.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Next.ForeColor = System.Drawing.Color.White;
+            this.btn_Next.Image = ((System.Drawing.Image)(resources.GetObject("btn_Next.Image")));
+            this.btn_Next.Location = new System.Drawing.Point(1453, 820);
+            this.btn_Next.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_Next.Name = "btn_Next";
+            this.btn_Next.Size = new System.Drawing.Size(95, 90);
+            this.btn_Next.TabIndex = 362;
+            this.btn_Next.UseVisualStyleBackColor = false;
+            // 
+            // btn_Prev
+            // 
+            this.btn_Prev.BackColor = System.Drawing.Color.DimGray;
+            this.btn_Prev.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_Prev.FlatAppearance.BorderSize = 2;
+            this.btn_Prev.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Prev.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.btn_Prev.ForeColor = System.Drawing.Color.White;
+            this.btn_Prev.Image = ((System.Drawing.Image)(resources.GetObject("btn_Prev.Image")));
+            this.btn_Prev.Location = new System.Drawing.Point(1453, 10);
+            this.btn_Prev.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_Prev.Name = "btn_Prev";
+            this.btn_Prev.Size = new System.Drawing.Size(95, 90);
+            this.btn_Prev.TabIndex = 361;
+            this.btn_Prev.UseVisualStyleBackColor = false;
+            // 
             // VwSystem_IOAnalog
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.Controls.Add(this.lbl_Count);
+            this.Controls.Add(this.btn_Next);
+            this.Controls.Add(this.btn_Prev);
             this.Controls.Add(this.pnl_Base);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -2836,5 +2885,8 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_On0;
         private SwComponent.ExTextBox txt_On0;
         private System.Windows.Forms.Button btn_Off0;
+        private System.Windows.Forms.Label lbl_Count;
+        private System.Windows.Forms.Button btn_Next;
+        private System.Windows.Forms.Button btn_Prev;
     }
 }

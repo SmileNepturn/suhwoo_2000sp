@@ -516,10 +516,12 @@ namespace SW25
             // Login한 Level이 변경되었다면
             if (_oldLevel != Data.Level)
             {
-                lbl_Level.Text = Data.Level.ToString();
-                lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
+                btn_Login.Text = Data.Level.ToString();
+                btn_Login.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
 
                 _Level();
+
+                _oldLevel = Data.Level;
             }
 
             Gem_Connection();

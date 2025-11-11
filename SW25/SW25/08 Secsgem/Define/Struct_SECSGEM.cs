@@ -84,16 +84,16 @@ public class SECSGEM_STRIP_DATA
     public int nUnit_RIGHT_Work_Start_Cnt;// 해당 공정에 투입된 Strup Count
     public int nUnit_RIGHT_Work_End_Cnt; // 해당 공정에 배출된 Strip count
     public int nTable_Work_Location;// 1- Right Table , 2- Right Table , 3- Right after Right 
-    public double[,] fMeasure_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
+    public double[,] fMeasure_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
     public double[,] fMeasure_EMC_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];
     public int[] nMeasure_Count = new int[7];// 측정 갯수 확인 필요
-    public double[] fMeasure_Min_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Max_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Avr_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Ttv_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Min_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Max_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_Avr_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
+    public double[] fMeasure_Min_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Max_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Avr_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Ttv_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Min_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Max_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_Avr_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
     public double[,] fMeasure_Wheel_Left_Thick  = new double[2, 4];// 0-Before(1'st, 2'nd,3'rd, Total), 1-After(1'st, 2'nd,3'rd, Total)
     public double[,] fMeasure_Wheel_Right_Thick = new double[2, 4];// 0-Before(1'st, 2'nd,3'rd, Total), 1-After(1'st, 2'nd,3'rd, Total)
     public double[,] fMeasure_Dress_Left_Thick  = new double[2, 4];// 0-Before(1'st, 2'nd,3'rd, Total), 1-After(1'st, 2'nd,3'rd, Total)
@@ -115,15 +115,15 @@ public class SECSGEM_STRIP_DATA
     public int fDF_New_Use;// DF 사용 Mode 0 : Use, 1: NotUse
     public int nDF_User_Mode;// DF 사용 Mode 0: Max,1: Avr
     public int nDF_User_New_Mode;// Host 에서 받은 DF 사용 Mode 0 : Max,1: Avr
-    public double[,] fMeasure_New_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
-    public double[] fMeasure_New_Min_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_New_Max_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_New_Avr_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
+    public double[,] fMeasure_New_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
+    public double[] fMeasure_New_Min_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
+    public double[] fMeasure_New_Max_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
+    public double[] fMeasure_New_Avr_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
 
-    public double[,] fMeasure_New_EMC_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
-    public double[] fMeasure_New_Min_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_New_Max_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
-    public double[] fMeasure_New_Avr_EMC_Data = new double[7];// 0-DF, 1- Befor, 2- Onepoint, 3- Second_Point,4 - after,5-R_Befor, 6- R_After
+    public double[,] fMeasure_New_EMC_Data = new double[7, 100/*GV.STRIP_MEASURE_POINT_MAX*//*20*/];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
+    public double[] fMeasure_New_Min_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_New_Max_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
+    public double[] fMeasure_New_Avr_EMC_Data = new double[7];// 0-DF, 1- Before, 2- Onepoint, 3- Second_Point,4 - after,5-R_Before, 6- R_After
 
 
     public int nStrip_Insp_Result; // 비전 검사 Data 1- Good, ~~NG
@@ -328,7 +328,7 @@ public class SECSGEM_STRIP_DATA
 // 5  - Onp Picker 가 Strip Pickup 하여 진공 센서 On 후
 
 // 6  - Left Chuck 이 Strip 진공 센서 On 후
-// 7  - Left Strip Befor Measure  후 
+// 7  - Left Strip Before Measure  후 
 //      Grinding CEID
 // 8  - Left Strip OnePoint Measure  후
 //      redoing 
@@ -338,7 +338,7 @@ public class SECSGEM_STRIP_DATA
 // 11 - Left Table Strip 를 Pick'Up 후
 
 // 12 - Right Chuck 이 Strip 진공 센서 On 후
-// 13 - Right Strip Befor Measure  후
+// 13 - Right Strip Before Measure  후
 //      Grinding CEID 
 // 14 - Right Strip OnePoint Measure  후
 // 15 - Right Strip SecondPoint Measure  후

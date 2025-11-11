@@ -139,14 +139,51 @@ namespace SW25.Sequence
 
         #region Work
 
+
         private void _Work_Standby()
         {
-            if (State == EState.ToSTOP)
+            if (State == EState.ToSTOP)             // Stop 상태면 진행하는 작업이 없다.
             {
                 _Null();
                 return;
             }
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if ( StripMgr.IsStripExist((int)_seq)  )
+                {
+                    //
+                    // 현재 Conveyor Rail의 위치가 InRail 위치가 아니라면 InRail 위치로 이동 시켜준다. (Interlock check 필요)
+                    if (Check_InRailPosition())
+                    {
+                        _work = _Work_WaitExist;                    // 이미 Inrail 위치라면 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitExist");
+                    }
+                    else
+                    {
+                        _work = _Work_MoveUnload;                   // InRail로 Unloading 하는 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> MovUnload");
+                    }
+                }
+                else
+                {
+                    // 현재 Conveyor Rail의 위치가 Loading 받는 위치가 아니라면  Loading 위치로 이동 시켜준다. (Interlock check 필요)
+                    if (Check_WaitPosition())
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+
+            }
         }
+
 
         private void _Work_Manual()
         {
@@ -179,6 +216,44 @@ namespace SW25.Sequence
                     break;
             }
         }
+
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // 상위 물류에서 loading 가능하다는 신호가 감지되면
+            if ( Check_EnableLoading() )
+            {
+                _work = _Work_Loading;                  // 자재를 받아들이는 곳으로 간다.
+                _Log("[WORK] WaitEmpty -> Loading");
+            }
+
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+
+            // Strip Data가 존재하지않고
+            if ( StripMgr.IsStripExist((int)_seq) )
+            {
+                // 상위 물류에서 loading 가능하다는 신호가 감지되면
+                if ( Check_EnableUnloading() )
+                {
+                    _work = _Work_Loading;                  // 자재를 받아들이는 곳으로 간다.
+                    _Log("[WORK] WaitEmpty -> Loading");
+                }
+
+            }
+
+        }
+
+
 
 
         /// <summary>
@@ -425,10 +500,11 @@ namespace SW25.Sequence
                 case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
                     {
                         Data.CurSequence[_seq] = EManual.INCONV_WAIT; // FmMain 화면 표시를 위함
+
                         // 이동 명령 지령
-                        _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y2);
-                        _MoveF(_axY2, PosSystem.Handler.InConv_Wait_Y2);
-                        _MoveF(_axBY, PosSystem.Handler.InConv_Wait_BY);
+                        _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y1);    // Rail 폭
+                        _MoveF(_axY2, PosSystem.Handler.InConv_Wait_Y2);    // Rail 위치
+                        _MoveF(_axBY, PosSystem.Handler.InConv_Wait_BY);    // Barcode Y축 대기위치
                         _step++;
                         break;
                     }

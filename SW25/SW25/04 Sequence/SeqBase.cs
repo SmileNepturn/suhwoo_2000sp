@@ -149,7 +149,20 @@ namespace SW25.Sequence
         /// <summary>
         /// DryRun 진행시 Strip이 있는지 여부 표시
         /// </summary>
-        protected bool _DryRunStrip = false;        
+        protected bool _DryRunStrip = false;
+
+
+        // Loading 관련
+        protected bool _LoadingFlag = false;        // loading 가능하다는 Signal 
+        public void SetLoadFlag(bool bFlag) => _LoadingFlag = bFlag;      // Flag 지정
+        public bool GetLoadFlag() => _LoadingFlag;      // Flag 조회
+
+        // UnLoading 관련
+        protected bool _UnloadingFlag = false;        // Unloading 가능하다는 Signal 
+        public void SetUnloadFlag(bool bFlag) => _UnloadingFlag = bFlag;      // Flag 지정
+        public bool GetUnloadFlag() => _UnloadingFlag;      // Flag 조회
+
+
 
 
         /// <summary>

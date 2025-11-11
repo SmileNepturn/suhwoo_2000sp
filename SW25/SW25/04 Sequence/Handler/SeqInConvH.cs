@@ -43,7 +43,7 @@ namespace SW25.Sequence
         private EAx _axY1 = EAx.IN_CONV_Y1;          // Y1 : Conveyor 폭 조절 출
         private EAx _axY2 = EAx.IN_CONV_Y2;          // Y2 : Conveyor 위치 Shift 이동 축
         private EAx _axR1 = EAx.IN_CONV_R1;          // R1 : Conveyor 회전 Master 축
-        // private EAx _axR2 = EAx.IN_CONV_R2;          // R2 : Conveyor 회전 Slave 축
+        // private EAx _axR2 = EAx.IN_CONV_R2;       // R2 : Conveyor 회전 Slave 축
         private EAx _axBY = EAx.IN_CONV_BY;          // BY : BCR 이동 Y축
 
         private Stopwatch _tmrLoading = new Stopwatch();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간
@@ -53,6 +53,16 @@ namespace SW25.Sequence
 
         // 연계된  module 참조용
         private SeqInRail _pSeqInRail;              // InRail 참조용
+
+
+        //// Loading 관련
+        //private bool _EnableLoadingFlag = false;        // Upper 물류가 loading 가능하다는 Signal 
+        //public void SetEnablLoading(bool bFlag) => _EnableLoadingFlag = bFlag;      // Flag 지정
+
+
+        //// UnLoading 관련
+        //private bool _EnableUnLoadingFlag = false;        // InRail에서 Unloading 가능하다는 Signal 
+        //public void SetEnablUnLoading(bool bFlag) => _EnableUnLoadingFlag = bFlag;      // Flag 지정
 
 
 
@@ -178,6 +188,45 @@ namespace SW25.Sequence
             }
 
             return _BCRReasult;           // 정상적으로 바코드를 읽었는가 ?
+        }
+
+
+
+        /// <summary>
+        /// Rail의 위치가 Loading을 대기하는 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_WaitPosition()
+        {
+            return _IsStop(_axY2, PosSystem.Handler.InConv_Wait_Y2);        // Rail의 위치 체크
+        }
+
+        /// <summary>
+        /// Rail의 위치가 InRail로 Unloading하는 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_InRailPosition()
+        {
+            return _IsStop(_axY2, PosSystem.Handler.InConv_InRail_Y2);        // Rail의 위치 체크
+        }
+
+
+        /// <summary>
+        /// SMEMA를 통하여 Upper 에서 제품을 Loading할 수 있는지 여부 check
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_EnableLoading()
+        {
+            return _LoadingFlag;
+        }
+
+        /// <summary>
+        /// SMEMA를 통하여 Upper 에서 제품을 Loading할 수 있는지 여부 check
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_EnableUnloading()
+        {
+            return _UnloadingFlag;
         }
 
     }

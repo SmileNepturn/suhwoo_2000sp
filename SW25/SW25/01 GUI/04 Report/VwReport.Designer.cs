@@ -163,11 +163,11 @@ namespace SW25.GUI
             this.btn_Save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Save.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Save.ForeColor = System.Drawing.Color.Black;
-            this.btn_Save.Location = new System.Drawing.Point(10, 805);
+            this.btn_Save.Location = new System.Drawing.Point(10, 835);
             this.btn_Save.Margin = new System.Windows.Forms.Padding(20, 20, 0, 0);
             this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(142, 80);
-            this.btn_Save.TabIndex = 352;
+            this.btn_Save.Size = new System.Drawing.Size(140, 75);
+            this.btn_Save.TabIndex = 353;
             this.btn_Save.Text = "SAVE";
             this.btn_Save.UseVisualStyleBackColor = false;
             this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);

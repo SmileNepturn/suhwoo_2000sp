@@ -304,12 +304,12 @@ namespace SW25.GUI
             this.btn_Reset.BackColor = System.Drawing.Color.SteelBlue;
             this.btn_Reset.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Reset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Reset.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
+            this.btn_Reset.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Reset.ForeColor = System.Drawing.Color.Black;
-            this.btn_Reset.Location = new System.Drawing.Point(10, 762);
+            this.btn_Reset.Location = new System.Drawing.Point(10, 835);
             this.btn_Reset.Margin = new System.Windows.Forms.Padding(10, 0, 0, 10);
             this.btn_Reset.Name = "btn_Reset";
-            this.btn_Reset.Size = new System.Drawing.Size(140, 115);
+            this.btn_Reset.Size = new System.Drawing.Size(140, 75);
             this.btn_Reset.TabIndex = 324;
             this.btn_Reset.Text = "RESET";
             this.btn_Reset.UseVisualStyleBackColor = false;

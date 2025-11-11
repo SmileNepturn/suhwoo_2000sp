@@ -122,7 +122,6 @@ namespace SW25.GUI
 
         private void btn_Start_Click(object sender, EventArgs e)
         {
-            Data.IsButton[0] = true;
         }
     }
 }

@@ -1051,6 +1051,8 @@ namespace SW25
             { return; }
 
             sCarrierId = txtStrip_CarrierID.Text;
+            Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID = sCarrierId;
+
             cSecsGem.OnCarrierStarted(sCarrierId);
         }
 
@@ -1067,9 +1069,6 @@ namespace SW25
 
             sLotId = txtStrip_LOTID.Text;
             sCarrierId = txtStrip_CarrierID.Text;
-
-
-
         }
 
         private void btnStrip_CarrierEnd1_Click(object sender, EventArgs e)
@@ -1100,7 +1099,7 @@ namespace SW25
             { return; }
 
             sCarrierId = txtStrip_CarrierID.Text;
-            sLotId = txtStrip_LOTID.Text;
+            sLotId  = txtStrip_LOTID.Text;
             sSlotNo = txtStrip_SlotNo.Text;
             sGoodNg = txtStrip_GoodNg.Text;
             sunitNo = txtStrip_UnitNo.Text;

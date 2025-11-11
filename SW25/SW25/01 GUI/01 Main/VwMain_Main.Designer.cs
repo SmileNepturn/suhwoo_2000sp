@@ -214,7 +214,7 @@ namespace SW25.GUI
             // 
             // btn_Start
             // 
-            this.btn_Start.BackColor = System.Drawing.Color.LightGreen;
+            this.btn_Start.BackColor = System.Drawing.Color.PaleGreen;
             this.btn_Start.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btn_Start.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Start.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);

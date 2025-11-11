@@ -72,7 +72,7 @@ namespace SW25
         INRAIL_LOADING,         // InRail 제품을 받는 동장
         INRAIL_ALIGN,           // InRail 제품을 정위치로 정렬
         INRAIL_BARCODE,         // InRail 제품의 바코드를 읽는 작업
-        //INRAIL_UNLOADING,       // InRail 제품을 배출 위치로 이동 
+        INRAIL_UNLOADING,       // InRail 제품을 배출 위치로 이동 
 
         // Picker 1
         PICKER1_WAIT,               // Picker 1 대기 위치로 이동

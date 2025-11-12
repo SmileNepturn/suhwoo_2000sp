@@ -327,6 +327,12 @@
     <Compile Include="01 GUI\05 Option\VwOption_Handler.Designer.cs">
       <DependentUpon>VwOption_Handler.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOAnalog_Value.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="01 GUI\06 System\IO\VwSystem_IOAnalog_Value.Designer.cs">
+      <DependentUpon>VwSystem_IOAnalog_Value.cs</DependentUpon>
+    </Compile>
     <Compile Include="01 GUI\06 System\VwSystem_Master.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -949,6 +955,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\05 Option\VwOption_Handler.resx">
       <DependentUpon>VwOption_Handler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="01 GUI\06 System\IO\VwSystem_IOAnalog_Value.resx">
+      <DependentUpon>VwSystem_IOAnalog_Value.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\06 System\VwSystem_Master.resx">
       <DependentUpon>VwSystem_Master.cs</DependentUpon>

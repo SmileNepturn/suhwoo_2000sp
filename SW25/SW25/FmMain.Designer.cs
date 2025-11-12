@@ -41,8 +41,6 @@ namespace SW25
             this.lbl_Sub = new System.Windows.Forms.Label();
             this.lbl_Date = new System.Windows.Forms.Label();
             this.lbl_Ver = new System.Windows.Forms.Label();
-            this.btn_Login = new System.Windows.Forms.Button();
-            this.lbl_MainLogo = new System.Windows.Forms.Label();
             this.lbl_State = new System.Windows.Forms.Label();
             this.lbl_Level = new System.Windows.Forms.Label();
             this.rdb_Sett = new System.Windows.Forms.RadioButton();
@@ -51,6 +49,8 @@ namespace SW25
             this.pnl_Base = new System.Windows.Forms.Panel();
             this.tmrShutdown = new System.Windows.Forms.Timer(this.components);
             this.tmrUpdate = new System.Windows.Forms.Timer(this.components);
+            this.btn_Login = new System.Windows.Forms.Button();
+            this.lbl_MainLogo = new System.Windows.Forms.Label();
             this.pnl_Top.SuspendLayout();
             this.pnl_Base.SuspendLayout();
             this.SuspendLayout();
@@ -151,10 +151,10 @@ namespace SW25
             // 
             this.lbl_Gem_Connection.BackColor = System.Drawing.Color.LightCoral;
             this.lbl_Gem_Connection.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_Gem_Connection.Location = new System.Drawing.Point(1485, 72);
+            this.lbl_Gem_Connection.Location = new System.Drawing.Point(1536, 72);
             this.lbl_Gem_Connection.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.lbl_Gem_Connection.Name = "lbl_Gem_Connection";
-            this.lbl_Gem_Connection.Size = new System.Drawing.Size(200, 28);
+            this.lbl_Gem_Connection.Size = new System.Drawing.Size(149, 28);
             this.lbl_Gem_Connection.TabIndex = 8;
             this.lbl_Gem_Connection.Text = "Disconnected";
             this.lbl_Gem_Connection.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -163,10 +163,10 @@ namespace SW25
             // 
             this.lbl_Gem_Control.BackColor = System.Drawing.Color.LightCoral;
             this.lbl_Gem_Control.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_Gem_Control.Location = new System.Drawing.Point(1485, 41);
+            this.lbl_Gem_Control.Location = new System.Drawing.Point(1536, 41);
             this.lbl_Gem_Control.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.lbl_Gem_Control.Name = "lbl_Gem_Control";
-            this.lbl_Gem_Control.Size = new System.Drawing.Size(200, 28);
+            this.lbl_Gem_Control.Size = new System.Drawing.Size(149, 28);
             this.lbl_Gem_Control.TabIndex = 9;
             this.lbl_Gem_Control.Text = "Offline";
             this.lbl_Gem_Control.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -187,9 +187,9 @@ namespace SW25
             // 
             this.lbl_Date.BackColor = System.Drawing.Color.White;
             this.lbl_Date.Font = new System.Drawing.Font("Arial Black", 9F);
-            this.lbl_Date.Location = new System.Drawing.Point(1485, 10);
+            this.lbl_Date.Location = new System.Drawing.Point(1536, 10);
             this.lbl_Date.Name = "lbl_Date";
-            this.lbl_Date.Size = new System.Drawing.Size(200, 28);
+            this.lbl_Date.Size = new System.Drawing.Size(149, 28);
             this.lbl_Date.TabIndex = 0;
             this.lbl_Date.Text = "2025-04-02 16:12:00";
             this.lbl_Date.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -205,37 +205,6 @@ namespace SW25
             this.lbl_Ver.TabIndex = 5;
             this.lbl_Ver.Text = "ver 1.0";
             this.lbl_Ver.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btn_Login
-            // 
-            this.btn_Login.BackColor = System.Drawing.Color.Gainsboro;
-            this.btn_Login.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btn_Login.FlatAppearance.BorderSize = 2;
-            this.btn_Login.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Login.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
-            this.btn_Login.ForeColor = System.Drawing.Color.Black;
-            this.btn_Login.Image = ((System.Drawing.Image)(resources.GetObject("btn_Login.Image")));
-            this.btn_Login.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Login.Location = new System.Drawing.Point(1692, 10);
-            this.btn_Login.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
-            this.btn_Login.Name = "btn_Login";
-            this.btn_Login.Size = new System.Drawing.Size(196, 90);
-            this.btn_Login.TabIndex = 0;
-            this.btn_Login.Text = "Operator";
-            this.btn_Login.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btn_Login.UseVisualStyleBackColor = false;
-            this.btn_Login.Click += new System.EventHandler(this.btn_Login_Click);
-            // 
-            // lbl_MainLogo
-            // 
-            this.lbl_MainLogo.BackColor = System.Drawing.Color.White;
-            this.lbl_MainLogo.Font = new System.Drawing.Font("Arial Black", 10F);
-            this.lbl_MainLogo.Image = ((System.Drawing.Image)(resources.GetObject("lbl_MainLogo.Image")));
-            this.lbl_MainLogo.Location = new System.Drawing.Point(10, 10);
-            this.lbl_MainLogo.Name = "lbl_MainLogo";
-            this.lbl_MainLogo.Size = new System.Drawing.Size(200, 90);
-            this.lbl_MainLogo.TabIndex = 0;
-            this.lbl_MainLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lbl_State
             // 
@@ -260,6 +229,7 @@ namespace SW25
             this.lbl_Level.TabIndex = 4;
             this.lbl_Level.Text = "Operator";
             this.lbl_Level.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lbl_Level.Visible = false;
             // 
             // rdb_Sett
             // 
@@ -339,6 +309,37 @@ namespace SW25
             // 
             this.tmrUpdate.Interval = 1000;
             this.tmrUpdate.Tick += new System.EventHandler(this.tmrUpdate_Tick);
+            // 
+            // btn_Login
+            // 
+            this.btn_Login.BackColor = System.Drawing.Color.Gainsboro;
+            this.btn_Login.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btn_Login.FlatAppearance.BorderSize = 2;
+            this.btn_Login.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Login.Font = new System.Drawing.Font("Arial Black", 15F, System.Drawing.FontStyle.Bold);
+            this.btn_Login.ForeColor = System.Drawing.Color.Black;
+            this.btn_Login.Image = ((System.Drawing.Image)(resources.GetObject("btn_Login.Image")));
+            this.btn_Login.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Login.Location = new System.Drawing.Point(1692, 10);
+            this.btn_Login.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_Login.Name = "btn_Login";
+            this.btn_Login.Size = new System.Drawing.Size(196, 90);
+            this.btn_Login.TabIndex = 0;
+            this.btn_Login.Text = "Operator";
+            this.btn_Login.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btn_Login.UseVisualStyleBackColor = false;
+            this.btn_Login.Click += new System.EventHandler(this.btn_Login_Click);
+            // 
+            // lbl_MainLogo
+            // 
+            this.lbl_MainLogo.BackColor = System.Drawing.Color.White;
+            this.lbl_MainLogo.Font = new System.Drawing.Font("Arial Black", 10F);
+            this.lbl_MainLogo.Image = ((System.Drawing.Image)(resources.GetObject("lbl_MainLogo.Image")));
+            this.lbl_MainLogo.Location = new System.Drawing.Point(10, 10);
+            this.lbl_MainLogo.Name = "lbl_MainLogo";
+            this.lbl_MainLogo.Size = new System.Drawing.Size(200, 90);
+            this.lbl_MainLogo.TabIndex = 0;
+            this.lbl_MainLogo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FmMain
             // 

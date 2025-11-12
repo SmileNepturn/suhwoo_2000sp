@@ -206,6 +206,7 @@ namespace SW25.GUI
         private string _dieMapFolderPath = @"D:\Suhwoo\SG2000SP\DieMap";  // DieMap 저장 폴더
         private string _currentFilePath = "";                             // 현재 열려있는 파일 경로
         private bool _isModified = false;                                 // 수정 여부 플래그
+        private bool _isUpdatingUI = false;                               // UI 업데이트 중 이벤트 무시 플래그
 
         // 상수 정의
         private const string DIEMAP_FOLDER = @"D:\Suhwoo\SG2000SP\DieMap";
@@ -649,61 +650,61 @@ namespace SW25.GUI
         // ==================== Save/Load 메서드 ====================
         private void Btn_SaveMap_Click(object sender, EventArgs e)
         {
-            SaveFileDialog saveDialog = new SaveFileDialog();
-            saveDialog.Filter = "Die Map Recipe Files (*.dmr)|*.dmr|All files (*.*)|*.*";
-            saveDialog.Title = "Save Die Map Recipe";
-            saveDialog.FileName = $"DieMap_{DateTime.Now:yyyyMMdd_HHmmss}.dmr";
-
-            if (saveDialog.ShowDialog() == DialogResult.OK)
+            // 현재 로드된 파일이 없으면 메시지 표시
+            if (string.IsNullOrEmpty(_currentFilePath))
             {
-                try
+                MessageManager.ShowNotice(EMessageType.WARNING, "파일이 선택되지 않았습니다. 먼저 파일을 로드하거나 생성해주세요.");
+                return;
+            }
+
+            try
+            {
+                // 현재 레시피 데이터 생성
+                _currentRecipe.Name = Path.GetFileNameWithoutExtension(_currentFilePath);
+                _currentRecipe.CreatedDate = DateTime.Now;
+                _currentRecipe.BaseWidth = _baseWidthMM;
+                _currentRecipe.BaseHeight = _baseHeightMM;
+                _currentRecipe.Groups.Clear();
+
+                // 현재 그룹 정보 복사
+                foreach (var group in _dieGroups)
                 {
-                    // 현재 레시피 데이터 생성
-                    _currentRecipe.Name = Path.GetFileNameWithoutExtension(saveDialog.FileName);
-                    _currentRecipe.CreatedDate = DateTime.Now;
-                    _currentRecipe.BaseWidth = _baseWidthMM;
-                    _currentRecipe.BaseHeight = _baseHeightMM;
-                    _currentRecipe.Groups.Clear();
-
-                    // 현재 그룹 정보 복사
-                    foreach (var group in _dieGroups)
+                    DieGroup newGroup = new DieGroup(group.Id, group.Name)
                     {
-                        DieGroup newGroup = new DieGroup(group.Id, group.Name)
-                        {
-                            Origin = group.Origin,
-                            Color = group.Color,
-                            DieCount = group.DieCount,
-                            ReplicationRows = group.ReplicationRows,
-                            ReplicationCols = group.ReplicationCols,
-                            ReplicationDistanceX = group.ReplicationDistanceX,
-                            ReplicationDistanceY = group.ReplicationDistanceY,
-                            OffsetX = group.OffsetX,
-                            OffsetY = group.OffsetY
-                        };
+                        Origin = group.Origin,
+                        Color = group.Color,
+                        DieCount = group.DieCount,
+                        ReplicationRows = group.ReplicationRows,
+                        ReplicationCols = group.ReplicationCols,
+                        ReplicationDistanceX = group.ReplicationDistanceX,
+                        ReplicationDistanceY = group.ReplicationDistanceY,
+                        OffsetX = group.OffsetX,
+                        OffsetY = group.OffsetY
+                    };
 
-                        // Die Layouts 복사
-                        foreach (var layout in group.DieLayouts)
-                        {
-                            newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
-                        }
-
-                        // Instance Settings 복사 (각 인스턴스의 개별 설정)
-                        foreach (var instanceSetting in group.InstanceSettings)
-                        {
-                            newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
-                        }
-
-                        _currentRecipe.Groups.Add(newGroup);
+                    // Die Layouts 복사
+                    foreach (var layout in group.DieLayouts)
+                    {
+                        newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                     }
 
-                    // JSON 파일로 저장
-                    string json = SerializeToJson(_currentRecipe);
-                    File.WriteAllText(saveDialog.FileName, json);
+                    // Instance Settings 복사 (각 인스턴스의 개별 설정)
+                    foreach (var instanceSetting in group.InstanceSettings)
+                    {
+                        newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
+                    }
+
+                    _currentRecipe.Groups.Add(newGroup);
                 }
-                catch (Exception ex)
-                {
-                    MessageManager.ShowNotice(EMessageType.ERROR, $"Error saving Die Map Recipe: {ex.Message}");
-                }
+
+                // JSON 파일로 저장 (현재 파일 경로에 덮어쓰기)
+                string json = SerializeToJson(_currentRecipe);
+                File.WriteAllText(_currentFilePath, json);
+                MessageManager.ShowNotice(EMessageType.NOTICE, "파일이 저장되었습니다.");
+            }
+            catch (Exception ex)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error saving Die Map Recipe: {ex.Message}");
             }
         }
 
@@ -1114,7 +1115,7 @@ namespace SW25.GUI
         /// <summary>
         /// Die Count Update 버튼 클릭
         /// </summary>
-        private void Btn_UpdateDieCount_Click(object sender, EventArgs e)
+        private async void Btn_UpdateDieCount_Click(object sender, EventArgs e)
         {
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
             {
@@ -1131,15 +1132,12 @@ namespace SW25.GUI
                 // ✅ Phase 1: DieCount 감소 시 경고 메시지
                 if (newDieCount < currentCount)
                 {
-                    DialogResult result = MessageBox.Show(
+                    bool result = await MessageManager.ShowDialogAsync(
                         $"Die 개수를 {currentCount}개에서 {newDieCount}개로 감소합니다.\n\n" +
                         $"({currentCount - newDieCount}개의 Die 데이터가 삭제됩니다.)\n\n" +
-                        $"계속하시겠습니까?",
-                        "Die Count 변경 확인",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Warning);
+                        $"계속하시겠습니까?");
 
-                    if (result != DialogResult.Yes)
+                    if (!result)
                         return;  // 취소
                 }
 
@@ -1183,20 +1181,28 @@ namespace SW25.GUI
         /// </summary>
         private void UpdateDieLayoutGrid(DieGroup group)
         {
-            dgv_DieLayout.Rows.Clear();
-
-            if (group == null || group.DieLayouts == null)
-                return;
-
-            foreach (var layout in group.DieLayouts)
+            _isUpdatingUI = true;
+            try
             {
-                int rowIndex = dgv_DieLayout.Rows.Add();
-                dgv_DieLayout.Rows[rowIndex].Cells[0].Value = layout.Index;
-                dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
-                dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F2");
-                dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F2");
-                dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F2");
-                dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F2");
+                dgv_DieLayout.Rows.Clear();
+
+                if (group == null || group.DieLayouts == null)
+                    return;
+
+                foreach (var layout in group.DieLayouts)
+                {
+                    int rowIndex = dgv_DieLayout.Rows.Add();
+                    dgv_DieLayout.Rows[rowIndex].Cells[0].Value = layout.Index;
+                    dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
+                    dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F3");
+                    dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F3");
+                    dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F3");
+                    dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F3");
+                }
+            }
+            finally
+            {
+                _isUpdatingUI = false;
             }
         }
 
@@ -1219,6 +1225,10 @@ namespace SW25.GUI
         /// </summary>
         private void Dgv_DieLayout_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            // UI 업데이트 중에는 이벤트 무시
+            if (_isUpdatingUI)
+                return;
+
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
                 return;
 
@@ -1276,6 +1286,10 @@ namespace SW25.GUI
         /// </summary>
         private void Dgv_GroupSettings_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            // UI 업데이트 중에는 이벤트 무시
+            if (_isUpdatingUI)
+                return;
+
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
                 return;
 
@@ -1385,7 +1399,7 @@ namespace SW25.GUI
         /// <summary>
         /// Group Replication 적용 버튼 클릭
         /// </summary>
-        private void Btn_ApplyReplication_Click(object sender, EventArgs e)
+        private async void Btn_ApplyReplication_Click(object sender, EventArgs e)
         {
             if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
             {
@@ -1402,22 +1416,6 @@ namespace SW25.GUI
                 int repCols = (int)nud_RepCols.Value;
                 int newCount = repRows * repCols;
                 int oldCount = selectedGroup.ReplicationRows * selectedGroup.ReplicationCols;
-
-                // ✅ Phase 1: Replication 감소 시 경고 메시지
-                if (newCount < oldCount)
-                {
-                    DialogResult result = MessageBox.Show(
-                        $"복제 설정을 변경합니다.\n\n" +
-                        $"인스턴스 개수: {oldCount}개 → {newCount}개\n\n" +
-                        $"초과 인스턴스의 설정값이 삭제됩니다.\n" +
-                        $"계속하시겠습니까?",
-                        "복제 설정 변경 확인",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Warning);
-
-                    if (result != DialogResult.Yes)
-                        return;  // 취소
-                }
 
                 // Replication 설정 적용
                 selectedGroup.ReplicationRows = repRows;
@@ -1478,11 +1476,14 @@ namespace SW25.GUI
         /// </summary>
         private void UpdateGroupSettingsGrid()
         {
-            // Grid를 초기화
-            dgv_GroupSettings.Rows.Clear();
+            _isUpdatingUI = true;
+            try
+            {
+                // Grid를 초기화
+                dgv_GroupSettings.Rows.Clear();
 
-            if (_dieGroups == null || _dieGroups.Count == 0)
-                return;
+                if (_dieGroups == null || _dieGroups.Count == 0)
+                    return;
 
             // 모든 그룹의 인스턴스들을 Grid에 추가
             for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
@@ -1547,6 +1548,11 @@ namespace SW25.GUI
                 {
                     row.Height = 25;  // 행 높이를 25px로 설정
                 }
+            }
+            }
+            finally
+            {
+                _isUpdatingUI = false;
             }
         }
 
@@ -1662,13 +1668,9 @@ namespace SW25.GUI
                     Directory.CreateDirectory(_dieMapFolderPath);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    $"DieMap 폴더 생성 실패:\n{ex.Message}",
-                    "폴더 생성 오류",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageManager.ShowError();
             }
         }
 
@@ -1687,18 +1689,15 @@ namespace SW25.GUI
         /// <summary>
         /// 새 DieMap 파일 생성
         /// </summary>
-        private void Btn_NewMap_Click(object sender, EventArgs e)
+        private async void Btn_NewMap_Click(object sender, EventArgs e)
         {
             // 1. 현재 파일 수정 여부 확인
             if (_isModified)
             {
-                DialogResult result = MessageBox.Show(
-                    "저장되지 않은 변경사항이 있습니다.\n저장하시겠습니까?",
-                    "저장 확인",
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Question);
+                bool result = await MessageManager.ShowDialogAsync(
+                    "There are unsaved changes.\nDo you want to save?");
 
-                if (result == DialogResult.Yes)
+                if (result)
                 {
                     // 현재 파일이 있으면 저장, 없으면 SaveAs
                     if (!string.IsNullOrEmpty(_currentFilePath))
@@ -1706,42 +1705,32 @@ namespace SW25.GUI
                     else
                         Btn_SaveAsMap_Click(null, null);
                 }
-                else if (result == DialogResult.Cancel)
-                    return;
+                else
+                {
+                    // 사용자가 "아니오"를 선택한 경우: 계속 진행 (저장하지 않음)
+                    // 사용자가 취소를 선택했었던 경우도 여기서 처리
+                }
             }
 
             // 2. 새 파일명 입력 받기
-            string fileName = PromptForFileName("새 DieMap 파일명 입력");
+            string fileName = PromptForFileName("Enter new DieMap file name");
             if (string.IsNullOrWhiteSpace(fileName))
                 return;
 
-            // 3. 메모리 초기화
-            _dieGroups.Clear();
-            _selectedGroupIndex = -1;
+            // 3. 초기화
             _currentRecipe = new DieMapRecipe { Name = fileName };
-            _currentFilePath = "";  // 아직 저장되지 않음
+            _currentFilePath = Path.Combine(_dieMapFolderPath, fileName + ".dmr");
             _isModified = false;
-
-            // 4. 초기 그룹 추가
-            DieGroup initialGroup = new DieGroup(0, "Group1");
-            _dieGroups.Add(initialGroup);
             _currentGroupId = 1;
             _selectedGroupIndex = 0;
 
-            // 5. UI 초기화
-            RefreshGroupListBox();
-            UpdateDieLayoutGrid(initialGroup);
-            UpdateGroupSettingsGrid();
-            panel_DieMap.Invalidate();
+            // 4. 파일 저장
+            SaveCurrentMap();
 
-            // 6. 타이틀 업데이트
-            UpdateWindowTitle(fileName + " (저장되지 않음)");
+            // 5. 타이틀 업데이트
+            UpdateWindowTitle(fileName);
 
-            MessageBox.Show(
-                $"새 DieMap 프로젝트가 생성되었습니다.\n\nName: {fileName}",
-                "생성 완료",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            RefreshFileList();
         }
 
         /// <summary>
@@ -1749,62 +1738,100 @@ namespace SW25.GUI
         /// </summary>
         private string PromptForFileName(string prompt)
         {
-            // InputDialog 폼 생성
+            // InputDialog 폼 생성 - UI 일관성을 위해 현재 테마 색상 적용
             Form promptForm = new Form()
             {
-                Text = prompt,
-                Width = 400,
-                Height = 150,
+                Text = "FILE INPUT",
+                Width = 520,
+                Height = 215,
                 StartPosition = FormStartPosition.CenterParent,
                 TopMost = true,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 MaximizeBox = false,
                 MinimizeBox = false,
-                BackColor = SystemColors.Control
+                BackColor = Color.WhiteSmoke,  // 전체 패널과 일치하는 배경색
+                Font = new Font("Arial", 10F)
             };
 
-            // 레이블 추가
+            // 헤더 레이블 추가 - 다른 섹션 헤더와 동일한 스타일
+            Label headerLabel = new Label()
+            {
+                Text = prompt,  // 매개변수로 받은 텍스트가 여기에 표시됨
+                Left = 10,
+                Top = 10,
+                Width = 480,
+                Height = 35,
+                BackColor = Color.DimGray,
+                ForeColor = Color.White,
+                Font = new Font("Arial Black", 12F, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(10, 0, 5, 0)
+            };
+
+            // 파일명 입력 레이블
             Label label = new Label()
             {
                 Text = "파일명 (확장자 제외):",
                 Left = 20,
-                Top = 20,
-                Width = 350,
-                Height = 20
+                Top = 55,
+                Width = 250,
+                Height = 25,
+                Font = new Font("Arial Black", 15F, FontStyle.Bold),
+                ForeColor = Color.Black,
+                TextAlign = ContentAlignment.MiddleLeft
             };
 
-            // 텍스트박스 추가
+            // 텍스트박스 추가 - 버튼과 동일한 스타일의 테두리
             TextBox textBox = new TextBox()
             {
                 Left = 20,
-                Top = 50,
-                Width = 350,
-                Height = 25
+                Top = 85,
+                Width = 460,
+                Height = 30,
+                Font = new Font("Arial", 15F),
+                BorderStyle = BorderStyle.Fixed3D,
+                BackColor = Color.White
             };
+            textBox.Focus();
 
-            // OK 버튼
+            // OK 버튼 - 기존 버튼 스타일과 일치
             Button okButton = new Button()
             {
                 Text = "OK",
-                Left = 220,
-                Top = 85,
-                Width = 75,
-                Height = 25,
-                DialogResult = DialogResult.OK
+                Left = 270,
+                Top = 130,
+                Width = 100,
+                Height = 35,
+                DialogResult = DialogResult.OK,
+                BackColor = Color.LightGray,
+                ForeColor = Color.Black,
+                Font = new Font("Arial Black", 11F, FontStyle.Bold),
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false
             };
+            okButton.FlatAppearance.BorderColor = Color.Black;
+            okButton.FlatAppearance.BorderSize = 2;
 
             // Cancel 버튼
             Button cancelButton = new Button()
             {
                 Text = "Cancel",
-                Left = 295,
-                Top = 85,
-                Width = 75,
-                Height = 25,
-                DialogResult = DialogResult.Cancel
+                Left = 380,
+                Top = 130,
+                Width = 100,
+                Height = 35,
+                DialogResult = DialogResult.Cancel,
+                BackColor = Color.LightGray,
+                ForeColor = Color.Black,
+                Font = new Font("Arial Black", 11F, FontStyle.Bold),
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false
             };
+            cancelButton.FlatAppearance.BorderColor = Color.Black;
+            cancelButton.FlatAppearance.BorderSize = 2;
 
             // 폼에 컨트롤 추가
+            promptForm.Controls.Add(headerLabel);
             promptForm.Controls.Add(label);
             promptForm.Controls.Add(textBox);
             promptForm.Controls.Add(okButton);
@@ -1828,6 +1855,12 @@ namespace SW25.GUI
             {
                 parentForm.Text = $"DieMap Editor - {fileName}";
             }
+
+            // label_DieMapTitle에 파일 이름 표시
+            if (label_DieMapTitle != null)
+            {
+                label_DieMapTitle.Text = fileName;
+            }
         }
 
         /// <summary>
@@ -1839,11 +1872,7 @@ namespace SW25.GUI
             {
                 if (!File.Exists(filePath))
                 {
-                    MessageBox.Show(
-                        $"파일을 찾을 수 없습니다:\n{filePath}",
-                        "파일 없음",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.WARNING, $"File not found:\n{filePath}");
                     return;
                 }
 
@@ -1853,11 +1882,7 @@ namespace SW25.GUI
 
                 if (recipe == null || recipe.Groups == null)
                 {
-                    MessageBox.Show(
-                        "파일 형식이 올바르지 않습니다.",
-                        "로드 실패",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.WARNING, "File format is invalid.");
                     return;
                 }
 
@@ -1877,40 +1902,38 @@ namespace SW25.GUI
                 // UI 업데이트
                 RefreshGroupListBox();
                 if (_dieGroups.Count > 0)
-                    UpdateDieLayoutGrid(_dieGroups[0]);
+                {
+                    // LoadGroupToUI를 호출하여 NumericUpDown들도 함께 업데이트
+                    LoadGroupToUI(0);
+                }
                 else
+                {
                     UpdateDieLayoutGrid(null);
+                    // NumericUpDown 초기화
+                    nud_DieCount.Value = 1;
+                    nud_RepRows.Value = 1;
+                    nud_RepCols.Value = 1;
+                }
                 UpdateGroupSettingsGrid();
                 panel_DieMap.Invalidate();
 
                 // 타이틀 업데이트
                 UpdateWindowTitle(Path.GetFileNameWithoutExtension(filePath));
 
-                MessageBox.Show(
-                    $"파일 로드 완료!\n\n" +
-                    $"파일: {Path.GetFileName(filePath)}\n" +
-                    $"그룹 개수: {recipe.Groups.Count}개",
-                    "로드 성공",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"파일 로드 실패:\n{ex.Message}",
-                    "오류",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.WARNING, $"File load failed:\n{ex.Message}");
             }
         }
 
         /// <summary>
         /// SaveAs 기능 (다른 이름으로 저장)
         /// </summary>
-        private void Btn_SaveAsMap_Click(object sender, EventArgs e)
+        private async void Btn_SaveAsMap_Click(object sender, EventArgs e)
         {
             // 1. 파일명 입력 받기
-            string newFileName = PromptForFileName("새 파일명 입력");
+            string newFileName = PromptForFileName("Enter new file name");
             if (string.IsNullOrWhiteSpace(newFileName))
                 return;
 
@@ -1922,14 +1945,11 @@ namespace SW25.GUI
             // 3. 파일 중복 확인
             if (File.Exists(newFilePath))
             {
-                DialogResult result = MessageBox.Show(
-                    $"'{Path.GetFileName(newFilePath)}' 파일이 이미 존재합니다.\n" +
-                    "덮어쓰시겠습니까?",
-                    "파일 존재",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                bool result = await MessageManager.ShowDialogAsync(
+                    $"'{Path.GetFileName(newFilePath)}' The file already exists.\n" +
+                    "Do you want to overwrite it?");
 
-                if (result != DialogResult.Yes)
+                if (!result)
                     return;
             }
 
@@ -1952,11 +1972,7 @@ namespace SW25.GUI
             {
                 if (string.IsNullOrEmpty(_currentFilePath))
                 {
-                    MessageBox.Show(
-                        "저장 경로가 설정되지 않았습니다.",
-                        "오류",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.WARNING, "The save path has not been set.");
                     return;
                 }
 
@@ -1971,21 +1987,10 @@ namespace SW25.GUI
 
                 _isModified = false;
 
-                MessageBox.Show(
-                    $"저장 완료!\n\n" +
-                    $"파일: {Path.GetFileName(_currentFilePath)}\n" +
-                    $"경로: {Path.GetDirectoryName(_currentFilePath)}",
-                    "저장 성공",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"저장 실패:\n{ex.Message}",
-                    "오류",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.WARNING, $"Save failed :\n{ex.Message}");
             }
         }
 
@@ -2008,25 +2013,23 @@ namespace SW25.GUI
         /// <summary>
         /// 새 파일 생성 버튼 클릭
         /// </summary>
-        private void Btn_NewFile_Click(object sender, EventArgs e)
+        private async void Btn_NewFile_Click(object sender, EventArgs e)
         {
             // 현재 파일 수정 여부 확인
             if (_isModified)
             {
-                DialogResult result = MessageBox.Show(
-                    "저장되지 않은 변경사항이 있습니다.\n저장하시겠습니까?",
-                    "저장 확인",
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Question);
+                bool result = await MessageManager.ShowDialogAsync("There are unsaved changes.\nDo you want to save?");
 
-                if (result == DialogResult.Yes)
+                if (result)
                     Btn_SaveMap_Click(null, null);
-                else if (result == DialogResult.Cancel)
-                    return;
+                else
+                {
+                    // 사용자가 "아니오"를 선택한 경우: 계속 진행 (저장하지 않음)
+                }
             }
 
             // 새 파일명 입력받기
-            string fileName = PromptForFileName("새 DieMap 파일명 입력");
+            string fileName = PromptForFileName("Enter new DieMap file name");
             if (string.IsNullOrWhiteSpace(fileName))
                 return;
 
@@ -2050,12 +2053,6 @@ namespace SW25.GUI
             // 타이틀 업데이트
             UpdateWindowTitle(fileName);
 
-            MessageBox.Show(
-                $"새 파일이 생성되었습니다.\n\n파일명: {fileName}\n\n저장 버튼을 클릭하여 저장하세요.",
-                "파일 생성",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
             RefreshFileList();
         }
 
@@ -2066,11 +2063,7 @@ namespace SW25.GUI
         {
             if (listBox_DieMapFiles.SelectedIndex < 0)
             {
-                MessageBox.Show(
-                    "열 파일을 선택하세요.",
-                    "파일 선택",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageManager.ShowNotice(EMessageType.NOTICE, "Select a file to open");
                 return;
             }
 
@@ -2080,9 +2073,9 @@ namespace SW25.GUI
         /// <summary>
         /// 다른 이름으로 저장 버튼 클릭
         /// </summary>
-        private void Btn_SaveAsFile_Click(object sender, EventArgs e)
+        private async void Btn_SaveAsFile_Click(object sender, EventArgs e)
         {
-            string newFileName = PromptForFileName("새 파일명 입력");
+            string newFileName = PromptForFileName("Enter new file name");
             if (string.IsNullOrWhiteSpace(newFileName))
                 return;
 
@@ -2093,13 +2086,10 @@ namespace SW25.GUI
             // 파일 중복 확인
             if (File.Exists(newFilePath))
             {
-                DialogResult result = MessageBox.Show(
-                    $"'{Path.GetFileName(newFilePath)}' 파일이 이미 존재합니다.\n덮어쓰시겠습니까?",
-                    "파일 존재",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                bool result = await MessageManager.ShowDialogAsync(
+                    $"'{Path.GetFileName(newFilePath)}' The file already exists.\nDo you want overwrite it?");
 
-                if (result != DialogResult.Yes)
+                if (!result)
                     return;
             }
 
@@ -2115,46 +2105,34 @@ namespace SW25.GUI
         /// <summary>
         /// 파일 삭제 버튼 클릭
         /// </summary>
-        private void Btn_DeleteFile_Click(object sender, EventArgs e)
+        private async void Btn_DeleteFile_Click(object sender, EventArgs e)
         {
             if (listBox_DieMapFiles.SelectedIndex < 0)
             {
-                MessageBox.Show(
-                    "삭제할 파일을 선택하세요.",
-                    "파일 선택",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageManager.ShowNotice(EMessageType.NOTICE, "Select the files to delete.");
                 return;
             }
 
             string fileName = listBox_DieMapFiles.SelectedItem.ToString();
             string filePath = Path.Combine(_dieMapFolderPath, fileName);
 
-            DialogResult result = MessageBox.Show(
-                $"'{fileName}' 파일을 삭제하시겠습니까?\n\n(이 작업은 되돌릴 수 없습니다.)",
-                "파일 삭제 확인",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
 
-            if (result == DialogResult.Yes)
+            bool result = await MessageManager.ShowDialogAsync(
+            $"'{fileName}' Would you like to delete the file(s)?\n\n(This action cannot be undone.)");
+
+            if (result)
             {
                 try
                 {
                     File.Delete(filePath);
                     RefreshFileList();
-                    MessageBox.Show(
-                        $"'{fileName}' 파일이 삭제되었습니다.",
-                        "삭제 완료",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    MessageManager.ShowNotice(EMessageType.NOTICE,
+                        $"'{fileName}' The file has been deleted.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(
-                        $"파일 삭제 실패:\n{ex.Message}",
-                        "오류",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageManager.ShowNotice(EMessageType.WARNING,
+                        $"File deletion failed :\n{ex.Message}");
                 }
             }
         }
@@ -2165,11 +2143,6 @@ namespace SW25.GUI
         private void Btn_RefreshList_Click(object sender, EventArgs e)
         {
             RefreshFileList();
-            MessageBox.Show(
-                "파일 목록을 새로고침했습니다.",
-                "새로고침",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
         }
 
         /// <summary>
@@ -2196,11 +2169,7 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"파일 목록 로드 실패:\n{ex.Message}",
-                    "오류",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageManager.ShowNotice(EMessageType.WARNING, $"파일 목록 로드 실패:\n{ex.Message}");
             }
         }
 

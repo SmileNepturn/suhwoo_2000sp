@@ -85,10 +85,10 @@ namespace SW25
                     {
                         if (data.nFormat == ITEM_FORMAT.OBJ)
                         {
-                            if (data.nID == (int)eSVID.Carrier_List_Read || data.nID == (int)eSVID.Carrier_List_Validate
-                                || data.nID == (int)eSVID.Carrier_List_Started || data.nID == (int)eSVID.Carrier_List_Complete
-                                || data.nID == (int)eSVID.Carrier_List_Reject || data.nID == (int)eSVID.Total_Carrier_List
-                                || data.nID == (int)eSVID.Proceed_Carrier_List || data.nID == (int)eSVID.Current_Lot_List)
+                            if (data.nID == (int)eSVID.Carrier_List_Read    || data.nID == (int)eSVID.Carrier_List_Validate
+                             || data.nID == (int)eSVID.Carrier_List_Started || data.nID == (int)eSVID.Carrier_List_Complete
+                             || data.nID == (int)eSVID.Carrier_List_Reject  || data.nID == (int)eSVID.Total_Carrier_List
+                             || data.nID == (int)eSVID.Proceed_Carrier_List || data.nID == (int)eSVID.Current_Lot_List)
                             {
                                 if (string.IsNullOrEmpty(data.strValue)) data.strValue = "";
 
@@ -111,17 +111,17 @@ namespace SW25
                                     _parent.mgem.CloseListItem(data.nID);
                                 }
                             }
-                            else if (data.nID == (int)eSVID.Carrier_Sg1_Work_Point || data.nID == (int)eBSVID.Carrier_Sg1_Work_Point
-                                || data.nID == (int)eSVID.Carrier_Sg2_Work_Point || data.nID == (int)eBSVID.Carrier_Sg2_Work_Point
-                                || data.nID == (int)eSVID.Left_Carrier_PCB_EMC_Work_Point || data.nID == (int)eBSVID.Left_Carrier_PCB_EMC_Work_Point
-                                || data.nID == (int)eSVID.Right_Carrier_PCB_EMC_Work_Point || data.nID == (int)eBSVID.Right_Carrier_PCB_EMC_Work_Point)
+                            else if (data.nID == (int)eSVID.Carrier_Sg1_Work_Point          || data.nID == (int)eBSVID.Carrier_Sg1_Work_Point
+                                  || data.nID == (int)eSVID.Carrier_Sg2_Work_Point          || data.nID == (int)eBSVID.Carrier_Sg2_Work_Point
+                                  || data.nID == (int)eSVID.Left_Carrier_PCB_EMC_Work_Point || data.nID == (int)eBSVID.Left_Carrier_PCB_EMC_Work_Point
+                                  || data.nID == (int)eSVID.Right_Carrier_PCB_EMC_Work_Point|| data.nID == (int)eBSVID.Right_Carrier_PCB_EMC_Work_Point)
                             {
                                 _parent.SetCarrierWorkPoint(data.nID, data.pBeforeList, data.pAfterList);
                             }
-                            else if (data.nID == (int)eSVID.Carrier_Sg1_Raw_Point || data.nID == (int)eBSVID.Carrier_Sg1_Raw_Point
-                                || data.nID == (int)eSVID.Carrier_Sg2_Raw_Point || data.nID == (int)eBSVID.Carrier_Sg2_Raw_Point
-                                || data.nID == (int)eSVID.Left_Carrier_EMC_Raw_Point || data.nID == (int)eBSVID.Left_Carrier_EMC_Raw_Point
-                                || data.nID == (int)eSVID.Right_Carrier_EMC_Raw_Point || data.nID == (int)eBSVID.Right_Carrier_EMC_Raw_Point)
+                            else if (data.nID == (int)eSVID.Carrier_Sg1_Raw_Point       || data.nID == (int)eBSVID.Carrier_Sg1_Raw_Point
+                                  || data.nID == (int)eSVID.Carrier_Sg2_Raw_Point       || data.nID == (int)eBSVID.Carrier_Sg2_Raw_Point
+                                  || data.nID == (int)eSVID.Left_Carrier_EMC_Raw_Point  || data.nID == (int)eBSVID.Left_Carrier_EMC_Raw_Point
+                                  || data.nID == (int)eSVID.Right_Carrier_EMC_Raw_Point || data.nID == (int)eBSVID.Right_Carrier_EMC_Raw_Point)
                             {
                                 _parent.SetCarrierRawPoint(data.nID, data.pBeforeList, data.pAfterList);
                             }
@@ -129,10 +129,10 @@ namespace SW25
                             {
                                 _parent.SetCarrierSummaryData(data.nID, data.pstrList);
                             }
-                            else if (data.nID == (int)eSVID.WHEEL_L_THICKNESS || data.nID == (int)eBSVID.Wheel_Sg1_Thickness
-                                || data.nID == (int)eSVID.WHEEL_R_THICKNESS || data.nID == (int)eBSVID.Wheel_Sg2_Thickness
-                                || data.nID == (int)eSVID.DRESS_L_THICKNESS || data.nID == (int)eBSVID.Dress_Sg1_Thickness
-                                || data.nID == (int)eSVID.DRESS_R_THICKNESS || data.nID == (int)eBSVID.Dress_Sg2_Thickness)
+                            else if (data.nID == (int)eSVID.WHEEL_L_THICKNESS   || data.nID == (int)eBSVID.Wheel_Sg1_Thickness
+                                  || data.nID == (int)eSVID.WHEEL_R_THICKNESS   || data.nID == (int)eBSVID.Wheel_Sg2_Thickness
+                                  || data.nID == (int)eSVID.DRESS_L_THICKNESS   || data.nID == (int)eBSVID.Dress_Sg1_Thickness
+                                  || data.nID == (int)eSVID.DRESS_R_THICKNESS   || data.nID == (int)eBSVID.Dress_Sg2_Thickness)
                             {
                                 _parent.SetThicknessData(data.nID, data.pBeforeList, data.pAfterList);
                             }
@@ -249,9 +249,9 @@ namespace SW25
 
             pData.nType = ITEM_TYPE.SVID;
 
-            if (iSVID == (int)eSVID.Carrier_List_Read || iSVID == (int)eSVID.Carrier_List_Validate || iSVID == (int)eSVID.Carrier_List_Started
-                || iSVID == (int)eSVID.Carrier_List_Complete || iSVID == (int)eSVID.Carrier_List_Reject || iSVID == (int)eSVID.Total_Carrier_List
-                || iSVID == (int)eSVID.Proceed_Carrier_List || iSVID == (int)eSVID.Current_Lot_List)
+            if (iSVID == (int)eSVID.Carrier_List_Read     || iSVID == (int)eSVID.Carrier_List_Validate || iSVID == (int)eSVID.Carrier_List_Started
+             || iSVID == (int)eSVID.Carrier_List_Complete || iSVID == (int)eSVID.Carrier_List_Reject   || iSVID == (int)eSVID.Total_Carrier_List
+             || iSVID == (int)eSVID.Proceed_Carrier_List  || iSVID == (int)eSVID.Current_Lot_List)
                 pData.nFormat = ITEM_FORMAT.OBJ;
             else
                 pData.nFormat = 0;
@@ -362,14 +362,20 @@ namespace SW25
                 {
                     for (int i = 0; i < pBefore.Count; i++)
                     {
-                        if (i == 0)
+                        if      (i == 0)
                             strMin = pBefore[i];
                         else if (i == 1)
                             strMax = pBefore[i];
                         else if (i == 2)
                             strAvr = pBefore[i];
 
-                        mgem.AddF4Item(nSVID, float.Parse(pBefore[i])); // before 
+                        if (float.TryParse(pBefore[i], out float value))
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "CarrierWorkPoint Before 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -377,14 +383,20 @@ namespace SW25
                 {
                     for (int i = 0; i < pAfter.Count; i++)
                     {
-                        if (i == 0)
+                        if      (i == 0)
                             strMin = pAfter[i];
                         else if (i == 1)
                             strMax = pAfter[i];
                         else if (i == 2)
                             strAvr = pAfter[i];
 
-                        mgem.AddF4Item(nSVID, float.Parse(pAfter[i])); // after 
+                        if (float.TryParse(pAfter[i], out float value))
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "CarrierWorkPoint After 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -401,7 +413,13 @@ namespace SW25
                 {
                     for (int i = 0; i < pBefore.Count; i++)
                     {
-                        mgem.AddF4Item(nSVID, float.Parse(pBefore[i])); // before 
+                        if (float.TryParse(pBefore[i], out float value))// before 
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "CarrierRawPoint Before 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -409,7 +427,13 @@ namespace SW25
                 {
                     for (int i = 0; i < pAfter.Count; i++)
                     {
-                        mgem.AddF4Item(nSVID, float.Parse(pAfter[i])); // after 
+                        if (float.TryParse(pAfter[i], out float value))// after 
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "CarrierRawPoint After 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -444,7 +468,13 @@ namespace SW25
                 {
                     for (int i = 0; i < pBefore.Count; i++)
                     {
-                        mgem.AddF4Item(nSVID, float.Parse(pBefore[i])); // before 
+                        if (float.TryParse(pBefore[i], out float value))// before 
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "ThicknessData Before 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -452,7 +482,13 @@ namespace SW25
                 {
                     for (int i = 0; i < pAfter.Count; i++)
                     {
-                        mgem.AddF4Item(nSVID, float.Parse(pAfter[i])); // after 
+                        if (float.TryParse(pAfter[i], out float value))// after 
+                            mgem.AddF4Item(nSVID, value);
+                        else
+                        {
+                            mgem.AddF4Item(nSVID, 0f);
+                            //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "ThicknessData After 값이 없음");
+                        }
                     }
                 }
                 mgem.CloseListItem(nSVID);
@@ -467,9 +503,9 @@ namespace SW25
             {
                 Initialization_GEM();
                 //Start_GEM();
-                //  _StartThread();
+                //_StartThread();
                 formGEM = new FormGEM(this);
-                // formGEM.Show();
+                //formGEM.Show();
             }
             catch (Exception ex)
             {
@@ -622,46 +658,46 @@ namespace SW25
         public void Add_CEID()
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "Add_CEID()");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Control_State_Change), string.Format("{0} {1}", GemEnum.eCEID.Control_State_Change.ToString(), Convert.ToInt32(GemEnum.eCEID.Control_State_Change)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Process_State_Change), string.Format("{0} {1}", GemEnum.eCEID.Process_State_Change.ToString(), Convert.ToInt32(GemEnum.eCEID.Process_State_Change)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Control_State_Change),     string.Format("{0} {1}", GemEnum.eCEID.Control_State_Change.ToString(),     Convert.ToInt32(GemEnum.eCEID.Control_State_Change)),     "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Process_State_Change),     string.Format("{0} {1}", GemEnum.eCEID.Process_State_Change.ToString(),     Convert.ToInt32(GemEnum.eCEID.Process_State_Change)),     "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Remote_Paused), string.Format("{0} {1}", GemEnum.eCEID.Remote_Paused.ToString(), Convert.ToInt32(GemEnum.eCEID.Remote_Paused)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Remote_Resume), string.Format("{0} {1}", GemEnum.eCEID.Remote_Resume.ToString(), Convert.ToInt32(GemEnum.eCEID.Remote_Resume)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Remote_Paused),            string.Format("{0} {1}", GemEnum.eCEID.Remote_Paused.ToString(),            Convert.ToInt32(GemEnum.eCEID.Remote_Paused)),            "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Remote_Resume),            string.Format("{0} {1}", GemEnum.eCEID.Remote_Resume.ToString(),            Convert.ToInt32(GemEnum.eCEID.Remote_Resume)),            "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Machine_Start), string.Format("{0} {1}", GemEnum.eCEID.Machine_Start.ToString(), Convert.ToInt32(GemEnum.eCEID.Machine_Start)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Machine_Start),            string.Format("{0} {1}", GemEnum.eCEID.Machine_Start.ToString(),            Convert.ToInt32(GemEnum.eCEID.Machine_Start)),            "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Created), string.Format("{0} {1}", GemEnum.eCEID.Recipe_Created.ToString(), Convert.ToInt32(GemEnum.eCEID.Recipe_Created)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Loaded), string.Format("{0} {1}", GemEnum.eCEID.Recipe_Loaded.ToString(), Convert.ToInt32(GemEnum.eCEID.Recipe_Loaded)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Created),           string.Format("{0} {1}", GemEnum.eCEID.Recipe_Created.ToString(),           Convert.ToInt32(GemEnum.eCEID.Recipe_Created)),           "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Loaded),            string.Format("{0} {1}", GemEnum.eCEID.Recipe_Loaded.ToString(),            Convert.ToInt32(GemEnum.eCEID.Recipe_Loaded)),            "");
             mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Parameter_Changed), string.Format("{0} {1}", GemEnum.eCEID.Recipe_Parameter_Changed.ToString(), Convert.ToInt32(GemEnum.eCEID.Recipe_Parameter_Changed)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Deleted), string.Format("{0} {1}", GemEnum.eCEID.Recipe_Deleted.ToString(), Convert.ToInt32(GemEnum.eCEID.Recipe_Deleted)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Recipe_Deleted),           string.Format("{0} {1}", GemEnum.eCEID.Recipe_Deleted.ToString(),           Convert.ToInt32(GemEnum.eCEID.Recipe_Deleted)),           "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Verify_Request), string.Format("{0} {1}", GemEnum.eCEID.Lot_Verify_Request.ToString(), Convert.ToInt32(GemEnum.eCEID.Lot_Verify_Request)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Verified), string.Format("{0} {1}", GemEnum.eCEID.Lot_Verified.ToString(), Convert.ToInt32(GemEnum.eCEID.Lot_Verified)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Started), string.Format("{0} {1}", GemEnum.eCEID.Lot_Started.ToString(), Convert.ToInt32(GemEnum.eCEID.Lot_Started)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Ended), string.Format("{0} {1}", GemEnum.eCEID.Lot_Ended.ToString(), Convert.ToInt32(GemEnum.eCEID.Lot_Ended)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Changed), string.Format("{0} {1}", GemEnum.eCEID.Lot_Changed.ToString(), Convert.ToInt32(GemEnum.eCEID.Lot_Changed)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Verify_Request),       string.Format("{0} {1}", GemEnum.eCEID.Lot_Verify_Request.ToString(),       Convert.ToInt32(GemEnum.eCEID.Lot_Verify_Request)),       "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Verified),             string.Format("{0} {1}", GemEnum.eCEID.Lot_Verified.ToString(),             Convert.ToInt32(GemEnum.eCEID.Lot_Verified)),             "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Started),              string.Format("{0} {1}", GemEnum.eCEID.Lot_Started.ToString(),              Convert.ToInt32(GemEnum.eCEID.Lot_Started)),              "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Ended),                string.Format("{0} {1}", GemEnum.eCEID.Lot_Ended.ToString(),                Convert.ToInt32(GemEnum.eCEID.Lot_Ended)),                "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Lot_Changed),              string.Format("{0} {1}", GemEnum.eCEID.Lot_Changed.ToString(),              Convert.ToInt32(GemEnum.eCEID.Lot_Changed)),              "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Verify_Request), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Verify_Request.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Verify_Request)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Verified), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Verified.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Verified)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Started), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Started.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Started)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Ended), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Ended.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Ended)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Unloaded), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Unloaded.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Unloaded)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Verify_Request),   string.Format("{0} {1}", GemEnum.eCEID.Carrier_Verify_Request.ToString(),   Convert.ToInt32(GemEnum.eCEID.Carrier_Verify_Request)),   "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Verified),         string.Format("{0} {1}", GemEnum.eCEID.Carrier_Verified.ToString(),         Convert.ToInt32(GemEnum.eCEID.Carrier_Verified)),         "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Started),          string.Format("{0} {1}", GemEnum.eCEID.Carrier_Started.ToString(),          Convert.ToInt32(GemEnum.eCEID.Carrier_Started)),          "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Ended),            string.Format("{0} {1}", GemEnum.eCEID.Carrier_Ended.ToString(),            Convert.ToInt32(GemEnum.eCEID.Carrier_Ended)),            "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Unloaded),         string.Format("{0} {1}", GemEnum.eCEID.Carrier_Unloaded.ToString(),         Convert.ToInt32(GemEnum.eCEID.Carrier_Unloaded)),         "");
             mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Summary_Uploaded), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Summary_Uploaded.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Summary_Uploaded)), "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Grind_Finished), string.Format("{0} {1}", GemEnum.eCEID.Carrier_Grind_Finished.ToString(), Convert.ToInt32(GemEnum.eCEID.Carrier_Grind_Finished)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Carrier_Grind_Finished),   string.Format("{0} {1}", GemEnum.eCEID.Carrier_Grind_Finished.ToString(),   Convert.ToInt32(GemEnum.eCEID.Carrier_Grind_Finished)),   "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Verify_Request), string.Format("{0} {1}", GemEnum.eCEID.Magazine_Verify_Request.ToString(), Convert.ToInt32(GemEnum.eCEID.Magazine_Verify_Request)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Verified), string.Format("{0} {1}", GemEnum.eCEID.Magazine_Verified.ToString(), Convert.ToInt32(GemEnum.eCEID.Magazine_Verified)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Started), string.Format("{0} {1}", GemEnum.eCEID.Magazine_Started.ToString(), Convert.ToInt32(GemEnum.eCEID.Magazine_Started)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Ended), string.Format("{0} {1}", GemEnum.eCEID.Magazine_Ended.ToString(), Convert.ToInt32(GemEnum.eCEID.Magazine_Ended)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Verify_Request),  string.Format("{0} {1}", GemEnum.eCEID.Magazine_Verify_Request.ToString(),  Convert.ToInt32(GemEnum.eCEID.Magazine_Verify_Request)),  "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Verified),        string.Format("{0} {1}", GemEnum.eCEID.Magazine_Verified.ToString(),        Convert.ToInt32(GemEnum.eCEID.Magazine_Verified)),        "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Started),         string.Format("{0} {1}", GemEnum.eCEID.Magazine_Started.ToString(),         Convert.ToInt32(GemEnum.eCEID.Magazine_Started)),         "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Magazine_Ended),           string.Format("{0} {1}", GemEnum.eCEID.Magazine_Ended.ToString(),           Convert.ToInt32(GemEnum.eCEID.Magazine_Ended)),           "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Verify_Request), string.Format("{0} {1}", GemEnum.eCEID.Material_Verify_Request.ToString(), Convert.ToInt32(GemEnum.eCEID.Material_Verify_Request)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Verified), string.Format("{0} {1}", GemEnum.eCEID.Material_Verified.ToString(), Convert.ToInt32(GemEnum.eCEID.Material_Verified)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Changed), string.Format("{0} {1}", GemEnum.eCEID.Material_Changed.ToString(), Convert.ToInt32(GemEnum.eCEID.Material_Changed)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Verify_Request),  string.Format("{0} {1}", GemEnum.eCEID.Material_Verify_Request.ToString(),  Convert.ToInt32(GemEnum.eCEID.Material_Verify_Request)),  "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Verified),        string.Format("{0} {1}", GemEnum.eCEID.Material_Verified.ToString(),        Convert.ToInt32(GemEnum.eCEID.Material_Verified)),        "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Material_Changed),         string.Format("{0} {1}", GemEnum.eCEID.Material_Changed.ToString(),         Convert.ToInt32(GemEnum.eCEID.Material_Changed)),         "");
 
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Verify_Request), string.Format("{0} {1}", GemEnum.eCEID.Tool_Verify_Request.ToString(), Convert.ToInt32(GemEnum.eCEID.Tool_Verify_Request)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Verified), string.Format("{0} {1}", GemEnum.eCEID.Tool_Verified.ToString(), Convert.ToInt32(GemEnum.eCEID.Tool_Verified)), "");
-            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Changed), string.Format("{0} {1}", GemEnum.eCEID.Tool_Changed.ToString(), Convert.ToInt32(GemEnum.eCEID.Tool_Changed)), "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Verify_Request),      string.Format("{0} {1}", GemEnum.eCEID.Tool_Verify_Request.ToString(),      Convert.ToInt32(GemEnum.eCEID.Tool_Verify_Request)),      "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Verified),            string.Format("{0} {1}", GemEnum.eCEID.Tool_Verified.ToString(),            Convert.ToInt32(GemEnum.eCEID.Tool_Verified)),            "");
+            mgem.AddCEID(Convert.ToInt32(GemEnum.eCEID.Tool_Changed),             string.Format("{0} {1}", GemEnum.eCEID.Tool_Changed.ToString(),             Convert.ToInt32(GemEnum.eCEID.Tool_Changed)),             "");
         }
         #endregion CEID
 
@@ -672,27 +708,27 @@ namespace SW25
         public void Add_ECID()
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "Add_ECID()");
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.T3_Timeout), GemEnum.eECID.T3_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.T3_Timeout), GemEnum.eECID.T3_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.T3_Timeout), GEM.s1, GEM.s255);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.T3_Timeout), ECV.m_nT3.ToString());
 
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.T5_Timeout), GemEnum.eECID.T5_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.T5_Timeout), GemEnum.eECID.T5_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.T5_Timeout), GEM.s1, GEM.s255);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.T5_Timeout), ECV.m_nT5.ToString());
 
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.T6_Timeout), GemEnum.eECID.T6_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.T6_Timeout), GemEnum.eECID.T6_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.T6_Timeout), GEM.s1, GEM.s255);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.T6_Timeout), ECV.m_nT6.ToString());
 
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.T7_Timeout), GemEnum.eECID.T7_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.T7_Timeout), GemEnum.eECID.T7_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.T7_Timeout), GEM.s1, GEM.s255);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.T7_Timeout), ECV.m_nT7.ToString());
 
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.T8_Timeout), GemEnum.eECID.T8_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.T8_Timeout), GemEnum.eECID.T8_Timeout.ToString(), GEM.sSECOND, GEM.sU1);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.T8_Timeout), GEM.s1, GEM.s255);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.T8_Timeout), ECV.m_nT8.ToString());
 
-            mgem.AddECID(Convert.ToInt32(GemEnum.eECID.Communication_Establish_Timeout), GemEnum.eECID.Communication_Establish_Timeout.ToString(), GEM.sSECOND, GEM.sU2);
+            mgem.AddECID(   Convert.ToInt32(GemEnum.eECID.Communication_Establish_Timeout), GemEnum.eECID.Communication_Establish_Timeout.ToString(), GEM.sSECOND, GEM.sU2);
             mgem.SetECRange(Convert.ToInt32(GemEnum.eECID.Communication_Establish_Timeout), GEM.s0, GEM.s9999);
             mgem.SetECValue(Convert.ToInt32(GemEnum.eECID.Communication_Establish_Timeout), ECV.m_nCommReqeustTimeout.ToString());
 
@@ -709,196 +745,196 @@ namespace SW25
             // ID , ID's Name , ID's Format( A , U1 , U2 , U4 , I1 , I2 , I4 , F4 , B , BOOL ..) , UNIT
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "Add_SVID()");
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Clock), GemEnum.eSVID.Clock.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.EQ_ID), GemEnum.eSVID.EQ_ID.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State), GemEnum.eSVID.Previous_Control_State.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Control_State), GemEnum.eSVID.Current_Control_State.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Process_Status), GemEnum.eSVID.Previous_Process_Status.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status), GemEnum.eSVID.Current_Process_Status.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_PPID), GemEnum.eSVID.Current_PPID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PPID), GemEnum.eSVID.PPID.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Clock),                   GemEnum.eSVID.Clock.ToString(),                    GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.EQ_ID),                   GemEnum.eSVID.EQ_ID.ToString(),                    GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State),  GemEnum.eSVID.Previous_Control_State.ToString(),   GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),   GemEnum.eSVID.Current_Control_State.ToString(),    GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Process_Status), GemEnum.eSVID.Previous_Process_Status.ToString(),  GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status),  GemEnum.eSVID.Current_Process_Status.ToString(),   GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_PPID),            GemEnum.eSVID.Current_PPID.ToString(),             GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PPID),                    GemEnum.eSVID.PPID.ToString(),                     GEM.sA.ToString(),      string.Empty);
 
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List), GemEnum.eSVID.Current_Lot_List.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID), GemEnum.eSVID.Current_Lot_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_ID), GemEnum.eSVID.Lot_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time), GemEnum.eSVID.Lot_Started_Time.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time), GemEnum.eSVID.Lot_Ended_Time.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List),        GemEnum.eSVID.Current_Lot_List.ToString(),         GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID),          GemEnum.eSVID.Current_Lot_ID.ToString(),           GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_ID),                  GemEnum.eSVID.Lot_ID.ToString(),                   GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time),        GemEnum.eSVID.Lot_Started_Time.ToString(),         GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time),          GemEnum.eSVID.Lot_Ended_Time.ToString(),           GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List), GemEnum.eSVID.Total_Carrier_List.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List), GemEnum.eSVID.Proceed_Carrier_List.ToString(), GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List),      GemEnum.eSVID.Total_Carrier_List.ToString(),       GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List),    GemEnum.eSVID.Proceed_Carrier_List.ToString(),     GEM.sObject.ToString(), string.Empty);
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count), GemEnum.eSVID.Total_Unit_Count.ToString(), GEM.sU4.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Unit_Count), GemEnum.eSVID.Proceed_Unit_Count.ToString(), GEM.sU4.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count),        GemEnum.eSVID.Total_Unit_Count.ToString(),         GEM.sU4.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Unit_Count),      GemEnum.eSVID.Proceed_Unit_Count.ToString(),       GEM.sU4.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read), GemEnum.eSVID.Carrier_List_Read.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate), GemEnum.eSVID.Carrier_List_Validate.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started), GemEnum.eSVID.Carrier_List_Started.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete), GemEnum.eSVID.Carrier_List_Complete.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject), GemEnum.eSVID.Carrier_List_Reject.ToString(), GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read),       GemEnum.eSVID.Carrier_List_Read.ToString(),        GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate),   GemEnum.eSVID.Carrier_List_Validate.ToString(),    GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started),    GemEnum.eSVID.Carrier_List_Started.ToString(),     GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete),   GemEnum.eSVID.Carrier_List_Complete.ToString(),    GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject),     GemEnum.eSVID.Carrier_List_Reject.ToString(),      GEM.sObject.ToString(), string.Empty);
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Grind_Mode), GemEnum.eSVID.Grind_Mode.ToString(), GEM.sU4.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Grind_Mode),              GemEnum.eSVID.Grind_Mode.ToString(),               GEM.sU4.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), GemEnum.eSVID.Carrier_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time), GemEnum.eSVID.Carrier_Started_Time.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time), GemEnum.eSVID.Carrier_Ended_Time.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Map), GemEnum.eSVID.Carrier_Map.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),              GemEnum.eSVID.Carrier_ID.ToString(),               GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),    GemEnum.eSVID.Carrier_Started_Time.ToString(),     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time),      GemEnum.eSVID.Carrier_Ended_Time.ToString(),       GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),             GemEnum.eSVID.Carrier_Map.ToString(),              GEM.sA.ToString(),      string.Empty);
 
             #region Measure Point
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point), GemEnum.eSVID.Carrier_Sg1_Work_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point), GemEnum.eSVID.Carrier_Sg1_Raw_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point), GemEnum.eSVID.Carrier_Sg2_Work_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point), GemEnum.eSVID.Carrier_Sg2_Raw_Point.ToString(), GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point),  GemEnum.eSVID.Carrier_Sg1_Work_Point.ToString(),   GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point),   GemEnum.eSVID.Carrier_Sg1_Raw_Point.ToString(),    GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point),  GemEnum.eSVID.Carrier_Sg2_Work_Point.ToString(),   GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point),   GemEnum.eSVID.Carrier_Sg2_Raw_Point.ToString(),    GEM.sObject.ToString(), string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Current_Read_ID), GemEnum.eSVID.Carrier_Current_Read_ID.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Current_Read_ID), GemEnum.eSVID.Carrier_Current_Read_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
             #endregion
 
             #region Spindle & Dress Count Data
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Max_Spindle_Load), GemEnum.eSVID.Left_Max_Spindle_Load.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Max_Spindle_Load), GemEnum.eSVID.Right_Max_Spindle_Load.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Dress_After_Strip_count), GemEnum.eSVID.Left_Dress_After_Strip_count.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Dress_After_Strip_count), GemEnum.eSVID.Right_Dress_After_Strip_count.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Max_Spindle_Load),          GemEnum.eSVID.Left_Max_Spindle_Load.ToString(),         GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Max_Spindle_Load),         GemEnum.eSVID.Right_Max_Spindle_Load.ToString(),        GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Dress_After_Strip_count),   GemEnum.eSVID.Left_Dress_After_Strip_count.ToString(),  GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Dress_After_Strip_count),  GemEnum.eSVID.Right_Dress_After_Strip_count.ToString(), GEM.sA.ToString(), string.Empty);
             #endregion
 
             #region 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point), GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point), GemEnum.eSVID.Left_Carrier_EMC_Raw_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point), GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point), GemEnum.eSVID.Right_Carrier_EMC_Raw_Point.ToString(), GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point),    GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point.ToString(),   GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point),         GemEnum.eSVID.Left_Carrier_EMC_Raw_Point.ToString(),        GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point),   GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point.ToString(),  GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point),        GemEnum.eSVID.Right_Carrier_EMC_Raw_Point.ToString(),       GEM.sObject.ToString(), string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_Work_Point_TTV), GemEnum.eSVID.Left_Carrier_Work_Point_TTV.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_Work_Point_TTV), GemEnum.eSVID.Right_Carrier_Work_Point_TTV.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_Work_Point_TTV),        GemEnum.eSVID.Left_Carrier_Work_Point_TTV.ToString(),       GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_Work_Point_TTV),       GemEnum.eSVID.Right_Carrier_Work_Point_TTV.ToString(),      GEM.sA.ToString(),      string.Empty);
             #endregion
 
             #region Wheel & Dress 두께 20200731
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS), GemEnum.eSVID.WHEEL_L_THICKNESS.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS), GemEnum.eSVID.WHEEL_R_THICKNESS.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS), GemEnum.eSVID.DRESS_L_THICKNESS.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS), GemEnum.eSVID.DRESS_R_THICKNESS.ToString(), GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS),       GemEnum.eSVID.WHEEL_L_THICKNESS.ToString(),        GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS),       GemEnum.eSVID.WHEEL_R_THICKNESS.ToString(),        GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS),       GemEnum.eSVID.DRESS_L_THICKNESS.ToString(),        GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS),       GemEnum.eSVID.DRESS_R_THICKNESS.ToString(),        GEM.sObject.ToString(), string.Empty);
             #endregion
 
             #region Measure Point
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Left_Carrier_PCB_EMC_Work_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Left_Carrier_EMC_Raw_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Right_Carrier_PCB_EMC_Work_Point));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Right_Carrier_EMC_Raw_Point));
             #endregion
 
             #region Wheel & Dress 두께 20200731
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.WHEEL_L_THICKNESS));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.WHEEL_R_THICKNESS));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.DRESS_L_THICKNESS));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
             #endregion
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), GemEnum.eSVID.Magazine_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Slot_Number), GemEnum.eSVID.MGZ_Slot_Number.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List), GemEnum.eSVID.MGZ_Carrier_List.ToString(), GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number), GemEnum.eSVID.MGZ_Port_Number.ToString(), GEM.sU1.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),             GemEnum.eSVID.Magazine_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Slot_Number),         GemEnum.eSVID.MGZ_Slot_Number.ToString(),          GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List),        GemEnum.eSVID.MGZ_Carrier_List.ToString(),         GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number),         GemEnum.eSVID.MGZ_Port_Number.ToString(),          GEM.sU1.ToString(),     string.Empty);
 
             // 2021.07.23 lhs Start : SCK+용 SVID 추가
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Average), GemEnum.eSVID.Top_Thickness_Average.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Max), GemEnum.eSVID.Top_Thickness_Max.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Average), GemEnum.eSVID.Bottom_Thickness_Average.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Max), GemEnum.eSVID.Bottom_Thickness_Max.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Average),   GemEnum.eSVID.Top_Thickness_Average.ToString(),    GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Max),       GemEnum.eSVID.Top_Thickness_Max.ToString(),        GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Average),GemEnum.eSVID.Bottom_Thickness_Average.ToString(), GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Max),    GemEnum.eSVID.Bottom_Thickness_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
             // 2021.07.23 lhs End : SCK+용 SVID 추가
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), GemEnum.eSVID.Current_Loaded_MATL1_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), GemEnum.eSVID.Current_Loaded_MATL2_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), GemEnum.eSVID.MATL1_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), GemEnum.eSVID.MATL2_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL_Loc), GemEnum.eSVID.MATL_Loc.ToString(), GEM.sU1.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), GemEnum.eSVID.Current_Loaded_MATL1_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), GemEnum.eSVID.Current_Loaded_MATL2_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL1_ID),                GemEnum.eSVID.MATL1_ID.ToString(),                 GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL2_ID),                GemEnum.eSVID.MATL2_ID.ToString(),                 GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),                GemEnum.eSVID.MATL_Loc.ToString(),                 GEM.sU1.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID), GemEnum.eSVID.Current_Loaded_Tool_1_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID), GemEnum.eSVID.Current_Loaded_Tool_2_ID.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID),GemEnum.eSVID.Current_Loaded_Tool_1_ID.ToString(), GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID),GemEnum.eSVID.Current_Loaded_Tool_2_ID.ToString(), GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), GemEnum.eSVID.Wheel_Sg1_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), GemEnum.eSVID.Wheel_Sg2_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), GemEnum.eSVID.Tool_Sg1_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), GemEnum.eSVID.Tool_Sg2_ID.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num), GemEnum.eSVID.Tool_L_Serial_Num.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num), GemEnum.eSVID.Tool_R_Serial_Num.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),            GemEnum.eSVID.Wheel_Sg1_ID.ToString(),             GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),            GemEnum.eSVID.Wheel_Sg2_ID.ToString(),             GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),             GemEnum.eSVID.Tool_Sg1_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),             GemEnum.eSVID.Tool_Sg2_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num),       GemEnum.eSVID.Tool_L_Serial_Num.ToString(),        GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num),       GemEnum.eSVID.Tool_R_Serial_Num.ToString(),        GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Loc), GemEnum.eSVID.Tool_Loc.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Table_Location), GemEnum.eSVID.Table_Location.ToString(), GEM.sU1.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                GemEnum.eSVID.Tool_Loc.ToString(),                 GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Table_Location),          GemEnum.eSVID.Table_Location.ToString(),           GEM.sU1.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DI_Water_Temp), GemEnum.eSVID.DI_Water_Temp.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg1_Vaccum_Level_Max), GemEnum.eSVID.Sg1_Vaccum_Level_Max.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg2_Vaccum_Level_Max), GemEnum.eSVID.Sg2_Vaccum_Level_Max.ToString(), GEM.sA.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DI_Water_Temp),           GemEnum.eSVID.DI_Water_Temp.ToString(),            GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg1_Vaccum_Level_Max),    GemEnum.eSVID.Sg1_Vaccum_Level_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg2_Vaccum_Level_Max),    GemEnum.eSVID.Sg2_Vaccum_Level_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
 
             mgem.SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status), GemEnum.eProcStatus.Idle.ToString());
 
@@ -917,10 +953,10 @@ namespace SW25
             //mgem.SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name);
             // 2020 02 05 LCY
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg), GemEnum.eSVID.DF_Data_PCB_Avg.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max), GemEnum.eSVID.DF_Data_PCB_Max.ToString(), GEM.sA.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode), GemEnum.eSVID.PCB_TopBtm_Use_Mode.ToString(), GEM.sU1.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE), GemEnum.eSVID.PCB_ORIENT_VALUE.ToString(), GEM.sU1.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),         GemEnum.eSVID.DF_Data_PCB_Avg.ToString(),          GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),         GemEnum.eSVID.DF_Data_PCB_Max.ToString(),          GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode),     GemEnum.eSVID.PCB_TopBtm_Use_Mode.ToString(),      GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),        GemEnum.eSVID.PCB_ORIENT_VALUE.ToString(),         GEM.sU1.ToString(),     string.Empty);
         }
         #endregion SVID
 
@@ -1134,7 +1170,7 @@ namespace SW25
             mgem.SetModelName(ECV.m_szModelName);
             mgem.SetSoftRev(ECV.m_szSoftRev);
 
-            //  mgem.DisableAutoReply(1, 13);
+            //mgem.DisableAutoReply(1, 13);
             mgem.DisableAutoReply(2, 31);
             mgem.DisableAutoReply(2, 41);   // Host Commucation Send
             mgem.DisableAutoReply(2, 49);   // Host Commucation Send
@@ -1155,7 +1191,7 @@ namespace SW25
             if (mgem.Start() == 0)
             {
 
-                if (gemConfig.nDefaultCtlStatus == Convert.ToInt32(GemEnum.eControlStatus.Remote))
+                if      (gemConfig.nDefaultCtlStatus == Convert.ToInt32(GemEnum.eControlStatus.Remote))
                     mgem.GoOnlineRemote();
                 else if (gemConfig.nDefaultCtlStatus == Convert.ToInt32(GemEnum.eControlStatus.Local))
                     mgem.GoOnlineLocal();
@@ -1199,7 +1235,7 @@ namespace SW25
             if (mgem.Stop() == 0)
                 // { Log_wt("EZGEM Stopped"); }
 
-                OnOffline(false);
+            OnOffline(false);
             OnDisconnected();
 
             //// 2021-06-23, jhLee, SPIL-FJ VOC, GEM 종료시 Off-Line 보고 요청
@@ -1823,7 +1859,7 @@ namespace SW25
                         }
                     }
                 }
-                Thread.Sleep(1000);   // 60000);
+                Thread.Sleep(1000);   // 60000;
             }
             Debug.WriteLine("! CSecsGem _Wheel_Dress_Data_Set Thread end !");
         }
@@ -1850,7 +1886,6 @@ namespace SW25
             {
                 if (_checkGemUseMode())
                 {
-                    // SendData 사용시 수정할 자리
                     SendCEID(iCEID); // mck : [수정] SendMessage 사용
                     LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("SendEventReport({0} : {1})", Convert.ToInt32(sMsg), sMsg));
                     AddEvtQueue(eEventId.EqLog, string.Format("[HOST<-EQ] S6F11 CEID {0} : {1}", Convert.ToInt32(sMsg), sMsg));
@@ -2010,7 +2045,7 @@ namespace SW25
             mgem.GetMsgInfo(lMID, ref nStream, ref nFunction, ref nWbit, ref nLength);
 
             if (gemEqStatus.iControlState == Convert.ToInt32(GemEnum.eControlStatus.Offline)
-                || gemEqStatus.iControlState == Convert.ToInt32(GemEnum.eControlStatus.HostOffline))
+             || gemEqStatus.iControlState == Convert.ToInt32(GemEnum.eControlStatus.HostOffline))
             {
                 mgem.AbortMsg(lMID);
                 return;
@@ -2019,14 +2054,14 @@ namespace SW25
             switch (nStream)
             {
                 case 2:
-                    if (nFunction == 31) { OnS2F31_DateTimeSetRequest(lMID); }
-                    if (nFunction == 41) { OnS2F4xHostCommandSend(lMID); }
+                    if      (nFunction == 31) { OnS2F31_DateTimeSetRequest(lMID); }
+                    else if (nFunction == 41) { OnS2F4xHostCommandSend(lMID); }
                     else if (nFunction == 49) { OnS2F4xHostCommandSend(lMID, eHostCommandType.Enhanced); }
                     break;
                 case 7:
-                    if (nFunction == 1) { OnS7F1_ProcessProgramLoadInquire(lMID); }
-                    else if (nFunction == 3) { OnS7F3_ProcessProgramSend(lMID); }
-                    else if (nFunction == 5) { OnS7F5_ProcessProgramInquire(lMID); }
+                    if      (nFunction ==  1) { OnS7F1_ProcessProgramLoadInquire(lMID); }
+                    else if (nFunction ==  3) { OnS7F3_ProcessProgramSend(lMID); }
+                    else if (nFunction ==  5) { OnS7F5_ProcessProgramInquire(lMID); }
                     else if (nFunction == 17) { OnS7F17_DeleteProcessProgramSend(lMID); }
                     else if (nFunction == 19) { OnS7F19_CurrentEPPDRequest(lMID); }
                     else if (nFunction == 23) { OnS7F23_FormattedProcessProgramSend(lMID); }
@@ -2122,7 +2157,7 @@ namespace SW25
             Data.SecsGem_Data.nRemote_Flag = gemEqStatus.iControlState;
 
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State), eSVID.Previous_Control_State.ToString(), preState.ToString());
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State), eSVID.Current_Control_State.ToString(), gemEqStatus.iControlState.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),  eSVID.Current_Control_State.ToString(),  gemEqStatus.iControlState.ToString());
             SendEventReport(GemEnum.eCEID.Control_State_Change);
 
             AddEvtQueue(eEventId.EqControlState, GemEnum.eControlStatus.Offline.ToString());
@@ -2144,7 +2179,7 @@ namespace SW25
             mgem.GoOnlineLocal();
 
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State), eSVID.Previous_Control_State.ToString(), preState.ToString());
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State), eSVID.Current_Control_State.ToString(), gemEqStatus.iControlState.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),  eSVID.Current_Control_State.ToString(),  gemEqStatus.iControlState.ToString());
             SendEventReport(GemEnum.eCEID.Control_State_Change);
 
             AddEvtQueue(eEventId.EqControlState, GemEnum.eControlStatus.Local.ToString());
@@ -2162,7 +2197,7 @@ namespace SW25
             Data.SecsGem_Data.nRemote_Flag = gemEqStatus.iControlState;
 
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State), eSVID.Previous_Control_State.ToString(), preState.ToString());
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State), eSVID.Current_Control_State.ToString(), gemEqStatus.iControlState.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),  eSVID.Current_Control_State.ToString(),  gemEqStatus.iControlState.ToString());
             SendEventReport(GemEnum.eCEID.Control_State_Change);
 
             Initial_PPID_SVID_SET();
@@ -2203,8 +2238,8 @@ namespace SW25
 
             //LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Initial_PPID_SVID_SET() Start {0} {1}", Data.DevCur, Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name));
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), eSVID.Current_PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID), eSVID.PPID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID),   eSVID.Current_PPID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID),           eSVID.PPID.ToString(),          Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Recipe_Name);
 
             SendEventReport(GemEnum.eCEID.Recipe_Loaded);
 
@@ -2487,7 +2522,7 @@ namespace SW25
             else if (strRcmd == RCMD.sRCMD_CARRIER_VERIFICATION)
             {
                 HashSet<string> required = new HashSet<string> { CPNAME.sCPN_CID, CPNAME.sCPN_LOT_ID, CPNAME.sCPN_Result,
-                                                                CPNAME.sCPN_REF_THK_AVG,     CPNAME.sCPN_REF_THK_MAX };
+                                                                 CPNAME.sCPN_REF_THK_AVG,     CPNAME.sCPN_REF_THK_MAX };
                 //,
                 //CPNAME.sCPN_REF_PCB_THK_AVG, CPNAME.sCPN_REF_PCB_THK_MAX,
                 //CPNAME.sCPN_REF_TOP_THK_AVG, CPNAME.sCPN_REF_TOP_THK_MAX,
@@ -2502,7 +2537,7 @@ namespace SW25
             else if (strRcmd == RCMD.sRCMD_LOT_VERIFICATION)
             {
                 HashSet<string> required = new HashSet<string> { CPNAME.sCPN_LOT_ID, CPNAME.sCPN_PPID, CPNAME.sCPN_Qty,
-                                                                CPNAME.sCPN_CL,     CPNAME.sCPN_Result};
+                                                                 CPNAME.sCPN_CL,     CPNAME.sCPN_Result};
 
                 if (aCPName.Count == 5)
                 {
@@ -2565,114 +2600,114 @@ namespace SW25
             string strPoint = string.Empty;
 
             mgem.GetListItemOpen(lMsgId);
-            /* 20240220 JHL 추가 시작
-             * eHostCommandType Flag추가 Normal : Host Command(F41), Enhanced : Enhanced Remote Commnad(F49)
-             * F41, F49 동일 함수에서 처리 로직
-             * F49는 DATAID, OBJSPEC 아이템 추가
-             * 당장 사용처는 없어 보이기 때문에 Stack에서 제거만 해줌
-             */
-            uint nDataId = 0;
-            string strSpec = "";
-            switch (hostcmd)
-            {
-                default:
-                case eHostCommandType.Normal: break;
-                case eHostCommandType.Enhanced:
-                    {
-                        mgem.GetU4Item(lMsgId, ref nDataId);
-                        mgem.GetAsciiItem(lMsgId, ref strSpec);
-                        break;
-                    }
-            }
-            /* 20240220 JHL 추가 끝*/
-
-            mgem.GetAsciiItem(lMsgId, ref strRcmd);
-            int nCntOfCP = mgem.GetListItemOpen(lMsgId);
-            for (i = 0; i < nCntOfCP; i++)
-            {
-                mgem.GetListItemOpen(lMsgId);
-                mgem.GetAsciiItem(lMsgId, ref strCPName);
-
-                aCPName.Add(strCPName);
-
-                if (strCPName == CPNAME.sCPN_MATID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strMatId = strCPValue; }   // A
-                else if (strCPName == CPNAME.sCPN_TID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strToolId = strCPValue; }   // A
-                else if (strCPName == CPNAME.sCPN_LOT_ID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strLotId = strCPValue; }   // A
-                else if (strCPName == CPNAME.sCPN_LOTID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strLotId = strCPValue; }   // A
-                else if (strCPName == CPNAME.sCPN_TLoc) { mgem.GetU1Item(lMsgId, ref nLocation); strTableLoc = nLocation.ToString(); }   // U1
-                else if (strCPName == CPNAME.sCPN_CID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strCarrierId = strCPValue; }
-                else if (strCPName == CPNAME.sCPN_SID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strCarrierId = strCPValue; }   // A
-                else if (strCPName == CPNAME.sCPN_Qty) { mgem.GetU4Item(lMsgId, ref nQty); strQTY = nQty.ToString(); }
-                else if (strCPName == CPNAME.sCPN_PPID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strPPID = strCPValue; }
-                else if (strCPName == CPNAME.sCPN_RecipeName) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strPPID = strCPValue; }
-                else if (strCPName == CPNAME.sCPN_MGZID) { mgem.GetAsciiItem(lMsgId, ref strCPValue); strMgzId = strCPValue; }
-                else if (strCPName == CPNAME.sCPN_PN) { mgem.GetU1Item(lMsgId, ref nPortNo); strPortNo = nPortNo.ToString(); }
-                else if (strCPName == CPNAME.sCPN_MgzCount) { mgem.GetU1Item(lMsgId, ref nMgzCount); }
-                else if (strCPName == CPNAME.sCPN_UnitCount) { mgem.GetU1Item(lMsgId, ref nUnitCount); }
-
-                // 2021-06-03 lhs Start : 변수명 변경
-                //// 2020 01 30 skpark DF받아서 변수로 값을 세팅하는 부분.  ------------ start
-                //else if (strCPName == GEM.sCPN_DF_PCB_MAX)  {   mgem.GetAsciiItem(lMsgId, ref strDF_PCB_MAX);                                       }
-                //else if (strCPName == GEM.sCPN_DF_PCB_AVG)  {   mgem.GetAsciiItem(lMsgId, ref strDF_PCB_AVG);                                       }
-                ////-----------------------------------------------------------------end 
-                else if (strCPName == CPNAME.sCPN_REF_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_THK_MAX); }
-                else if (strCPName == CPNAME.sCPN_REF_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_THK_AVG); }
-                else if (strCPName == CPNAME.sCPN_REF_PCB_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_PCB_THK_AVG); }
-                else if (strCPName == CPNAME.sCPN_REF_PCB_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_PCB_THK_MAX); }
-                else if (strCPName == CPNAME.sCPN_REF_TOP_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_TOP_THK_AVG); }
-                else if (strCPName == CPNAME.sCPN_REF_TOP_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_TOP_THK_MAX); }
-                else if (strCPName == CPNAME.sCPN_REF_BTM_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_BTM_THK_AVG); }
-                else if (strCPName == CPNAME.sCPN_REF_BTM_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_BTM_THK_MAX); }
-                else if (strCPName == CPNAME.sCPN_STRIPSTATUS) { mgem.GetAsciiItem(lMsgId, ref strSTRIPSTATUS); }
-                else if (strCPName == CPNAME.sCPN_TARGET) { mgem.GetAsciiItem(lMsgId, ref strTARGET); }
-                else if (strCPName == CPNAME.sCPN_POINT1) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_POINT2) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_POINT3) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_POINT4) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_POINT5) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_POINT6) { mgem.GetAsciiItem(lMsgId, ref strPoint); }
-                else if (strCPName == CPNAME.sCPN_STATUS) { mgem.GetBoolItem(lMsgId, ref bResult); }
-                else if (strCPName == CPNAME.sCPN_ALLOWED) { mgem.GetBoolItem(lMsgId, ref bResult); }
-                else if (strCPName == CPNAME.sCPN_REASON) { mgem.GetAsciiItem(lMsgId, ref strReason); }
-                // 2021-06-03 lhs End
-                else if (strCPName == CPNAME.sCPN_Result)
+                /* 20240220 JHL 추가 시작
+                 * eHostCommandType Flag추가 Normal : Host Command(F41), Enhanced : Enhanced Remote Commnad(F49)
+                 * F41, F49 동일 함수에서 처리 로직
+                 * F49는 DATAID, OBJSPEC 아이템 추가
+                 * 당장 사용처는 없어 보이기 때문에 Stack에서 제거만 해줌
+                 */
+                uint nDataId = 0;
+                string strSpec = "";
+                switch (hostcmd)
                 {
-                    mgem.GetListItemOpen(lMsgId);                  // <L
-                    mgem.GetBoolItem(lMsgId, ref bResult);        //      <BOOL
-                    mgem.GetAsciiItem(lMsgId, ref strCPValue);     //      <A
-                    strErrorMessage = strCPValue;
-                    mgem.GetListItemClose(lMsgId);                 // >
+                    default:
+                    case eHostCommandType.Normal: break;
+                    case eHostCommandType.Enhanced:
+                        {
+                            mgem.GetU4Item(lMsgId, ref nDataId);
+                            mgem.GetAsciiItem(lMsgId, ref strSpec);
+                            break;
+                        }
                 }
-                else if (strCPName == CPNAME.sCPN_CL)  // Carrier List
+                /* 20240220 JHL 추가 끝*/
+
+                mgem.GetAsciiItem(lMsgId, ref strRcmd);
+                int nCntOfCP = mgem.GetListItemOpen(lMsgId);
+                for (i = 0; i < nCntOfCP; i++)
                 {
-                    int nCntOfSubSt = mgem.GetListItemOpen(lMsgId);   // <L
-                    for (int j = 0; j < nCntOfSubSt; j++)
-                    {
-                        string strSubst = "";
-                        mgem.GetAsciiItem(lMsgId, ref strSubst);        //      <A
-                        aSubStrip.Add(strSubst);
-                        LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, strSubst);
-                    }
-                    mgem.GetListItemClose(lMsgId);                      // >
-                }
-                else //------------- 존재하지 않는 CPNAME ----------
-                {
-                    nHcack = 3;
-                    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("------ 존재하지 않는 CPNAME -----{0}", strCPName));
+                    mgem.GetListItemOpen(lMsgId);
+                        mgem.GetAsciiItem(lMsgId, ref strCPName);
+
+                        aCPName.Add(strCPName);
+
+                        if (strCPName == CPNAME.sCPN_MATID)                { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strMatId     = strCPValue; }   // A
+                        else if (strCPName == CPNAME.sCPN_TID)             { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strToolId    = strCPValue; }   // A
+                        else if (strCPName == CPNAME.sCPN_LOT_ID)          { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strLotId     = strCPValue; }   // A
+                        else if (strCPName == CPNAME.sCPN_LOTID)           { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strLotId     = strCPValue; }   // A
+                        else if (strCPName == CPNAME.sCPN_TLoc)            { mgem.GetU1Item(lMsgId,    ref nLocation);   strTableLoc  = nLocation.ToString(); }   // U1
+                        else if (strCPName == CPNAME.sCPN_CID)             { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strCarrierId = strCPValue; }
+                        else if (strCPName == CPNAME.sCPN_SID)             { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strCarrierId = strCPValue; }   // A
+                        else if (strCPName == CPNAME.sCPN_Qty)             { mgem.GetU4Item(lMsgId,    ref nQty);        strQTY       = nQty.ToString(); }
+                        else if (strCPName == CPNAME.sCPN_PPID)            { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strPPID      = strCPValue; }
+                        else if (strCPName == CPNAME.sCPN_RecipeName)      { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strPPID      = strCPValue; }
+                        else if (strCPName == CPNAME.sCPN_MGZID)           { mgem.GetAsciiItem(lMsgId, ref strCPValue);  strMgzId     = strCPValue; }
+                        else if (strCPName == CPNAME.sCPN_PN)              { mgem.GetU1Item(lMsgId,    ref nPortNo);     strPortNo    = nPortNo.ToString(); }
+                        else if (strCPName == CPNAME.sCPN_MgzCount)        { mgem.GetU1Item(lMsgId,    ref nMgzCount); }
+                        else if (strCPName == CPNAME.sCPN_UnitCount)       { mgem.GetU1Item(lMsgId,    ref nUnitCount); }
+
+                        // 2021-06-03 lhs Start : 변수명 변경
+                        //// 2020 01 30 skpark DF받아서 변수로 값을 세팅하는 부분.  ------------ start
+                        //else if (strCPName == GEM.sCPN_DF_PCB_MAX)  {   mgem.GetAsciiItem(lMsgId, ref strDF_PCB_MAX);                                       }
+                        //else if (strCPName == GEM.sCPN_DF_PCB_AVG)  {   mgem.GetAsciiItem(lMsgId, ref strDF_PCB_AVG);                                       }
+                        ////-----------------------------------------------------------------end 
+                        else if (strCPName == CPNAME.sCPN_REF_THK_MAX)     { mgem.GetAsciiItem(lMsgId, ref strREF_THK_MAX); }
+                        else if (strCPName == CPNAME.sCPN_REF_THK_AVG)     { mgem.GetAsciiItem(lMsgId, ref strREF_THK_AVG); }
+                        else if (strCPName == CPNAME.sCPN_REF_PCB_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_PCB_THK_AVG); }
+                        else if (strCPName == CPNAME.sCPN_REF_PCB_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_PCB_THK_MAX); }
+                        else if (strCPName == CPNAME.sCPN_REF_TOP_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_TOP_THK_AVG); }
+                        else if (strCPName == CPNAME.sCPN_REF_TOP_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_TOP_THK_MAX); }
+                        else if (strCPName == CPNAME.sCPN_REF_BTM_THK_AVG) { mgem.GetAsciiItem(lMsgId, ref strREF_BTM_THK_AVG); }
+                        else if (strCPName == CPNAME.sCPN_REF_BTM_THK_MAX) { mgem.GetAsciiItem(lMsgId, ref strREF_BTM_THK_MAX); }
+                        else if (strCPName == CPNAME.sCPN_STRIPSTATUS)     { mgem.GetAsciiItem(lMsgId, ref strSTRIPSTATUS); }
+                        else if (strCPName == CPNAME.sCPN_TARGET)          { mgem.GetAsciiItem(lMsgId, ref strTARGET); }
+                        else if (strCPName == CPNAME.sCPN_POINT1)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_POINT2)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_POINT3)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_POINT4)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_POINT5)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_POINT6)          { mgem.GetAsciiItem(lMsgId, ref strPoint); }
+                        else if (strCPName == CPNAME.sCPN_STATUS)          { mgem.GetBoolItem(lMsgId,  ref bResult); }
+                        else if (strCPName == CPNAME.sCPN_ALLOWED)         { mgem.GetBoolItem(lMsgId,  ref bResult); }
+                        else if (strCPName == CPNAME.sCPN_REASON)          { mgem.GetAsciiItem(lMsgId, ref strReason); }
+                        // 2021-06-03 lhs End
+                        else if (strCPName == CPNAME.sCPN_Result)
+                        {
+                            mgem.GetListItemOpen(lMsgId);                  // <L
+                                mgem.GetBoolItem(lMsgId, ref bResult);        //      <BOOL
+                                mgem.GetAsciiItem(lMsgId, ref strCPValue);     //      <A
+                                strErrorMessage = strCPValue;
+                            mgem.GetListItemClose(lMsgId);                 // >
+                        }
+                        else if (strCPName == CPNAME.sCPN_CL)  // Carrier List
+                        {
+                            int nCntOfSubSt = mgem.GetListItemOpen(lMsgId);   // <L
+                                for (int j = 0; j < nCntOfSubSt; j++)
+                                {
+                                    string strSubst = "";
+                                    mgem.GetAsciiItem(lMsgId, ref strSubst);        //      <A
+                                    aSubStrip.Add(strSubst);
+                                    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, strSubst);
+                                }
+                            mgem.GetListItemClose(lMsgId);                      // >
+                        }
+                        else //------------- 존재하지 않는 CPNAME ----------
+                        {
+                            nHcack = 3;
+                            LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("------ 존재하지 않는 CPNAME -----{0}", strCPName));
+                        }
+                    mgem.GetListItemClose(lMsgId);
                 }
                 mgem.GetListItemClose(lMsgId);
-            }
-            mgem.GetListItemClose(lMsgId);
             mgem.GetListItemClose(lMsgId);
 
 
             if ((strRcmd != RCMD.sRCMD_LOT_VERIFICATION) && (strRcmd != RCMD.sRCMD_CARRIER_VERIFICATION) &&
-                (strRcmd != RCMD.sRCMD_MAT_VERIFICATION) && (strRcmd != RCMD.sRCMD_PP_SELECT) &&
-                (strRcmd != RCMD.sRCMD_TOOL_VERIFICATION) && (strRcmd != RCMD.sRCMD_MGZ_VERIFICATION) &&
-                (strRcmd != RCMD.sRCMD_MGZ_START) &&
-                (strRcmd != RCMD.sRCMD_START) && (strRcmd != RCMD.sRCMD_STOP) && (strRcmd != RCMD.sRCMD_STRIP_VERIFICATION) &&
-                (strRcmd != RCMD.sRCMD_CARRIER_INFO) && (strRcmd != RCMD.sRCMD_WIP_LOAD) && (strRcmd != RCMD.sRCMD_WIP_REJECT) &&
-                (strRcmd != RCMD.sRCMD_START_ALLOWED))
+                (strRcmd != RCMD.sRCMD_MAT_VERIFICATION) && (strRcmd != RCMD.sRCMD_PP_SELECT)            &&
+                (strRcmd != RCMD.sRCMD_TOOL_VERIFICATION)&& (strRcmd != RCMD.sRCMD_MGZ_VERIFICATION)     &&
+                (strRcmd != RCMD.sRCMD_MGZ_START)        && (strRcmd != RCMD.sRCMD_START)                && 
+                (strRcmd != RCMD.sRCMD_STOP)             && (strRcmd != RCMD.sRCMD_STRIP_VERIFICATION)   &&
+                (strRcmd != RCMD.sRCMD_CARRIER_INFO)     && (strRcmd != RCMD.sRCMD_WIP_LOAD)             && 
+                (strRcmd != RCMD.sRCMD_WIP_REJECT)       && (strRcmd != RCMD.sRCMD_START_ALLOWED))
             { nHcack = 1; }
 
             if (nHcack == 0)
@@ -2693,9 +2728,9 @@ namespace SW25
                 int sMsgId = mgem.CreateReplyMsg(lMsgId);
 
                 mgem.OpenListItem(sMsgId);
-                mgem.AddBinaryItem(sMsgId, nHcack);
-                mgem.OpenListItem(sMsgId);
-                mgem.CloseListItem(sMsgId);
+                    mgem.AddBinaryItem(sMsgId, nHcack);
+                    mgem.OpenListItem(sMsgId);
+                    mgem.CloseListItem(sMsgId);
                 mgem.CloseListItem(sMsgId);
                 mgem.SendMsg(sMsgId);
 #else
@@ -2815,13 +2850,13 @@ namespace SW25
             {
                 hostMagazine = new HostMagazineInfo
                 {
-                    sMagazineId = strMgzId,
-                    sLotId = strLotId,
-                    sRecipeName = strPPID,
-                    iPortNo = nPortNo,
-                    iMagazineCount = nMgzCount,
-                    iUnitCount = nUnitCount,
-                    bResult = bResult,
+                    sMagazineId     = strMgzId,
+                    sLotId          = strLotId,
+                    sRecipeName     = strPPID,
+                    iPortNo         = nPortNo,
+                    iMagazineCount  = nMgzCount,
+                    iUnitCount      = nUnitCount,
+                    bResult         = bResult,
 
                 };
             }
@@ -2837,10 +2872,10 @@ namespace SW25
                     RCMD_START(lMsgId, nHcack);
                     break;
                 case RCMD.sRCMD_LOT_VERIFICATION:
-                    LOT_VERIFICATION(lMsgId, nHcack, bResult, strPPID, aSubStrip, nQty, strLotId);
+                    RCMD_LOT_VERIFICATION(lMsgId, nHcack, bResult, strPPID, aSubStrip, nQty, strLotId);
                     break;
                 case RCMD.sRCMD_CARRIER_VERIFICATION:
-                    CARRIER_VERIFICATION(lMsgId, nHcack, bResult, strCarrierId, strLotId,
+                    RCMD_CARRIER_VERIFICATION(lMsgId, nHcack, bResult, strCarrierId, strLotId,
                         strREF_THK_MAX, strREF_THK_AVG, strREF_PCB_THK_MAX, strREF_PCB_THK_AVG, strREF_TOP_THK_MAX, strREF_TOP_THK_AVG, strREF_BTM_THK_MAX, strREF_BTM_THK_AVG);
                     break;
                 case RCMD.sRCMD_MAT_VERIFICATION:
@@ -2856,7 +2891,7 @@ namespace SW25
                     RCMD_PP_SELECT(lMsgId, nHcack, strPPID);
                     break;
                 case RCMD.sRCMD_STRIP_VERIFICATION:
-                    STRIP_VERIFICATION(lMsgId, nHcack, strCarrierId, strSTRIPSTATUS, strTARGET, strLotId);
+                    RCMD_STRIP_VERIFICATION(lMsgId, nHcack, strCarrierId, strSTRIPSTATUS, strTARGET, strLotId);
                     break;
             }
         }
@@ -3039,8 +3074,8 @@ namespace SW25
                 Data.SecsGem_Data.qTerminal_Msg.Enqueue(strErrorMessage);
                 //sgfrmMsg.Display();
 
-                //                  sgfrmMsg.AddString(strErrorMessage);
-                //                  sgfrmMsg.Show();
+                //sgfrmMsg.AddString(strErrorMessage);
+                //sgfrmMsg.Show();
                 nHcack = 0;
             }
 
@@ -3051,8 +3086,7 @@ namespace SW25
                 // Tool, Wheel Verifaction 진행 
                 // 장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신"));
-                //Set_SVID(Convert.ToInt32(GemEnum.eSVID.Tool_1_ID), "");
-                //Set_SVID(Convert.ToInt32(GemEnum.eSVID.Tool_2_ID), "");
+
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), eSVID.Tool_Sg1_ID.ToString(), "");
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), eSVID.Tool_Sg2_ID.ToString(), "");
 
@@ -3061,32 +3095,27 @@ namespace SW25
                     Data.LotInfo.sCurr_LToolId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0];
                     Data.LotInfo.sLToolId = Data.LotInfo.sCurr_LToolId;
                     SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[0]);
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), eSVID.Tool_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),  eSVID.Tool_Sg1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
                 }
                 else if (strTableLoc == "2")
                 {
                     Data.LotInfo.sCurr_RToolId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1];
                     Data.LotInfo.sRToolId = Data.LotInfo.sCurr_RToolId;
                     SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[1]);
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), eSVID.Tool_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),  eSVID.Tool_Sg2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
                 }
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID), eSVID.Current_Loaded_Tool_1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID), eSVID.Current_Loaded_Tool_2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc), eSVID.Tool_Loc.ToString(), strTableLoc);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),             eSVID.Wheel_Sg1_ID.ToString(),             Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),             eSVID.Wheel_Sg2_ID.ToString(),             Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                 eSVID.Tool_Loc.ToString(),                 strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),           eSVID.Table_Location.ToString(),           strTableLoc);
 
                 SendEventReport(GemEnum.eCEID.Tool_Verified);
                 SendEventReport(GemEnum.eCEID.Tool_Changed);
             }
         }
         public void RCMD_MAGAZINE_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strPortNo, string strMgzId, string strlotId, string strErrorMessage, HostMagazineInfo hostMagazine)
-        {
-            Magazine_Verification(lMsgId, nHcack, bResult, hostMagazine);
-        }
-
-        public void Magazine_Verification(int lMsgId, byte nHcack, bool bResult, HostMagazineInfo hostMagazine)
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, $"RCMD_MAGAZINE_VERIFICATION(RESULT:{bResult}, PORTNO:{hostMagazine.iPortNo}, MGZID:{hostMagazine.sMagazineId}, LOTID:{hostMagazine.sLotId})");
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, $"hostMagazine  sMagazineId = {hostMagazine.sMagazineId}, sLotId = {hostMagazine.sLotId}, sRecipeName = {hostMagazine.sRecipeName}," +
@@ -3143,11 +3172,11 @@ namespace SW25
 
                     Data.SecsGem_Data.sH_LotName = hostMagazine.sLotId;
                     Data.Gem_Strip_Data[(int)EDataShift.ONL_MGZ_PICK/*1*/, 0].sLD_New_MZ_ID = hostMagazine.sMagazineId;
-                    Data.Gem_Strip_Data[(int)EDataShift.ONL_MGZ_PICK/*1*/, 0].sLot_Name = hostMagazine.sLotId;
+                    Data.Gem_Strip_Data[(int)EDataShift.ONL_MGZ_PICK/*1*/, 0].sLot_Name     = hostMagazine.sLotId;
 
                     Data.LotInfo.sGMgzId = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ/*4*/, 0].sLD_New_MZ_ID;
 
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.LD_Magazine_ID), eBSVID.LD_Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.ONL_MGZ_PICK/*1*/, 0].sLD_New_MZ_ID);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.LD_Magazine_ID),  eBSVID.LD_Magazine_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.ONL_MGZ_PICK/*1*/, 0].sLD_New_MZ_ID);
                     SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.MGZ_Port_Number), eBSVID.MGZ_Port_Number.ToString(), hostMagazine.iPortNo.ToString());
 
                     GEM.hostMagazineInfo = hostMagazine;
@@ -3166,7 +3195,7 @@ namespace SW25
                         Data.LotInfo.sGMgzId = Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT/*23*/, 0].sULD_New_MZ_ID;
 
                         Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT/*23*/, 0].sLD_New_MZ_ID = hostMagazine.sMagazineId;
-                        Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT/*23*/, 0].sLot_Name = hostMagazine.sLotId;
+                        Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT/*23*/, 0].sLot_Name     = hostMagazine.sLotId;
 
                         SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT/*23*/, 0].sULD_New_MZ_ID);
 
@@ -3195,8 +3224,6 @@ namespace SW25
                 }
             }
         }
-
-
         public void RCMD_MAT_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strTableLoc, string strMatId, string strErrorMessage)
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "RCMD_MAT_VERIFICATION()");
@@ -3266,17 +3293,17 @@ namespace SW25
                     Data.LotInfo.sRDrsId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1];
                     SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
                 }
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), eSVID.Current_Loaded_MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), eSVID.Current_Loaded_MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), eSVID.Current_Loaded_MATL1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), eSVID.Current_Loaded_MATL2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
 
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc), eSVID.MATL_Loc.ToString(), strTableLoc);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),                eSVID.MATL_Loc.ToString(),                 strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),          eSVID.Table_Location.ToString(),           strTableLoc);
 
                 SendEventReport(GemEnum.eCEID.Material_Verified);
                 SendEventReport(GemEnum.eCEID.Material_Changed);
             }
         }
-        public void CARRIER_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strCarrierId, string strLotId,
+        public void RCMD_CARRIER_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strCarrierId, string strLotId,
             string strREF_THK_MAX, string strREF_THK_AVG, string strREF_PCB_THK_MAX, string strREF_PCB_THK_AVG,
             string strREF_TOP_THK_MAX, string strREF_TOP_THK_AVG, string strREF_BTM_THK_MAX, string strREF_BTM_THK_AVG)
         {
@@ -3344,15 +3371,6 @@ namespace SW25
                                 Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Max_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Max_Data[(int)EPoint.DF] = double.Parse(strREF_THK_MAX);  // lhs 확인 필요
                                 Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Avr_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Avr_Data[(int)EPoint.DF] = double.Parse(strREF_THK_AVG);
                             }
-                            else
-                            {
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Max_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Max_Data[(int)EPoint.DF] = double.Parse(strREF_THK_MAX);
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Avr_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Avr_Data[(int)EPoint.DF] = double.Parse(strREF_THK_AVG);
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Max_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Max_Data[(int)EPoint.DF] = double.Parse(strREF_PCB_THK_MAX);
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Avr_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Avr_Data[(int)EPoint.DF] = double.Parse(strREF_PCB_THK_AVG);
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Max_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Max_Data[(int)EPoint.DF] = double.Parse(strREF_TOP_THK_MAX);
-                                Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_Avr_Data[(int)EPoint.DF] = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].fMeasure_New_Avr_Data[(int)EPoint.DF] = double.Parse(strREF_TOP_THK_AVG);
-                            }
 
                             // 2020.09.11 JSKim Ed
                             Data.SecsGem_Data.nStrip_Check = (int)GemEnum.eStripVerifyCheck.OkStripVerify; // 3 -  시퀸스 진행
@@ -3418,7 +3436,7 @@ namespace SW25
         /// <summary>
         /// Lot Verification / Standard A 에서만 사용 (2000X)
         /// </summary>
-        public void LOT_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strPPID, List<string> aSubStrip, uint nQty, string strLotId)
+        public void RCMD_LOT_VERIFICATION(int lMsgId, byte nHcack, bool bResult, string strPPID, List<string> aSubStrip, uint nQty, string strLotId)
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "LOT_VERIFICATION()");
 
@@ -3489,7 +3507,7 @@ namespace SW25
                 //Data.m_pHostLOT.DeleteAll();
                 AddStripFromHost(aSubStrip, Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sLot_Name);//
 
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sLot_Name);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),         eSVID.Lot_ID.ToString(),         Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sLot_Name);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID), eSVID.Current_Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sLot_Name);
                 // m_sCLOTID = Gem_Strip_Data[4].sLot_Name;
                 Data.LotInfo.sLotName = Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sLot_Name;
@@ -3514,7 +3532,7 @@ namespace SW25
                 AddEvtQueue(eEventId.LotManager, gemData.m_pHostLot);
             }
         }
-        public void STRIP_VERIFICATION(int lMsgId, byte nHcack, string strCarrierId, string strSTRIPSTATUS, string strTarget, string strLotId)
+        public void RCMD_STRIP_VERIFICATION(int lMsgId, byte nHcack, string strCarrierId, string strSTRIPSTATUS, string strTarget, string strLotId)
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("STRIP_VERIFICATION(CarrierID:{0},Status:{1},Lotid:{2})", strCarrierId, strSTRIPSTATUS, strLotId));
 
@@ -3616,7 +3634,7 @@ namespace SW25
         private void RCMD_Fail_Data_Clear(string sLoc, string strval)
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("RCMD_Fail_Data_Clear(sLoc {0} , strval {1}) ", sLoc, strval));
-            if (strval == RCMD.sRCMD_LOT_VERIFICATION) { }
+            if      (strval == RCMD.sRCMD_LOT_VERIFICATION) { }
             else if (strval == RCMD.sRCMD_CARRIER_VERIFICATION) { }
             else if (strval == RCMD.sRCMD_MAT_VERIFICATION)
             {
@@ -3724,7 +3742,7 @@ namespace SW25
                     Data.LotInfo.sRDrsId       = Data.Gem_Strip_Data[0,0].sCurr_Dress_Name[1];
                     Set_SVID(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), Data.Gem_Strip_Data[0,0].sCurr_Dress_Name[1]);
                 }*/
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc), eSVID.MATL_Loc.ToString(), strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),       eSVID.MATL_Loc.ToString(),       strTableLoc);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), strTableLoc);
 
                 SendEventReport(GemEnum.eCEID.Material_Verified);
@@ -3839,8 +3857,8 @@ namespace SW25
             if (File.Exists(sFile) && nAck7 == 0x00)
             {
                 mgem.OpenListItem(rMID);
-                mgem.AddAsciiItem(rMID, sPPID, sPPID.Length);
-                mgem.AddFileBinaryItem(rMID, sFile);
+                    mgem.AddAsciiItem(rMID, sPPID, sPPID.Length);
+                    mgem.AddFileBinaryItem(rMID, sFile);
                 mgem.CloseListItem(rMID);
                 mgem.SendMsg(rMID);
             }
@@ -6131,11 +6149,11 @@ namespace SW25
         public byte _check_RecipeChangeStatus()
         {
 
-            //if (Data.State != EState.MANUAL && Data.State != EState.INITIAL && Data.State != EState.ToSTOP)
-            //{
-            //    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Current EqStatus : [{1}] Recipe변경을 할수 없는 설비 상태 ", (byte)GemEnum.ACKC7.EqProcStatus_Processing, Data.State));
-            //    return (byte)GemEnum.ACKC7.EqProcStatus_Processing;
-            //}
+            if (Data.State != EState.MANUAL && Data.State != EState.INITIAL && Data.State != EState.ToSTOP)
+            {
+                LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Current EqStatus : [{1}] Recipe변경을 할수 없는 설비 상태 ", (byte)GemEnum.ACKC7.EqProcStatus_Processing, Data.State));
+                return (byte)GemEnum.ACKC7.EqProcStatus_Processing;
+            }
             //else if (LotManager.IsExistOpenLot() == true)
             //{
             //    LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("_check_RecipeChangeStatus : [{0}] Lot이 Open되어 있는 상태", (byte)GemEnum.ACKC7.LotOpened));
@@ -6147,7 +6165,7 @@ namespace SW25
             //    return (byte)GemEnum.ACKC7.Eq_in_Operation;
             //}
             //else
-                return (byte)GemEnum.ACKC7.Accepted;
+            return (byte)GemEnum.ACKC7.Accepted;
 
 
         }
@@ -6182,8 +6200,8 @@ namespace SW25
 
             int lMsgId = mgem.CreateMsg(10, 1, 1);
             mgem.OpenListItem(lMsgId);
-            mgem.AddBinaryItem(lMsgId, nTID);
-            mgem.AddAsciiItem(lMsgId, strMsg, strMsg.Length);
+                mgem.AddBinaryItem(lMsgId, nTID);
+                mgem.AddAsciiItem(lMsgId, strMsg, strMsg.Length);
             mgem.CloseListItem(lMsgId);
             mgem.SendMsg(lMsgId);
         }
@@ -6430,7 +6448,7 @@ namespace SW25
                 gemEqStatus.iPreProcessState = gemEqStatus.iReportProcState;
                 gemEqStatus.iReportProcState = tempStatus;
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Previous_Process_Status), eSVID.Previous_Process_Status.ToString(), gemEqStatus.iPreProcessState.ToString());
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status), eSVID.Current_Process_Status.ToString(), gemEqStatus.iReportProcState.ToString());
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status),  eSVID.Current_Process_Status.ToString(),  gemEqStatus.iReportProcState.ToString());
                 SendEventReport(GemEnum.eCEID.Process_State_Change);
             }
 
@@ -6458,13 +6476,13 @@ namespace SW25
             if (m_nLotOpenCount > 0 && Data.SecsGem_Data.nRemote_Flag == Convert.ToInt32(GemEnum.eControlStatus.Remote))
             {
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Set_MachineStart({0}), LotOpenCount:{1}, On-line Mode:{2}", nStats, m_nLotOpenCount, GemEnum.eControlStatus.Remote.ToString()));
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),     eSVID.Lot_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
             }
             else
             {
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Set_MachineStart({0}), LotOpenCount:{1}, On-line Mode:{2}", nStats, m_nLotOpenCount, GemEnum.eControlStatus.Local.ToString()));
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.LotInfo.sLotName);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),     eSVID.Lot_ID.ToString(),     Data.LotInfo.sLotName);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), string.Empty);
             }
             // 2021.03.09 SungTae End
@@ -6487,8 +6505,8 @@ namespace SW25
             }
 
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Set_MachineReStart({0}), LotOpenCount:{1}", nStats, m_nLotOpenCount));
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),     eSVID.Lot_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(),    Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
             SendEventReport(GemEnum.eCEID.Machine_ReStart);      // 999012
         }
 
@@ -6659,7 +6677,7 @@ namespace SW25
             sPPID = SetRecipeName(sPPID);
 
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), eSVID.Current_PPID.ToString(), sPPID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID), eSVID.PPID.ToString(), sPPID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PPID),         eSVID.PPID.ToString(),         sPPID);
             SendEventReport(GemEnum.eCEID.Recipe_Loaded);
 
             SetWheelRecipeName();
@@ -6737,8 +6755,8 @@ namespace SW25
             Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[1] = ""/*WhlManager.Info[1].DrsMesh*/;
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), ""/*WhlManager.Info[0].Rfid*/);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), ""/*WhlManager.Info[1].Rfid*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), eSVID.MATL1_ID.ToString(), ""/*WhlManager.Info[0].DrsMesh*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), ""/*WhlManager.Info[1].DrsMesh*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID),     eSVID.MATL1_ID.ToString(),     ""/*WhlManager.Info[0].DrsMesh*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID),     eSVID.MATL2_ID.ToString(),     ""/*WhlManager.Info[1].DrsMesh*/);
         }
         #endregion
 
@@ -6774,10 +6792,10 @@ namespace SW25
             //else if (Data.Dev.eTopMoldSide == eTopSide.BtmS) { sSideIdx = "3"; }
             // else if (Data.Dev.eTopMoldSide == eTopSide.TopD) { sSideIdx = "2"; }
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max), eSVID.DF_Data_PCB_Max.ToString(), sDF_P_Max);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg), eSVID.DF_Data_PCB_Avg.ToString(), sDF_P_Avg);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),     eSVID.DF_Data_PCB_Max.ToString(),     sDF_P_Max);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),     eSVID.DF_Data_PCB_Avg.ToString(),     sDF_P_Avg);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode), eSVID.PCB_TopBtm_Use_Mode.ToString(), sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE), eSVID.PCB_ORIENT_VALUE.ToString(), sSideIdx);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),    eSVID.PCB_ORIENT_VALUE.ToString(),    sSideIdx);
             // 2021.06.03 lhs End
 
             AddEvtQueue(eEventId.EqLog, string.Format("PCB Max:{0}, AVG:{1}, CarrierId:{2}", sDF_P_Max, sDF_P_Avg, sCarrierId));
@@ -6804,7 +6822,7 @@ namespace SW25
             }
 
             gemData.m_pHostLot.SetStripStatus(Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, nUnit].sInRail_Strip_ID, Convert.ToInt32(GemEnum.eCarrierStatus.Read));
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, nUnit].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),              eSVID.Carrier_ID.ToString(),              Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, nUnit].sInRail_Strip_ID);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Current_Read_ID), eSVID.Carrier_Current_Read_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, nUnit].sInRail_Strip_ID);
             Make_SVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
             SendEventReport(GemEnum.eCEID.Carrier_Verify_Request);
@@ -6862,9 +6880,9 @@ namespace SW25
                 gemData.m_pLotInfoList.AddLotInfo(sLotId, strTime);
 
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time), eSVID.Lot_Started_Time.ToString(), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time), eSVID.Lot_Ended_Time.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID), eSVID.Current_Lot_ID.ToString(), sLotId);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), sLotId);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time),   eSVID.Lot_Ended_Time.ToString(),   "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID),   eSVID.Current_Lot_ID.ToString(),   sLotId);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),           eSVID.Lot_ID.ToString(),           sLotId);
 
                 m_nLotOpenCount++;      // Lot Open이 진행되어 처리중인가 ? START/RESTART 구분용, 진행중인 LOT 수량 0이면 아직 없음
                 if (m_nLotOpenCount <= 0)
@@ -6877,7 +6895,7 @@ namespace SW25
                 SendEventReport(GemEnum.eCEID.Lot_Started);
             }
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),     eSVID.Lot_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
 
             AddEvtQueue(eEventId.LotManager, gemData.m_pHostLot);
@@ -6896,9 +6914,9 @@ namespace SW25
                 gemData.m_pLotInfoList.AddLotInfo(sLotId, strTime);
 
                 SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Lot_Started_Time), eBSVID.Lot_Started_Time.ToString(), DateTime.Now.ToString("yyyyMMddHHmmss"));
-                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Lot_Ended_Time), eBSVID.Lot_Ended_Time.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Current_Lot_ID), eBSVID.Current_Lot_ID.ToString(), sLotId);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Lot_ID), eBSVID.Lot_ID.ToString(), sLotId);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Lot_Ended_Time),   eBSVID.Lot_Ended_Time.ToString(),   "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Current_Lot_ID),   eBSVID.Current_Lot_ID.ToString(),   sLotId);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eBSVID.Lot_ID),           eBSVID.Lot_ID.ToString(),           sLotId);
 
                 m_nLotOpenCount++;      // Lot Open이 진행되어 처리중인가 ? START/RESTART 구분용, 진행중인 LOT 수량 0이면 아직 없음
                 if (m_nLotOpenCount <= 0)
@@ -6932,7 +6950,7 @@ namespace SW25
                 // Unit 배열의 크기만큼 반복한다.
                 for (int i = 0; i < UNIT_MAX; i++)
                 {
-                    if (nSrc_num == (int)EDataShift.INR_BCR_READ/*4*/) { Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location = 0; } // Picker 가 Rail 에서 Strip Pick'up 시 초기화
+                    if      (nSrc_num == (int)EDataShift.INR_BCR_READ/*4*/) { Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location = 0; } // Picker 가 Rail 에서 Strip Pick'up 시 초기화
                     else if (nSrc_num == (int)EDataShift.GRL_AF_MEAS/*10*/) { Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location = 1; } // Left Table Vacuum On 후 "1" Set                                
                     else if (nSrc_num == (int)EDataShift.GRR_AF_MEAS/*16*/)   // Right Table Vacuum On 후 "+2" 
                     {
@@ -6966,7 +6984,7 @@ namespace SW25
                 //
                 /// 2020.04.24 Work Table Count 설정
                 /// Left Table 에서 작업 (1),Right Table 에서 작업 (2), L/ R 작업  (3)
-                if (nSrc_num == (int)EDataShift.INR_BCR_READ/*4*/) { Data.Gem_Strip_Data[nSrc_num, 0].nTable_Work_Location = 0; } // Picker 가 Rail 에서 Strip Pick'up 시 초기화
+                if      (nSrc_num == (int)EDataShift.INR_BCR_READ/*4*/) { Data.Gem_Strip_Data[nSrc_num, 0].nTable_Work_Location = 0; } // Picker 가 Rail 에서 Strip Pick'up 시 초기화
                 else if (nSrc_num == (int)EDataShift.GRL_AF_MEAS/*10*/) { Data.Gem_Strip_Data[nSrc_num, 0].nTable_Work_Location = 1; } // Left Table Vacuum On 후 "1" Set                                
                 else if (nSrc_num == (int)EDataShift.GRR_AF_MEAS/*16*/)   // Right Table Vacuum On 후 "+2" 
                 {
@@ -7040,20 +7058,20 @@ namespace SW25
             sDF_P_Max = (_checkUnitConvert(Data.Gem_Strip_Data[nEvent_nm, unitNo].fMeasure_New_Max_Data[(int)EPoint.DF])).ToString();
             sDF_P_Avg = (_checkUnitConvert(Data.Gem_Strip_Data[nEvent_nm, unitNo].fMeasure_New_Avr_Data[(int)EPoint.DF])).ToString();
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max), eSVID.DF_Data_PCB_Max.ToString(), sDF_P_Max);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg), eSVID.DF_Data_PCB_Avg.ToString(), sDF_P_Avg);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),     eSVID.DF_Data_PCB_Max.ToString(),     sDF_P_Max);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),     eSVID.DF_Data_PCB_Avg.ToString(),     sDF_P_Avg);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode), eSVID.PCB_TopBtm_Use_Mode.ToString(), sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE), eSVID.PCB_ORIENT_VALUE.ToString(), sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg1_Grinding_Mode), eSVID.Sg1_Grinding_Mode.ToString(), ""/*Data.Dev.aData[0].eGrdMod.ToString()*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg2_Grinding_Mode), eSVID.Sg2_Grinding_Mode.ToString(), ""/*Data.Dev.aData[1].eGrdMod.ToString()*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Grinding_Reference), eSVID.Grinding_Reference.ToString(), ""/*Data.Dev.eRcpMode.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),    eSVID.PCB_ORIENT_VALUE.ToString(),    sSideIdx);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg1_Grinding_Mode),   eSVID.Sg1_Grinding_Mode.ToString(),   ""/*Data.Dev.aData[0].eGrdMod.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg2_Grinding_Mode),   eSVID.Sg2_Grinding_Mode.ToString(),   ""/*Data.Dev.aData[1].eGrdMod.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Grinding_Reference),  eSVID.Grinding_Reference.ToString(),  ""/*Data.Dev.eRcpMode.ToString()*/);
 
             mgem.WriteUserLog(string.Format("Data.Gem_Strip_Data[{0}].sInRail_Verified_Strip_ID={1}", nEvent_nm, Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID));
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), nTableLoc.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),          eSVID.Carrier_ID.ToString(),          Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),      eSVID.Table_Location.ToString(),      nTableLoc.ToString());
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),        eSVID.Wheel_Sg1_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),        eSVID.Wheel_Sg2_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
             #endregion Table Grind Finish Data Set
 
             GrindingDataSet(nTableLoc, nEvent_nm);
@@ -7355,9 +7373,9 @@ namespace SW25
 
         public void WheelDresserDataSet(int nTableLoc, int nEvent_nm, int unitNo = 0)
         {
-            Data.Gem_Strip_Data[nEvent_nm, unitNo].fWheel_Left_Total_Thick = /*WhlManager.Info[0].TipMax +*/ 0.0005;
-            Data.Gem_Strip_Data[nEvent_nm, unitNo].fDresser_Left_Total_Thick = /*Data.DrsAf[0] +*/ 0.0005;
-            Data.Gem_Strip_Data[nEvent_nm, unitNo].fWheel_Right_Total_Thick = /*WhlManager.Info[1].TipMax +*/ 0.0005;
+            Data.Gem_Strip_Data[nEvent_nm, unitNo].fWheel_Left_Total_Thick    = /*WhlManager.Info[0].TipMax +*/ 0.0005;
+            Data.Gem_Strip_Data[nEvent_nm, unitNo].fDresser_Left_Total_Thick  = /*Data.DrsAf[0] +*/ 0.0005;
+            Data.Gem_Strip_Data[nEvent_nm, unitNo].fWheel_Right_Total_Thick   = /*WhlManager.Info[1].TipMax +*/ 0.0005;
             Data.Gem_Strip_Data[nEvent_nm, unitNo].fDresser_Right_Total_Thick = /*Data.DrsAf[1] +*/ 0.0005;
         }
         /// <summary>
@@ -7372,8 +7390,6 @@ namespace SW25
             {
                 #region Left Data Set
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Left_Max_Spindle_Load), eSVID.Left_Max_Spindle_Load.ToString(), sLoad.ToString());// SVID 999226
-                // SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Left_Dress_After_Strip_count), eSVID.Left_Dress_After_Strip_count.ToString(), scount);// SVID 999228
-
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, $"OnCarrierGrindEnd_Dataset TableLoc:{nTableLoc}, LoadMax :{sLoad}");
                 #endregion
             }
@@ -7381,8 +7397,6 @@ namespace SW25
             {
                 #region Right Data Set
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Max_Spindle_Load), GemEnum.eSVID.Right_Max_Spindle_Load.ToString(), sLoad.ToString()); // SVID 999227
-                //  SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Dress_After_Strip_count), GemEnum.eSVID.Right_Dress_After_Strip_count.ToString(), scount);// SVID 999229 
-
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, $"OnCarrierGrindEnd_Dataset TableLoc:{nTableLoc}, LoadMax :{sLoad}");
                 #endregion
             }
@@ -7400,7 +7414,7 @@ namespace SW25
             if (nTableLoc == 3) //201216 jhc : Debugging by cy01.lim 
             {
                 #region Left Data Set
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Left_Max_Spindle_Load), eSVID.Left_Max_Spindle_Load.ToString(), sLoad);// SVID 999226
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Left_Max_Spindle_Load),        eSVID.Left_Max_Spindle_Load.ToString(),        sLoad);// SVID 999226
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Left_Dress_After_Strip_count), eSVID.Left_Dress_After_Strip_count.ToString(), scount);// SVID 999228
 
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("OnCarrierGrindEnd_Dataset Left {0}, {1}, {2}", nTableLoc, sLoad, scount));
@@ -7409,8 +7423,8 @@ namespace SW25
             else
             {
                 #region Right Data Set
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Max_Spindle_Load), eSVID.Right_Max_Spindle_Load.ToString(), sLoad); // SVID 999227
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Dress_After_Strip_count), eSVID.Right_Dress_After_Strip_count.ToString(), scount);// SVID 999229 
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Max_Spindle_Load),       eSVID.Right_Max_Spindle_Load.ToString(),       sLoad); // SVID 999227
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Right_Dress_After_Strip_count),eSVID.Right_Dress_After_Strip_count.ToString(),scount);// SVID 999229 
 
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("OnCarrierGrindEnd_Dataset Right {0}, {1}, {2}", nTableLoc, sLoad, scount));
                 #endregion
@@ -7452,10 +7466,10 @@ namespace SW25
             //if (Data.Dev.eTopMoldSide == eTopSide.Top) { sSideIdx = "0"; }
             //else if (Data.Dev.eTopMoldSide == eTopSide.Btm) { sSideIdx = "1"; }
             //else if (Data.Dev.eTopMoldSide == eTopSide.TopD) { sSideIdx = "2"; }
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max), eSVID.DF_Data_PCB_Max.ToString(), sDF_P_Max);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg), eSVID.DF_Data_PCB_Avg.ToString(), sDF_P_Avg);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),     eSVID.DF_Data_PCB_Max.ToString(),     sDF_P_Max);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),     eSVID.DF_Data_PCB_Avg.ToString(),     sDF_P_Avg);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode), eSVID.PCB_TopBtm_Use_Mode.ToString(), sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE), eSVID.PCB_ORIENT_VALUE.ToString(), sSideIdx);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),    eSVID.PCB_ORIENT_VALUE.ToString(),    sSideIdx);
             // 2021-06-03 lhs End
 
             mgem.WriteUserLog(string.Format("Data.Gem_Strip_Data[OFL_STRIP_OUT].sInRail_Verified_Strip_ID={0}", Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sInRail_Strip_ID));
@@ -7465,7 +7479,7 @@ namespace SW25
 
             if (nGoodNg == (int)GemEnum.eMGZPort.GOOD)
             {
-                SetSVIDValue((int)GemEnum.eSVID.Magazine_ID, eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sULD_New_MZ_ID);
+                SetSVIDValue((int)GemEnum.eSVID.Magazine_ID,     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sULD_New_MZ_ID);
                 SetSVIDValue((int)GemEnum.eSVID.MGZ_Slot_Number, eSVID.MGZ_Slot_Number.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].nULD_MZ_Strip_Slot_Num.ToString());
                 SetSVIDValue((int)GemEnum.eSVID.MGZ_Port_Number, eSVID.MGZ_Port_Number.ToString(), nGoodNg.ToString());
 
@@ -7477,7 +7491,7 @@ namespace SW25
             }
             else if (nGoodNg == (int)GemEnum.eMGZPort.NG)
             {
-                SetSVIDValue((int)GemEnum.eSVID.Magazine_ID, eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sULD_New_MZ_ID);
+                SetSVIDValue((int)GemEnum.eSVID.Magazine_ID,     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sULD_New_MZ_ID);
                 SetSVIDValue((int)GemEnum.eSVID.MGZ_Slot_Number, eSVID.MGZ_Slot_Number.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].nULD_MZ_Strip_Slot_Num.ToString());
                 SetSVIDValue((int)GemEnum.eSVID.MGZ_Port_Number, eSVID.MGZ_Port_Number.ToString(), nGoodNg.ToString());
 
@@ -7490,16 +7504,16 @@ namespace SW25
             Make_SVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
             Make_SVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
             //---------------------
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sLot_Name);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Map), eSVID.Carrier_Map.ToString(), sCarrierMap);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), nTableLoc.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),         eSVID.Lot_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),     eSVID.Carrier_ID.ToString(),    Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),    eSVID.Carrier_Map.ToString(),   sCarrierMap);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(),nTableLoc.ToString());
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[0]);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[1]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),   eSVID.Wheel_Sg1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[0]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),   eSVID.Wheel_Sg2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[1]);
 
             sCarrierStartTime = gemData.m_pHostLot.GetStartTime(Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time), eSVID.Carrier_Started_Time.ToString(), sCarrierStartTime);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),   eSVID.Carrier_Started_Time.ToString(), sCarrierStartTime);
 
             sMsgdata = string.Format("Strip start time's strip id={0}", Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sInRail_Strip_ID);
             mgem.WriteUserLog(sMsgdata);
@@ -7698,7 +7712,7 @@ namespace SW25
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("OnCarrierUnloaded({0},{1})", sLotId, sCarrierId));
 
             Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sLot_Name = sLotId;
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),     eSVID.Lot_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sLot_Name);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sInRail_Strip_ID);
             SendEventReport(GemEnum.eCEID.Carrier_Unloaded);
 
@@ -7738,9 +7752,9 @@ namespace SW25
 
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("OnLotEnded(Proceed_Carrier_List = {0})", nProcCount));
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count), eSVID.Total_Unit_Count.ToString(), nTotalCount.ToString());    //HOST에서 보내 온 랏의 전체 스트립갯수
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count),   eSVID.Total_Unit_Count.ToString(),   nTotalCount.ToString());    //HOST에서 보내 온 랏의 전체 스트립갯수
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Proceed_Unit_Count), eSVID.Proceed_Unit_Count.ToString(), nProcCount.ToString());   //작업 완료(GOOD)한 랏의 스트립갯수
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time), eSVID.Lot_Started_Time.ToString(), gemData.m_pLotInfoList.GetLotInfoTime(sLotId));
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time),   eSVID.Lot_Started_Time.ToString(),   gemData.m_pLotInfoList.GetLotInfoTime(sLotId));
 
             gemData.m_pLotInfoList.RemoveLotInfo(sLotId);
 
@@ -7754,14 +7768,14 @@ namespace SW25
             sTime = now.ToString("yyyyMMddHHmmss");
 
             // 2020-11-13, jhLee, SPIL에서 CEID 999103 (LOT End) 전송시 SVID 999401인 Magazine ID의 값이 공백(널)로 보고되는 문제 수정
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.LOT_END, 0].sULD_New_MZ_ID);              // SVID 999401
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.LOT_END, 0].sULD_New_MZ_ID);              // SVID 999401
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number), eSVID.MGZ_Port_Number.ToString(), Data.Gem_Strip_Data[(int)EDataShift.LOT_END, 0].nULD_MZ_Port.ToString());  // SVID 999404
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time), eSVID.Lot_Ended_Time.ToString(), sTime);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time),  eSVID.Lot_Ended_Time.ToString(),  sTime);
             SendEventReport(GemEnum.eCEID.Lot_Ended);
 
             // 2021-06-23, jhLee, SPIC VOC, LOT end 보고 후 현재 LOT ID는 이전 LOT ID로 치환시키고 공백으로 Reset 한다.
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID), eSVID.Lot_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.LOT_END, 0].sLot_Name);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID), eSVID.Current_Lot_ID.ToString(), "");
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),          eSVID.Lot_ID.ToString(),          Data.Gem_Strip_Data[(int)EDataShift.LOT_END, 0].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID),  eSVID.Current_Lot_ID.ToString(),  "");
 
             //임시 gemData.m_pHostLot.ClearCarrier();
             gemData.m_pHostLot.RemoveCarrier(sLotId);
@@ -7817,7 +7831,7 @@ namespace SW25
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("LoaderMgzVerifyRequest({0},{1})", sMgzId, nMgzPort));
 
             Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLD_New_MZ_ID = sMgzId;
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLD_New_MZ_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLD_New_MZ_ID);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number), eSVID.MGZ_Port_Number.ToString(), nMgzPort.ToString());
             SendEventReport(GemEnum.eCEID.Magazine_Verify_Request);
 
@@ -7848,7 +7862,7 @@ namespace SW25
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("OnUnLoaderMgzVerifyRequest({0},{1})", sMgzId, nMgzPort));
 
             Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sULD_New_MZ_ID = sMgzId;
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sULD_New_MZ_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sULD_New_MZ_ID);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number), eSVID.MGZ_Port_Number.ToString(), nMgzPort.ToString());
 
             SendEventReport(GemEnum.eCEID.Magazine_Verify_Request);
@@ -7890,7 +7904,7 @@ namespace SW25
             if (nMGZPort == Convert.ToInt32(GemEnum.eMGZPort.GOOD)) { sMGZId = gemData.m_pMgzGoodCarrierList.m_strMgzId; }
             else if (nMGZPort == Convert.ToInt32(GemEnum.eMGZPort.NG)) { sMGZId = gemData.m_pMgzNGCarrierList.m_strMgzId; }
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID), eSVID.Magazine_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sULD_New_MZ_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),     eSVID.Magazine_ID.ToString(),     Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sULD_New_MZ_ID);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number), eSVID.MGZ_Port_Number.ToString(), sMGZPort);
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MGZ_Slot_Number), eSVID.MGZ_Slot_Number.ToString(), (0).ToString());
 
@@ -8175,17 +8189,17 @@ namespace SW25
 
             if (nLoc == (int)GemEnum.eTableLoc.N1)
             {
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), eSVID.Tool_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), eSVID.Tool_Sg2_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),       eSVID.Tool_Sg1_ID.ToString(),       Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),       eSVID.Tool_Sg2_ID.ToString(),       "");
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num), eSVID.Tool_L_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc), eSVID.Tool_Loc.ToString(), sToolLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),          eSVID.Tool_Loc.ToString(),          sToolLoc);
             }
             else if (nLoc == (int)GemEnum.eTableLoc.N2)
             {
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), eSVID.Tool_Sg1_ID.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), eSVID.Tool_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),       eSVID.Tool_Sg1_ID.ToString(),       "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),       eSVID.Tool_Sg2_ID.ToString(),       Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[1]);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num), eSVID.Tool_R_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc), eSVID.Tool_Loc.ToString(), sToolLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),          eSVID.Tool_Loc.ToString(),          sToolLoc);
                 //Data.LotInfo.sRTool_Serial_Num = Data.Gem_Strip_Data[0,0].sCurr_Tool_Serial_Num[1];
             }
 
@@ -8234,21 +8248,21 @@ namespace SW25
         public void Wheel_Dress_Data_Set()
         {
             // Measure Wheel Before Data
-            Measure_Wheel_Dress_Data_Set(0, 0, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(0, 0, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Wheel After Data
-            Measure_Wheel_Dress_Data_Set(0, 0, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(0, 0, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Wheel Before Data
-            Measure_Wheel_Dress_Data_Set(1, 0, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(1, 0, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Wheel After Data
-            Measure_Wheel_Dress_Data_Set(1, 0, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(1, 0, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Dress Before Data
-            Measure_Wheel_Dress_Data_Set(0, 1, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(0, 1, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Dress After Data
-            Measure_Wheel_Dress_Data_Set(0, 1, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(0, 1, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Dress Before Data
-            Measure_Wheel_Dress_Data_Set(1, 1, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(1, 1, 0);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
                                                   // Measure Dress After Data
-            Measure_Wheel_Dress_Data_Set(1, 1, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-Aftere)
+            Measure_Wheel_Dress_Data_Set(1, 1, 1);// Left/Right ,0-Wheel(1-Dress), 0-Before Data(1-After)
 
         }
 
@@ -8257,7 +8271,7 @@ namespace SW25
         /// </summary>
         /// <param name="nWay"></param>
         /// <param name="nSel"></param> 0 - Wheel, 1 - Dress
-        /// <param name="nWhen"></param> 0- Before, 1 - Aftere
+        /// <param name="nWhen"></param> 0- Before, 1 - After
         /// <param name="fData"></param>
         public void Measure_Wheel_Dress_Data_Set(int nWay, int nSel, int nWhen)
         {
@@ -8442,22 +8456,6 @@ namespace SW25
         /// </summary>
         public void SecLotOpen(string LotName, uint TotalNum, string devName)
         {
-            // 2021-06-17, jhLee : 최초 1회 LOT Verification 처리를 Skyworks 전용으로 변경
-            //                      Skyworks 외에 ASE-KR 및 SPIL에서 2번째 처리되는 LOT이 처리않되는 문제가 발생하여 Skyworks 전용으로 전환하였다.
-            // 2021.06.02. SungTae Start : [수정] 연속으로 LOT OPEN이 안되는 문제로 인해 ASE-KR에서는 아래 조건 SKIP.
-            //if (Data.CurCompany == ECompany.SkyWorks)
-            //{
-            //Data.nLotVerifyCount++;
-            //// 2021-01-18, jhLee : Skyworks에서 SECS/GEM 연결시 In/out Strip count가 올바르지 않고 In:2, Out:1 로 수량 고정되는 문제 발생
-            ////                      매번 LOT Validation 정보가 내려올때 마다 호출하던것은 단 1회만 호출할 수 있도록 한다.
-            //if (Data.nLotVerifyCount > 1)  // 이미 SECS에 의한 Lot가 Open되었다면 더이상 처리하지 않는다.
-            //{
-            //    Log_wt($"Already SECS-Lot Opened, LOT Verification Info count : {Data.nLotVerifyCount} ");
-            //    return;
-            //}
-            //}
-            // 2021.06.02. SungTae End
-
             Data.LotInfo.sLotName = LotName;
             //Data.LotInfo.sToolId     = txt_LToolId.Text       ;  //190410 ksg : ASE secs/gem 용
             //Data.LotInfo.iTotalMgz = cmb_Cnt.SelectedIndex + 1;
@@ -8472,13 +8470,13 @@ namespace SW25
             Data.LotInfo.bLotOpen = true;
             Data.LotInfo.bLotEnd = false;
             //Data.LotInfo.iTInCnt = 1;
-            // Data.LotInfo.iTOutCnt = 0;
+            //Data.LotInfo.iTOutCnt = 0;
 
-            // Data.LotInfo.i18PMeasuredCount = 0; //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
-            // Data.bWhlDrsLimitAlarmSkip = false; //200730 jhc : Wheel/Dresser Limit Alaram 보류용 (ASE-Kr VOC) - Lot 초기화 시 Wheel/Dresser Limit Alarm 보류 해제
+            //Data.LotInfo.i18PMeasuredCount = 0; //200712 jhc : 18 포인트 측정 (ASE-KR VOC)
+            //Data.bWhlDrsLimitAlarmSkip = false; //200730 jhc : Wheel/Dresser Limit Alaram 보류용 (ASE-Kr VOC) - Lot 초기화 시 Wheel/Dresser Limit Alarm 보류 해제
 
-            // Data.bLotEndShow = false;
-            // Data.bLotEndMsgShow = false;  //190521 ksg :
+            //Data.bLotEndShow = false;
+            //Data.bLotEndMsgShow = false;  //190521 ksg :
 
             // 201113 jym : SECS/GEM 사용시 여기서 시작시간을 지워버려서 문제가 발생
             //              섹잼 사용시에는 시작시간은 이미 저장 되었기에 여기서 초기화를 다시하면 안됨
@@ -8514,29 +8512,29 @@ namespace SW25
         {
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("Lot End 시에 각 LIST SVID의 Carrier List를 초기화 함."));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
 
-            mgem.CloseMsg(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
-            mgem.OpenListItem(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
-            mgem.CloseListItem(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
+            mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
         }
 
         #region TEST용

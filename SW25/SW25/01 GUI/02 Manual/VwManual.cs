@@ -93,5 +93,10 @@ namespace SW25.GUI
                 _view.Show((EView)rdb.Tag);
             }
         }
+
+        private void btn_Reset_Click(object sender, EventArgs e)
+        {
+            Data.IsButton[2] = true;
+        }
     }
 }

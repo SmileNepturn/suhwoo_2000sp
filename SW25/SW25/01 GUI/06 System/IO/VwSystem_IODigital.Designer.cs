@@ -40,7 +40,6 @@ namespace SW25.GUI
             // pnl_Out
             // 
             this.pnl_Out.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_Out.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnl_Out.Location = new System.Drawing.Point(790, 40);
             this.pnl_Out.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_Out.Name = "pnl_Out";
@@ -50,7 +49,6 @@ namespace SW25.GUI
             // pnl_In
             // 
             this.pnl_In.BackColor = System.Drawing.Color.Transparent;
-            this.pnl_In.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnl_In.Location = new System.Drawing.Point(10, 40);
             this.pnl_In.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.pnl_In.Name = "pnl_In";

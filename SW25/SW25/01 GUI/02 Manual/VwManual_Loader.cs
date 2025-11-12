@@ -23,6 +23,7 @@ namespace SW25.GUI
             btn_Align_InRail.Tag = EManual.INRAIL_ALIGN;
             btn_Loading_InRail.Tag = EManual.INRAIL_LOADING;
             btn_Wait_InRail.Tag = EManual.INRAIL_WAIT;
+            //btn_unLoading_InRail.Tag = EManual.INRAIL_UNLOADING
 
             btn_Wait_InConv.Tag = EManual.INCONV_WAIT;
             btn_Send_InConv.Tag = EManual.INCONV_UNLOADING;
@@ -118,22 +119,23 @@ namespace SW25.GUI
         {
 
         }
-        private void btn_Click(object sender, EventArgs e)
+
+        private void btn_Manual_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             EManual manual = (EManual)btn.Tag;
 
             if (btn != null && btn.Name.ToLower().Contains("inconv"))
-            { 
-                _seg = ESequence.INCONV; 
+            {
+                _seg = ESequence.INCONV;
             }
             else if (btn != null && btn.Name.ToLower().Contains("inrail"))
-            { 
-                _seg = ESequence.INRAIL; 
+            {
+                _seg = ESequence.INRAIL;
             }
             else
-            { 
-                MessageBox.Show("Button connection failed."); 
+            {
+                MessageBox.Show("Button connection failed.");
             }
 
             // Manual 동작 지정

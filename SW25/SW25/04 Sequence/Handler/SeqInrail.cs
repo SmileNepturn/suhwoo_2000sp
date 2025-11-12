@@ -170,6 +170,11 @@ namespace SW25.Sequence
                     _work = _Work_Align;
                     break;
 
+                case EManual.INRAIL_UNLOADING:       // InRail 제품을 배출 위치로 이동 
+                    _work = _Work_Unloading;
+                    break;
+
+
                 case EManual.INRAIL_BARCODE:         // InRail 제품의 바코드를 읽는 작업
                     _work = _Work_ReadBarcode;
                     break;
@@ -269,6 +274,7 @@ namespace SW25.Sequence
                 _work = null;
             }
         }
+
 
         /// <summary>
         /// 제품의 바코드를 읽는 처리를 수행한다.

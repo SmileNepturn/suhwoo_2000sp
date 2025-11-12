@@ -101,6 +101,9 @@ namespace SW25.GUI
             this.btn_Next = new System.Windows.Forms.Button();
             this.lbl_Count = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.panel4 = new System.Windows.Forms.Panel();
             this.pnl_List.SuspendLayout();
             this.pnl_0.SuspendLayout();
             this.pnl_1.SuspendLayout();
@@ -939,7 +942,7 @@ namespace SW25.GUI
             this.btn_Prev.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Prev.ForeColor = System.Drawing.Color.White;
             this.btn_Prev.Image = ((System.Drawing.Image)(resources.GetObject("btn_Prev.Image")));
-            this.btn_Prev.Location = new System.Drawing.Point(656, 8);
+            this.btn_Prev.Location = new System.Drawing.Point(656, 25);
             this.btn_Prev.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Prev.Name = "btn_Prev";
             this.btn_Prev.Size = new System.Drawing.Size(95, 90);
@@ -956,7 +959,7 @@ namespace SW25.GUI
             this.btn_Next.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.btn_Next.ForeColor = System.Drawing.Color.White;
             this.btn_Next.Image = ((System.Drawing.Image)(resources.GetObject("btn_Next.Image")));
-            this.btn_Next.Location = new System.Drawing.Point(656, 750);
+            this.btn_Next.Location = new System.Drawing.Point(656, 735);
             this.btn_Next.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Next.Name = "btn_Next";
             this.btn_Next.Size = new System.Drawing.Size(95, 90);
@@ -977,20 +980,47 @@ namespace SW25.GUI
             // panel1
             // 
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Location = new System.Drawing.Point(645, 0);
+            this.panel1.Location = new System.Drawing.Point(645, 10);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(2, 850);
+            this.panel1.Size = new System.Drawing.Size(2, 830);
             this.panel1.TabIndex = 7;
+            // 
+            // panel2
+            // 
+            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Location = new System.Drawing.Point(759, 10);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1, 830);
+            this.panel2.TabIndex = 8;
+            // 
+            // panel3
+            // 
+            this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel3.Location = new System.Drawing.Point(646, 10);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(114, 1);
+            this.panel3.TabIndex = 9;
+            // 
+            // panel4
+            // 
+            this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Location = new System.Drawing.Point(646, 839);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(114, 1);
+            this.panel4.TabIndex = 10;
             // 
             // VwSystem_IOValue
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.Controls.Add(this.panel4);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.lbl_Count);
             this.Controls.Add(this.btn_Next);
             this.Controls.Add(this.btn_Prev);
             this.Controls.Add(this.pnl_List);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panel3);
             this.Font = new System.Drawing.Font("Arial", 10F);
             this.Name = "VwSystem_IOValue";
             this.Size = new System.Drawing.Size(760, 850);
@@ -1085,5 +1115,8 @@ namespace SW25.GUI
         private System.Windows.Forms.Label lbl_Val15;
         private System.Windows.Forms.Label lbl_Num15;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Panel panel4;
     }
 }

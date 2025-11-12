@@ -22,6 +22,8 @@ namespace SW25
         // Picker 1
         PICKER1_VACUUM,         // Picker 1 Vacuum
         PICKER1_EJECT,          // Picker 1 Vacuum break and Eject
+        //PICKER1_0_ROTATION,
+        //PICKER1_90_ROTATION,
 
         // Picker 2
         PICKER2_VACUUM,         // Picker 2 Vacuum
@@ -30,6 +32,8 @@ namespace SW25
         PICKER2_BTM_WATER,      // Picker 2 Bottom Cleaning Swing Water
         PICKER2_BTM_SWING,      // Picker 2 Bottom Cleaner Swing Cylinder
         PICKER2_BTM_SPONGE,     // Picker 2 Bottom Clean Sponge Water
+        //PICKER2_0_ROTATION,
+        //PICKER2_90_ROTATION,
 
 
         // Dryer

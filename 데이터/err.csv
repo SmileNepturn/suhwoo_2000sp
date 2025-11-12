@@ -214,6 +214,11 @@ Code,Name,Image,Note
 7007,DRYER_STRIP_EXIST_ERROR,,1. A strip is present in the Dryer.\n2. Please check the Dryer area.
 7010,DRYER_GUIDE_OPEN_ERROR,,1. Dryer pickup guide open failure.\n2. Please check the guide operation.
 7011,DRYER_GUIDE_CLOSE_ERROR,,1. Dryer pickup guide close failure.\n2. Please check the guide operation.
-7012,DRYER_PUSHER_NOT_WAIT_EROR,,1. Dryer pusher is not in the waiting position.\n2. Please check the X-axis position.
-7013,DRYER_Z_AXIS_NOT_WAIT_EROR,,1. Dryer Z-axis is not in the waiting position.\n2. Please check the Z-axis position.
-7014,DRYER_SWING_NOT_WAIT_EROR,,1. Dryer swing axis is not in the waiting position.\n2. Please check the swing axis position.
+7012,DRYER_PUSHER_NOT_WAIT_ERROR,,1. Dryer pusher is not in the waiting position.\n2. Please check the X-axis position.
+7013,DRYER_PUSHER_OVERLOAD_ERROR,,1. Dryer pusher overload detected.\n2. Please check the pusher load
+7014,DRYER_Z_AXIS_NOT_WAIT_ERROR,,1. Dryer Z-axis is not in the waiting position.\n2. Please check the Z-axis position.
+7015,DRYER_SWING_NOT_WAIT_ERROR,,1. Dryer swing axis is not in the waiting position.\n2. Please check the swing axis position.
+8006,OUT_CONV_DETECT_IN_ERROR,,1. In sensor on the Out Conveyor is detecting a strip.\n2. Please check if a strip is present on the conveyor.
+8007,OUT_CONV_DETECT_ARRIVE_ERROR,,1. Arrive sensor on the Out Conveyor is detecting a strip.\n2. Please check if a strip is present on the conveyor.
+8008,OUT_CONV_LOADING_TIMEOUT,,1. Strip loading timeout on the Out Conveyor.\n2. Arrive sensor not detected. Please check the strip supply and the Arrive sensor on the Out Conveyor.
+8009,OUT_CONV_UNLOADING_TIMEOUT,,1. Strip unloading timeout on the Out Conveyor. Arrive sensor detected or In-Rail gripper sensor not detected.\n2. Please check the strip position and sensor signals.

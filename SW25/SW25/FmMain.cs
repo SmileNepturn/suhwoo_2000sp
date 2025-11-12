@@ -22,6 +22,7 @@ namespace SW25
         private ESequence nCurrentManualSeq;            // 현재 Manual 실행중인 시퀀스
 
         private bool _bCloseFlag = false;           // 종료할지 여부
+        private ELevel _oldLevel = ELevel.OPERATOR;     // 이전에 login한 level
 
         #region GUI
         private enum EView
@@ -80,7 +81,7 @@ namespace SW25
             Controls.Add(pnl_OverlayError);
 
             rdb_Main.Tag = EView.MAIN;
-            rdb_Sett.Tag = EView.SETTING;
+            //rdb_Sett.Tag = EView.SETTING;
 
             _Initialize();
         }
@@ -92,22 +93,32 @@ namespace SW25
 
             // Tool 폴더에 virtual 폴더 존재지 가상모드로 진행
             if (Directory.Exists(Paths.TOOLS + "virtual"))
-            { Data.IsVirtual = true; }
+            { 
+                Data.IsVirtual = true; 
+            }
+
+            LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, $"Ver:{lbl_Ver.Text}, Virtual Mode:{Data.IsVirtual}");
+
 
             _InitConfig();
-            _InitTools(); 
-            
+            _InitTools();
+
+            StripMgr.Initialize( Enum.GetValues(typeof(ESequence)).Length );
             SeqManager.Initialize();
             LampManager.Initialize();
             SwitchManager.Initialize();
             EtcManager.Initialize();
             _InitGUI();
+
+
             _timer.Interval = 100;
             _timer.Tick += _timer_Tick;
             _timer.Start();
 
+            tmrUpdate.Enabled = true;           // 1초마다 갱신을 시작한다.
+
             //if (CLicense.isSGEM)
-                //CSecsGem.Instance.Start_GEM();
+            CSecsGem.Instance.Start_GEM();
         }
 
         private void _InitConfig()
@@ -180,7 +191,7 @@ namespace SW25
             _vwSett.DrawView += _DrawSett_Sub;
 
             rdb_Main.Checked = true;
-            rdb_Sett.Checked = false;
+            //rdb_Sett.Checked = false;
 
             _pMainView.SetShutdownTimer(tmrShutdown);            // 종료용 타이머 대입
         }
@@ -200,17 +211,12 @@ namespace SW25
                 lbl_Sub.Text = "";
             }
 
-            lbl_Date.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            lbl_Level.Text = Data.Level.ToString();
-            lbl_Level.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
-            _Level();
-            Gem_Connection();
-            Gem_Control();
         }
 
         private void Gem_Connection()
         {
             if (nPreControl == Globals.nGem_ConnStatus) return; // 전상태와 같은 상태면 갱신 x
+
             if (Globals.nGem_ConnStatus == 1)
             {
                 lbl_Gem_Connection.Text = "Connected";
@@ -223,9 +229,11 @@ namespace SW25
             }
             nPreControl = Globals.nGem_ControlStatus;
         }
+
         private void Gem_Control()
         {
             if (nPreCom == Globals.nGem_ControlStatus) return;
+
             if (Globals.nGem_ControlStatus == 1)
             {
                 lbl_Gem_Control.Text = "Remote";
@@ -475,6 +483,50 @@ namespace SW25
 
             _bCloseFlag = true;
             Close();
+        }
+
+
+        // 1초마다 데이터를 갱신한다.
+        private void tmrUpdate_Tick(object sender, EventArgs e)
+        {
+            lbl_Date.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+            // 각종 주요 설정 상태 표시
+            if (lbl_StateDryrun.Visible != Data.IsDryRun)
+            {
+                lbl_StateDryrun.Visible = Data.IsDryRun;                // 제품없이 물류 진행하는 DryRun mode인가 ?;
+            }
+
+            if (lbl_StateVirtualGrind.Visible != Data.IsVirtualGrind)
+            {
+                lbl_StateVirtualGrind.Visible = Data.IsVirtualGrind;    // 제품없이 Grinding 동작을 수행하는 mode인가 ?
+            }
+
+            if (lbl_StateVirtualMachine.Visible != Data.IsVirtual)      // H/W 연결없이 시뮬레이션 동작 모드인가 ?
+            {
+                lbl_StateVirtualMachine.Visible = Data.IsVirtual;
+            }
+
+            if (lbl_StateStandAlone.Visible != Data.IsStandAlone)
+            {
+                lbl_StateStandAlone.Visible = Data.IsStandAlone;            // 상/하 물류없이 단독으로 제품을 처리하는 모드인가 ?
+            }
+
+
+            // Login한 Level이 변경되었다면
+            if (_oldLevel != Data.Level)
+            {
+                btn_Login.Text = Data.Level.ToString();
+                btn_Login.BackColor = Globals.COLOR_LEVEL[(int)Data.Level];
+
+                _Level();
+
+                _oldLevel = Data.Level;
+            }
+
+            Gem_Connection();
+            Gem_Control();
+
         }
     }
 }

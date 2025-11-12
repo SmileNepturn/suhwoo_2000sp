@@ -222,7 +222,7 @@ namespace SwTools.Motion.WMX3
 
         public string MoveAbs(double pos, double vel, double acc, double dec)
         {
-            string result = IsReady(true);
+            string result = IsReady(true, true, pos >= GetEnc());
             if (result != Define.SUCCESS)
             { return result; }
 
@@ -265,7 +265,7 @@ namespace SwTools.Motion.WMX3
 
         public string MoveRel(double step, double vel, double acc, double dec)
         {
-            string result = IsReady(true);
+            string result = IsReady(true, true, step > 0);
             if (result != Define.SUCCESS)
             { return result; }
 
@@ -385,7 +385,7 @@ namespace SwTools.Motion.WMX3
 
         public string Home()
         {
-            string result = IsReady(false);
+            string result = IsReady(false, false, true);
             if (result != Define.SUCCESS)
             { return result; }
 
@@ -431,7 +431,7 @@ namespace SwTools.Motion.WMX3
             return Define.SUCCESS;
         }
 
-        public string IsReady(bool isHome = false)
+        public string IsReady(bool isHome, bool isLimit, bool isFwd)
         {
             if (!_setting.Init.Use)
             { return $"ERROR : Do not use axis."; }
@@ -443,9 +443,9 @@ namespace SwTools.Motion.WMX3
             { return $"ERROR : The axis is running."; }
             if (isHome && !GetHomeDone())
             { return $"ERROR : Home done is not performed."; }
-            if (GetNOT())
+            if (isLimit && !isFwd && GetNOT())
             { return $"ERROR : NOT detected."; }
-            if (GetPOT())
+            if (isLimit && isFwd && GetPOT())
             { return $"ERROR : POT detected."; }
 
             return Define.SUCCESS;

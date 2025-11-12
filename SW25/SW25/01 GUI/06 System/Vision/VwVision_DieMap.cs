@@ -949,141 +949,134 @@ namespace SW25.GUI
         // ==================== JSON 직렬화 메서드 ====================
         private string SerializeToJson(DieMapRecipe recipe)
         {
+            // 사람이 읽기 쉽게 들여쓰기와 줄바꿈을 추가한 JSON 생성
             StringBuilder sb = new StringBuilder();
-            sb.Append("{");
-            sb.Append($"\"Name\":\"{EscapeJson(recipe.Name)}\",");
-            sb.Append($"\"CreatedDate\":\"{recipe.CreatedDate:yyyy-MM-ddTHH:mm:ss}\",");
-            sb.Append($"\"BaseWidth\":{recipe.BaseWidth},");
-            sb.Append($"\"BaseHeight\":{recipe.BaseHeight},");
+            string indent1 = "  ";      // 1단계 들여쓰기
+            string indent2 = "    ";    // 2단계 들여쓰기
+            string indent3 = "      ";  // 3단계 들여쓰기
+            string indent4 = "        "; // 4단계 들여쓰기
+
+            sb.AppendLine("{");
+            sb.AppendLine($"{indent1}\"Name\": \"{EscapeJson(recipe.Name)}\",");
+            sb.AppendLine($"{indent1}\"CreatedDate\": \"{recipe.CreatedDate:yyyy-MM-ddTHH:mm:ss}\",");
+            sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth},");
+            sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight},");
 
             // ==================== Models 직렬화 ====================
-            sb.Append("\"Models\":[");
+            sb.AppendLine($"{indent1}\"Models\": [");
             for (int modelIdx = 0; modelIdx < recipe.Models.Count; modelIdx++)
             {
                 var model = recipe.Models[modelIdx];
-                sb.Append("{");
-                sb.Append($"\"ModelIndex\":{model.ModelIndex},");
-                sb.Append($"\"ModelName\":\"{EscapeJson(model.ModelName)}\",");
-                sb.Append("\"Groups\":[");
+                sb.AppendLine($"{indent2}{{");
+                sb.AppendLine($"{indent3}\"ModelIndex\": {model.ModelIndex},");
+                sb.AppendLine($"{indent3}\"ModelName\": \"{EscapeJson(model.ModelName)}\",");
+                sb.AppendLine($"{indent3}\"Groups\": [");
 
                 for (int i = 0; i < model.Groups.Count; i++)
                 {
                     var group = model.Groups[i];
-                    sb.Append("{");
-                    sb.Append($"\"Id\":{group.Id},");
-                    sb.Append($"\"Name\":\"{EscapeJson(group.Name)}\",");
-                    sb.Append($"\"Origin\":{{\"X\":{group.Origin.X},\"Y\":{group.Origin.Y}}},");
-                    sb.Append($"\"ColorR\":{group.ColorR},");
-                    sb.Append($"\"ColorG\":{group.ColorG},");
-                    sb.Append($"\"ColorB\":{group.ColorB},");
-                    sb.Append($"\"DieCount\":{group.DieCount},");
-                    sb.Append($"\"ReplicationRows\":{group.ReplicationRows},");
-                    sb.Append($"\"ReplicationCols\":{group.ReplicationCols},");
-                    sb.Append($"\"ReplicationDistanceX\":{group.ReplicationDistanceX},");
-                    sb.Append($"\"ReplicationDistanceY\":{group.ReplicationDistanceY},");
-                    sb.Append($"\"OffsetX\":{group.OffsetX},");
-                    sb.Append($"\"OffsetY\":{group.OffsetY},");
-                    sb.Append("\"DieLayouts\":[");
+                    sb.AppendLine($"{indent4}{{");
+                    sb.AppendLine($"{indent4}  \"Id\": {group.Id},");
+                    sb.AppendLine($"{indent4}  \"Name\": \"{EscapeJson(group.Name)}\",");
+                    sb.AppendLine($"{indent4}  \"Origin\": {{ \"X\": {group.Origin.X}, \"Y\": {group.Origin.Y} }},");
+                    sb.AppendLine($"{indent4}  \"ColorR\": {group.ColorR},");
+                    sb.AppendLine($"{indent4}  \"ColorG\": {group.ColorG},");
+                    sb.AppendLine($"{indent4}  \"ColorB\": {group.ColorB},");
+                    sb.AppendLine($"{indent4}  \"DieCount\": {group.DieCount},");
+                    sb.AppendLine($"{indent4}  \"ReplicationRows\": {group.ReplicationRows},");
+                    sb.AppendLine($"{indent4}  \"ReplicationCols\": {group.ReplicationCols},");
+                    sb.AppendLine($"{indent4}  \"ReplicationDistanceX\": {group.ReplicationDistanceX},");
+                    sb.AppendLine($"{indent4}  \"ReplicationDistanceY\": {group.ReplicationDistanceY},");
+                    sb.AppendLine($"{indent4}  \"OffsetX\": {group.OffsetX},");
+                    sb.AppendLine($"{indent4}  \"OffsetY\": {group.OffsetY},");
+                    sb.AppendLine($"{indent4}  \"DieLayouts\": [");
 
                     for (int j = 0; j < group.DieLayouts.Count; j++)
                     {
                         var layout = group.DieLayouts[j];
-                        sb.Append("{");
-                        sb.Append($"\"Index\":{layout.Index},");
-                        sb.Append($"\"PositionX\":{layout.PositionX},");
-                        sb.Append($"\"PositionY\":{layout.PositionY},");
-                        sb.Append($"\"Width\":{layout.Width},");
-                        sb.Append($"\"Height\":{layout.Height}");
-                        sb.Append("}");
-                        if (j < group.DieLayouts.Count - 1) sb.Append(",");
+                        sb.Append($"{indent4}    {{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
+                        if (j < group.DieLayouts.Count - 1) sb.AppendLine(",");
+                        else sb.AppendLine();
                     }
 
-                    sb.Append("],");
-                    sb.Append("\"InstanceSettings\":[");
+                    sb.AppendLine($"{indent4}  ],");
+                    sb.AppendLine($"{indent4}  \"InstanceSettings\": [");
 
                     for (int j = 0; j < group.InstanceSettings.Count; j++)
                     {
                         var instanceSetting = group.InstanceSettings[j];
-                        sb.Append("{");
-                        sb.Append($"\"DistanceX\":{instanceSetting.DistanceX},");
-                        sb.Append($"\"DistanceY\":{instanceSetting.DistanceY},");
-                        sb.Append($"\"OffsetX\":{instanceSetting.OffsetX},");
-                        sb.Append($"\"OffsetY\":{instanceSetting.OffsetY}");
-                        sb.Append("}");
-                        if (j < group.InstanceSettings.Count - 1) sb.Append(",");
+                        sb.Append($"{indent4}    {{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
+                        if (j < group.InstanceSettings.Count - 1) sb.AppendLine(",");
+                        else sb.AppendLine();
                     }
 
-                    sb.Append("]");
-                    sb.Append("}");
-                    if (i < model.Groups.Count - 1) sb.Append(",");
+                    sb.Append($"{indent4}  ]\n{indent4}}}");
+                    if (i < model.Groups.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
                 }
 
-                sb.Append("]");
-                sb.Append("}");
-                if (modelIdx < recipe.Models.Count - 1) sb.Append(",");
+                sb.Append($"{indent3}]\n{indent2}}}");
+                if (modelIdx < recipe.Models.Count - 1) sb.AppendLine(",");
+                else sb.AppendLine();
             }
 
-            sb.Append("],");
+            sb.AppendLine($"{indent1}],");
 
             // ==================== Groups 직렬화 (레거시 호환성) ====================
-            sb.Append("\"Groups\":[");
+            sb.AppendLine($"{indent1}\"Groups\": [");
 
             for (int i = 0; i < recipe.Groups.Count; i++)
             {
                 var group = recipe.Groups[i];
-                sb.Append("{");
-                sb.Append($"\"Id\":{group.Id},");
-                sb.Append($"\"Name\":\"{EscapeJson(group.Name)}\",");
-                sb.Append($"\"Origin\":{{\"X\":{group.Origin.X},\"Y\":{group.Origin.Y}}},");
-                sb.Append($"\"ColorR\":{group.ColorR},");
-                sb.Append($"\"ColorG\":{group.ColorG},");
-                sb.Append($"\"ColorB\":{group.ColorB},");
-                sb.Append($"\"DieCount\":{group.DieCount},");
-                sb.Append($"\"ReplicationRows\":{group.ReplicationRows},");
-                sb.Append($"\"ReplicationCols\":{group.ReplicationCols},");
-                sb.Append($"\"ReplicationDistanceX\":{group.ReplicationDistanceX},");
-                sb.Append($"\"ReplicationDistanceY\":{group.ReplicationDistanceY},");
-                sb.Append($"\"OffsetX\":{group.OffsetX},");
-                sb.Append($"\"OffsetY\":{group.OffsetY},");
-                sb.Append("\"DieLayouts\":[");
+                sb.AppendLine($"{indent2}{{");
+                sb.AppendLine($"{indent3}\"Id\": {group.Id},");
+                sb.AppendLine($"{indent3}\"Name\": \"{EscapeJson(group.Name)}\",");
+                sb.AppendLine($"{indent3}\"Origin\": {{ \"X\": {group.Origin.X}, \"Y\": {group.Origin.Y} }},");
+                sb.AppendLine($"{indent3}\"ColorR\": {group.ColorR},");
+                sb.AppendLine($"{indent3}\"ColorG\": {group.ColorG},");
+                sb.AppendLine($"{indent3}\"ColorB\": {group.ColorB},");
+                sb.AppendLine($"{indent3}\"DieCount\": {group.DieCount},");
+                sb.AppendLine($"{indent3}\"ReplicationRows\": {group.ReplicationRows},");
+                sb.AppendLine($"{indent3}\"ReplicationCols\": {group.ReplicationCols},");
+                sb.AppendLine($"{indent3}\"ReplicationDistanceX\": {group.ReplicationDistanceX},");
+                sb.AppendLine($"{indent3}\"ReplicationDistanceY\": {group.ReplicationDistanceY},");
+                sb.AppendLine($"{indent3}\"OffsetX\": {group.OffsetX},");
+                sb.AppendLine($"{indent3}\"OffsetY\": {group.OffsetY},");
+                sb.AppendLine($"{indent3}\"DieLayouts\": [");
 
                 for (int j = 0; j < group.DieLayouts.Count; j++)
                 {
                     var layout = group.DieLayouts[j];
-                    sb.Append("{");
-                    sb.Append($"\"Index\":{layout.Index},");
-                    sb.Append($"\"PositionX\":{layout.PositionX},");
-                    sb.Append($"\"PositionY\":{layout.PositionY},");
-                    sb.Append($"\"Width\":{layout.Width},");
-                    sb.Append($"\"Height\":{layout.Height}");
-                    sb.Append("}");
-                    if (j < group.DieLayouts.Count - 1) sb.Append(",");
+                    sb.Append($"{indent4}{{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
+                    if (j < group.DieLayouts.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
                 }
 
-                sb.Append("],");
-                sb.Append("\"InstanceSettings\":[");
+                sb.AppendLine($"{indent3}],");
+                sb.AppendLine($"{indent3}\"InstanceSettings\": [");
 
                 for (int j = 0; j < group.InstanceSettings.Count; j++)
                 {
                     var instanceSetting = group.InstanceSettings[j];
-                    sb.Append("{");
-                    sb.Append($"\"DistanceX\":{instanceSetting.DistanceX},");
-                    sb.Append($"\"DistanceY\":{instanceSetting.DistanceY},");
-                    sb.Append($"\"OffsetX\":{instanceSetting.OffsetX},");
-                    sb.Append($"\"OffsetY\":{instanceSetting.OffsetY}");
-                    sb.Append("}");
-                    if (j < group.InstanceSettings.Count - 1) sb.Append(",");
+                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
+                    if (j < group.InstanceSettings.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
                 }
 
-                sb.Append("]");
-                sb.Append("}");
-                if (i < recipe.Groups.Count - 1) sb.Append(",");
+                sb.Append($"{indent3}]\n{indent2}}}");
+                if (i < recipe.Groups.Count - 1) sb.AppendLine(",");
+                else sb.AppendLine();
             }
 
-            sb.Append("]");
+            sb.AppendLine($"{indent1}]");
             sb.Append("}");
 
             return sb.ToString();
+        }
+
+        private string EscapeJson(string text)
+        {
+            return text?.Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") ?? "";
         }
 
         private DieMapRecipe DeserializeFromJson(string json)
@@ -1429,11 +1422,6 @@ namespace SW25.GUI
             return -1;
         }
 
-        private string EscapeJson(string text)
-        {
-            return text?.Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") ?? "";
-        }
-
         // ==================== 새로운 이벤트 핸들러 ====================
         /// <summary>
         /// Die Count 변경 이벤트
@@ -1484,6 +1472,9 @@ namespace SW25.GUI
 
                 // DataGridView 업데이트
                 UpdateDieLayoutGrid(selectedGroup);
+
+                // Model Settings Grid 업데이트 (Die Count가 변경되었으므로)
+                UpdateModelSettingsGrid();
 
                 // 화면 업데이트
                 _isModified = true;
@@ -2054,6 +2045,9 @@ namespace SW25.GUI
                 // 그룹 설정 업데이트 (GroupSettings Grid 재생성 - 모든 그룹 표시)
                 UpdateGroupSettingsGrid();
 
+                // Model Settings Grid 업데이트 (Replication이 변경되었으므로)
+                UpdateModelSettingsGrid();
+
                 // 화면 업데이트
                 _isModified = true;
                 panel_DieMap.Invalidate();
@@ -2130,7 +2124,24 @@ namespace SW25.GUI
             _currentFilePath = Path.Combine(_dieMapFolderPath, fileName + ".dmr");
             _isModified = false;
             _currentGroupId = 1;
+            _selectedModelIndex = 0;
             _selectedGroupIndex = 0;
+
+            // Model과 Group 초기화
+            _dieModels.Clear();
+            DieModel initialModel = new DieModel(0, "Model 1");
+            DieGroup initialGroup = new DieGroup(0, "Group1");
+            initialModel.Groups.Add(initialGroup);
+            _dieModels.Add(initialModel);
+            _dieGroups = initialModel.Groups;
+
+            // UI 업데이트
+            nud_ModelCount.Value = _dieModels.Count;
+            UpdateModelSettingsGrid();
+            RefreshGroupListBox();
+            UpdateDieLayoutGrid(initialGroup);
+            UpdateGroupSettingsGrid();
+            panel_DieMap.Invalidate();
 
             // 4. 파일 저장
             SaveCurrentMap();
@@ -2323,6 +2334,10 @@ namespace SW25.GUI
                     nud_RepCols.Value = 1;
                 }
                 UpdateGroupSettingsGrid();
+
+                // Model Settings Grid 업데이트 (파일 로드 시)
+                UpdateModelSettingsGrid();
+
                 panel_DieMap.Invalidate();
 
                 // 타이틀 업데이트
@@ -2384,7 +2399,14 @@ namespace SW25.GUI
                     return;
                 }
 
-                // Recipe에 현재 그룹 정보 복사
+                // Recipe에 현재 Model 및 그룹 정보 복사
+                _currentRecipe.Models.Clear();
+                foreach (var model in _dieModels)
+                {
+                    _currentRecipe.Models.Add(model);
+                }
+
+                // 레거시 호환성을 위해 Groups도 유지 (현재 선택된 Model의 Groups)
                 _currentRecipe.Groups.Clear();
                 _currentRecipe.Groups.AddRange(_dieGroups);
                 _currentRecipe.CreatedDate = DateTime.Now;
@@ -2442,19 +2464,26 @@ namespace SW25.GUI
                 return;
 
             // 메모리 초기화
-            _dieGroups.Clear();
-            _selectedGroupIndex = -1;
             _currentRecipe = new DieMapRecipe { Name = fileName };
             _currentFilePath = Path.Combine(_dieMapFolderPath, fileName.EndsWith(".dmr") ? fileName : fileName + ".dmr");
             _isModified = false;
+            _currentGroupId = 1;
+            _selectedModelIndex = 0;
+            _selectedGroupIndex = 0;
 
-            // 초기 그룹 1개 생성
-            var initialGroup = new DieGroup(0, "Group0");
-            _dieGroups.Add(initialGroup);
+            // Model과 Group 초기화
+            _dieModels.Clear();
+            DieModel initialModel = new DieModel(0, "Model 1");
+            DieGroup initialGroup = new DieGroup(0, "Group1");
+            initialModel.Groups.Add(initialGroup);
+            _dieModels.Add(initialModel);
+            _dieGroups = initialModel.Groups;
 
             // UI 초기화
+            nud_ModelCount.Value = _dieModels.Count;
+            UpdateModelSettingsGrid();
             RefreshGroupListBox();
-            UpdateDieLayoutGrid(null);
+            UpdateDieLayoutGrid(initialGroup);
             UpdateGroupSettingsGrid();
             panel_DieMap.Invalidate();
 

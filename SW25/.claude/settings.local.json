@@ -16,7 +16,9 @@
       "Bash(cd:*)",
       "Bash(git checkout:*)",
       "Bash(\"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\01 GUI\\06 System\\Vision\\VwVision_DieMap.cs.bak\")",
-      "Bash(\"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\01 GUI\\06 System\\Vision\\VwVision_DieMap_original.cs\")"
+      "Bash(\"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\01 GUI\\06 System\\Vision\\VwVision_DieMap_original.cs\")",
+      "Bash(powershell -Command:*)",
+      "Bash(Select-String -Pattern \"error|warning|성공|실패\" -Context 0,2)"
     ],
     "deny": [],
     "ask": []

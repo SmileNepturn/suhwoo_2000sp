@@ -52,6 +52,12 @@ namespace SW25.GUI
             this.label4 = new System.Windows.Forms.Label();
             this.btn_UpdateGroupCount = new System.Windows.Forms.Button();
             this.pnl_Die = new System.Windows.Forms.Panel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btn_ZoomReset = new System.Windows.Forms.Button();
             this.btn_Zoom100 = new System.Windows.Forms.Button();
@@ -68,12 +74,6 @@ namespace SW25.GUI
             this.btn_SaveMap = new System.Windows.Forms.Button();
             this.label5 = new System.Windows.Forms.Label();
             this.label_DieMapTitle = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btn_UpdateModelCount = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
             this.nud_ModelCount = new System.Windows.Forms.NumericUpDown();
@@ -91,9 +91,9 @@ namespace SW25.GUI
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepRows)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepCols)).BeginInit();
             this.pnl_Die.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nud_ModelCount)).BeginInit();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_ModelSettings)).BeginInit();
@@ -118,7 +118,7 @@ namespace SW25.GUI
             // nud_DieCount
             // 
             this.nud_DieCount.Font = new System.Drawing.Font("Arial", 17F, System.Drawing.FontStyle.Bold);
-            this.nud_DieCount.Location = new System.Drawing.Point(145, 6);
+            this.nud_DieCount.Location = new System.Drawing.Point(145, 3);
             this.nud_DieCount.Maximum = new decimal(new int[] {
             10,
             0,
@@ -153,7 +153,7 @@ namespace SW25.GUI
             this.col_Width,
             this.col_Height});
             this.dgv_DieLayout.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.dgv_DieLayout.Location = new System.Drawing.Point(11, 81);
+            this.dgv_DieLayout.Location = new System.Drawing.Point(11, 78);
             this.dgv_DieLayout.Name = "dgv_DieLayout";
             this.dgv_DieLayout.RowHeadersWidth = 40;
             this.dgv_DieLayout.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
@@ -200,7 +200,7 @@ namespace SW25.GUI
             this.col_OffsetX,
             this.col_OffsetY});
             this.dgv_GroupSettings.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.dgv_GroupSettings.Location = new System.Drawing.Point(10, 85);
+            this.dgv_GroupSettings.Location = new System.Drawing.Point(10, 74);
             this.dgv_GroupSettings.Name = "dgv_GroupSettings";
             this.dgv_GroupSettings.RowHeadersWidth = 40;
             this.dgv_GroupSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
@@ -240,7 +240,7 @@ namespace SW25.GUI
             // nud_RepRows
             // 
             this.nud_RepRows.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold);
-            this.nud_RepRows.Location = new System.Drawing.Point(110, 47);
+            this.nud_RepRows.Location = new System.Drawing.Point(110, 36);
             this.nud_RepRows.Maximum = new decimal(new int[] {
             20,
             0,
@@ -264,7 +264,7 @@ namespace SW25.GUI
             // nud_RepCols
             // 
             this.nud_RepCols.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold);
-            this.nud_RepCols.Location = new System.Drawing.Point(308, 47);
+            this.nud_RepCols.Location = new System.Drawing.Point(308, 36);
             this.nud_RepCols.Maximum = new decimal(new int[] {
             20,
             0,
@@ -291,7 +291,7 @@ namespace SW25.GUI
             this.label38.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label38.ForeColor = System.Drawing.Color.Black;
             this.label38.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label38.Location = new System.Drawing.Point(12, 6);
+            this.label38.Location = new System.Drawing.Point(12, 3);
             this.label38.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label38.Name = "label38";
             this.label38.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -308,7 +308,7 @@ namespace SW25.GUI
             this.btn_UpdateDieCount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_UpdateDieCount.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_UpdateDieCount.ForeColor = System.Drawing.Color.Black;
-            this.btn_UpdateDieCount.Location = new System.Drawing.Point(220, 5);
+            this.btn_UpdateDieCount.Location = new System.Drawing.Point(220, 2);
             this.btn_UpdateDieCount.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_UpdateDieCount.Name = "btn_UpdateDieCount";
             this.btn_UpdateDieCount.Size = new System.Drawing.Size(185, 35);
@@ -323,7 +323,7 @@ namespace SW25.GUI
             this.label1.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(11, 44);
+            this.label1.Location = new System.Drawing.Point(11, 41);
             this.label1.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label1.Name = "label1";
             this.label1.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -338,7 +338,7 @@ namespace SW25.GUI
             this.label2.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.White;
             this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(11, 13);
+            this.label2.Location = new System.Drawing.Point(11, 2);
             this.label2.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -353,7 +353,7 @@ namespace SW25.GUI
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label3.ForeColor = System.Drawing.Color.Black;
             this.label3.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label3.Location = new System.Drawing.Point(10, 47);
+            this.label3.Location = new System.Drawing.Point(10, 36);
             this.label3.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -368,7 +368,7 @@ namespace SW25.GUI
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(208, 47);
+            this.label4.Location = new System.Drawing.Point(208, 36);
             this.label4.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label4.Name = "label4";
             this.label4.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -385,7 +385,7 @@ namespace SW25.GUI
             this.btn_UpdateGroupCount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_UpdateGroupCount.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_UpdateGroupCount.ForeColor = System.Drawing.Color.Black;
-            this.btn_UpdateGroupCount.Location = new System.Drawing.Point(398, 47);
+            this.btn_UpdateGroupCount.Location = new System.Drawing.Point(398, 36);
             this.btn_UpdateGroupCount.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_UpdateGroupCount.Name = "btn_UpdateGroupCount";
             this.btn_UpdateGroupCount.Size = new System.Drawing.Size(174, 35);
@@ -404,11 +404,60 @@ namespace SW25.GUI
             this.pnl_Die.Controls.Add(this.btn_UpdateDieCount);
             this.pnl_Die.Controls.Add(this.label1);
             this.pnl_Die.Controls.Add(this.dgv_DieLayout);
-            this.pnl_Die.Location = new System.Drawing.Point(835, 158);
+            this.pnl_Die.Location = new System.Drawing.Point(833, 201);
             this.pnl_Die.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.pnl_Die.Name = "pnl_Die";
-            this.pnl_Die.Size = new System.Drawing.Size(587, 272);
+            this.pnl_Die.Size = new System.Drawing.Size(587, 266);
             this.pnl_Die.TabIndex = 521;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToDeleteRows = false;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.dataGridViewTextBoxColumn3,
+            this.dataGridViewTextBoxColumn4,
+            this.dataGridViewTextBoxColumn5});
+            this.dataGridView1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.dataGridView1.Location = new System.Drawing.Point(11, -64);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 40;
+            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
+            this.dataGridView1.Size = new System.Drawing.Size(562, 50);
+            this.dataGridView1.TabIndex = 8;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
+            this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
+            this.dataGridView1.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.HeaderText = "Group";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Width = 80;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.HeaderText = "Dist X";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            this.dataGridViewTextBoxColumn3.HeaderText = "Dist Y";
+            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            this.dataGridViewTextBoxColumn4.HeaderText = "Offset X";
+            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            this.dataGridViewTextBoxColumn5.HeaderText = "Offset Y";
+            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             // 
             // panel1
             // 
@@ -421,10 +470,10 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.nud_RepRows);
             this.panel1.Controls.Add(this.dgv_GroupSettings);
             this.panel1.Controls.Add(this.nud_RepCols);
-            this.panel1.Location = new System.Drawing.Point(835, 432);
+            this.panel1.Location = new System.Drawing.Point(833, 467);
             this.panel1.Margin = new System.Windows.Forms.Padding(10, 10, 0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(589, 260);
+            this.panel1.Size = new System.Drawing.Size(589, 247);
             this.panel1.TabIndex = 522;
             // 
             // btn_ZoomReset
@@ -525,7 +574,7 @@ namespace SW25.GUI
             this.listBox_DieMapFiles.ItemHeight = 16;
             this.listBox_DieMapFiles.Location = new System.Drawing.Point(12, 42);
             this.listBox_DieMapFiles.Name = "listBox_DieMapFiles";
-            this.listBox_DieMapFiles.Size = new System.Drawing.Size(257, 178);
+            this.listBox_DieMapFiles.Size = new System.Drawing.Size(257, 146);
             this.listBox_DieMapFiles.TabIndex = 0;
             this.listBox_DieMapFiles.DoubleClick += new System.EventHandler(this.ListBox_DieMapFiles_DoubleClick);
             // 
@@ -540,9 +589,9 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.btn_SaveMap);
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.listBox_DieMapFiles);
-            this.panel2.Location = new System.Drawing.Point(835, 695);
+            this.panel2.Location = new System.Drawing.Point(834, 717);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(588, 229);
+            this.panel2.Size = new System.Drawing.Size(588, 201);
             this.panel2.TabIndex = 523;
             // 
             // btn_LoadMap
@@ -556,7 +605,7 @@ namespace SW25.GUI
             this.btn_LoadMap.Location = new System.Drawing.Point(282, 42);
             this.btn_LoadMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_LoadMap.Name = "btn_LoadMap";
-            this.btn_LoadMap.Size = new System.Drawing.Size(145, 56);
+            this.btn_LoadMap.Size = new System.Drawing.Size(145, 45);
             this.btn_LoadMap.TabIndex = 520;
             this.btn_LoadMap.Text = "LOAD";
             this.btn_LoadMap.UseVisualStyleBackColor = false;
@@ -570,10 +619,10 @@ namespace SW25.GUI
             this.btn_DeleteMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_DeleteMap.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_DeleteMap.ForeColor = System.Drawing.Color.Black;
-            this.btn_DeleteMap.Location = new System.Drawing.Point(430, 164);
+            this.btn_DeleteMap.Location = new System.Drawing.Point(430, 143);
             this.btn_DeleteMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_DeleteMap.Name = "btn_DeleteMap";
-            this.btn_DeleteMap.Size = new System.Drawing.Size(141, 56);
+            this.btn_DeleteMap.Size = new System.Drawing.Size(141, 45);
             this.btn_DeleteMap.TabIndex = 520;
             this.btn_DeleteMap.Text = "Delete";
             this.btn_DeleteMap.UseVisualStyleBackColor = false;
@@ -587,10 +636,10 @@ namespace SW25.GUI
             this.btn_Refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Refresh.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_Refresh.ForeColor = System.Drawing.Color.Black;
-            this.btn_Refresh.Location = new System.Drawing.Point(282, 164);
+            this.btn_Refresh.Location = new System.Drawing.Point(282, 143);
             this.btn_Refresh.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_Refresh.Name = "btn_Refresh";
-            this.btn_Refresh.Size = new System.Drawing.Size(145, 56);
+            this.btn_Refresh.Size = new System.Drawing.Size(145, 45);
             this.btn_Refresh.TabIndex = 520;
             this.btn_Refresh.Text = "Refresh";
             this.btn_Refresh.UseVisualStyleBackColor = false;
@@ -604,10 +653,10 @@ namespace SW25.GUI
             this.btn_NewMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_NewMap.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_NewMap.ForeColor = System.Drawing.Color.Black;
-            this.btn_NewMap.Location = new System.Drawing.Point(282, 103);
+            this.btn_NewMap.Location = new System.Drawing.Point(282, 92);
             this.btn_NewMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_NewMap.Name = "btn_NewMap";
-            this.btn_NewMap.Size = new System.Drawing.Size(145, 56);
+            this.btn_NewMap.Size = new System.Drawing.Size(145, 45);
             this.btn_NewMap.TabIndex = 520;
             this.btn_NewMap.Text = "New";
             this.btn_NewMap.UseVisualStyleBackColor = false;
@@ -621,10 +670,10 @@ namespace SW25.GUI
             this.btn_SaveAsMap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_SaveAsMap.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_SaveAsMap.ForeColor = System.Drawing.Color.Black;
-            this.btn_SaveAsMap.Location = new System.Drawing.Point(429, 103);
+            this.btn_SaveAsMap.Location = new System.Drawing.Point(429, 92);
             this.btn_SaveAsMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_SaveAsMap.Name = "btn_SaveAsMap";
-            this.btn_SaveAsMap.Size = new System.Drawing.Size(143, 56);
+            this.btn_SaveAsMap.Size = new System.Drawing.Size(143, 45);
             this.btn_SaveAsMap.TabIndex = 520;
             this.btn_SaveAsMap.Text = "SaveAs";
             this.btn_SaveAsMap.UseVisualStyleBackColor = false;
@@ -641,7 +690,7 @@ namespace SW25.GUI
             this.btn_SaveMap.Location = new System.Drawing.Point(428, 42);
             this.btn_SaveMap.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_SaveMap.Name = "btn_SaveMap";
-            this.btn_SaveMap.Size = new System.Drawing.Size(145, 56);
+            this.btn_SaveMap.Size = new System.Drawing.Size(145, 45);
             this.btn_SaveMap.TabIndex = 520;
             this.btn_SaveMap.Text = "SAVE";
             this.btn_SaveMap.UseVisualStyleBackColor = false;
@@ -677,55 +726,6 @@ namespace SW25.GUI
             this.label_DieMapTitle.Text = "-";
             this.label_DieMapTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3,
-            this.dataGridViewTextBoxColumn4,
-            this.dataGridViewTextBoxColumn5});
-            this.dataGridView1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.dataGridView1.Location = new System.Drawing.Point(11, -64);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 40;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(562, 50);
-            this.dataGridView1.TabIndex = 8;
-            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
-            this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
-            this.dataGridView1.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.HeaderText = "Group";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
-            this.dataGridViewTextBoxColumn1.Width = 80;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.HeaderText = "Dist X";
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.HeaderText = "Dist Y";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            this.dataGridViewTextBoxColumn4.HeaderText = "Offset X";
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            this.dataGridViewTextBoxColumn5.HeaderText = "Offset Y";
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            // 
             // btn_UpdateModelCount
             // 
             this.btn_UpdateModelCount.BackColor = System.Drawing.Color.LightGray;
@@ -734,7 +734,7 @@ namespace SW25.GUI
             this.btn_UpdateModelCount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_UpdateModelCount.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this.btn_UpdateModelCount.ForeColor = System.Drawing.Color.Black;
-            this.btn_UpdateModelCount.Location = new System.Drawing.Point(221, 40);
+            this.btn_UpdateModelCount.Location = new System.Drawing.Point(221, 34);
             this.btn_UpdateModelCount.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this.btn_UpdateModelCount.Name = "btn_UpdateModelCount";
             this.btn_UpdateModelCount.Size = new System.Drawing.Size(185, 35);
@@ -749,7 +749,7 @@ namespace SW25.GUI
             this.label6.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
             this.label6.ForeColor = System.Drawing.Color.White;
             this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label6.Location = new System.Drawing.Point(13, 7);
+            this.label6.Location = new System.Drawing.Point(12, 0);
             this.label6.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label6.Name = "label6";
             this.label6.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -761,7 +761,7 @@ namespace SW25.GUI
             // nud_ModelCount
             // 
             this.nud_ModelCount.Font = new System.Drawing.Font("Arial", 17F, System.Drawing.FontStyle.Bold);
-            this.nud_ModelCount.Location = new System.Drawing.Point(146, 41);
+            this.nud_ModelCount.Location = new System.Drawing.Point(146, 35);
             this.nud_ModelCount.Maximum = new decimal(new int[] {
             10,
             0,
@@ -789,7 +789,7 @@ namespace SW25.GUI
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label7.Location = new System.Drawing.Point(13, 41);
+            this.label7.Location = new System.Drawing.Point(13, 35);
             this.label7.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label7.Name = "label7";
             this.label7.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -808,7 +808,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this.btn_UpdateModelCount);
             this.panel3.Location = new System.Drawing.Point(834, 11);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(588, 145);
+            this.panel3.Size = new System.Drawing.Size(588, 188);
             this.panel3.TabIndex = 523;
             // 
             // dgv_ModelSettings
@@ -823,14 +823,14 @@ namespace SW25.GUI
             this.dataGridViewTextBoxColumn9,
             this.dataGridViewTextBoxColumn10});
             this.dgv_ModelSettings.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.dgv_ModelSettings.Location = new System.Drawing.Point(12, 79);
+            this.dgv_ModelSettings.Location = new System.Drawing.Point(12, 74);
             this.dgv_ModelSettings.Name = "dgv_ModelSettings";
             this.dgv_ModelSettings.RowHeadersWidth = 40;
             this.dgv_ModelSettings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgv_ModelSettings.Size = new System.Drawing.Size(562, 59);
+            this.dgv_ModelSettings.Size = new System.Drawing.Size(562, 111);
             this.dgv_ModelSettings.TabIndex = 521;
             this.dgv_ModelSettings.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_ModelSettings_CellClick);
-            //
+            // 
             // dataGridViewTextBoxColumn6
             // 
             this.dataGridViewTextBoxColumn6.HeaderText = "Group";
@@ -881,9 +881,9 @@ namespace SW25.GUI
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepRows)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nud_RepCols)).EndInit();
             this.pnl_Die.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nud_ModelCount)).EndInit();
             this.panel3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_ModelSettings)).EndInit();

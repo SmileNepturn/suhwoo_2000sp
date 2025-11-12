@@ -1178,26 +1178,48 @@ namespace SW25.GUI
 
         /// <summary>
         /// Die Layout DataGridView 업데이트
+        /// DieCount에 정확히 맞춰서 행을 생성하고, Index는 순차적으로 0, 1, 2, ... 설정
         /// </summary>
         private void UpdateDieLayoutGrid(DieGroup group)
         {
             _isUpdatingUI = true;
             try
             {
+                // 🔧 DataGridView 완전 초기화
                 dgv_DieLayout.Rows.Clear();
+                dgv_DieLayout.DataSource = null;
 
-                if (group == null || group.DieLayouts == null)
+                if (group == null || group.DieLayouts == null || group.DieLayouts.Count == 0)
                     return;
 
-                foreach (var layout in group.DieLayouts)
+                // DieCount만큼 정확히 행 추가
+                int dieCount = group.DieCount;
+                for (int i = 0; i < dieCount; i++)
                 {
+                    // i번째 Die 데이터 가져오기
+                    DieLayoutData layout = (i < group.DieLayouts.Count) ? group.DieLayouts[i] : null;
+
                     int rowIndex = dgv_DieLayout.Rows.Add();
-                    dgv_DieLayout.Rows[rowIndex].Cells[0].Value = layout.Index;
+
+                    // Index는 순차적으로 0, 1, 2, ... (중복 없음)
+                    dgv_DieLayout.Rows[rowIndex].Cells[0].Value = i;
                     dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
-                    dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F3");
-                    dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F3");
-                    dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F3");
-                    dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F3");
+
+                    if (layout != null)
+                    {
+                        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F3");
+                        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F3");
+                        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F3");
+                        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F3");
+                    }
+                    else
+                    {
+                        // 데이터가 없으면 기본값 설정
+                        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = "0";
+                        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = "0";
+                        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = "2500";
+                        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = "2500";
+                    }
                 }
             }
             finally

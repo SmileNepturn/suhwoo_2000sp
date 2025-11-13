@@ -518,7 +518,7 @@ Model 2
 
 **작성일**: 2025-01-13
 **담당자**: Vision DieMap Development Team
-**최종 업데이트**: 2025-01-13
+**최종 업데이트**: 2025-11-13
 
 ### 📊 전체 구현 현황 요약
 
@@ -1022,6 +1022,215 @@ for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
 |------|--------|--------|
 | DieLayouts 로드 | ❌ 0개 | ✅ 정상 개수 |
 | InstanceSettings Grid 행 | ❌ 0행 | ✅ ReplicationRows × ReplicationCols 행 |
+
+---
+
+---
+
+## 🔍 **데이터 구조 분석 및 개선 계획 (2025-11-13)**
+
+### 현재 데이터 구조의 문제점
+
+#### 문제 1: Replication과 Group의 혼동
+**현황 (333.dmr 예시)**:
+```json
+{
+  "Id": 0,
+  "Name": "",
+  "ReplicationRows": 2,
+  "ReplicationCols": 2,
+  "ReplicationDistanceX": 0,
+  "ReplicationDistanceY": 0,
+  "DieLayouts": [4개],
+  "InstanceSettings": [4개]
+}
+```
+
+**문제**:
+- 사용자 관점: 2×2=4개의 독립적인 Group을 기대
+- 실제 구조: **1개 Group을 2×2로 복제** (4개의 인스턴스)
+- 결과: 모든 인스턴스가 같은 Group ID(0), Name("")을 가짐
+- **개별 Die 추적 불가능** (2×2=4개 인스턴스가 구분 불가)
+
+**용어 혼동의 예**:
+```
+사용자가 원하는 것:
+  Group 0 (Position 0,0)
+  Group 1 (Position 50,0)
+  Group 2 (Position 0,50)
+  Group 3 (Position 50,50)
+
+현재 구조:
+  Group 0
+    ├── Instance 0 (Row 0, Col 0): Distance=(0,0)
+    ├── Instance 1 (Row 0, Col 1): Distance=(50,0)
+    ├── Instance 2 (Row 1, Col 0): Distance=(0,50)
+    └── Instance 3 (Row 1, Col 1): Distance=(50,50)
+```
+
+#### 문제 2: ReplicationDistanceX/Y의 중복 및 미사용
+**현황**:
+```
+DieGroup 레벨:
+  - ReplicationDistanceX = 0
+  - ReplicationDistanceY = 0
+
+GroupInstanceSettings 레벨 (InstanceSettings 배열):
+  - DistanceX = 0, 50, 0, 50
+  - DistanceY = 0, 0, 50, 50
+```
+
+**코드 분석 (VwVision_DieMap.cs)**:
+```csharp
+// 라인 407: CalculateDieScreenPosition()
+float distanceX = (instanceSettings != null) ?
+    instanceSettings.DistanceX :        // ← 실제 사용값
+    group.ReplicationDistanceX;         // ← Fallback (거의 사용 안 함)
+
+// 라인 2731: InitializeInstanceSettings()
+float lastDistanceX = (currentInstanceCount > 0) ?
+    group.InstanceSettings[currentInstanceCount - 1].DistanceX :
+    group.ReplicationDistanceX;         // ← Fallback
+```
+
+**결론**:
+- ✅ `InstanceSettings.DistanceX/Y`: 실제로 사용됨 (각 인스턴스별 거리)
+- ❌ `Group.ReplicationDistanceX/Y`: Fallback으로만 사용
+  - JSON에 저장되지만 실질적 의미 없음
+  - 변경해도 실제 렌더링에는 영향 없음 (이미 InstanceSettings에 값이 있으면)
+  - 레거시 호환성만을 위한 필드
+
+#### 문제 3: OffsetX/Y의 구조
+**현황**:
+```
+DieGroup.OffsetX/Y (레벨 1):
+  - 전체 그룹의 오프셋 (기본값/fallback용)
+  - 초기값: 0f, 0f (생성 시 설정)
+
+GroupInstanceSettings.OffsetX/Y (레벨 2):
+  - 각 인스턴스별 오프셋 (실제로 사용됨)
+  - 각 인스턴스마다 다른 값 가능
+```
+
+**코드 분석** (CalculateDieScreenPosition, 라인 755-756):
+```csharp
+float offsetX = (instanceSettings != null) ? instanceSettings.OffsetX : group.OffsetX;
+float offsetY = (instanceSettings != null) ? instanceSettings.OffsetY : group.OffsetY;
+```
+
+**결론**:
+- ❌ `Group.OffsetX/Y`: Fallback으로만 사용 (instanceSettings가 없을 때)
+  - 현재 구조에서는 항상 InstanceSettings이 있음 (ReplicationRows × ReplicationCols 개)
+  - 따라서 **실질적으로 사용되지 않음**
+- ✅ `GroupInstanceSettings.OffsetX/Y`: 실제로 사용됨
+  - 각 인스턴스별 미세 조정용
+  - JSON 저장/로드 시 필수
+
+**하지만 주의할 점**:
+- DieGroup.OffsetX/Y는 현재 생성 시 0f로만 초기화되고 변경할 방법이 없음 (UI 없음)
+- 따라서 삭제해도 문제 없을 것 같지만, **레거시 호환성 때문에 유지하는 것이 낫다**
+  - 기존 파일에서 읽을 수는 있어야 함
+  - 새 파일에도 저장할 필요는 없음 (또는 항상 0f로)
+
+### 개선 방안
+
+#### Option A: 현재 구조 유지 (권장)
+**유지해야 하는 이유**:
+- 기존 파일들이 이미 저장됨 (하위호환성 필수)
+- DieCount와 DieLayouts는 Group 특성 (각 Die의 상대좌표)
+- Replication과 InstanceSettings는 복제 전략
+- 개념적으로 명확함
+
+**정리할 항목**:
+1. ❌ `ReplicationDistanceX/Y` → **JSON에서 제거** (fallback만으로 충분) ✅ **완료**
+2. ⚠️ `DieGroup.OffsetX/Y` → 현재 사용 안 함, **호환성 유지하며 유지** (선택사항)
+3. ✅ `GroupInstanceSettings.DistanceX/Y` → 유지 (실제 사용, 필수)
+4. ✅ `GroupInstanceSettings.OffsetX/Y` → 유지 (미세 조정용, 필수)
+
+#### Option B: 데이터 구조 개선
+**새로운 계층 추가** (향후 고려):
+```
+DieGroup
+├── DieLayouts (그룹 내 Die 상대좌표)
+└── ReplicationMatrix (복제 정보)
+    ├── Rows, Cols (복제 개수)
+    └── InstanceSettings[] (각 인스턴스 위치/오프셋)
+```
+
+이렇게 하면 Group과 Replication을 명확하게 분리 가능.
+
+### 정리 계획 실행 완료 (2025-11-13) ✅
+
+#### Step 1: 문서 업데이트 ✅
+- DieGroup과 Replication의 관계 명확히 (상단 섹션 추가)
+- ReplicationDistanceX/Y가 필드지만 사용 안 되는 이유 상세 분석
+
+#### Step 2: 코드 정리 완료 ✅
+
+**2-1. DieGroup 생성자 (라인 121-137)**:
+```csharp
+// ✅ 수정 (2025-11-13): ReplicationDistanceX/Y 초기화 제거
+// 여기서 초기화하지 않음. Fallback으로는 기본값 10f 사용
+```
+
+**2-2. CalculateDieScreenPosition() (라인 748-750)**:
+```csharp
+// ✅ 수정: ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : 10f;
+float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : 10f;
+```
+
+**2-3. InitializeInstanceSettings() (라인 3255-3257)**:
+```csharp
+// ✅ 수정: ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+float lastDistanceX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceX : 10f;
+float lastDistanceY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceY : 10f;
+```
+
+**2-4. JSON 직렬화 (라인 1246-1249 제거)**:
+```csharp
+// ✅ 수정 (2025-11-13): 다음 2줄 제거됨
+// sb.AppendLine($"{indent4}  \"ReplicationDistanceX\": {group.ReplicationDistanceX},");
+// sb.AppendLine($"{indent4}  \"ReplicationDistanceY\": {group.ReplicationDistanceY},");
+```
+
+**2-5. JSON 역직렬화 (라인 1491-1495 호환성 처리)**:
+```csharp
+// ✅ 수정 (2025-11-13): 호환성 유지, 파싱만 하고 무시
+float legacyDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");  // 호환성: 읽기만
+float legacyDistanceY = ParseFloatValue(groupJson, "ReplicationDistanceY");  // 호환성: 읽기만
+// (필드에 저장하지 않음 - 무시함)
+```
+
+#### Step 3: 데이터 정규화 완료 ✅
+- ✅ 기존 파일의 ReplicationDistance 정보도 호환성 있게 로드 가능
+- ✅ 새 파일 저장 시는 JSON에서 ReplicationDistanceX/Y 제외
+- ✅ 로드 시 호환성 처리 유지 (레거시 파일 지원)
+
+### 최종 결론 및 권장사항
+
+#### 정리된 필드 (2025-11-13)
+| 필드 | 타입 | 레벨 | 상태 | 비고 |
+|------|------|------|------|------|
+| `ReplicationDistanceX/Y` | Group | 1 | ❌ **JSON 저장 제거** | Fallback으로만 사용, 기본값 10f 고정 |
+| `OffsetX/Y` | Group | 1 | ⚠️ 유지 | Fallback으로만 사용, UI 없음 (선택사항: 추후 제거 가능) |
+| `DistanceX/Y` | InstanceSettings | 2 | ✅ 필수 | 각 인스턴스별 실제 거리, JSON 필수 |
+| `OffsetX/Y` | InstanceSettings | 2 | ✅ 필수 | 각 인스턴스별 미세 조정, JSON 필수 |
+
+#### 레거시 호환성 처리
+- ✅ 로드 시 ReplicationDistanceX/Y 파싱 O (무시함)
+- ✅ 로드 시 OffsetX/Y 파싱 O (fallback용으로 저장)
+- ✅ 저장 시 ReplicationDistanceX/Y 제외 (새 파일부터)
+- ✅ 저장 시 OffsetX/Y 포함 (호환성, 필요시 변경 가능)
+
+#### 다음 검토 항목 (Future Work)
+1. **DieGroup.OffsetX/Y 제거 검토** (Phase 7+)
+   - 현재 사용되지 않으므로 삭제 가능
+   - 단, GroupInstanceSettings.OffsetX/Y는 필수 유지
+
+2. **UI 개선** (Phase 7+)
+   - GroupInstanceSettings 배열 인스턴스별 세부 수정 UI 추가
+   - 기본값 설정 대화상자 추가
 
 ---
 

@@ -128,15 +128,12 @@ namespace SW25.GUI
                 DieLayouts = new List<DieLayoutData>();
                 ReplicationRows = 1;
                 ReplicationCols = 1;
-                ReplicationDistanceX = 10f;
-                ReplicationDistanceY = 10f;
+                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 JSON 저장에서 제거되므로
+                // 여기서 초기화하지 않음. Fallback으로는 기본값 10f 사용 (InstanceSettings가 없을 때만)
                 OffsetX = 0f;
                 OffsetY = 0f;
                 InstanceSettings = new List<GroupInstanceSettings>();
                 DieBoundingBoxes = new List<DieBoundingBox>();  // Phase 6: 절대 좌표 초기화
-
-                // ✅ 수정: 기본 Die와 InstanceSettings 추가 제거
-                // 이제 저장/로드 시 명시적으로 초기화됨
             }
 
             private static Color GetRandomGroupColor(int id)
@@ -748,8 +745,9 @@ namespace SW25.GUI
             }
 
             // Replication offset (mm) → Pixel (각 인스턴스의 개별 Distance 사용)
-            float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : group.ReplicationDistanceX;
-            float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : group.ReplicationDistanceY;
+            // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+            float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : 10f;
+            float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : 10f;
             int repPixelX = (int)(repCol * distanceX * scale);
             int repPixelY = (int)(repRow * distanceY * scale);
 
@@ -1245,8 +1243,8 @@ namespace SW25.GUI
                     sb.AppendLine($"{indent4}  \"DieCount\": {group.DieCount},");
                     sb.AppendLine($"{indent4}  \"ReplicationRows\": {group.ReplicationRows},");
                     sb.AppendLine($"{indent4}  \"ReplicationCols\": {group.ReplicationCols},");
-                    sb.AppendLine($"{indent4}  \"ReplicationDistanceX\": {group.ReplicationDistanceX},");
-                    sb.AppendLine($"{indent4}  \"ReplicationDistanceY\": {group.ReplicationDistanceY},");
+                    // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 JSON 저장에서 제거
+                    // InstanceSettings 배열에서 각 인스턴스별 거리가 관리되므로 중복 필드임
                     sb.AppendLine($"{indent4}  \"OffsetX\": {group.OffsetX},");
                     sb.AppendLine($"{indent4}  \"OffsetY\": {group.OffsetY},");
                     sb.AppendLine($"{indent4}  \"DieLayouts\": [");
@@ -1490,8 +1488,11 @@ namespace SW25.GUI
                 group.DieCount = ParseIntValue(groupJson, "DieCount");
                 group.ReplicationRows = ParseIntValue(groupJson, "ReplicationRows");
                 group.ReplicationCols = ParseIntValue(groupJson, "ReplicationCols");
-                group.ReplicationDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");
-                group.ReplicationDistanceY = ParseFloatValue(groupJson, "ReplicationDistanceY");
+                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 호환성 유지를 위해 파싱만 하고, 무시함
+                // (새 파일에서는 JSON 저장 안 함, 로드 시에만 호환성 처리)
+                // 실제 거리는 InstanceSettings 배열에서 관리됨
+                float legacyDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");  // 호환성: 읽기만 함
+                float legacyDistanceY = ParseFloatValue(groupJson, "ReplicationDistanceY");  // 호환성: 읽기만 함
                 group.OffsetX = ParseFloatValue(groupJson, "OffsetX");
                 group.OffsetY = ParseFloatValue(groupJson, "OffsetY");
                 group.ColorR = ParseIntValue(groupJson, "ColorR");
@@ -2848,8 +2849,7 @@ namespace SW25.GUI
 
                 _isModified = false;
 
-                RefreshGroupListBox();
-
+                RefreshFileList();
             }
             catch (Exception ex)
             {
@@ -3255,8 +3255,9 @@ namespace SW25.GUI
             if (newInstanceCount > currentInstanceCount)
             {
                 // 기존 설정값을 재활용하기 위해 패턴 분석
-                float lastDistanceX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceX : group.ReplicationDistanceX;
-                float lastDistanceY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceY : group.ReplicationDistanceY;
+                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+                float lastDistanceX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceX : 10f;
+                float lastDistanceY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceY : 10f;
                 float lastOffsetX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].OffsetX : group.OffsetX;
                 float lastOffsetY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].OffsetY : group.OffsetY;
 

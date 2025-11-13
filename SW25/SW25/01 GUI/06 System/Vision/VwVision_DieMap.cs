@@ -1171,69 +1171,109 @@ namespace SW25.GUI
 
                 // DieLayouts 파싱
                 group.DieLayouts.Clear();
-                int layoutsStart = groupJson.IndexOf("\"DieLayouts\":[");
+                int layoutsStart = groupJson.IndexOf("\"DieLayouts\"");  // ← [ 를 포함하지 않음
                 if (layoutsStart >= 0)
                 {
-                    layoutsStart += 14;
-                    int layoutsEnd = FindMatchingBracket(groupJson, layoutsStart - 1, '[', ']');
-
-                    string layoutsJson = groupJson.Substring(layoutsStart, layoutsEnd - layoutsStart);
-                    int pos = 0;
-
-                    while (pos < layoutsJson.Length && layoutsJson[pos] == '{')
+                    // "DieLayouts" 이후의 [ 위치를 찾기 (공백 무시)
+                    int bracketPos = groupJson.IndexOf("[", layoutsStart + 1);  // "DieLayouts" 이후의 [
+                    if (bracketPos >= 0)
                     {
-                        int layoutStart = pos;
-                        int layoutEnd = FindMatchingBracket(layoutsJson, layoutStart, '{', '}');
+                        int layoutsEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
 
-                        if (layoutEnd > 0)
+                        if (layoutsEnd > bracketPos)
                         {
-                            string layoutJson = layoutsJson.Substring(layoutStart, layoutEnd - layoutStart + 1);
-                            int index = ParseIntValue(layoutJson, "Index");
-                            float posX = ParseFloatValue(layoutJson, "PositionX");
-                            float posY = ParseFloatValue(layoutJson, "PositionY");
-                            float width = ParseFloatValue(layoutJson, "Width");
-                            float height = ParseFloatValue(layoutJson, "Height");
-                            group.DieLayouts.Add(new DieLayoutData(index, posX, posY, width, height));
-                        }
+                            // bracketPos + 1 부터 layoutsEnd - 1 까지 (괄호 제외)
+                            string layoutsJson = groupJson.Substring(bracketPos + 1, layoutsEnd - bracketPos - 1);
+                            int pos = 0;
 
-                        pos = layoutEnd + 1;
-                        if (pos < layoutsJson.Length && layoutsJson[pos] == ',')
-                        {
-                            pos++;
+                            // ✅ 공백 건너뛰기
+                            while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
+                            {
+                                pos++;
+                            }
+
+                            while (pos < layoutsJson.Length && layoutsJson[pos] == '{')
+                            {
+                                int layoutStart = pos;
+                                int layoutEnd = FindMatchingBracket(layoutsJson, layoutStart, '{', '}');
+
+                                if (layoutEnd > 0)
+                                {
+                                    string layoutJson = layoutsJson.Substring(layoutStart, layoutEnd - layoutStart + 1);
+                                    int index = ParseIntValue(layoutJson, "Index");
+                                    float posX = ParseFloatValue(layoutJson, "PositionX");
+                                    float posY = ParseFloatValue(layoutJson, "PositionY");
+                                    float width = ParseFloatValue(layoutJson, "Width");
+                                    float height = ParseFloatValue(layoutJson, "Height");
+                                    group.DieLayouts.Add(new DieLayoutData(index, posX, posY, width, height));
+                                }
+
+                                pos = layoutEnd + 1;
+                                if (pos < layoutsJson.Length && layoutsJson[pos] == ',')
+                                {
+                                    pos++;
+                                }
+
+                                // ✅ 공백 건너뛰기
+                                while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
+                                {
+                                    pos++;
+                                }
+                            }
                         }
                     }
                 }
 
                 // InstanceSettings 파싱 (각 인스턴스의 개별 설정)
                 group.InstanceSettings.Clear();
-                int instanceSettingsStart = groupJson.IndexOf("\"InstanceSettings\":[");
+                int instanceSettingsStart = groupJson.IndexOf("\"InstanceSettings\"");  // ← [ 를 포함하지 않음
                 if (instanceSettingsStart >= 0)
                 {
-                    instanceSettingsStart += 20;
-                    int instanceSettingsEnd = FindMatchingBracket(groupJson, instanceSettingsStart - 1, '[', ']');
-
-                    string instanceSettingsJson = groupJson.Substring(instanceSettingsStart, instanceSettingsEnd - instanceSettingsStart);
-                    int pos = 0;
-
-                    while (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == '{')
+                    // "InstanceSettings" 이후의 [ 위치를 찾기 (공백 무시)
+                    int bracketPos = groupJson.IndexOf("[", instanceSettingsStart + 1);  // "InstanceSettings" 이후의 [
+                    if (bracketPos >= 0)
                     {
-                        int settingStart = pos;
-                        int settingEnd = FindMatchingBracket(instanceSettingsJson, settingStart, '{', '}');
+                        int instanceSettingsEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
 
-                        if (settingEnd > 0)
+                        if (instanceSettingsEnd > bracketPos)
                         {
-                            string settingJson = instanceSettingsJson.Substring(settingStart, settingEnd - settingStart + 1);
-                            float distX = ParseFloatValue(settingJson, "DistanceX");
-                            float distY = ParseFloatValue(settingJson, "DistanceY");
-                            float offsetX = ParseFloatValue(settingJson, "OffsetX");
-                            float offsetY = ParseFloatValue(settingJson, "OffsetY");
-                            group.InstanceSettings.Add(new GroupInstanceSettings(distX, distY, offsetX, offsetY));
-                        }
+                            // bracketPos + 1 부터 instanceSettingsEnd - 1 까지 (괄호 제외)
+                            string instanceSettingsJson = groupJson.Substring(bracketPos + 1, instanceSettingsEnd - bracketPos - 1);
+                            int pos = 0;
 
-                        pos = settingEnd + 1;
-                        if (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == ',')
-                        {
-                            pos++;
+                            // ✅ 공백 건너뛰기
+                            while (pos < instanceSettingsJson.Length && char.IsWhiteSpace(instanceSettingsJson[pos]))
+                            {
+                                pos++;
+                            }
+
+                            while (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == '{')
+                            {
+                                int settingStart = pos;
+                                int settingEnd = FindMatchingBracket(instanceSettingsJson, settingStart, '{', '}');
+
+                                if (settingEnd > 0)
+                                {
+                                    string settingJson = instanceSettingsJson.Substring(settingStart, settingEnd - settingStart + 1);
+                                    float distX = ParseFloatValue(settingJson, "DistanceX");
+                                    float distY = ParseFloatValue(settingJson, "DistanceY");
+                                    float offsetX = ParseFloatValue(settingJson, "OffsetX");
+                                    float offsetY = ParseFloatValue(settingJson, "OffsetY");
+                                    group.InstanceSettings.Add(new GroupInstanceSettings(distX, distY, offsetX, offsetY));
+                                }
+
+                                pos = settingEnd + 1;
+                                if (pos < instanceSettingsJson.Length && instanceSettingsJson[pos] == ',')
+                                {
+                                    pos++;
+                                }
+
+                                // ✅ 공백 건너뛰기
+                                while (pos < instanceSettingsJson.Length && char.IsWhiteSpace(instanceSettingsJson[pos]))
+                                {
+                                    pos++;
+                                }
+                            }
                         }
                     }
                 }
@@ -1758,9 +1798,6 @@ namespace SW25.GUI
             for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
             {
                 DieGroup group = _dieGroups[groupIdx];
-
-                if (group.DieLayouts == null || group.DieLayouts.Count == 0)
-                    continue;
 
                 // InstanceSettings 리스트 크기를 ReplicationRows × ReplicationCols로 맞추기
                 int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;

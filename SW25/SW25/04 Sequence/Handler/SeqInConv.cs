@@ -239,18 +239,18 @@ namespace SW25.Sequence
         private void _Work_WaitExist()
         {
 
-            // Strip Data가 존재하지않고
-            if ( StripMgr.IsStripExist((int)_seq) )
+            // Strip Data가 더이상 존재하지 않는다면
+            if ( !StripMgr.IsStripExist((int)_seq) )
             {
-                // 상위 물류에서 loading 가능하다는 신호가 감지되면
-                if ( Check_EnableUnloading() )
+                // InRail 에서 Unloading을 마쳤다고 지정해주면
+                if ( _UnloadComplete )
                 {
-                    _work = _Work_Loading;                  // 자재를 받아들이는 곳으로 간다.
+                    _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                    _work = _Work_Wait;                  // 자재를 받아들이는 위치로 이동하는 곳으로 간다.
                     _Log("[WORK] WaitEmpty -> Loading");
                 }
-
             }
-
         }
 
 
@@ -264,8 +264,19 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                //_Log("[WORK] Wait -> Stop");
+                //Stop();
+
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { 
@@ -282,8 +293,20 @@ namespace SW25.Sequence
             Cycle_Loading();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Loading -> Stop");
-                Stop();
+                //_Log("[WORK] Loading -> Stop");
+                //Stop();
+
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_MoveUnload;                        // Unloading하는 InRail 위치로 이동시킨다.
+                _Log("[WORK] Loading -> MoveUnload");
+
             }
             else if (_done == EDone.Error)
             {
@@ -311,7 +334,7 @@ namespace SW25.Sequence
 
 
         /// <summary>
-        /// In-Rail로 제품을 보낸다.
+        /// In-Rail로 제품을 보낸다. (현재 미사용)
         /// </summary>
         private void _Work_SendInRail()
         {
@@ -335,8 +358,31 @@ namespace SW25.Sequence
             Cycle_MoveUnload();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] SendInRail -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재할대 댁기 상태로 간다.
+                _Log("[WORK] MoveUnload -> WaitExist");
+
+
+                //if (State == EState.AUTO)
+                //{
+                //    _work = _Work_WaitExist;
+                //    _Log("[WORK] MoveUnload -> WaitExist");
+                //    return;
+                //}
+                
+                //if (State == EState.MANUAL)
+                //{
+                //    State = EState.ToSTOP;
+                //}
+
+                // Stop();
             }
             else if (_done == EDone.Error)
             {
@@ -982,6 +1028,11 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+                        _UnloadRequest = true;                  // Unload 요청
+                        _pSeqInRail.SetLoadRequest(true);       // Loading 동작을 요청한다.
+                        _Log("Set UnloadRequest and Send LoadRequest to InRail");
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");

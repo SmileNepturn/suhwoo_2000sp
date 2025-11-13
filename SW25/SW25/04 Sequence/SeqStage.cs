@@ -1743,8 +1743,8 @@ namespace SW25.Sequence
                 case STEP_START + 2:  // [공통] 실린더 및 유틸리티 초기화
                     {
                         bool result = _Func_TCleanDown(false);
-                        result &= _Func_LaserAirAllOn(true);
-                        result &= _Func_LaserPurgeAllOn(true);
+                        result &= _Func_LaserAirAllOn(false);
+                        result &= _Func_LaserPurgeAllOn(false);
                         result &= _Func_AllWater(false);
                         if (result)
                             _step = STEP_READY;

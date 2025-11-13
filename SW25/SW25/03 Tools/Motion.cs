@@ -129,8 +129,12 @@ namespace SW25
         {
             return _manager.GetAxis((int)axis);
         }
+
         public static string Safty(EAx axis, double pos = 9999)
         {
+            if (Data.Level == ELevel.MASTER)            // Master인 경우 Skip
+            { return SwTools.Define.SUCCESS; }
+
             bool isLimit = false;
             bool isFwd = false;
             if (pos != 9999)

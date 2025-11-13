@@ -217,16 +217,7 @@ namespace SW25.Sequence
         /// <returns></returns>
         public bool Check_EnableLoading()
         {
-            return _LoadingFlag;
-        }
-
-        /// <summary>
-        /// SMEMA를 통하여 Upper 에서 제품을 Loading할 수 있는지 여부 check
-        /// </summary>
-        /// <returns></returns>
-        public bool Check_EnableUnloading()
-        {
-            return _UnloadingFlag;
+            return _LoadRequest;
         }
 
     }

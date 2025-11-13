@@ -28,6 +28,10 @@ namespace SW25.Sequence
 
         private Stopwatch _tmrIOAct = new Stopwatch();        // IO Unit들의 동작 timeout 측정용
 
+        // 전/후 Sequence Module pointer
+        private SeqInConv _pSeqInConv;
+        private SeqPicker1 _pSeqPicker1;
+
 
         ///// <summary>
         /////  IO 유닛 상태 변화 추적용
@@ -81,8 +85,8 @@ namespace SW25.Sequence
             _ioCleaner = IoUnitManager.Get(EIoUnitID.INRAIL_CLEAN);         // Gripper Cleaner IO Unit
 
             // 연계된 Sequence module과의 작업을 위해 참조 포인터 초기화
-
-            // _pSeqInRail = (SeqInRail)SeqManager.GetSeq(ESequence.INRAIL);              // InRail 참조용
+            _pSeqInConv = (SeqInConv)SeqManager.GetSeq(ESequence.INCONV);       // In-Conveyor 참조용
+            _pSeqPicker1 = (SeqPicker1)SeqManager.GetSeq(ESequence.PICKER1);    // Picker1 참조용
         }
 
 
@@ -180,6 +184,17 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary>
+        /// Gripper의 위치가 Loading을 대기하는 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_WaitPosition()
+        {
+            // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
+            return _IsStop(_axX, PosSystem.Handler.InRail_Wait_X) && _IsStop(_axX, PosSystem.Handler.InRail_Wait_Z);
+        }
+
+
         // IO Unit 동작 지령 및 조회 (공통)
         private bool _ExecIoUnit(EIoUnitID id, bool act, bool bIsAlarm, EErr timeoutErr, string label)
         {
@@ -265,10 +280,6 @@ namespace SW25.Sequence
             //}
             //return false;
         }
-
-
-
-
 
 
 

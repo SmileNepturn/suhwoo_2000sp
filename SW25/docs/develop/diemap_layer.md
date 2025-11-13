@@ -790,3 +790,191 @@ public class DieMapCalculator
 - [ ] 단위 테스트 (좌표 계산 검증)
 
 ---
+
+## 🐛 버그 수정 로그
+
+### 2025-11-13: DieLayouts & InstanceSettings 파싱 오류 수정
+
+#### 문제
+- DieMap 파일 로드 시 `DieLayouts` 데이터가 제대로 읽히지 않음
+- `UpdateGroupSettingsGrid()`에서 InstanceSettings Grid 행이 표시되지 않음
+
+#### 근본 원인
+
+**1. DieLayouts 파싱 로직 오류** (VwVision_DieMap.cs:1172-1180)
+```csharp
+// ❌ 기존 코드 (layoutsStart - 1 오류)
+group.DieLayouts.Clear();
+int layoutsStart = groupJson.IndexOf("\"DieLayouts\":[");
+if (layoutsStart >= 0)
+{
+    layoutsStart += 14;  // ← 고정 길이로 계산 (오류)
+    int layoutsEnd = FindMatchingBracket(groupJson, layoutsStart - 1, '[', ']');
+    // ↑ layoutsStart - 1 위치가 실제 [ 위치와 맞지 않음!
+    string layoutsJson = groupJson.Substring(layoutsStart, layoutsEnd - layoutsStart);
+    // ↑ 괄호가 포함되지 않은 잘못된 범위
+}
+```
+
+- 문제: 정확하지 않은 위치 계산으로 JSON 배열 파싱 실패
+- 결과: `group.DieLayouts.Count == 0`
+
+**2. InstanceSettings 파싱도 동일한 오류** (VwVision_DieMap.cs:1228-1235)
+- 동일한 패턴의 위치 계산 오류 (`instanceSettingsStart - 1`)
+
+**3. UpdateGroupSettingsGrid() 검증 오류** (VwVision_DieMap.cs:1786)
+```csharp
+// ❌ 기존 코드
+if (group.DieLayouts == null || group.DieLayouts.Count == 0)
+    continue;  // ← DieLayouts이 없으면 전체 그룹을 스킵!
+```
+
+- 문제: DieLayouts 파싱 실패 → 그룹 전체 제외 → **InstanceSettings도 표시 안됨**
+- DieLayouts과 InstanceSettings는 독립적인 데이터이므로 이렇게 필터링하면 안됨
+
+#### 수정 방법
+
+**1. DieLayouts 파싱 개선** (VwVision_DieMap.cs:1177-1225)
+```csharp
+// ✅ 수정된 코드 ([ 위치를 명시적으로 검색)
+int bracketPos = groupJson.IndexOf("[", layoutsStart + 1);  // [ 위치 명시적 검색
+if (bracketPos >= 0)
+{
+    int layoutsEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
+    if (layoutsEnd > bracketPos)
+    {
+        // 정확한 범위 추출 (괄호 제외)
+        string layoutsJson = groupJson.Substring(bracketPos + 1, layoutsEnd - bracketPos - 1);
+        // ... 파싱 로직 ...
+    }
+}
+```
+
+**2. InstanceSettings 파싱 동일 개선** (VwVision_DieMap.cs:1233-1279)
+- DieLayouts과 동일한 방식으로 개선 (`bracketPos` 기반 검색)
+
+**3. UpdateGroupSettingsGrid() 검증 제거** (VwVision_DieMap.cs:1781)
+```csharp
+// ✅ 수정된 코드
+for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
+{
+    DieGroup group = _dieGroups[groupIdx];
+    // DieLayouts 검증 제거 - InstanceSettings만 필요
+    int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+    // ... 나머지 로직 ...
+}
+```
+
+#### 결과
+| 항목 | 수정 전 | 수정 후 |
+|------|--------|--------|
+| DieLayouts 로드 | ❌ 0개 | ✅ 정상 개수 |
+| InstanceSettings Grid 행 | ❌ 0행 | ✅ ReplicationRows × ReplicationCols 행 |
+
+---
+
+## ✅ **Phase 6: Die 절대 좌표 계산 레이어 - 구현 완료!**
+
+**상태**: ✅ 완전 구현됨
+**구현 날짜**: 2025-11-13
+
+### 구현된 클래스
+
+#### 1. DieBoundingBox 클래스
+- **위치**: VwVision_DieMap.cs:187-230
+- **기능**: Die의 절대 좌표 경계 정보 저장
+- **주요 속성**:
+  - MinX, MinY, MaxX, MaxY: 절대 좌표 경계
+  - ModelIndex, GroupId, DieLayoutIndex, InstanceIndex: 역추적 정보
+  - SourceLayout, SourceInstance: 원본 데이터 참조
+  - Width, Height, CenterX, CenterY: 편의 속성
+- **주요 메서드**:
+  - `Contains(float x, float y)`: 특정 좌표가 박스 내에 있는지 판정
+  - `Intersects(DieBoundingBox other)`: 두 박스가 겹치는지 판정
+  - `ToString()`: 디버깅용 문자열 표현
+
+#### 2. DieMapCalculator 정적 클래스
+- **위치**: VwVision_DieMap.cs:232-423
+- **기능**: Die의 절대 좌표 계산 및 검색
+- **주요 메서드**:
+  - `CalculateAllDieBoundingBoxes(DieMapRecipe)`: 모든 Die의 절대 좌표 계산
+  - `CalculateGroupDieBoundingBoxes(DieMapRecipe, int, DieGroup)`: 그룹의 Die 절대 좌표 계산
+  - `CalculateModelDieBoundingBoxes(DieMapRecipe, int)`: 모델의 모든 Die 절대 좌표 계산
+  - `FindDieAtPosition(List<DieBoundingBox>, float, float)`: 좌표 기반 Die 검색
+  - `FindDiesInRegion(List<DieBoundingBox>, float, float, float, float)`: 영역 기반 Die 검색
+
+### 캐시 관리 시스템
+
+#### 멤버 변수 추가 (VwVision_DieMap.cs:480-483)
+```csharp
+private List<DieBoundingBox> _cachedAllDieBoundingBoxes = null;      // 전체 Die 절대 좌표 캐시
+private List<DieBoundingBox> _cachedCurrentModelBoxes = null;        // 현재 모델 Die 절대 좌표 캐시
+private bool _isDieBoundingBoxCacheDirty = true;                     // 캐시 무효화 플래그
+```
+
+#### 캐시 관리 메서드 (VwVision_DieMap.cs:569-626)
+| 메서드 | 기능 | 위치 |
+|--------|------|------|
+| `InvalidateDieBoundingBoxCache()` | 캐시 무효화 | 573 |
+| `GetCachedAllDieBoundingBoxes()` | 전체 Die 캐시 조회 | 583 |
+| `GetCachedCurrentModelDieBoundingBoxes()` | 현재 모델 Die 캐시 조회 | 596 |
+| `FindDieAtMMPosition(float, float)` | mm 단위 좌표 검색 | 613 |
+| `FindDiesInMMRegion(float, float, float, float)` | mm 단위 영역 검색 | 622 |
+
+### 캐시 무효화 통합
+
+다음 메서드에서 데이터 변경 시 캐시 무효화:
+| 메서드 | 위치 | 캐시 무효화 위치 |
+|--------|------|-----------------|
+| `Btn_AddGroup_Click()` | 2171 | 2190 |
+| `Btn_RemoveGroup_Click()` | 2203 | 2233 |
+| `InitializeInstanceSettings()` | 3029 | 3075 |
+| `Btn_UpdateModelCount_Click()` | 2247 | 2304 |
+| `LoadDieMapFile()` | 2577 | 2644 |
+
+### 절대 좌표 계산 로직
+
+```csharp
+// 각 Die의 절대 좌표 계산 공식
+float absoluteX = group.Origin.X + layout.PositionX +
+                  (col * instanceSetting.DistanceX) +
+                  instanceSetting.OffsetX;
+float absoluteY = group.Origin.Y + layout.PositionY +
+                  (row * instanceSetting.DistanceY) +
+                  instanceSetting.OffsetY;
+```
+
+### 성능 특징
+
+✅ **효율적인 캐싱**
+- 렌더링 시마다 재계산하지 않음
+- 데이터 변경 시에만 캐시 무효화
+- 필요할 때만 자동으로 재계산
+
+✅ **안전한 처리**
+- InstanceSettings 개수 검증
+- 범위 체크 및 NULL 체크
+- 예외 처리 및 디버그 메시지
+
+✅ **확장성**
+- 모델별, 그룹별 단위 계산 메서드 제공
+- 역추적 정보로 원본 데이터 접근 가능
+
+### 빌드 상태
+✅ 컴파일 성공 (경고: 미사용 변수 관련)
+✅ 모든 메서드 구현 완료
+✅ 기존 코드와 호환성 유지
+
+### 다음 단계 (선택사항)
+
+#### Phase 7: UI 통합
+- 마우스 클릭 시 좌표 기반 Die 선택
+- 선택된 Die 하이라이트 표시
+- StatusBar에 Die 정보 표시
+
+#### Phase 8: 테스트 및 최적화
+- 좌표 계산 정확성 검증
+- 대량 Die 렌더링 성능 테스트
+- 캐싱 효과 측정
+
+---

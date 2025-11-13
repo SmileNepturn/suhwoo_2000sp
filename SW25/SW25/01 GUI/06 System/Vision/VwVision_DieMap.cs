@@ -598,7 +598,8 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
 
             // DataGridView 초기 로드
-            UpdateDieLayoutGrid(initialGroup);
+            // Phase 7: Model의 DieLayouts 전달
+            UpdateDieLayoutGrid(initialGroup, initialModel);
 
             // GroupSettings Grid 초기 로드
             UpdateGroupSettingsGrid();
@@ -2036,36 +2037,45 @@ namespace SW25.GUI
                 return;
             }
 
+            // Phase 7: 현재 Model 검증
+            if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
+            {
+                MessageManager.ShowNotice(EMessageType.WARNING, "No model selected.");
+                return;
+            }
+
             try
             {
                 DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+                DieModel currentModel = _dieModels[_selectedModelIndex];
                 int newDieCount = (int)nud_DieCount.Value;
-                int currentCount = selectedGroup.DieLayouts.Count;
+                int currentCount = currentModel.DieLayouts.Count;
 
-                // Die Count 업데이트
-                selectedGroup.DieCount = newDieCount;
+                // Phase 7: Model 레벨의 DieCount 업데이트
+                currentModel.DieCount = newDieCount;
 
-                //    데이터 보존 로직
+                // 데이터 보존 로직
                 // 1. 증가하는 경우: 새 항목만 추가 (기존값 보존)
                 if (newDieCount > currentCount)
                 {
                     for (int i = currentCount; i < newDieCount; i++)
                     {
-                        selectedGroup.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
+                        currentModel.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
                     }
                 }
                 // 2. 감소하는 경우: 초과분만 제거 (기존값 보존)
                 else if (newDieCount < currentCount)
                 {
-                    while (selectedGroup.DieLayouts.Count > newDieCount)
+                    while (currentModel.DieLayouts.Count > newDieCount)
                     {
-                        selectedGroup.DieLayouts.RemoveAt(selectedGroup.DieLayouts.Count - 1);
+                        currentModel.DieLayouts.RemoveAt(currentModel.DieLayouts.Count - 1);
                     }
                 }
                 // 3. 같은 경우: 아무것도 하지 않음 (완벽한 보존)
 
                 // DataGridView 업데이트
-                UpdateDieLayoutGrid(selectedGroup);
+                // Phase 7: Model의 DieLayouts 전달
+                UpdateDieLayoutGrid(selectedGroup, currentModel);
 
                 // Model Settings Grid 업데이트 (Die Count가 변경되었으므로)
                 UpdateModelSettingsGrid();
@@ -2084,7 +2094,7 @@ namespace SW25.GUI
         /// Die Layout DataGridView 업데이트
         /// DieCount에 정확히 맞춰서 행을 생성하고, Index는 순차적으로 0, 1, 2, ... 설정
         /// </summary>
-        private void UpdateDieLayoutGrid(DieGroup group)
+        private void UpdateDieLayoutGrid(DieGroup group, DieModel model)
         {
             _isUpdatingUI = true;
             try
@@ -2093,18 +2103,17 @@ namespace SW25.GUI
                 dgv_DieLayout.Rows.Clear();
                 dgv_DieLayout.DataSource = null;
 
-                //   group null 또는 DieLayouts null 체크만 (Count 체크 제거)
-                if (group == null || group.DieLayouts == null)
+                // Phase 7: Model의 DieLayouts 사용 (group이 아닌)
+                if (model == null || model.DieLayouts == null)
                     return;
 
-                //   DieLayouts의 실제 개수만큼 행 추가
-                // DieCount는 메타데이터이므로 무시하고, 실제 DieLayouts 데이터를 렌더링
-                int layoutCount = group.DieLayouts.Count;
+                // DieLayouts의 실제 개수만큼 행 추가
+                int layoutCount = model.DieLayouts.Count;
 
                 if (layoutCount == 0)
                 {
                     // DieLayouts가 비어있으면 DieCount만큼 기본값으로 행 추가
-                    int dieCount = group.DieCount;
+                    int dieCount = model.DieCount;
                     if (dieCount <= 0) dieCount = 1;  // 최소 1개
 
                     for (int i = 0; i < dieCount; i++)
@@ -2120,10 +2129,10 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    //   DieLayouts 실제 데이터 렌더링
+                    // Phase 7: Model의 DieLayouts 실제 데이터 렌더링
                     for (int i = 0; i < layoutCount; i++)
                     {
-                        DieLayoutData layout = group.DieLayouts[i];
+                        DieLayoutData layout = model.DieLayouts[i];
                         int rowIndex = dgv_DieLayout.Rows.Add();
 
                         // Index는 DieLayoutData의 실제 Index 사용
@@ -2402,17 +2411,25 @@ namespace SW25.GUI
             if (groupIndex < 0 || groupIndex >= _dieGroups.Count)
                 return;
 
+            // Phase 7: 현재 선택된 Model에서 공통 파라미터 가져오기
+            if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
+                return;
+
             DieGroup selectedGroup = _dieGroups[groupIndex];
+            DieModel currentModel = _dieModels[_selectedModelIndex];
+
             _selectedGroupIndex = groupIndex;
             _selectedGroupId = selectedGroup.Id;  // 선택된 그룹 ID 업데이트 (Die 하이라이트용)
 
             // UI 컨트롤에 그룹 데이터 로드
-            nud_DieCount.Value = selectedGroup.DieCount;
-            nud_RepRows.Value = selectedGroup.ReplicationRows;
-            nud_RepCols.Value = selectedGroup.ReplicationCols;
+            // Phase 7: Model 레벨의 공통 파라미터 사용
+            nud_DieCount.Value = currentModel.DieCount;
+            nud_RepRows.Value = currentModel.ReplicationRows;
+            nud_RepCols.Value = currentModel.ReplicationCols;
 
             // DataGridView 업데이트
-            UpdateDieLayoutGrid(selectedGroup);
+            // Phase 7: Model의 DieLayouts 전달
+            UpdateDieLayoutGrid(selectedGroup, currentModel);
 
             // 화면 업데이트
             panel_DieMap.Invalidate();
@@ -2435,67 +2452,86 @@ namespace SW25.GUI
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
 
-            // 모든 그룹의 인스턴스들을 Grid에 추가
-            for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
-            {
-                DieGroup group = _dieGroups[groupIdx];
+                // Phase 7: 현재 Model 검증
+                if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
+                    return;
 
-                //    InstanceSettings는 이미 Model 레벨에서 복사되었음
-                // ReplicationRows × ReplicationCols 개수가 맞는지만 확인
-                int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+                DieModel currentModel = _dieModels[_selectedModelIndex];
 
-                // 혹시 모르니 개수를 맞추되, 복사된 데이터는 유지
-                while (group.InstanceSettings.Count < expectedInstanceCount)
-                {
-                    //  기본값(0, 0, 0, 0)으로 추가
-                    group.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
-                }
-                while (group.InstanceSettings.Count > expectedInstanceCount)
-                {
-                    group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
-                }
+                // Phase 7+: Model 레벨의 InstanceSettings 정규화 (정규화는 NormalizeInstanceSettings()에서 수행)
+                // 여기서는 UI 표시만 수행
+                int expectedInstanceCount = currentModel.ReplicationRows * currentModel.ReplicationCols;
 
-                // 각 그룹의 ReplicationRows × ReplicationCols 만큼 행 생성
-                int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
-                for (int row = 0; row < group.ReplicationRows; row++)
+                // 만약 데이터가 없으면 기본값으로 패딩 (긴급 대처)
+                // 정상적으로는 NormalizeInstanceSettings()가 로드 후 자동 호출되므로 이 경로는 실행되지 않음
+                if (currentModel.InstanceSettings.Count < expectedInstanceCount)
                 {
-                    for (int col = 0; col < group.ReplicationCols; col++)
+                    // 경고 메시지 (디버깅용)
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[Warning] UpdateGroupSettingsGrid: InstanceSettings 부족 ({currentModel.InstanceSettings.Count} < {expectedInstanceCount}). " +
+                        $"NormalizeInstanceSettings() 호출 필요.");
+
+                    // 기본값으로 패딩 (데이터 손실 방지)
+                    while (currentModel.InstanceSettings.Count < expectedInstanceCount)
                     {
-                        int rowIndex = dgv_GroupSettings.Rows.Add();
-                        DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
-
-                        // 행의 Tag에 그룹 인덱스와 인스턴스 인덱스를 저장 (행 선택 시 그룹과 인스턴스 식별용)
-                        // 형식: "groupIdx,instanceIdx"
-                        gridRow.Tag = $"{groupIdx},{groupInstanceIndex}";
-
-                        // 각 인스턴스의 설정 가져오기
-                        GroupInstanceSettings instanceSettings = group.InstanceSettings[groupInstanceIndex];
-
-                        // 각 셀에 값 설정
-                        // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
-                        gridRow.Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
-                        // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
-                        gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
-                        // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
-                        gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
-                        // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
-                        gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
-                        // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
-                        gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
-
-                        groupInstanceIndex++;  // 다음 인덱스로 증가
+                        currentModel.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
                     }
                 }
-            }
-
-            // 모든 행의 높이를 명시적으로 설정 (클릭 가능한 영역 확보)
-            if (dgv_GroupSettings.Rows.Count > 0)
-            {
-                foreach (DataGridViewRow row in dgv_GroupSettings.Rows)
+                else if (currentModel.InstanceSettings.Count > expectedInstanceCount)
                 {
-                    row.Height = 25;  // 행 높이를 25px로 설정
+                    // 초과분 제거
+                    while (currentModel.InstanceSettings.Count > expectedInstanceCount)
+                    {
+                        currentModel.InstanceSettings.RemoveAt(currentModel.InstanceSettings.Count - 1);
+                    }
                 }
-            }
+
+                // 모든 그룹의 인스턴스들을 Grid에 추가
+                for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
+                {
+                    DieGroup group = _dieGroups[groupIdx];
+
+                    // Phase 7: Model 레벨의 ReplicationRows × ReplicationCols 만큼 행 생성
+                    int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
+                    for (int row = 0; row < currentModel.ReplicationRows; row++)
+                    {
+                        for (int col = 0; col < currentModel.ReplicationCols; col++)
+                        {
+                            int rowIndex = dgv_GroupSettings.Rows.Add();
+                            DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
+
+                            // 행의 Tag에 그룹 인덱스와 인스턴스 인덱스를 저장 (행 선택 시 그룹과 인스턴스 식별용)
+                            // 형식: "groupIdx,instanceIdx"
+                            gridRow.Tag = $"{groupIdx},{groupInstanceIndex}";
+
+                            // Phase 7: Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
+                            GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
+
+                            // 각 셀에 값 설정
+                            // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
+                            gridRow.Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
+                            // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
+                            gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
+                            // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
+                            gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
+                            // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
+                            gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
+                            // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
+                            gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
+
+                            groupInstanceIndex++;  // 다음 인덱스로 증가
+                        }
+                    }
+                }
+
+                // 모든 행의 높이를 명시적으로 설정 (클릭 가능한 영역 확보)
+                if (dgv_GroupSettings.Rows.Count > 0)
+                {
+                    foreach (DataGridViewRow row in dgv_GroupSettings.Rows)
+                    {
+                        row.Height = 25;  // 행 높이를 25px로 설정
+                    }
+                }
             }
             finally
             {
@@ -2766,7 +2802,8 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
             UpdateModelSettingsGrid();
             RefreshGroupListBox();
-            UpdateDieLayoutGrid(initialGroup);
+            // Phase 7: Model의 DieLayouts 전달
+            UpdateDieLayoutGrid(initialGroup, initialModel);
             UpdateGroupSettingsGrid();
             panel_DieMap.Invalidate();
 
@@ -2971,7 +3008,8 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    UpdateDieLayoutGrid(null);
+                    // Phase 7: 그룹이 없는 경우 Model도 null 전달
+                    UpdateDieLayoutGrid(null, null);
                     // NumericUpDown 초기화
                     nud_DieCount.Value = 1;
                     nud_RepRows.Value = 1;
@@ -3084,28 +3122,36 @@ namespace SW25.GUI
             if (model == null || model.Groups == null)
                 return;
 
+            // Phase 7+: Model 레벨에서 InstanceSettings 정규화
+            // InstanceSettings 배열 크기 = ReplicationRows × ReplicationCols
+            int expectedCount = model.ReplicationRows * model.ReplicationCols;
+
+            // Model 레벨 InstanceSettings 정규화
+            while (model.InstanceSettings.Count < expectedCount)
+            {
+                // 부족한 경우: 기본값(0, 0, 0, 0)으로 추가
+                model.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
+            }
+            while (model.InstanceSettings.Count > expectedCount)
+            {
+                // 초과한 경우: 제거
+                model.InstanceSettings.RemoveAt(model.InstanceSettings.Count - 1);
+            }
+
+            // Group 레벨 InstanceSettings 동기화 (저장을 위해)
+            // Phase 7에서는 Group도 InstanceSettings를 가져야 JSON 저장 시 포함됨
             foreach (var group in model.Groups)
             {
-                if (group == null || group.InstanceSettings == null)
+                if (group == null)
                     continue;
 
-                int expectedCount = group.ReplicationRows * group.ReplicationCols;
-                int currentCount = group.InstanceSettings.Count;
+                // Group의 InstanceSettings를 Model 값으로 동기화
+                group.InstanceSettings.Clear();
+                group.InstanceSettings.AddRange(model.InstanceSettings);
 
-                //   InstanceSettings이 부족한 경우: 추가
-                while (group.InstanceSettings.Count < expectedCount)
-                {
-                    group.InstanceSettings.Add(new GroupInstanceSettings(
-                        group.ReplicationDistanceX,
-                        group.ReplicationDistanceY,
-                        0f, 0f));
-                }
-
-                //   InstanceSettings이 많은 경우: 삭제
-                while (group.InstanceSettings.Count > expectedCount)
-                {
-                    group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
-                }
+                // LEGACY: Group 레벨의 레거시 필드도 동기화 (호환성)
+                group.ReplicationRows = model.ReplicationRows;
+                group.ReplicationCols = model.ReplicationCols;
             }
         }
 
@@ -3249,7 +3295,8 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
             UpdateModelSettingsGrid();
             RefreshGroupListBox();
-            UpdateDieLayoutGrid(initialGroup);
+            // Phase 7: Model의 DieLayouts 전달
+            UpdateDieLayoutGrid(initialGroup, initialModel);
             UpdateGroupSettingsGrid();
             panel_DieMap.Invalidate();
 
@@ -3422,7 +3469,8 @@ namespace SW25.GUI
             // 선택된 Model의 Groups로 _dieGroups 업데이트
             if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
             {
-                _dieGroups = _dieModels[_selectedModelIndex].Groups;
+                DieModel selectedModel = _dieModels[_selectedModelIndex];
+                _dieGroups = selectedModel.Groups;
                 _selectedGroupIndex = 0;
 
                 // 첫 번째 Group으로 UI 업데이트
@@ -3430,13 +3478,13 @@ namespace SW25.GUI
                 {
                     DieGroup selectedGroup = _dieGroups[0];
 
-                    // UI 컨트롤 갱신
-                    nud_DieCount.Value = selectedGroup.DieCount;
-                    nud_RepRows.Value = selectedGroup.ReplicationRows;
-                    nud_RepCols.Value = selectedGroup.ReplicationCols;
+                    // Phase 7: UI 컨트롤 갱신 - Model 레벨의 값 사용
+                    nud_DieCount.Value = selectedModel.DieCount;
+                    nud_RepRows.Value = selectedModel.ReplicationRows;
+                    nud_RepCols.Value = selectedModel.ReplicationCols;
 
-                    // DataGridView 갱신
-                    UpdateDieLayoutGrid(selectedGroup);
+                    // Phase 7: DataGridView 갱신 - Model 전달
+                    UpdateDieLayoutGrid(selectedGroup, selectedModel);
                     UpdateGroupSettingsGrid();
 
                     // 그룹 선택

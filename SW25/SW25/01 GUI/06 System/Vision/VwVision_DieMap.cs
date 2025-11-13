@@ -2220,24 +2220,35 @@ namespace SW25.GUI
                 string json = File.ReadAllText(filePath, Encoding.UTF8);
                 var recipe = DeserializeFromJson(json);
 
-                if (recipe == null || recipe.Groups == null)
+                if (recipe == null || recipe.Models == null || recipe.Models.Count == 0)
                 {
                     MessageManager.ShowNotice(EMessageType.WARNING, "File format is invalid.");
                     return;
                 }
 
-                // 메모리에 로드
-                _dieGroups.Clear();
-                foreach (var group in recipe.Groups)
+                // 메모리에 로드: 다중 모델 구조에서 첫 번째 모델의 그룹들을 로드
+                _dieModels.Clear();
+                foreach (var model in recipe.Models)
                 {
-                    _dieGroups.Add(group);
+                    _dieModels.Add(model);
+                }
+
+                // 첫 번째 모델을 선택
+                _dieGroups.Clear();
+                if (_dieModels.Count > 0)
+                {
+                    foreach (var group in _dieModels[0].Groups)
+                    {
+                        _dieGroups.Add(group);
+                    }
+                    _currentModelIndex = 0;
                 }
 
                 _currentRecipe = recipe;
                 _currentFilePath = filePath;
                 _isModified = false;
                 _selectedGroupIndex = 0;
-                _currentGroupId = recipe.Groups.Count;
+                _currentGroupId = _dieGroups.Count;
 
                 // UI 업데이트
                 RefreshGroupListBox();

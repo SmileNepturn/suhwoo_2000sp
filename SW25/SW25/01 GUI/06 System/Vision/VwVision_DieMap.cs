@@ -76,6 +76,7 @@ namespace SW25.GUI
         }
 
         // 그룹 정보를 담는 클래스
+        // Phase 7: 공통 파라미터를 Model 레벨로 이동
         public class DieGroup
         {
             public int Id { get; set; }
@@ -98,22 +99,22 @@ namespace SW25.GUI
                 }
             }
 
-            // Die 레이아웃 데이터 (새로운 구조)
-            public int DieCount { get; set; }                          // 그룹 내 Die 개수 (1~10)
-            public List<DieLayoutData> DieLayouts { get; set; }       // 각 Die 상세 정보
+            // ==================== Phase 7: 이전 필드 (레거시 호환성) ====================
+            // 이 필드들은 이제 Model 레벨에서 관리되며, 역호환성을 위해 여기에 유지됨
+            // JSON 저장: Model 레벨의 값이 사용됨
+            // JSON 로드: 레거시 파일을 위해 여기에 값이 로드될 수 있음
+            public int DieCount { get; set; }                          // LEGACY: 그룹 내 Die 개수
+            public List<DieLayoutData> DieLayouts { get; set; }       // LEGACY: 각 Die 상세 정보
 
-            // 그룹 복사 설정
-            public int ReplicationRows { get; set; }                   // 세로 복사 개수
-            public int ReplicationCols { get; set; }                   // 가로 복사 개수
-            public float ReplicationDistanceX { get; set; }            // X축 복사 간격 (mm)
-            public float ReplicationDistanceY { get; set; }            // Y축 복사 간격 (mm)
+            public int ReplicationRows { get; set; }                   // LEGACY: 세로 복사 개수
+            public int ReplicationCols { get; set; }                   // LEGACY: 가로 복사 개수
+            public float ReplicationDistanceX { get; set; }            // LEGACY: X축 복사 간격
+            public float ReplicationDistanceY { get; set; }            // LEGACY: Y축 복사 간격
 
-            // 그룹 위치 조정 (기본값, 레거시 지원)
-            public float OffsetX { get; set; }                         // X축 추가 오프셋 (mm) - 전체 그룹 오프셋 (호환성)
-            public float OffsetY { get; set; }                         // Y축 추가 오프셋 (mm) - 전체 그룹 오프셋 (호환성)
+            public float OffsetX { get; set; }                         // LEGACY: X축 추가 오프셋
+            public float OffsetY { get; set; }                         // LEGACY: Y축 추가 오프셋
 
-            // 각 인스턴스의 개별 설정 (Dist X/Y, Offset X/Y)
-            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // 각 복제 인스턴스의 개별 설정
+            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // LEGACY: 각 복제 인스턴스 설정
 
             // Phase 6: 절대 좌표 정보 (JSON에 저장됨)
             public List<DieBoundingBox> DieBoundingBoxes { get; set; }  // 이 그룹의 모든 Die 절대 좌표
@@ -128,8 +129,6 @@ namespace SW25.GUI
                 DieLayouts = new List<DieLayoutData>();
                 ReplicationRows = 1;
                 ReplicationCols = 1;
-                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 JSON 저장에서 제거되므로
-                // 여기서 초기화하지 않음. Fallback으로는 기본값 10f 사용 (InstanceSettings가 없을 때만)
                 OffsetX = 0f;
                 OffsetY = 0f;
                 InstanceSettings = new List<GroupInstanceSettings>();
@@ -150,7 +149,19 @@ namespace SW25.GUI
         {
             public int ModelIndex { get; set; }
             public string ModelName { get; set; }
-      
+
+            // ==================== Phase 7: 공통 파라미터 (Model 레벨) ====================
+            // Die 레이아웃 데이터 (이제 Model 레벨에서 관리)
+            public int DieCount { get; set; }                          // 그룹 내 Die 개수 (1~10)
+            public List<DieLayoutData> DieLayouts { get; set; }       // 각 Die 상세 정보
+
+            // 모델 복사 설정 (이제 Model 레벨에서 관리)
+            public int ReplicationRows { get; set; }                   // 세로 복사 개수
+            public int ReplicationCols { get; set; }                   // 가로 복사 개수
+
+            // 각 인스턴스의 개별 설정 (이제 Model 레벨에서 관리)
+            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // 각 복제 인스턴스의 개별 설정
+
             // 그룹 리스트
             public List<DieGroup> Groups { get; set; }
 
@@ -158,6 +169,11 @@ namespace SW25.GUI
             {
                 ModelIndex = modelIndex;
                 ModelName = modelName;
+                DieCount = 1;
+                DieLayouts = new List<DieLayoutData>();
+                ReplicationRows = 1;
+                ReplicationCols = 1;
+                InstanceSettings = new List<GroupInstanceSettings>();
                 Groups = new List<DieGroup>();
             }
         }
@@ -182,14 +198,17 @@ namespace SW25.GUI
         }
 
         // Die의 절대 좌표 (JSON 직렬화용)
+        // Phase 7: DieLayoutIndex와 InstanceIndex 제거 (배열 인덱스로 관리)
         public class DieBoundingBoxData
         {
             public float MinX { get; set; }              // 왼쪽 경계 (mm)
             public float MinY { get; set; }              // 위쪽 경계 (mm)
             public float MaxX { get; set; }              // 오른쪽 경계 (mm)
             public float MaxY { get; set; }              // 아래쪽 경계 (mm)
-            public int DieLayoutIndex { get; set; }      // DieLayout 배열 인덱스
-            public int InstanceIndex { get; set; }       // 인스턴스 인덱스
+
+            // ✅ LEGACY: 이전 버전 호환성을 위해 유지하지만 JSON 저장에는 사용 안 함
+            public int DieLayoutIndex { get; set; }      // LEGACY: DieLayout 배열 인덱스
+            public int InstanceIndex { get; set; }       // LEGACY: 인스턴스 인덱스
 
             public DieBoundingBoxData() { }
 
@@ -199,25 +218,41 @@ namespace SW25.GUI
                 MinY = box.MinY;
                 MaxX = box.MaxX;
                 MaxY = box.MaxY;
-                DieLayoutIndex = box.DieLayoutIndex;
-                InstanceIndex = box.InstanceIndex;
+                // ✅ Phase 7: 이 필드들은 더 이상 JSON에 저장되지 않음
+                // DieLayoutIndex = box.DieLayoutIndex;
+                // InstanceIndex = box.InstanceIndex;
             }
         }
 
         // Die의 절대 좌표 경계 정보 (Phase 6)
+        // Phase 7: 필드명 개선 (MinX/Y/MaxX/Y → left/top/right/bottom, ModelIndex/GroupId → modelNo/groupNo)
         public class DieBoundingBox
         {
             // Die의 절대 좌표 (Base 위에서의 위치)
-            public float MinX { get; set; }              // 왼쪽 경계 (mm)
-            public float MinY { get; set; }              // 위쪽 경계 (mm)
-            public float MaxX { get; set; }              // 오른쪽 경계 (mm)
-            public float MaxY { get; set; }              // 아래쪽 경계 (mm)
+            public float left { get; set; }              // 왼쪽 경계 (mm) - Phase 7: MinX → left
+            public float top { get; set; }               // 위쪽 경계 (mm) - Phase 7: MinY → top
+            public float right { get; set; }             // 오른쪽 경계 (mm) - Phase 7: MaxX → right
+            public float bottom { get; set; }            // 아래쪽 경계 (mm) - Phase 7: MaxY → bottom
 
             // 소속 정보 (역추적용)
-            public int ModelIndex { get; set; }          // 모델 인덱스
-            public int GroupId { get; set; }             // 그룹 ID
+            public int modelNo { get; set; }             // Phase 7: ModelIndex → modelNo
+            public int groupNo { get; set; }             // Phase 7: GroupId → groupNo
             public int DieLayoutIndex { get; set; }      // DieLayout 배열 인덱스
             public int InstanceIndex { get; set; }       // 인스턴스 인덱스 (Rows × Cols 내)
+
+            // LEGACY: 하위 호환성을 위한 별칭 속성
+            [System.Xml.Serialization.XmlIgnore]
+            public float MinX { get { return left; } set { left = value; } }
+            [System.Xml.Serialization.XmlIgnore]
+            public float MinY { get { return top; } set { top = value; } }
+            [System.Xml.Serialization.XmlIgnore]
+            public float MaxX { get { return right; } set { right = value; } }
+            [System.Xml.Serialization.XmlIgnore]
+            public float MaxY { get { return bottom; } set { bottom = value; } }
+            [System.Xml.Serialization.XmlIgnore]
+            public int ModelIndex { get { return modelNo; } set { modelNo = value; } }
+            [System.Xml.Serialization.XmlIgnore]
+            public int GroupId { get { return groupNo; } set { groupNo = value; } }
 
             // 원본 데이터 참조
             public DieLayoutData SourceLayout { get; set; }  // 원본 DieLayout
@@ -245,8 +280,8 @@ namespace SW25.GUI
             // 디버깅용 ToString
             public override string ToString()
             {
-                return $"Box(M:{ModelIndex}, G:{GroupId}, D:{DieLayoutIndex}, I:{InstanceIndex})" +
-                       $" [{MinX:F2}, {MinY:F2}] ~ [{MaxX:F2}, {MaxY:F2}]";
+                return $"Box(M:{modelNo}, G:{groupNo}, D:{DieLayoutIndex}, I:{InstanceIndex})" +
+                       $" [{left:F2}, {top:F2}] ~ [{right:F2}, {bottom:F2}]";
             }
         }
 
@@ -326,13 +361,15 @@ namespace SW25.GUI
 
                             var box = new DieBoundingBox
                             {
-                                MinX = absoluteX,
-                                MinY = absoluteY,
-                                MaxX = absoluteX + layout.Width,
-                                MaxY = absoluteY + layout.Height,
+                                // Phase 7: 새 필드명 사용 (left, top, right, bottom)
+                                left = absoluteX,
+                                top = absoluteY,
+                                right = absoluteX + layout.Width,
+                                bottom = absoluteY + layout.Height,
 
-                                ModelIndex = modelIndex,
-                                GroupId = group.Id,
+                                // Phase 7: 새 필드명 사용 (modelNo, groupNo)
+                                modelNo = modelIndex,
+                                groupNo = group.Id,
                                 DieLayoutIndex = dieLayoutIdx,
                                 InstanceIndex = instanceIndex,
 
@@ -1220,7 +1257,8 @@ namespace SW25.GUI
             sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth},");
             sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight},");
 
-            // ==================== Models 직렬화 ====================
+            // ==================== Phase 7: Models 직렬화 (새 구조) ====================
+            // Model 레벨에 공통 파라미터 배치
             sb.AppendLine($"{indent1}\"Models\": [");
             for (int modelIdx = 0; modelIdx < recipe.Models.Count; modelIdx++)
             {
@@ -1228,48 +1266,48 @@ namespace SW25.GUI
                 sb.AppendLine($"{indent2}{{");
                 sb.AppendLine($"{indent3}\"ModelIndex\": {model.ModelIndex},");
                 sb.AppendLine($"{indent3}\"ModelName\": \"{EscapeJson(model.ModelName)}\",");
+
+                // ✅ Phase 7: Model 레벨의 공통 파라미터
+                sb.AppendLine($"{indent3}\"DieCount\": {model.DieCount},");
+                sb.AppendLine($"{indent3}\"ReplicationRows\": {model.ReplicationRows},");
+                sb.AppendLine($"{indent3}\"ReplicationCols\": {model.ReplicationCols},");
+                sb.AppendLine($"{indent3}\"DieLayouts\": [");
+
+                for (int j = 0; j < model.DieLayouts.Count; j++)
+                {
+                    var layout = model.DieLayouts[j];
+                    sb.Append($"{indent4}{{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
+                    if (j < model.DieLayouts.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
+                }
+
+                sb.AppendLine($"{indent3}],");
+                sb.AppendLine($"{indent3}\"InstanceSettings\": [");
+
+                for (int j = 0; j < model.InstanceSettings.Count; j++)
+                {
+                    var instanceSetting = model.InstanceSettings[j];
+                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
+                    if (j < model.InstanceSettings.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
+                }
+
+                sb.AppendLine($"{indent3}],");
                 sb.AppendLine($"{indent3}\"Groups\": [");
 
                 for (int i = 0; i < model.Groups.Count; i++)
                 {
                     var group = model.Groups[i];
                     sb.AppendLine($"{indent4}{{");
-                    sb.AppendLine($"{indent4}  \"Id\": {group.Id},");
-                    sb.AppendLine($"{indent4}  \"Name\": \"{EscapeJson(group.Name)}\",");
+                    sb.AppendLine($"{indent4}  \"id\": {group.Id},");
+                    sb.AppendLine($"{indent4}  \"name\": \"{EscapeJson(group.Name)}\",");
                     sb.AppendLine($"{indent4}  \"Origin\": {{ \"X\": {group.Origin.X}, \"Y\": {group.Origin.Y} }},");
                     sb.AppendLine($"{indent4}  \"ColorR\": {group.ColorR},");
                     sb.AppendLine($"{indent4}  \"ColorG\": {group.ColorG},");
                     sb.AppendLine($"{indent4}  \"ColorB\": {group.ColorB},");
-                    sb.AppendLine($"{indent4}  \"DieCount\": {group.DieCount},");
-                    sb.AppendLine($"{indent4}  \"ReplicationRows\": {group.ReplicationRows},");
-                    sb.AppendLine($"{indent4}  \"ReplicationCols\": {group.ReplicationCols},");
-                    // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 JSON 저장에서 제거
-                    // InstanceSettings 배열에서 각 인스턴스별 거리가 관리되므로 중복 필드임
-                    sb.AppendLine($"{indent4}  \"OffsetX\": {group.OffsetX},");
-                    sb.AppendLine($"{indent4}  \"OffsetY\": {group.OffsetY},");
-                    sb.AppendLine($"{indent4}  \"DieLayouts\": [");
 
-                    for (int j = 0; j < group.DieLayouts.Count; j++)
-                    {
-                        var layout = group.DieLayouts[j];
-                        sb.Append($"{indent4}    {{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
-                        if (j < group.DieLayouts.Count - 1) sb.AppendLine(",");
-                        else sb.AppendLine();
-                    }
-
-                    sb.AppendLine($"{indent4}  ],");
-                    sb.AppendLine($"{indent4}  \"InstanceSettings\": [");
-
-                    for (int j = 0; j < group.InstanceSettings.Count; j++)
-                    {
-                        var instanceSetting = group.InstanceSettings[j];
-                        sb.Append($"{indent4}    {{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
-                        if (j < group.InstanceSettings.Count - 1) sb.AppendLine(",");
-                        else sb.AppendLine();
-                    }
-
-                    // Phase 6: DieBoundingBoxes 저장
-                    sb.AppendLine($"{indent4}  ],");
+                    // ✅ Phase 7: DieBoundingBoxes만 저장 (배열 크기 = ReplicationRows × ReplicationCols × DieLayouts 개수)
+                    // Phase 7: 새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
                     sb.AppendLine($"{indent4}  \"DieBoundingBoxes\": [");
 
                     if (group.DieBoundingBoxes != null && group.DieBoundingBoxes.Count > 0)
@@ -1277,7 +1315,7 @@ namespace SW25.GUI
                         for (int j = 0; j < group.DieBoundingBoxes.Count; j++)
                         {
                             var box = group.DieBoundingBoxes[j];
-                            sb.Append($"{indent4}    {{ \"MinX\": {box.MinX}, \"MinY\": {box.MinY}, \"MaxX\": {box.MaxX}, \"MaxY\": {box.MaxY}, \"DieLayoutIndex\": {box.DieLayoutIndex}, \"InstanceIndex\": {box.InstanceIndex} }}");
+                            sb.Append($"{indent4}    {{ \"left\": {box.left}, \"top\": {box.top}, \"right\": {box.right}, \"bottom\": {box.bottom}, \"modelNo\": {box.modelNo}, \"groupNo\": {box.groupNo} }}");
                             if (j < group.DieBoundingBoxes.Count - 1) sb.AppendLine(",");
                             else sb.AppendLine();
                         }
@@ -1397,7 +1435,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// JSON에서 DieModel 객체 파싱
+        /// JSON에서 DieModel 객체 파싱 (Phase 7: Model 레벨 공통 파라미터 포함)
         /// </summary>
         private DieModel ParseModelFromJson(string modelJson)
         {
@@ -1415,6 +1453,98 @@ namespace SW25.GUI
                 }
 
                 DieModel model = new DieModel(modelIndex, modelName);
+
+                // ==================== Phase 7: Model 레벨의 공통 파라미터 파싱 ====================
+                model.DieCount = ParseIntValue(modelJson, "DieCount");
+                model.ReplicationRows = ParseIntValue(modelJson, "ReplicationRows");
+                model.ReplicationCols = ParseIntValue(modelJson, "ReplicationCols");
+
+                // DieLayouts 파싱 (Model 레벨)
+                model.DieLayouts = new List<DieLayoutData>();
+                int layoutsStart = modelJson.IndexOf("\"DieLayouts\"");
+                if (layoutsStart >= 0)
+                {
+                    int bracketPos = modelJson.IndexOf("[", layoutsStart + 1);
+                    if (bracketPos >= 0)
+                    {
+                        int layoutsEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
+                        if (layoutsEnd > bracketPos)
+                        {
+                            string layoutsJson = modelJson.Substring(bracketPos + 1, layoutsEnd - bracketPos - 1);
+                            int pos = 0;
+
+                            while (pos < layoutsJson.Length && layoutsJson[pos] == '{')
+                            {
+                                int objStart = pos;
+                                int objEnd = FindMatchingBracket(layoutsJson, objStart, '{', '}');
+                                if (objEnd > 0)
+                                {
+                                    string objJson = layoutsJson.Substring(objStart, objEnd - objStart + 1);
+                                    int index = ParseIntValue(objJson, "Index");
+                                    float posX = ParseFloatValue(objJson, "PositionX");
+                                    float posY = ParseFloatValue(objJson, "PositionY");
+                                    float width = ParseFloatValue(objJson, "Width");
+                                    float height = ParseFloatValue(objJson, "Height");
+                                    model.DieLayouts.Add(new DieLayoutData(index, posX, posY, width, height));
+                                }
+
+                                pos = objEnd + 1;
+                                if (pos < layoutsJson.Length && layoutsJson[pos] == ',')
+                                {
+                                    pos++;
+                                }
+
+                                while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
+                                {
+                                    pos++;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // InstanceSettings 파싱 (Model 레벨)
+                model.InstanceSettings = new List<GroupInstanceSettings>();
+                int instStart = modelJson.IndexOf("\"InstanceSettings\"");
+                if (instStart >= 0)
+                {
+                    int bracketPos = modelJson.IndexOf("[", instStart + 1);
+                    if (bracketPos >= 0)
+                    {
+                        int instEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
+                        if (instEnd > bracketPos)
+                        {
+                            string instJson = modelJson.Substring(bracketPos + 1, instEnd - bracketPos - 1);
+                            int pos = 0;
+
+                            while (pos < instJson.Length && instJson[pos] == '{')
+                            {
+                                int objStart = pos;
+                                int objEnd = FindMatchingBracket(instJson, objStart, '{', '}');
+                                if (objEnd > 0)
+                                {
+                                    string objJson = instJson.Substring(objStart, objEnd - objStart + 1);
+                                    float distX = ParseFloatValue(objJson, "DistanceX");
+                                    float distY = ParseFloatValue(objJson, "DistanceY");
+                                    float offsetX = ParseFloatValue(objJson, "OffsetX");
+                                    float offsetY = ParseFloatValue(objJson, "OffsetY");
+                                    model.InstanceSettings.Add(new GroupInstanceSettings(distX, distY, offsetX, offsetY));
+                                }
+
+                                pos = objEnd + 1;
+                                if (pos < instJson.Length && instJson[pos] == ',')
+                                {
+                                    pos++;
+                                }
+
+                                while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
+                                {
+                                    pos++;
+                                }
+                            }
+                        }
+                    }
+                }
 
                 // Model 내의 Groups 파싱
                 model.Groups = new List<DieGroup>();
@@ -1450,7 +1580,8 @@ namespace SW25.GUI
                         if (groupEnd > 0)
                         {
                             string groupJson = groupsJson.Substring(groupStart, groupEnd - groupStart + 1);
-                            DieGroup group = ParseGroupFromJson(groupJson);
+                            // Phase 7: Model 레벨의 파라미터를 Group 파싱에 전달
+                            DieGroup group = ParseGroupFromJson(groupJson, model);
                             if (group != null)
                             {
                                 model.Groups.Add(group);
@@ -1479,15 +1610,35 @@ namespace SW25.GUI
             }
         }
 
-        private DieGroup ParseGroupFromJson(string groupJson)
+        /// <summary>
+        /// Phase 7: Group 파싱 (Model 파라미터 포함)
+        /// </summary>
+        private DieGroup ParseGroupFromJson(string groupJson, DieModel model)
         {
             try
             {
                 DieGroup group = new DieGroup(0, "");
                 group.Id = ParseIntValue(groupJson, "Id");
-                group.DieCount = ParseIntValue(groupJson, "DieCount");
-                group.ReplicationRows = ParseIntValue(groupJson, "ReplicationRows");
-                group.ReplicationCols = ParseIntValue(groupJson, "ReplicationCols");
+
+                // ✅ Phase 7: 이제 Model 레벨의 파라미터를 사용
+                // Group 레벨의 값은 LEGACY 호환성을 위해서만 읽음
+                int legacyDieCount = ParseIntValue(groupJson, "DieCount");
+                int legacyRepRows = ParseIntValue(groupJson, "ReplicationRows");
+                int legacyRepCols = ParseIntValue(groupJson, "ReplicationCols");
+
+                // Model이 제공되면 Model의 값 사용, 없으면 레거시 값 사용
+                if (model != null)
+                {
+                    group.DieCount = model.DieCount;
+                    group.ReplicationRows = model.ReplicationRows;
+                    group.ReplicationCols = model.ReplicationCols;
+                }
+                else
+                {
+                    group.DieCount = legacyDieCount;
+                    group.ReplicationRows = legacyRepRows;
+                    group.ReplicationCols = legacyRepCols;
+                }
                 // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 호환성 유지를 위해 파싱만 하고, 무시함
                 // (새 파일에서는 JSON 저장 안 함, 로드 시에만 호환성 처리)
                 // 실제 거리는 InstanceSettings 배열에서 관리됨
@@ -1522,24 +1673,25 @@ namespace SW25.GUI
                     }
                 }
 
-                // DieLayouts 파싱
+                // ✅ Phase 7: DieLayouts와 InstanceSettings은 Model 레벨에서 로드됨
+                // Group 레벨에서는 LEGACY 호환성을 위해서만 파싱
+                // 새 파일에서는 Group 레벨에 이 필드들이 없으므로 스킵됨
+
+                // Group 레벨 DieLayouts 파싱 (LEGACY)
                 group.DieLayouts.Clear();
-                int layoutsStart = groupJson.IndexOf("\"DieLayouts\"");  // ← [ 를 포함하지 않음
+                int layoutsStart = groupJson.IndexOf("\"DieLayouts\"");
                 if (layoutsStart >= 0)
                 {
-                    // "DieLayouts" 이후의 [ 위치를 찾기 (공백 무시)
-                    int bracketPos = groupJson.IndexOf("[", layoutsStart + 1);  // "DieLayouts" 이후의 [
+                    int bracketPos = groupJson.IndexOf("[", layoutsStart + 1);
                     if (bracketPos >= 0)
                     {
                         int layoutsEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
 
                         if (layoutsEnd > bracketPos)
                         {
-                            // bracketPos + 1 부터 layoutsEnd - 1 까지 (괄호 제외)
                             string layoutsJson = groupJson.Substring(bracketPos + 1, layoutsEnd - bracketPos - 1);
                             int pos = 0;
 
-                            // ✅ 공백 건너뛰기
                             while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
                             {
                                 pos++;
@@ -1567,7 +1719,6 @@ namespace SW25.GUI
                                     pos++;
                                 }
 
-                                // ✅ 공백 건너뛰기
                                 while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
                                 {
                                     pos++;
@@ -1577,24 +1728,21 @@ namespace SW25.GUI
                     }
                 }
 
-                // InstanceSettings 파싱 (각 인스턴스의 개별 설정)
+                // Group 레벨 InstanceSettings 파싱 (LEGACY)
                 group.InstanceSettings.Clear();
-                int instanceSettingsStart = groupJson.IndexOf("\"InstanceSettings\"");  // ← [ 를 포함하지 않음
+                int instanceSettingsStart = groupJson.IndexOf("\"InstanceSettings\"");
                 if (instanceSettingsStart >= 0)
                 {
-                    // "InstanceSettings" 이후의 [ 위치를 찾기 (공백 무시)
-                    int bracketPos = groupJson.IndexOf("[", instanceSettingsStart + 1);  // "InstanceSettings" 이후의 [
+                    int bracketPos = groupJson.IndexOf("[", instanceSettingsStart + 1);
                     if (bracketPos >= 0)
                     {
                         int instanceSettingsEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
 
                         if (instanceSettingsEnd > bracketPos)
                         {
-                            // bracketPos + 1 부터 instanceSettingsEnd - 1 까지 (괄호 제외)
                             string instanceSettingsJson = groupJson.Substring(bracketPos + 1, instanceSettingsEnd - bracketPos - 1);
                             int pos = 0;
 
-                            // ✅ 공백 건너뛰기
                             while (pos < instanceSettingsJson.Length && char.IsWhiteSpace(instanceSettingsJson[pos]))
                             {
                                 pos++;
@@ -1621,7 +1769,6 @@ namespace SW25.GUI
                                     pos++;
                                 }
 
-                                // ✅ 공백 건너뛰기
                                 while (pos < instanceSettingsJson.Length && char.IsWhiteSpace(instanceSettingsJson[pos]))
                                 {
                                     pos++;
@@ -1629,6 +1776,16 @@ namespace SW25.GUI
                             }
                         }
                     }
+                }
+
+                // ✅ Phase 7: Model에 값이 없으면 Group 레벨의 값 사용
+                if (model != null && model.DieLayouts.Count == 0 && group.DieLayouts.Count > 0)
+                {
+                    model.DieLayouts = group.DieLayouts;
+                }
+                if (model != null && model.InstanceSettings.Count == 0 && group.InstanceSettings.Count > 0)
+                {
+                    model.InstanceSettings = group.InstanceSettings;
                 }
 
                 // Phase 6: DieBoundingBoxes 파싱 (로드 시)
@@ -1662,21 +1819,34 @@ namespace SW25.GUI
                                 if (boxEnd > 0)
                                 {
                                     string boxJson = boundingBoxesJson.Substring(boxStart, boxEnd - boxStart + 1);
-                                    float minX = ParseFloatValue(boxJson, "MinX");
-                                    float minY = ParseFloatValue(boxJson, "MinY");
-                                    float maxX = ParseFloatValue(boxJson, "MaxX");
-                                    float maxY = ParseFloatValue(boxJson, "MaxY");
+
+                                    // Phase 7: 새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
+                                    // LEGACY 호환성: 이전 필드명도 지원
+                                    float left = ParseFloatValue(boxJson, "left");
+                                    if (left == 0f) left = ParseFloatValue(boxJson, "MinX");  // LEGACY
+                                    float top = ParseFloatValue(boxJson, "top");
+                                    if (top == 0f) top = ParseFloatValue(boxJson, "MinY");  // LEGACY
+                                    float right = ParseFloatValue(boxJson, "right");
+                                    if (right == 0f) right = ParseFloatValue(boxJson, "MaxX");  // LEGACY
+                                    float bottom = ParseFloatValue(boxJson, "bottom");
+                                    if (bottom == 0f) bottom = ParseFloatValue(boxJson, "MaxY");  // LEGACY
+
+                                    int modelNo = ParseIntValue(boxJson, "modelNo");
+                                    if (modelNo == 0) modelNo = ParseIntValue(boxJson, "ModelIndex");  // LEGACY
+                                    int groupNo = ParseIntValue(boxJson, "groupNo");
+                                    if (groupNo == 0) groupNo = ParseIntValue(boxJson, "GroupId");  // LEGACY
+
                                     int dieLayoutIndex = ParseIntValue(boxJson, "DieLayoutIndex");
                                     int instanceIndex = ParseIntValue(boxJson, "InstanceIndex");
 
                                     var boundingBox = new DieBoundingBox
                                     {
-                                        MinX = minX,
-                                        MinY = minY,
-                                        MaxX = maxX,
-                                        MaxY = maxY,
-                                        ModelIndex = -1,  // 로드 시 나중에 설정
-                                        GroupId = group.Id,
+                                        left = left,
+                                        top = top,
+                                        right = right,
+                                        bottom = bottom,
+                                        modelNo = modelNo,
+                                        groupNo = groupNo,
                                         DieLayoutIndex = dieLayoutIndex,
                                         InstanceIndex = instanceIndex,
                                         SourceLayout = null,  // 로드 시 나중에 설정

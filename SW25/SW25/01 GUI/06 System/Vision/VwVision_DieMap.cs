@@ -115,6 +115,9 @@ namespace SW25.GUI
             // 각 인스턴스의 개별 설정 (Dist X/Y, Offset X/Y)
             public List<GroupInstanceSettings> InstanceSettings { get; set; }  // 각 복제 인스턴스의 개별 설정
 
+            // Phase 6: 절대 좌표 정보 (JSON에 저장됨)
+            public List<DieBoundingBox> DieBoundingBoxes { get; set; }  // 이 그룹의 모든 Die 절대 좌표
+
             public DieGroup(int id, string name)
             {
                 Id = id;
@@ -130,6 +133,7 @@ namespace SW25.GUI
                 OffsetX = 0f;
                 OffsetY = 0f;
                 InstanceSettings = new List<GroupInstanceSettings>();
+                DieBoundingBoxes = new List<DieBoundingBox>();  // Phase 6: 절대 좌표 초기화
 
                 // 기본 Die 1개 추가
                 DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));
@@ -180,6 +184,29 @@ namespace SW25.GUI
                 Models = new List<DieModel>();
                 BaseWidth = 240f;   // 240mm
                 BaseHeight = 241f;  // 241mm
+            }
+        }
+
+        // Die의 절대 좌표 (JSON 직렬화용)
+        public class DieBoundingBoxData
+        {
+            public float MinX { get; set; }              // 왼쪽 경계 (mm)
+            public float MinY { get; set; }              // 위쪽 경계 (mm)
+            public float MaxX { get; set; }              // 오른쪽 경계 (mm)
+            public float MaxY { get; set; }              // 아래쪽 경계 (mm)
+            public int DieLayoutIndex { get; set; }      // DieLayout 배열 인덱스
+            public int InstanceIndex { get; set; }       // 인스턴스 인덱스
+
+            public DieBoundingBoxData() { }
+
+            public DieBoundingBoxData(DieBoundingBox box)
+            {
+                MinX = box.MinX;
+                MinY = box.MinY;
+                MaxX = box.MaxX;
+                MaxY = box.MaxY;
+                DieLayoutIndex = box.DieLayoutIndex;
+                InstanceIndex = box.InstanceIndex;
             }
         }
 
@@ -1236,6 +1263,21 @@ namespace SW25.GUI
                         else sb.AppendLine();
                     }
 
+                    // Phase 6: DieBoundingBoxes 저장
+                    sb.AppendLine($"{indent4}  ],");
+                    sb.AppendLine($"{indent4}  \"DieBoundingBoxes\": [");
+
+                    if (group.DieBoundingBoxes != null && group.DieBoundingBoxes.Count > 0)
+                    {
+                        for (int j = 0; j < group.DieBoundingBoxes.Count; j++)
+                        {
+                            var box = group.DieBoundingBoxes[j];
+                            sb.Append($"{indent4}    {{ \"MinX\": {box.MinX}, \"MinY\": {box.MinY}, \"MaxX\": {box.MaxX}, \"MaxY\": {box.MaxY}, \"DieLayoutIndex\": {box.DieLayoutIndex}, \"InstanceIndex\": {box.InstanceIndex} }}");
+                            if (j < group.DieBoundingBoxes.Count - 1) sb.AppendLine(",");
+                            else sb.AppendLine();
+                        }
+                    }
+
                     sb.Append($"{indent4}  ]\n{indent4}}}");
                     if (i < model.Groups.Count - 1) sb.AppendLine(",");
                     else sb.AppendLine();
@@ -1573,6 +1615,76 @@ namespace SW25.GUI
 
                                 // ✅ 공백 건너뛰기
                                 while (pos < instanceSettingsJson.Length && char.IsWhiteSpace(instanceSettingsJson[pos]))
+                                {
+                                    pos++;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Phase 6: DieBoundingBoxes 파싱 (로드 시)
+                group.DieBoundingBoxes = new List<DieBoundingBox>();
+                int boundingBoxesStart = groupJson.IndexOf("\"DieBoundingBoxes\"");
+                if (boundingBoxesStart >= 0)
+                {
+                    // "DieBoundingBoxes" 이후의 [ 위치를 찾기 (공백 무시)
+                    int bracketPos = groupJson.IndexOf("[", boundingBoxesStart + 1);
+                    if (bracketPos >= 0)
+                    {
+                        int boundingBoxesEnd = FindMatchingBracket(groupJson, bracketPos, '[', ']');
+
+                        if (boundingBoxesEnd > bracketPos)
+                        {
+                            // bracketPos + 1 부터 boundingBoxesEnd - 1 까지 (괄호 제외)
+                            string boundingBoxesJson = groupJson.Substring(bracketPos + 1, boundingBoxesEnd - bracketPos - 1);
+                            int pos = 0;
+
+                            // ✅ 공백 건너뛰기
+                            while (pos < boundingBoxesJson.Length && char.IsWhiteSpace(boundingBoxesJson[pos]))
+                            {
+                                pos++;
+                            }
+
+                            while (pos < boundingBoxesJson.Length && boundingBoxesJson[pos] == '{')
+                            {
+                                int boxStart = pos;
+                                int boxEnd = FindMatchingBracket(boundingBoxesJson, boxStart, '{', '}');
+
+                                if (boxEnd > 0)
+                                {
+                                    string boxJson = boundingBoxesJson.Substring(boxStart, boxEnd - boxStart + 1);
+                                    float minX = ParseFloatValue(boxJson, "MinX");
+                                    float minY = ParseFloatValue(boxJson, "MinY");
+                                    float maxX = ParseFloatValue(boxJson, "MaxX");
+                                    float maxY = ParseFloatValue(boxJson, "MaxY");
+                                    int dieLayoutIndex = ParseIntValue(boxJson, "DieLayoutIndex");
+                                    int instanceIndex = ParseIntValue(boxJson, "InstanceIndex");
+
+                                    var boundingBox = new DieBoundingBox
+                                    {
+                                        MinX = minX,
+                                        MinY = minY,
+                                        MaxX = maxX,
+                                        MaxY = maxY,
+                                        ModelIndex = -1,  // 로드 시 나중에 설정
+                                        GroupId = group.Id,
+                                        DieLayoutIndex = dieLayoutIndex,
+                                        InstanceIndex = instanceIndex,
+                                        SourceLayout = null,  // 로드 시 나중에 설정
+                                        SourceInstance = null  // 로드 시 나중에 설정
+                                    };
+                                    group.DieBoundingBoxes.Add(boundingBox);
+                                }
+
+                                pos = boxEnd + 1;
+                                if (pos < boundingBoxesJson.Length && boundingBoxesJson[pos] == ',')
+                                {
+                                    pos++;
+                                }
+
+                                // ✅ 공백 건너뛰기
+                                while (pos < boundingBoxesJson.Length && char.IsWhiteSpace(boundingBoxesJson[pos]))
                                 {
                                     pos++;
                                 }
@@ -2600,6 +2712,10 @@ namespace SW25.GUI
                 {
                     // ✅ 로드 직후 InstanceSettings 정규화 (데이터 일관성 보장)
                     NormalizeInstanceSettings(model);
+
+                    // Phase 6: 로드된 절대 좌표 검증 및 동기화
+                    ValidateAndSyncDieBoundingBoxes(model);
+
                     _dieModels.Add(model);
                 }
 
@@ -2710,6 +2826,10 @@ namespace SW25.GUI
                 {
                     // ✅ 저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
                     NormalizeInstanceSettings(model);
+
+                    // Phase 6: 절대 좌표 계산 및 저장
+                    ComputeAndStoreDieBoundingBoxes(model);
+
                     _currentRecipe.Models.Add(model);
                 }
 
@@ -2720,6 +2840,8 @@ namespace SW25.GUI
                 File.WriteAllText(_currentFilePath, json, Encoding.UTF8);
 
                 _isModified = false;
+
+                RefreshGroupListBox();
 
             }
             catch (Exception ex)
@@ -2758,6 +2880,87 @@ namespace SW25.GUI
                 while (group.InstanceSettings.Count > expectedCount)
                 {
                     group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Phase 6: 모델의 모든 그룹에 대해 절대 좌표(DieBoundingBoxes)를 계산하여 저장
+        /// 파일 저장 전에 호출하여 좌표 정보를 JSON에 포함
+        /// </summary>
+        private void ComputeAndStoreDieBoundingBoxes(DieModel model)
+        {
+            if (model == null || model.Groups == null)
+                return;
+
+            foreach (var group in model.Groups)
+            {
+                if (group == null)
+                    continue;
+
+                // 이 그룹의 절대 좌표 계산
+                var boundingBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
+
+                // 계산된 절대 좌표를 JSON 저장용 형식으로 변환
+                group.DieBoundingBoxes = boundingBoxes;
+
+                System.Diagnostics.Debug.WriteLine(
+                    $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: {boundingBoxes.Count} Die BoundingBoxes computed and stored");
+            }
+        }
+
+        /// <summary>
+        /// Phase 6: 파일 로드 시 로드된 절대 좌표를 검증하고 동기화
+        /// - 저장된 좌표와 현재 계산된 좌표가 일치하는지 확인
+        /// - 불일치하면 현재 계산된 좌표로 덮어쓰기
+        /// </summary>
+        private void ValidateAndSyncDieBoundingBoxes(DieModel model)
+        {
+            if (model == null || model.Groups == null)
+                return;
+
+            foreach (var group in model.Groups)
+            {
+                if (group == null)
+                    continue;
+
+                // 현재 정보로부터 절대 좌표 재계산
+                var computedBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
+
+                // 로드된 좌표가 없거나 개수가 다르면 현재 계산값으로 대체
+                if (group.DieBoundingBoxes == null || group.DieBoundingBoxes.Count != computedBoxes.Count)
+                {
+                    group.DieBoundingBoxes = computedBoxes;
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes synchronized (loaded:{group.DieBoundingBoxes.Count}, computed:{computedBoxes.Count})");
+                }
+                else
+                {
+                    // 좌표가 일치하는지 검증 (선택사항)
+                    bool coordsMatch = true;
+                    for (int i = 0; i < group.DieBoundingBoxes.Count; i++)
+                    {
+                        var loaded = group.DieBoundingBoxes[i];
+                        var computed = computedBoxes[i];
+
+                        // 좌표 허용 오차: 0.01mm
+                        const float tolerance = 0.01f;
+                        if (Math.Abs(loaded.MinX - computed.MinX) > tolerance ||
+                            Math.Abs(loaded.MinY - computed.MinY) > tolerance ||
+                            Math.Abs(loaded.MaxX - computed.MaxX) > tolerance ||
+                            Math.Abs(loaded.MaxY - computed.MaxY) > tolerance)
+                        {
+                            coordsMatch = false;
+                            break;
+                        }
+                    }
+
+                    if (!coordsMatch)
+                    {
+                        group.DieBoundingBoxes = computedBoxes;
+                        System.Diagnostics.Debug.WriteLine(
+                            $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes mismatch detected, updated to computed values");
+                    }
                 }
             }
         }

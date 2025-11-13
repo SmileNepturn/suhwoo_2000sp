@@ -695,7 +695,7 @@ namespace SW25.GUI
             // 현재 로드된 파일이 없으면 메시지 표시
             if (string.IsNullOrEmpty(_currentFilePath))
             {
-                MessageManager.ShowNotice(EMessageType.WARNING, "파일이 선택되지 않았습니다. 먼저 파일을 로드하거나 생성해주세요.");
+                MessageManager.ShowNotice(EMessageType.WARNING, "A file has not been selected. Please load or create a file first.");
                 return;
             }
 
@@ -786,7 +786,7 @@ namespace SW25.GUI
                 string json = SerializeToJson(_currentRecipe);
                 File.WriteAllText(_currentFilePath, json);
                 _isModified = false;
-                MessageManager.ShowNotice(EMessageType.NOTICE, "파일이 저장되었습니다.");
+                MessageManager.ShowNotice(EMessageType.NOTICE, "The file has been saved.");
             }
             catch (Exception ex)
             {
@@ -1020,56 +1020,7 @@ namespace SW25.GUI
                 else sb.AppendLine();
             }
 
-            sb.AppendLine($"{indent1}],");
-
-            // ==================== Groups 직렬화 (레거시 호환성) ====================
-            sb.AppendLine($"{indent1}\"Groups\": [");
-
-            for (int i = 0; i < recipe.Groups.Count; i++)
-            {
-                var group = recipe.Groups[i];
-                sb.AppendLine($"{indent2}{{");
-                sb.AppendLine($"{indent3}\"Id\": {group.Id},");
-                sb.AppendLine($"{indent3}\"Name\": \"{EscapeJson(group.Name)}\",");
-                sb.AppendLine($"{indent3}\"Origin\": {{ \"X\": {group.Origin.X}, \"Y\": {group.Origin.Y} }},");
-                sb.AppendLine($"{indent3}\"ColorR\": {group.ColorR},");
-                sb.AppendLine($"{indent3}\"ColorG\": {group.ColorG},");
-                sb.AppendLine($"{indent3}\"ColorB\": {group.ColorB},");
-                sb.AppendLine($"{indent3}\"DieCount\": {group.DieCount},");
-                sb.AppendLine($"{indent3}\"ReplicationRows\": {group.ReplicationRows},");
-                sb.AppendLine($"{indent3}\"ReplicationCols\": {group.ReplicationCols},");
-                sb.AppendLine($"{indent3}\"ReplicationDistanceX\": {group.ReplicationDistanceX},");
-                sb.AppendLine($"{indent3}\"ReplicationDistanceY\": {group.ReplicationDistanceY},");
-                sb.AppendLine($"{indent3}\"OffsetX\": {group.OffsetX},");
-                sb.AppendLine($"{indent3}\"OffsetY\": {group.OffsetY},");
-                sb.AppendLine($"{indent3}\"DieLayouts\": [");
-
-                for (int j = 0; j < group.DieLayouts.Count; j++)
-                {
-                    var layout = group.DieLayouts[j];
-                    sb.Append($"{indent4}{{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
-                    if (j < group.DieLayouts.Count - 1) sb.AppendLine(",");
-                    else sb.AppendLine();
-                }
-
-                sb.AppendLine($"{indent3}],");
-                sb.AppendLine($"{indent3}\"InstanceSettings\": [");
-
-                for (int j = 0; j < group.InstanceSettings.Count; j++)
-                {
-                    var instanceSetting = group.InstanceSettings[j];
-                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
-                    if (j < group.InstanceSettings.Count - 1) sb.AppendLine(",");
-                    else sb.AppendLine();
-                }
-
-                sb.Append($"{indent3}]\n{indent2}}}");
-                if (i < recipe.Groups.Count - 1) sb.AppendLine(",");
-                else sb.AppendLine();
-            }
-
-            sb.AppendLine($"{indent1}]");
-            sb.Append("}");
+            sb.Append($"{indent1}]\n}}");
 
             return sb.ToString();
         }
@@ -1134,38 +1085,8 @@ namespace SW25.GUI
                     }
                 }
 
-                // ==================== Groups 파싱 (레거시 호환성) ====================
+                // Groups 리스트는 더 이상 사용하지 않음 (다중 모델 구조로 완전 전환)
                 recipe.Groups = new List<DieGroup>();
-                int groupsStart = json.IndexOf("\"Groups\":[") + 10;
-                if (groupsStart > 9)  // "Groups":[ 이 발견되었으면
-                {
-                    int groupsEnd = FindMatchingBracket(json, groupsStart - 1, '[', ']');
-
-                    string groupsJson = json.Substring(groupsStart, groupsEnd - groupsStart);
-                    int pos = 0;
-
-                    while (pos < groupsJson.Length && groupsJson[pos] == '{')
-                    {
-                        int groupStart = pos;
-                        int groupEnd = FindMatchingBracket(groupsJson, groupStart, '{', '}');
-
-                        if (groupEnd > 0)
-                        {
-                            string groupJson = groupsJson.Substring(groupStart, groupEnd - groupStart + 1);
-                            DieGroup group = ParseGroupFromJson(groupJson);
-                            if (group != null)
-                            {
-                                recipe.Groups.Add(group);
-                            }
-                        }
-
-                        pos = groupEnd + 1;
-                        if (pos < groupsJson.Length && groupsJson[pos] == ',')
-                        {
-                            pos++;
-                        }
-                    }
-                }
             }
             catch (Exception ex)
             {
@@ -2406,9 +2327,6 @@ namespace SW25.GUI
                     _currentRecipe.Models.Add(model);
                 }
 
-                // 레거시 호환성을 위해 Groups도 유지 (현재 선택된 Model의 Groups)
-                _currentRecipe.Groups.Clear();
-                _currentRecipe.Groups.AddRange(_dieGroups);
                 _currentRecipe.CreatedDate = DateTime.Now;
 
                 // JSON으로 직렬화 및 저장
@@ -2684,6 +2602,115 @@ namespace SW25.GUI
                     panel_DieMap.Invalidate();
                 }
             }
+        }
+
+        // ==================== Phase 4: InstanceSettings 초기화 로직 ====================
+
+        /// <summary>
+        /// 복제 설정 변경 시 InstanceSettings를 자동으로 생성/삭제
+        /// ReplicationRows × ReplicationCols 개의 InstanceSettings 유지
+        /// </summary>
+        /// <param name="group">대상 DieGroup</param>
+        /// <param name="newRows">새로운 ReplicationRows 값</param>
+        /// <param name="newCols">새로운 ReplicationCols 값</param>
+        private void InitializeInstanceSettings(DieGroup group, int newRows, int newCols)
+        {
+            if (group == null || newRows < 1 || newCols < 1)
+                return;
+
+            int newInstanceCount = newRows * newCols;
+            int currentInstanceCount = group.InstanceSettings.Count;
+
+            // Case 1: 새로운 인스턴스가 필요한 경우
+            if (newInstanceCount > currentInstanceCount)
+            {
+                // 기존 설정값을 재활용하기 위해 패턴 분석
+                float lastDistanceX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceX : group.ReplicationDistanceX;
+                float lastDistanceY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceY : group.ReplicationDistanceY;
+                float lastOffsetX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].OffsetX : group.OffsetX;
+                float lastOffsetY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].OffsetY : group.OffsetY;
+
+                // 새로운 인스턴스 추가 (기본값으로 초기화)
+                for (int i = currentInstanceCount; i < newInstanceCount; i++)
+                {
+                    var newSetting = new GroupInstanceSettings(
+                        lastDistanceX,
+                        lastDistanceY,
+                        lastOffsetX,
+                        lastOffsetY
+                    );
+                    group.InstanceSettings.Add(newSetting);
+                }
+            }
+            // Case 2: 인스턴스를 감소해야 하는 경우
+            else if (newInstanceCount < currentInstanceCount)
+            {
+                // 초과된 인스턴스 제거
+                while (group.InstanceSettings.Count > newInstanceCount)
+                {
+                    group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
+                }
+            }
+
+            // ReplicationRows와 ReplicationCols 업데이트
+            group.ReplicationRows = newRows;
+            group.ReplicationCols = newCols;
+
+            _isModified = true;
+        }
+
+        /// <summary>
+        /// nud_RepRows ValueChanged 이벤트
+        /// </summary>
+        private void Nud_RepRows_ValueChanged(object sender, EventArgs e)
+        {
+            //if (_isUpdatingUI || _selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+            //    return;
+
+            //try
+            //{
+            //    DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+            //    int newRows = (int)nud_RepRows.Value;
+            //    int currentCols = selectedGroup.ReplicationCols;
+
+            //    // InstanceSettings 초기화
+            //    InitializeInstanceSettings(selectedGroup, newRows, currentCols);
+
+            //    // UI 업데이트
+            //    UpdateGroupSettingsGrid();
+            //    panel_DieMap.Invalidate();
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating replication rows: {ex.Message}");
+            //}
+        }
+
+        /// <summary>
+        /// nud_RepCols ValueChanged 이벤트
+        /// </summary>
+        private void Nud_RepCols_ValueChanged(object sender, EventArgs e)
+        {
+            //if (_isUpdatingUI || _selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
+            //    return;
+
+            //try
+            //{
+            //    DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+            //    int currentRows = selectedGroup.ReplicationRows;
+            //    int newCols = (int)nud_RepCols.Value;
+
+            //    // InstanceSettings 초기화
+            //    InitializeInstanceSettings(selectedGroup, currentRows, newCols);
+
+            //    // UI 업데이트
+            //    UpdateGroupSettingsGrid();
+            //    panel_DieMap.Invalidate();
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageManager.ShowNotice(EMessageType.ERROR, $"Error updating replication cols: {ex.Message}");
+            //}
         }
 
         /// <summary>

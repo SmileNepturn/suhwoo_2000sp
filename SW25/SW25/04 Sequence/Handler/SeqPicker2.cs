@@ -144,8 +144,42 @@ namespace SW25.Sequence
                 _Null();
                 return;
             }
+
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    //
+                    // Sensor 감지 상태를 확인한다.
+                    //
+
+                    // 제품을 Stage1에 내려놓도록 처리하도록 한다.
+                    _work = _Work_WaitExist;
+                    _Log("[WORK] Standby -> WaitExist");
+                }
+                else
+                {
+                    // 자재 데이터가 없는 경우
+
+                    // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
+                    if (Check_WaitPosition())
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+            }
         }
 
+
+        // Manual 
         private void _Work_Manual()
         {
             _workReturn = null;
@@ -209,6 +243,68 @@ namespace SW25.Sequence
                     break;
             }
         }
+
+
+
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // 1. Stage1에 자재가 있고, Stage2에 자재가 없다면 -> PickupStage1
+            // 2. Stage2에 자재가 있다면 -> PickupStage2
+
+
+            if (_pSeqStage1.GetUnloadRequest() && StripMgr.IsStripExist((int)ESequence.STAGE1)          // Stage1에서는 Unload 요청
+                && _pSeqStage2.GetLoadRequest() && !StripMgr.IsStripExist((int)ESequence.STAGE2) )      // Stage2에서는 Load 요청
+            {
+                _LoadComplete = false;                // Load 완료를 초기화 한다.
+
+                _nPickupStage = Globals.STAGE_1;            // Stage1에서 자재를 집어올린다.
+                _work = _Work_PickupStage;                  
+                _Log($"[WORK] WaitEmpty -> PickupStage({_nPickupStage})");
+            }
+            else if (_pSeqStage2.GetUnloadRequest() && StripMgr.IsStripExist((int)ESequence.STAGE2) )   // Stage2에서 Unload 요청
+            {
+                _LoadComplete = false;                // Load 완료를 초기화 한다.
+
+                _nPickupStage = Globals.STAGE_2;            // Stage2에서 자재를 집어올린다.
+                _work = _Work_PickupStage;
+                _Log($"[WORK] WaitEmpty -> PickupStage({_nPickupStage})");
+            }
+
+            // InConveyor에서 loading 가능하다는 신호가 감지되면
+            //if (_pSeqInConv.GetUnloadRequest())
+            //{
+            //    _work = _Work_Loading;                          // 자재를 받아들이는 곳으로 간다.
+            //    _Log("[WORK] WaitEmpty -> Loading");
+            //}
+
+
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+
+            // Strip Data가 더이상 존재하지 않는다면
+            if (!StripMgr.IsStripExist((int)_seq))
+            {
+                // InRail 에서 Unloading을 마쳤다고 지정해주면
+                if (_UnloadComplete)
+                {
+                    _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                    _work = _Work_Wait;                  // 자재를 받아들이는 위치로 이동하는 곳으로 간다.
+                    _Log("[WORK] WaitEmpty -> Loading");
+                }
+            }
+        }
+
 
         /// <summary>
         /// 대기 위치로 이동한다.

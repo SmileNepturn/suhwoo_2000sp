@@ -191,7 +191,7 @@ namespace SW25.Sequence
         public bool Check_WaitPosition()
         {
             // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
-            return _IsStop(_axX, PosSystem.Handler.InRail_Wait_X) && _IsStop(_axX, PosSystem.Handler.InRail_Wait_Z);
+            return _IsStop(_axX, PosSystem.Handler.InRail_Wait_X) && _IsStop(_axZ, PosSystem.Handler.InRail_Wait_Z);
         }
 
 

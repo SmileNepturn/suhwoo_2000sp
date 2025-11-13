@@ -141,6 +141,39 @@ namespace SW25.Sequence
                 _Null();
                 return;
             }
+
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    //
+                    // Sensor 감지 상태를 확인한다.
+                    //
+
+                    // 제품을 Stage1에 내려놓도록 처리하도록 한다.
+                    _work = _Work_WaitExist;
+                    _Log("[WORK] Standby -> WaitExist");
+                }
+                else
+                {
+                    // 자재 데이터가 없는 경우
+
+                    // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
+                    if (Check_WaitPosition())
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+            }
+
         }
 
         private void _Work_Manual()
@@ -177,21 +210,84 @@ namespace SW25.Sequence
                     break;
             }
         }
-            
+
+
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // InRail에 제품이 존재하고, Unloading 해줄것을 요청하였다면,
+            if (_pSeqInRail.GetUnloadRequest() && StripMgr.IsStripExist((int)ESequence.INRAIL))
+            {
+                _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                _work = _Work_PickupRail;               // InRail에서 자재를 들어올리는 곳으로 간다.
+                _Log($"[WORK] WaitEmpty -> PickupRail");
+            }
+
+
+            // InConveyor에서 loading 가능하다는 신호가 감지되면
+            //if (_pSeqInConv.GetUnloadRequest())
+            //{
+            //    _work = _Work_Loading;                          // 자재를 받아들이는 곳으로 간다.
+            //    _Log("[WORK] WaitEmpty -> Loading");
+            //}
+
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+            // Stage 1에 제품이 존재하지 않고, 제품을 Loading해 달라고 요청이 확인되었다면
+            if ( _pSeqStage1.GetLoadRequest() && !StripMgr.IsStripExist((int)ESequence.STAGE1) )
+            {
+                _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                _nPlaceStage = Globals.STAGE_1;            // Place 작업을 진행중인 대상 Stage
+                _work = _Work_PlaceStage;                  // 자재를 Stage에 내려놓는 곳으로 간다.
+                _Log($"[WORK] WaitExist -> PlaceStage({_nPlaceStage})");
+            }
+
+
+            // Strip Data가 더이상 존재하지 않는다면
+            if ( !StripMgr.IsStripExist((int)_seq) )
+            {
+                _Log("Detected Remove Strip data !");
+
+                _work = _Work_Wait;                         // 대기 위치로 이동하는 곳으로 간다.
+                _Log("[WORK] WaitExist -> Wait");
+            }
+        }
+
+
         // 대기 위치로 이동한다.
         private void _Work_Wait()
         {
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { 
                 _work = null; 
             }
         }
+
 
         /// <summary>
         /// InRail에서 제품을 집어올린다.
@@ -201,8 +297,16 @@ namespace SW25.Sequence
             Cycle_PickupRail();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] PickupRail -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] PickupRail -> WaitExist");
             }
             else if (_done == EDone.Error)
             { 
@@ -216,13 +320,21 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PickupStage()
         {
-            _nPickupStage = Globals.STAGE_1;        // 임시로 고정
+            // _nPickupStage = Globals.STAGE_1;        // 임시로 고정
 
             Cycle_PickupStage(_nPickupStage);
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PickupStage({_nPickupStage}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] PickupStage -> WaitExist");
             }
             else if (_done == EDone.Error)
             { 
@@ -241,8 +353,16 @@ namespace SW25.Sequence
             Cycle_PickupStage(_nPlaceStage);
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PlaceStage({_nPlaceStage}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] PlaceStage -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { 

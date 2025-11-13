@@ -201,6 +201,19 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary>
+        /// Picker 대기 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_WaitPosition()
+        {
+            // Dryer의 모든 축이 대기 위치인가 ?
+            return _IsStop(_axX, PosSystem.Handler.Dry_Wait_X) && _IsStop(_axZ, PosSystem.Handler.Dry_Wait_Z)
+                && _IsStop(_axR, PosSystem.Handler.Dry_Wait_R) && _IsStop(_axSR, PosSystem.Handler.Dry_Wait_SR);
+        }
+
+
+
 
         // IO Unit 동작 지령 및 조회 (공통)
         private bool _ExecIoUnit(EIoUnitID id, bool act, bool bIsAlarm, EErr timeoutErr, string label)

@@ -371,6 +371,18 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary>
+        /// Picker 대기 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_WaitPosition()
+        {
+            // Picker X축과 Z, R축의 위치가 대기 위치인가 ?
+            return _IsStop(_axX, PosSystem.Handler.Picker2_Wait_X) && _IsStop(_axZ, PosSystem.Handler.Picker2_Wait_Z) && _IsStop(_axR, PosSystem.Handler.Picker2_Wait_R);
+        }
+
+
+
         // == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
 
         // IO Unit 동작 지령 및 조회 (공통)

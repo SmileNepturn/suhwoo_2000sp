@@ -183,6 +183,245 @@ namespace SW25.GUI
             }
         }
 
+        // Die의 절대 좌표 경계 정보 (Phase 6)
+        public class DieBoundingBox
+        {
+            // Die의 절대 좌표 (Base 위에서의 위치)
+            public float MinX { get; set; }              // 왼쪽 경계 (mm)
+            public float MinY { get; set; }              // 위쪽 경계 (mm)
+            public float MaxX { get; set; }              // 오른쪽 경계 (mm)
+            public float MaxY { get; set; }              // 아래쪽 경계 (mm)
+
+            // 소속 정보 (역추적용)
+            public int ModelIndex { get; set; }          // 모델 인덱스
+            public int GroupId { get; set; }             // 그룹 ID
+            public int DieLayoutIndex { get; set; }      // DieLayout 배열 인덱스
+            public int InstanceIndex { get; set; }       // 인스턴스 인덱스 (Rows × Cols 내)
+
+            // 원본 데이터 참조
+            public DieLayoutData SourceLayout { get; set; }  // 원본 DieLayout
+            public GroupInstanceSettings SourceInstance { get; set; }  // 원본 InstanceSettings
+
+            // 편의 메서드
+            public float Width => MaxX - MinX;
+            public float Height => MaxY - MinY;
+            public float CenterX => (MinX + MaxX) / 2f;
+            public float CenterY => (MinY + MaxY) / 2f;
+
+            // 좌표 기반 판정
+            public bool Contains(float x, float y)
+            {
+                return x >= MinX && x <= MaxX && y >= MinY && y <= MaxY;
+            }
+
+            public bool Intersects(DieBoundingBox other)
+            {
+                if (other == null) return false;
+                return MinX < other.MaxX && MaxX > other.MinX &&
+                       MinY < other.MaxY && MaxY > other.MinY;
+            }
+
+            // 디버깅용 ToString
+            public override string ToString()
+            {
+                return $"Box(M:{ModelIndex}, G:{GroupId}, D:{DieLayoutIndex}, I:{InstanceIndex})" +
+                       $" [{MinX:F2}, {MinY:F2}] ~ [{MaxX:F2}, {MaxY:F2}]";
+            }
+        }
+
+        // Die 절대 좌표 계산 클래스 (Phase 6)
+        public static class DieMapCalculator
+        {
+            /// <summary>
+            /// 모든 Die의 절대 좌표를 계산하여 BoundingBox 리스트 반환
+            /// </summary>
+            public static List<DieBoundingBox> CalculateAllDieBoundingBoxes(DieMapRecipe recipe)
+            {
+                List<DieBoundingBox> allBoxes = new List<DieBoundingBox>();
+
+                if (recipe == null || recipe.Models == null)
+                    return allBoxes;
+
+                foreach (var model in recipe.Models)
+                {
+                    if (model == null || model.Groups == null)
+                        continue;
+
+                    foreach (var group in model.Groups)
+                    {
+                        var boxes = CalculateGroupDieBoundingBoxes(recipe, model.ModelIndex, group);
+                        allBoxes.AddRange(boxes);
+                    }
+                }
+
+                return allBoxes;
+            }
+
+            /// <summary>
+            /// 특정 그룹의 모든 Die 절대 좌표 계산
+            /// </summary>
+            public static List<DieBoundingBox> CalculateGroupDieBoundingBoxes(
+                DieMapRecipe recipe, int modelIndex, DieGroup group)
+            {
+                List<DieBoundingBox> boxes = new List<DieBoundingBox>();
+
+                if (group == null || group.DieLayouts == null || group.InstanceSettings == null)
+                    return boxes;
+
+                // InstanceSettings 개수 검증
+                int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+                if (group.InstanceSettings.Count != expectedInstanceCount)
+                {
+                    // 데이터 일관성 문제 - 경고하지만 계속 진행
+                    System.Diagnostics.Debug.WriteLine(
+                        $"경고: Group {group.Id}의 InstanceSettings 개수 불일치 " +
+                        $"(기대: {expectedInstanceCount}, 실제: {group.InstanceSettings.Count})");
+                }
+
+                int instanceIndex = 0;
+                for (int row = 0; row < group.ReplicationRows; row++)
+                {
+                    for (int col = 0; col < group.ReplicationCols; col++)
+                    {
+                        // 인스턴스 인덱스가 범위를 벗어나면 스킵
+                        if (instanceIndex >= group.InstanceSettings.Count)
+                            break;
+
+                        var instanceSetting = group.InstanceSettings[instanceIndex];
+
+                        // 각 DieLayout 순회
+                        for (int dieLayoutIdx = 0; dieLayoutIdx < group.DieLayouts.Count; dieLayoutIdx++)
+                        {
+                            var layout = group.DieLayouts[dieLayoutIdx];
+
+                            // 절대 좌표 계산:
+                            // Group.Origin + DieLayout.Position + (Instance 복제 오프셋)
+                            float absoluteX = group.Origin.X + layout.PositionX +
+                                            (col * instanceSetting.DistanceX) +
+                                            instanceSetting.OffsetX;
+                            float absoluteY = group.Origin.Y + layout.PositionY +
+                                            (row * instanceSetting.DistanceY) +
+                                            instanceSetting.OffsetY;
+
+                            var box = new DieBoundingBox
+                            {
+                                MinX = absoluteX,
+                                MinY = absoluteY,
+                                MaxX = absoluteX + layout.Width,
+                                MaxY = absoluteY + layout.Height,
+
+                                ModelIndex = modelIndex,
+                                GroupId = group.Id,
+                                DieLayoutIndex = dieLayoutIdx,
+                                InstanceIndex = instanceIndex,
+
+                                SourceLayout = layout,
+                                SourceInstance = instanceSetting
+                            };
+
+                            boxes.Add(box);
+                        }
+
+                        instanceIndex++;
+                    }
+                }
+
+                return boxes;
+            }
+
+            /// <summary>
+            /// 특정 좌표에 있는 Die 찾기 (가장 위쪽 Die 반환)
+            /// </summary>
+            public static DieBoundingBox FindDieAtPosition(
+                List<DieBoundingBox> allBoxes, float x, float y)
+            {
+                if (allBoxes == null || allBoxes.Count == 0)
+                    return null;
+
+                // 역순으로 순회 (위쪽 Die부터 찾기)
+                for (int i = allBoxes.Count - 1; i >= 0; i--)
+                {
+                    if (allBoxes[i].Contains(x, y))
+                        return allBoxes[i];
+                }
+                return null;
+            }
+
+            /// <summary>
+            /// 특정 영역과 겹치는 모든 Die 찾기
+            /// </summary>
+            public static List<DieBoundingBox> FindDiesInRegion(
+                List<DieBoundingBox> allBoxes, float minX, float minY, float maxX, float maxY)
+            {
+                var result = new List<DieBoundingBox>();
+
+                if (allBoxes == null || allBoxes.Count == 0)
+                    return result;
+
+                var region = new DieBoundingBox
+                {
+                    MinX = minX,
+                    MinY = minY,
+                    MaxX = maxX,
+                    MaxY = maxY
+                };
+
+                foreach (var box in allBoxes)
+                {
+                    if (box.Intersects(region))
+                        result.Add(box);
+                }
+
+                return result;
+            }
+
+            /// <summary>
+            /// 특정 모델의 모든 Die 절대 좌표 계산
+            /// </summary>
+            public static List<DieBoundingBox> CalculateModelDieBoundingBoxes(
+                DieMapRecipe recipe, int modelIndex)
+            {
+                List<DieBoundingBox> boxes = new List<DieBoundingBox>();
+
+                if (recipe == null || recipe.Models == null)
+                    return boxes;
+
+                var model = recipe.Models.FirstOrDefault(m => m.ModelIndex == modelIndex);
+                if (model == null || model.Groups == null)
+                    return boxes;
+
+                foreach (var group in model.Groups)
+                {
+                    var groupBoxes = CalculateGroupDieBoundingBoxes(recipe, modelIndex, group);
+                    boxes.AddRange(groupBoxes);
+                }
+
+                return boxes;
+            }
+
+            /// <summary>
+            /// 특정 그룹 ID의 모든 Die 절대 좌표 계산
+            /// </summary>
+            public static List<DieBoundingBox> CalculateGroupDieBoundingBoxesByGroupId(
+                DieMapRecipe recipe, int modelIndex, int groupId)
+            {
+                List<DieBoundingBox> boxes = new List<DieBoundingBox>();
+
+                if (recipe == null || recipe.Models == null)
+                    return boxes;
+
+                var model = recipe.Models.FirstOrDefault(m => m.ModelIndex == modelIndex);
+                if (model == null || model.Groups == null)
+                    return boxes;
+
+                var group = model.Groups.FirstOrDefault(g => g.Id == groupId);
+                if (group == null)
+                    return boxes;
+
+                return CalculateGroupDieBoundingBoxes(recipe, modelIndex, group);
+            }
+        }
+
         // ==================== 멤버 변수 ====================
         // Base 크기 (mm 단위)
         private float _baseWidthMM = 240f;    // 240mm
@@ -237,6 +476,11 @@ namespace SW25.GUI
         private List<DieModel> _dieModels = new List<DieModel>();          // Model 데이터 리스트
         private int _selectedModelIndex = -1;                                // 현재 선택된 Model 인덱스
         private bool _isUpdatingModelGrid = false;                           // ModelSettings Grid 업데이트 중 플래그
+
+        // Phase 6: Die 절대 좌표 계산 캐싱 관련 변수
+        private List<DieBoundingBox> _cachedAllDieBoundingBoxes = null;      // 전체 Die 절대 좌표 캐시
+        private List<DieBoundingBox> _cachedCurrentModelBoxes = null;        // 현재 모델 Die 절대 좌표 캐시
+        private bool _isDieBoundingBoxCacheDirty = true;                     // 캐시 무효화 플래그 (true = 재계산 필요)
 
         // ==================== 생성자 및 초기화 ====================
         public VwVision_DieMap()
@@ -320,6 +564,65 @@ namespace SW25.GUI
 
             // 파일 목록 새로고침
             RefreshFileList();
+        }
+
+        // ==================== Phase 6: Die 절대 좌표 캐시 관리 메서드 ====================
+        /// <summary>
+        /// Die 절대 좌표 캐시를 무효화합니다. (다음 렌더링 시 재계산)
+        /// </summary>
+        private void InvalidateDieBoundingBoxCache()
+        {
+            _isDieBoundingBoxCacheDirty = true;
+            _cachedAllDieBoundingBoxes = null;
+            _cachedCurrentModelBoxes = null;
+        }
+
+        /// <summary>
+        /// 전체 Die의 절대 좌표 캐시를 가져옵니다. (필요 시 재계산)
+        /// </summary>
+        private List<DieBoundingBox> GetCachedAllDieBoundingBoxes()
+        {
+            if (_isDieBoundingBoxCacheDirty || _cachedAllDieBoundingBoxes == null)
+            {
+                _cachedAllDieBoundingBoxes = DieMapCalculator.CalculateAllDieBoundingBoxes(_currentRecipe);
+                _isDieBoundingBoxCacheDirty = false;
+            }
+            return _cachedAllDieBoundingBoxes;
+        }
+
+        /// <summary>
+        /// 현재 선택된 모델의 Die 절대 좌표 캐시를 가져옵니다.
+        /// </summary>
+        private List<DieBoundingBox> GetCachedCurrentModelDieBoundingBoxes()
+        {
+            if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
+                return new List<DieBoundingBox>();
+
+            if (_isDieBoundingBoxCacheDirty || _cachedCurrentModelBoxes == null)
+            {
+                int modelIndex = _dieModels[_selectedModelIndex].ModelIndex;
+                _cachedCurrentModelBoxes = DieMapCalculator.CalculateModelDieBoundingBoxes(
+                    _currentRecipe, modelIndex);
+            }
+            return _cachedCurrentModelBoxes;
+        }
+
+        /// <summary>
+        /// 특정 좌표에 있는 Die를 찾습니다. (mm 단위)
+        /// </summary>
+        private DieBoundingBox FindDieAtMMPosition(float xMM, float yMM)
+        {
+            var boxes = GetCachedAllDieBoundingBoxes();
+            return DieMapCalculator.FindDieAtPosition(boxes, xMM, yMM);
+        }
+
+        /// <summary>
+        /// 특정 영역에 있는 모든 Die를 찾습니다. (mm 단위)
+        /// </summary>
+        private List<DieBoundingBox> FindDiesInMMRegion(float minXMM, float minYMM, float maxXMM, float maxYMM)
+        {
+            var boxes = GetCachedAllDieBoundingBoxes();
+            return DieMapCalculator.FindDiesInRegion(boxes, minXMM, minYMM, maxXMM, maxYMM);
         }
 
         // ==================== 렌더링 메서드 ====================
@@ -1882,6 +2185,10 @@ namespace SW25.GUI
                 _selectedGroupIndex = _dieGroups.Count - 1;
                 LoadGroupToUI(_selectedGroupIndex);
                 _isModified = true;
+
+                // Phase 6: 절대 좌표 캐시 무효화
+                InvalidateDieBoundingBoxCache();
+
                 panel_DieMap.Invalidate();
             }
             catch (Exception ex)
@@ -1921,6 +2228,10 @@ namespace SW25.GUI
                 _selectedGroupIndex = newIndex;
                 LoadGroupToUI(_selectedGroupIndex);
                 _isModified = true;
+
+                // Phase 6: 절대 좌표 캐시 무효화
+                InvalidateDieBoundingBoxCache();
+
                 panel_DieMap.Invalidate();
             }
             catch (Exception ex)
@@ -1988,6 +2299,10 @@ namespace SW25.GUI
 
                 // 화면 업데이트
                 _isModified = true;
+
+                // Phase 6: 절대 좌표 캐시 무효화
+                InvalidateDieBoundingBoxCache();
+
                 panel_DieMap.Invalidate();
             }
             catch (Exception ex)
@@ -2324,6 +2639,9 @@ namespace SW25.GUI
 
                 // Model Settings Grid 업데이트 (파일 로드 시)
                 UpdateModelSettingsGrid();
+
+                // Phase 6: 절대 좌표 캐시 무효화
+                InvalidateDieBoundingBoxCache();
 
                 panel_DieMap.Invalidate();
 
@@ -2759,6 +3077,9 @@ namespace SW25.GUI
             group.ReplicationCols = newCols;
 
             _isModified = true;
+
+            // Phase 6: 절대 좌표 캐시 무효화
+            InvalidateDieBoundingBoxCache();
         }
 
         /// <summary>

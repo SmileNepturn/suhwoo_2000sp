@@ -1254,8 +1254,8 @@ namespace SW25.GUI
             sb.AppendLine("{");
             sb.AppendLine($"{indent1}\"Name\": \"{EscapeJson(recipe.Name)}\",");
             sb.AppendLine($"{indent1}\"CreatedDate\": \"{recipe.CreatedDate:yyyy-MM-ddTHH:mm:ss}\",");
-            sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth},");
-            sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight},");
+            sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth:F3},");
+            sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight:F3},");
 
             // ==================== Phase 7: Models 직렬화 (새 구조) ====================
             // Model 레벨에 공통 파라미터 배치
@@ -1276,7 +1276,7 @@ namespace SW25.GUI
                 for (int j = 0; j < model.DieLayouts.Count; j++)
                 {
                     var layout = model.DieLayouts[j];
-                    sb.Append($"{indent4}{{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX}, \"PositionY\": {layout.PositionY}, \"Width\": {layout.Width}, \"Height\": {layout.Height} }}");
+                    sb.Append($"{indent4}{{ \"Index\": {layout.Index}, \"PositionX\": {layout.PositionX:F3}, \"PositionY\": {layout.PositionY:F3}, \"Width\": {layout.Width:F3}, \"Height\": {layout.Height:F3} }}");
                     if (j < model.DieLayouts.Count - 1) sb.AppendLine(",");
                     else sb.AppendLine();
                 }
@@ -1287,7 +1287,7 @@ namespace SW25.GUI
                 for (int j = 0; j < model.InstanceSettings.Count; j++)
                 {
                     var instanceSetting = model.InstanceSettings[j];
-                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX}, \"DistanceY\": {instanceSetting.DistanceY}, \"OffsetX\": {instanceSetting.OffsetX}, \"OffsetY\": {instanceSetting.OffsetY} }}");
+                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX:F3}, \"DistanceY\": {instanceSetting.DistanceY:F3}, \"OffsetX\": {instanceSetting.OffsetX:F3}, \"OffsetY\": {instanceSetting.OffsetY:F3} }}");
                     if (j < model.InstanceSettings.Count - 1) sb.AppendLine(",");
                     else sb.AppendLine();
                 }
@@ -1301,7 +1301,7 @@ namespace SW25.GUI
                     sb.AppendLine($"{indent4}{{");
                     sb.AppendLine($"{indent4}  \"id\": {group.Id},");
                     sb.AppendLine($"{indent4}  \"name\": \"{EscapeJson(group.Name)}\",");
-                    sb.AppendLine($"{indent4}  \"Origin\": {{ \"X\": {group.Origin.X}, \"Y\": {group.Origin.Y} }},");
+                    sb.AppendLine($"{indent4}  \"Origin\": {{ \"X\": {group.Origin.X:F3}, \"Y\": {group.Origin.Y:F3} }},");
                     sb.AppendLine($"{indent4}  \"ColorR\": {group.ColorR},");
                     sb.AppendLine($"{indent4}  \"ColorG\": {group.ColorG},");
                     sb.AppendLine($"{indent4}  \"ColorB\": {group.ColorB},");
@@ -1315,7 +1315,7 @@ namespace SW25.GUI
                         for (int j = 0; j < group.DieBoundingBoxes.Count; j++)
                         {
                             var box = group.DieBoundingBoxes[j];
-                            sb.Append($"{indent4}    {{ \"left\": {box.left}, \"top\": {box.top}, \"right\": {box.right}, \"bottom\": {box.bottom}, \"modelNo\": {box.modelNo}, \"groupNo\": {box.groupNo} }}");
+                            sb.Append($"{indent4}    {{ \"left\": {box.left:F3}, \"top\": {box.top:F3}, \"right\": {box.right:F3}, \"bottom\": {box.bottom:F3}, \"modelNo\": {box.modelNo}, \"groupNo\": {box.groupNo} }}");
                             if (j < group.DieBoundingBoxes.Count - 1) sb.AppendLine(",");
                             else sb.AppendLine();
                         }
@@ -1473,6 +1473,12 @@ namespace SW25.GUI
                             string layoutsJson = modelJson.Substring(bracketPos + 1, layoutsEnd - bracketPos - 1);
                             int pos = 0;
 
+                            // 공백 건너뛰기
+                            while (pos < layoutsJson.Length && char.IsWhiteSpace(layoutsJson[pos]))
+                            {
+                                pos++;
+                            }
+
                             while (pos < layoutsJson.Length && layoutsJson[pos] == '{')
                             {
                                 int objStart = pos;
@@ -1516,6 +1522,12 @@ namespace SW25.GUI
                         {
                             string instJson = modelJson.Substring(bracketPos + 1, instEnd - bracketPos - 1);
                             int pos = 0;
+
+                            // 공백 건너뛰기
+                            while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
+                            {
+                                pos++;
+                            }
 
                             while (pos < instJson.Length && instJson[pos] == '{')
                             {

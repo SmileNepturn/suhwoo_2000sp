@@ -260,7 +260,8 @@ namespace SW25.GUI
             0,
             0,
             0});
-            // 
+            this.nud_RepRows.ValueChanged += new System.EventHandler(this.Nud_RepRows_ValueChanged);
+            //
             // nud_RepCols
             // 
             this.nud_RepCols.Font = new System.Drawing.Font("Arial", 18F, System.Drawing.FontStyle.Bold);
@@ -284,7 +285,8 @@ namespace SW25.GUI
             0,
             0,
             0});
-            // 
+            this.nud_RepCols.ValueChanged += new System.EventHandler(this.Nud_RepCols_ValueChanged);
+            //
             // label38
             // 
             this.label38.BackColor = System.Drawing.Color.DarkGray;

@@ -169,8 +169,7 @@ namespace SW25.GUI
         {
             public string Name { get; set; }
             public DateTime CreatedDate { get; set; }
-            public List<DieGroup> Groups { get; set; }        // 레거시: 단일 그룹 저장용
-            public List<DieModel> Models { get; set; }         // 신규: Model 계층 데이터
+            public List<DieModel> Models { get; set; }         // Model 계층 데이터
             public float BaseWidth { get; set; }        // 240mm
             public float BaseHeight { get; set; }       // 241mm
 
@@ -178,7 +177,6 @@ namespace SW25.GUI
             {
                 Name = "Untitled Recipe";
                 CreatedDate = DateTime.Now;
-                Groups = new List<DieGroup>();
                 Models = new List<DieModel>();
                 BaseWidth = 240f;   // 240mm
                 BaseHeight = 241f;  // 241mm
@@ -747,41 +745,6 @@ namespace SW25.GUI
                     _currentRecipe.Models.Add(newModel);
                 }
 
-                // 레거시 호환성: 현재 선택된 Model의 첫 번째 그룹을 Groups에도 저장
-                _currentRecipe.Groups.Clear();
-                if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
-                {
-                    var currentModel = _dieModels[_selectedModelIndex];
-                    if (currentModel.Groups.Count > 0)
-                    {
-                        var group = currentModel.Groups[0];
-                        DieGroup newGroup = new DieGroup(group.Id, group.Name)
-                        {
-                            Origin = group.Origin,
-                            Color = group.Color,
-                            DieCount = group.DieCount,
-                            ReplicationRows = group.ReplicationRows,
-                            ReplicationCols = group.ReplicationCols,
-                            ReplicationDistanceX = group.ReplicationDistanceX,
-                            ReplicationDistanceY = group.ReplicationDistanceY,
-                            OffsetX = group.OffsetX,
-                            OffsetY = group.OffsetY
-                        };
-
-                        foreach (var layout in group.DieLayouts)
-                        {
-                            newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
-                        }
-
-                        foreach (var instanceSetting in group.InstanceSettings)
-                        {
-                            newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
-                        }
-
-                        _currentRecipe.Groups.Add(newGroup);
-                    }
-                }
-
                 // JSON 파일로 저장 (현재 파일 경로에 덮어쓰기)
                 string json = SerializeToJson(_currentRecipe);
                 File.WriteAllText(_currentFilePath, json);
@@ -862,46 +825,6 @@ namespace SW25.GUI
 
                                 _dieModels.Add(newModel);
                             }
-                        }
-                        else
-                        {
-                            // 레거시: Groups 데이터로부터 Model 생성
-                            DieModel defaultModel = new DieModel(0, "Model 1");
-
-                            foreach (var loadedGroup in loadedRecipe.Groups)
-                            {
-                                DieGroup newGroup = new DieGroup(_currentGroupId, loadedGroup.Name)
-                                {
-                                    Origin = loadedGroup.Origin,
-                                    Color = loadedGroup.Color,
-                                    DieCount = loadedGroup.DieCount,
-                                    ReplicationRows = loadedGroup.ReplicationRows,
-                                    ReplicationCols = loadedGroup.ReplicationCols,
-                                    ReplicationDistanceX = loadedGroup.ReplicationDistanceX,
-                                    ReplicationDistanceY = loadedGroup.ReplicationDistanceY,
-                                    OffsetX = loadedGroup.OffsetX,
-                                    OffsetY = loadedGroup.OffsetY
-                                };
-
-                                // Die Layouts 복사
-                                newGroup.DieLayouts.Clear();
-                                foreach (var layout in loadedGroup.DieLayouts)
-                                {
-                                    newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
-                                }
-
-                                // Instance Settings 복사
-                                newGroup.InstanceSettings.Clear();
-                                foreach (var instanceSetting in loadedGroup.InstanceSettings)
-                                {
-                                    newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
-                                }
-
-                                defaultModel.Groups.Add(newGroup);
-                                _currentGroupId++;
-                            }
-
-                            _dieModels.Add(defaultModel);
                         }
 
                         // Model이 없으면 기본 Model 생성
@@ -1045,7 +968,11 @@ namespace SW25.GUI
                 int dateStart = json.IndexOf("\"CreatedDate\":") + 15;
                 int dateEnd = json.IndexOf("\"", dateStart + 1);
                 string dateStr = json.Substring(dateStart, dateEnd - dateStart);
-                recipe.CreatedDate = DateTime.Parse(dateStr);
+                if (!DateTime.TryParse(dateStr, out DateTime createdDate))
+                {
+                    createdDate = DateTime.Now;
+                }
+                recipe.CreatedDate = createdDate;
 
                 // BaseWidth, BaseHeight 파싱
                 recipe.BaseWidth = ParseFloatValue(json, "BaseWidth");
@@ -1053,44 +980,66 @@ namespace SW25.GUI
 
                 // ==================== Models 파싱 ====================
                 recipe.Models = new List<DieModel>();
-                int modelsStart = json.IndexOf("\"Models\":[");
+                int modelsStart = json.IndexOf("\"Models\"");
                 if (modelsStart >= 0)
                 {
-                    modelsStart += 10;
-                    int modelsEnd = FindMatchingBracket(json, modelsStart - 1, '[', ']');
-
-                    string modelsJson = json.Substring(modelsStart, modelsEnd - modelsStart);
-                    int pos = 0;
-
-                    while (pos < modelsJson.Length && modelsJson[pos] == '{')
+                    // "Models": [ 또는 "Models":[ 형식 모두 지원
+                    modelsStart = json.IndexOf("[", modelsStart);
+                    if (modelsStart < 0)
                     {
-                        int modelStart = pos;
-                        int modelEnd = FindMatchingBracket(modelsJson, modelStart, '{', '}');
+                        modelsStart = -1;
+                    }
+                }
 
-                        if (modelEnd > 0)
-                        {
-                            string modelJson = modelsJson.Substring(modelStart, modelEnd - modelStart + 1);
-                            DieModel model = ParseModelFromJson(modelJson);
-                            if (model != null)
-                            {
-                                recipe.Models.Add(model);
-                            }
-                        }
+                if (modelsStart >= 0)
+                {
+                    int modelsEnd = FindMatchingBracket(json, modelsStart, '[', ']');
 
-                        pos = modelEnd + 1;
-                        if (pos < modelsJson.Length && modelsJson[pos] == ',')
+                    if (modelsEnd > modelsStart)
+                    {
+                        string modelsJson = json.Substring(modelsStart + 1, modelsEnd - modelsStart - 1);
+                        int pos = 0;
+
+                        // 첫 번째 공백 건너뛰기
+                        while (pos < modelsJson.Length && char.IsWhiteSpace(modelsJson[pos]))
                         {
                             pos++;
+                        }
+
+                        while (pos < modelsJson.Length && modelsJson[pos] == '{')
+                        {
+                            int modelStart = pos;
+                            int modelEnd = FindMatchingBracket(modelsJson, modelStart, '{', '}');
+
+                            if (modelEnd > 0)
+                            {
+                                string modelJson = modelsJson.Substring(modelStart, modelEnd - modelStart + 1);
+                                DieModel model = ParseModelFromJson(modelJson);
+                                if (model != null)
+                                {
+                                    recipe.Models.Add(model);
+                                }
+                            }
+
+                            pos = modelEnd + 1;
+                            if (pos < modelsJson.Length && modelsJson[pos] == ',')
+                            {
+                                pos++;
+                            }
+
+                            // 공백 건너뛰기
+                            while (pos < modelsJson.Length && char.IsWhiteSpace(modelsJson[pos]))
+                            {
+                                pos++;
+                            }
                         }
                     }
                 }
 
-                // Groups 리스트는 더 이상 사용하지 않음 (다중 모델 구조로 완전 전환)
-                recipe.Groups = new List<DieGroup>();
             }
             catch (Exception ex)
             {
-                MessageManager.ShowNotice(EMessageType.ERROR, $"JSON 파싱 오류: {ex.Message}");
+                MessageManager.ShowNotice(EMessageType.ERROR, $"JSON 파싱 오류: {ex.Message}\n\nStack: {ex.StackTrace}");
                 return null;
             }
 
@@ -1119,14 +1068,29 @@ namespace SW25.GUI
 
                 // Model 내의 Groups 파싱
                 model.Groups = new List<DieGroup>();
-                int groupsStart = modelJson.IndexOf("\"Groups\":[");
+                int groupsStart = modelJson.IndexOf("\"Groups\"");
                 if (groupsStart >= 0)
                 {
-                    groupsStart += 10;
-                    int groupsEnd = FindMatchingBracket(modelJson, groupsStart - 1, '[', ']');
+                    // "Groups": [ 또는 "Groups":[ 형식 모두 지원
+                    groupsStart = modelJson.IndexOf("[", groupsStart);
+                    if (groupsStart < 0)
+                    {
+                        groupsStart = -1;
+                    }
+                }
 
-                    string groupsJson = modelJson.Substring(groupsStart, groupsEnd - groupsStart);
+                if (groupsStart >= 0)
+                {
+                    int groupsEnd = FindMatchingBracket(modelJson, groupsStart, '[', ']');
+
+                    string groupsJson = modelJson.Substring(groupsStart + 1, groupsEnd - groupsStart - 1);
                     int pos = 0;
+
+                    // 첫 번째 공백 건너뛰기
+                    while (pos < groupsJson.Length && char.IsWhiteSpace(groupsJson[pos]))
+                    {
+                        pos++;
+                    }
 
                     while (pos < groupsJson.Length && groupsJson[pos] == '{')
                     {
@@ -1145,6 +1109,12 @@ namespace SW25.GUI
 
                         pos = groupEnd + 1;
                         if (pos < groupsJson.Length && groupsJson[pos] == ',')
+                        {
+                            pos++;
+                        }
+
+                        // 공백 건너뛰기
+                        while (pos < groupsJson.Length && char.IsWhiteSpace(groupsJson[pos]))
                         {
                             pos++;
                         }
@@ -1278,21 +1248,32 @@ namespace SW25.GUI
 
         private int ParseIntValue(string json, string key)
         {
-            int start = json.IndexOf($"\"{key}\":") + key.Length + 3;
-            if (start > key.Length + 2)
+            int keyStart = json.IndexOf($"\"{key}\":");
+            if (keyStart >= 0)
             {
-                int end = start;
-                while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-'))
+                int start = keyStart + key.Length + 3;  // ": 다음부터
+
+                // 공백 건너뛰기
+                while (start < json.Length && char.IsWhiteSpace(json[start]))
                 {
-                    end++;
+                    start++;
                 }
 
-                if (end > start)
+                if (start < json.Length)
                 {
-                    string valueStr = json.Substring(start, end - start);
-                    if (int.TryParse(valueStr, out int result))
+                    int end = start;
+                    while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-'))
                     {
-                        return result;
+                        end++;
+                    }
+
+                    if (end > start)
+                    {
+                        string valueStr = json.Substring(start, end - start);
+                        if (int.TryParse(valueStr, out int result))
+                        {
+                            return result;
+                        }
                     }
                 }
             }
@@ -1301,21 +1282,32 @@ namespace SW25.GUI
 
         private float ParseFloatValue(string json, string key)
         {
-            int start = json.IndexOf($"\"{key}\":") + key.Length + 3;
-            if (start > key.Length + 2)
+            int keyStart = json.IndexOf($"\"{key}\":");
+            if (keyStart >= 0)
             {
-                int end = start;
-                while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-' || json[end] == '.'))
+                int start = keyStart + key.Length + 3;  // ": 다음부터
+
+                // 공백 건너뛰기
+                while (start < json.Length && char.IsWhiteSpace(json[start]))
                 {
-                    end++;
+                    start++;
                 }
 
-                if (end > start)
+                if (start < json.Length)
                 {
-                    string valueStr = json.Substring(start, end - start);
-                    if (float.TryParse(valueStr, out float result))
+                    int end = start;
+                    while (end < json.Length && (char.IsDigit(json[end]) || json[end] == '-' || json[end] == '.'))
                     {
-                        return result;
+                        end++;
+                    }
+
+                    if (end > start)
+                    {
+                        string valueStr = json.Substring(start, end - start);
+                        if (float.TryParse(valueStr, out float result))
+                        {
+                            return result;
+                        }
                     }
                 }
             }
@@ -1420,36 +1412,48 @@ namespace SW25.GUI
                 dgv_DieLayout.Rows.Clear();
                 dgv_DieLayout.DataSource = null;
 
-                if (group == null || group.DieLayouts == null || group.DieLayouts.Count == 0)
+                // ✅ group null 또는 DieLayouts null 체크만 (Count 체크 제거)
+                if (group == null || group.DieLayouts == null)
                     return;
 
-                // DieCount만큼 정확히 행 추가
-                int dieCount = group.DieCount;
-                for (int i = 0; i < dieCount; i++)
+                // ✅ DieLayouts의 실제 개수만큼 행 추가
+                // DieCount는 메타데이터이므로 무시하고, 실제 DieLayouts 데이터를 렌더링
+                int layoutCount = group.DieLayouts.Count;
+
+                if (layoutCount == 0)
                 {
-                    // i번째 Die 데이터 가져오기
-                    DieLayoutData layout = (i < group.DieLayouts.Count) ? group.DieLayouts[i] : null;
+                    // DieLayouts가 비어있으면 DieCount만큼 기본값으로 행 추가
+                    int dieCount = group.DieCount;
+                    if (dieCount <= 0) dieCount = 1;  // 최소 1개
 
-                    int rowIndex = dgv_DieLayout.Rows.Add();
-
-                    // Index는 순차적으로 0, 1, 2, ... (중복 없음)
-                    dgv_DieLayout.Rows[rowIndex].Cells[0].Value = i;
-                    dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
-
-                    if (layout != null)
+                    for (int i = 0; i < dieCount; i++)
                     {
+                        int rowIndex = dgv_DieLayout.Rows.Add();
+                        dgv_DieLayout.Rows[rowIndex].Cells[0].Value = i;
+                        dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
+                        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = "0";
+                        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = "0";
+                        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = "2.5";
+                        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = "2.5";
+                    }
+                }
+                else
+                {
+                    // ✅ DieLayouts 실제 데이터 렌더링
+                    for (int i = 0; i < layoutCount; i++)
+                    {
+                        DieLayoutData layout = group.DieLayouts[i];
+                        int rowIndex = dgv_DieLayout.Rows.Add();
+
+                        // Index는 DieLayoutData의 실제 Index 사용
+                        dgv_DieLayout.Rows[rowIndex].Cells[0].Value = layout.Index;
+                        dgv_DieLayout.Rows[rowIndex].Cells[0].ReadOnly = true;
+
+                        // DieLayouts의 실제 좌표/크기 데이터 사용
                         dgv_DieLayout.Rows[rowIndex].Cells[1].Value = layout.PositionX.ToString("F3");
                         dgv_DieLayout.Rows[rowIndex].Cells[2].Value = layout.PositionY.ToString("F3");
                         dgv_DieLayout.Rows[rowIndex].Cells[3].Value = layout.Width.ToString("F3");
                         dgv_DieLayout.Rows[rowIndex].Cells[4].Value = layout.Height.ToString("F3");
-                    }
-                    else
-                    {
-                        // 데이터가 없으면 기본값 설정
-                        dgv_DieLayout.Rows[rowIndex].Cells[1].Value = "0";
-                        dgv_DieLayout.Rows[rowIndex].Cells[2].Value = "0";
-                        dgv_DieLayout.Rows[rowIndex].Cells[3].Value = "2500";
-                        dgv_DieLayout.Rows[rowIndex].Cells[4].Value = "2500";
                     }
                 }
             }
@@ -1491,6 +1495,18 @@ namespace SW25.GUI
             try
             {
                 DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
+
+                // ✅ DieLayouts 배열이 비어있으면 행 수만큼 생성
+                if (selectedGroup.DieLayouts.Count == 0)
+                {
+                    // 그리드에 표시된 행 수만큼 DieLayouts 생성
+                    for (int i = 0; i < dgv_DieLayout.Rows.Count; i++)
+                    {
+                        selectedGroup.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
+                    }
+                }
+
+                // ✅ 행 인덱스가 DieLayouts 범위를 벗어나면 반환
                 if (e.RowIndex >= selectedGroup.DieLayouts.Count)
                     return;
 
@@ -2230,6 +2246,8 @@ namespace SW25.GUI
                 _dieModels.Clear();
                 foreach (var model in recipe.Models)
                 {
+                    // ✅ 로드 직후 InstanceSettings 정규화 (데이터 일관성 보장)
+                    NormalizeInstanceSettings(model);
                     _dieModels.Add(model);
                 }
 
@@ -2241,7 +2259,7 @@ namespace SW25.GUI
                     {
                         _dieGroups.Add(group);
                     }
-                    _currentModelIndex = 0;
+                    _selectedModelIndex = 0;
                 }
 
                 _currentRecipe = recipe;
@@ -2335,6 +2353,8 @@ namespace SW25.GUI
                 _currentRecipe.Models.Clear();
                 foreach (var model in _dieModels)
                 {
+                    // ✅ 저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
+                    NormalizeInstanceSettings(model);
                     _currentRecipe.Models.Add(model);
                 }
 
@@ -2350,6 +2370,40 @@ namespace SW25.GUI
             catch (Exception ex)
             {
                 MessageManager.ShowNotice(EMessageType.WARNING, $"Save failed :\n{ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// ✅ 모델의 모든 그룹에서 InstanceSettings 개수를 ReplicationRows × ReplicationCols로 정규화
+        /// 파일 저장 전에 호출하여 데이터 일관성 보장
+        /// </summary>
+        private void NormalizeInstanceSettings(DieModel model)
+        {
+            if (model == null || model.Groups == null)
+                return;
+
+            foreach (var group in model.Groups)
+            {
+                if (group == null || group.InstanceSettings == null)
+                    continue;
+
+                int expectedCount = group.ReplicationRows * group.ReplicationCols;
+                int currentCount = group.InstanceSettings.Count;
+
+                // ✅ InstanceSettings이 부족한 경우: 추가
+                while (group.InstanceSettings.Count < expectedCount)
+                {
+                    group.InstanceSettings.Add(new GroupInstanceSettings(
+                        group.ReplicationDistanceX,
+                        group.ReplicationDistanceY,
+                        0f, 0f));
+                }
+
+                // ✅ InstanceSettings이 많은 경우: 삭제
+                while (group.InstanceSettings.Count > expectedCount)
+                {
+                    group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
+                }
             }
         }
 

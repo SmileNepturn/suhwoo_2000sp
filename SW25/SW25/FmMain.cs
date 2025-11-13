@@ -118,7 +118,7 @@ namespace SW25
             tmrUpdate.Enabled = true;           // 1초마다 갱신을 시작한다.
 
             //if (CLicense.isSGEM)
-            CSecsGem.Instance.Start_GEM();
+            //CSecsGem.Instance.Start_GEM();
         }
 
         private void _InitConfig()

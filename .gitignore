@@ -19,6 +19,7 @@
 *.exe
 *.cache
 *.opendb
+*.md
 
 # NuGet 패키지 무시
 packages/
@@ -28,3 +29,4 @@ packages/
 **/bin/
 **/Debug/
 **/Release/
+

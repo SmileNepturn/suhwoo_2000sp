@@ -22,7 +22,7 @@ namespace SW25.GUI
             REPORT,
             OPTION,
             SYSTEM,
-
+            
         }
 
         private readonly ViewManager<EViewMain> _viewManager;
@@ -48,8 +48,6 @@ namespace SW25.GUI
             rdb_Report.Tag = EViewMain.REPORT;
             rdb_Option.Tag = EViewMain.OPTION;
             rdb_System.Tag = EViewMain.SYSTEM;
-
-
         }
 
 

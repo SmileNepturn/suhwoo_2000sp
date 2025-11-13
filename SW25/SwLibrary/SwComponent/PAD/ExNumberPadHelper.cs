@@ -175,7 +175,7 @@ namespace SwComponent.PAD
         new Point(textBoxParentPoint.X, textBoxParentPoint.Y - padSize.Height - 8),
         new Point(textBoxParentPoint.X - padSize.Width - 12, textBoxParentPoint.Y)
     };
-
+            
             Point? selected = null;
             foreach (var pt in candidates)
             {

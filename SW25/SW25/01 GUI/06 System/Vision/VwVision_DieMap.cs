@@ -135,11 +135,8 @@ namespace SW25.GUI
                 InstanceSettings = new List<GroupInstanceSettings>();
                 DieBoundingBoxes = new List<DieBoundingBox>();  // Phase 6: 절대 좌표 초기화
 
-                // 기본 Die 1개 추가
-                DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));
-
-                // 기본 인스턴스 설정 초기화 (1x1 = 1개)
-                InstanceSettings.Add(new GroupInstanceSettings(10f, 10f, 0f, 0f));
+                // ✅ 수정: 기본 Die와 InstanceSettings 추가 제거
+                // 이제 저장/로드 시 명시적으로 초기화됨
             }
 
             private static Color GetRandomGroupColor(int id)
@@ -1057,6 +1054,11 @@ namespace SW25.GUI
                             OffsetY = group.OffsetY
                         };
 
+                        // ✅ 수정: 생성자에서 초기화된 리스트를 명시적으로 비우기 (중복 방지)
+                        newGroup.DieLayouts.Clear();
+                        newGroup.InstanceSettings.Clear();
+                        newGroup.DieBoundingBoxes.Clear();
+
                         // Die Layouts 복사
                         foreach (var layout in group.DieLayouts)
                         {
@@ -1068,6 +1070,11 @@ namespace SW25.GUI
                         {
                             newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
                         }
+
+                        // ✅ Phase 6: DieBoundingBoxes 계산 및 저장
+                        var boundingBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
+                        newGroup.DieBoundingBoxes.Clear();
+                        newGroup.DieBoundingBoxes.AddRange(boundingBoxes);
 
                         newModel.Groups.Add(newGroup);
                     }

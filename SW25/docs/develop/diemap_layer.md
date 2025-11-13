@@ -791,6 +791,158 @@ public class DieMapCalculator
 
 ---
 
+## 🐛 **버그 수정: DieLayouts 중복 추가 및 DieBoundingBoxes 미계산 (2025-11-13)**
+
+### 문제 요약
+- **문제 1**: JSON 파일 로드 후 저장하면 DieLayouts에 기본값이 추가되어 개수 증가
+  - 예: 4개 DieLayouts → 저장 → 5개로 증가
+- **문제 2**: DieBoundingBoxes가 항상 비어있음 (절대 좌표값 없음)
+
+### 근본 원인
+
+#### 원인 1: DieGroup 생성자의 자동 초기화
+**파일**: VwVision_DieMap.cs:121-143
+```csharp
+// ❌ 기존 코드 (라인 139-142)
+public DieGroup(int id, string name)
+{
+    // ... 초기화 ...
+    // 기본 Die 1개 추가
+    DieLayouts.Add(new DieLayoutData(0, 0, 0, 2.5f, 2.5f));  // 자동 추가!
+
+    // 기본 인스턴스 설정 초기화 (1x1 = 1개)
+    InstanceSettings.Add(new GroupInstanceSettings(10f, 10f, 0f, 0f));
+}
+```
+
+**문제 발생 경로**:
+1. 로드: JSON 파싱 → `new DieGroup()` 호출 → 기본값 1개 추가됨
+2. 저장: `Btn_SaveMap_Click()`에서 `new DieGroup()` 생성 (라인 1047)
+3. 기존 DieLayouts 복사 (라인 1063): 기본값(1) + 기존값(4) = 5개 저장됨!
+
+#### 원인 2: DieBoundingBoxes 계산 부재
+**파일**: VwVision_DieMap.cs:1074-1079 (수정 전)
+- SerializeToJson()에서는 저장 로직이 있음 (라인 1277-1285)
+- **하지만** 저장 전에 DieBoundingBoxes를 계산하지 않음
+- 결과: 항상 빈 배열만 저장됨
+
+### 해결책
+
+#### 수정 1: DieGroup 생성자 정리 ✅
+**파일**: VwVision_DieMap.cs:121-140
+
+```csharp
+// ✅ 수정된 코드
+public DieGroup(int id, string name)
+{
+    Id = id;
+    Name = name;
+    // ... 다른 초기화 ...
+    DieLayouts = new List<DieLayoutData>();        // 빈 리스트
+    InstanceSettings = new List<GroupInstanceSettings>();  // 빈 리스트
+    DieBoundingBoxes = new List<DieBoundingBox>();        // 빈 리스트
+
+    // ✅ 수정: 기본 Die와 InstanceSettings 추가 제거
+    // 이제 저장/로드 시 명시적으로 초기화됨
+}
+```
+
+**효과**:
+- 생성자는 메모리 구조만 초기화
+- 실제 데이터는 저장/로드 시점에만 추가됨
+- 중복 데이터 추가 방지
+
+#### 수정 2: 저장 시 명시적 초기화 ✅
+**파일**: VwVision_DieMap.cs:1057-1077
+
+```csharp
+// ✅ 수정된 코드 (Btn_SaveMap_Click 내부)
+DieGroup newGroup = new DieGroup(group.Id, group.Name)
+{
+    // ... 속성 설정 ...
+};
+
+// ✅ 생성자에서 초기화된 리스트를 명시적으로 비우기 (중복 방지)
+newGroup.DieLayouts.Clear();
+newGroup.InstanceSettings.Clear();
+newGroup.DieBoundingBoxes.Clear();
+
+// Die Layouts 복사 (이제 중복 없음)
+foreach (var layout in group.DieLayouts)
+{
+    newGroup.DieLayouts.Add(new DieLayoutData(...));
+}
+
+// Instance Settings 복사
+foreach (var instanceSetting in group.InstanceSettings)
+{
+    newGroup.InstanceSettings.Add(new GroupInstanceSettings(...));
+}
+
+// ✅ Phase 6: DieBoundingBoxes 계산 및 저장
+var boundingBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
+newGroup.DieBoundingBoxes.Clear();
+newGroup.DieBoundingBoxes.AddRange(boundingBoxes);
+```
+
+**효과**:
+- 저장할 데이터만 명확하게 추가
+- DieBoundingBoxes 자동 계산 및 저장
+- 절대 좌표값이 JSON에 포함됨
+
+### 로드 후 저장 결과
+
+#### 수정 전
+```json
+// 222.dmr 로드 후 저장 시 결과 (문제 있음)
+"DieLayouts": [
+  { "Index": 0, "PositionX": 0, "PositionY": 0, "Width": 2.5, "Height": 2.5 },      // ❌ 자동 추가됨
+  { "Index": 0, "PositionX": 20, "PositionY": 20, "Width": 30.999, "Height": 24 },
+  { "Index": 0, "PositionX": 22, "PositionY": 5.56, "Width": 11, "Height": 14.2 },
+  { "Index": 0, "PositionX": 33.24, "PositionY": 5.56, "Width": 3, "Height": 14.2 },
+  { "Index": 0, "PositionX": 36.48, "PositionY": 5.56, "Width": 11, "Height": 14.2 }
+],
+"InstanceSettings": [
+  // ... (개수 불일치) ...
+],
+"DieBoundingBoxes": [
+  // ❌ 빈 배열
+]
+```
+
+#### 수정 후
+```json
+// 222.dmr 로드 후 저장 시 결과 (정상)
+"DieLayouts": [
+  { "Index": 0, "PositionX": 20, "PositionY": 20, "Width": 30.999, "Height": 24 },
+  { "Index": 0, "PositionX": 22, "PositionY": 5.56, "Width": 11, "Height": 14.2 },
+  { "Index": 0, "PositionX": 33.24, "PositionY": 5.56, "Width": 3, "Height": 14.2 },
+  { "Index": 0, "PositionX": 36.48, "PositionY": 5.56, "Width": 11, "Height": 14.2 }
+  // ✅ 정확히 4개 (중복 없음)
+],
+"InstanceSettings": [
+  { "DistanceX": 10, "DistanceY": 10, "OffsetX": 0, "OffsetY": 0 }
+  // ✅ ReplicationRows(1) × ReplicationCols(1) = 1개 (정규화됨)
+],
+"DieBoundingBoxes": [
+  { "MinX": 20, "MinY": 20, "MaxX": 50.999, "MaxY": 44, "DieLayoutIndex": 0, "InstanceIndex": 0 },
+  { "MinX": 22, "MinY": 5.56, "MaxX": 33, "MaxY": 19.76, "DieLayoutIndex": 1, "InstanceIndex": 0 },
+  // ... 총 4개 (4개 Die × 1개 Instance)
+  // ✅ 절대 좌표값 포함됨
+]
+```
+
+### 검증 항목
+
+| 항목 | 수정 전 | 수정 후 |
+|------|--------|--------|
+| DieLayouts 개수 | ❌ 증가 (5개) | ✅ 유지 (4개) |
+| InstanceSettings 정규화 | ❌ 불일치 | ✅ Rows × Cols 일치 |
+| DieBoundingBoxes | ❌ 비어있음 | ✅ 계산된 절대 좌표 |
+| 데이터 무결성 | ❌ 손상 | ✅ 보존 |
+
+---
+
 ## 🐛 버그 수정 로그
 
 ### 2025-11-13: DieLayouts & InstanceSettings 파싱 오류 수정

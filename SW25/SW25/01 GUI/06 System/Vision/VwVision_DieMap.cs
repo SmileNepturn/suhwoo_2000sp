@@ -76,7 +76,7 @@ namespace SW25.GUI
         }
 
         // 그룹 정보를 담는 클래스
-        // Phase 7: 공통 파라미터를 Model 레벨로 이동
+        //  공통 파라미터를 Model 레벨로 이동
         public class DieGroup
         {
             public int Id { get; set; }
@@ -99,7 +99,7 @@ namespace SW25.GUI
                 }
             }
 
-            // ==================== Phase 7: 이전 필드 (레거시 호환성) ====================
+            // ====================  이전 필드 (레거시 호환성) ====================
             // 이 필드들은 이제 Model 레벨에서 관리되며, 역호환성을 위해 여기에 유지됨
             // JSON 저장: Model 레벨의 값이 사용됨
             // JSON 로드: 레거시 파일을 위해 여기에 값이 로드될 수 있음
@@ -116,7 +116,7 @@ namespace SW25.GUI
 
             public List<GroupInstanceSettings> InstanceSettings { get; set; }  // LEGACY: 각 복제 인스턴스 설정
 
-            // Phase 6: 절대 좌표 정보 (JSON에 저장됨)
+            //  절대 좌표 정보 (JSON에 저장됨)
             public List<DieBoundingBox> DieBoundingBoxes { get; set; }  // 이 그룹의 모든 Die 절대 좌표
 
             public DieGroup(int id, string name)
@@ -132,7 +132,7 @@ namespace SW25.GUI
                 OffsetX = 0f;
                 OffsetY = 0f;
                 InstanceSettings = new List<GroupInstanceSettings>();
-                DieBoundingBoxes = new List<DieBoundingBox>();  // Phase 6: 절대 좌표 초기화
+                DieBoundingBoxes = new List<DieBoundingBox>();  //  절대 좌표 초기화
             }
 
             private static Color GetRandomGroupColor(int id)
@@ -150,7 +150,7 @@ namespace SW25.GUI
             public int ModelIndex { get; set; }
             public string ModelName { get; set; }
 
-            // ==================== Phase 7: 공통 파라미터 (Model 레벨) ====================
+            // ====================  공통 파라미터 (Model 레벨) ====================
             // Die 레이아웃 데이터 (이제 Model 레벨에서 관리)
             public int DieCount { get; set; }                          // 그룹 내 Die 개수 (1~10)
             public List<DieLayoutData> DieLayouts { get; set; }       // 각 Die 상세 정보
@@ -198,7 +198,7 @@ namespace SW25.GUI
         }
 
         // Die의 절대 좌표 (JSON 직렬화용)
-        // Phase 7: DieLayoutIndex와 InstanceIndex 제거 (배열 인덱스로 관리)
+        //  DieLayoutIndex와 InstanceIndex 제거 (배열 인덱스로 관리)
         public class DieBoundingBoxData
         {
             public float MinX { get; set; }              // 왼쪽 경계 (mm)
@@ -206,7 +206,7 @@ namespace SW25.GUI
             public float MaxX { get; set; }              // 오른쪽 경계 (mm)
             public float MaxY { get; set; }              // 아래쪽 경계 (mm)
 
-            // ✅ LEGACY: 이전 버전 호환성을 위해 유지하지만 JSON 저장에는 사용 안 함
+            //   LEGACY: 이전 버전 호환성을 위해 유지하지만 JSON 저장에는 사용 안 함
             public int DieLayoutIndex { get; set; }      // LEGACY: DieLayout 배열 인덱스
             public int InstanceIndex { get; set; }       // LEGACY: 인스턴스 인덱스
 
@@ -218,25 +218,25 @@ namespace SW25.GUI
                 MinY = box.MinY;
                 MaxX = box.MaxX;
                 MaxY = box.MaxY;
-                // ✅ Phase 7: 이 필드들은 더 이상 JSON에 저장되지 않음
+                //    이 필드들은 더 이상 JSON에 저장되지 않음
                 // DieLayoutIndex = box.DieLayoutIndex;
                 // InstanceIndex = box.InstanceIndex;
             }
         }
 
         // Die의 절대 좌표 경계 정보 (Phase 6)
-        // Phase 7: 필드명 개선 (MinX/Y/MaxX/Y → left/top/right/bottom, ModelIndex/GroupId → modelNo/groupNo)
+        //  필드명 개선 (MinX/Y/MaxX/Y → left/top/right/bottom, ModelIndex/GroupId → modelNo/groupNo)
         public class DieBoundingBox
         {
             // Die의 절대 좌표 (Base 위에서의 위치)
-            public float left { get; set; }              // 왼쪽 경계 (mm) - Phase 7: MinX → left
-            public float top { get; set; }               // 위쪽 경계 (mm) - Phase 7: MinY → top
-            public float right { get; set; }             // 오른쪽 경계 (mm) - Phase 7: MaxX → right
-            public float bottom { get; set; }            // 아래쪽 경계 (mm) - Phase 7: MaxY → bottom
+            public float left { get; set; }              // 왼쪽 경계 (mm) -  MinX → left
+            public float top { get; set; }               // 위쪽 경계 (mm) -  MinY → top
+            public float right { get; set; }             // 오른쪽 경계 (mm) -  MaxX → right
+            public float bottom { get; set; }            // 아래쪽 경계 (mm) -  MaxY → bottom
 
             // 소속 정보 (역추적용)
-            public int modelNo { get; set; }             // Phase 7: ModelIndex → modelNo
-            public int groupNo { get; set; }             // Phase 7: GroupId → groupNo
+            public int modelNo { get; set; }             //  ModelIndex → modelNo
+            public int groupNo { get; set; }             //  GroupId → groupNo
             public int DieLayoutIndex { get; set; }      // DieLayout 배열 인덱스
             public int InstanceIndex { get; set; }       // 인스턴스 인덱스 (Rows × Cols 내)
 
@@ -361,13 +361,13 @@ namespace SW25.GUI
 
                             var box = new DieBoundingBox
                             {
-                                // Phase 7: 새 필드명 사용 (left, top, right, bottom)
+                                //  새 필드명 사용 (left, top, right, bottom)
                                 left = absoluteX,
                                 top = absoluteY,
                                 right = absoluteX + layout.Width,
                                 bottom = absoluteY + layout.Height,
 
-                                // Phase 7: 새 필드명 사용 (modelNo, groupNo)
+                                //  새 필드명 사용 (modelNo, groupNo)
                                 modelNo = modelIndex,
                                 groupNo = group.Id,
                                 DieLayoutIndex = dieLayoutIdx,
@@ -535,7 +535,7 @@ namespace SW25.GUI
         private int _selectedModelIndex = -1;                                // 현재 선택된 Model 인덱스
         private bool _isUpdatingModelGrid = false;                           // ModelSettings Grid 업데이트 중 플래그
 
-        // Phase 6: Die 절대 좌표 계산 캐싱 관련 변수
+        //  Die 절대 좌표 계산 캐싱 관련 변수
         private List<DieBoundingBox> _cachedAllDieBoundingBoxes = null;      // 전체 Die 절대 좌표 캐시
         private List<DieBoundingBox> _cachedCurrentModelBoxes = null;        // 현재 모델 Die 절대 좌표 캐시
         private bool _isDieBoundingBoxCacheDirty = true;                     // 캐시 무효화 플래그 (true = 재계산 필요)
@@ -549,7 +549,7 @@ namespace SW25.GUI
 
         private void InitializeDieMapSystem()
         {
-            // ✅ DieMap 폴더 자동 생성
+            //   DieMap 폴더 자동 생성
             EnsureDieMapFolderExists();
 
             // Base 크기 초기화 (mm 단위)
@@ -624,7 +624,7 @@ namespace SW25.GUI
             RefreshFileList();
         }
 
-        // ==================== Phase 6: Die 절대 좌표 캐시 관리 메서드 ====================
+        // ====================  Die 절대 좌표 캐시 관리 메서드 ====================
         /// <summary>
         /// Die 절대 좌표 캐시를 무효화합니다. (다음 렌더링 시 재계산)
         /// </summary>
@@ -782,7 +782,7 @@ namespace SW25.GUI
             }
 
             // Replication offset (mm) → Pixel (각 인스턴스의 개별 Distance 사용)
-            // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+            //   수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
             float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : 10f;
             float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : 10f;
             int repPixelX = (int)(repCol * distanceX * scale);
@@ -1089,7 +1089,7 @@ namespace SW25.GUI
                             OffsetY = group.OffsetY
                         };
 
-                        // ✅ 수정: 생성자에서 초기화된 리스트를 명시적으로 비우기 (중복 방지)
+                        //   수정: 생성자에서 초기화된 리스트를 명시적으로 비우기 (중복 방지)
                         newGroup.DieLayouts.Clear();
                         newGroup.InstanceSettings.Clear();
                         newGroup.DieBoundingBoxes.Clear();
@@ -1106,7 +1106,7 @@ namespace SW25.GUI
                             newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
                         }
 
-                        // ✅ Phase 6: DieBoundingBoxes 계산 및 저장
+                        //    DieBoundingBoxes 계산 및 저장
                         var boundingBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
                         newGroup.DieBoundingBoxes.Clear();
                         newGroup.DieBoundingBoxes.AddRange(boundingBoxes);
@@ -1162,19 +1162,19 @@ namespace SW25.GUI
                             {
                                 DieModel newModel = new DieModel(loadedModel.ModelIndex, loadedModel.ModelName)
                                 {
-                                    // ✅ Phase 7: Model 레벨의 공통 파라미터 복사
+                                    //    Model 레벨의 공통 파라미터 복사
                                     DieCount = loadedModel.DieCount,
                                     ReplicationRows = loadedModel.ReplicationRows,
                                     ReplicationCols = loadedModel.ReplicationCols
                                 };
 
-                                // ✅ Phase 7: Model 레벨의 DieLayouts 복사
+                                //    Model 레벨의 DieLayouts 복사
                                 foreach (var layout in loadedModel.DieLayouts)
                                 {
                                     newModel.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                                 }
 
-                                // ✅ Phase 7: Model 레벨의 InstanceSettings 복사
+                                //    Model 레벨의 InstanceSettings 복사
                                 foreach (var instanceSetting in loadedModel.InstanceSettings)
                                 {
                                     newModel.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
@@ -1186,21 +1186,21 @@ namespace SW25.GUI
                                     {
                                         Origin = loadedGroup.Origin,
                                         Color = loadedGroup.Color,
-                                        // ✅ Phase 7: Group 레벨의 파라미터는 Model에서 가져옴
+                                        //    Group 레벨의 파라미터는 Model에서 가져옴
                                         DieCount = newModel.DieCount,
                                         ReplicationRows = newModel.ReplicationRows,
                                         ReplicationCols = newModel.ReplicationCols,
-                                        ReplicationDistanceX = 0,  // Phase 7: Model 레벨에서 관리되므로 기본값
-                                        ReplicationDistanceY = 0   // Phase 7: Model 레벨에서 관리되므로 기본값
+                                        ReplicationDistanceX = 0,  //  Model 레벨에서 관리되므로 기본값
+                                        ReplicationDistanceY = 0   //  Model 레벨에서 관리되므로 기본값
                                     };
 
-                                    // ✅ Phase 7: DieLayouts는 Model 레벨에서 복사
+                                    //    DieLayouts는 Model 레벨에서 복사
                                     foreach (var layout in newModel.DieLayouts)
                                     {
                                         newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                                     }
 
-                                    // ✅ Phase 7: InstanceSettings는 Model 레벨에서 복사
+                                    //    InstanceSettings는 Model 레벨에서 복사
                                     foreach (var instanceSetting in newModel.InstanceSettings)
                                     {
                                         newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
@@ -1293,7 +1293,7 @@ namespace SW25.GUI
             sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth:F3},");
             sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight:F3},");
 
-            // ==================== Phase 7: Models 직렬화 (새 구조) ====================
+            // ====================  Models 직렬화 (새 구조) ====================
             // Model 레벨에 공통 파라미터 배치
             sb.AppendLine($"{indent1}\"Models\": [");
             for (int modelIdx = 0; modelIdx < recipe.Models.Count; modelIdx++)
@@ -1303,7 +1303,7 @@ namespace SW25.GUI
                 sb.AppendLine($"{indent3}\"ModelIndex\": {model.ModelIndex},");
                 sb.AppendLine($"{indent3}\"ModelName\": \"{EscapeJson(model.ModelName)}\",");
 
-                // ✅ Phase 7: Model 레벨의 공통 파라미터
+                //    Model 레벨의 공통 파라미터
                 sb.AppendLine($"{indent3}\"DieCount\": {model.DieCount},");
                 sb.AppendLine($"{indent3}\"ReplicationRows\": {model.ReplicationRows},");
                 sb.AppendLine($"{indent3}\"ReplicationCols\": {model.ReplicationCols},");
@@ -1342,8 +1342,8 @@ namespace SW25.GUI
                     sb.AppendLine($"{indent4}  \"ColorG\": {group.ColorG},");
                     sb.AppendLine($"{indent4}  \"ColorB\": {group.ColorB},");
 
-                    // ✅ Phase 7: DieBoundingBoxes만 저장 (배열 크기 = ReplicationRows × ReplicationCols × DieLayouts 개수)
-                    // Phase 7: 새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
+                    //    DieBoundingBoxes만 저장 (배열 크기 = ReplicationRows × ReplicationCols × DieLayouts 개수)
+                    //  새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
                     sb.AppendLine($"{indent4}  \"DieBoundingBoxes\": [");
 
                     if (group.DieBoundingBoxes != null && group.DieBoundingBoxes.Count > 0)
@@ -1471,7 +1471,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// JSON에서 DieModel 객체 파싱 (Phase 7: Model 레벨 공통 파라미터 포함)
+        /// JSON에서 DieModel 객체 파싱 ( Model 레벨 공통 파라미터 포함)
         /// </summary>
         private DieModel ParseModelFromJson(string modelJson)
         {
@@ -1490,7 +1490,7 @@ namespace SW25.GUI
 
                 DieModel model = new DieModel(modelIndex, modelName);
 
-                // ==================== Phase 7: Model 레벨의 공통 파라미터 파싱 ====================
+                // ====================  Model 레벨의 공통 파라미터 파싱 ====================
                 model.DieCount = ParseIntValue(modelJson, "DieCount");
                 model.ReplicationRows = ParseIntValue(modelJson, "ReplicationRows");
                 model.ReplicationCols = ParseIntValue(modelJson, "ReplicationCols");
@@ -1628,7 +1628,7 @@ namespace SW25.GUI
                         if (groupEnd > 0)
                         {
                             string groupJson = groupsJson.Substring(groupStart, groupEnd - groupStart + 1);
-                            // Phase 7: Model 레벨의 파라미터를 Group 파싱에 전달
+                            //  Model 레벨의 파라미터를 Group 파싱에 전달
                             DieGroup group = ParseGroupFromJson(groupJson, model);
                             if (group != null)
                             {
@@ -1659,7 +1659,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// Phase 7: Group 파싱 (Model 파라미터 포함)
+        ///  Group 파싱 (Model 파라미터 포함)
         /// </summary>
         private DieGroup ParseGroupFromJson(string groupJson, DieModel model)
         {
@@ -1668,7 +1668,7 @@ namespace SW25.GUI
                 DieGroup group = new DieGroup(0, "");
                 group.Id = ParseIntValue(groupJson, "Id");
 
-                // ✅ Phase 7: 이제 Model 레벨의 파라미터를 사용
+                //    이제 Model 레벨의 파라미터를 사용
                 // Group 레벨의 값은 LEGACY 호환성을 위해서만 읽음
                 int legacyDieCount = ParseIntValue(groupJson, "DieCount");
                 int legacyRepRows = ParseIntValue(groupJson, "ReplicationRows");
@@ -1687,7 +1687,7 @@ namespace SW25.GUI
                     group.ReplicationRows = legacyRepRows;
                     group.ReplicationCols = legacyRepCols;
                 }
-                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y는 호환성 유지를 위해 파싱만 하고, 무시함
+                //   수정 (2025-11-13): ReplicationDistanceX/Y는 호환성 유지를 위해 파싱만 하고, 무시함
                 // (새 파일에서는 JSON 저장 안 함, 로드 시에만 호환성 처리)
                 // 실제 거리는 InstanceSettings 배열에서 관리됨
                 float legacyDistanceX = ParseFloatValue(groupJson, "ReplicationDistanceX");  // 호환성: 읽기만 함
@@ -1721,7 +1721,7 @@ namespace SW25.GUI
                     }
                 }
 
-                // ✅ Phase 7: DieLayouts와 InstanceSettings은 Model 레벨에서 로드됨
+                //    DieLayouts와 InstanceSettings은 Model 레벨에서 로드됨
                 // Group 레벨에서는 LEGACY 호환성을 위해서만 파싱
                 // 새 파일에서는 Group 레벨에 이 필드들이 없으므로 스킵됨
 
@@ -1826,7 +1826,7 @@ namespace SW25.GUI
                     }
                 }
 
-                // ✅ Phase 7: Model에 값이 없으면 Group 레벨의 값 사용
+                //    Model에 값이 없으면 Group 레벨의 값 사용
                 if (model != null && model.DieLayouts.Count == 0 && group.DieLayouts.Count > 0)
                 {
                     model.DieLayouts = group.DieLayouts;
@@ -1836,7 +1836,7 @@ namespace SW25.GUI
                     model.InstanceSettings = group.InstanceSettings;
                 }
 
-                // Phase 6: DieBoundingBoxes 파싱 (로드 시)
+                //  DieBoundingBoxes 파싱 (로드 시)
                 group.DieBoundingBoxes = new List<DieBoundingBox>();
                 int boundingBoxesStart = groupJson.IndexOf("\"DieBoundingBoxes\"");
                 if (boundingBoxesStart >= 0)
@@ -1853,7 +1853,7 @@ namespace SW25.GUI
                             string boundingBoxesJson = groupJson.Substring(bracketPos + 1, boundingBoxesEnd - bracketPos - 1);
                             int pos = 0;
 
-                            // ✅ 공백 건너뛰기
+                            //   공백 건너뛰기
                             while (pos < boundingBoxesJson.Length && char.IsWhiteSpace(boundingBoxesJson[pos]))
                             {
                                 pos++;
@@ -1868,7 +1868,7 @@ namespace SW25.GUI
                                 {
                                     string boxJson = boundingBoxesJson.Substring(boxStart, boxEnd - boxStart + 1);
 
-                                    // Phase 7: 새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
+                                    //  새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
                                     // LEGACY 호환성: 이전 필드명도 지원
                                     float left = ParseFloatValue(boxJson, "left");
                                     if (left == 0f) left = ParseFloatValue(boxJson, "MinX");  // LEGACY
@@ -1909,7 +1909,7 @@ namespace SW25.GUI
                                     pos++;
                                 }
 
-                                // ✅ 공백 건너뛰기
+                                //   공백 건너뛰기
                                 while (pos < boundingBoxesJson.Length && char.IsWhiteSpace(boundingBoxesJson[pos]))
                                 {
                                     pos++;
@@ -2045,7 +2045,7 @@ namespace SW25.GUI
                 // Die Count 업데이트
                 selectedGroup.DieCount = newDieCount;
 
-                // ✅ Phase 1: 데이터 보존 로직
+                //    데이터 보존 로직
                 // 1. 증가하는 경우: 새 항목만 추가 (기존값 보존)
                 if (newDieCount > currentCount)
                 {
@@ -2093,11 +2093,11 @@ namespace SW25.GUI
                 dgv_DieLayout.Rows.Clear();
                 dgv_DieLayout.DataSource = null;
 
-                // ✅ group null 또는 DieLayouts null 체크만 (Count 체크 제거)
+                //   group null 또는 DieLayouts null 체크만 (Count 체크 제거)
                 if (group == null || group.DieLayouts == null)
                     return;
 
-                // ✅ DieLayouts의 실제 개수만큼 행 추가
+                //   DieLayouts의 실제 개수만큼 행 추가
                 // DieCount는 메타데이터이므로 무시하고, 실제 DieLayouts 데이터를 렌더링
                 int layoutCount = group.DieLayouts.Count;
 
@@ -2120,7 +2120,7 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    // ✅ DieLayouts 실제 데이터 렌더링
+                    //   DieLayouts 실제 데이터 렌더링
                     for (int i = 0; i < layoutCount; i++)
                     {
                         DieLayoutData layout = group.DieLayouts[i];
@@ -2177,7 +2177,7 @@ namespace SW25.GUI
             {
                 DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
 
-                // ✅ DieLayouts 배열이 비어있으면 행 수만큼 생성
+                //   DieLayouts 배열이 비어있으면 행 수만큼 생성
                 if (selectedGroup.DieLayouts.Count == 0)
                 {
                     // 그리드에 표시된 행 수만큼 DieLayouts 생성
@@ -2187,7 +2187,7 @@ namespace SW25.GUI
                     }
                 }
 
-                // ✅ 행 인덱스가 DieLayouts 범위를 벗어나면 반환
+                //   행 인덱스가 DieLayouts 범위를 벗어나면 반환
                 if (e.RowIndex >= selectedGroup.DieLayouts.Count)
                     return;
 
@@ -2371,7 +2371,7 @@ namespace SW25.GUI
                 selectedGroup.ReplicationRows = repRows;
                 selectedGroup.ReplicationCols = repCols;
 
-                // ✅ Phase 1: InstanceSettings 동기화 (감소 시에만 필요)
+                //    InstanceSettings 동기화 (감소 시에만 필요)
                 if (newCount < oldCount)
                 {
                     while (selectedGroup.InstanceSettings.Count > newCount)
@@ -2395,7 +2395,7 @@ namespace SW25.GUI
 
         // ==================== Group Selection 메서드 ====================
         /// <summary>
-        /// 그룹을 UI에 로드 (Phase 3-T8 + Phase 10: GroupSettings Grid 동기화)
+        /// 그룹을 UI에 로드 (Phase 3-T8 +  : GroupSettings Grid 동기화)
         /// </summary>
         private void LoadGroupToUI(int groupIndex)
         {
@@ -2440,14 +2440,14 @@ namespace SW25.GUI
             {
                 DieGroup group = _dieGroups[groupIdx];
 
-                // ✅ Phase 7: InstanceSettings는 이미 Model 레벨에서 복사되었음
+                //    InstanceSettings는 이미 Model 레벨에서 복사되었음
                 // ReplicationRows × ReplicationCols 개수가 맞는지만 확인
                 int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
 
                 // 혹시 모르니 개수를 맞추되, 복사된 데이터는 유지
                 while (group.InstanceSettings.Count < expectedInstanceCount)
                 {
-                    // Phase 7: 기본값(0, 0, 0, 0)으로 추가
+                    //  기본값(0, 0, 0, 0)으로 추가
                     group.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
                 }
                 while (group.InstanceSettings.Count > expectedInstanceCount)
@@ -2524,7 +2524,7 @@ namespace SW25.GUI
                 LoadGroupToUI(_selectedGroupIndex);
                 _isModified = true;
 
-                // Phase 6: 절대 좌표 캐시 무효화
+                //  절대 좌표 캐시 무효화
                 InvalidateDieBoundingBoxCache();
 
                 panel_DieMap.Invalidate();
@@ -2567,7 +2567,7 @@ namespace SW25.GUI
                 LoadGroupToUI(_selectedGroupIndex);
                 _isModified = true;
 
-                // Phase 6: 절대 좌표 캐시 무효화
+                //  절대 좌표 캐시 무효화
                 InvalidateDieBoundingBoxCache();
 
                 panel_DieMap.Invalidate();
@@ -2638,7 +2638,7 @@ namespace SW25.GUI
                 // 화면 업데이트
                 _isModified = true;
 
-                // Phase 6: 절대 좌표 캐시 무효화
+                //  절대 좌표 캐시 무효화
                 InvalidateDieBoundingBoxCache();
 
                 panel_DieMap.Invalidate();
@@ -2713,7 +2713,7 @@ namespace SW25.GUI
             // 예: lbx_Groups.Items.Clear(); 등
         }
 
-        // ==================== Phase 4: New, Open, SaveAs 기능 ====================
+        // ====================  New, Open, SaveAs 기능 ====================
 
         /// <summary>
         /// 새 DieMap 파일 생성
@@ -2936,10 +2936,10 @@ namespace SW25.GUI
                 _dieModels.Clear();
                 foreach (var model in recipe.Models)
                 {
-                    // ✅ 로드 직후 InstanceSettings 정규화 (데이터 일관성 보장)
+                    // 로드 직후 InstanceSettings 정규화 (데이터 일관성 보장)
                     NormalizeInstanceSettings(model);
 
-                    // Phase 6: 로드된 절대 좌표 검증 및 동기화
+                    // 로드된 절대 좌표 검증 및 동기화
                     ValidateAndSyncDieBoundingBoxes(model);
 
                     _dieModels.Add(model);
@@ -2982,7 +2982,7 @@ namespace SW25.GUI
                 // Model Settings Grid 업데이트 (파일 로드 시)
                 UpdateModelSettingsGrid();
 
-                // Phase 6: 절대 좌표 캐시 무효화
+                //  절대 좌표 캐시 무효화
                 InvalidateDieBoundingBoxCache();
 
                 panel_DieMap.Invalidate();
@@ -3050,10 +3050,10 @@ namespace SW25.GUI
                 _currentRecipe.Models.Clear();
                 foreach (var model in _dieModels)
                 {
-                    // ✅ 저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
+                    //  저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
                     NormalizeInstanceSettings(model);
 
-                    // Phase 6: 절대 좌표 계산 및 저장
+                    //  절대 좌표 계산 및 저장
                     ComputeAndStoreDieBoundingBoxes(model);
 
                     _currentRecipe.Models.Add(model);
@@ -3076,7 +3076,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// ✅ 모델의 모든 그룹에서 InstanceSettings 개수를 ReplicationRows × ReplicationCols로 정규화
+        ///   모델의 모든 그룹에서 InstanceSettings 개수를 ReplicationRows × ReplicationCols로 정규화
         /// 파일 저장 전에 호출하여 데이터 일관성 보장
         /// </summary>
         private void NormalizeInstanceSettings(DieModel model)
@@ -3092,7 +3092,7 @@ namespace SW25.GUI
                 int expectedCount = group.ReplicationRows * group.ReplicationCols;
                 int currentCount = group.InstanceSettings.Count;
 
-                // ✅ InstanceSettings이 부족한 경우: 추가
+                //   InstanceSettings이 부족한 경우: 추가
                 while (group.InstanceSettings.Count < expectedCount)
                 {
                     group.InstanceSettings.Add(new GroupInstanceSettings(
@@ -3101,7 +3101,7 @@ namespace SW25.GUI
                         0f, 0f));
                 }
 
-                // ✅ InstanceSettings이 많은 경우: 삭제
+                //   InstanceSettings이 많은 경우: 삭제
                 while (group.InstanceSettings.Count > expectedCount)
                 {
                     group.InstanceSettings.RemoveAt(group.InstanceSettings.Count - 1);
@@ -3110,7 +3110,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// Phase 6: 모델의 모든 그룹에 대해 절대 좌표(DieBoundingBoxes)를 계산하여 저장
+        ///  모델의 모든 그룹에 대해 절대 좌표(DieBoundingBoxes)를 계산하여 저장
         /// 파일 저장 전에 호출하여 좌표 정보를 JSON에 포함
         /// </summary>
         private void ComputeAndStoreDieBoundingBoxes(DieModel model)
@@ -3135,7 +3135,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// Phase 6: 파일 로드 시 로드된 절대 좌표를 검증하고 동기화
+        ///  파일 로드 시 로드된 절대 좌표를 검증하고 동기화
         /// - 저장된 좌표와 현재 계산된 좌표가 일치하는지 확인
         /// - 불일치하면 현재 계산된 좌표로 덮어쓰기
         /// </summary>
@@ -3190,7 +3190,7 @@ namespace SW25.GUI
             }
         }
 
-        // ==================== Phase 5: 파일 목록 관리 이벤트 핸들러 ====================
+        // ====================  파일 목록 관리 이벤트 핸들러 ====================
 
         /// <summary>
         /// ListBox 더블클릭 시 파일 열기
@@ -3452,7 +3452,7 @@ namespace SW25.GUI
             }
         }
 
-        // ==================== Phase 4: InstanceSettings 초기화 로직 ====================
+        // ====================  InstanceSettings 초기화 로직 ====================
 
         /// <summary>
         /// 복제 설정 변경 시 InstanceSettings를 자동으로 생성/삭제
@@ -3473,7 +3473,7 @@ namespace SW25.GUI
             if (newInstanceCount > currentInstanceCount)
             {
                 // 기존 설정값을 재활용하기 위해 패턴 분석
-                // ✅ 수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
+                //   수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
                 float lastDistanceX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceX : 10f;
                 float lastDistanceY = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].DistanceY : 10f;
                 float lastOffsetX = (currentInstanceCount > 0) ? group.InstanceSettings[currentInstanceCount - 1].OffsetX : group.OffsetX;
@@ -3507,7 +3507,7 @@ namespace SW25.GUI
 
             _isModified = true;
 
-            // Phase 6: 절대 좌표 캐시 무효화
+            //  절대 좌표 캐시 무효화
             InvalidateDieBoundingBoxCache();
         }
 

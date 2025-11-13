@@ -153,15 +153,22 @@ namespace SW25.Sequence
 
 
         // Loading 관련
-        protected bool _LoadingFlag = false;        // loading 가능하다는 Signal 
-        public void SetLoadFlag(bool bFlag) => _LoadingFlag = bFlag;      // Flag 지정
-        public bool GetLoadFlag() => _LoadingFlag;      // Flag 조회
+        protected bool _LoadRequest = false;        // loading 요청 신호
+        protected bool _LoadComplete = false;       // loading 완료 신호
 
-        // UnLoading 관련
-        protected bool _UnloadingFlag = false;        // Unloading 가능하다는 Signal 
-        public void SetUnloadFlag(bool bFlag) => _UnloadingFlag = bFlag;      // Flag 지정
-        public bool GetUnloadFlag() => _UnloadingFlag;      // Flag 조회
+        protected bool _UnloadRequest = false;        // Unloading 요청 신호
+        protected bool _UnloadComplete = false;       // Unloading 완료 신호
 
+        public void SetLoadRequest(bool bFlag) => _LoadRequest = bFlag;     // Load 요청 지정
+        public void SetLoadComplete(bool bFlag) => _LoadComplete = bFlag;   // Load 완료 지정
+
+        public void SetUnloadRequest(bool bFlag) => _UnloadRequest = bFlag;     // Unload 요청 지정
+        public void SetUnloadComplete(bool bFlag) => _UnloadComplete = bFlag;   // Unload 완료 지정
+
+        public bool GetLoadRequest() => _LoadRequest;      //  loading 요청 신호 조회
+        public bool GetLoadComplete() => _LoadComplete;    //  loading 완료 신호 조회
+        public bool GetUnloadRequest() => _UnloadRequest;      //  Unloading 요청 신호 조회
+        public bool GetUnloadComplete() => _UnloadComplete;    //  Unloading 완료 신호 조회
 
 
 

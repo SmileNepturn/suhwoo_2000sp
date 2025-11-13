@@ -657,24 +657,40 @@ namespace SW25
 
             using (StreamWriter writer = new StreamWriter(path))
             {
-                StringBuilder data = new StringBuilder();
-                data.AppendLine(",Out1,,,,,,,Out2,,,,,,,Out3,,,,,,");
-                data.AppendLine("Segment,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result");
+                StringBuilder text = new StringBuilder();
+                text.AppendLine(",Out1,,,,,,,Out2,,,,,,,Out3,,,,,,");
+                text.AppendLine("Segment,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result,ND Min,ND Max,Min,Min Probe,Max,Max Porbe,Avg,Count,Result");
 
                 int cnt = datas[0].Results.Length;
                 for (int i = 0; i < cnt; i++)
                 {
                     string seg = i == 0 ? "Ref" : $"Strip";
-                    data.Append($"{seg},");
+                    text.Append($"{seg},");
                     for (int j = 0; j < datas.Keys.Count; j++)
                     {
                         TCalcResult[] arr = datas[j].Results;
-                        data.Append($"{arr[i].NDLvMin},{arr[i].NDLvMax},{arr[i].Min},{arr[i].MinPrb},{arr[i].Max},{arr[i].MaxPrb},{arr[i].Avg},{arr[i].Count},{arr[i].Result},");
+                        text.Append($"{arr[i].NDLvMin},{arr[i].NDLvMax},{arr[i].Min},{arr[i].MinPrb},{arr[i].Max},{arr[i].MaxPrb},{arr[i].Avg},{arr[i].Count},{arr[i].Result},");
                     }
-                    data.AppendLine();
+                    text.AppendLine();
                 }
 
-                writer.Write(data.ToString());
+                writer.Write(text.ToString());
+
+                text.AppendLine();
+                text.AppendLine("Out1,Out2,Out3");
+
+                cnt = Math.Max(datas[0].UiStrip.Count, datas[1].UiStrip.Count);
+                cnt = Math.Max(cnt, datas[2].UiStrip.Count);
+
+                for (int i = 0; i < cnt; i++)
+                {
+                    string out1 = i < datas[0].UiStrip.Count ? datas[0].UiStrip[i].ToString() : "";
+                    string out2 = i < datas[1].UiStrip.Count ? datas[1].UiStrip[i].ToString() : "";
+                    string out3 = i < datas[2].UiStrip.Count ? datas[2].UiStrip[i].ToString() : "";
+                    text.AppendLine($"{out1},{out2},{out3}");
+                }
+
+                writer.Write(text.ToString());
                 writer.Close();
                 writer.Dispose();
             }

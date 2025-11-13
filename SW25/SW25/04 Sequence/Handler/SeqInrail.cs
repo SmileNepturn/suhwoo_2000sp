@@ -146,7 +146,40 @@ namespace SW25.Sequence
                 _Null();
                 return;
             }
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    //
+                    // Sensor 감지 상태를 확인한다.
+                    //
+
+                    // Picker 1이 집어갈때까지 대기한다.
+                    _work = _Work_WaitExist;                   
+                    _Log("[WORK] Standby -> WaitExist");
+                }
+                else
+                {
+                    // 자재 데이터가 없는 경우
+
+                    // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
+                    if ( Check_WaitPosition() )
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+            }
         }
+
+
 
         private void _Work_Manual()
         {
@@ -185,6 +218,45 @@ namespace SW25.Sequence
             }
         }
 
+
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // InConveyor에서 loading 가능하다는 신호가 감지되면
+            if ( _pSeqInConv.GetUnloadRequest() )
+            {
+                _work = _Work_Loading;                          // 자재를 받아들이는 곳으로 간다.
+                _Log("[WORK] WaitEmpty -> Loading");
+            }
+
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+
+            // Strip Data가 더이상 존재하지 않는다면
+            if (!StripMgr.IsStripExist((int)_seq))
+            {
+                // InRail 에서 Unloading을 마쳤다고 지정해주면
+                if (_UnloadComplete)
+                {
+                    _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                    _work = _Work_Wait;                  // 자재를 받아들이는 위치로 이동하는 곳으로 간다.
+                    _Log("[WORK] WaitEmpty -> Loading");
+                }
+            }
+        }
+
+
+
         /// <summary>
         /// 대기위치로 이동시킨다.
         /// </summary>
@@ -193,8 +265,16 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { 
@@ -230,8 +310,16 @@ namespace SW25.Sequence
             Cycle_Loading();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Loading -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // Picker1이 Loading 해가도록 대기하는 곳으로 간다.
+                _Log("[WORK] Loading -> WaitExist");
             }
             else if (_done == EDone.Error)
             {
@@ -246,10 +334,19 @@ namespace SW25.Sequence
         private void _Work_Align()
         {
             Cycle_Align();
+
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Align -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // Picker1이 Loading 해가도록 지정한다.
+                _Log("[WORK] Align -> WaitExist");
             }
             else if (_done == EDone.Error)
             {
@@ -266,8 +363,16 @@ namespace SW25.Sequence
             Cycle_Unloading();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Unloading -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // Picker1이 Loading 해가도록 지정한다.
+                _Log("[WORK] Align -> WaitExist");
             }
             else if (_done == EDone.Error)
             {
@@ -284,8 +389,16 @@ namespace SW25.Sequence
             Cycle_ReadBarcode();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Align -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // Picker1이 Loading 해가도록 지정한다.
+                _Log("[WORK] Align -> WaitExist");
             }
             else if (_done == EDone.Error)
             {
@@ -527,7 +640,6 @@ namespace SW25.Sequence
                     }
             }
         }
-
 
 
         /// <summary>

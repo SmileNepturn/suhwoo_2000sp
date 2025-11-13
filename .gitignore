@@ -34,3 +34,6 @@ SW25/.claude/settings.local.json
 /SW25/docs
 /SW25/docs/develop
 *.md
+*.py
+*.md
+/SW25/docs

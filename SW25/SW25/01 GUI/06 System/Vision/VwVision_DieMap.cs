@@ -1160,7 +1160,25 @@ namespace SW25.GUI
                         {
                             foreach (var loadedModel in loadedRecipe.Models)
                             {
-                                DieModel newModel = new DieModel(loadedModel.ModelIndex, loadedModel.ModelName);
+                                DieModel newModel = new DieModel(loadedModel.ModelIndex, loadedModel.ModelName)
+                                {
+                                    // ✅ Phase 7: Model 레벨의 공통 파라미터 복사
+                                    DieCount = loadedModel.DieCount,
+                                    ReplicationRows = loadedModel.ReplicationRows,
+                                    ReplicationCols = loadedModel.ReplicationCols
+                                };
+
+                                // ✅ Phase 7: Model 레벨의 DieLayouts 복사
+                                foreach (var layout in loadedModel.DieLayouts)
+                                {
+                                    newModel.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
+                                }
+
+                                // ✅ Phase 7: Model 레벨의 InstanceSettings 복사
+                                foreach (var instanceSetting in loadedModel.InstanceSettings)
+                                {
+                                    newModel.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
+                                }
 
                                 foreach (var loadedGroup in loadedModel.Groups)
                                 {
@@ -1168,25 +1186,22 @@ namespace SW25.GUI
                                     {
                                         Origin = loadedGroup.Origin,
                                         Color = loadedGroup.Color,
-                                        DieCount = loadedGroup.DieCount,
-                                        ReplicationRows = loadedGroup.ReplicationRows,
-                                        ReplicationCols = loadedGroup.ReplicationCols,
-                                        ReplicationDistanceX = loadedGroup.ReplicationDistanceX,
-                                        ReplicationDistanceY = loadedGroup.ReplicationDistanceY,
-                                        OffsetX = loadedGroup.OffsetX,
-                                        OffsetY = loadedGroup.OffsetY
+                                        // ✅ Phase 7: Group 레벨의 파라미터는 Model에서 가져옴
+                                        DieCount = newModel.DieCount,
+                                        ReplicationRows = newModel.ReplicationRows,
+                                        ReplicationCols = newModel.ReplicationCols,
+                                        ReplicationDistanceX = 0,  // Phase 7: Model 레벨에서 관리되므로 기본값
+                                        ReplicationDistanceY = 0   // Phase 7: Model 레벨에서 관리되므로 기본값
                                     };
 
-                                    // Die Layouts 복사
-                                    newGroup.DieLayouts.Clear();
-                                    foreach (var layout in loadedGroup.DieLayouts)
+                                    // ✅ Phase 7: DieLayouts는 Model 레벨에서 복사
+                                    foreach (var layout in newModel.DieLayouts)
                                     {
                                         newGroup.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
                                     }
 
-                                    // Instance Settings 복사
-                                    newGroup.InstanceSettings.Clear();
-                                    foreach (var instanceSetting in loadedGroup.InstanceSettings)
+                                    // ✅ Phase 7: InstanceSettings는 Model 레벨에서 복사
+                                    foreach (var instanceSetting in newModel.InstanceSettings)
                                     {
                                         newGroup.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
                                     }
@@ -1227,6 +1242,27 @@ namespace SW25.GUI
                         if (_selectedGroupIndex >= 0)
                         {
                             LoadGroupToUI(_selectedGroupIndex);
+                        }
+
+                        // 🔍 디버깅: 로드된 데이터 확인
+                        if (_dieModels.Count > 0)
+                        {
+                            DieModel firstModel = _dieModels[0];
+                            string debugInfo = $"Model: {firstModel.ModelName}\n";
+                            debugInfo += $"DieCount: {firstModel.DieCount}\n";
+                            debugInfo += $"RepRows: {firstModel.ReplicationRows}, RepCols: {firstModel.ReplicationCols}\n";
+                            debugInfo += $"DieLayouts: {firstModel.DieLayouts.Count}\n";
+                            debugInfo += $"InstanceSettings: {firstModel.InstanceSettings.Count}\n";
+                            debugInfo += $"Groups: {firstModel.Groups.Count}\n";
+                            if (firstModel.DieLayouts.Count > 0)
+                            {
+                                debugInfo += $"First DieLayout - Index: {firstModel.DieLayouts[0].Index}, PosX: {firstModel.DieLayouts[0].PositionX}, PosY: {firstModel.DieLayouts[0].PositionY}\n";
+                            }
+                            if (firstModel.InstanceSettings.Count > 0)
+                            {
+                                debugInfo += $"First InstanceSetting - DistY: {firstModel.InstanceSettings[0].DistanceY}\n";
+                            }
+                            MessageManager.ShowNotice(EMessageType.ERROR, debugInfo);
                         }
 
                         _isModified = false;
@@ -2404,15 +2440,15 @@ namespace SW25.GUI
             {
                 DieGroup group = _dieGroups[groupIdx];
 
-                // InstanceSettings 리스트 크기를 ReplicationRows × ReplicationCols로 맞추기
+                // ✅ Phase 7: InstanceSettings는 이미 Model 레벨에서 복사되었음
+                // ReplicationRows × ReplicationCols 개수가 맞는지만 확인
                 int expectedInstanceCount = group.ReplicationRows * group.ReplicationCols;
+
+                // 혹시 모르니 개수를 맞추되, 복사된 데이터는 유지
                 while (group.InstanceSettings.Count < expectedInstanceCount)
                 {
-                    // 새 인스턴스는 기본 그룹의 Replication Distance를 상속받음
-                    group.InstanceSettings.Add(new GroupInstanceSettings(
-                        group.ReplicationDistanceX,
-                        group.ReplicationDistanceY,
-                        0f, 0f));
+                    // Phase 7: 기본값(0, 0, 0, 0)으로 추가
+                    group.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
                 }
                 while (group.InstanceSettings.Count > expectedInstanceCount)
                 {

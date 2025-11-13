@@ -1,8 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[JAYTECH]/**)",
-      "Read(//d/01.Doc/03_AOI_Develop/02.Indigo/[KEYENCE]/**)",
       "Bash(nul)",
       "Bash(dir /s /b \"*VwVision*\" \"*VwReport*\" 2)",
       "Bash(msbuild:*)",
@@ -15,10 +13,25 @@
       "Bash(dotnet clean:*)",
       "Bash(cd:*)",
       "Bash(git checkout:*)",
-      "Bash(\"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\01 GUI\\06 System\\Vision\\VwVision_DieMap.cs.bak\")",
-      "Bash(\"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\01 GUI\\06 System\\Vision\\VwVision_DieMap_original.cs\")",
       "Bash(powershell -Command:*)",
-      "Bash(Select-String -Pattern \"error|warning|성공|실패\" -Context 0,2)"
+      "Bash(Select-String -Pattern \"error|warning|성공|실패\" -Context 0,2)",
+      "Bash(copy:*)",
+      "Bash(git reset:*)",
+      "Bash(git clean:*)",
+      "Bash(\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe\" \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25.sln\" /t:Build /p:Configuration=Debug)",
+      "Bash(Select-String -Pattern \"error|warning\")",
+      "Bash(python convert_diemodel.py:*)",
+      "Bash(python3:*)",
+      "Bash(node:*)",
+      "Bash(del convert_diemodel.py convert_diemodel.js fix_remaining.js 2)",
+      "Bash(python:*)",
+      "Bash(where:*)",
+      "Bash(C:UsersLenovoAppDataLocalMicrosoftWindowsAppspython.exe \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\transform_vwvision_diemap.py\")",
+      "Bash(cmd /c python \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\transform_vwvision_diemap.py\")",
+      "Bash(C:UsersLenovoAppDataLocalMicrosoftWindowsAppspython.exe \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\refactor_group_to_model.py\")",
+      "Bash(\"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe\" \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\transform_model_structure.py\" \"D:\\Suhwoo\\SG2000SP\\DieMap\\222.dmr\" \"D:\\Suhwoo\\SG2000SP\\DieMap\\222_transformed.dmr\")",
+      "Bash(py:*)",
+      "Bash(find:*)"
     ],
     "deny": [],
     "ask": []

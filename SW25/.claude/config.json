@@ -3,5 +3,10 @@
     "auto-commit": {
       "enabled": false
     }
+  },
+  "git": {
+    "commitMessageTemplate": "{description}",
+    "includeAuthorSignature": false,
+    "removeClaudePrefix": true
   }
 }

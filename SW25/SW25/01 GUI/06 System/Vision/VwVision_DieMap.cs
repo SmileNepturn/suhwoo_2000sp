@@ -2492,41 +2492,36 @@ namespace SW25.GUI
                     }
                 }
 
-                // 모든 그룹의 인스턴스들을 Grid에 추가
-                for (int groupIdx = 0; groupIdx < _dieGroups.Count; groupIdx++)
+                // Phase 7+: Model 레벨의 ReplicationRows × ReplicationCols 만큼만 행 생성
+                // (그룹 개수와 무관하게 고정된 행 개수만 표시)
+                int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
+                for (int row = 0; row < currentModel.ReplicationRows; row++)
                 {
-                    DieGroup group = _dieGroups[groupIdx];
-
-                    // Phase 7: Model 레벨의 ReplicationRows × ReplicationCols 만큼 행 생성
-                    int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
-                    for (int row = 0; row < currentModel.ReplicationRows; row++)
+                    for (int col = 0; col < currentModel.ReplicationCols; col++)
                     {
-                        for (int col = 0; col < currentModel.ReplicationCols; col++)
-                        {
-                            int rowIndex = dgv_GroupSettings.Rows.Add();
-                            DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
+                        int rowIndex = dgv_GroupSettings.Rows.Add();
+                        DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
 
-                            // 행의 Tag에 그룹 인덱스와 인스턴스 인덱스를 저장 (행 선택 시 그룹과 인스턴스 식별용)
-                            // 형식: "groupIdx,instanceIdx"
-                            gridRow.Tag = $"{groupIdx},{groupInstanceIndex}";
+                        // 행의 Tag에 인스턴스 인덱스만 저장 (모든 그룹이 공유하는 설정)
+                        // 형식: "instanceIdx"
+                        gridRow.Tag = groupInstanceIndex.ToString();
 
-                            // Phase 7: Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
-                            GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
+                        // Phase 7: Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
+                        GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
 
-                            // 각 셀에 값 설정
-                            // Group Name: GroupName_Index 형식 (곱셈 기반 순차 번호)
-                            gridRow.Cells[0].Value = $"{group.Name}_{groupInstanceIndex}";
-                            // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
-                            gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
-                            // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
-                            gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
-                            // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
-                            gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
-                            // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
-                            gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
+                        // 각 셀에 값 설정
+                        // Instance Name: "Instance_Index" 형식 (모든 그룹이 공유)
+                        gridRow.Cells[0].Value = $"Instance_{groupInstanceIndex}";
+                        // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
+                        gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
+                        // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
+                        gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
+                        // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
+                        gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
+                        // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
+                        gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
 
-                            groupInstanceIndex++;  // 다음 인덱스로 증가
-                        }
+                        groupInstanceIndex++;  // 다음 인덱스로 증가
                     }
                 }
 

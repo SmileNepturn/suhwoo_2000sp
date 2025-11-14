@@ -1702,12 +1702,16 @@ namespace SW25.GUI
                 group.ColorG = ParseIntValue(groupJson, "ColorG");
                 group.ColorB = ParseIntValue(groupJson, "ColorB");
 
-                // Name 파싱
-                int nameStart = groupJson.IndexOf("\"Name\":") + 8;
-                int nameEnd = groupJson.IndexOf("\"", nameStart);
-                if (nameStart > 7 && nameEnd > nameStart)
+                // Name 파싱 (소문자 "name" 키 사용 - JSON 저장 형식과 일치)
+                int namePos = groupJson.IndexOf("\"name\":");
+                if (namePos >= 0)
                 {
-                    group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
+                    int nameStart = groupJson.IndexOf("\"", namePos + 8) + 1;
+                    int nameEnd = groupJson.IndexOf("\"", nameStart);
+                    if (nameEnd > nameStart)
+                    {
+                        group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
+                    }
                 }
 
                 // Origin 파싱
@@ -3021,9 +3025,10 @@ namespace SW25.GUI
                     nud_DieCount.Value = 1;
                     nud_RepRows.Value = 1;
                     nud_RepCols.Value = 1;
-                }
-                UpdateGroupSettingsGrid();
 
+                    UpdateGroupSettingsGrid();
+                }
+             
                 // Model Settings Grid 업데이트 (파일 로드 시)
                 UpdateModelSettingsGrid();
 

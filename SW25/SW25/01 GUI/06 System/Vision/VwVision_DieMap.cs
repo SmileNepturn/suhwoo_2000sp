@@ -2521,7 +2521,8 @@ namespace SW25.GUI
                         // 각 셀에 값 설정
                         // Group Name과 인덱스: "GroupName_Index" 형식 (현재 선택된 그룹)
                         string groupName = selectedGroup != null ? selectedGroup.Name : "Group";
-                        gridRow.Cells[0].Value = $"{groupName}_{groupInstanceIndex}";
+                        //gridRow.Cells[0].Value = $"{groupName}_{groupInstanceIndex}";
+                        gridRow.Cells[0].Value = $"{groupName}";
                         // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
                         gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
                         // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y

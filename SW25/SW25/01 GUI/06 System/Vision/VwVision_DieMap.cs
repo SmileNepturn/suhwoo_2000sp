@@ -99,25 +99,27 @@ namespace SW25.GUI
                 }
             }
 
-            // ====================  이전 필드 (레거시 호환성) ====================
-            // 이 필드들은 이제 Model 레벨에서 관리되며, 역호환성을 위해 여기에 유지됨
-            // JSON 저장: Model 레벨의 값이 사용됨
-            // JSON 로드: 레거시 파일을 위해 여기에 값이 로드될 수 있음
-            public int DieCount { get; set; }                          // LEGACY: 그룹 내 Die 개수
-            public List<DieLayoutData> DieLayouts { get; set; }       // LEGACY: 각 Die 상세 정보
-
-            public int ReplicationRows { get; set; }                   // LEGACY: 세로 복사 개수
-            public int ReplicationCols { get; set; }                   // LEGACY: 가로 복사 개수
-            public float ReplicationDistanceX { get; set; }            // LEGACY: X축 복사 간격
-            public float ReplicationDistanceY { get; set; }            // LEGACY: Y축 복사 간격
-
-            public float OffsetX { get; set; }                         // LEGACY: X축 추가 오프셋
-            public float OffsetY { get; set; }                         // LEGACY: Y축 추가 오프셋
-
-            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // LEGACY: 각 복제 인스턴스 설정
-
-            //  절대 좌표 정보 (JSON에 저장됨)
+            // 절대 좌표 정보 (JSON에 저장됨)
             public List<DieBoundingBox> DieBoundingBoxes { get; set; }  // 이 그룹의 모든 Die 절대 좌표
+
+            // ====================  이전 필드 (JSON 로드 호환성만) ====================
+            // ⚠️ IMPORTANT: 다음 필드들은 레거시 JSON 파일 로드 시에만 사용됩니다.
+            // 런타임 중에는 이 값들을 사용하지 말고, ParentModel(DieModel)의 해당 필드를 사용하세요.
+            // 예) group.DieCount 대신 → model.DieCount 사용
+
+            // 이 필드들은 JSON 역직렬화 시에만 값이 설정되며,
+            // 로드 후에는 model 레벨의 데이터를 동기화해야 합니다.
+
+            // 임시 저장용 필드들 (실제 사용금지, 참고용으로만 유지)
+            public int DieCount { get; set; }                          // LEGACY: 사용금지, 대신 model.DieCount 사용
+            public List<DieLayoutData> DieLayouts { get; set; }       // LEGACY: 사용금지, 대신 model.DieLayouts 사용
+            public int ReplicationRows { get; set; }                   // LEGACY: 사용금지, 대신 model.ReplicationRows 사용
+            public int ReplicationCols { get; set; }                   // LEGACY: 사용금지, 대신 model.ReplicationCols 사용
+            public float ReplicationDistanceX { get; set; }            // LEGACY: 사용금지
+            public float ReplicationDistanceY { get; set; }            // LEGACY: 사용금지
+            public float OffsetX { get; set; }                         // LEGACY: 사용금지
+            public float OffsetY { get; set; }                         // LEGACY: 사용금지
+            public List<GroupInstanceSettings> InstanceSettings { get; set; }  // LEGACY: 사용금지, 대신 model.InstanceSettings 사용
 
             public DieGroup(int id, string name)
             {
@@ -125,14 +127,7 @@ namespace SW25.GUI
                 Name = name;
                 Origin = new Point(0, 0);
                 Color = GetRandomGroupColor(id);
-                DieCount = 1;
-                DieLayouts = new List<DieLayoutData>();
-                ReplicationRows = 1;
-                ReplicationCols = 1;
-                OffsetX = 0f;
-                OffsetY = 0f;
-                InstanceSettings = new List<GroupInstanceSettings>();
-                DieBoundingBoxes = new List<DieBoundingBox>();  //  절대 좌표 초기화
+                DieBoundingBoxes = new List<DieBoundingBox>();  // 절대 좌표 초기화
             }
 
             private static Color GetRandomGroupColor(int id)

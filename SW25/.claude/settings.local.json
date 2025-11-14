@@ -32,7 +32,8 @@
       "Bash(\"C:\\Users\\Lenovo\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe\" \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\transform_model_structure.py\" \"D:\\Suhwoo\\SG2000SP\\DieMap\\222.dmr\" \"D:\\Suhwoo\\SG2000SP\\DieMap\\222_transformed.dmr\")",
       "Bash(py:*)",
       "Bash(find:*)",
-      "Bash(\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe\" \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\SW25.csproj\" /t:Build /p:Configuration=Debug)"
+      "Bash(\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe\" \"d:\\02.Project\\SuhwooTech\\SG2000SP\\SW25\\SW25\\SW25.csproj\" /t:Build /p:Configuration=Debug)",
+      "Bash(\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe\" \"SW25\\SW25.csproj\" /t:Build /p:Configuration=Debug)"
     ],
     "deny": [],
     "ask": []

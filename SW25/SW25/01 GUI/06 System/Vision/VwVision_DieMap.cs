@@ -53,6 +53,8 @@ namespace SW25.GUI
         // 그룹 인스턴스의 개별 설정 (각 복제마다 서로 다른 값 가능)
         public class GroupInstanceSettings
         {
+            public int Row { get; set; }                // Instance의 Row 번호 (0부터 시작)
+            public int Col { get; set; }                // Instance의 Col 번호 (0부터 시작)
             public float DistanceX { get; set; }        // X축 복사 간격 (mm) - 인스턴스별 개별 설정
             public float DistanceY { get; set; }        // Y축 복사 간격 (mm) - 인스턴스별 개별 설정
             public float OffsetX { get; set; }          // X축 추가 오프셋 (mm) - 인스턴스별 개별 설정
@@ -60,14 +62,18 @@ namespace SW25.GUI
 
             public GroupInstanceSettings()
             {
+                Row = 0;
+                Col = 0;
                 DistanceX = 10f;
                 DistanceY = 10f;
                 OffsetX = 0f;
                 OffsetY = 0f;
             }
 
-            public GroupInstanceSettings(float distX, float distY, float offsetX, float offsetY)
+            public GroupInstanceSettings(int row, int col, float distX, float distY, float offsetX, float offsetY)
             {
+                Row = row;
+                Col = col;
                 DistanceX = distX;
                 DistanceY = distY;
                 OffsetX = offsetX;
@@ -82,6 +88,7 @@ namespace SW25.GUI
             public int Id { get; set; }
             public string Name { get; set; }
             public Point Origin { get; set; }           // 그룹의 원점 (왼쪽 상단) - mm 단위
+            public int InstanceIndex { get; set; }      // 이 그룹이 어느 Instance에 속하는지 (0부터 시작)
 
             // Color는 직렬화하기 복잡하므로 RGB 값으로 저장
             public int ColorR { get; set; }
@@ -107,6 +114,7 @@ namespace SW25.GUI
                 Id = id;
                 Name = name;
                 Origin = new Point(0, 0);
+                InstanceIndex = 0;
                 Color = GetRandomGroupColor(id);
                 DieBoundingBoxes = new List<DieBoundingBox>();  // 절대 좌표 초기화
             }
@@ -200,7 +208,7 @@ namespace SW25.GUI
             }
         }
 
-        // Die의 절대 좌표 경계 정보 (Phase 6)
+        // Die의 절대 좌표 경계 정보  
         //  필드명 개선 (MinX/Y/MaxX/Y → left/top/right/bottom, ModelIndex/GroupId → modelNo/groupNo)
         public class DieBoundingBox
         {
@@ -261,7 +269,7 @@ namespace SW25.GUI
             }
         }
 
-        // Die 절대 좌표 계산 클래스 (Phase 6)
+        // Die 절대 좌표 계산 클래스  
         public static class DieMapCalculator
         {
             /// <summary>
@@ -315,54 +323,50 @@ namespace SW25.GUI
                         $"(기대: {expectedInstanceCount}, 실제: {model.InstanceSettings.Count})");
                 }
 
-                int instanceIndex = 0;
-                for (int row = 0; row < model.ReplicationRows; row++)
+                // 그룹이 속한 특정 Instance만 처리
+                int instanceIndex = group.InstanceIndex;
+                if (instanceIndex >= model.InstanceSettings.Count)
+                    return boxes;
+
+                // Instance 인덱스에서 Row/Col 계산
+                int row = instanceIndex / model.ReplicationCols;
+                int col = instanceIndex % model.ReplicationCols;
+
+                var instanceSetting = model.InstanceSettings[instanceIndex];
+
+                // 각 DieLayout 순회
+                for (int dieLayoutIdx = 0; dieLayoutIdx < model.DieLayouts.Count; dieLayoutIdx++)
                 {
-                    for (int col = 0; col < model.ReplicationCols; col++)
+                    var layout = model.DieLayouts[dieLayoutIdx];
+
+                    // 절대 좌표 계산:
+                    // Group.Origin + DieLayout.Position + (Instance 복제 오프셋)
+                    float absoluteX = group.Origin.X + layout.PositionX +
+                                    (col * instanceSetting.DistanceX) +
+                                    instanceSetting.OffsetX;
+                    float absoluteY = group.Origin.Y + layout.PositionY +
+                                    (row * instanceSetting.DistanceY) +
+                                    instanceSetting.OffsetY;
+
+                    var box = new DieBoundingBox
                     {
-                        // 인스턴스 인덱스가 범위를 벗어나면 스킵
-                        if (instanceIndex >= model.InstanceSettings.Count)
-                            break;
+                        //  새 필드명 사용 (left, top, right, bottom)
+                        left = absoluteX,
+                        top = absoluteY,
+                        right = absoluteX + layout.Width,
+                        bottom = absoluteY + layout.Height,
 
-                        var instanceSetting = model.InstanceSettings[instanceIndex];
+                        //  새 필드명 사용 (modelNo, groupNo)
+                        modelNo = modelIndex,
+                        groupNo = group.Id,
+                        DieLayoutIndex = dieLayoutIdx,
+                        InstanceIndex = instanceIndex,
 
-                        // 각 DieLayout 순회
-                        for (int dieLayoutIdx = 0; dieLayoutIdx < model.DieLayouts.Count; dieLayoutIdx++)
-                        {
-                            var layout = model.DieLayouts[dieLayoutIdx];
+                        SourceLayout = layout,
+                        SourceInstance = instanceSetting
+                    };
 
-                            // 절대 좌표 계산:
-                            // Group.Origin + DieLayout.Position + (Instance 복제 오프셋)
-                            float absoluteX = group.Origin.X + layout.PositionX +
-                                            (col * instanceSetting.DistanceX) +
-                                            instanceSetting.OffsetX;
-                            float absoluteY = group.Origin.Y + layout.PositionY +
-                                            (row * instanceSetting.DistanceY) +
-                                            instanceSetting.OffsetY;
-
-                            var box = new DieBoundingBox
-                            {
-                                //  새 필드명 사용 (left, top, right, bottom)
-                                left = absoluteX,
-                                top = absoluteY,
-                                right = absoluteX + layout.Width,
-                                bottom = absoluteY + layout.Height,
-
-                                //  새 필드명 사용 (modelNo, groupNo)
-                                modelNo = modelIndex,
-                                groupNo = group.Id,
-                                DieLayoutIndex = dieLayoutIdx,
-                                InstanceIndex = instanceIndex,
-
-                                SourceLayout = layout,
-                                SourceInstance = instanceSetting
-                            };
-
-                            boxes.Add(box);
-                        }
-
-                        instanceIndex++;
-                    }
+                    boxes.Add(box);
                 }
 
                 return boxes;
@@ -579,7 +583,7 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
 
             // DataGridView 초기 로드
-            // Phase 7: Model의 DieLayouts 전달
+            //  Model의 DieLayouts 전달
             UpdateDieLayoutGrid(initialGroup, initialModel);
 
             // GroupSettings Grid 초기 로드
@@ -801,7 +805,7 @@ namespace SW25.GUI
         // ==================== 이벤트 핸들러 ====================
         private void Panel_DieMap_MouseClick(object sender, MouseEventArgs e)
         {
-            // TODO: Die 선택 로직 (Phase 3에서 구현)
+            // TODO: Die 선택 로직 
         }
 
         private void Panel_DieMap_Resize(object sender, EventArgs e)
@@ -1037,200 +1041,6 @@ namespace SW25.GUI
             }
         }
 
-        // ==================== Save/Load 메서드 ====================
-        private void Btn_SaveMap_Click(object sender, EventArgs e)
-        {
-            // 현재 로드된 파일이 없으면 메시지 표시
-            if (string.IsNullOrEmpty(_currentFilePath))
-            {
-                MessageManager.ShowNotice(EMessageType.WARNING, "A file has not been selected. Please load or create a file first.");
-                return;
-            }
-
-            try
-            {
-                // 현재 레시피 데이터 생성
-                _currentRecipe.Name = Path.GetFileNameWithoutExtension(_currentFilePath);
-                _currentRecipe.CreatedDate = DateTime.Now;
-                _currentRecipe.BaseWidth = _baseWidthMM;
-                _currentRecipe.BaseHeight = _baseHeightMM;
-
-                // ==================== Model 데이터 저장 ====================
-                _currentRecipe.Models.Clear();
-                foreach (var model in _dieModels)
-                {
-                    DieModel newModel = new DieModel(model.ModelIndex, model.ModelName);
-
-                    // Model 내의 각 Group 복사
-                    foreach (var group in model.Groups)
-                    {
-                        DieGroup newGroup = new DieGroup(group.Id, group.Name)
-                        {
-                            Origin = group.Origin,
-                            Color = group.Color
-                        };
-
-                        //   수정: 생성자에서 초기화된 리스트를 명시적으로 비우기 (중복 방지)
-                        newGroup.DieBoundingBoxes.Clear();
-
-                        //    DieBoundingBoxes 계산 및 저장
-                        var boundingBoxes = DieMapCalculator.CalculateGroupDieBoundingBoxes(_currentRecipe, model.ModelIndex, group);
-                        newGroup.DieBoundingBoxes.Clear();
-                        newGroup.DieBoundingBoxes.AddRange(boundingBoxes);
-
-                        newModel.Groups.Add(newGroup);
-                    }
-
-                    _currentRecipe.Models.Add(newModel);
-                }
-
-                // JSON 파일로 저장 (현재 파일 경로에 덮어쓰기)
-                string json = SerializeToJson(_currentRecipe);
-                File.WriteAllText(_currentFilePath, json);
-                _isModified = false;
-                MessageManager.ShowNotice(EMessageType.NOTICE, "The file has been saved.");
-            }
-            catch (Exception ex)
-            {
-                MessageManager.ShowNotice(EMessageType.ERROR, $"Error saving Die Map Recipe: {ex.Message}");
-            }
-        }
-
-        private void Btn_LoadMap_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog openDialog = new OpenFileDialog();
-            openDialog.Filter = "Die Map Recipe Files (*.dmr)|*.dmr|All files (*.*)|*.*";
-            openDialog.Title = "Load Die Map Recipe";
-
-            if (openDialog.ShowDialog() == DialogResult.OK)
-            {
-                try
-                {
-                    // JSON 파일에서 레시피 로드
-                    string json = File.ReadAllText(openDialog.FileName);
-                    DieMapRecipe loadedRecipe = DeserializeFromJson(json);
-
-                    if (loadedRecipe != null)
-                    {
-                        // 레시피 데이터 적용
-                        _currentRecipe = loadedRecipe;
-                        _baseWidthMM = loadedRecipe.BaseWidth;
-                        _baseHeightMM = loadedRecipe.BaseHeight;
-                        _currentFilePath = openDialog.FileName;
-
-                        // ==================== Model 데이터 로드 ====================
-                        _dieModels.Clear();
-                        _currentGroupId = 0;
-
-                        // Models가 있으면 Models 로드, 없으면 레거시 Groups 로드
-                        if (loadedRecipe.Models != null && loadedRecipe.Models.Count > 0)
-                        {
-                            foreach (var loadedModel in loadedRecipe.Models)
-                            {
-                                DieModel newModel = new DieModel(loadedModel.ModelIndex, loadedModel.ModelName)
-                                {
-                                    //    Model 레벨의 공통 파라미터 복사
-                                    DieCount = loadedModel.DieCount,
-                                    ReplicationRows = loadedModel.ReplicationRows,
-                                    ReplicationCols = loadedModel.ReplicationCols
-                                };
-
-                                //    Model 레벨의 DieLayouts 복사
-                                foreach (var layout in loadedModel.DieLayouts)
-                                {
-                                    newModel.DieLayouts.Add(new DieLayoutData(layout.Index, layout.PositionX, layout.PositionY, layout.Width, layout.Height));
-                                }
-
-                                //    Model 레벨의 InstanceSettings 복사
-                                foreach (var instanceSetting in loadedModel.InstanceSettings)
-                                {
-                                    newModel.InstanceSettings.Add(new GroupInstanceSettings(instanceSetting.DistanceX, instanceSetting.DistanceY, instanceSetting.OffsetX, instanceSetting.OffsetY));
-                                }
-
-                                foreach (var loadedGroup in loadedModel.Groups)
-                                {
-                                    DieGroup newGroup = new DieGroup(_currentGroupId, loadedGroup.Name)
-                                    {
-                                        Origin = loadedGroup.Origin,
-                                        Color = loadedGroup.Color
-                                        //   수정: DieGroup에는 DieCount, ReplicationRows/Cols, DieLayouts, InstanceSettings가 없음
-                                        // 모든 데이터는 Model 레벨에서 관리됨
-                                    };
-
-                                    newModel.Groups.Add(newGroup);
-                                    _currentGroupId++;
-                                }
-
-                                // Phase 7+: 로드 후 InstanceSettings 정규화 (데이터 일관성 보장)
-                                NormalizeInstanceSettings(newModel);
-
-                                _dieModels.Add(newModel);
-                            }
-                        }
-
-                        // Model이 없으면 기본 Model 생성
-                        if (_dieModels.Count == 0)
-                        {
-                            DieModel newModel = new DieModel(0, "Model 1");
-                            DieGroup newGroup = new DieGroup(_currentGroupId, "Group1");
-                            newModel.Groups.Add(newGroup);
-                            _dieModels.Add(newModel);
-                            _currentGroupId++;
-                        }
-
-                        _selectedModelIndex = 0;
-                        _dieGroups = _dieModels[_selectedModelIndex].Groups;
-                        _selectedGroupIndex = _dieGroups.Count > 0 ? 0 : -1;
-
-                        // Model/Group UI 업데이트
-                        nud_ModelCount.Value = _dieModels.Count;
-                        UpdateModelSettingsGrid();
-
-                        if (dgv_ModelSettings.Rows.Count > 0)
-                        {
-                            dgv_ModelSettings.ClearSelection();
-                            dgv_ModelSettings.Rows[0].Selected = true;
-                        }
-
-                        // 선택된 그룹의 UI 로드
-                        if (_selectedGroupIndex >= 0)
-                        {
-                            LoadGroupToUI(_selectedGroupIndex);
-                        }
-
-                        // 🔍 디버깅: 로드된 데이터 확인
-                        if (_dieModels.Count > 0)
-                        {
-                            DieModel firstModel = _dieModels[0];
-                            string debugInfo = $"Model: {firstModel.ModelName}\n";
-                            debugInfo += $"DieCount: {firstModel.DieCount}\n";
-                            debugInfo += $"RepRows: {firstModel.ReplicationRows}, RepCols: {firstModel.ReplicationCols}\n";
-                            debugInfo += $"DieLayouts: {firstModel.DieLayouts.Count}\n";
-                            debugInfo += $"InstanceSettings: {firstModel.InstanceSettings.Count}\n";
-                            debugInfo += $"Groups: {firstModel.Groups.Count}\n";
-                            if (firstModel.DieLayouts.Count > 0)
-                            {
-                                debugInfo += $"First DieLayout - Index: {firstModel.DieLayouts[0].Index}, PosX: {firstModel.DieLayouts[0].PositionX}, PosY: {firstModel.DieLayouts[0].PositionY}\n";
-                            }
-                            if (firstModel.InstanceSettings.Count > 0)
-                            {
-                                debugInfo += $"First InstanceSetting - DistY: {firstModel.InstanceSettings[0].DistanceY}\n";
-                            }
-                            MessageManager.ShowNotice(EMessageType.ERROR, debugInfo);
-                        }
-
-                        _isModified = false;
-                        label_DieMapTitle.Text = Path.GetFileNameWithoutExtension(_currentFilePath);
-                        panel_DieMap.Invalidate();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageManager.ShowNotice(EMessageType.ERROR, $"Error loading Die Map Recipe: {ex.Message}");
-                }
-            }
-        }
-
         // ==================== JSON 직렬화 메서드 ====================
         private string SerializeToJson(DieMapRecipe recipe)
         {
@@ -1277,7 +1087,7 @@ namespace SW25.GUI
                 for (int j = 0; j < model.InstanceSettings.Count; j++)
                 {
                     var instanceSetting = model.InstanceSettings[j];
-                    sb.Append($"{indent4}{{ \"DistanceX\": {instanceSetting.DistanceX:F3}, \"DistanceY\": {instanceSetting.DistanceY:F3}, \"OffsetX\": {instanceSetting.OffsetX:F3}, \"OffsetY\": {instanceSetting.OffsetY:F3} }}");
+                    sb.Append($"{indent4}{{ \"Row\": {instanceSetting.Row}, \"Col\": {instanceSetting.Col}, \"DistanceX\": {instanceSetting.DistanceX:F3}, \"DistanceY\": {instanceSetting.DistanceY:F3}, \"OffsetX\": {instanceSetting.OffsetX:F3}, \"OffsetY\": {instanceSetting.OffsetY:F3} }}");
                     if (j < model.InstanceSettings.Count - 1) sb.AppendLine(",");
                     else sb.AppendLine();
                 }
@@ -1295,6 +1105,7 @@ namespace SW25.GUI
                     sb.AppendLine($"{indent4}  \"ColorR\": {group.ColorR},");
                     sb.AppendLine($"{indent4}  \"ColorG\": {group.ColorG},");
                     sb.AppendLine($"{indent4}  \"ColorB\": {group.ColorB},");
+                    sb.AppendLine($"{indent4}  \"InstanceIndex\": {group.InstanceIndex},");
 
                     //    DieBoundingBoxes만 저장 (배열 크기 = ReplicationRows × ReplicationCols × DieLayouts 개수)
                     //  새 필드명 사용 (left, top, right, bottom, modelNo, groupNo)
@@ -1526,11 +1337,13 @@ namespace SW25.GUI
                                 if (objEnd > 0)
                                 {
                                     string objJson = instJson.Substring(objStart, objEnd - objStart + 1);
+                                    int row = ParseIntValue(objJson, "Row");
+                                    int col = ParseIntValue(objJson, "Col");
                                     float distX = ParseFloatValue(objJson, "DistanceX");
                                     float distY = ParseFloatValue(objJson, "DistanceY");
                                     float offsetX = ParseFloatValue(objJson, "OffsetX");
                                     float offsetY = ParseFloatValue(objJson, "OffsetY");
-                                    model.InstanceSettings.Add(new GroupInstanceSettings(distX, distY, offsetX, offsetY));
+                                    model.InstanceSettings.Add(new GroupInstanceSettings(row, col, distX, distY, offsetX, offsetY));
                                 }
 
                                 pos = objEnd + 1;
@@ -1613,6 +1426,29 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// Row/Col 값으로부터 Group 이름 생성 (A1, B1, A2, B2, ... Z99)
+        /// Col: A(0), B(1), C(2), ... Z(25), AA(26), ...
+        /// Row: 1(0), 2(1), 3(2), ...
+        /// </summary>
+        private string GenerateGroupName(int row, int col)
+        {
+            // Col 문자 생성 (A~Z 반복)
+            string colChar = "";
+            int tempCol = col;
+            while (tempCol >= 0)
+            {
+                colChar = (char)('A' + (tempCol % 26)) + colChar;
+                tempCol = tempCol / 26 - 1;
+                if (tempCol < 0) break;
+            }
+
+            // Row 숫자 생성 (1부터 시작)
+            string rowNum = (row + 1).ToString();
+
+            return colChar + rowNum;
+        }
+
+        /// <summary>
         ///  Group 파싱 (Model 파라미터 포함)
         /// </summary>
         private DieGroup ParseGroupFromJson(string groupJson, DieModel model)
@@ -1621,6 +1457,7 @@ namespace SW25.GUI
             {
                 DieGroup group = new DieGroup(0, "");
                 group.Id = ParseIntValue(groupJson, "Id");
+                group.InstanceIndex = ParseIntValue(groupJson, "InstanceIndex");  // 그룹이 속한 Instance 인덱스
 
                 //    이제 Model 레벨의 파라미터를 사용
                 // Group 레벨의 값은 LEGACY 호환성을 위해서만 읽음 (model로 이동됨)
@@ -1638,15 +1475,26 @@ namespace SW25.GUI
                 group.ColorG = ParseIntValue(groupJson, "ColorG");
                 group.ColorB = ParseIntValue(groupJson, "ColorB");
 
-                // Name 파싱 (소문자 "name" 키 사용 - JSON 저장 형식과 일치)
-                int namePos = groupJson.IndexOf("\"name\":");
-                if (namePos >= 0)
+                // Name 파싱 및 자동 생성 (InstanceIndex로부터 Row/Col 계산)
+                // InstanceIndex가 유효하면 자동으로 이름 생성 (A1, B1, A2, B2 등)
+                if (group.InstanceIndex >= 0 && model != null)
                 {
-                    int nameStart = groupJson.IndexOf("\"", namePos + 8) + 1;
-                    int nameEnd = groupJson.IndexOf("\"", nameStart);
-                    if (nameEnd > nameStart)
+                    int row = group.InstanceIndex / model.ReplicationCols;
+                    int col = group.InstanceIndex % model.ReplicationCols;
+                    group.Name = GenerateGroupName(row, col);
+                }
+                else
+                {
+                    // InstanceIndex가 없으면 JSON에서 파싱 (호환성)
+                    int namePos = groupJson.IndexOf("\"name\":");
+                    if (namePos >= 0)
                     {
-                        group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
+                        int nameStart = groupJson.IndexOf("\"", namePos + 8) + 1;
+                        int nameEnd = groupJson.IndexOf("\"", nameStart);
+                        if (nameEnd > nameStart)
+                        {
+                            group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
+                        }
                     }
                 }
 
@@ -1860,7 +1708,7 @@ namespace SW25.GUI
         /// </summary>
         private void Nud_DieCount_ValueChanged(object sender, EventArgs e)
         {
-            // TODO: Phase 3에서 구현 (DataGridView 업데이트)
+            // TODO: (DataGridView 업데이트)
         }
 
         /// <summary>
@@ -1874,7 +1722,7 @@ namespace SW25.GUI
                 return;
             }
 
-            // Phase 7: 현재 Model 검증
+            //  현재 Model 검증
             if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
             {
                 MessageManager.ShowNotice(EMessageType.WARNING, "No model selected.");
@@ -1888,7 +1736,7 @@ namespace SW25.GUI
                 int newDieCount = (int)nud_DieCount.Value;
                 int currentCount = currentModel.DieLayouts.Count;
 
-                // Phase 7: Model 레벨의 DieCount 업데이트
+                //  Model 레벨의 DieCount 업데이트
                 currentModel.DieCount = newDieCount;
 
                 // 데이터 보존 로직
@@ -1911,7 +1759,7 @@ namespace SW25.GUI
                 // 3. 같은 경우: 아무것도 하지 않음 (완벽한 보존)
 
                 // DataGridView 업데이트
-                // Phase 7: Model의 DieLayouts 전달
+                //  Model의 DieLayouts 전달
                 UpdateDieLayoutGrid(selectedGroup, currentModel);
 
                 // Model Settings Grid 업데이트 (Die Count가 변경되었으므로)
@@ -1940,7 +1788,7 @@ namespace SW25.GUI
                 dgv_DieLayout.Rows.Clear();
                 dgv_DieLayout.DataSource = null;
 
-                // Phase 7: Model의 DieLayouts 사용 (group이 아닌)
+                //  Model의 DieLayouts 사용 (group이 아닌)
                 if (model == null || model.DieLayouts == null)
                     return;
 
@@ -1966,7 +1814,7 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    // Phase 7: Model의 DieLayouts 실제 데이터 렌더링
+                    //  Model의 DieLayouts 실제 데이터 렌더링
                     for (int i = 0; i < layoutCount; i++)
                     {
                         DieLayoutData layout = model.DieLayouts[i];
@@ -2256,14 +2104,14 @@ namespace SW25.GUI
 
         // ==================== Group Selection 메서드 ====================
         /// <summary>
-        /// 그룹을 UI에 로드 (Phase 3-T8 +  : GroupSettings Grid 동기화)
+        /// 그룹을 UI에 로드 (GroupSettings Grid 동기화)
         /// </summary>
         private void LoadGroupToUI(int groupIndex)
         {
             if (groupIndex < 0 || groupIndex >= _dieGroups.Count)
                 return;
 
-            // Phase 7: 현재 선택된 Model에서 공통 파라미터 가져오기
+            //  현재 선택된 Model에서 공통 파라미터 가져오기
             if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
                 return;
 
@@ -2274,16 +2122,16 @@ namespace SW25.GUI
             _selectedGroupId = selectedGroup.Id;  // 선택된 그룹 ID 업데이트 (Die 하이라이트용)
 
             // UI 컨트롤에 그룹 데이터 로드
-            // Phase 7: Model 레벨의 공통 파라미터 사용
+            //  Model 레벨의 공통 파라미터 사용
             nud_DieCount.Value = currentModel.DieCount;
             nud_RepRows.Value = currentModel.ReplicationRows;
             nud_RepCols.Value = currentModel.ReplicationCols;
 
             // DataGridView 업데이트
-            // Phase 7: Model의 DieLayouts 전달
+            //  Model의 DieLayouts 전달
             UpdateDieLayoutGrid(selectedGroup, currentModel);
 
-            // Phase 7+: GroupSettings Grid 동기화 (InstanceSettings 표시)
+            //  GroupSettings Grid 동기화 (InstanceSettings 표시)
             UpdateGroupSettingsGrid();
 
             // 화면 업데이트
@@ -2307,13 +2155,13 @@ namespace SW25.GUI
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
 
-                // Phase 7: 현재 Model 검증
+                //  현재 Model 검증
                 if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
                     return;
 
                 DieModel currentModel = _dieModels[_selectedModelIndex];
 
-                // Phase 7+: Model 레벨의 InstanceSettings 정규화 (정규화는 NormalizeInstanceSettings()에서 수행)
+                //  Model 레벨의 InstanceSettings 정규화 (정규화는 NormalizeInstanceSettings()에서 수행)
                 // 여기서는 UI 표시만 수행
                 int expectedInstanceCount = currentModel.ReplicationRows * currentModel.ReplicationCols;
 
@@ -2329,7 +2177,10 @@ namespace SW25.GUI
                     // 기본값으로 패딩 (데이터 손실 방지)
                     while (currentModel.InstanceSettings.Count < expectedInstanceCount)
                     {
-                        currentModel.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
+                        int instanceIndex = currentModel.InstanceSettings.Count;
+                        int row = instanceIndex / currentModel.ReplicationCols;
+                        int col = instanceIndex % currentModel.ReplicationCols;
+                        currentModel.InstanceSettings.Add(new GroupInstanceSettings(row, col, 0f, 0f, 0f, 0f));
                     }
                 }
                 else if (currentModel.InstanceSettings.Count > expectedInstanceCount)
@@ -2341,7 +2192,7 @@ namespace SW25.GUI
                     }
                 }
 
-                // Phase 7+: Model 레벨의 ReplicationRows × ReplicationCols 만큼만 행 생성
+                //  Model 레벨의 ReplicationRows × ReplicationCols 만큼만 행 생성
                 // (그룹 개수와 무관하게 고정된 행 개수만 표시)
                 // 현재 선택된 그룹의 이름을 표시
                 DieGroup selectedGroup = _selectedGroupIndex >= 0 && _selectedGroupIndex < _dieGroups.Count
@@ -2360,14 +2211,19 @@ namespace SW25.GUI
                         // 형식: "instanceIdx"
                         gridRow.Tag = groupInstanceIndex.ToString();
 
-                        // Phase 7: Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
+                        //  Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
                         GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
 
                         // 각 셀에 값 설정
                         // Group Name과 인덱스: "GroupName_Index" 형식 (현재 선택된 그룹)
-                        string groupName = selectedGroup != null ? selectedGroup.Name : "Group";
+                        //string groupName = selectedGroup != null ? selectedGroup.Name : "Group";
                         //gridRow.Cells[0].Value = $"{groupName}_{groupInstanceIndex}";
+                        //gridRow.Cells[0].Value = $"{groupName}";
+
+                        int groupIndex = groupInstanceIndex % _dieGroups.Count;
+                        string groupName = _dieGroups[groupIndex].Name;
                         gridRow.Cells[0].Value = $"{groupName}";
+
                         // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
                         gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
                         // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
@@ -2397,7 +2253,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// Add Group 버튼 클릭 (Phase 3-T7)
+        /// Add Group 버튼 클릭
         /// </summary>
         private void Btn_AddGroup_Click(object sender, EventArgs e)
         {
@@ -2429,7 +2285,7 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// Remove Group 버튼 클릭 (Phase 3-T7)
+        /// Remove Group 버튼 클릭
         /// </summary>
         private void Btn_RemoveGroup_Click(object sender, EventArgs e)
         {
@@ -2663,7 +2519,7 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
             UpdateModelSettingsGrid();
             RefreshGroupListBox();
-            // Phase 7: Model의 DieLayouts 전달
+            //  Model의 DieLayouts 전달
             UpdateDieLayoutGrid(initialGroup, initialModel);
             UpdateGroupSettingsGrid();
             panel_DieMap.Invalidate();
@@ -2830,6 +2686,12 @@ namespace SW25.GUI
                     return;
                 }
 
+                _currentRecipe = recipe;
+                _currentFilePath = filePath;
+                _isModified = false;
+                _selectedGroupIndex = 0;
+                _currentGroupId = _dieGroups.Count;
+
                 // 메모리에 로드: 다중 모델 구조에서 첫 번째 모델의 그룹들을 로드
                 _dieModels.Clear();
                 foreach (var model in recipe.Models)
@@ -2857,12 +2719,6 @@ namespace SW25.GUI
                     _selectedModelIndex = 0;
                 }
 
-                _currentRecipe = recipe;
-                _currentFilePath = filePath;
-                _isModified = false;
-                _selectedGroupIndex = 0;
-                _currentGroupId = _dieGroups.Count;
-
                 // UI 업데이트
                 RefreshGroupListBox();
                 if (_dieGroups.Count > 0)
@@ -2872,7 +2728,7 @@ namespace SW25.GUI
                 }
                 else
                 {
-                    // Phase 7: 그룹이 없는 경우 Model도 null 전달
+                    //  그룹이 없는 경우 Model도 null 전달
                     UpdateDieLayoutGrid(null, null);
                     // NumericUpDown 초기화
                     nud_DieCount.Value = 1;
@@ -2900,6 +2756,44 @@ namespace SW25.GUI
             }
         }
 
+        // ==================== Save/Load 메서드 ====================
+        private void Btn_SaveMap_Click(object sender, EventArgs e)
+        {
+            // 현재 로드된 파일이 없으면 메시지 표시
+            if (string.IsNullOrEmpty(_currentFilePath))
+            {
+                MessageManager.ShowNotice(EMessageType.WARNING, "A file has not been selected. Please load or create a file first.");
+                return;
+            }
+
+            try
+            {
+                // 현재 레시피 데이터 설정
+                _currentRecipe.Name = Path.GetFileNameWithoutExtension(_currentFilePath);
+                _currentRecipe.BaseWidth = _baseWidthMM;
+                _currentRecipe.BaseHeight = _baseHeightMM;
+
+                // 공통 저장 로직 호출
+                SaveCurrentMap();
+                MessageManager.ShowNotice(EMessageType.NOTICE, "The file has been saved.");
+            }
+            catch (Exception ex)
+            {
+                MessageManager.ShowNotice(EMessageType.ERROR, $"Error saving Die Map Recipe: {ex.Message}");
+            }
+        }
+
+        private void Btn_LoadMap_Click(object sender, EventArgs e)
+        {
+            if (listBox_DieMapFiles.SelectedIndex < 0)
+                return;
+
+            string selectedFileName = listBox_DieMapFiles.SelectedItem.ToString();
+            string selectedFilePath = Path.Combine(_dieMapFolderPath, selectedFileName);
+
+            LoadDieMapFile(selectedFilePath);
+
+        }
         /// <summary>
         /// SaveAs 기능 (다른 이름으로 저장)
         /// </summary>
@@ -2929,11 +2823,12 @@ namespace SW25.GUI
             // 4. 현재 경로 변경 및 저장
             _currentFilePath = newFilePath;
             _currentRecipe.Name = Path.GetFileNameWithoutExtension(newFileName);
+            _currentRecipe.BaseWidth = _baseWidthMM;
+            _currentRecipe.BaseHeight = _baseHeightMM;
             SaveCurrentMap();
 
             // 5. UI 업데이트
             UpdateWindowTitle(newFileName);
-            _isModified = false;
         }
 
         /// <summary>
@@ -2956,10 +2851,11 @@ namespace SW25.GUI
                     //  저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
                     NormalizeInstanceSettings(model);
 
-                    //  절대 좌표 계산 및 저장
-                    ComputeAndStoreDieBoundingBoxes(model);
-
+                    // Recipe에 먼저 Model 추가 (CalculateGroupDieBoundingBoxes에서 recipe.Models를 참조하기 위해)
                     _currentRecipe.Models.Add(model);
+
+                    //  절대 좌표 계산 및 저장 (이제 recipe.Models에 model이 있으므로 정상 동작)
+                    ComputeAndStoreDieBoundingBoxes(model);
                 }
 
                 _currentRecipe.CreatedDate = DateTime.Now;
@@ -2981,26 +2877,39 @@ namespace SW25.GUI
         /// <summary>
         ///   모델의 모든 그룹에서 InstanceSettings 개수를 ReplicationRows × ReplicationCols로 정규화
         /// 파일 저장 전에 호출하여 데이터 일관성 보장
+        /// Row/Col 정보를 자동으로 설정
         /// </summary>
         private void NormalizeInstanceSettings(DieModel model)
         {
             if (model == null || model.Groups == null)
                 return;
 
-            // Phase 7+: Model 레벨에서 InstanceSettings 정규화
+            //  Model 레벨에서 InstanceSettings 정규화
             // InstanceSettings 배열 크기 = ReplicationRows × ReplicationCols
             int expectedCount = model.ReplicationRows * model.ReplicationCols;
 
             // Model 레벨 InstanceSettings 정규화
             while (model.InstanceSettings.Count < expectedCount)
             {
-                // 부족한 경우: 기본값(0, 0, 0, 0)으로 추가
-                model.InstanceSettings.Add(new GroupInstanceSettings(0f, 0f, 0f, 0f));
+                // 부족한 경우: Row/Col을 자동으로 계산하여 추가
+                int instanceIndex = model.InstanceSettings.Count;
+                int row = instanceIndex / model.ReplicationCols;
+                int col = instanceIndex % model.ReplicationCols;
+                model.InstanceSettings.Add(new GroupInstanceSettings(row, col, 0f, 0f, 0f, 0f));
             }
             while (model.InstanceSettings.Count > expectedCount)
             {
                 // 초과한 경우: 제거
                 model.InstanceSettings.RemoveAt(model.InstanceSettings.Count - 1);
+            }
+
+            // 기존 InstanceSettings의 Row/Col도 업데이트
+            for (int i = 0; i < model.InstanceSettings.Count; i++)
+            {
+                int row = i / model.ReplicationCols;
+                int col = i % model.ReplicationCols;
+                model.InstanceSettings[i].Row = row;
+                model.InstanceSettings[i].Col = col;
             }
 
             //   수정: 이제 DieGroup에는 InstanceSettings, ReplicationRows, ReplicationCols가 없음
@@ -3028,7 +2937,7 @@ namespace SW25.GUI
                 group.DieBoundingBoxes = boundingBoxes;
 
                 System.Diagnostics.Debug.WriteLine(
-                    $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: {boundingBoxes.Count} Die BoundingBoxes computed and stored");
+                    $"Model {model.ModelIndex}, Group {group.Id}: {boundingBoxes.Count} Die BoundingBoxes computed and stored");
             }
         }
 
@@ -3055,7 +2964,7 @@ namespace SW25.GUI
                 {
                     group.DieBoundingBoxes = computedBoxes;
                     System.Diagnostics.Debug.WriteLine(
-                        $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes synchronized (loaded:{group.DieBoundingBoxes.Count}, computed:{computedBoxes.Count})");
+                        $" Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes synchronized (loaded:{group.DieBoundingBoxes.Count}, computed:{computedBoxes.Count})");
                 }
                 else
                 {
@@ -3082,7 +2991,7 @@ namespace SW25.GUI
                     {
                         group.DieBoundingBoxes = computedBoxes;
                         System.Diagnostics.Debug.WriteLine(
-                            $"[Phase 6] Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes mismatch detected, updated to computed values");
+                            $" Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes mismatch detected, updated to computed values");
                     }
                 }
             }
@@ -3147,7 +3056,7 @@ namespace SW25.GUI
             nud_ModelCount.Value = _dieModels.Count;
             UpdateModelSettingsGrid();
             RefreshGroupListBox();
-            // Phase 7: Model의 DieLayouts 전달
+            //  Model의 DieLayouts 전달
             UpdateDieLayoutGrid(initialGroup, initialModel);
             UpdateGroupSettingsGrid();
             panel_DieMap.Invalidate();
@@ -3322,12 +3231,12 @@ namespace SW25.GUI
                 {
                     DieGroup selectedGroup = _dieGroups[0];
 
-                    // Phase 7: UI 컨트롤 갱신 - Model 레벨의 값 사용
+                    //  UI 컨트롤 갱신 - Model 레벨의 값 사용
                     nud_DieCount.Value = selectedModel.DieCount;
                     nud_RepRows.Value = selectedModel.ReplicationRows;
                     nud_RepCols.Value = selectedModel.ReplicationCols;
 
-                    // Phase 7: DataGridView 갱신 - Model 전달
+                    //  DataGridView 갱신 - Model 전달
                     UpdateDieLayoutGrid(selectedGroup, selectedModel);
                     UpdateGroupSettingsGrid();
 
@@ -3375,7 +3284,11 @@ namespace SW25.GUI
                 // 새로운 인스턴스 추가 (기본값으로 초기화)
                 for (int i = currentInstanceCount; i < newInstanceCount; i++)
                 {
+                    int row = i / model.ReplicationCols;
+                    int col = i % model.ReplicationCols;
                     var newSetting = new GroupInstanceSettings(
+                        row,
+                        col,
                         lastDistanceX,
                         lastDistanceY,
                         lastOffsetX,

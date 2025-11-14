@@ -1211,6 +1211,9 @@ namespace SW25.GUI
                                     _currentGroupId++;
                                 }
 
+                                // Phase 7+: 로드 후 InstanceSettings 정규화 (데이터 일관성 보장)
+                                NormalizeInstanceSettings(newModel);
+
                                 _dieModels.Add(newModel);
                             }
                         }
@@ -2430,6 +2433,9 @@ namespace SW25.GUI
             // DataGridView 업데이트
             // Phase 7: Model의 DieLayouts 전달
             UpdateDieLayoutGrid(selectedGroup, currentModel);
+
+            // Phase 7+: GroupSettings Grid 동기화 (InstanceSettings 표시)
+            UpdateGroupSettingsGrid();
 
             // 화면 업데이트
             panel_DieMap.Invalidate();

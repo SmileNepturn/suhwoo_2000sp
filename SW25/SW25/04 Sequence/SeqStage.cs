@@ -757,8 +757,11 @@ namespace SW25.Sequence
                     {
                         // 횟수 남았으면반복 동작
                         // 횟수 완료 하였으면 창 띄우고 대기
-                        if (_data.PadLoopIndex < _data.Para.LoopCnt)
-                        { _workStep = 100; }
+                        if (_data.PadLoopIndex <= _data.Para.LoopCnt)
+                        {
+                            _Log($"[WORK] Pad loop count:{_data.PadLoopIndex}/{_data.Para.LoopCnt}");
+                            _workStep = 100;
+                        }
                         else { _workStep++; }
                         break;
                     }

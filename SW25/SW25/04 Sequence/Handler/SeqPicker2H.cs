@@ -57,6 +57,8 @@ namespace SW25.Sequence
         private bool _bDirFlag = false;             // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
 
 
+
+
         // 연계된  module 참조용
         private SeqDryer _pSeqDryer;              // Dryer 참조용
         private SeqStage _pSeqStage1;               // Stage 1
@@ -97,6 +99,8 @@ namespace SW25.Sequence
         // 각종 변수 초기화
         public void Initialize()
         {
+            _myStripData = StripMgr.GetStripData((int)_seq);
+
             _ioPickerVacuum = IoUnitManager.Get(EIoUnitID.PICKER2_VACUUM);      // Pickker 2 진공 흡착
             _ioPickerEject = IoUnitManager.Get(EIoUnitID.PICKER2_EJECT);        // Pickker 2 진공 파기
             _ioBTCleanSwing = IoUnitManager.Get(EIoUnitID.PICKER2_BTM_SWING);   // Picker 2 Bottom Cleaner Swing Cylinder

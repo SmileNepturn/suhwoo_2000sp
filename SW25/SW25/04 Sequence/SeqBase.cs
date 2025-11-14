@@ -109,6 +109,11 @@ namespace SW25.Sequence
         protected Dictionary<EIoUnitID, EIoUnitStatus> _ioLast = new Dictionary<EIoUnitID, EIoUnitStatus>();
 
 
+        // 시퀀스에서 사용하는 Strip Data
+        protected CStripData _myStripData;            // 현재 Module에서 가지고 있는 Strip 정보
+        protected CStripItem _myStripItem;            // 현재 modul에서 처리중인 Strip 데이터
+
+
         /// <summary>
         /// 유닛 함수의 완료 상태
         /// </summary>

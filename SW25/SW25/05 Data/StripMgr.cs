@@ -119,6 +119,13 @@ namespace SW25
             MakeInnerID();
         }
 
+
+        //// 
+        //public bool IsValid()
+        //{
+
+        //}
+
         // 가지고 있는 내용을 모두 초기화 한다.
         public void Clear()
         {
@@ -409,7 +416,7 @@ namespace SW25
                 }
             }
 
-            return new CStripItem();                        // 기본값 회신
+            return null;    // new CStripItem();                        // 기본값 회신
         }
 
 
@@ -435,7 +442,7 @@ namespace SW25
                 }
                 else
                 {
-                    // 이미 기존에 조내하는 데이터라면,
+                    // 이미 기존에  존재하는 데이터라면,
                     return dicStripData[newItem.InnerID];           // 기존 데이터를 회신
                 }
             }

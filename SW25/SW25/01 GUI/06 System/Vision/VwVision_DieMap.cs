@@ -2494,6 +2494,11 @@ namespace SW25.GUI
 
                 // Phase 7+: Model 레벨의 ReplicationRows × ReplicationCols 만큼만 행 생성
                 // (그룹 개수와 무관하게 고정된 행 개수만 표시)
+                // 현재 선택된 그룹의 이름을 표시
+                DieGroup selectedGroup = _selectedGroupIndex >= 0 && _selectedGroupIndex < _dieGroups.Count
+                    ? _dieGroups[_selectedGroupIndex]
+                    : null;
+
                 int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
                 for (int row = 0; row < currentModel.ReplicationRows; row++)
                 {
@@ -2510,8 +2515,9 @@ namespace SW25.GUI
                         GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
 
                         // 각 셀에 값 설정
-                        // Instance Name: "Instance_Index" 형식 (모든 그룹이 공유)
-                        gridRow.Cells[0].Value = $"Instance_{groupInstanceIndex}";
+                        // Group Name과 인덱스: "GroupName_Index" 형식 (현재 선택된 그룹)
+                        string groupName = selectedGroup != null ? selectedGroup.Name : "Group";
+                        gridRow.Cells[0].Value = $"{groupName}_{groupInstanceIndex}";
                         // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
                         gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
                         // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y

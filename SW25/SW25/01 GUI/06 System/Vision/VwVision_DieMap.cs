@@ -2991,6 +2991,17 @@ namespace SW25.GUI
                     ValidateAndSyncDieBoundingBoxes(model);
 
                     _dieModels.Add(model);
+
+                    // ✦ FIX: JSON 로드 후 model.DieLayouts를 group.DieLayouts로 동기화
+                    // 렌더링 메서드(Panel_DieMap_Paint)에서 group.DieLayouts를 사용하므로,
+                    // Model 레벨의 DieLayouts를 각 Group으로 복사해야 화면에 그려짐
+                    if (model.Groups != null && model.Groups.Count > 0 && model.DieLayouts != null)
+                    {
+                        foreach (var group in model.Groups)
+                        {
+                            group.DieLayouts = model.DieLayouts;
+                        }
+                    }
                 }
 
                 // 첫 번째 모델을 선택

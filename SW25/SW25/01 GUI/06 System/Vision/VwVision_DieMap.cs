@@ -773,14 +773,12 @@ namespace SW25.GUI
             }
 
             // Replication offset (mm) → Pixel (각 인스턴스의 개별 Distance 사용)
-            //   수정 (2025-11-13): ReplicationDistanceX/Y 필드 제거, 기본값 10f 직접 사용
             float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : 10f;
             float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : 10f;
             int repPixelX = (int)(repCol * distanceX * scale);
             int repPixelY = (int)(repRow * distanceY * scale);
 
             // 인스턴스 Offset (mm) → Pixel (각 인스턴스의 개별 Offset 사용)
-            //   수정: DieModel에는 OffsetX/Y가 없으므로 기본값 0f 사용
             float offsetX = (instanceSettings != null) ? instanceSettings.OffsetX : 0f;
             float offsetY = (instanceSettings != null) ? instanceSettings.OffsetY : 0f;
             int offsetPixelX = (int)(offsetX * scale);
@@ -1427,25 +1425,23 @@ namespace SW25.GUI
 
         /// <summary>
         /// Row/Col 값으로부터 Group 이름 생성 (A1, B1, A2, B2, ... Z99)
-        /// Col: A(0), B(1), C(2), ... Z(25), AA(26), ...
-        /// Row: 1(0), 2(1), 3(2), ...
+        /// Row: A(0), B(1), C(2), ... Z(25), AA(26), ...
+        /// Col: 1(0), 2(1), 3(2), ...
         /// </summary>
         private string GenerateGroupName(int row, int col)
         {
-            // Col 문자 생성 (A~Z 반복)
-            string colChar = "";
-            int tempCol = col;
-            while (tempCol >= 0)
+            // Row 문자 생성 (A~Z 반복)
+            string rowChar = "";
+            int tempRow = row;
+            while (tempRow >= 0)
             {
-                colChar = (char)('A' + (tempCol % 26)) + colChar;
-                tempCol = tempCol / 26 - 1;
-                if (tempCol < 0) break;
+                rowChar = (char)('A' + (tempRow % 26)) + rowChar;
+                tempRow = tempRow / 26 - 1;
+                if (tempRow < 0) break;
             }
-
-            // Row 숫자 생성 (1부터 시작)
-            string rowNum = (row + 1).ToString();
-
-            return colChar + rowNum;
+            // Col 숫자 생성 (1부터 시작)
+            string colNum = (col + 1).ToString();
+            return rowChar + colNum;
         }
 
         /// <summary>
@@ -1475,26 +1471,14 @@ namespace SW25.GUI
                 group.ColorG = ParseIntValue(groupJson, "ColorG");
                 group.ColorB = ParseIntValue(groupJson, "ColorB");
 
-                // Name 파싱 및 자동 생성 (InstanceIndex로부터 Row/Col 계산)
-                // InstanceIndex가 유효하면 자동으로 이름 생성 (A1, B1, A2, B2 등)
-                if (group.InstanceIndex >= 0 && model != null)
+                int namePos = groupJson.IndexOf("\"name\":");
+                if (namePos >= 0)
                 {
-                    int row = group.InstanceIndex / model.ReplicationCols;
-                    int col = group.InstanceIndex % model.ReplicationCols;
-                    group.Name = GenerateGroupName(row, col);
-                }
-                else
-                {
-                    // InstanceIndex가 없으면 JSON에서 파싱 (호환성)
-                    int namePos = groupJson.IndexOf("\"name\":");
-                    if (namePos >= 0)
+                    int nameStart = groupJson.IndexOf("\"", namePos + 7) + 1;
+                    int nameEnd = groupJson.IndexOf("\"", nameStart);
+                    if (nameEnd > nameStart)
                     {
-                        int nameStart = groupJson.IndexOf("\"", namePos + 8) + 1;
-                        int nameEnd = groupJson.IndexOf("\"", nameStart);
-                        if (nameEnd > nameStart)
-                        {
-                            group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
-                        }
+                        group.Name = groupJson.Substring(nameStart, nameEnd - nameStart);
                     }
                 }
 
@@ -2215,13 +2199,9 @@ namespace SW25.GUI
                         GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
 
                         // 각 셀에 값 설정
-                        // Group Name과 인덱스: "GroupName_Index" 형식 (현재 선택된 그룹)
-                        //string groupName = selectedGroup != null ? selectedGroup.Name : "Group";
-                        //gridRow.Cells[0].Value = $"{groupName}_{groupInstanceIndex}";
-                        //gridRow.Cells[0].Value = $"{groupName}";
-
-                        int groupIndex = groupInstanceIndex % _dieGroups.Count;
-                        string groupName = _dieGroups[groupIndex].Name;
+                        // 동적 이름 생성 (예: A1, A2, ..., B1, B2, ...)
+                        string groupName = GenerateGroupName(row, col);
+                        
                         gridRow.Cells[0].Value = $"{groupName}";
 
                         // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
@@ -2417,9 +2397,53 @@ namespace SW25.GUI
                 {
                     DieModel currentModel = _dieModels[_selectedModelIndex];
 
+                    int newRepRows = (int)nud_RepRows.Value;
+                    int newRepCols = (int)nud_RepCols.Value;
+                    int newExpectedCount = newRepRows * newRepCols;
+
                     // nud_RepRows와 nud_RepCols 값으로 모델 설정 업데이트
-                    currentModel.ReplicationRows = (int)nud_RepRows.Value;
-                    currentModel.ReplicationCols = (int)nud_RepCols.Value;
+                    currentModel.ReplicationRows = newRepRows;
+                    currentModel.ReplicationCols = newRepCols;
+
+                    // ===== 새로운 그룹 인스턴스 생성 로직 =====
+                    // 현재 _dieGroups 개수와 필요한 개수 비교
+                    int currentGroupCount = _dieGroups.Count;
+
+                    // 그룹 개수가 부족하면 새로운 그룹 생성
+                    if (currentGroupCount < newExpectedCount)
+                    {
+                        for (int i = currentGroupCount; i < newExpectedCount; i++)
+                        {
+                            // 새로운 그룹 생성 (기본 그룹을 복제하거나 새로 생성)
+                            int row = i / newRepCols;
+                            int col = i % newRepCols;
+                            string newGroupName = GenerateGroupName(row, col);
+
+                            DieGroup newGroup = new DieGroup(_currentGroupId, newGroupName);
+                            newGroup.InstanceIndex = i;  // 인스턴스 인덱스 설정
+
+                            // 기본 그룹의 속성 복제 (선택된 그룹 기준)
+                            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < _dieGroups.Count)
+                            {
+                                DieGroup baseGroup = _dieGroups[_selectedGroupIndex];
+                                newGroup.Origin = baseGroup.Origin;
+                                newGroup.Color = baseGroup.Color;
+                                // DieBoundingBoxes는 계산 후 설정되므로 여기서는 초기화만 함
+                            }
+
+                            _dieGroups.Add(newGroup);
+                            _currentGroupId++;
+                        }
+                    }
+                    // 그룹이 초과되면 제거 (선택적 - 필요에 따라 구현)
+                    else if (currentGroupCount > newExpectedCount)
+                    {
+                        // 초과분 제거 (뒤에서부터 제거)
+                        while (_dieGroups.Count > newExpectedCount)
+                        {
+                            _dieGroups.RemoveAt(_dieGroups.Count - 1);
+                        }
+                    }
                 }
 
                 // 그룹 설정 업데이트 (GroupSettings Grid 재생성 - 모든 그룹 표시)

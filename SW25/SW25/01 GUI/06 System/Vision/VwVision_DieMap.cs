@@ -115,7 +115,7 @@ namespace SW25.GUI
                 Name = name;
                 Origin = new Point(0, 0);
                 InstanceIndex = 0;
-                Color = GetRandomGroupColor(id);
+                Color = Color.White;  // 모든 그룹을 흰색으로 초기화
                 DieBoundingBoxes = new List<DieBoundingBox>();  // 절대 좌표 초기화
             }
 
@@ -1445,6 +1445,60 @@ namespace SW25.GUI
         }
 
         /// <summary>
+        /// _dieGroups 배열을 expectedCount 크기로 재구성
+        /// 기존 그룹은 모두 제거 후, 처음부터 expectedCount만큼 생성
+        /// Btn_UpdateGroupCount_Click()과 SaveCurrentMap()에서 공용으로 사용
+        /// </summary>
+        private void SyncDieGroupsToExpectedCount(int expectedCount)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                $"[SyncDieGroupsToExpectedCount] START - _dieGroups.Count: {_dieGroups.Count} → Expected: {expectedCount}");
+
+            // RepCols 가져오기 (현재 선택된 모델에서)
+            int repCols = 1;
+            if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
+            {
+                repCols = _dieModels[_selectedModelIndex].ReplicationCols;
+            }
+
+            // 기존 그룹 저장 (속성 복사용)
+            DieGroup baseGroup = _dieGroups.Count > 0 ? _dieGroups[0] : null;
+
+            // Step 1: _dieGroups 초기화
+            _dieGroups.Clear();
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[SyncDieGroupsToExpectedCount] _dieGroups 초기화 완료");
+
+            // Step 2: expectedCount만큼 새로운 그룹 생성
+            for (int i = 0; i < expectedCount; i++)
+            {
+                int row = i / repCols;
+                int col = i % repCols;
+                string groupName = GenerateGroupName(row, col);
+
+                DieGroup newGroup = new DieGroup(_currentGroupId, groupName);
+                newGroup.InstanceIndex = i;
+
+                // 기본 속성을 원본 그룹에서 복사
+                if (baseGroup != null)
+                {
+                    newGroup.Origin = baseGroup.Origin;
+                    newGroup.Color = baseGroup.Color;              
+                }
+
+                _dieGroups.Add(newGroup);
+                _currentGroupId++;
+
+                System.Diagnostics.Debug.WriteLine(
+                    $"[SyncDieGroupsToExpectedCount] 그룹 생성: [{i}] {groupName} (ID: {newGroup.Id})");
+            }
+
+            System.Diagnostics.Debug.WriteLine(
+                $"[SyncDieGroupsToExpectedCount] COMPLETE - _dieGroups.Count: {_dieGroups.Count}");
+        }
+
+        /// <summary>
         ///  Group 파싱 (Model 파라미터 포함)
         /// </summary>
         private DieGroup ParseGroupFromJson(string groupJson, DieModel model)
@@ -2405,45 +2459,8 @@ namespace SW25.GUI
                     currentModel.ReplicationRows = newRepRows;
                     currentModel.ReplicationCols = newRepCols;
 
-                    // ===== 새로운 그룹 인스턴스 생성 로직 =====
-                    // 현재 _dieGroups 개수와 필요한 개수 비교
-                    int currentGroupCount = _dieGroups.Count;
-
-                    // 그룹 개수가 부족하면 새로운 그룹 생성
-                    if (currentGroupCount < newExpectedCount)
-                    {
-                        for (int i = currentGroupCount; i < newExpectedCount; i++)
-                        {
-                            // 새로운 그룹 생성 (기본 그룹을 복제하거나 새로 생성)
-                            int row = i / newRepCols;
-                            int col = i % newRepCols;
-                            string newGroupName = GenerateGroupName(row, col);
-
-                            DieGroup newGroup = new DieGroup(_currentGroupId, newGroupName);
-                            newGroup.InstanceIndex = i;  // 인스턴스 인덱스 설정
-
-                            // 기본 그룹의 속성 복제 (선택된 그룹 기준)
-                            if (_selectedGroupIndex >= 0 && _selectedGroupIndex < _dieGroups.Count)
-                            {
-                                DieGroup baseGroup = _dieGroups[_selectedGroupIndex];
-                                newGroup.Origin = baseGroup.Origin;
-                                newGroup.Color = baseGroup.Color;
-                                // DieBoundingBoxes는 계산 후 설정되므로 여기서는 초기화만 함
-                            }
-
-                            _dieGroups.Add(newGroup);
-                            _currentGroupId++;
-                        }
-                    }
-                    // 그룹이 초과되면 제거 (선택적 - 필요에 따라 구현)
-                    else if (currentGroupCount > newExpectedCount)
-                    {
-                        // 초과분 제거 (뒤에서부터 제거)
-                        while (_dieGroups.Count > newExpectedCount)
-                        {
-                            _dieGroups.RemoveAt(_dieGroups.Count - 1);
-                        }
-                    }
+                    // ===== 공통 함수 호출: _dieGroups를 newExpectedCount 크기로 동기화 =====
+                    SyncDieGroupsToExpectedCount(newExpectedCount);
                 }
 
                 // 그룹 설정 업데이트 (GroupSettings Grid 재생성 - 모든 그룹 표시)
@@ -2455,6 +2472,11 @@ namespace SW25.GUI
                 // 화면 업데이트
                 _isModified = true;
                 panel_DieMap.Invalidate();
+
+                // ===== 디버그: 실제 그룹 개수 로깅 =====
+                System.Diagnostics.Debug.WriteLine(
+                    $"[Btn_UpdateGroupCount_Click] Complete - _dieGroups.Count: {_dieGroups.Count}, " +
+                    $"Expected: {(int)nud_RepRows.Value * (int)nud_RepCols.Value}");
             }
             catch (Exception ex)
             {
@@ -2866,6 +2888,28 @@ namespace SW25.GUI
                 {
                     MessageManager.ShowNotice(EMessageType.WARNING, "The save path has not been set.");
                     return;
+                }
+
+                // ===== 핵심 수정: Replication 설정에 따라 _dieGroups와 model.Groups 동기화 =====
+                // UI에서 그룹을 추가/삭제했을 때, _dieGroups는 업데이트되지만 model.Groups는 업데이트되지 않음
+                // 저장 전에 반드시 동기화해야 함
+                if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
+                {
+                    DieModel currentModel = _dieModels[_selectedModelIndex];
+                    int expectedGroupCount = currentModel.ReplicationRows * currentModel.ReplicationCols;
+
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[SaveCurrentMap] BEFORE Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}, Expected: {expectedGroupCount}");
+
+                    // === Step 1: 공통 함수를 사용하여 _dieGroups를 expectedGroupCount로 동기화 ===
+                    SyncDieGroupsToExpectedCount(expectedGroupCount);
+
+                    // === Step 2: _dieGroups를 model.Groups에 복사 ===
+                    currentModel.Groups.Clear();
+                    currentModel.Groups.AddRange(_dieGroups);
+
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[SaveCurrentMap] AFTER Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}");
                 }
 
                 // Recipe에 현재 Model 및 그룹 정보 복사

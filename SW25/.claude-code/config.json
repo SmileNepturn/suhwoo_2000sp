@@ -1,0 +1,17 @@
+{
+  "git": {
+    "autoCommit": false,
+    "commitMessage": "커밋은 사용자가 명시적으로 요청할 때만 수행합니다."
+  },
+  "description": "Claude Code 글로벌 설정",
+  "settings": {
+    "autoCommit": {
+      "enabled": false,
+      "reason": "사용자가 명시적으로 요청하지 않는 한 자동으로 커밋하지 않음"
+    },
+    "gitOperations": {
+      "requireExplicitApproval": true,
+      "description": "모든 git 작업(커밋, 푸시 등)은 사용자의 명시적 요청이 필요함"
+    }
+  }
+}

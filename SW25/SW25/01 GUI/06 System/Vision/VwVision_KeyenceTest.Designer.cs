@@ -107,7 +107,7 @@ namespace SW25.GUI
             this._cmbCommands.Name = "_cmbCommands";
             this._cmbCommands.Size = new System.Drawing.Size(313, 33);
             this._cmbCommands.TabIndex = 1;
-            this._cmbCommands.SelectedIndexChanged += new System.EventHandler(this.CmbCommands_SelectedIndexChanged);
+            this._cmbCommands.SelectedIndexChanged += new System.EventHandler(this.Cmb_Commands_SelectedIndexChanged);
             // 
             // _txtParameters
             // 

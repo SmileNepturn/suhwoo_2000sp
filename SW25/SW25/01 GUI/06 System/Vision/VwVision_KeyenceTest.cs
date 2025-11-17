@@ -15,8 +15,9 @@ namespace SW25.GUI
     public partial class VwVision_KeyenceTest : UserControl, IViewControl
     {
         private KeyenceVisionManager _keyenceManager;
-        private Timer _statusTimer;
+        private Timer _timerStatus;
         private bool _isConnected = false;
+        private bool _isOperationInProgress = false;
         private List<CommandInfo> _commandList;
 
         public VwVision_KeyenceTest()
@@ -25,6 +26,7 @@ namespace SW25.GUI
             InitializeCommandList();
             InitializeKeyenceManager();
             InitializeTimer();
+            InitializeEventHandlers();
         }
 
         private void InitializeCommandList()
@@ -82,17 +84,40 @@ namespace SW25.GUI
 
         private void InitializeTimer()
         {
-            _statusTimer = new Timer();
-            _statusTimer.Interval = 1000; // Check status every 1 second
-            _statusTimer.Tick += StatusTimer_Tick;
+            _timerStatus = new Timer();
+            _timerStatus.Interval = 1000; // Check status every 1 second
+            _timerStatus.Tick += TimerStatus_Tick;
         }
 
-        private async void BtnConnect_Click(object sender, EventArgs e)
+        private void InitializeEventHandlers()
         {
+            // Connect/Disconnect buttons
+            _btnConnect.Click += Btn_Connect_Click;
+            _btnDisconnect.Click += Btn_Disconnect_Click;
+
+            // Command buttons
+            _btnSendCommand.Click += Btn_SendCommand_Click;
+            _btnTrigger.Click += Btn_Trigger_Click;
+            _btnGetStatus.Click += Btn_GetStatus_Click;
+            _btnResetError.Click += Btn_ResetError_Click;
+
+            // Log button
+            _btnClearLog.Click += Btn_ClearLog_Click;
+
+            // Command combo box
+            _cmbCommands.SelectedIndexChanged += Cmb_Commands_SelectedIndexChanged;
+        }
+
+        private async void Btn_Connect_Click(object sender, EventArgs e)
+        {
+            if (_isOperationInProgress) return;
+
             try
             {
+                _isOperationInProgress = true;
                 _progressBar.Visible = true;
                 _btnConnect.Enabled = false;
+                _btnDisconnect.Enabled = false;
 
                 string ipAddress = _txtIpAddress.Text.Trim();
                 int port = int.Parse(_txtPort.Text.Trim());
@@ -118,7 +143,7 @@ namespace SW25.GUI
                     _lblConnectionStatus.ForeColor = Color.Green;
                     _btnConnect.Enabled = false;
                     _btnDisconnect.Enabled = true;
-                    _statusTimer.Start();
+                    _timerStatus.Start();
 
                     AddLog("Connection successful!");
 
@@ -142,15 +167,16 @@ namespace SW25.GUI
             }
             finally
             {
+                _isOperationInProgress = false;
                 _progressBar.Visible = false;
             }
         }
 
-        private void BtnDisconnect_Click(object sender, EventArgs e)
+        private void Btn_Disconnect_Click(object sender, EventArgs e)
         {
             try
             {
-                _statusTimer.Stop();
+                _timerStatus.Stop();
                 _keyenceManager?.Disconnect();
                 _isConnected = false;
 
@@ -167,8 +193,9 @@ namespace SW25.GUI
             }
         }
 
-        private async void BtnSendCommand_Click(object sender, EventArgs e)
+        private async void Btn_SendCommand_Click(object sender, EventArgs e)
         {
+            if (_isOperationInProgress) return;
             if (!_isConnected)
             {
                 AddLog("Error: Keyence is not connected.");
@@ -177,6 +204,9 @@ namespace SW25.GUI
 
             try
             {
+                _isOperationInProgress = true;
+                _btnSendCommand.Enabled = false;
+
                 if (_cmbCommands.SelectedIndex < 0)
                 {
                     AddLog("Error: Please select a command.");
@@ -210,14 +240,23 @@ namespace SW25.GUI
             {
                 AddLog($"Command Send Error: {ex.Message}");
             }
+            finally
+            {
+                _isOperationInProgress = false;
+                _btnSendCommand.Enabled = true;
+            }
         }
 
-        private async void BtnTrigger_Click(object sender, EventArgs e)
+        private async void Btn_Trigger_Click(object sender, EventArgs e)
         {
+            if (_isOperationInProgress) return;
             if (!_isConnected) return;
 
             try
             {
+                _isOperationInProgress = true;
+                _btnTrigger.Enabled = false;
+
                 AddLog("Executing Trigger...");
                 bool result = await _keyenceManager.TriggerInspectionAsync();
                 AddLog($"Trigger Result: {(result ? "Success" : "Failed")} - {_keyenceManager.StatusMessage}");
@@ -226,14 +265,23 @@ namespace SW25.GUI
             {
                 AddLog($"Trigger Error: {ex.Message}");
             }
+            finally
+            {
+                _isOperationInProgress = false;
+                _btnTrigger.Enabled = true;
+            }
         }
 
-        private async void BtnGetStatus_Click(object sender, EventArgs e)
+        private async void Btn_GetStatus_Click(object sender, EventArgs e)
         {
+            if (_isOperationInProgress) return;
             if (!_isConnected) return;
 
             try
             {
+                _isOperationInProgress = true;
+                _btnGetStatus.Enabled = false;
+
                 AddLog("Getting Status...");
                 string status = await _keyenceManager.GetControllerStatusAsync();
                 AddLog($"Controller Status: {status}");
@@ -242,14 +290,23 @@ namespace SW25.GUI
             {
                 AddLog($"Status Query Error: {ex.Message}");
             }
+            finally
+            {
+                _isOperationInProgress = false;
+                _btnGetStatus.Enabled = true;
+            }
         }
 
-        private async void BtnResetError_Click(object sender, EventArgs e)
+        private async void Btn_ResetError_Click(object sender, EventArgs e)
         {
+            if (_isOperationInProgress) return;
             if (!_isConnected) return;
 
             try
             {
+                _isOperationInProgress = true;
+                _btnResetError.Enabled = false;
+
                 AddLog("Executing Error Reset...");
                 bool result = await _keyenceManager.ResetErrorAsync();
                 AddLog($"Error Reset Result: {(result ? "Success" : "Failed")} - {_keyenceManager.StatusMessage}");
@@ -258,14 +315,19 @@ namespace SW25.GUI
             {
                 AddLog($"Error Reset Error: {ex.Message}");
             }
+            finally
+            {
+                _isOperationInProgress = false;
+                _btnResetError.Enabled = true;
+            }
         }
 
-        private void BtnClearLog_Click(object sender, EventArgs e)
+        private void Btn_ClearLog_Click(object sender, EventArgs e)
         {
             _txtLog.Clear();
         }
 
-        private void CmbCommands_SelectedIndexChanged(object sender, EventArgs e)
+        private void Cmb_Commands_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_cmbCommands.SelectedIndex >= 0)
             {
@@ -274,7 +336,7 @@ namespace SW25.GUI
             }
         }
 
-        private async void StatusTimer_Tick(object sender, EventArgs e)
+        private async void TimerStatus_Tick(object sender, EventArgs e)
         {
             if (_isConnected && _keyenceManager != null)
             {
@@ -288,7 +350,7 @@ namespace SW25.GUI
                         _lblConnectionStatus.ForeColor = Color.Red;
                         _btnConnect.Enabled = true;
                         _btnDisconnect.Enabled = false;
-                        _statusTimer.Stop();
+                        _timerStatus.Stop();
                         AddLog("Connection has been lost.");
                     }
                 }
@@ -337,7 +399,7 @@ namespace SW25.GUI
         {
             try
             {
-                _statusTimer?.Stop();
+                _timerStatus?.Stop();
                 _keyenceManager?.Disconnect();
             }
             catch (Exception ex)
@@ -350,8 +412,8 @@ namespace SW25.GUI
         {
             try
             {
-                _statusTimer?.Stop();
-                _statusTimer?.Dispose();
+                _timerStatus?.Stop();
+                _timerStatus?.Dispose();
                 _keyenceManager?.Dispose();
             }
             catch (Exception ex)

@@ -181,7 +181,8 @@ namespace SW25.GUI
             this._btnDisconnect.TabIndex = 525;
             this._btnDisconnect.Text = "Disconnect";
             this._btnDisconnect.UseVisualStyleBackColor = false;
-            // 
+            this._btnDisconnect.Click += new System.EventHandler(this.Btn_Disconnect_Click);
+            //
             // _btnConnect
             // 
             this._btnConnect.BackColor = System.Drawing.Color.LightGray;
@@ -197,7 +198,8 @@ namespace SW25.GUI
             this._btnConnect.TabIndex = 525;
             this._btnConnect.Text = "Connect";
             this._btnConnect.UseVisualStyleBackColor = false;
-            // 
+            this._btnConnect.Click += new System.EventHandler(this.Btn_Connect_Click);
+            //
             // label1
             // 
             this.label1.BackColor = System.Drawing.Color.DarkGray;
@@ -270,7 +272,8 @@ namespace SW25.GUI
             this._btnClearLog.TabIndex = 525;
             this._btnClearLog.Text = "Clear Log";
             this._btnClearLog.UseVisualStyleBackColor = false;
-            // 
+            this._btnClearLog.Click += new System.EventHandler(this.Btn_ClearLog_Click);
+            //
             // label5
             // 
             this.label5.BackColor = System.Drawing.Color.DimGray;
@@ -320,7 +323,8 @@ namespace SW25.GUI
             this._btnResetError.TabIndex = 525;
             this._btnResetError.Text = "Error Reset";
             this._btnResetError.UseVisualStyleBackColor = false;
-            // 
+            this._btnResetError.Click += new System.EventHandler(this.Btn_ResetError_Click);
+            //
             // _btnGetStatus
             // 
             this._btnGetStatus.BackColor = System.Drawing.Color.LightGray;
@@ -336,7 +340,8 @@ namespace SW25.GUI
             this._btnGetStatus.TabIndex = 525;
             this._btnGetStatus.Text = "Get Status";
             this._btnGetStatus.UseVisualStyleBackColor = false;
-            // 
+            this._btnGetStatus.Click += new System.EventHandler(this.Btn_GetStatus_Click);
+            //
             // _btnTrigger
             // 
             this._btnTrigger.BackColor = System.Drawing.Color.LightGray;
@@ -352,7 +357,8 @@ namespace SW25.GUI
             this._btnTrigger.TabIndex = 525;
             this._btnTrigger.Text = "Trigger";
             this._btnTrigger.UseVisualStyleBackColor = false;
-            // 
+            this._btnTrigger.Click += new System.EventHandler(this.Btn_Trigger_Click);
+            //
             // _btnSendCommand
             // 
             this._btnSendCommand.BackColor = System.Drawing.Color.LightGray;
@@ -368,7 +374,8 @@ namespace SW25.GUI
             this._btnSendCommand.TabIndex = 525;
             this._btnSendCommand.Text = "Send Cmd";
             this._btnSendCommand.UseVisualStyleBackColor = false;
-            // 
+            this._btnSendCommand.Click += new System.EventHandler(this.Btn_SendCommand_Click);
+            //
             // label3
             // 
             this.label3.BackColor = System.Drawing.Color.DimGray;

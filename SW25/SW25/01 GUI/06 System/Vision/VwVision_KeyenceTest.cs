@@ -26,7 +26,6 @@ namespace SW25.GUI
             InitializeCommandList();
             InitializeKeyenceManager();
             InitializeTimer();
-            InitializeEventHandlers();
         }
 
         private void InitializeCommandList()
@@ -87,25 +86,6 @@ namespace SW25.GUI
             _timerStatus = new Timer();
             _timerStatus.Interval = 1000; // Check status every 1 second
             _timerStatus.Tick += TimerStatus_Tick;
-        }
-
-        private void InitializeEventHandlers()
-        {
-            // Connect/Disconnect buttons
-            _btnConnect.Click += Btn_Connect_Click;
-            _btnDisconnect.Click += Btn_Disconnect_Click;
-
-            // Command buttons
-            _btnSendCommand.Click += Btn_SendCommand_Click;
-            _btnTrigger.Click += Btn_Trigger_Click;
-            _btnGetStatus.Click += Btn_GetStatus_Click;
-            _btnResetError.Click += Btn_ResetError_Click;
-
-            // Log button
-            _btnClearLog.Click += Btn_ClearLog_Click;
-
-            // Command combo box
-            _cmbCommands.SelectedIndexChanged += Cmb_Commands_SelectedIndexChanged;
         }
 
         private async void Btn_Connect_Click(object sender, EventArgs e)

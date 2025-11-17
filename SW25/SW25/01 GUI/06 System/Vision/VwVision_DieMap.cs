@@ -768,7 +768,7 @@ namespace SW25.GUI
                             using (Brush dieBrush = new SolidBrush(dieColor))
                             {
                                 g.FillRectangle(dieBrush, dieRect);
-                                g.DrawRectangle(_diePen, dieRect);
+                                //g.DrawRectangle(_diePen, dieRect);
                             }
 
                             // Index 텍스트 표시 (캐싱된 폰트 사용)
@@ -799,25 +799,30 @@ namespace SW25.GUI
             int layoutPixelX = (int)(layout.PositionX * scale);
             int layoutPixelY = (int)(layout.PositionY * scale);
 
-            // 현재 인스턴스의 개별 설정 가져오기
-            int instanceIndex = repRow * model.ReplicationCols + repCol;
-            GroupInstanceSettings instanceSettings = null;
-            if (instanceIndex < model.InstanceSettings.Count)
+            // 현재 Row/Col의 거리 설정 가져오기 (새로운 구조)
+            float distanceX = 10f;  // 기본값
+            float distanceY = 10f;  // 기본값
+
+            // Row의 DistanceY 가져오기
+            if (repRow < model.RowSettings.Count)
             {
-                instanceSettings = model.InstanceSettings[instanceIndex];
+                distanceY = model.RowSettings[repRow].DistanceY;
             }
 
-            // Replication offset (mm) → Pixel (각 인스턴스의 개별 Distance 사용)
-            float distanceX = (instanceSettings != null) ? instanceSettings.DistanceX : 10f;
-            float distanceY = (instanceSettings != null) ? instanceSettings.DistanceY : 10f;
+            // Col의 DistanceX 가져오기
+            if (repCol < model.ColSettings.Count)
+            {
+                distanceX = model.ColSettings[repCol].DistanceX;
+            }
+
+            // Replication offset (mm) → Pixel (Row/Col 거리 사용)
             int repPixelX = (int)(repCol * distanceX * scale);
             int repPixelY = (int)(repRow * distanceY * scale);
 
-            // 인스턴스 Offset (mm) → Pixel (각 인스턴스의 개별 Offset 사용)
-            float offsetX = (instanceSettings != null) ? instanceSettings.OffsetX : 0f;
-            float offsetY = (instanceSettings != null) ? instanceSettings.OffsetY : 0f;
-            int offsetPixelX = (int)(offsetX * scale);
-            int offsetPixelY = (int)(offsetY * scale);
+            // InstanceOffset은 현재 사용하지 않음 (Row/Col 구조에서는 개별 오프셋이 필요 없음)
+            // 만약 필요하다면 RowSettings/ColSettings에 필드 추가 필요
+            int offsetPixelX = 0;
+            int offsetPixelY = 0;
 
             // 최종 위치 (Origin + LayoutPosition + ReplicationOffset + InstanceOffset)
             int finalX = originPixelX + layoutPixelX + repPixelX + offsetPixelX;

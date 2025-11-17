@@ -12,6 +12,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using static SW25.CLotManager;
 using static SW25.GemEnum;
+using SwUtil.Files;
+using SW25.Files;
+using SwComponent;
+using System.Drawing;
 
 namespace SW25
 {
@@ -630,13 +634,14 @@ namespace SW25
                     }
                     else if (arrVal.Length > 2)
                     {
-                        EErr err;
-                        if (Enum.TryParse(arrVal[0], out err))
+                        //EErr err;
+                        //if (Enum.TryParse(arrVal[0], out err))
+                        if (int.TryParse(arrVal[0], out nNum))
                         {
-                            //0,    1,   2
-                            //Code,Name,Note
+                            // 0,   1,    2,   3
+                            //Code,Name,Image,Note
 
-                            nNum = (int)err;
+                            //nNum = (int)err;
                             strName = arrVal[1];
 
                             if (nNum > 0)
@@ -745,24 +750,24 @@ namespace SW25
             // ID , ID's Name , ID's Format( A , U1 , U2 , U4 , I1 , I2 , I4 , F4 , B , BOOL ..) , UNIT
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "Add_SVID()");
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Clock),                   GemEnum.eSVID.Clock.ToString(),                    GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.EQ_ID),                   GemEnum.eSVID.EQ_ID.ToString(),                    GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State),  GemEnum.eSVID.Previous_Control_State.ToString(),   GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),   GemEnum.eSVID.Current_Control_State.ToString(),    GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Process_Status), GemEnum.eSVID.Previous_Process_Status.ToString(),  GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status),  GemEnum.eSVID.Current_Process_Status.ToString(),   GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_PPID),            GemEnum.eSVID.Current_PPID.ToString(),             GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PPID),                    GemEnum.eSVID.PPID.ToString(),                     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Clock),                      GemEnum.eSVID.Clock.ToString(),                      GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.EQ_ID),                      GemEnum.eSVID.EQ_ID.ToString(),                      GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Control_State),     GemEnum.eSVID.Previous_Control_State.ToString(),     GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Control_State),      GemEnum.eSVID.Current_Control_State.ToString(),      GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Previous_Process_Status),    GemEnum.eSVID.Previous_Process_Status.ToString(),    GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status),     GemEnum.eSVID.Current_Process_Status.ToString(),     GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_PPID),               GemEnum.eSVID.Current_PPID.ToString(),               GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PPID),                       GemEnum.eSVID.PPID.ToString(),                       GEM.sA.ToString(),      string.Empty);
 
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List),        GemEnum.eSVID.Current_Lot_List.ToString(),         GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID),          GemEnum.eSVID.Current_Lot_ID.ToString(),           GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_ID),                  GemEnum.eSVID.Lot_ID.ToString(),                   GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time),        GemEnum.eSVID.Lot_Started_Time.ToString(),         GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time),          GemEnum.eSVID.Lot_Ended_Time.ToString(),           GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_List),           GemEnum.eSVID.Current_Lot_List.ToString(),           GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Lot_ID),             GemEnum.eSVID.Current_Lot_ID.ToString(),             GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_ID),                     GemEnum.eSVID.Lot_ID.ToString(),                     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Started_Time),           GemEnum.eSVID.Lot_Started_Time.ToString(),           GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Lot_Ended_Time),             GemEnum.eSVID.Lot_Ended_Time.ToString(),             GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List),      GemEnum.eSVID.Total_Carrier_List.ToString(),       GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List),    GemEnum.eSVID.Proceed_Carrier_List.ToString(),     GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List),         GemEnum.eSVID.Total_Carrier_List.ToString(),         GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List),       GemEnum.eSVID.Proceed_Carrier_List.ToString(),       GEM.sObject.ToString(), string.Empty);
 
             mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
             mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Total_Carrier_List));
@@ -772,14 +777,14 @@ namespace SW25
             mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
             mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Proceed_Carrier_List));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count),        GemEnum.eSVID.Total_Unit_Count.ToString(),         GEM.sU4.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Unit_Count),      GemEnum.eSVID.Proceed_Unit_Count.ToString(),       GEM.sU4.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Total_Unit_Count),           GemEnum.eSVID.Total_Unit_Count.ToString(),           GEM.sU4.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Proceed_Unit_Count),         GemEnum.eSVID.Proceed_Unit_Count.ToString(),         GEM.sU4.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read),       GemEnum.eSVID.Carrier_List_Read.ToString(),        GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate),   GemEnum.eSVID.Carrier_List_Validate.ToString(),    GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started),    GemEnum.eSVID.Carrier_List_Started.ToString(),     GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete),   GemEnum.eSVID.Carrier_List_Complete.ToString(),    GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject),     GemEnum.eSVID.Carrier_List_Reject.ToString(),      GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Read),          GemEnum.eSVID.Carrier_List_Read.ToString(),          GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Validate),      GemEnum.eSVID.Carrier_List_Validate.ToString(),      GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Started),       GemEnum.eSVID.Carrier_List_Started.ToString(),       GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete),      GemEnum.eSVID.Carrier_List_Complete.ToString(),      GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject),        GemEnum.eSVID.Carrier_List_Reject.ToString(),        GEM.sObject.ToString(), string.Empty);
 
             mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
             mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Current_Lot_List));
@@ -805,20 +810,20 @@ namespace SW25
             mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
             mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Grind_Mode),              GemEnum.eSVID.Grind_Mode.ToString(),               GEM.sU4.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Grind_Mode),                 GemEnum.eSVID.Grind_Mode.ToString(),                 GEM.sU4.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),              GemEnum.eSVID.Carrier_ID.ToString(),               GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),    GemEnum.eSVID.Carrier_Started_Time.ToString(),     GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time),      GemEnum.eSVID.Carrier_Ended_Time.ToString(),       GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),             GemEnum.eSVID.Carrier_Map.ToString(),              GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),                 GemEnum.eSVID.Carrier_ID.ToString(),                 GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),       GemEnum.eSVID.Carrier_Started_Time.ToString(),       GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time),         GemEnum.eSVID.Carrier_Ended_Time.ToString(),         GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),                GemEnum.eSVID.Carrier_Map.ToString(),                GEM.sA.ToString(),      string.Empty);
 
             #region Measure Point
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point),  GemEnum.eSVID.Carrier_Sg1_Work_Point.ToString(),   GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point),   GemEnum.eSVID.Carrier_Sg1_Raw_Point.ToString(),    GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point),  GemEnum.eSVID.Carrier_Sg2_Work_Point.ToString(),   GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point),   GemEnum.eSVID.Carrier_Sg2_Raw_Point.ToString(),    GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Work_Point),     GemEnum.eSVID.Carrier_Sg1_Work_Point.ToString(),     GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg1_Raw_Point),      GemEnum.eSVID.Carrier_Sg1_Raw_Point.ToString(),      GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Work_Point),     GemEnum.eSVID.Carrier_Sg2_Work_Point.ToString(),     GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Sg2_Raw_Point),      GemEnum.eSVID.Carrier_Sg2_Raw_Point.ToString(),      GEM.sObject.ToString(), string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Current_Read_ID), GemEnum.eSVID.Carrier_Current_Read_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Carrier_Current_Read_ID),    GemEnum.eSVID.Carrier_Current_Read_ID.ToString(),    GEM.sA.ToString(),      string.Empty);
             #endregion
 
             #region Spindle & Dress Count Data
@@ -897,46 +902,46 @@ namespace SW25
             mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.DRESS_R_THICKNESS));
             #endregion
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),             GemEnum.eSVID.Magazine_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Slot_Number),         GemEnum.eSVID.MGZ_Slot_Number.ToString(),          GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List),        GemEnum.eSVID.MGZ_Carrier_List.ToString(),         GEM.sObject.ToString(), string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number),         GemEnum.eSVID.MGZ_Port_Number.ToString(),          GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Magazine_ID),                GemEnum.eSVID.Magazine_ID.ToString(),                GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Slot_Number),            GemEnum.eSVID.MGZ_Slot_Number.ToString(),            GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List),           GemEnum.eSVID.MGZ_Carrier_List.ToString(),           GEM.sObject.ToString(), string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MGZ_Port_Number),            GemEnum.eSVID.MGZ_Port_Number.ToString(),            GEM.sU1.ToString(),     string.Empty);
 
             // 2021.07.23 lhs Start : SCK+용 SVID 추가
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Average),   GemEnum.eSVID.Top_Thickness_Average.ToString(),    GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Max),       GemEnum.eSVID.Top_Thickness_Max.ToString(),        GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Average),GemEnum.eSVID.Bottom_Thickness_Average.ToString(), GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Max),    GemEnum.eSVID.Bottom_Thickness_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Average),      GemEnum.eSVID.Top_Thickness_Average.ToString(),      GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Top_Thickness_Max),          GemEnum.eSVID.Top_Thickness_Max.ToString(),          GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Average),   GemEnum.eSVID.Bottom_Thickness_Average.ToString(),   GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Bottom_Thickness_Max),       GemEnum.eSVID.Bottom_Thickness_Max.ToString(),       GEM.sA.ToString(),      string.Empty);
             // 2021.07.23 lhs End : SCK+용 SVID 추가
 
             mgem.CloseMsg(      Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
             mgem.OpenListItem(  Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
             mgem.CloseListItem( Convert.ToInt32(GemEnum.eSVID.MGZ_Carrier_List));
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), GemEnum.eSVID.Current_Loaded_MATL1_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), GemEnum.eSVID.Current_Loaded_MATL2_ID.ToString(),  GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL1_ID),                GemEnum.eSVID.MATL1_ID.ToString(),                 GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL2_ID),                GemEnum.eSVID.MATL2_ID.ToString(),                 GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),                GemEnum.eSVID.MATL_Loc.ToString(),                 GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID),    GemEnum.eSVID.Current_Loaded_MATL1_ID.ToString(),    GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID),    GemEnum.eSVID.Current_Loaded_MATL2_ID.ToString(),    GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID),               GemEnum.eSVID.New_MATL1_ID.ToString(),               GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID),               GemEnum.eSVID.New_MATL2_ID.ToString(),               GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),                   GemEnum.eSVID.MATL_Loc.ToString(),                   GEM.sU1.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID),GemEnum.eSVID.Current_Loaded_Tool_1_ID.ToString(), GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID),GemEnum.eSVID.Current_Loaded_Tool_2_ID.ToString(), GEM.sA.ToString(),      string.Empty);
+            //mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID),GemEnum.eSVID.Current_Loaded_Tool_1_ID.ToString(),GEM.sA.ToString(),      string.Empty);
+            //mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID),GemEnum.eSVID.Current_Loaded_Tool_2_ID.ToString(),GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),            GemEnum.eSVID.Wheel_Sg1_ID.ToString(),             GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),            GemEnum.eSVID.Wheel_Sg2_ID.ToString(),             GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),             GemEnum.eSVID.Tool_Sg1_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),             GemEnum.eSVID.Tool_Sg2_ID.ToString(),              GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num),       GemEnum.eSVID.Tool_L_Serial_Num.ToString(),        GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num),       GemEnum.eSVID.Tool_R_Serial_Num.ToString(),        GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID),GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(),GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID),GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(),GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID),           GemEnum.eSVID.New_Wheel_Sg1_ID.ToString(),           GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID),           GemEnum.eSVID.New_Wheel_Sg2_ID.ToString(),           GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num),          GemEnum.eSVID.Tool_L_Serial_Num.ToString(),          GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num),          GemEnum.eSVID.Tool_R_Serial_Num.ToString(),          GEM.sA.ToString(),      string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                GemEnum.eSVID.Tool_Loc.ToString(),                 GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Table_Location),          GemEnum.eSVID.Table_Location.ToString(),           GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                   GemEnum.eSVID.Tool_Loc.ToString(),                   GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Table_Location),             GemEnum.eSVID.Table_Location.ToString(),             GEM.sU1.ToString(),     string.Empty);
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DI_Water_Temp),           GemEnum.eSVID.DI_Water_Temp.ToString(),            GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg1_Vaccum_Level_Max),    GemEnum.eSVID.Sg1_Vaccum_Level_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg2_Vaccum_Level_Max),    GemEnum.eSVID.Sg2_Vaccum_Level_Max.ToString(),     GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DI_Water_Temp),              GemEnum.eSVID.DI_Water_Temp.ToString(),              GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg1_Vaccum_Level_Max),       GemEnum.eSVID.Sg1_Vaccum_Level_Max.ToString(),       GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.Sg2_Vaccum_Level_Max),       GemEnum.eSVID.Sg2_Vaccum_Level_Max.ToString(),       GEM.sA.ToString(),      string.Empty);
 
-            mgem.SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status), GemEnum.eProcStatus.Idle.ToString());
+            mgem.SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Process_Status),GemEnum.eProcStatus.Idle.ToString());
 
             //2019 10 24 skpark
             // 프로그램 시작시 화면의 정의된 Tool Id , Material Id , PPID(deviceId) 를 svid에 세팅해야 함.
@@ -953,10 +958,10 @@ namespace SW25
             //mgem.SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_PPID), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Recipe_Name);
             // 2020 02 05 LCY
 
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),         GemEnum.eSVID.DF_Data_PCB_Avg.ToString(),          GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),         GemEnum.eSVID.DF_Data_PCB_Max.ToString(),          GEM.sA.ToString(),      string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode),     GemEnum.eSVID.PCB_TopBtm_Use_Mode.ToString(),      GEM.sU1.ToString(),     string.Empty);
-            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),        GemEnum.eSVID.PCB_ORIENT_VALUE.ToString(),         GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),            GemEnum.eSVID.DF_Data_PCB_Avg.ToString(),            GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),            GemEnum.eSVID.DF_Data_PCB_Max.ToString(),            GEM.sA.ToString(),      string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode),        GemEnum.eSVID.PCB_TopBtm_Use_Mode.ToString(),        GEM.sU1.ToString(),     string.Empty);
+            mgem.AddSVID(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),           GemEnum.eSVID.PCB_ORIENT_VALUE.ToString(),           GEM.sU1.ToString(),     string.Empty);
         }
         #endregion SVID
 
@@ -3087,29 +3092,30 @@ namespace SW25
                 // 장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신"));
 
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID), eSVID.Tool_Sg1_ID.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID), eSVID.Tool_Sg2_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID), eSVID.New_Wheel_Sg1_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID), eSVID.New_Wheel_Sg2_ID.ToString(), "");
 
                 if (strTableLoc == "1")
                 {
                     Data.LotInfo.sCurr_LToolId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0];
                     Data.LotInfo.sLToolId = Data.LotInfo.sCurr_LToolId;
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[0]);
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),  eSVID.Tool_Sg1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID),    eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(),   Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[0]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID),               eSVID.New_Wheel_Sg1_ID.ToString(),              Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
                 }
                 else if (strTableLoc == "2")
                 {
                     Data.LotInfo.sCurr_RToolId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1];
                     Data.LotInfo.sRToolId = Data.LotInfo.sCurr_RToolId;
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[1]);
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),  eSVID.Tool_Sg2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID),    eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(),   Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[1]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID),               eSVID.New_Wheel_Sg2_ID.ToString(),              Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
                 }
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_1_ID), eSVID.Current_Loaded_Tool_1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Tool_2_ID), eSVID.Current_Loaded_Tool_2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),             eSVID.Wheel_Sg1_ID.ToString(),             Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),             eSVID.Wheel_Sg2_ID.ToString(),             Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                 eSVID.Tool_Loc.ToString(),                 strTableLoc);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),           eSVID.Table_Location.ToString(),           strTableLoc);
+
+                //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID),        eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(),   Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID),        eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(),   Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+                //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID),                   eSVID.New_Wheel_Sg1_ID.ToString(),              Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                //SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID),                   eSVID.New_Wheel_Sg2_ID.ToString(),              Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                           eSVID.Tool_Loc.ToString(),                      strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),                     eSVID.Table_Location.ToString(),                strTableLoc);
 
                 SendEventReport(GemEnum.eCEID.Tool_Verified);
                 SendEventReport(GemEnum.eCEID.Tool_Changed);
@@ -3276,23 +3282,24 @@ namespace SW25
                 // Dress Verifaction 진행 
                 // 장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("장비 GUI 에서 변경 요청 -> Host 에서 응답 -> 장비에서 회신"));
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), eSVID.MATL1_ID.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), "");
 
                 if (strTableLoc == "1")
                 {
                     Data.LotInfo.sCurr_LDrsId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0];
                     //Data.LotInfo.sCurr_LDrsId = strMatId;
                     Data.LotInfo.sLDrsId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0];
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), eSVID.MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
                 }
                 else if (strTableLoc == "2")
                 {
                     Data.LotInfo.sCurr_RDrsId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1];
                     //Data.LotInfo.sCurr_RDrsId = strMatId;
                     Data.LotInfo.sRDrsId = Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1];
-                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
                 }
+
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), eSVID.Current_Loaded_MATL1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
                 SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), eSVID.Current_Loaded_MATL2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
 
@@ -3711,6 +3718,7 @@ namespace SW25
                 else
                     gemData.m_pHostLot.UpdateLotId(strLotID, strCarrierId);
 
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID), eSVID.Carrier_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ /*4*/, 0].sInRail_Verified_Strip_ID);
                 AddEvtQueue(eEventId.LotManager, gemData.m_pHostLot);
                 Data.SecsGem_Data.nStrip_Check = (int)GemEnum.eStripVerifyCheck.OkStripVerify; // 3 -  시퀸스 계속 진행                
                 LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, string.Format("{0} Local Carrier ID  설정 함.", Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Verified_Strip_ID));
@@ -3720,13 +3728,18 @@ namespace SW25
                 string strTableLoc = sSub_data;
                 string sMatId = sSub_data2;
 
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), "");
+
                 if (strTableLoc == ((int)GemEnum.eTableLoc.N1).ToString())
                 {
                     Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[0] = sMatId;
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), sMatId);
                 }
                 else
                 {
                     Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[1] = sMatId;
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), sMatId);
                 }
 
                 /*
@@ -3742,8 +3755,11 @@ namespace SW25
                     Data.LotInfo.sRDrsId       = Data.Gem_Strip_Data[0,0].sCurr_Dress_Name[1];
                     Set_SVID(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), Data.Gem_Strip_Data[0,0].sCurr_Dress_Name[1]);
                 }*/
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),       eSVID.MATL_Loc.ToString(),       strTableLoc);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(), strTableLoc);
+
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID), eSVID.Current_Loaded_MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID), eSVID.Current_Loaded_MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY/*0*/, 0].sCurr_Dress_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc),                eSVID.MATL_Loc.ToString(),                strTableLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),          eSVID.Table_Location.ToString(),          strTableLoc);
 
                 SendEventReport(GemEnum.eCEID.Material_Verified);
                 SendEventReport(GemEnum.eCEID.Material_Changed);
@@ -3753,14 +3769,25 @@ namespace SW25
                 string strTableLoc = sSub_data;
                 string sToolId = sSub_data2;
 
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID), eSVID.New_Wheel_Sg1_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID), eSVID.New_Wheel_Sg2_ID.ToString(), "");
+
                 if (strTableLoc == ((int)GemEnum.eTableLoc.N1).ToString())
                 {
-                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0] = sToolId;// 현재 내려 받은 Tool ID    
+                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0] = sToolId;// 현재 내려 받은 Tool ID
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID), eSVID.New_Wheel_Sg1_ID.ToString(), sToolId);
                 }
                 else
                 {
-                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1] = sToolId;// 현재 내려 받은 Tool ID    
+                    Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1] = sToolId;// 현재 내려 받은 Tool ID
+                    SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID), eSVID.New_Wheel_Sg2_ID.ToString(), sToolId);
                 }
+
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID), eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID), eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);             
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),                    eSVID.Tool_Loc.ToString(),                    strTableLoc);
+
+
                 SendEventReport(GemEnum.eCEID.Tool_Verified);
                 SendEventReport(GemEnum.eCEID.Tool_Changed);
             }
@@ -4020,8 +4047,6 @@ namespace SW25
             string sFile = string.Empty;
             byte nAck7 = 0x00;
 
-            //CDev.It.InitDev(out tRcp);
-
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "OnS7F23_FormattedProcessProgramSend()");
 
             nAck7 = _check_RecipeChangeStatus();
@@ -4040,7 +4065,7 @@ namespace SW25
                             mgem.GetListItemOpen(lMID);
                             {
                                 mgem.GetAsciiItem(lMID, ref sCCOD); sCCOD = sCCOD.Trim();
-                                listPPARM.Clear();
+                                //listPPARM.Clear();
                                 int nCCnt = mgem.GetListItemOpen(lMID);
                                 for (int j = 0; j < nCCnt; j++)
                                 {
@@ -4049,8 +4074,6 @@ namespace SW25
                                 }
                                 mgem.GetListItemClose(lMID);
                             }
-
-                            //SaveHostDataToRecipeFile(sCCOD, listPPARM, ref tRcp);
                             mgem.GetListItemClose(lMID);
                         }
                     }
@@ -4065,7 +4088,11 @@ namespace SW25
             if (File.Exists(sFile))
                 File.Delete(sFile);
 
-            //CDev.It.Save_GEM(sFile, ref tRcp);
+            Recipe recipe = Parse(listPPARM);
+            // JSON 저장
+
+            var json = new JsonFileSerializer<Recipe>();
+            json.Save(sFile, recipe);
 
             int rMID = mgem.CreateReplyMsg(lMID);
             mgem.AddBinaryItem(rMID, nAck7);
@@ -4080,6 +4107,7 @@ namespace SW25
             string sSOFTREV = string.Empty;
             string sCCODE = string.Empty;
             string sPPARM = string.Empty;
+            string sIdex = string.Empty;
 
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, "OnS7F25_FormattedProcessProgramRequest()");
 
@@ -4091,1302 +4119,433 @@ namespace SW25
 
             byte nAck7 = _check_RecipeChangeStatus();
 
-            //if (File.Exists(sFile) && nAck7 == 0x00)
+            var serializer = new JsonFileSerializer<Recipe>();
+            Recipe recipe = serializer.Load(sFile);
+
+            if (nAck7 == 0x00 && recipe != null)
             {
-                //    //CDev.It.ReadStructFromFile(sFile, ref tSRcp);
-
-                //    mgem.OpenListItem(rMID);
-                //    {
-                //        mgem.AddAsciiItem(rMID, sPPID, sPPID.Length);
-                //        mgem.AddAsciiItem(rMID, sMDLN, sMDLN.Length);
-                //        mgem.AddAsciiItem(rMID, sSOFTREV, sSOFTREV.Length);
-                //        mgem.OpenListItem(rMID);
-                //        {
-                //            #region CCODE 1 : [Information]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sPPARM = "1-0-1" + "=" + tSRcp.sName;
-                //                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1 : [Information]
-
-                //            #region CCODE 2 : [Common Strip Information]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 16; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.dShSide.ToString();
-                //                        else if (i == 1) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.dLnSide.ToString();
-                //                        else if (i == 2) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.bDual.ToString();
-                //                        else if (i == 3) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.bGrindMode.ToString();
-                //                        else if (i == 4) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dDrsPrid.ToString();
-                //                        else if (i == 5) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dDrsPrid.ToString();
-                //                        else if (i == 6) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iShrtDrsPrd.ToString();
-                //                        else if (i == 7) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iShrtDrsPrd.ToString();
-                //                        else if (i == 8) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.bDynamicSkip.ToString();
-                //                        else if (i == 9) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.iPcbThickSelect.ToString();
-                //                        else if (i == 10) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.eTopMoldSide.ToString();
-                //                        else if (i == 11) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.eRcpMode.ToString();
-                //                        else if (i == 12) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.nMaterialType.ToString();
-                //                        else if (i == 13) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.eRedoMode.ToString();
-                //                        else if (i == 14) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.dPcbRange.ToString();
-                //                        else if (i == 15) sPPARM = "2-0-" + (i + 1) + "=" + tSRcp.dPcbMeanRange.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2 : [Common Strip Information]
-
-                //            #region CCODE 3 : [PCB Measure]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "3";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sPPARM = "3-0-1" + "=" + tSRcp.dfAlignOffset.ToString();
-                //                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 3 : [PCB Measure]
-
-                //            #region CCODE 4 : [Wheel File]
-
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "4";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "4-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].sWhl.ToString();
-                //                        else if (i == 1) sPPARM = "4-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].sWhl.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 4 : [Wheel File]
-
-                //            #region CCODE 5 : [Common Contact Parameter]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "5";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 10; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.iCol.ToString();
-                //                        else if (i == 1) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.iRow.ToString();
-                //                        else if (i == 2) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.dChipW.ToString();
-                //                        else if (i == 3) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.dChipH.ToString();
-                //                        else if (i == 4) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.UnitWOffset.ToString();
-                //                        else if (i == 5) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.UnitHOffset.ToString();
-                //                        else if (i == 6) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.dChipWGap.ToString();
-                //                        else if (i == 7) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.dChipHGap.ToString();
-                //                        else if (i == 8) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.iWinCnt.ToString();
-                //                        else if (i == 9) sPPARM = "5-0-" + (i + 1) + "=" + tSRcp.iUnitCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 5 : [Common Contact Parameter]
-
-                //            #region CCODE 6 : [Common Contact Window - Start Position 1]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "6";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "6-0-" + (i + 1) + "=" + tSRcp.aWinSt[0].X.ToString();
-                //                        else if (i == 1) sPPARM = "6-0-" + (i + 1) + "=" + tSRcp.aWinSt[0].Y.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-
-                //            #endregion CCODE 6 : [Common Contact Window - Start Position 1]
-
-                //            #region CCODE 7 : [Common Contact Window - Start Position 2]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "7";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "7-0-" + (i + 1) + "=" + tSRcp.aWinSt[1].X.ToString();
-                //                        else if (i == 1) sPPARM = "7-0-" + (i + 1) + "=" + tSRcp.aWinSt[1].Y.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 7 : [Common Contact Window - Start Position 2]
-
-                //            #region CCODE 8 : [Common Contact Window - Start Position 3]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "8";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "8-0-" + (i + 1) + "=" + tSRcp.aWinSt[2].X.ToString();
-                //                        else if (i == 1) sPPARM = "8-0-" + (i + 1) + "=" + tSRcp.aWinSt[2].Y.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 8 : [Common Contact Window - Start Position 3]
-
-                //            #region CCODE 9 : [Common Contact Window - Start Position 4]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "9";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "9-0-" + (i + 1) + "=" + tSRcp.aWinSt[3].X.ToString();
-                //                        else if (i == 1) sPPARM = "9-0-" + (i + 1) + "=" + tSRcp.aWinSt[3].Y.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 9 : [Common Contact Window - Start Position 4]
-
-                //            #region CCODE 10 : [Common Contact Window - Start Position 5]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "10";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "10-0-" + (i + 1) + "=" + tSRcp.aWinSt[4].X.ToString();
-                //                        else if (i == 1) sPPARM = "10-0-" + (i + 1) + "=" + tSRcp.aWinSt[4].Y.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 10 : [Common Contact Window - Start Position 5]
-
-                //            #region CCODE 11 : [Spindle Load Factor]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "11";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "11-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dSpdAuto.ToString();
-                //                        else if (i == 1) sPPARM = "11-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dSpdError.ToString();
-                //                        else if (i == 2) sPPARM = "11-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dSpdAuto.ToString();
-                //                        else if (i == 3) sPPARM = "11-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dSpdError.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 11 : [Spindle Load Factor]
-
-                //            #region CCODE 12 : [ETC - Magazine]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "12";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "12-0-" + (i + 1) + "=" + tSRcp.iMgzCnt.ToString();
-                //                        else if (i == 1) sPPARM = "12-0-" + (i + 1) + "=" + tSRcp.dMgzPitch.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 12 : [ETC - Magazine]
-
-                //            #region CCODE 13 : [ETC - Dry Part]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "13";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.bDryTop.ToString();
-                //                        else if (i == 1) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.iDryRPM.ToString();
-                //                        else if (i == 2) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.eDryDir.ToString();
-                //                        else if (i == 3) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.iDryCnt.ToString();
-                //                        else if (i == 4) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.iOffpCleanStrip.ToString();
-                //                        else if (i == 5) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.wtrVel.ToString();
-                //                        else if (i == 6) sPPARM = "13-0-" + (i + 1) + "=" + tSRcp.wtrCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 13 : [ETC - Dry Part]
-
-                //            #region CCODE 14 : [ETC - Picker Vacuum Delay]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "14";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "14-0-" + (i + 1) + "=" + tSRcp.iPickDelayOn.ToString();
-                //                        else if (i == 1) sPPARM = "14-0-" + (i + 1) + "=" + tSRcp.iPlaceDelayOn.ToString();
-                //                        else if (i == 2) sPPARM = "14-0-" + (i + 1) + "=" + tSRcp.iPickDelayOff.ToString();
-                //                        else if (i == 3) sPPARM = "14-0-" + (i + 1) + "=" + tSRcp.iPlaceDelayOff.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 14 : [ETC - Picker Vacuum Delay]
-
-                //            #region CCODE 15 : [ETC - Picker Vacuum Delay]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "15";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "15-0-" + (i + 1) + "=" + tSRcp.iOnpWCleanCnt.ToString();
-                //                        else if (i == 1) sPPARM = "15-0-" + (i + 1) + "=" + tSRcp.iOnpACleanCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 15 : [ETC - Picker Vacuum Delay]
-
-                //            #region CCODE 16 : [ETC - UnLoaderPicker Clean Count]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "16";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "16-0-" + (i + 1) + "=" + tSRcp.iOfpWCleanCnt.ToString();
-                //                        else if (i == 1) sPPARM = "16-0-" + (i + 1) + "=" + tSRcp.iOfpACleanCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 16 : [ETC - UnLoaderPicker Clean Count]
-
-                //            #region CCODE 17 : [ETC - BCR Part]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "17";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bBcrSkip.ToString();
-                //                        else if (i == 1) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bOriSkip.ToString();
-                //                        else if (i == 2) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bOcrSkip.ToString();
-                //                        else if (i == 3) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bBcrKeyInSkip.ToString();
-                //                        else if (i == 4) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bVerifySkip.ToString();
-                //                        else if (i == 5) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bMgzBcrSkip.ToString();
-                //                        else if (i == 6) sPPARM = "17-0-" + (i + 1) + "=" + tSRcp.bMgzVerifySkip.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 17 : [ETC - BCR Part]
-
-                //            #region CCODE 18 : [ETC - Wheel RFID]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "18";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sPPARM = "18-0-1" + "=" + tSRcp.bWhlRfidVeiifySkip.ToString();
-                //                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 18 : [ETC - Wheel RFID]
-
-                //            #region CCODE 19 : [ETC - IPG]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "19";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "19-0-" + (i + 1) + "=" + tSRcp.dIpgTablePos[0].ToString();
-                //                        else if (i == 1) sPPARM = "19-0-" + (i + 1) + "=" + tSRcp.dIpgStripPos[0].ToString();
-                //                        else if (i == 2) sPPARM = "19-0-" + (i + 1) + "=" + tSRcp.dIpgTablePos[1].ToString();
-                //                        else if (i == 3) sPPARM = "19-0-" + (i + 1) + "=" + tSRcp.dIpgStripPos[1].ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 19 : [ETC - IPG]
-
-                //            #region CCODE 20 : [Set Position - On Loader]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "20";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_X_Algn.ToString();
-                //                        else if (i == 1) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_Y_Wait.ToString();
-                //                        else if (i == 2) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.LElvPX_Push.ToString();
-                //                        else if (i == 3) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_Y_MgzBcr.ToString();
-                //                        else if (i == 4) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_Z_Entry_Dn.ToString();
-                //                        else if (i == 5) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_Z_Entry_Up.ToString();
-                //                        else if (i == 6) sPPARM = "20-0-" + (i + 1) + "=" + tSRcp.dOnL_Z_MgzBcr.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 20 : [Set Position - On Loader]
-
-                //            #region CCODE 21 : [Set Position - In Rail]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "21";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 14; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_X_Pick.ToString();
-                //                        else if (i == 1) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_X_Bcr.ToString();
-                //                        else if (i == 2) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_X_Ori.ToString();
-                //                        else if (i == 3) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_X_Vision.ToString();
-                //                        else if (i == 4) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_X_Align.ToString();
-                //                        else if (i == 5) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.inrX_DfPos[0].ToString();
-                //                        else if (i == 6) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.inrX_DfPos[1].ToString();
-                //                        else if (i == 7) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.inrX_DfPos[2].ToString();
-                //                        else if (i == 8) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.inrX_DfPos[3].ToString();
-                //                        else if (i == 9) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.inrX_DfPos[4].ToString();
-                //                        else if (i == 10) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.dInr_Y_Align.ToString();
-                //                        else if (i == 11) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.RailY_InputGap.ToString();
-                //                        else if (i == 12) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.RailY_ReleaseGap.ToString();
-                //                        else if (i == 13) sPPARM = "21-0-" + (i + 1) + "=" + tSRcp.RailZ_Vacuum.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 21 : [Set Position - In Rail]
-
-                //            #region CCODE 22 : [Set Position - On Loader Picker]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "22";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 26; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnP_Z_Pick.ToString();
-                //                        else if (i == 1) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnP_Z_Place.ToString();
-                //                        else if (i == 2) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnP_Z_Slow.ToString();
-                //                        else if (i == 3) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Clean.ToString();
-                //                        else if (i == 4) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Clean.ToString();
-                //                        else if (i == 5) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Bcr.ToString();
-                //                        else if (i == 6) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Ori.ToString();
-                //                        else if (i == 7) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Bcr.ToString();
-                //                        else if (i == 8) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Ori.ToString();
-                //                        else if (i == 9) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Bcr.ToString();
-                //                        else if (i == 10) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Ori.ToString();
-                //                        else if (i == 11) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_BcrSecon.ToString();
-                //                        else if (i == 12) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_BcrSecon.ToString();
-                //                        else if (i == 13) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Bcr_TbL.ToString();
-                //                        else if (i == 14) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Ori_TbL.ToString();
-                //                        else if (i == 15) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Bcr_TbR.ToString();
-                //                        else if (i == 16) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_X_Ori_TbR.ToString();
-                //                        else if (i == 17) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Bcr_TbL.ToString();
-                //                        else if (i == 18) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Ori_TbL.ToString();
-                //                        else if (i == 19) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Bcr_TbR.ToString();
-                //                        else if (i == 20) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Z_Ori_TbR.ToString();
-                //                        else if (i == 21) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Bcr_TbL.ToString();
-                //                        else if (i == 22) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Ori_TbL.ToString();
-                //                        else if (i == 23) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Bcr_TbR.ToString();
-                //                        else if (i == 24) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_Ori_TbR.ToString();
-                //                        else if (i == 25) sPPARM = "22-0-" + (i + 1) + "=" + tSRcp.dOnp_Y_RailPitch.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 22 : [Set Position - On Loader Picker]
-
-                //            #region CCODE 23 : [Set Position - Grind Left]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "23";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "23-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_Start[0].ToString();
-                //                        else if (i == 1) sPPARM = "23-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_End[0].ToString();
-                //                        else if (i == 2) sPPARM = "23-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_Ori[0].ToString();
-                //                        else if (i == 3) sPPARM = "23-0-" + (i + 1) + "=" + tSRcp.StagX_Offset[0].ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 23 : [Set Position - Grind Left]
-
-                //            #region CCODE 24 : [Set Position - Grind Right]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "24";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "24-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_Start[1].ToString();
-                //                        else if (i == 1) sPPARM = "24-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_End[1].ToString();
-                //                        else if (i == 2) sPPARM = "24-0-" + (i + 1) + "=" + tSRcp.aGrd_Y_Ori[1].ToString();
-                //                        else if (i == 3) sPPARM = "24-0-" + (i + 1) + "=" + tSRcp.StagX_Offset[1].ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 24 : [Set Position - Grind Right]
-
-                //            #region CCODE 25 : [Set Position - Off Loader Picker]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "25";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 12; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_X_ClnStart.ToString();
-                //                        else if (i == 1) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_X_ClnEnd.ToString();
-                //                        else if (i == 2) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_Z_Pick.ToString();
-                //                        else if (i == 3) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_Z_Place.ToString();
-                //                        else if (i == 4) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_Z_Slow.ToString();
-                //                        else if (i == 5) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dOffP_Z_PlaceDn.ToString();
-                //                        else if (i == 6) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.UPnpZ_CleanStrip.ToString();
-                //                        else if (i == 7) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dUpnp_X_VisionFront.ToString();
-                //                        else if (i == 8) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dUpnp_X_VisionRear.ToString();
-                //                        else if (i == 9) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dUpnp_X_VisionExist.ToString();
-                //                        else if (i == 10) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dUpnp_Z_Picture.ToString();
-                //                        else if (i == 11) sPPARM = "25-0-" + (i + 1) + "=" + tSRcp.dUpnp_Z_Exist.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 25 : [Set Position - Off Loader Picker]
-
-                //            #region CCODE 26 : [Set Position - Dry]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "26";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 3; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "26-0-" + (i + 1) + "=" + tSRcp.dDry_R_Check1.ToString();
-                //                        else if (i == 1) sPPARM = "26-0-" + (i + 1) + "=" + tSRcp.dDry_R_Check2.ToString();
-                //                        else if (i == 2) sPPARM = "26-0-" + (i + 1) + "=" + tSRcp.dDry_Z_Vision_Check.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 26 : [Set Position - Dry]
-
-                //            #region CCODE 27 : [Set Position - Off Loader]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "27";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 8; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Y_Wait.ToString();
-                //                        else if (i == 1) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_X_Algn.ToString();
-                //                        else if (i == 2) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Y_MgzBcr.ToString();
-                //                        else if (i == 3) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Z_TRcv_Dn.ToString();
-                //                        else if (i == 4) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Z_TRcv_Up.ToString();
-                //                        else if (i == 5) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Z_BRcv_Dn.ToString();
-                //                        else if (i == 6) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Z_BRcv_Up.ToString();
-                //                        else if (i == 7) sPPARM = "27-0-" + (i + 1) + "=" + tSRcp.dOffL_Z_MgzBcr.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 26 : [Set Position - Off Loader]
-
-
-                //            //if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-                //            {
-                //                #region CCODE 31 ~ 35 : [NCG Contact Window - Start Position #n]
-                //                for (int i = 0; i < 5; i++)
-                //                {
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        sCCODE = "31" + i;
-                //                        mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                        mgem.OpenListItem(rMID);
-                //                        {
-                //                            sPPARM = "31" + i + "-0-" + (i + 1) + "=" + tSRcp.aSegWinSt[i].X.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "31" + i + "-0-" + (i + 1) + "=" + tSRcp.aSegWinSt[i].Y.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                        mgem.CloseListItem(rMID);
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                #endregion CCODE 31 ~ 35 : [NCG Contact Window - Start Position #n]
-                //            }
-
-                //            #region CCODE 1000 : [Left Data - Strip]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1000";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dTotalTh.ToString();
-                //                        else if (i == 1) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dPcbTh.ToString();
-                //                        else if (i == 2) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dMoldTh.ToString();
-                //                        else if (i == 3) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dGrdTargetOffset.ToString();
-                //                        else if (i == 4) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dWheelLossUpdateLimit.ToString();
-                //                        else if (i == 5) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].bUse_Zaxis_Offset_AfGrd_1stStep.ToString();
-                //                        else if (i == 6) sPPARM = "1000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dZ_AfGrd_1stStep_Offset.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1000 : [Left Data - Strip]
-
-                //            #region CCODE 1001 : [Left Data - Step]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1001";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].eGrdMod.ToString();
-                //                        else if (i == 1) sPPARM = "1001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].eStartMode.ToString();
-                //                        else if (i == 2) sPPARM = "1001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].eStepValueType.ToString();
-                //                        else if (i == 3) sPPARM = "1001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].nSparkOutCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1001 : [Left Data - Step]
-
-                //            #region CCODE 1002 : [Left Data - Measure Limit]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1002";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dBfLimit.ToString();
-                //                        else if (i == 1) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dBfLimitLower.ToString();
-                //                        else if (i == 2) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dAfLimit.ToString();
-                //                        else if (i == 3) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dTTV.ToString();
-                //                        else if (i == 4) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dOneLimit.ToString();
-                //                        else if (i == 5) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dOneOver.ToString();
-                //                        else if (i == 6) sPPARM = "1002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dStepTTVLmit.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1002 : [Left Data - Measure Limit]
-
-                //            #region CCODE 1003 : [Left Data - Top Cleaner]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1003";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 6; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dTpBubSpd.ToString();
-                //                        else if (i == 1) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iTpBubCnt.ToString();
-                //                        else if (i == 2) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dTpAirSpd.ToString();
-                //                        else if (i == 3) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iTpAirCnt.ToString();
-                //                        else if (i == 4) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dTpSpnSpd.ToString();
-                //                        else if (i == 5) sPPARM = "1003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iTpSpnCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1003 : [Left Data - Top Cleaner]
-
-                //            #region CCODE 1004 : [Left Data - Measure RNR]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1004";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1004-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dPrbOffset.ToString();
-                //                        else if (i == 1) sPPARM = "1004-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dIpgOffset.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1004 : [Left Data - Measure RNR]
-
-                //            #region CCODE 1005 : [Left Data - Measure Strip One Point]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                //sCCODE = "1005-0-" + (i + 1);
-                //                sCCODE = "1005";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "1005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].bOnePointXPosFix.ToString();
-                //                        else if (i == 1) sPPARM = "1005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iOnePointWin.ToString();
-                //                        else if (i == 2) sPPARM = "1005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iOnePointCol.ToString();
-                //                        else if (i == 3) sPPARM = "1005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].iOnePointRow.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1005 : [Left Data - Measure Strip One Point]
-
-                //            #region CCODE 1101 ~ 1112 : [Left Data - Step #n]
-                //            for (int i = 0; i < GV.GRIND_STEP; i++)
-                //            {
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = (1101 + i).ToString();
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int j = 0; j < 25; j++)
-                //                        {
-                //                            if (j == 0) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].use.ToString();
-                //                            else if (j == 1) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].air.ToString();
-                //                            else if (j == 2) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].target.ToString();
-                //                            else if (j == 3) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].cycle.ToString();
-                //                            else if (j == 4) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].pitch.ToString();
-                //                            else if (j == 5) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].table.ToString();
-                //                            else if (j == 6) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].zdownSpeed.ToString();
-                //                            else if (j == 7) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].spindle.ToString();
-                //                            else if (j == 8) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].startDir.ToString();
-                //                            else if (j == 9) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].endDir.ToString();
-                //                            else if (j == 10) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].modeXY.ToString();
-                //                            else if (j == 11) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].inDepth.ToString();
-                //                            else if (j == 12) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].stepMeasureMode.ToString();
-                //                            else if (j == 13) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].grdTarget.ToString();
-                //                            else if (j == 14) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].reShift.ToString();
-                //                            else if (j == 15) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].reCount.ToString();
-                //                            else if (j == 16) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_use.ToString();
-                //                            else if (j == 17) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_zcontact.ToString();
-                //                            else if (j == 18) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_zlimit.ToString();
-                //                            else if (j == 19) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_start.ToString();
-                //                            else if (j == 20) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_end.ToString();
-                //                            else if (j == 21) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_daqcount.ToString();
-                //                            else if (j == 22) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].ipg_daqrange.ToString();
-                //                            else if (j == 23) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].bACreepFeed.ToString();
-                //                            else if (j == 24) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].nextStepAdjust.ToString();
-                //                            else if (j == 25) sPPARM = (1101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.L].aSteps[i].NCGParaNum.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-
-                //            }
-                //            #endregion CCODE 1101 ~ 1112 : [Left Data - Step #n]
-
-                //            #region CCODE 1200 : [Left Data - Before Contact Position List]
-                //            int r = tSRcp.aData[(int)EWay.L].aPosBf.GetLength(0);
-                //            int c = tSRcp.aData[(int)EWay.L].aPosBf.GetLength(1);
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1200";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < c; i++)
-                //                    {
-                //                        for (int j = 0; j < r; j++)
-                //                        {
-                //                            sPPARM = "1200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosBf[j, i].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosBf[j, i].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosBf[j, i].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosBf[j, i].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1200 : [Left Data - Before Contact Position List]
-
-                //            #region CCODE 1201 : [Left Data - After Contact Position List]
-                //            r = tSRcp.aData[(int)EWay.L].aPosAf.GetLength(0);
-                //            c = tSRcp.aData[(int)EWay.L].aPosAf.GetLength(1);
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "1201";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < c; i++)
-                //                    {
-                //                        for (int j = 0; j < r; j++)
-                //                        {
-                //                            sPPARM = "1201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosAf[j, i].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosAf[j, i].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosAf[j, i].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.L].aPosAf[j, i].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 1201 : [Left Data - After Contact Position List]
-
-                //            //if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-                //            {
-                //                #region CCODE 1210 : [Left Data - NCG Contact Segment Parameter]
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "1210";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < 2; i++)
-                //                        {
-                //                            if (i == 0) sPPARM = "1210-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dChipTopGap.ToString();
-                //                            else if (i == 1) sPPARM = "1210-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dChipMeaDist.ToString();
-
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 1210 : [Left Data - NCG Contact Segment Parameter]
-
-                //                #region CCODE 1211 : [Left Data - NCG Offset Parameter]
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "1211";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < 6; i++)
-                //                        {
-                //                            if (i == 0) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dNCGTblOffset.ToString();
-                //                            else if (i == 1) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.L].dNCGStrOffset.ToString();
-                //                            else if (i == 2) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.iSegRow.ToString();
-                //                            else if (i == 3) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.dSegH.ToString();
-                //                            else if (i == 4) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.dSegHGap.ToString();
-                //                            else if (i == 5) sPPARM = "1211-0-" + (i + 1) + "=" + tSRcp.iSegWinCnt.ToString();
-
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 1211 : [Left Data - NCG Offset Parameter]
-
-                //                #region CCODE 1212 : [Left Data - NCG Contact Segment List]
-                //                int rr = tSRcp.aData[(int)EWay.L].aNCGSeg.GetLength(0);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "1212";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < rr; i++)
-                //                        {
-                //                            sPPARM = "1212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.L].aNCGSeg[i, 0].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.L].aNCGSeg[i, 0].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.L].aNCGSeg[i, 0].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "1212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.L].aNCGSeg[i, 0].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 1212 : [Left Data - NCG Contact Segment List]
-                //            }
-
-                //            #region CCODE 2000 : [Right Data - Strip]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2000";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dTotalTh.ToString();
-                //                        else if (i == 1) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dPcbTh.ToString();
-                //                        else if (i == 2) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dMoldTh.ToString();
-                //                        else if (i == 3) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dGrdTargetOffset.ToString();
-                //                        else if (i == 4) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dWheelLossUpdateLimit.ToString();
-                //                        else if (i == 5) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].bUse_Zaxis_Offset_AfGrd_1stStep.ToString();
-                //                        else if (i == 6) sPPARM = "2000-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dZ_AfGrd_1stStep_Offset.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2000 : [Right Data - Strip]
-
-                //            #region CCODE 2001 : [Right Data - Step]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2001";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].eGrdMod.ToString();
-                //                        else if (i == 1) sPPARM = "2001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].eStartMode.ToString();
-                //                        else if (i == 2) sPPARM = "2001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].eStepValueType.ToString();
-                //                        else if (i == 3) sPPARM = "2001-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].nSparkOutCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2001 : [Right Data - Step]
-
-                //            #region CCODE 2002 : [Right Data - Measure Limit]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2002";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 7; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dBfLimit.ToString();
-                //                        else if (i == 1) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dBfLimitLower.ToString();
-                //                        else if (i == 2) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dAfLimit.ToString();
-                //                        else if (i == 3) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dTTV.ToString();
-                //                        else if (i == 4) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dOneLimit.ToString();
-                //                        else if (i == 5) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dOneOver.ToString();
-                //                        else if (i == 6) sPPARM = "2002-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dStepTTVLmit.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2002 : [Right Data - Measure Limit]
-
-                //            #region CCODE 2003 : [Right Data - Top Cleaner]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2003";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 6; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dTpBubSpd.ToString();
-                //                        else if (i == 1) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iTpBubCnt.ToString();
-                //                        else if (i == 2) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dTpAirSpd.ToString();
-                //                        else if (i == 3) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iTpAirCnt.ToString();
-                //                        else if (i == 4) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dTpSpnSpd.ToString();
-                //                        else if (i == 5) sPPARM = "2003-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iTpSpnCnt.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2003 : [Right Data - Top Cleaner]
-
-                //            #region CCODE 2004 : [Right Data - Measure RNR]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2004";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 2; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2004-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dPrbOffset.ToString();
-                //                        else if (i == 1) sPPARM = "2004-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dIpgOffset.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2004 : [Right Data - Measure RNR]
-
-                //            #region CCODE 2005 : [Right Data - Measure Strip One Point]
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2005";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < 4; i++)
-                //                    {
-                //                        if (i == 0) sPPARM = "2005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].bOnePointXPosFix.ToString();
-                //                        else if (i == 1) sPPARM = "2005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iOnePointWin.ToString();
-                //                        else if (i == 2) sPPARM = "2005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iOnePointCol.ToString();
-                //                        else if (i == 3) sPPARM = "2005-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].iOnePointRow.ToString();
-
-                //                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2005 : [Right Data - Measure Strip One Point]
-
-                //            #region CCODE 2101 ~ 2112 : [Right Data - Step #n]
-                //            for (int i = 0; i < GV.GRIND_STEP; i++)
-                //            {
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = (2101 + i).ToString();
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int j = 0; j < 25; j++)
-                //                        {
-                //                            if (j == 0) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].use.ToString();
-                //                            else if (j == 1) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].air.ToString();
-                //                            else if (j == 2) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].target.ToString();
-                //                            else if (j == 3) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].cycle.ToString();
-                //                            else if (j == 4) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].pitch.ToString();
-                //                            else if (j == 5) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].table.ToString();
-                //                            else if (j == 6) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].zdownSpeed.ToString();
-                //                            else if (j == 7) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].spindle.ToString();
-                //                            else if (j == 8) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].startDir.ToString();
-                //                            else if (j == 9) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].endDir.ToString();
-                //                            else if (j == 10) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].modeXY.ToString();
-                //                            else if (j == 11) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].inDepth.ToString();
-                //                            else if (j == 12) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].stepMeasureMode.ToString();
-                //                            else if (j == 13) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].grdTarget.ToString();
-                //                            else if (j == 14) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].reShift.ToString();
-                //                            else if (j == 15) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].reCount.ToString();
-                //                            else if (j == 16) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_use.ToString();
-                //                            else if (j == 17) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_zcontact.ToString();
-                //                            else if (j == 18) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_zlimit.ToString();
-                //                            else if (j == 19) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_start.ToString();
-                //                            else if (j == 20) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_end.ToString();
-                //                            else if (j == 21) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_daqcount.ToString();
-                //                            else if (j == 22) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].ipg_daqrange.ToString();
-                //                            else if (j == 23) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].bACreepFeed.ToString();
-                //                            else if (j == 24) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].nextStepAdjust.ToString();
-                //                            else if (j == 25) sPPARM = (2101 + i) + "-0-" + (j + 1) + "=" + tSRcp.aData[(int)EWay.R].aSteps[i].NCGParaNum.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            #endregion CCODE 2101 ~ 2112 : [Right Data - Step #n]
-
-                //            #region CCODE 2200 : [Left Data - Before Contact Position List]
-                //            r = tSRcp.aData[(int)EWay.R].aPosBf.GetLength(0);
-                //            c = tSRcp.aData[(int)EWay.R].aPosBf.GetLength(1);
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2200";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < c; i++)
-                //                    {
-                //                        for (int j = 0; j < r; j++)
-                //                        {
-                //                            sPPARM = "2200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosBf[j, i].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosBf[j, i].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosBf[j, i].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2200" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosBf[j, i].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2200 : [Right Data - Before Contact Position List]
-
-                //            #region CCODE 2201 : [Right Data - After Contact Position List]
-                //            r = tSRcp.aData[(int)EWay.R].aPosAf.GetLength(0);
-                //            c = tSRcp.aData[(int)EWay.R].aPosAf.GetLength(1);
-                //            mgem.OpenListItem(rMID);
-                //            {
-                //                sCCODE = "2201";
-                //                mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    for (int i = 0; i < c; i++)
-                //                    {
-                //                        for (int j = 0; j < r; j++)
-                //                        {
-                //                            sPPARM = "2201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosAf[j, i].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosAf[j, i].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosAf[j, i].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2201" + "-" + j + "-" + i + "=" + tSRcp.aData[(int)EWay.R].aPosAf[j, i].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //            }
-                //            mgem.CloseListItem(rMID);
-                //            #endregion CCODE 2201 : [Right Data - After Contact Position List]
-
-                //            //if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-                //            {
-                //                #region CCODE 2210 : [Right Data - NCG Contact Segment Parameter]
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "2210";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < 2; i++)
-                //                        {
-                //                            if (i == 0) sPPARM = "2210-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dChipTopGap.ToString();
-                //                            else if (i == 1) sPPARM = "2210-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dChipMeaDist.ToString();
-
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 2210 : [Right Data - NCG Contact Segment Parameter]
-
-                //                #region CCODE 2211 : [Right Data - NCG Offset Parameter]
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "2211";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < 2; i++)
-                //                        {
-                //                            if (i == 0) sPPARM = "2211-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dNCGTblOffset.ToString();
-                //                            else if (i == 1) sPPARM = "2211-0-" + (i + 1) + "=" + tSRcp.aData[(int)EWay.R].dNCGStrOffset.ToString();
-
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 2211 : [Right Data - NCG Offset Parameter]
-
-                //                #region CCODE 2212 : [Right Data - NCG Contact Segment List]
-                //                int rr = tSRcp.aData[(int)EWay.R].aNCGSeg.GetLength(0);
-                //                mgem.OpenListItem(rMID);
-                //                {
-                //                    sCCODE = "2212";
-                //                    mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
-                //                    mgem.OpenListItem(rMID);
-                //                    {
-                //                        for (int i = 0; i < rr; i++)
-                //                        {
-                //                            sPPARM = "2212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.R].aNCGSeg[i, 0].bUse.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.R].aNCGSeg[i, 0].bStep.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.R].aNCGSeg[i, 0].dX.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                            sPPARM = "2212" + "-" + i + "-" + "0" + "=" + tSRcp.aData[(int)EWay.R].aNCGSeg[i, 0].dY.ToString();
-                //                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
-                //                        }
-                //                    }
-                //                    mgem.CloseListItem(rMID);
-                //                }
-                //                mgem.CloseListItem(rMID);
-                //                #endregion CCODE 2212 : [Right Data - NCG Contact Segment List]
-                //            }
-
-                //        }
-                //        mgem.CloseListItem(rMID);
-                //    }
-                //    mgem.CloseListItem(rMID);
-                //    mgem.SendMsg(rMID);
+                mgem.OpenListItem(rMID);
+                {
+                    mgem.AddAsciiItem(rMID, sPPID, sPPID.Length);
+                    mgem.AddAsciiItem(rMID, sMDLN, sMDLN.Length);
+                    mgem.AddAsciiItem(rMID, sSOFTREV, sSOFTREV.Length);
+                    mgem.OpenListItem(rMID);
+                    {
+                        #region CCODE 1 : [Segment]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "1";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "1-1-1-1-0" + "="; sPPARM = sIdex + recipe.Segment.Count.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "1-1-1-2-0" + "="; sPPARM = sIdex + recipe.Segment.Height.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "1-1-1-3-0" + "="; sPPARM = sIdex + recipe.Segment.GapHeight.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "1-1-1-4-0" + "="; sPPARM = sIdex + recipe.Segment.StartOffset.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "1-1-1-5-0" + "="; sPPARM = sIdex + recipe.Segment.MeasureGap.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "1-1-1-6-0" + "="; sPPARM = sIdex + recipe.Segment.MeasureRange.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                sPPARM = "1-1-1-7-0=Segments";
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                if (recipe.Segment.Segments != null)
+                                {
+                                    for (int i = 0; i < recipe.Segment.Segments.Length; i++)
+                                    {
+                                        var seg = recipe.Segment.Segments[i];
+
+                                        sIdex = "1-1-" + (i + 1).ToString() + "-7-1" + "="; sPPARM = sIdex + seg.Use.ToString();
+                                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                        sIdex = "1-1-" + (i + 1).ToString() + "-7-2" + "="; sPPARM = sIdex + seg.Start.ToString();
+                                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                        sIdex = "1-1-" + (i + 1).ToString() + "-7-3" + "="; sPPARM = sIdex + seg.End.ToString();
+                                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    }
+                                }
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 1 : [Segment]
+
+                        #region CCODE 2 : [LaserHead]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "2";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "2-1-1-1-0" + "="; sPPARM = sIdex + recipe.LaserHead[0].ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "2-1-1-2-0" + "="; sPPARM = sIdex + recipe.LaserHead[1].ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                sIdex = "2-1-1-3-0" + "="; sPPARM = sIdex + recipe.LaserHead[2].ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);                              
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 2 : [LaserHead] 
+
+                        #region CCODE 3 : [Group]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "3";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "3-1-1-1-0" + "="; sPPARM = sIdex + recipe.Group;
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 3 : [Group]
+
+                        #region CCODE 4 : [Name]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "4";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "4-1-1-1-0" + "="; sPPARM = sIdex + recipe.Name;
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 4 : [Name]
+
+                        #region CCODE 5 : [Width]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "5";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "5-1-1-1-0" + "="; sPPARM = sIdex + recipe.Width.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 5 : [Width]
+
+                        #region CCODE 6 : [Height]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "6";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "6-1-1-1-0" + "="; sPPARM = sIdex + recipe.Height.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 6 : [Height]
+
+                        #region CCODE 7 : [Parm]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "7";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                for (int i = 0; i < recipe.Parm.Length; i++)
+                                {
+                                    var p = recipe.Parm[i];
+
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-1-0="; sPPARM = sIdex + p.Use.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-2-0="; sPPARM = sIdex + p.Depth.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-3-0="; sPPARM = sIdex + p.Cycle.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-4-0="; sPPARM = sIdex + p.Spindle.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-5-0="; sPPARM = sIdex + p.Table.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    int nTargetType = (int)p.TargetType;
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-6-0="; sPPARM = sIdex + nTargetType.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    int nDirection = (int)p.Direction;
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-7-0="; sPPARM = sIdex + nDirection.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-8-0="; sPPARM = sIdex + p.Spark.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-9-0="; sPPARM = sIdex + p.LoopCnt.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-10-0="; sPPARM = sIdex + p.AirSplLoad.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-11-0="; sPPARM = sIdex + p.Index.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-12-0="; sPPARM = sIdex + p.Count.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-13-0="; sPPARM = sIdex + p.StartPos.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                    sIdex = "7-1-" + (i + 1).ToString() + "-14-0="; sPPARM = sIdex + p.EndPos.ToString();
+                                    mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                }
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 7 : [Parm]
+
+                        #region CCODE 8 : [BfPoints]       
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "8";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                if (recipe.BfPoints.Count > 0 && recipe.BfPoints != null)
+                                {
+                                    int i = 0;
+                                    foreach (var kv in recipe.BfPoints)
+                                    {
+                                        i++;
+                                        double tablePos = kv.Key;
+
+                                        sIdex = "8-" + i.ToString() + "-0-0-0" + "="; sPPARM = sIdex + tablePos.ToString("G17");
+                                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                        int j = 0;
+                                        List<MeaPoint> pts = kv.Value;
+                                        foreach (var pt in pts)
+                                        {
+                                            j++;
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-1-0="; sPPARM = sIdex + pt.ID;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-2-0="; sPPARM = sIdex + $"{pt.Pt.X}, {pt.Pt.Y}";
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-3-0="; sPPARM = sIdex + "Offset";
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-3-1="; sPPARM = sIdex + pt.Offset.IsEmpty.ToString();
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-3-2="; sPPARM = sIdex + pt.Offset.X;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-3-3="; sPPARM = sIdex + pt.Offset.Y;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-4-0="; sPPARM = sIdex + pt.Value;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "8-" + i.ToString() + "-" + j.ToString() + "-5-0="; sPPARM = sIdex + pt.IsSelected.ToString();
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                        }
+                                    }
+                                }
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);                  
+                        #endregion CCODE 8 : [BfPoints]
+
+                        #region CCODE 9 : [AfPoints]
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "9";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                if (recipe.AfPoints.Count > 0 && recipe.AfPoints != null)
+                                {
+                                    int i = 0;
+                                    foreach (var kv in recipe.AfPoints)
+                                    {
+                                        i++;
+                                        double tablePos = kv.Key;
+
+                                        sIdex = "9-" + i.ToString() + "-0-0-0" + "="; sPPARM = sIdex + tablePos.ToString("G17");
+                                        mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                        int j = 0;
+                                        List<MeaPoint> pts = kv.Value;
+                                        foreach (var pt in pts)
+                                        {
+                                            j++;
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-1-0="; sPPARM = sIdex + pt.ID;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-2-0="; sPPARM = sIdex + $"{pt.Pt.X}, {pt.Pt.Y}";
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-3-0="; sPPARM = sIdex + "Offset";
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-3-1="; sPPARM = sIdex + pt.Offset.IsEmpty.ToString();
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-3-2="; sPPARM = sIdex + pt.Offset.X;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-3-3="; sPPARM = sIdex + pt.Offset.Y;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-4-0="; sPPARM = sIdex + pt.Value;
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            sIdex = "9-" + i.ToString() + "-" + j.ToString() + "-5-0="; sPPARM = sIdex + pt.IsSelected.ToString();
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                        }
+                                    }
+                                }
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 9 : [AfPoints]
+
+                        #region CCODE 10 : [StepPoints]
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "10";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                if (recipe.StepPoints != null)
+                                {
+                                    if (recipe.StepPoints.Count > 0)
+                                    {
+                                        int i = 0;
+                                        foreach (var kv in recipe.StepPoints)
+                                        {
+                                            i++;
+                                            double tablePos = kv.Key;
+
+                                            sIdex = "10-" + i.ToString() + "-0-0-0" + "="; sPPARM = sIdex + tablePos.ToString("G17");
+                                            mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+
+                                            int j = 0;
+                                            List<MeaPoint> pts = kv.Value;
+                                            foreach (var pt in pts)
+                                            {
+                                                j++;
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-1-0="; sPPARM = sIdex + pt.ID;
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-2-0="; sPPARM = sIdex + $"{pt.Pt.X}, {pt.Pt.Y}";
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-3-0="; sPPARM = sIdex + "Offset";
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-3-1="; sPPARM = sIdex + pt.Offset.IsEmpty.ToString();
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-3-2="; sPPARM = sIdex + pt.Offset.X;
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-3-3="; sPPARM = sIdex + pt.Offset.Y;
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-4-0="; sPPARM = sIdex + pt.Value;
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                                sIdex = "10-" + i.ToString() + "-" + j.ToString() + "-5-0="; sPPARM = sIdex + pt.IsSelected.ToString();
+                                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 10 : [StepPoints]
+
+                        #region CCODE 11 : [TopCount]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "11";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "11-1-1-1-0" + "="; sPPARM = sIdex + recipe.TopCount.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 11 : [TopCount]
+
+                        #region CCODE 12 : [BottomCount]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "12";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "12-1-1-1-0" + "="; sPPARM = sIdex + recipe.BottomCount.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 12 : [BottomCount]
+
+                        #region CCODE 13 : [IsProbe]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "13";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "13-1-1-1-0" + "="; sPPARM = sIdex + recipe.IsProbe.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 13 : [IsProbe]
+
+                        #region CCODE 14 : [IsWhlLoss]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "14";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "14-1-1-1-0" + "="; sPPARM = sIdex + recipe.IsWhlLoss.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 14 : [IsWhlLoss]
+
+                        #region CCODE 15 : [IsContactFirst]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "15";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "15-1-1-1-0" + "="; sPPARM = sIdex + recipe.IsContactFirst.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 15 : [IsContactFirst]
+
+                        #region CCODE 16 : [IsContactStep]                      
+                        mgem.OpenListItem(rMID);
+                        {
+                            sCCODE = "16";
+                            mgem.AddAsciiItem(rMID, sCCODE, sCCODE.Length);
+                            mgem.OpenListItem(rMID);
+                            {
+                                sIdex = "16-1-1-1-0" + "="; sPPARM = sIdex + recipe.IsContactStep.ToString();
+                                mgem.AddAsciiItem(rMID, sPPARM, sPPARM.Length);
+                            }
+                            mgem.CloseListItem(rMID);
+                        }
+                        mgem.CloseListItem(rMID);
+                        #endregion CCODE 16 : [IsContactStep]
+
+                    }
+                    mgem.CloseListItem(rMID);
+                }
+                mgem.CloseListItem(rMID);
+                mgem.SendMsg(rMID);
             }
-            //else
+            else
             {
                 mgem.OpenListItem(rMID);
                 {
@@ -5401,751 +4560,320 @@ namespace SW25
             }
         }
 
+        #region Formatted Process Program
+        private int ToInt(string s) => int.TryParse(s, out var v) ? v : 0;
+
+        private double ToDouble(string s) =>
+            double.TryParse(s, System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out var v)
+            ? v : 0;
+
+        private bool ToBool(string s) => s.ToLower() == "true" || s == "1";
+
+        public Point StringToPoint(string s)
+        {
+            string[] sp = s.Split(',');
+
+            if (sp.Length < 2)
+                return new Point(0, 0);
+
+            int x = 0;
+            int y = 0;
+
+            int.TryParse(sp[0].Trim(), out x);
+            int.TryParse(sp[1].Trim(), out y);
+
+            return new Point(x, y);
+        }
+
+        private float ToFloat(string s)
+        {
+            float v = 0f;
+            float.TryParse(
+                s,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out v);
+
+            return v;
+        }
+
         /// <summary>
         /// Host받은 Recipe 파라미터를 구조체에 복사
         /// </summary>
         /// <returns></returns>
-        //public void SaveHostDataToRecipeFile(String strCCODE, List<string> listParam, ref tDev tRcp)
-        //{
-        //    if (strCCODE == "")
-        //        return;
-
-        //    if (listParam.Count < 1)
-        //        return;
-
-        //    if (strCCODE == "1200" || strCCODE == "1201" || strCCODE == "2200" || strCCODE == "2201")
-        //    {
-        //        int iC = tRcp.iCol;
-        //        int iR = tRcp.iRow;
-
-        //        int iMul = (CLicense.PkgType == EPkgType.Strip) ? tRcp.iWinCnt : GV.UNIT_MAX;
-        //        int iCnt = iR * iMul;
-
-        //        if (strCCODE == "1200")
-        //            tRcp.aData[(int)EWay.L].aPosBf = new tCont[iCnt, iC];
-        //        else if (strCCODE == "1201")
-        //            tRcp.aData[(int)EWay.L].aPosAf = new tCont[iCnt, iC];
-        //        else if (strCCODE == "2200")
-        //            tRcp.aData[(int)EWay.R].aPosBf = new tCont[iCnt, iC];
-        //        else if (strCCODE == "2201")
-        //            tRcp.aData[(int)EWay.R].aPosAf = new tCont[iCnt, iC];
-        //    }
-
-        //    if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-        //    {
-        //        int iSegR = tRcp.iSegRow;
-        //        int iSegMul = (CLicense.PkgType == EPkgType.Strip) ? tRcp.iSegWinCnt : GV.UNIT_MAX;
-        //        int iSegCnt = iSegR * iSegMul;
-
-        //        if (strCCODE == "1212" || strCCODE == "2212")
-        //        {
-        //            if (strCCODE == "1212")
-        //                tRcp.aData[(int)EWay.L].aNCGSeg = new tCont[iSegCnt, 0];
-        //            else if (strCCODE == "2212")
-        //                tRcp.aData[(int)EWay.R].aNCGSeg = new tCont[iSegCnt, 0];
-        //        }
-        //    }
-
-
-        //    for (int i = 0; i < listParam.Count; i++)
-        //    {
-        //        string[] mlistParam = listParam[i].Split('=');
-
-        //        if (mlistParam.Length != 2)
-        //            return;
-
-        //        string[] mPosition = mlistParam[0].Split('-');
-
-        //        if (mPosition.Length != 3)
-        //            return;
-
-        //        #region CCODE 1 : [Information]
-        //        if (strCCODE == "1") // [Information]
-        //        {
-        //            if (mPosition[0] == "1" && mPosition[2] == "1") tRcp.sName = mlistParam[1];
-        //        }
-        //        #endregion CCODE 1 : [Information]
-
-        //        #region CCODE 2 : [Common Strip Information]
-        //        else if (strCCODE == "2") // [Common Strip Information]
-        //        {
-        //            if (mPosition[0] == "2" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dShSide);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dLnSide);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "3") Enum.TryParse(mlistParam[1], out tRcp.bDual);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "4") Enum.TryParse(mlistParam[1], out tRcp.bGrindMode);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dDrsPrid);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dDrsPrid);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "7") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iShrtDrsPrd);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "8") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iShrtDrsPrd);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "9") bool.TryParse(mlistParam[1], out tRcp.bDynamicSkip);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "10") int.TryParse(mlistParam[1], out tRcp.iPcbThickSelect);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "11") Enum.TryParse(mlistParam[1], out tRcp.eTopMoldSide);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "12") Enum.TryParse(mlistParam[1], out tRcp.eRcpMode);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "13") int.TryParse(mlistParam[1], out tRcp.nMaterialType);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "14") Enum.TryParse(mlistParam[1], out tRcp.eRedoMode);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "15") double.TryParse(mlistParam[1], out tRcp.dPcbRange);
-        //            else if (mPosition[0] == "2" && mPosition[2] == "16") double.TryParse(mlistParam[1], out tRcp.dPcbMeanRange);
-        //        }
-        //        #endregion CCODE 2 : [Common Strip Information]
-
-        //        #region CCODE 3 : [PCB Measure]
-        //        else if (strCCODE == "3")
-        //        {
-        //            if (mPosition[0] == "3" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dfAlignOffset);
-        //        }
-        //        #endregion CCODE 3 : [PCB Measure]
-
-        //        #region CCODE 4 : [Wheel File]
-        //        else if (strCCODE == "4")
-        //        {
-        //            if (mPosition[0] == "4" && mPosition[2] == "1") tRcp.aData[(int)EWay.L].sWhl = mlistParam[1];
-        //            else if (mPosition[0] == "4" && mPosition[2] == "2") tRcp.aData[(int)EWay.R].sWhl = mlistParam[1];
-        //        }
-        //        #endregion CCODE 4 : [Wheel File]
-
-        //        #region CCODE 5 : [Common Contact Parameter]
-        //        else if (strCCODE == "5")
-        //        {
-        //            if (mPosition[0] == "5" && mPosition[2] == "1") int.TryParse(mlistParam[1], out tRcp.iCol);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.iRow);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dChipW);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dChipH);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.UnitWOffset);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.UnitHOffset);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.dChipWGap);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "8") double.TryParse(mlistParam[1], out tRcp.dChipHGap);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "9") int.TryParse(mlistParam[1], out tRcp.iWinCnt);
-        //            else if (mPosition[0] == "5" && mPosition[2] == "10") int.TryParse(mlistParam[1], out tRcp.iUnitCnt);
-        //        }
-        //        #endregion CCODE 5 : [Common Contact Parameter]
-
-        //        #region CCODE 6 ~ 10 : [Common Contact Window - Start Position #n]
-        //        else if (strCCODE == "6" || strCCODE == "7" || strCCODE == "8" || strCCODE == "9" || strCCODE == "10")
-        //        {
-        //            float fTemp = 0;
-        //            if (mPosition[2] == "1")
-        //            {
-        //                float.TryParse(mlistParam[1], out fTemp);
-        //                if (mPosition[0] == "6") tRcp.aWinSt[0].X = fTemp;
-        //                else if (mPosition[0] == "7") tRcp.aWinSt[1].X = fTemp;
-        //                else if (mPosition[0] == "8") tRcp.aWinSt[2].X = fTemp;
-        //                else if (mPosition[0] == "9") tRcp.aWinSt[3].X = fTemp;
-        //                else if (mPosition[0] == "10") tRcp.aWinSt[4].X = fTemp;
-        //            }
-        //            else if (mPosition[2] == "2")
-        //            {
-        //                float.TryParse(mlistParam[1], out fTemp);
-        //                if (mPosition[0] == "6") tRcp.aWinSt[0].Y = fTemp;
-        //                else if (mPosition[0] == "7") tRcp.aWinSt[1].Y = fTemp;
-        //                else if (mPosition[0] == "8") tRcp.aWinSt[2].Y = fTemp;
-        //                else if (mPosition[0] == "9") tRcp.aWinSt[3].Y = fTemp;
-        //                else if (mPosition[0] == "10") tRcp.aWinSt[4].Y = fTemp;
-        //            }
-        //        }
-        //        #endregion CCODE 6 ~ 10 : [Common Contact Window - Start Position #n]
-
-        //        #region CCODE 11 : [Spindle Load Factor]
-        //        else if (strCCODE == "11")
-        //        {
-        //            if (mPosition[0] == "11" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dSpdAuto);
-        //            else if (mPosition[0] == "11" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dSpdError);
-        //            else if (mPosition[0] == "11" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dSpdAuto);
-        //            else if (mPosition[0] == "11" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dSpdError);
-        //        }
-        //        #endregion CCODE 11 : [Spindle Load Factor]
-
-        //        #region CCODE 12 : [ETC - Magazine]
-        //        else if (strCCODE == "12")
-        //        {
-        //            if (mPosition[0] == "12" && mPosition[2] == "1") int.TryParse(mlistParam[1], out tRcp.iMgzCnt);
-        //            else if (mPosition[0] == "12" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dMgzPitch);
-        //        }
-        //        #endregion CCODE 12 : [ETC - Magazine]
-
-        //        #region CCODE 13 : [ETC - Dry Part]
-        //        else if (strCCODE == "13")
-        //        {
-        //            if (mPosition[0] == "13" && mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.bDryTop);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.iDryRPM);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "3") Enum.TryParse(mlistParam[1], out tRcp.eDryDir);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.iDryCnt);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "5") int.TryParse(mlistParam[1], out tRcp.iOffpCleanStrip);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "6") int.TryParse(mlistParam[1], out tRcp.wtrVel);
-        //            else if (mPosition[0] == "13" && mPosition[2] == "7") int.TryParse(mlistParam[1], out tRcp.wtrCnt);
-        //        }
-        //        #endregion CCODE 13 : [ETC - Dry Part]
-
-        //        #region CCODE 14 : [ETC - Picker Vacuum Delay]
-        //        else if (strCCODE == "14")
-        //        {
-        //            if (mPosition[0] == "14" && mPosition[2] == "1") int.TryParse(mlistParam[1], out tRcp.iPickDelayOn);
-        //            else if (mPosition[0] == "14" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.iPlaceDelayOn);
-        //            else if (mPosition[0] == "14" && mPosition[2] == "3") int.TryParse(mlistParam[1], out tRcp.iPickDelayOff);
-        //            else if (mPosition[0] == "14" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.iPlaceDelayOff);
-        //        }
-        //        #endregion CCODE 14 : [ETC - Picker Vacuum Delay]
-
-        //        #region CCODE 15 : [ETC - LoaderPicker Clean Count]
-        //        else if (strCCODE == "15")
-        //        {
-        //            if (mPosition[0] == "15" && mPosition[2] == "1") int.TryParse(mlistParam[1], out tRcp.iOnpWCleanCnt);
-        //            else if (mPosition[0] == "15" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.iOnpACleanCnt);
-        //        }
-        //        #endregion CCODE 15 : [ETC - LoaderPicker Clean Count]
-
-        //        #region CCODE 16 : [ETC - UnLoaderPicker Clean Count]
-        //        else if (strCCODE == "16")
-        //        {
-        //            if (mPosition[0] == "16" && mPosition[2] == "1") int.TryParse(mlistParam[1], out tRcp.iOfpWCleanCnt);
-        //            else if (mPosition[0] == "16" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.iOfpACleanCnt);
-        //        }
-        //        #endregion CCODE 16 : [ETC - UnLoaderPicker Clean Count]
-
-        //        #region CCODE 17 : [ETC - BCR Part]
-        //        else if (strCCODE == "17")
-        //        {
-        //            if (mPosition[0] == "17" && mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.bBcrSkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "2") bool.TryParse(mlistParam[1], out tRcp.bOriSkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "3") bool.TryParse(mlistParam[1], out tRcp.bOcrSkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "4") bool.TryParse(mlistParam[1], out tRcp.bBcrKeyInSkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "5") bool.TryParse(mlistParam[1], out tRcp.bVerifySkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "6") bool.TryParse(mlistParam[1], out tRcp.bMgzBcrSkip);
-        //            else if (mPosition[0] == "17" && mPosition[2] == "7") bool.TryParse(mlistParam[1], out tRcp.bMgzVerifySkip);
-        //        }
-        //        #endregion CCODE 17 : [ETC - BCR Part]
-
-        //        #region CCODE 18 : [ETC - Wheel RFID]
-        //        else if (strCCODE == "18")
-        //        {
-        //            if (mPosition[0] == "18" && mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.bWhlRfidVeiifySkip);
-        //        }
-        //        #endregion CCODE 18 : [ETC - Wheel RFID]
-
-        //        #region CCODE 19 : [ETC - IPG]
-        //        else if (strCCODE == "19")
-        //        {
-        //            if (mPosition[0] == "19" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dIpgTablePos[0]);
-        //            else if (mPosition[0] == "19" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dIpgStripPos[0]);
-        //            else if (mPosition[0] == "19" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dIpgTablePos[1]);
-        //            else if (mPosition[0] == "19" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dIpgStripPos[1]);
-        //        }
-        //        #endregion CCODE 19 : [ETC - IPG]
-
-        //        #region CCODE 20 : [Set Position - On Loader]
-        //        else if (strCCODE == "20")
-        //        {
-        //            if (mPosition[0] == "20" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dOnL_X_Algn);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dOnL_Y_Wait);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.LElvPX_Push);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dOnL_Y_MgzBcr);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dOnL_Z_Entry_Dn);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.dOnL_Z_Entry_Up);
-        //            else if (mPosition[0] == "20" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.dOnL_Z_MgzBcr);
-        //        }
-        //        #endregion CCODE 20 : [Set Position - On Loader]
-
-        //        #region CCODE 21 : [Set Position - In Rail]
-        //        else if (strCCODE == "21")
-        //        {
-        //            if (mPosition[0] == "21" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dInr_X_Pick);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dInr_X_Bcr);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dInr_X_Ori);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dInr_X_Vision);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dInr_X_Align);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.inrX_DfPos[0]);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.inrX_DfPos[1]);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "8") double.TryParse(mlistParam[1], out tRcp.inrX_DfPos[2]);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "9") double.TryParse(mlistParam[1], out tRcp.inrX_DfPos[3]);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "10") double.TryParse(mlistParam[1], out tRcp.inrX_DfPos[4]);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "11") double.TryParse(mlistParam[1], out tRcp.dInr_Y_Align);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "12") double.TryParse(mlistParam[1], out tRcp.RailY_InputGap);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "13") double.TryParse(mlistParam[1], out tRcp.RailY_ReleaseGap);
-        //            else if (mPosition[0] == "21" && mPosition[2] == "14") double.TryParse(mlistParam[1], out tRcp.RailZ_Vacuum);
-        //        }
-        //        #endregion CCODE 21 : [Set Position - In Rail]
-
-        //        #region CCODE 22 : [Set Position - On Loader Picker]
-        //        else if (strCCODE == "22")
-        //        {
-        //            if (mPosition[0] == "22" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dOnP_Z_Pick);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dOnP_Z_Place);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dOnP_Z_Slow);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Clean);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Clean);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Bcr);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Ori);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "8") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Bcr);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "9") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Ori);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "10") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Bcr);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "11") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Ori);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "12") double.TryParse(mlistParam[1], out tRcp.dOnp_X_BcrSecon);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "13") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_BcrSecon);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "14") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Bcr_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "15") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Ori_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "16") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Bcr_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "17") double.TryParse(mlistParam[1], out tRcp.dOnp_X_Ori_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "18") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Bcr_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "19") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Ori_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "20") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Bcr_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "21") double.TryParse(mlistParam[1], out tRcp.dOnp_Z_Ori_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "22") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Bcr_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "23") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Ori_TbL);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "24") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Bcr_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "25") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_Ori_TbR);
-        //            else if (mPosition[0] == "22" && mPosition[2] == "26") double.TryParse(mlistParam[1], out tRcp.dOnp_Y_RailPitch);
-        //        }
-        //        #endregion CCODE 22 : [Set Position - On Loader Picker]
-
-        //        #region CCODE 23 : [Set Position - Grind Left]
-        //        else if (strCCODE == "23")
-        //        {
-        //            if (mPosition[0] == "23" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_Start[0]);
-        //            else if (mPosition[0] == "23" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_End[0]);
-        //            else if (mPosition[0] == "23" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_Ori[0]);
-        //            else if (mPosition[0] == "23" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.StagX_Offset[0]);
-        //        }
-        //        #endregion CCODE 23 : [Set Position - Grind Left]
-
-        //        #region CCODE 24 : [Set Position - Grind Right]
-        //        else if (strCCODE == "24")
-        //        {
-        //            if (mPosition[0] == "24" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_Start[1]);
-        //            else if (mPosition[0] == "24" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_End[1]);
-        //            else if (mPosition[0] == "24" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aGrd_Y_Ori[1]);
-        //            else if (mPosition[0] == "24" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.StagX_Offset[1]);
-        //        }
-        //        #endregion CCODE 24 : [Set Position - Grind Right]
-
-        //        #region CCODE 25 : [Set Position - Off Loader Picker]
-        //        else if (strCCODE == "25")
-        //        {
-        //            if (mPosition[0] == "25" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dOffP_X_ClnStart);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dOffP_X_ClnEnd);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dOffP_Z_Pick);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dOffP_Z_Place);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dOffP_Z_Slow);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.dOffP_Z_PlaceDn);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.UPnpZ_CleanStrip);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "8") double.TryParse(mlistParam[1], out tRcp.dUpnp_X_VisionFront);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "9") double.TryParse(mlistParam[1], out tRcp.dUpnp_X_VisionRear);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "10") double.TryParse(mlistParam[1], out tRcp.dUpnp_X_VisionExist);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "11") double.TryParse(mlistParam[1], out tRcp.dUpnp_Z_Picture);
-        //            else if (mPosition[0] == "25" && mPosition[2] == "12") double.TryParse(mlistParam[1], out tRcp.dUpnp_Z_Exist);
-        //        }
-        //        #endregion CCODE 25 : [Set Position - Off Loader Picker]
-
-        //        #region CCODE 26 : [Set Position - Dry]
-        //        else if (strCCODE == "26")
-        //        {
-        //            if (mPosition[0] == "26" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dDry_R_Check1);
-        //            else if (mPosition[0] == "26" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dDry_R_Check2);
-        //            else if (mPosition[0] == "26" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dDry_Z_Vision_Check);
-        //        }
-        //        #endregion CCODE 26 : [Set Position - Dry]
-
-        //        #region CCODE 27 : [Set Position - Off Loader]
-        //        else if (strCCODE == "27")
-        //        {
-        //            if (mPosition[0] == "27" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.dOffL_Y_Wait);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.dOffL_X_Algn);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.dOffL_Y_MgzBcr);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dOffL_Z_TRcv_Dn);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dOffL_Z_TRcv_Up);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.dOffL_Z_BRcv_Dn);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.dOffL_Z_BRcv_Up);
-        //            else if (mPosition[0] == "27" && mPosition[2] == "8") double.TryParse(mlistParam[1], out tRcp.dOffL_Z_MgzBcr);
-        //        }
-        //        #endregion CCODE 27 : [Set Position - Off Loader]
-
-        //        if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-        //        {
-        //            #region CCODE 31 ~ 35 : [NCG Contact Window - Start Position #n]
-        //            if (strCCODE == "31" || strCCODE == "32" || strCCODE == "33" || strCCODE == "34" || strCCODE == "35")
-        //            {
-        //                float fTemp = 0;
-        //                if (mPosition[2] == "1")
-        //                {
-        //                    float.TryParse(mlistParam[1], out fTemp);
-        //                    if (mPosition[0] == "31") tRcp.aSegWinSt[0].X = fTemp;
-        //                    else if (mPosition[0] == "32") tRcp.aSegWinSt[1].X = fTemp;
-        //                    else if (mPosition[0] == "33") tRcp.aSegWinSt[2].X = fTemp;
-        //                    else if (mPosition[0] == "34") tRcp.aSegWinSt[3].X = fTemp;
-        //                    else if (mPosition[0] == "35") tRcp.aSegWinSt[4].X = fTemp;
-        //                }
-        //                else if (mPosition[2] == "2")
-        //                {
-        //                    float.TryParse(mlistParam[1], out fTemp);
-        //                    if (mPosition[0] == "31") tRcp.aSegWinSt[0].Y = fTemp;
-        //                    else if (mPosition[0] == "32") tRcp.aSegWinSt[1].Y = fTemp;
-        //                    else if (mPosition[0] == "33") tRcp.aSegWinSt[2].Y = fTemp;
-        //                    else if (mPosition[0] == "34") tRcp.aSegWinSt[3].Y = fTemp;
-        //                    else if (mPosition[0] == "35") tRcp.aSegWinSt[4].Y = fTemp;
-        //                }
-        //            }
-        //            #endregion CCODE 31 ~ 35 : [NCG Contact Window - Start Position #n]
-        //        }
-
-        //        #region CCODE 1000 : [Left Data - Strip]
-        //        else if (strCCODE == "1000")
-        //        {
-        //            if (mPosition[0] == "1000" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dTotalTh);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dPcbTh);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dMoldTh);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dGrdTargetOffset);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dWheelLossUpdateLimit);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "6") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].bUse_Zaxis_Offset_AfGrd_1stStep);
-        //            else if (mPosition[0] == "1000" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dZ_AfGrd_1stStep_Offset);
-        //        }
-        //        #endregion CCODE 1000 : [Left Data - Strip]
-
-        //        #region CCODE 1001 : [Left Data - Step]
-        //        else if (strCCODE == "1001")
-        //        {
-        //            if (mPosition[0] == "1001" && mPosition[2] == "1") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].eGrdMod);
-        //            else if (mPosition[0] == "1001" && mPosition[2] == "2") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].eStartMode);
-        //            else if (mPosition[0] == "1001" && mPosition[2] == "3") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].eStepValueType);
-        //            else if (mPosition[0] == "1001" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].nSparkOutCnt);
-        //        }
-        //        #endregion CCODE 1001 : [Left Data - Step]
-
-        //        #region CCODE 1002 : [Left Data - Measure Limit]
-        //        else if (strCCODE == "1002")
-        //        {
-        //            if (mPosition[0] == "1002" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dBfLimit);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dBfLimitLower);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dAfLimit);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dTTV);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dOneLimit);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dOneOver);
-        //            else if (mPosition[0] == "1002" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dStepTTVLmit);
-        //        }
-        //        #endregion CCODE 1002 : [Left Data - Measure Limit]
-
-        //        #region CCODE 1003 : [Left Data - Top Cleaner]
-        //        else if (strCCODE == "1003")
-        //        {
-        //            if (mPosition[0] == "1003" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dTpBubSpd);
-        //            else if (mPosition[0] == "1003" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iTpBubCnt);
-        //            else if (mPosition[0] == "1003" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dTpAirSpd);
-        //            else if (mPosition[0] == "1003" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iTpAirCnt);
-        //            else if (mPosition[0] == "1003" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dTpSpnSpd);
-        //            else if (mPosition[0] == "1003" && mPosition[2] == "6") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iTpSpnCnt);
-        //        }
-        //        #endregion CCODE 1003 : [Left Data - Top Cleaner]
-
-        //        #region CCODE 1004 : [Left Data - Measure RNR]
-        //        else if (strCCODE == "1004")
-        //        {
-        //            if (mPosition[0] == "1004" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dPrbOffset);
-        //            else if (mPosition[0] == "1004" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dIpgOffset);
-        //        }
-        //        #endregion CCODE 1004 : [Left Data - Measure RNR]
-
-        //        #region CCODE 1005 : [Left Data - Measure Strip One Point]
-        //        else if (strCCODE == "1005")
-        //        {
-        //            if (mPosition[0] == "1005" && mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].bOnePointXPosFix);
-        //            else if (mPosition[0] == "1005" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iOnePointWin);
-        //            else if (mPosition[0] == "1005" && mPosition[2] == "3") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iOnePointCol);
-        //            else if (mPosition[0] == "1005" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].iOnePointRow);
-        //        }
-        //        #endregion CCODE 1005 : [Left Data - Measure Strip One Point]
-
-        //        #region CCODE 1101 ~ 1112 : [Left Data - Step #n]
-        //        else if (strCCODE == "1101" || strCCODE == "1102" || strCCODE == "1103" || strCCODE == "1104" || strCCODE == "1105" ||
-        //                strCCODE == "1106" || strCCODE == "1107" || strCCODE == "1108" || strCCODE == "1109" || strCCODE == "1110" ||
-        //                strCCODE == "1111" || strCCODE == "1112")
-        //        {
-        //            int j = 0;
-        //            if (mPosition[0] == "1101") j = 0;
-        //            else if (mPosition[0] == "1102") j = 1;
-        //            else if (mPosition[0] == "1103") j = 2;
-        //            else if (mPosition[0] == "1104") j = 3;
-        //            else if (mPosition[0] == "1105") j = 4;
-        //            else if (mPosition[0] == "1106") j = 5;
-        //            else if (mPosition[0] == "1107") j = 6;
-        //            else if (mPosition[0] == "1108") j = 7;
-        //            else if (mPosition[0] == "1109") j = 8;
-        //            else if (mPosition[0] == "1110") j = 9;
-        //            else if (mPosition[0] == "1111") j = 10;
-        //            else if (mPosition[0] == "1112") j = 11;
-
-        //            if (mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].use);
-        //            else if (mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].air);
-        //            else if (mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].target);
-        //            else if (mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].cycle);
-        //            else if (mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].pitch);
-        //            else if (mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].table);
-        //            else if (mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].zdownSpeed);
-        //            else if (mPosition[2] == "8") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].spindle);
-        //            else if (mPosition[2] == "9") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].startDir);
-        //            else if (mPosition[2] == "10") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].endDir);
-        //            else if (mPosition[2] == "11") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].modeXY);
-        //            else if (mPosition[2] == "12") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].inDepth);
-        //            else if (mPosition[2] == "13") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].stepMeasureMode);
-        //            else if (mPosition[2] == "14") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].grdTarget);
-        //            else if (mPosition[2] == "15") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].reShift);
-        //            else if (mPosition[2] == "16") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].reCount);
-        //            else if (mPosition[2] == "17") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_use);
-        //            else if (mPosition[2] == "18") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_zcontact);
-        //            else if (mPosition[2] == "19") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_zlimit);
-        //            else if (mPosition[2] == "20") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_start);
-        //            else if (mPosition[2] == "21") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_end);
-        //            else if (mPosition[2] == "22") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_daqcount);
-        //            else if (mPosition[2] == "23") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].ipg_daqrange);
-        //            else if (mPosition[2] == "24") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].bACreepFeed);
-        //            else if (mPosition[2] == "25") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aSteps[j].nextStepAdjust);
-        //        }
-        //        #endregion CCODE 1101 ~ 1112 : [Left Data - Step #n]
-
-        //        #region CCODE 1200 : [Left Data - Before Contact Position List]
-        //        else if (strCCODE == "1200")
-        //        {
-        //            int nNum1 = 0;
-        //            int nNum2 = 0;
-        //            int.TryParse(mPosition[1], out nNum1);
-        //            int.TryParse(mPosition[2], out nNum2);
-
-        //            if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosBf[nNum1, nNum2].bUse);
-        //            else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosBf[nNum1, nNum2].bStep);
-        //            else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosBf[nNum1, nNum2].dX);
-        //            else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosBf[nNum1, nNum2].dY);
-        //        }
-        //        #endregion CCODE 1200 : [Left Data - Before Contact Position List]
-
-        //        #region CCODE 1201 : [Left Data - After Contact Position List]
-        //        else if (strCCODE == "1201")
-        //        {
-        //            int nNum1 = 0;
-        //            int nNum2 = 0;
-        //            int.TryParse(mPosition[1], out nNum1);
-        //            int.TryParse(mPosition[2], out nNum2);
-
-        //            if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosAf[nNum1, nNum2].bUse);
-        //            else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosAf[nNum1, nNum2].bStep);
-        //            else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosAf[nNum1, nNum2].dX);
-        //            else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aPosAf[nNum1, nNum2].dY);
-        //        }
-        //        #endregion CCODE 1201 : [Left Data - After Contact Position List]
-
-        //        if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-        //        {
-        //            #region CCODE 1210 : [Left Data - NCG Contact Segment Parameter]
-        //            if (strCCODE == "1210")
-        //            {
-        //                if (mPosition[0] == "1210" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dChipTopGap);
-        //                else if (mPosition[0] == "1210" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dChipMeaDist);
-        //            }
-        //            #endregion CCODE 1210 : [Left Data - NCG Contact Segment Parameter]
-
-        //            #region CCODE 1211 : [Left Data - NCG Offset Parameter]
-        //            else if (strCCODE == "1211")
-        //            {
-        //                if (mPosition[0] == "1211" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dNCGTblOffset);
-        //                else if (mPosition[0] == "1211" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].dNCGStrOffset);
-        //                else if (mPosition[0] == "1211" && mPosition[2] == "3") int.TryParse(mlistParam[1], out tRcp.iSegRow);
-        //                else if (mPosition[0] == "1211" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.dSegH);
-        //                else if (mPosition[0] == "1211" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.dSegHGap);
-        //                else if (mPosition[0] == "1211" && mPosition[2] == "6") int.TryParse(mlistParam[1], out tRcp.iSegWinCnt);
-
-        //            }
-        //            #endregion CCODE 1211 : [Left Data - NCG Offset Parameter]
-
-        //            #region CCODE 1212 : [Left Data - NCG Contact Segment List]
-        //            else if (strCCODE == "1212")
-        //            {
-        //                int nNum1 = 0;
-        //                int nNum2 = 0;
-        //                int.TryParse(mPosition[1], out nNum1);
-        //                int.TryParse(mPosition[2], out nNum2);
-
-        //                if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aNCGSeg[nNum1, nNum2].bUse);
-        //                else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aNCGSeg[nNum1, nNum2].bStep);
-        //                else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aNCGSeg[nNum1, nNum2].dX);
-        //                else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.L].aNCGSeg[nNum1, nNum2].dY);
-        //            }
-        //            #endregion CCODE 1212 : [Left Data - NCG Contact Segment List]
-        //        }
-
-        //        #region CCODE 2000 : [Right Data - Strip]
-        //        else if (strCCODE == "2000")
-        //        {
-        //            if (mPosition[0] == "2000" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dTotalTh);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dPcbTh);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dMoldTh);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dGrdTargetOffset);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dWheelLossUpdateLimit);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "6") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].bUse_Zaxis_Offset_AfGrd_1stStep);
-        //            else if (mPosition[0] == "2000" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dZ_AfGrd_1stStep_Offset);
-        //        }
-        //        #endregion CCODE 2000 : [Right Data - Strip]
-
-        //        #region CCODE 2001 : [Right Data - Step]
-        //        else if (strCCODE == "2001")
-        //        {
-        //            if (mPosition[0] == "2001" && mPosition[2] == "1") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].eGrdMod);
-        //            else if (mPosition[0] == "2001" && mPosition[2] == "2") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].eStartMode);
-        //            else if (mPosition[0] == "2001" && mPosition[2] == "3") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].eStepValueType);
-        //            else if (mPosition[0] == "2001" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].nSparkOutCnt);
-        //        }
-        //        #endregion CCODE 2001 : [Right Data - Step]
-
-        //        #region CCODE 2002 : [Right Data - Measure Limit]
-        //        else if (strCCODE == "2002")
-        //        {
-        //            if (mPosition[0] == "2002" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dBfLimit);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dBfLimitLower);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dAfLimit);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dTTV);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dOneLimit);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dOneOver);
-        //            else if (mPosition[0] == "2002" && mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dStepTTVLmit);
-        //        }
-        //        #endregion CCODE 2002 : [Right Data - Measure Limit]
-
-        //        #region CCODE 2003 : [Right Data - Top Cleaner]
-        //        else if (strCCODE == "2003")
-        //        {
-        //            if (mPosition[0] == "2003" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dTpBubSpd);
-        //            else if (mPosition[0] == "2003" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iTpBubCnt);
-        //            else if (mPosition[0] == "2003" && mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dTpAirSpd);
-        //            else if (mPosition[0] == "2003" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iTpAirCnt);
-        //            else if (mPosition[0] == "2003" && mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dTpSpnSpd);
-        //            else if (mPosition[0] == "2003" && mPosition[2] == "6") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iTpSpnCnt);
-        //        }
-        //        #endregion CCODE 2003 : [Right Data - Top Cleaner]
-
-        //        #region CCODE 2004 : [Right Data - Measure RNR]
-        //        else if (strCCODE == "2004")
-        //        {
-        //            if (mPosition[0] == "2004" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dPrbOffset);
-        //            else if (mPosition[0] == "2004" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dIpgOffset);
-        //        }
-        //        #endregion CCODE 2004 : [Right Data - Measure RNR]
-
-        //        #region CCODE 2005 : [Right Data - Measure Strip One Point]
-        //        else if (strCCODE == "2005")
-        //        {
-        //            if (mPosition[0] == "2005" && mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].bOnePointXPosFix);
-        //            else if (mPosition[0] == "2005" && mPosition[2] == "2") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iOnePointWin);
-        //            else if (mPosition[0] == "2005" && mPosition[2] == "3") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iOnePointCol);
-        //            else if (mPosition[0] == "2005" && mPosition[2] == "4") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].iOnePointRow);
-        //        }
-        //        #endregion CCODE 2005 : [Right Data - Measure Strip One Point]
-
-        //        #region CCODE 2101 ~ 2112 : [Right Data - Step #n]
-        //        else if (strCCODE == "2101" || strCCODE == "2102" || strCCODE == "2103" || strCCODE == "2104" || strCCODE == "2105" ||
-        //                strCCODE == "2106" || strCCODE == "2107" || strCCODE == "2108" || strCCODE == "2109" || strCCODE == "2110" ||
-        //                strCCODE == "2111" || strCCODE == "2112")
-        //        {
-        //            int j = 0;
-        //            if (mPosition[0] == "2101") j = 0;
-        //            else if (mPosition[0] == "2102") j = 1;
-        //            else if (mPosition[0] == "2103") j = 2;
-        //            else if (mPosition[0] == "2104") j = 3;
-        //            else if (mPosition[0] == "2105") j = 4;
-        //            else if (mPosition[0] == "2106") j = 5;
-        //            else if (mPosition[0] == "2107") j = 6;
-        //            else if (mPosition[0] == "2108") j = 7;
-        //            else if (mPosition[0] == "2109") j = 8;
-        //            else if (mPosition[0] == "2110") j = 9;
-        //            else if (mPosition[0] == "2111") j = 10;
-        //            else if (mPosition[0] == "2112") j = 11;
-
-        //            if (mPosition[2] == "1") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].use);
-        //            else if (mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].air);
-        //            else if (mPosition[2] == "3") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].target);
-        //            else if (mPosition[2] == "4") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].cycle);
-        //            else if (mPosition[2] == "5") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].pitch);
-        //            else if (mPosition[2] == "6") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].table);
-        //            else if (mPosition[2] == "7") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].zdownSpeed);
-        //            else if (mPosition[2] == "8") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].spindle);
-        //            else if (mPosition[2] == "9") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].startDir);
-        //            else if (mPosition[2] == "10") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].endDir);
-        //            else if (mPosition[2] == "11") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].modeXY);
-        //            else if (mPosition[2] == "12") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].inDepth);
-        //            else if (mPosition[2] == "13") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].stepMeasureMode);
-        //            else if (mPosition[2] == "14") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].grdTarget);
-        //            else if (mPosition[2] == "15") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].reShift);
-        //            else if (mPosition[2] == "16") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].reCount);
-        //            else if (mPosition[2] == "17") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_use);
-        //            else if (mPosition[2] == "18") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_zcontact);
-        //            else if (mPosition[2] == "19") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_zlimit);
-        //            else if (mPosition[2] == "20") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_start);
-        //            else if (mPosition[2] == "21") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_end);
-        //            else if (mPosition[2] == "22") int.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_daqcount);
-        //            else if (mPosition[2] == "23") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].ipg_daqrange);
-        //            else if (mPosition[2] == "24") bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].bACreepFeed);
-        //            else if (mPosition[2] == "25") Enum.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aSteps[j].nextStepAdjust);
-        //        }
-        //        #endregion CCODE 2101 ~ 2112 : [Right Data - Step #n]
-
-        //        #region CCODE 2200 : [Right Data - Before Contact Position List]
-        //        else if (strCCODE == "2200")
-        //        {
-        //            int nNum1 = 0;
-        //            int nNum2 = 0;
-        //            int.TryParse(mPosition[1], out nNum1);
-        //            int.TryParse(mPosition[2], out nNum2);
-
-        //            if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosBf[nNum1, nNum2].bUse);
-        //            else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosBf[nNum1, nNum2].bStep);
-        //            else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosBf[nNum1, nNum2].dX);
-        //            else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosBf[nNum1, nNum2].dY);
-        //        }
-        //        #endregion CCODE 2200 : [Right Data - Before Contact Position List]
-
-        //        #region CCODE 2201 : [Right Data - After Contact Position List]
-        //        else if (strCCODE == "2201")
-        //        {
-        //            int nNum1 = 0;
-        //            int nNum2 = 0;
-        //            int.TryParse(mPosition[1], out nNum1);
-        //            int.TryParse(mPosition[2], out nNum2);
-
-        //            if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosAf[nNum1, nNum2].bUse);
-        //            else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosAf[nNum1, nNum2].bStep);
-        //            else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosAf[nNum1, nNum2].dX);
-        //            else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aPosAf[nNum1, nNum2].dY);
-        //        }
-        //        #endregion CCODE 2201 : [Right Data - After Contact Position List]
-
-        //        if (CLicense.laserType != ELaserType.None && CLicense.laserUsage == ELaserUsage.IPG)
-        //        {
-        //            #region CCODE 2210 : [Right Data - NCG Contact Segment Parameter]
-        //            if (strCCODE == "2210")
-        //            {
-        //                if (mPosition[0] == "2210" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dChipTopGap);
-        //                else if (mPosition[0] == "2210" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dChipMeaDist);
-        //            }
-        //            #endregion CCODE 2210 : [Right Data - NCG Contact Segment Parameter]
-
-        //            #region CCODE 2211 : [Right Data - NCG Offset Parameter]
-        //            else if (strCCODE == "2211")
-        //            {
-        //                if (mPosition[0] == "2211" && mPosition[2] == "1") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dNCGTblOffset);
-        //                else if (mPosition[0] == "2211" && mPosition[2] == "2") double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].dNCGStrOffset);
-        //            }
-        //            #endregion CCODE 2211 : [Right Data - NCG Offset Parameter]
-
-        //            #region CCODE 2212 : [Right Data - NCG Contact Segment List]
-        //            else if (strCCODE == "2212")
-        //            {
-        //                int nNum1 = 0;
-        //                int nNum2 = 0;
-        //                int.TryParse(mPosition[1], out nNum1);
-        //                int.TryParse(mPosition[2], out nNum2);
-
-        //                if (i % 4 == 0) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aNCGSeg[nNum1, nNum2].bUse);
-        //                else if (i % 4 == 1) bool.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aNCGSeg[nNum1, nNum2].bStep);
-        //                else if (i % 4 == 2) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aNCGSeg[nNum1, nNum2].dX);
-        //                else if (i % 4 == 3) double.TryParse(mlistParam[1], out tRcp.aData[(int)EWay.R].aNCGSeg[nNum1, nNum2].dY);
-        //            }
-        //            #endregion CCODE 2212 : [Right Data - NCG Contact Segment List]
-        //        }
-
-        //    }
-        //}
+        public Recipe Parse(List<string> listPPARM)
+        {
+            Recipe recipe = new Recipe();
+
+            string[] lines = new string [listPPARM.Count];
+
+            for (int i =0; i< listPPARM.Count; i++)
+            {
+                lines[i] = listPPARM[i];
+            }
+
+            foreach (var line in lines)
+            {
+                if (string.IsNullOrWhiteSpace(line))
+                    continue;
+
+                if (!line.Contains("="))
+                    continue;
+
+                string[] sp = line.Split('=');
+                string key = sp[0].Trim();
+                string val = sp[1].Trim();
+
+                string[] idx = key.Split('-');
+
+                if (idx.Length < 5)
+                    continue;
+
+                int a = ToInt(idx[0]);
+                int b = ToInt(idx[1]);
+                int c = ToInt(idx[2]);
+                int d = ToInt(idx[3]);
+                int e = ToInt(idx[4]);
+
+                #region CCODE 1 : [Segment]
+                if (a == 1)
+                {
+                    if (d == 1) recipe.Segment.Count = ToInt(val);
+                    else if (d == 2) recipe.Segment.Height = ToDouble(val);
+                    else if (d == 3) recipe.Segment.GapHeight = ToDouble(val);
+                    else if (d == 4) recipe.Segment.StartOffset = ToDouble(val);
+                    else if (d == 5) recipe.Segment.MeasureGap = ToDouble(val);
+                    else if (d == 6) recipe.Segment.MeasureRange = ToDouble(val);
+
+                    // 세그먼트 배열
+                    else if (d == 7)
+                    {
+                        
+                        if (recipe.Segment.Segments == null)
+                        {
+                            recipe.Segment.Segments = new TRecipeSegment[c];
+                        }
+                        else if (recipe.Segment.Segments.Length < c)
+                        {
+                            // 크기 늘리기: 기존 값들 유지 + 새 크기 반영
+                            TRecipeSegment[] oldArr = recipe.Segment.Segments;
+                            TRecipeSegment[] newArr = new TRecipeSegment[c];
+
+                            // 기존 값들 복사
+                            for (int i = 0; i < oldArr.Length; i++)
+                                newArr[i] = oldArr[i];
+
+                            recipe.Segment.Segments = newArr;
+                        }
+
+                        int idxSeg = c - 1;
+                        if (idxSeg < 0 || idxSeg >= c)
+                            continue;
+
+                        if (e == 1) recipe.Segment.Segments[idxSeg].Use = ToBool(val);
+                        if (e == 2) recipe.Segment.Segments[idxSeg].Start = ToDouble(val);
+                        if (e == 3) recipe.Segment.Segments[idxSeg].End = ToDouble(val);
+                    }
+                }
+                #endregion CCODE 1 : [Segment]
+
+                #region CCODE 2 : [LaserHead]
+                else if (a == 2)
+                {
+                    int headIndex = d - 1;
+                    if (headIndex >= 0 && headIndex < recipe.LaserHead.Length)
+                        recipe.LaserHead[headIndex] = ToBool(val);
+                }
+                #endregion CCODE 2 : [LaserHead]
+
+                #region CCODE 3 : [Group]
+                else if (a == 3)
+                {
+                    recipe.Group = val;
+                }
+                #endregion CCODE 3 : [Group]
+
+                #region CCODE 4 : [Name]
+                else if (a == 4)
+                {
+                    recipe.Name = val;
+                }
+                #endregion CCODE 4 : [Name]
+
+                #region CCODE 5 : [Width]
+                else if (a == 5)
+                {
+                    recipe.Width = ToDouble(val);
+                }
+                #endregion CCODE 5 : [Width]
+
+                #region CCODE 6 : [Height]
+                else if (a == 6)
+                {
+                    recipe.Height = ToDouble(val);
+                }
+                #endregion CCODE 6 : [Height]
+
+                #region CCODE 7 : [Parm]
+                else if (a == 7)
+                {
+                    int pIndex = c - 1;
+                    if (pIndex < 0 || pIndex >= recipe.Parm.Length)
+                        continue;
+
+                    GrindParm p = recipe.Parm[pIndex];
+
+                    switch (d)
+                    {
+                        case 1: p.Use = ToBool(val); break;
+                        case 2: p.Depth = ToDouble(val); break;
+                        case 3: p.Cycle = ToDouble(val); break;
+                        case 4: p.Spindle = ToInt(val); break;
+                        case 5: p.Table = ToDouble(val); break;
+                        case 6: p.TargetType = (EPadTarget)ToInt(val); break;
+                        case 7: p.Direction = (EDirection)ToInt(val); break;
+                        case 8: p.Spark = ToInt(val); break;
+                        case 9: p.LoopCnt = ToInt(val); break;
+                        case 10: p.AirSplLoad = ToDouble(val); break;
+                        case 11: p.Index = ToInt(val); break;
+                        case 12: p.Count = ToInt(val); break;
+                        case 13: p.StartPos = ToDouble(val); break;
+                        case 14: p.EndPos = ToDouble(val); break;
+                    }
+
+                    recipe.Parm[pIndex] = p;
+                }
+                #endregion CCODE 7 : [Parm]
+
+                #region CCODE 8 : [BfPoints]
+                else if (a == 8)
+                {
+                    ParsePoint(recipe.BfPoints, b, c, d, e, val);
+                }
+                #endregion CCODE 8 : [BfPoints]
+
+                #region CCODE 9 : [AfPoints]
+                else if (a == 9)
+                {
+                    ParsePoint(recipe.AfPoints, b, c, d, e, val);
+                }
+                #endregion CCODE 9 : [AfPoints]
+
+                #region CCODE 10 : [StepPoints]
+                else if (a == 10)
+                {
+                    ParsePoint(recipe.StepPoints, b, c, d, e, val);
+                }
+                #endregion CCODE 10 : [StepPoints]
+
+                #region CCODE 11 : [TopCount]
+                else if (a == 11)
+                {
+                    recipe.TopCount = ToInt(val);
+                }
+                #endregion CCODE 11 : [TopCount]
+
+                #region CCODE 12 : [BottomCount]
+                else if (a == 12)
+                {
+                    recipe.BottomCount = ToInt(val);
+                }
+                #endregion CCODE 12 : [BottomCount]
+
+                #region CCODE 13 : [IsProbe]
+                else if (a == 13)
+                {
+                    recipe.IsProbe = ToBool(val);
+                }
+                #endregion CCODE 13 : [IsProbe]
+
+                #region CCODE 14 : [IsWhlLoss]
+                else if (a == 14)
+                {
+                    recipe.IsWhlLoss = ToBool(val);
+                }
+                #endregion CCODE 14 : [IsWhlLoss]
+
+                #region CCODE 15 : [IsContactFirst]
+                else if (a == 15)
+                {
+                    recipe.IsContactFirst = ToBool(val);
+                }
+                #endregion CCODE 15 : [IsContactFirst]
+
+                #region CCODE 16 : [IsContactStep]
+                else if (a == 16)
+                {
+                    recipe.IsContactStep = ToBool(val);
+                }
+                #endregion CCODE 16 : [PCB IsContactStep]
+            }
+
+            return recipe;
+        }
+
+        private void ParsePoint(SortedDictionary<double, List<MeaPoint>> dict, int b, int c, int d, int e, string val)
+        {
+            //------------------------------------------------
+            // (1) c == 0 → 키 생성 (ex: -120)
+            //------------------------------------------------
+            if (c == 0)
+            {
+                double key = ToDouble(val);
+
+                if (!dict.ContainsKey(key))
+                    dict[key] = new List<MeaPoint>();
+
+                return;
+            }
+
+            //------------------------------------------------
+            // (2) MeaPoint 값 추가
+            //------------------------------------------------
+            // 먼저 key를 찾는다(b = key index)
+            int keyIndex = b - 1;  // b=1 → index0
+
+            // SortedDictionary는 index 접근이 안 되므로 Keys에서 순서대로 뽑음
+            double theKey = 0;
+            int count = 0;
+            foreach (double k in dict.Keys)
+            {
+                if (count == keyIndex)
+                {
+                    theKey = k;
+                    break;
+                }
+                count++;
+            }
+
+            List<MeaPoint> list = dict[theKey];
+
+            // 리스트에 공간 확보
+            while (list.Count < c)
+                list.Add(new MeaPoint());
+
+            MeaPoint p = list[c - 1];
+
+            //-------------------------------------------------------
+            // d 값에 따라 필드 채우기
+            //-------------------------------------------------------
+            if (d == 1) p.ID = val;
+            else if (d == 2) p.Pt = StringToPoint(val);
+
+            // Offset
+            //else if (d == 1 && e == 1) p.Offset.IsEmpty = ToBool(val);
+            else if (d == 3 && e == 2) p.Offset.X = ToFloat(val);
+            else if (d == 3 && e == 3) p.Offset.Y = ToFloat(val);
+
+            // 나머지
+            else if (d == 4) p.Value = ToDouble(val);
+            else if (d == 5) p.IsSelected = ToBool(val);
+
+            list[c - 1] = p;
+        }
+        #endregion Formatted Process Program
+
         public byte _check_RecipeChangeStatus()
         {
 
@@ -6165,7 +4893,7 @@ namespace SW25
             //    return (byte)GemEnum.ACKC7.Eq_in_Operation;
             //}
             //else
-            return (byte)GemEnum.ACKC7.Accepted;
+                return (byte)GemEnum.ACKC7.Accepted;
 
 
         }
@@ -6749,14 +5477,14 @@ namespace SW25
         {
             //if (CLicense.isSGEM != true) return;
 
-            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[0] = ""/*WhlManager.Info[0].Rfid*/;
-            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[1] = ""/*WhlManager.Info[1].Rfid*/;
-            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[0] = ""/*WhlManager.Info[0].DrsMesh*/;
-            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[1] = ""/*WhlManager.Info[1].DrsMesh*/;
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID), eSVID.Wheel_Sg1_ID.ToString(), ""/*WhlManager.Info[0].Rfid*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID), eSVID.Wheel_Sg2_ID.ToString(), ""/*WhlManager.Info[1].Rfid*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID),     eSVID.MATL1_ID.ToString(),     ""/*WhlManager.Info[0].DrsMesh*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID),     eSVID.MATL2_ID.ToString(),     ""/*WhlManager.Info[1].DrsMesh*/);
+            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[0] = Data.Grind[0].Wheel.Name;// ""/*WhlManager.Info[0].Rfid*/;
+            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Wheel_Name[1] = Data.Grind[1].Wheel.Name;/*WhlManager.Info[1].Rfid*/;
+            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[0] = Data.Grind[0].Pad.Name;/*WhlManager.Info[0].DrsMesh*/;
+            Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Dress_Name[1] = Data.Grind[1].Pad.Name;/*WhlManager.Info[1].DrsMesh*/;
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID), eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(),  Data.Grind[0].Wheel.Name/*WhlManager.Info[0].Rfid*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID), eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(),  Data.Grind[1].Wheel.Name/*WhlManager.Info[1].Rfid*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL1_ID),     eSVID.Current_Loaded_MATL1_ID.ToString(),      Data.Grind[0].Pad.Name/*WhlManager.Info[0].DrsMesh*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_MATL2_ID),     eSVID.Current_Loaded_MATL2_ID.ToString(),      Data.Grind[1].Pad.Name/*WhlManager.Info[1].DrsMesh*/);
         }
         #endregion
 
@@ -6871,7 +5599,7 @@ namespace SW25
             mgem.WriteUserLog(Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
 
             string strTime = DateTime.Now.ToString("yyyyMMddHHmmss");
-            Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name = sLotId; // Data.LotInfo.sLotName;// 강제로 설정 20200513
+            //Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sLot_Name = sLotId; // Data.LotInfo.sLotName;// 강제로 설정 20200513
 
             gemData.m_pHostLot.SetStartTime(Data.Gem_Strip_Data[(int)EDataShift.INR_BCR_READ, 0].sInRail_Strip_ID);
 
@@ -6956,12 +5684,12 @@ namespace SW25
                     {
                         //if (Data.Dev.bDual == eDual.Dual)
                         {//step mode
-                            Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location += 2;
+                            //Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location += 2;
 
-                            if (Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location > 2)
-                            {
-                                Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location = 3;
-                            }
+                            //if (Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location > 2)
+                            //{
+                            //    Data.Gem_Strip_Data[nSrc_num, i].nTable_Work_Location = 3;
+                            //}
                         }// normal                 
                         //else
                         {
@@ -6990,12 +5718,12 @@ namespace SW25
                 {
                     //if (Data.Dev.bDual == eDual.Dual)
                     {//step mode
-                        Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location += 2;
+                        //Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location += 2;
 
-                        if (Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location > 2)
-                        {
-                            Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location = 3;
-                        }
+                        //if (Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location > 2)
+                        //{
+                        //    Data.Gem_Strip_Data[nSrc_num, unitNum].nTable_Work_Location = 3;
+                        //}
                     }// normal                 
                     //else
                     {
@@ -7058,20 +5786,20 @@ namespace SW25
             sDF_P_Max = (_checkUnitConvert(Data.Gem_Strip_Data[nEvent_nm, unitNo].fMeasure_New_Max_Data[(int)EPoint.DF])).ToString();
             sDF_P_Avg = (_checkUnitConvert(Data.Gem_Strip_Data[nEvent_nm, unitNo].fMeasure_New_Avr_Data[(int)EPoint.DF])).ToString();
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),     eSVID.DF_Data_PCB_Max.ToString(),     sDF_P_Max);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),     eSVID.DF_Data_PCB_Avg.ToString(),     sDF_P_Avg);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode), eSVID.PCB_TopBtm_Use_Mode.ToString(), sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),    eSVID.PCB_ORIENT_VALUE.ToString(),    sSideIdx);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg1_Grinding_Mode),   eSVID.Sg1_Grinding_Mode.ToString(),   ""/*Data.Dev.aData[0].eGrdMod.ToString()*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg2_Grinding_Mode),   eSVID.Sg2_Grinding_Mode.ToString(),   ""/*Data.Dev.aData[1].eGrdMod.ToString()*/);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Grinding_Reference),  eSVID.Grinding_Reference.ToString(),  ""/*Data.Dev.eRcpMode.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Max),                    eSVID.DF_Data_PCB_Max.ToString(),                    sDF_P_Max);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.DF_Data_PCB_Avg),                    eSVID.DF_Data_PCB_Avg.ToString(),                    sDF_P_Avg);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_TopBtm_Use_Mode),                eSVID.PCB_TopBtm_Use_Mode.ToString(),                sSideIdx);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.PCB_ORIENT_VALUE),                   eSVID.PCB_ORIENT_VALUE.ToString(),                   sSideIdx);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg1_Grinding_Mode),                  eSVID.Sg1_Grinding_Mode.ToString(),                  ""/*Data.Dev.aData[0].eGrdMod.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Sg2_Grinding_Mode),                  eSVID.Sg2_Grinding_Mode.ToString(),                  ""/*Data.Dev.aData[1].eGrdMod.ToString()*/);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Grinding_Reference),                 eSVID.Grinding_Reference.ToString(),                 ""/*Data.Dev.eRcpMode.ToString()*/);
 
             mgem.WriteUserLog(string.Format("Data.Gem_Strip_Data[{0}].sInRail_Verified_Strip_ID={1}", nEvent_nm, Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID));
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),          eSVID.Carrier_ID.ToString(),          Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),      eSVID.Table_Location.ToString(),      nTableLoc.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),                         eSVID.Carrier_ID.ToString(),                         Data.Gem_Strip_Data[nEvent_nm, unitNo].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),                     eSVID.Table_Location.ToString(),                     nTableLoc.ToString());
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),        eSVID.Wheel_Sg1_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),        eSVID.Wheel_Sg2_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID),        eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[0]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID),        eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Name[1]);
             #endregion Table Grind Finish Data Set
 
             GrindingDataSet(nTableLoc, nEvent_nm);
@@ -7504,16 +6232,16 @@ namespace SW25
             Make_SVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Complete));
             Make_SVID(Convert.ToInt32(GemEnum.eSVID.Carrier_List_Reject));
             //---------------------
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),         eSVID.Lot_ID.ToString(),        Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sLot_Name);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),     eSVID.Carrier_ID.ToString(),    Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),    eSVID.Carrier_Map.ToString(),   sCarrierMap);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location), eSVID.Table_Location.ToString(),nTableLoc.ToString());
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Lot_ID),                      eSVID.Lot_ID.ToString(),                      Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sLot_Name);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_ID),                  eSVID.Carrier_ID.ToString(),                  Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sInRail_Strip_ID);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Map),                 eSVID.Carrier_Map.ToString(),                 sCarrierMap);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Table_Location),              eSVID.Table_Location.ToString(),              nTableLoc.ToString());
 
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg1_ID),   eSVID.Wheel_Sg1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[0]);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Wheel_Sg2_ID),   eSVID.Wheel_Sg2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[1]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg1_ID), eSVID.Current_Loaded_Wheel_Sg1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[0]);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Current_Loaded_Wheel_Sg2_ID), eSVID.Current_Loaded_Wheel_Sg2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, nUnit].sCurr_Tool_Name[1]);
 
             sCarrierStartTime = gemData.m_pHostLot.GetStartTime(Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sInRail_Strip_ID);
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),   eSVID.Carrier_Started_Time.ToString(), sCarrierStartTime);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Started_Time),           eSVID.Carrier_Started_Time.ToString(), sCarrierStartTime);
 
             sMsgdata = string.Format("Strip start time's strip id={0}", Data.Gem_Strip_Data[(int)EDataShift.OFL_STRIP_OUT, 0].sInRail_Strip_ID);
             mgem.WriteUserLog(sMsgdata);
@@ -7522,7 +6250,7 @@ namespace SW25
             LogManager.Instance.Log(ELogType.SECSGEM, ELogLevel.INFO, sMsgdata);
 
             endedTime = DateTime.Now.ToString("yyyyMMddHHmmss");
-            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time), eSVID.Carrier_Ended_Time.ToString(), endedTime);
+            SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Carrier_Ended_Time),          eSVID.Carrier_Ended_Time.ToString(),          endedTime);
 
             #region Measure Left Min,Max Avr Data
             if (nTableLoc == 2)
@@ -8150,14 +6878,14 @@ namespace SW25
             if (nLoc == (int)GemEnum.eTableLoc.N1)
             {
                 Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[0] = sMatId;
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), eSVID.MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), "");
             }
             else if (nLoc == (int)GemEnum.eTableLoc.N2)
             {
                 Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[1] = sMatId;
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL1_ID), eSVID.MATL1_ID.ToString(), "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL2_ID), eSVID.MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL1_ID), eSVID.New_MATL1_ID.ToString(), "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_MATL2_ID), eSVID.New_MATL2_ID.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Dress_Name[1]);
             }
             SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.MATL_Loc), eSVID.MATL_Loc.ToString(), sToolLoc);
 
@@ -8189,17 +6917,17 @@ namespace SW25
 
             if (nLoc == (int)GemEnum.eTableLoc.N1)
             {
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),       eSVID.Tool_Sg1_ID.ToString(),       Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),       eSVID.Tool_Sg2_ID.ToString(),       "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num), eSVID.Tool_L_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[0]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),          eSVID.Tool_Loc.ToString(),          sToolLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID),       eSVID.New_Wheel_Sg1_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID),       eSVID.New_Wheel_Sg2_ID.ToString(),  "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_L_Serial_Num),      eSVID.Tool_L_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[0]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),               eSVID.Tool_Loc.ToString(),          sToolLoc);
             }
             else if (nLoc == (int)GemEnum.eTableLoc.N2)
             {
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg1_ID),       eSVID.Tool_Sg1_ID.ToString(),       "");
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Sg2_ID),       eSVID.Tool_Sg2_ID.ToString(),       Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num), eSVID.Tool_R_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[1]);
-                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),          eSVID.Tool_Loc.ToString(),          sToolLoc);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg1_ID),       eSVID.New_Wheel_Sg1_ID.ToString(),  "");
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.New_Wheel_Sg2_ID),       eSVID.New_Wheel_Sg2_ID.ToString(),  Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sNew_Tool_Name[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_R_Serial_Num),      eSVID.Tool_R_Serial_Num.ToString(), Data.Gem_Strip_Data[(int)EDataShift.EQ_READY, 0].sCurr_Tool_Serial_Num[1]);
+                SetSVIDValue(Convert.ToInt32(GemEnum.eSVID.Tool_Loc),               eSVID.Tool_Loc.ToString(),          sToolLoc);
                 //Data.LotInfo.sRTool_Serial_Num = Data.Gem_Strip_Data[0,0].sCurr_Tool_Serial_Num[1];
             }
 

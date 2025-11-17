@@ -142,6 +142,39 @@ namespace SW25.Sequence
                 _Null();
                 return;
             }
+
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    //
+                    // Sensor 감지 상태를 확인한다.
+                    //
+
+                    // 제품을 Stage1에 내려놓도록 처리하도록 한다.
+                    _work = _Work_WaitExist;
+                    _Log("[WORK] Standby -> WaitExist");
+                }
+                else
+                {
+                    // 자재 데이터가 없는 경우
+
+                    // 대기위치인가 ?
+                    if (Check_WaitPosition())
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+            }
+
         }
 
         private void _Work_Manual()
@@ -172,6 +205,87 @@ namespace SW25.Sequence
             }
         }
 
+
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // Dryer에서 자재를 전달받은 신호 감지
+
+            if ( _LoadRequest && StripMgr.IsStripExist((int)_seq) )
+            {
+                _work = _Work_Loading;                 // 자재를 건조시키는 곳으로 간다.
+                _Log("[WORK] WaitEmpty -> Loading");
+            }
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+            _myStripItem = StripMgr.GetStripItem((int)_seq);            // Strip 데이터 조회
+
+            if (_myStripItem == null || !StripMgr.IsStripExist((int)_seq))          // 데이터가 존재하는 않는다면 예외상황 발생
+            {
+                // 제품이 사라졌다.
+
+                // 센서도 감지가 되지 않는다
+                if (!Check_InDetect() && !Check_ArriveDetect())
+                {
+                    // 실제 자재가 사라졌다.
+                    _work = _Work_Wait;
+                    _Log($"Removed stip Exception, WaitExist -> Wait");
+                    return;
+                }
+
+                // 제품 감지는 되는데  제품 데이터가 사라졌을 경우 Alarm 처리
+                _Log($"Removed strip data, but Senssing on rail");
+
+                // Out Conveyor 상황과 자재 데이터간에 일치하지 않는다.
+                _Error(EErr.OUT_CONV_DATA_MISSING_ERROR, "Removed strip data, but Senssing on rail");
+                return;
+            }
+
+
+            // Dryer로부터 제품을 Loading 하라는 요청을 받았다면 Loading 동작을 수행한다.
+            if ( GetLoadRequest() && StripMgr.IsStripExist((int)_seq))
+            {
+                _work = _Work_Loading;
+                _Log($"[WORK] _WaitExist -> Loading");
+                return;
+            }
+
+
+            // 
+            if ( !Check_UnloadPosition() )
+            {
+                _work = _Work_MoveUnloadPos;
+                _Log($"[WORK] _WaitExist -> MoveUnloadPos");
+                return;
+            }
+
+
+            // 배출 요청을 받았고 배출이 가능한 위치라면
+            if ( GetUnloadRequest() && StripMgr.IsStripExist((int)ESequence.OUTCONV))
+            {
+                _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                _work = _Work_SendOut;                  // 자재를 배출하는 곳으로 간다.
+                _Log("[WORK] _WaitExist -> SendOut");
+            }
+
+        }
+
+
+
+
+
+
+
         /// <summary>
         /// 대기 위치로 이동시킨다.
         /// </summary>        
@@ -180,25 +294,73 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    _work = _Work_WaitExist;                        // 제품이 존재할 때 대기 상태로 간다.
+                    _Log("[WORK] Wait -> WaitExist");
+                }
+                else
+                {
+                    _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                    _Log("[WORK] Wait -> WaitEmpty");
+                }
             }
             else if (_done == EDone.Error)
             { _work = null; }
         }
 
 
+        /// <summary>
+        /// 배출 위치로 이동시킨다.
+        /// </summary>        
+        private void _Work_MoveUnloadPos()
+        {
+            Cycle_MoveUnloadPos();
+            if (_done == EDone.Finish)
+            {
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재할 때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitExist");
+            }
+            else if (_done == EDone.Error)
+            { _work = null; }
+        }
+
 
         /// <summary>
-        /// 제품을 Dryer로부터 받아온다.
+        /// 제품을 Dryer로부터 받아온다.   -> Out Conveyor가 능동적으로 받아오지 않고, Dryer가 Pusher로 전달해준다.
         /// </summary>
         private void _Work_Loading()
         {
             Cycle_Loading();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Loading -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재할 때 대기 상태로 간다.
+                _Log("[WORK] Loading -> WaitExist");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -212,8 +374,16 @@ namespace SW25.Sequence
             Cycle_SendOut();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] SendOut -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_Wait;                        // 제품을 받을 수 있는 대기 위치로 이동한다.
+                _Log("[WORK] Wait -> WaitExist");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -221,7 +391,7 @@ namespace SW25.Sequence
 
         #endregion
 
-
+        // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
         #region Cycle Sequence
@@ -330,7 +500,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        _Error(EErr.STAGE1_INVALID_SEQUENCE_NUMBER);
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
                         break;
                     }
 
@@ -411,6 +581,89 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary> 
+        /// 배출 위치 (다음 설비의 Conveyor 위치)로 이동한다.
+        /// </summary> 
+        public void Cycle_MoveUnloadPos()
+        {
+            switch (_step)
+            {
+                default:
+                    {
+                        _Error(EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER);
+                        break;
+                    }
+
+                case STEP_START:
+                    {
+                        _Log("===== MOVE UNLOADING START =====");
+                        // 타이머 시작
+                        _timer.Restart();
+                        _err = EErr.NONE;
+                        _done = EDone.Run;
+                        _step++;
+                        break;
+                    }
+
+
+                case STEP_START + 1:  // 축 점검
+                    {
+                        if (_Check_ReadyAxes())
+                        { _step++; }
+                        break;
+                    }
+
+
+
+                case STEP_START + 2:  // 실린더 및 유틸리티 초기화
+                    {
+                        //
+                        // 안전관련 Interlock을 조사한다.
+
+                        _step = STEP_ACTION1;
+                        break;
+                    }
+
+
+                case STEP_ACTION1:  // 배출 Conveyor 쪽으로 축을 이동시킨다.
+                    {
+                        Data.CurSequence[_seq] = EManual.OUTCONV_MOVE_UNLOAD; //FmMain 화면에 표시하기 위함
+                        // 이동 명령 지령
+                        _MoveF(_axY2, PosSystem.Handler.OutConv_OutPass_Y2);
+                        _step++;
+                        break;
+                    }
+
+                case STEP_ACTION1 + 1:  // 지정 대기 위치로 이동 확인
+                    {
+                        // 축 이동 완료 확인
+                        if ( _IsReach(_axY2) )
+                        {
+                            _step = STEP_FINAL;
+                        }
+                        break;
+                    }
+
+
+                case STEP_FINAL:  // 완료 확인
+                    {
+
+
+                        _step = STEP_FINISH;
+                        break;
+                    }
+
+                case STEP_FINISH:
+                    {
+                        _timer.Stop();
+                        _done = EDone.Finish;
+                        _Log($"Tact time : {_Get_TactTime()}");
+                        _Log("===== MOVE UNLOADING FINISH =====");
+                        _step = 0;
+                        break;
+                    }
+            }
+        }
 
         /// <summary>
         /// 자재를 받아들인다. 
@@ -498,7 +751,10 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:                  // 완료  데이터 처리
                     {
-
+                        // Loading 요청을 Clear 한다.
+                        SetLoadRequest(false);
+                        SetLoadComplete(true);          // Loading을 완료하였다고 지정한다.
+                        _Log("Set Load-complete and Reset LoadRequest");
 
                         _step = STEP_FINISH;
                     }
@@ -658,7 +914,7 @@ namespace SW25.Sequence
             {
                 default:
                     {
-                        err = EErr.STAGE1_INVALID_SEQUENCE_NUMBER;
+                        err = EErr.OUT_CONV_INVALID_SEQUENCE_NUMBER;
                         return EDone.Error;
                     }
 

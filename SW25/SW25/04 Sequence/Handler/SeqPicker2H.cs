@@ -56,6 +56,8 @@ namespace SW25.Sequence
         private int _nCleanCount = 0;               // Sponge Clean Count
         private bool _bDirFlag = false;             // Clean 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
 
+        private bool _NeedAfterCheck = false;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ?
+        private bool _NeedPickerClean = false;      // Dryer에 제품을 내려놓은 뒤 Picker Clean이 필요한 상태인가 ?, Empty 상태일때 수행 CHeck
 
 
 

@@ -463,7 +463,9 @@ namespace SW25.Sequence
                 }
                 else
                 {
+                    // Dryer가 제품을 받을 수 있는 상황인재 제품을 들고 대기 하는 곳으로 간다.
                     _work = _Work_WaitExist;                        // 제품이 존재하는 대기 상태로 간다.
+                    
                     _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
                 }
             }
@@ -517,12 +519,15 @@ namespace SW25.Sequence
                 // 자재를 Dryer에 내려놓기전에 체크하여 통과하였다면
                 if (_nCheckType == EDryerCheckType.BeforePlace)
                 {
-                    _work = _Work_WaitEmpty;                        // 제품이 존재하지 않을때 대기 상태로 간다.
+                    _work = _Work_PlaceDryer;                        // Dryer에 제품을 내려놓는다.
                     _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
                 }
                 else
                 {
-                    _work = _Work_WaitExist;                        // 제품이 존재하는 대기 상태로 간다.
+
+                    // Option에 따라서 Picker Clean을 수행한다.
+                    _nSpongeType = ESpongeType.Picker;                  // Picker Clean
+                    _work = _Work_SpongeClean;                          // 제품이 존재하지 않을때 대기 상태로 간다.
                     _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
                 }
             }
@@ -539,15 +544,26 @@ namespace SW25.Sequence
             Cycle_PlaceDryer();
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PlaceDryer -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+
+                // Place 이후 자재 놓여진 상태를 화인하는 After checkk를 수행한다.\
+                _nCheckType = EDryerCheckType.AfterPlace;
+                _work = _Work_CheckDryer;                        // 제품이 제대로 놓여졌는지 Chceck하는 순서로 간다.
+                _Log($"[WORK] PlaceDryere -> CheckDryer({_nCheckType})");
             }
             else if (_done == EDone.Error)
             { _work = null; }
         }
 
-
         #endregion //of Work
+
 
 
         #region Cycle Sequence
@@ -2356,6 +2372,10 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Dryer에 제품을 내려 놓은 뒤 Check를 마쳤다.
+                        _NeedAfterCheck = true;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ?
+                        _NeedPickerClean = true;      // Dryer에 제품을 내려놓은 뒤 Picker Clean이 필요한 상태인가 ?, Empty 상태일때 수행 CHeck
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -2796,9 +2816,9 @@ namespace SW25.Sequence
 
 
                         //
-                        // Before Check OK 처리
+                        // After Check OK 처리
                         //
-
+                        _NeedAfterCheck = false;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ? -> 초기화
                         _step = STEP_FINISH;
                     }
                     break;

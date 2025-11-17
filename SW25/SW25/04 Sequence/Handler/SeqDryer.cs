@@ -143,6 +143,38 @@ namespace SW25.Sequence
                 _Null();
                 return;
             }
+
+
+            if (State == EState.AUTO)               // Auto Run이면
+            {
+                // Strip Data가 존재하는가 ?
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    //
+                    // Sensor 감지 상태를 확인한다.
+                    //
+
+                    // 제품을 Stage1에 내려놓도록 처리하도록 한다.
+                    _work = _Work_WaitExist;
+                    _Log("[WORK] Standby -> WaitExist");
+                }
+                else
+                {
+                    // 자재 데이터가 없는 경우
+
+                    // 대기위치인가 ?
+                    if (Check_WaitPosition())
+                    {
+                        _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
+                        _Log("[WORK] Standby -> WaitEmpty");
+                    }
+                    else
+                    {
+                        _work = _Work_Wait;                         // Loading 대기 위치로 이동시킨다.
+                        _Log("[WORK] Standby -> Wait");
+                    }
+                }
+            }
         }
 
         // Manual 동작 분류 실행
@@ -171,6 +203,72 @@ namespace SW25.Sequence
         }
 
 
+
+        /// <summary>
+        /// 자재가 없을 때 대기
+        /// </summary>
+        private void _Work_WaitEmpty()
+        {
+            // 자재가 발생할 때 까지 대기한다.
+            if (StripMgr.IsStripExist((int)_seq))
+            {
+                // Pickeer 2에서 Loading을 마쳤다고 지정해주면
+                if (_LoadComplete)
+                {
+                    _LoadComplete = false;                // Load 완료를 초기화 한다.
+
+                    _work = _Work_RunDry;                 // 자재를 건조시키는 곳으로 간다.
+                    _Log("[WORK] WaitEmpty -> Loading");
+                }
+            }
+
+
+        }
+
+
+        /// <summary>
+        /// 자재가 존재할 때 대기
+        /// </summary>
+        private void _Work_WaitExist()
+        {
+            _myStripItem = StripMgr.GetStripItem((int)_seq);            // Strip 데이터 조회
+
+            if (_myStripItem == null)          // 데이터가 존재하는 않는다면 예외상황 발생
+            {
+                // 제품이 사라졌다.
+
+                _work = _Work_Wait;
+                _Log($"Removed stip Exception, WaitExist -> Wait");
+                return;
+
+                //// 진공은 살아있는데, 제품 데이터가 사라졌을 경우 Alarm 처리
+                //_Log($"Removed strip data, but Hold on vacuum");
+                //_Error(EErr.PICKER1_DATA_MISSING_ERROR, "Removed strip data, but Hold on vacuum");
+                //return;
+            }
+
+
+            // 건조 동작을 마치지 않았다면 동작 수행
+            if (_myStripItem.IsEventEnd((int)EStripEvent.Dryer_RunDry) == false)
+            {
+                _work = _Work_RunDry;
+                _Log($"[WORK] _WaitExist -> RunDry");
+                return;
+            }
+
+
+            // Dry를 마쳤다면 Out Conveyor에서 제품 Loading을 원하고 배출이 가능한 위치라면
+            if ( _pSeqOutConv.GetLoadRequest() && _pSeqOutConv.Check_WaitPosition() && !StripMgr.IsStripExist((int)ESequence.OUTCONV))
+            { 
+                _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                _work = _Work_SendOut;                  // 자재를 배출하는 곳으로 간다.
+                _Log("[WORK] _WaitExist -> SendOut");
+            }
+
+        }
+
+
         /// <summary>
         /// 대기 위치로 이동한다.
         /// </summary>
@@ -179,8 +277,25 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+
+                if (StripMgr.IsStripExist((int)_seq))
+                {
+                    _work = _Work_WaitExist;                        // 제품이 존재할 때 대기 상태로 간다.
+                    _Log("[WORK] Wait -> WaitExist");
+                }
+                else
+                {
+                    _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                    _Log("[WORK] Wait -> WaitEmpty");
+                }
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -195,8 +310,16 @@ namespace SW25.Sequence
             Cycle_RunDry();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Dry -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재할 때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitExist");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -211,8 +334,16 @@ namespace SW25.Sequence
             Cycle_SendOut();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] SendOut -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_Wait;                        // Dry 대기위치로 이동한다.
+                _Log("[WORK] SendOut -> Wait");
             }
             else if (_done == EDone.Error)
             { _work = null; }

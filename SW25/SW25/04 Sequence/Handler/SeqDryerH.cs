@@ -24,6 +24,10 @@ namespace SW25.Sequence
         private IoUnit _ioDryShutter;               // Dryer Shutter L/R
         private IoUnit _ioDryGuide;                 // Dryer Guide L/R
 
+        // 연계된  module 참조용
+        private SeqOutConv _pSeqOutConv;             // Out-Conveyor 참조용
+
+
         private bool _bDirFlag = false;             // Swing 왕복 운동시 현재 진행중인 방향, false:초기위치, true:1회 수행후 완료 위치
         private Stopwatch _tmrMove = new Stopwatch();       // Move 제한 시간
 
@@ -68,6 +72,7 @@ namespace SW25.Sequence
             _ioDryShutter = IoUnitManager.Get(EIoUnitID.DRYER_SHUTTER);          // Dryer Shutter L/R
             _ioDryGuide = IoUnitManager.Get(EIoUnitID.DRYER_GUIDE);              // Dryer Guide L/R
 
+            _pSeqOutConv = (SeqOutConv)SeqManager.GetSeq(ESequence.OUTCONV);             // Out-Conveyor 참조용
         }
 
 

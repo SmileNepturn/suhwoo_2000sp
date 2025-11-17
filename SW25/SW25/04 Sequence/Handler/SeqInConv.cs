@@ -677,8 +677,10 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:                  // 완료  데이터 처리
                     {
+                        // 새로운 Strip 정보를 생성한다.
+                        _myStripItem = StripMgr.CreateStripItem((int)_seq);
 
-
+                        _Log($"Create New Strip Item : {_myStripItem.InnerID}");
                         _step = STEP_FINISH;
                     }
                     break;

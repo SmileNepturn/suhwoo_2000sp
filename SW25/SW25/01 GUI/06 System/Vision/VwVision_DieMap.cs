@@ -594,10 +594,10 @@ namespace SW25.GUI
             UpdateModelSettingsGrid();
 
             // 초기화 후 첫 번째 행 선택 (무한 재귀 방지)
-            if (dgv_GroupSettings.Rows.Count > 0)
+            if (dgv_GroupRows.Rows.Count > 0)
             {
-                dgv_GroupSettings.ClearSelection();
-                dgv_GroupSettings.Rows[0].Selected = true;
+                dgv_GroupRows.ClearSelection();
+                dgv_GroupRows.Rows[0].Selected = true;
             }
 
             if (dgv_ModelSettings.Rows.Count > 0)
@@ -2000,7 +2000,7 @@ namespace SW25.GUI
 
                 GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[e.RowIndex];
 
-                var cell = dgv_GroupSettings.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                var cell = dgv_GroupRows.Rows[e.RowIndex].Cells[e.ColumnIndex];
                 string value = cell.Value?.ToString() ?? "0";
 
                 // 숫자 파싱
@@ -2014,22 +2014,22 @@ namespace SW25.GUI
                 {
                     case 1: // Dist X - 각 인스턴스의 개별 Distance X
                         instanceSettings.DistanceX = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[1].Value = floatValue.ToString("F3");
+                        dgv_GroupRows.Rows[e.RowIndex].Cells[1].Value = floatValue.ToString("F3");
                         break;
 
                     case 2: // Dist Y - 각 인스턴스의 개별 Distance Y
                         instanceSettings.DistanceY = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[2].Value = floatValue.ToString("F3");
+                        dgv_GroupRows.Rows[e.RowIndex].Cells[2].Value = floatValue.ToString("F3");
                         break;
 
                     case 3: // Offset X - 각 인스턴스의 개별 Offset X
                         instanceSettings.OffsetX = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[3].Value = floatValue.ToString("F3");
+                        dgv_GroupRows.Rows[e.RowIndex].Cells[3].Value = floatValue.ToString("F3");
                         break;
 
                     case 4: // Offset Y - 각 인스턴스의 개별 Offset Y
                         instanceSettings.OffsetY = floatValue;
-                        dgv_GroupSettings.Rows[e.RowIndex].Cells[4].Value = floatValue.ToString("F3");
+                        dgv_GroupRows.Rows[e.RowIndex].Cells[4].Value = floatValue.ToString("F3");
                         break;
                 }
 
@@ -2053,8 +2053,8 @@ namespace SW25.GUI
                 return;
 
             // 클릭한 행을 명시적으로 선택
-            dgv_GroupSettings.ClearSelection();
-            dgv_GroupSettings.Rows[e.RowIndex].Selected = true;
+            dgv_GroupRows.ClearSelection();
+            dgv_GroupRows.Rows[e.RowIndex].Selected = true;
         }
 
         /// <summary>
@@ -2063,11 +2063,11 @@ namespace SW25.GUI
         /// </summary>
         private void Dgv_GroupSettings_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgv_GroupSettings.SelectedRows.Count == 0)
+            if (dgv_GroupRows.SelectedRows.Count == 0)
                 return;
 
             // 선택된 행의 Tag에서 그룹 인덱스와 인스턴스 인덱스 추출
-            DataGridViewRow selectedRow = dgv_GroupSettings.SelectedRows[0];
+            DataGridViewRow selectedRow = dgv_GroupRows.SelectedRows[0];
             if (selectedRow.Tag != null)
             {
                 string[] parts = selectedRow.Tag.ToString().Split(',');
@@ -2188,7 +2188,7 @@ namespace SW25.GUI
             try
             {
                 // Grid를 초기화
-                dgv_GroupSettings.Rows.Clear();
+                dgv_GroupRows.Rows.Clear();
 
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
@@ -2242,8 +2242,8 @@ namespace SW25.GUI
                 {
                     for (int col = 0; col < currentModel.ReplicationCols; col++)
                     {
-                        int rowIndex = dgv_GroupSettings.Rows.Add();
-                        DataGridViewRow gridRow = dgv_GroupSettings.Rows[rowIndex];
+                        int rowIndex = dgv_GroupRows.Rows.Add();
+                        DataGridViewRow gridRow = dgv_GroupRows.Rows[rowIndex];
 
                         // 행의 Tag에 인스턴스 인덱스만 저장 (모든 그룹이 공유하는 설정)
                         // 형식: "instanceIdx"
@@ -2272,9 +2272,9 @@ namespace SW25.GUI
                 }
 
                 // 모든 행의 높이를 명시적으로 설정 (클릭 가능한 영역 확보)
-                if (dgv_GroupSettings.Rows.Count > 0)
+                if (dgv_GroupRows.Rows.Count > 0)
                 {
-                    foreach (DataGridViewRow row in dgv_GroupSettings.Rows)
+                    foreach (DataGridViewRow row in dgv_GroupRows.Rows)
                     {
                         row.Height = 25;  // 행 높이를 25px로 설정
                     }
@@ -3309,10 +3309,10 @@ namespace SW25.GUI
                     UpdateGroupSettingsGrid();
 
                     // 그룹 선택
-                    if (dgv_GroupSettings.Rows.Count > 0)
+                    if (dgv_GroupRows.Rows.Count > 0)
                     {
-                        dgv_GroupSettings.ClearSelection();
-                        dgv_GroupSettings.Rows[0].Selected = true;
+                        dgv_GroupRows.ClearSelection();
+                        dgv_GroupRows.Rows[0].Selected = true;
                     }
 
                     // Canvas 갱신

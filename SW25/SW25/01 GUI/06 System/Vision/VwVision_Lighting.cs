@@ -28,11 +28,12 @@ namespace SW25.GUI
 
         private List<LightingPattern> _savedPatterns;
         private bool _isUpdatingFromCode;
+        private bool _isOperationInProgress = false;
 
         // 조명 컨트롤러 관련
         private SimpleLightingController _lightingController;
         private SimpleLightingSetting _lightingSetting;
-        private Timer _statusTimer;
+        private Timer _timerStatus;
 
         // 추가 UI 컨트롤들
         private GroupBox _groupBoxConnection;
@@ -281,7 +282,7 @@ namespace SW25.GUI
             }
         }
 
-        private void ComboBox_Pattern_SelectedIndexChanged(object sender, EventArgs e)
+        private void Cmb_Pattern_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
@@ -350,13 +351,13 @@ namespace SW25.GUI
 
         private void InitializeStatusTimer()
         {
-            _statusTimer = new Timer();
-            _statusTimer.Interval = 1000; // 1초마다 상태 확인
-            _statusTimer.Tick += StatusTimer_Tick;
-            _statusTimer.Start();
+            _timerStatus = new Timer();
+            _timerStatus.Interval = 1000; // 1초마다 상태 확인
+            _timerStatus.Tick += TimerStatus_Tick;
+            _timerStatus.Start();
         }
 
-        private void StatusTimer_Tick(object sender, EventArgs e)
+        private void TimerStatus_Tick(object sender, EventArgs e)
         {
             UpdateConnectionStatus();
         }
@@ -548,8 +549,8 @@ namespace SW25.GUI
         public void Release()
         {
             // 타이머 해제
-            _statusTimer?.Stop();
-            _statusTimer?.Dispose();
+            _timerStatus?.Stop();
+            _timerStatus?.Dispose();
 
             // 조명 컨트롤러 해제
             try
@@ -590,15 +591,27 @@ namespace SW25.GUI
 
         #region 추가된 이벤트 핸들러들
 
-        private void BtnConnect_Click(object sender, EventArgs e)
+        private void Btn_Connect_Click(object sender, EventArgs e)
         {
+            if (_isOperationInProgress) return;
+
             if (_comboBoxComPort.SelectedItem != null)
             {
+                _isOperationInProgress = true;
+                _btnConnect.Enabled = false;
+
                 string selectedPort = _comboBoxComPort.SelectedItem.ToString();
                 _lightingSetting.Port = selectedPort;
                 SaveLightingSetting();
 
-                Task.Run(() => TryConnect());
+                Task.Run(() => TryConnect()).ContinueWith(task =>
+                {
+                    _isOperationInProgress = false;
+                    if (InvokeRequired)
+                        Invoke(new Action(() => _btnConnect.Enabled = true));
+                    else
+                        _btnConnect.Enabled = true;
+                });
             }
             else
             {
@@ -607,7 +620,7 @@ namespace SW25.GUI
             }
         }
 
-        private void BtnDisconnect_Click(object sender, EventArgs e)
+        private void Btn_Disconnect_Click(object sender, EventArgs e)
         {
             try
             {
@@ -621,12 +634,12 @@ namespace SW25.GUI
             }
         }
 
-        private void BtnRefresh_Click(object sender, EventArgs e)
+        private void Btn_Refresh_Click(object sender, EventArgs e)
         {
             RefreshComPorts();
         }
 
-        private void BtnSettings_Click(object sender, EventArgs e)
+        private void Btn_Settings_Click(object sender, EventArgs e)
         {
             ShowAdvancedSettings();
         }

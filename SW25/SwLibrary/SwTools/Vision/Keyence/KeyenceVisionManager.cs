@@ -10,7 +10,7 @@ namespace SwTools.Vision.Keyence
         private bool _isInitialized = false;
 
         public bool IsConnected => _client?.IsConnected ?? false;
-        public string StatusMessage { get; private set; } = "초기화되지 않음";
+        public string StatusMessage { get; private set; } = "Not initialized";
 
         public KeyenceVisionManager(KeyenceConnectionSettings settings)
         {
@@ -35,11 +35,11 @@ namespace SwTools.Vision.Keyence
             {
                 _client = new KeyenceEthernetClient(_settings.IpAddress, _settings.Port, _settings.Timeout);
                 _isInitialized = true;
-                StatusMessage = "초기화 완료";
+                StatusMessage = "Initialization complete";
             }
             catch (Exception ex)
             {
-                StatusMessage = $"초기화 실패: {ex.Message}";
+                StatusMessage = $"Initialization failed: {ex.Message}";
                 _isInitialized = false;
             }
         }
@@ -48,19 +48,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!_isInitialized)
             {
-                StatusMessage = "초기화되지 않음";
+                StatusMessage = "Not initialized";
                 return false;
             }
 
             try
             {
                 bool connected = await _client.ConnectAsync();
-                StatusMessage = connected ? "연결됨" : "연결 실패";
+                StatusMessage = connected ? "Connected" : "Connection failed";
                 return connected;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"연결 오류: {ex.Message}";
+                StatusMessage = $"Connection error: {ex.Message}";
                 return false;
             }
         }
@@ -74,19 +74,19 @@ namespace SwTools.Vision.Keyence
                     bool connected = await ConnectAsync();
                     if (connected)
                     {
-                        StatusMessage = $"연결됨 (시도 {attempt})";
+                        StatusMessage = $"Connected (Attempt {attempt})";
                         return true;
                     }
 
                     if (attempt < _settings.RetryCount)
                     {
-                        StatusMessage = $"연결 재시도 중... ({attempt}/{_settings.RetryCount})";
+                        StatusMessage = $"Retrying connection... ({attempt}/{_settings.RetryCount})";
                         await Task.Delay(_settings.RetryDelay);
                     }
                 }
                 catch (Exception ex)
                 {
-                    StatusMessage = $"연결 시도 {attempt} 실패: {ex.Message}";
+                    StatusMessage = $"Connection attempt {attempt} failed: {ex.Message}";
                     if (attempt < _settings.RetryCount)
                     {
                         await Task.Delay(_settings.RetryDelay);
@@ -94,7 +94,7 @@ namespace SwTools.Vision.Keyence
                 }
             }
 
-            StatusMessage = $"모든 연결 시도 실패 ({_settings.RetryCount}회)";
+            StatusMessage = $"All connection attempts failed ({_settings.RetryCount} times)";
             return false;
         }
 
@@ -103,11 +103,11 @@ namespace SwTools.Vision.Keyence
             try
             {
                 _client?.Disconnect();
-                StatusMessage = "연결 해제됨";
+                StatusMessage = "Disconnected";
             }
             catch (Exception ex)
             {
-                StatusMessage = $"연결 해제 오류: {ex.Message}";
+                StatusMessage = $"Disconnection error: {ex.Message}";
             }
         }
 
@@ -115,19 +115,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
             try
             {
                 var response = await _client.TriggerAsync();
-                StatusMessage = response.IsSuccess ? "검사 트리거 성공" : $"검사 트리거 실패: {response.ErrorMessage}";
+                StatusMessage = response.IsSuccess ? "Inspection trigger successful" : $"Inspection trigger failed: {response.ErrorMessage}";
                 return response.IsSuccess;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"검사 트리거 오류: {ex.Message}";
+                StatusMessage = $"Inspection trigger error: {ex.Message}";
                 return false;
             }
         }
@@ -136,19 +136,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return null;
             }
 
             try
             {
                 string result = await _client.ReadDataAsync(resultRegister);
-                StatusMessage = "검사 결과 읽기 성공";
+                StatusMessage = "Inspection result read successful";
                 return result;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"검사 결과 읽기 오류: {ex.Message}";
+                StatusMessage = $"Inspection result read error: {ex.Message}";
                 return null;
             }
         }
@@ -157,19 +157,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
             try
             {
                 var response = await _client.ChangeSceneAsync(sceneNumber);
-                StatusMessage = response.IsSuccess ? $"씬 {sceneNumber}로 변경 성공" : $"씬 변경 실패: {response.ErrorMessage}";
+                StatusMessage = response.IsSuccess ? $"Changed to Scene {sceneNumber} successfully" : $"Change scene failed: {response.ErrorMessage}";
                 return response.IsSuccess;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"씬 변경 오류: {ex.Message}";
+                StatusMessage = $"Change scene error: {ex.Message}";
                 return false;
             }
         }
@@ -178,7 +178,7 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
@@ -201,12 +201,12 @@ namespace SwTools.Vision.Keyence
                 }
 
                 bool success = await _client.SetControllerModeAsync(modeCommand);
-                StatusMessage = success ? $"컨트롤러 모드 {mode}로 변경 성공" : "컨트롤러 모드 변경 실패";
+                StatusMessage = success ? $"Controller mode successfully changed to {mode}" : "Controller mode change failed";
                 return success;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"컨트롤러 모드 변경 오류: {ex.Message}";
+                StatusMessage = $"Controller mode change error: {ex.Message}";
                 return false;
             }
         }
@@ -215,19 +215,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return null;
             }
 
             try
             {
                 string status = await _client.GetControllerStatusAsync();
-                StatusMessage = "컨트롤러 상태 읽기 성공";
+                StatusMessage = "Controller status read successful";
                 return status;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"컨트롤러 상태 읽기 오류: {ex.Message}";
+                StatusMessage = $"Controller status read error: {ex.Message}";
                 return null;
             }
         }
@@ -236,19 +236,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
             try
             {
                 var response = await _client.ExecuteAutoCalibrationAsync();
-                StatusMessage = response.IsSuccess ? "자동 캘리브레이션 시작됨" : $"자동 캘리브레이션 실패: {response.ErrorMessage}";
+                StatusMessage = response.IsSuccess ? "Automatic calibration started" : $"Automatic calibration failed: {response.ErrorMessage}";
                 return response.IsSuccess;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"자동 캘리브레이션 오류: {ex.Message}";
+                StatusMessage = $"Automatic calibration error: {ex.Message}";
                 return false;
             }
         }
@@ -257,19 +257,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
             try
             {
                 var response = await _client.ResetErrorAsync();
-                StatusMessage = response.IsSuccess ? "에러 리셋 성공" : $"에러 리셋 실패: {response.ErrorMessage}";
+                StatusMessage = response.IsSuccess ? "Error reset successful" : $"Error reset failed: {response.ErrorMessage}";
                 return response.IsSuccess;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"에러 리셋 오류: {ex.Message}";
+                StatusMessage = $"Error reset error: {ex.Message}";
                 return false;
             }
         }
@@ -278,19 +278,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return false;
             }
 
             try
             {
                 bool success = await _client.WriteDataAsync(deviceName, value);
-                StatusMessage = success ? $"{deviceName}에 {value} 쓰기 성공" : $"{deviceName} 쓰기 실패";
+                StatusMessage = success ? $"Successfully wrote {value} to {deviceName}" : $"Write to {deviceName} failed";
                 return success;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"{deviceName} 쓰기 오류: {ex.Message}";
+                StatusMessage = $"Write to {deviceName} error: {ex.Message}";
                 return false;
             }
         }
@@ -299,19 +299,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
+                StatusMessage = "Not connected";
                 return null;
             }
 
             try
             {
                 string value = await _client.ReadDataAsync(deviceName);
-                StatusMessage = $"{deviceName} 읽기 성공";
+                StatusMessage = $"Read {deviceName} successful";
                 return value;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"{deviceName} 읽기 오류: {ex.Message}";
+                StatusMessage = $"Read {deviceName} error: {ex.Message}";
                 return null;
             }
         }
@@ -320,19 +320,19 @@ namespace SwTools.Vision.Keyence
         {
             if (!IsConnected)
             {
-                StatusMessage = "연결되지 않음";
-                return new KeyenceResponse { IsError = true, ErrorMessage = "연결되지 않음" };
+                StatusMessage = "Not connected";
+                return new KeyenceResponse { IsError = true, ErrorMessage = "Not connected" };
             }
 
             try
             {
                 var response = await _client.SendCommandAsync(command);
-                StatusMessage = response.IsSuccess ? $"명령 '{command}' 실행 성공" : $"명령 '{command}' 실행 실패: {response.ErrorMessage}";
+                StatusMessage = response.IsSuccess ? $"Command '{command}' execution successful" : $"Command '{command}' execution failed: {response.ErrorMessage}";
                 return response;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"명령 '{command}' 실행 오류: {ex.Message}";
+                StatusMessage = $"Command '{command}' execution error: {ex.Message}";
                 return new KeyenceResponse { IsError = true, ErrorMessage = ex.Message };
             }
         }
@@ -342,11 +342,11 @@ namespace SwTools.Vision.Keyence
             try
             {
                 _client?.Dispose();
-                StatusMessage = "리소스 해제됨";
+                StatusMessage = "Resources released";
             }
             catch (Exception ex)
             {
-                StatusMessage = $"리소스 해제 오류: {ex.Message}";
+                StatusMessage = $"Resource release error: {ex.Message}";
             }
         }
     }

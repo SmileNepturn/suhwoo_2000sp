@@ -601,10 +601,10 @@ namespace SW25.GUI
             UpdateModelSettingsGrid();
 
             // 초기화 후 첫 번째 행 선택 (무한 재귀 방지)
-            if (dgv_GroupRows.Rows.Count > 0)
+            if (dgv_RepRows.Rows.Count > 0)
             {
-                dgv_GroupRows.ClearSelection();
-                dgv_GroupRows.Rows[0].Selected = true;
+                dgv_RepRows.ClearSelection();
+                dgv_RepRows.Rows[0].Selected = true;
             }
 
             if (dgv_ModelSettings.Rows.Count > 0)
@@ -734,13 +734,16 @@ namespace SW25.GUI
                                 continue;
 
                             // 선택된 그룹인지 확인하여 색상 결정
-                            Color dieColor = (group.Id == _selectedGroupId) ? _highlightColor : group.Color;
+                            //Color dieColor = (group.Id == _selectedGroupId) ? _highlightColor : group.Color;
+                            Color penColor = group.Color;
+                            Color dieColor = Color.Black;
+                            _diePen.Color = Color.Black;
 
                             // Die 채우기 및 테두리 (캐싱된 펜 사용)
-                            using (Brush dieBrush = new SolidBrush(dieColor))
+                            using (Brush dieBrush = new SolidBrush(penColor))
                             {
                                 g.FillRectangle(dieBrush, dieRect);
-                                //g.DrawRectangle(_diePen, dieRect);
+                                g.DrawRectangle(_diePen, dieRect);
                             }
 
                             // Index 텍스트 표시 (캐싱된 폰트 사용)
@@ -2056,7 +2059,7 @@ namespace SW25.GUI
                 DieModel currentModel = _dieModels[_selectedModelIndex];
 
                 // Row Grid에서 값 변경된 경우
-                if (sender == dgv_GroupRows)
+                if (sender == dgv_RepRows)
                 {
                     // Column 0은 읽기 전용 (Row Name)
                     if (e.ColumnIndex == 0)
@@ -2066,7 +2069,7 @@ namespace SW25.GUI
                     if (rowIdx >= currentModel.RowSettings.Count)
                         return;
 
-                    var cell = dgv_GroupRows.Rows[rowIdx].Cells[e.ColumnIndex];
+                    var cell = dgv_RepRows.Rows[rowIdx].Cells[e.ColumnIndex];
                     string value = cell.Value?.ToString() ?? "0";
 
                     if (!float.TryParse(value, out float floatValue))
@@ -2077,11 +2080,11 @@ namespace SW25.GUI
                     {
                         // RowSettings에 값 저장
                         currentModel.RowSettings[rowIdx].DistanceY = floatValue;
-                        dgv_GroupRows.Rows[rowIdx].Cells[1].Value = floatValue.ToString("F3");
+                        dgv_RepRows.Rows[rowIdx].Cells[1].Value = floatValue.ToString("F3");
                     }
                 }
                 // Col Grid에서 값 변경된 경우
-                else if (sender == dgv_GroupCols)
+                else if (sender == dgv_RepCols)
                 {
                     // Column 0은 읽기 전용 (Col Index)
                     if (e.ColumnIndex == 0)
@@ -2091,7 +2094,7 @@ namespace SW25.GUI
                     if (colIdx >= currentModel.ColSettings.Count)
                         return;
 
-                    var cell = dgv_GroupCols.Rows[colIdx].Cells[e.ColumnIndex];
+                    var cell = dgv_RepCols.Rows[colIdx].Cells[e.ColumnIndex];
                     string value = cell.Value?.ToString() ?? "0";
 
                     if (!float.TryParse(value, out float floatValue))
@@ -2102,7 +2105,7 @@ namespace SW25.GUI
                     {
                         // ColSettings에 값 저장
                         currentModel.ColSettings[colIdx].DistanceX = floatValue;
-                        dgv_GroupCols.Rows[colIdx].Cells[1].Value = floatValue.ToString("F3");
+                        dgv_RepCols.Rows[colIdx].Cells[1].Value = floatValue.ToString("F3");
                     }
                 }
 
@@ -2126,15 +2129,15 @@ namespace SW25.GUI
                 return;
 
             // 어느 그리드에서 클릭했는지 확인
-            if (sender == dgv_GroupRows)
+            if (sender == dgv_RepRows)
             {
-                dgv_GroupRows.ClearSelection();
-                dgv_GroupRows.Rows[e.RowIndex].Selected = true;
+                dgv_RepRows.ClearSelection();
+                dgv_RepRows.Rows[e.RowIndex].Selected = true;
             }
-            else if (sender == dgv_GroupCols)
+            else if (sender == dgv_RepCols)
             {
-                dgv_GroupCols.ClearSelection();
-                dgv_GroupCols.Rows[e.RowIndex].Selected = true;
+                dgv_RepCols.ClearSelection();
+                dgv_RepCols.Rows[e.RowIndex].Selected = true;
             }
         }
 
@@ -2237,7 +2240,7 @@ namespace SW25.GUI
             _isUpdatingUI = true;
             try
             {
-                dgv_GroupRows.Rows.Clear();
+                dgv_RepRows.Rows.Clear();
 
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
@@ -2267,8 +2270,8 @@ namespace SW25.GUI
                 // ReplicationRows 개의 행 생성
                 for (int row = 0; row < currentModel.ReplicationRows; row++)
                 {
-                    int rowIndex = dgv_GroupRows.Rows.Add();
-                    DataGridViewRow gridRow = dgv_GroupRows.Rows[rowIndex];
+                    int rowIndex = dgv_RepRows.Rows.Add();
+                    DataGridViewRow gridRow = dgv_RepRows.Rows[rowIndex];
 
                     // Row 이름 생성 (A, B, C, ...)
                     string rowName = GenerateRowName(row);
@@ -2298,7 +2301,7 @@ namespace SW25.GUI
             _isUpdatingUI = true;
             try
             {
-                dgv_GroupCols.Rows.Clear();
+                dgv_RepCols.Rows.Clear();
 
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
@@ -2328,8 +2331,8 @@ namespace SW25.GUI
                 // ReplicationCols 개의 행 생성
                 for (int col = 0; col < currentModel.ReplicationCols; col++)
                 {
-                    int rowIndex = dgv_GroupCols.Rows.Add();
-                    DataGridViewRow gridRow = dgv_GroupCols.Rows[rowIndex];
+                    int rowIndex = dgv_RepCols.Rows.Add();
+                    DataGridViewRow gridRow = dgv_RepCols.Rows[rowIndex];
 
                     // Col Index (1부터 시작)
                     gridRow.Cells[0].Value = (col + 1).ToString();
@@ -3353,10 +3356,10 @@ namespace SW25.GUI
                     UpdateGroupSettingsGrid();
 
                     // 그룹 선택
-                    if (dgv_GroupRows.Rows.Count > 0)
+                    if (dgv_RepRows.Rows.Count > 0)
                     {
-                        dgv_GroupRows.ClearSelection();
-                        dgv_GroupRows.Rows[0].Selected = true;
+                        dgv_RepRows.ClearSelection();
+                        dgv_RepRows.Rows[0].Selected = true;
                     }
 
                     // Canvas 갱신

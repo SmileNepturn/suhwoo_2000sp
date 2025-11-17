@@ -31,6 +31,26 @@ namespace SW25.GUI
         {
             _commandList = new List<CommandInfo>
             {
+                new CommandInfo("T0", "Trigger", "Triggers inspection.\nResponse: OK or ER,ErrorCode"),
+                new CommandInfo("RS", "Read Status", "Reads the controller status.\nResponse: RUN, STOP, PROG, etc."),
+                new CommandInfo("MS", "Set Mode", "Sets the controller mode.\nParameter: RUN, STOP, PROG\nExample: MS RUN"),
+                new CommandInfo("RD", "Read Data", "Reads data from the specified device.\nParameter: DeviceName\nExample: RD DM100"),
+                new CommandInfo("WR", "Write Data", "Writes data to the specified device.\nParameter: DeviceName Value\nExample: WR DM100 1"),
+                new CommandInfo("CS", "Change Scene", "Changes to the specified scene.\nParameter: SceneNumber\nExample: CS 1"),
+                new CommandInfo("BC", "Change Bank", "Changes to the specified bank.\nParameter: BankNumber\nExample: BC 0"),
+                new CommandInfo("ACE", "Execute Auto Calibration", "Executes automatic calibration.\nResponse: OK or ER,ErrorCode"),
+                new CommandInfo("ACC", "Cancel Auto Calibration", "Cancels automatic calibration.\nResponse: OK or ER,ErrorCode"),
+                new CommandInfo("ACR", "Auto Calibration Result", "Checks the result of automatic calibration.\nResponse: CalibrationType,ExecutionResult"),
+                new CommandInfo("ER", "Error Reset", "Resets the error.\nResponse: OK or ER,ErrorCode"),
+                new CommandInfo("GE", "Get Error", "Checks the current error status.\nResponse: ErrorCode or OK"),
+                new CommandInfo("VV", "Version Info", "Reads the controller version information.\nResponse: VersionInfo"),
+                new CommandInfo("TE", "Enable Teaching", "Enables Teaching mode.\nResponse: OK or ER,ErrorCode"),
+                new CommandInfo("TD", "Disable Teaching", "Disables Teaching mode.\nResponse: OK or ER,ErrorCode")
+            };
+
+            /*
+            _commandList = new List<CommandInfo>
+            {
                 new CommandInfo("T0", "트리거", "검사를 트리거합니다.\n응답: OK 또는 ER,에러코드"),
                 new CommandInfo("RS", "상태 읽기", "컨트롤러 상태를 읽습니다.\n응답: RUN, STOP, PROG 등"),
                 new CommandInfo("MS", "모드 설정", "컨트롤러 모드를 설정합니다.\n파라미터: RUN, STOP, PROG\n예: MS RUN"),
@@ -47,6 +67,7 @@ namespace SW25.GUI
                 new CommandInfo("TE", "티칭 활성화", "티칭 모드를 활성화합니다.\n응답: OK 또는 ER,에러코드"),
                 new CommandInfo("TD", "티칭 비활성화", "티칭 모드를 비활성화합니다.\n응답: OK 또는 ER,에러코드")
             };
+            */
 
             foreach (var cmd in _commandList)
             {
@@ -62,7 +83,7 @@ namespace SW25.GUI
         private void InitializeTimer()
         {
             _statusTimer = new Timer();
-            _statusTimer.Interval = 1000; // 1초마다 상태 확인
+            _statusTimer.Interval = 1000; // Check status every 1 second
             _statusTimer.Tick += StatusTimer_Tick;
         }
 
@@ -87,37 +108,37 @@ namespace SW25.GUI
 
                 _keyenceManager = new KeyenceVisionManager(settings);
 
-                AddLog($"연결 시도: {ipAddress}:{port}");
+                AddLog($"Try Connect: {ipAddress}:{port}");
                 bool connected = await _keyenceManager.ConnectWithRetryAsync();
 
                 if (connected)
                 {
                     _isConnected = true;
-                    _lblConnectionStatus.Text = "연결 상태: 연결됨";
+                    _lblConnectionStatus.Text = "Connection Status: Connected";
                     _lblConnectionStatus.ForeColor = Color.Green;
                     _btnConnect.Enabled = false;
                     _btnDisconnect.Enabled = true;
                     _statusTimer.Start();
 
-                    AddLog("연결 성공!");
+                    AddLog("Connection successful!");
 
-                    // 연결 후 초기 상태 확인
+                    // Check initial status after connection
                     await GetInitialStatus();
                 }
                 else
                 {
-                    _lblConnectionStatus.Text = $"연결 상태: 연결 실패 - {_keyenceManager.StatusMessage}";
+                    _lblConnectionStatus.Text = $"Connection Status: Connection Failed - {_keyenceManager.StatusMessage}";
                     _lblConnectionStatus.ForeColor = Color.Red;
                     _btnConnect.Enabled = true;
-                    AddLog($"연결 실패: {_keyenceManager.StatusMessage}");
+                    AddLog($"Connection Failed : {_keyenceManager.StatusMessage}");
                 }
             }
             catch (Exception ex)
             {
-                _lblConnectionStatus.Text = $"연결 상태: 오류 - {ex.Message}";
+                _lblConnectionStatus.Text = $"Connection Status: Error - {ex.Message}";
                 _lblConnectionStatus.ForeColor = Color.Red;
                 _btnConnect.Enabled = true;
-                AddLog($"연결 오류: {ex.Message}");
+                AddLog($"Connection Error: {ex.Message}");
             }
             finally
             {
@@ -133,16 +154,16 @@ namespace SW25.GUI
                 _keyenceManager?.Disconnect();
                 _isConnected = false;
 
-                _lblConnectionStatus.Text = "연결 상태: 연결 해제됨";
+                _lblConnectionStatus.Text = "Connection Status: Disconnected";
                 _lblConnectionStatus.ForeColor = Color.Gray;
                 _btnConnect.Enabled = true;
                 _btnDisconnect.Enabled = false;
 
-                AddLog("연결 해제됨");
+                AddLog("Disconnected");
             }
             catch (Exception ex)
             {
-                AddLog($"연결 해제 오류: {ex.Message}");
+                AddLog($"Disconnection Error: {ex.Message}");
             }
         }
 
@@ -150,7 +171,7 @@ namespace SW25.GUI
         {
             if (!_isConnected)
             {
-                AddLog("오류: 키엔스가 연결되지 않았습니다.");
+                AddLog("Error: Keyence is not connected.");
                 return;
             }
 
@@ -158,7 +179,7 @@ namespace SW25.GUI
             {
                 if (_cmbCommands.SelectedIndex < 0)
                 {
-                    AddLog("오류: 명령어를 선택해주세요.");
+                    AddLog("Error: Please select a command.");
                     return;
                 }
 
@@ -168,9 +189,9 @@ namespace SW25.GUI
 
                 string fullCommand = string.IsNullOrEmpty(parameters) ? command : $"{command} {parameters}";
 
-                AddLog($"명령 전송: {fullCommand}");
+                AddLog($"Send Command: {fullCommand}");
 
-                // 임시로 직접 클라이언트를 통해 명령 전송
+                // Send command directly through client temporarily
                 var client = new KeyenceEthernetClient(_txtIpAddress.Text.Trim(), int.Parse(_txtPort.Text.Trim()));
                 if (!client.IsConnected)
                 {
@@ -180,14 +201,14 @@ namespace SW25.GUI
                 client.Dispose();
                 string responseText = response.IsSuccess ?
                     string.Join(",", response.Data) :
-                    $"오류: {response.ErrorMessage}";
+                    $"Error: {response.ErrorMessage}";
 
-                _lblLastResponse.Text = $"마지막 응답: {responseText}";
-                AddLog($"응답: {responseText}");
+                _lblLastResponse.Text = $"Last Response: {responseText}";
+                AddLog($"Response: {responseText}");
             }
             catch (Exception ex)
             {
-                AddLog($"명령 전송 오류: {ex.Message}");
+                AddLog($"Command Send Error: {ex.Message}");
             }
         }
 
@@ -197,13 +218,13 @@ namespace SW25.GUI
 
             try
             {
-                AddLog("트리거 실행...");
+                AddLog("Executing Trigger...");
                 bool result = await _keyenceManager.TriggerInspectionAsync();
-                AddLog($"트리거 결과: {(result ? "성공" : "실패")} - {_keyenceManager.StatusMessage}");
+                AddLog($"Trigger Result: {(result ? "Success" : "Failed")} - {_keyenceManager.StatusMessage}");
             }
             catch (Exception ex)
             {
-                AddLog($"트리거 오류: {ex.Message}");
+                AddLog($"Trigger Error: {ex.Message}");
             }
         }
 
@@ -213,13 +234,13 @@ namespace SW25.GUI
 
             try
             {
-                AddLog("상태 조회 중...");
+                AddLog("Getting Status...");
                 string status = await _keyenceManager.GetControllerStatusAsync();
-                AddLog($"컨트롤러 상태: {status}");
+                AddLog($"Controller Status: {status}");
             }
             catch (Exception ex)
             {
-                AddLog($"상태 조회 오류: {ex.Message}");
+                AddLog($"Status Query Error: {ex.Message}");
             }
         }
 
@@ -229,13 +250,13 @@ namespace SW25.GUI
 
             try
             {
-                AddLog("에러 리셋 실행...");
+                AddLog("Executing Error Reset...");
                 bool result = await _keyenceManager.ResetErrorAsync();
-                AddLog($"에러 리셋 결과: {(result ? "성공" : "실패")} - {_keyenceManager.StatusMessage}");
+                AddLog($"Error Reset Result: {(result ? "Success" : "Failed")} - {_keyenceManager.StatusMessage}");
             }
             catch (Exception ex)
             {
-                AddLog($"에러 리셋 오류: {ex.Message}");
+                AddLog($"Error Reset Error: {ex.Message}");
             }
         }
 
@@ -259,21 +280,21 @@ namespace SW25.GUI
             {
                 try
                 {
-                    // 주기적으로 연결 상태 확인
+                    // Periodically check connection status
                     if (!_keyenceManager.IsConnected)
                     {
                         _isConnected = false;
-                        _lblConnectionStatus.Text = "연결 상태: 연결 끊어짐";
+                        _lblConnectionStatus.Text = "Connection Status: Connection Lost";
                         _lblConnectionStatus.ForeColor = Color.Red;
                         _btnConnect.Enabled = true;
                         _btnDisconnect.Enabled = false;
                         _statusTimer.Stop();
-                        AddLog("연결이 끊어졌습니다.");
+                        AddLog("Connection has been lost.");
                     }
                 }
                 catch
                 {
-                    // 상태 확인 중 오류는 무시
+                    // Ignore errors during status check
                 }
             }
         }
@@ -283,11 +304,11 @@ namespace SW25.GUI
             try
             {
                 string status = await _keyenceManager.GetControllerStatusAsync();
-                AddLog($"초기 상태: {status}");
+                AddLog($"Initial Status: {status}");
             }
             catch (Exception ex)
             {
-                AddLog($"초기 상태 확인 오류: {ex.Message}");
+                AddLog($"Initial Status Check Error: {ex.Message}");
             }
         }
 
@@ -309,7 +330,7 @@ namespace SW25.GUI
 
         public void Open()
         {
-            // View가 열릴 때 수행할 작업
+            // Tasks to perform when the view is opened
         }
 
         public void Close()
@@ -321,7 +342,7 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                AddLog($"Close 오류: {ex.Message}");
+                AddLog($"Close Error: {ex.Message}");
             }
         }
 
@@ -335,23 +356,23 @@ namespace SW25.GUI
             }
             catch (Exception ex)
             {
-                AddLog($"Release 오류: {ex.Message}");
+                AddLog($"Release Error: {ex.Message}");
             }
         }
 
         public void OnTick()
         {
-            // 주기적으로 수행할 작업
+            // Tasks to perform periodically
         }
 
         public void Get()
         {
-            // 데이터 가져오기
+            // Get data
         }
 
         public void Set()
         {
-            // 데이터 설정
+            // Set data
         }
     }
 

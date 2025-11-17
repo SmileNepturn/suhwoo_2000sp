@@ -25,26 +25,26 @@ namespace SwTools.Vision.Keyence
         {
             try
             {
-                Console.WriteLine("키엔스 비전 시스템 연결 중...");
+                Console.WriteLine("Connecting to Keyence Vision System...");
                 bool connected = await _visionManager.ConnectWithRetryAsync();
 
                 if (!connected)
                 {
-                    Console.WriteLine($"연결 실패: {_visionManager.StatusMessage}");
+                    Console.WriteLine($"Connection failed: {_visionManager.StatusMessage}");
                     return false;
                 }
 
-                Console.WriteLine($"연결 성공: {_visionManager.StatusMessage}");
+                Console.WriteLine($"Connection successful: {_visionManager.StatusMessage}");
 
                 await _visionManager.SetControllerModeAsync(ControllerMode.Run);
-                Console.WriteLine($"모드 설정: {_visionManager.StatusMessage}");
+                Console.WriteLine($"Mode set: {_visionManager.StatusMessage}");
 
-                Console.WriteLine("검사 트리거 실행...");
+                Console.WriteLine("Executing inspection trigger...");
                 bool triggerSuccess = await _visionManager.TriggerInspectionAsync();
 
                 if (!triggerSuccess)
                 {
-                    Console.WriteLine($"트리거 실패: {_visionManager.StatusMessage}");
+                    Console.WriteLine($"Trigger failed: {_visionManager.StatusMessage}");
                     return false;
                 }
 
@@ -53,21 +53,21 @@ namespace SwTools.Vision.Keyence
                 string result = await _visionManager.GetInspectionResultAsync("DM200");
                 if (result != null)
                 {
-                    Console.WriteLine($"검사 결과: {result}");
-                    Console.WriteLine($"판정: {(result == "0" ? "OK" : "NG")}");
+                    Console.WriteLine($"Inspection result: {result}");
+                    Console.WriteLine($"Judgment: {(result == "0" ? "OK" : "NG")}");
                 }
 
                 return true;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"예외 발생: {ex.Message}");
+                Console.WriteLine($"Exception occurred: {ex.Message}");
                 return false;
             }
             finally
             {
                 _visionManager.Disconnect();
-                Console.WriteLine($"연결 종료: {_visionManager.StatusMessage}");
+                Console.WriteLine($"Connection terminated: {_visionManager.StatusMessage}");
             }
         }
 
@@ -79,28 +79,28 @@ namespace SwTools.Vision.Keyence
                 if (!connected) return false;
 
                 await _visionManager.ChangeSceneAsync(1);
-                Console.WriteLine($"씬 변경: {_visionManager.StatusMessage}");
+                Console.WriteLine($"Scene changed: {_visionManager.StatusMessage}");
 
                 await _visionManager.WriteDeviceValueAsync("DM100", 1);
-                Console.WriteLine($"검사 준비 신호 전송: {_visionManager.StatusMessage}");
+                Console.WriteLine($"Inspection ready signal sent: {_visionManager.StatusMessage}");
 
                 await Task.Delay(500);
 
                 bool calibrationResult = await _visionManager.ExecuteAutoCalibrationAsync();
                 if (calibrationResult)
                 {
-                    Console.WriteLine("자동 캘리브레이션 시작됨");
+                    Console.WriteLine("Automatic calibration started");
                     await Task.Delay(3000);
                 }
 
                 for (int i = 0; i < 5; i++)
                 {
-                    Console.WriteLine($"검사 {i + 1}회 시작...");
+                    Console.WriteLine($"Starting inspection {i + 1} time...");
 
                     bool triggerResult = await _visionManager.TriggerInspectionAsync();
                     if (!triggerResult)
                     {
-                        Console.WriteLine($"트리거 실패: {_visionManager.StatusMessage}");
+                        Console.WriteLine($"Trigger failed: {_visionManager.StatusMessage}");
                         continue;
                     }
 
@@ -120,7 +120,7 @@ namespace SwTools.Vision.Keyence
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"고급 검사 예외: {ex.Message}");
+                Console.WriteLine($"Advanced inspection exception: {ex.Message}");
                 return false;
             }
             finally
@@ -136,7 +136,7 @@ namespace SwTools.Vision.Keyence
                 bool connected = await _visionManager.ConnectWithRetryAsync();
                 if (!connected) return false;
 
-                Console.WriteLine($"{inspectionCount}회 검사 모니터링 시작...");
+                Console.WriteLine($"Starting monitoring for {inspectionCount} inspections...");
 
                 int okCount = 0;
                 int ngCount = 0;
@@ -150,25 +150,25 @@ namespace SwTools.Vision.Keyence
                     if (result == "0")
                     {
                         okCount++;
-                        Console.WriteLine($"검사 {i + 1}: OK");
+                        Console.WriteLine($"Inspection {i + 1}: OK");
                     }
                     else
                     {
                         ngCount++;
-                        Console.WriteLine($"검사 {i + 1}: NG (결과: {result})");
+                        Console.WriteLine($"Inspection {i + 1}: NG (Result: {result})");
                     }
 
                     await Task.Delay(500);
                 }
 
-                Console.WriteLine($"\n검사 완료 - OK: {okCount}, NG: {ngCount}");
-                Console.WriteLine($"수율: {(double)okCount / inspectionCount * 100:F1}%");
+                Console.WriteLine($"\nInspection complete - OK: {okCount}, NG: {ngCount}");
+                Console.WriteLine($"Yield: {(double)okCount / inspectionCount * 100:F1}%");
 
                 return true;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"모니터링 예외: {ex.Message}");
+                Console.WriteLine($"Monitoring exception: {ex.Message}");
                 return false;
             }
             finally
@@ -190,12 +190,12 @@ namespace SwTools.Vision.Keyence
             using (var manager = new KeyenceVisionManager(ipAddress, port))
             {
                 bool connected = await manager.ConnectAsync();
-                Console.WriteLine($"연결 테스트 결과: {manager.StatusMessage}");
+                Console.WriteLine($"Connection test result: {manager.StatusMessage}");
 
                 if (connected)
                 {
                     string status = await manager.GetControllerStatusAsync();
-                    Console.WriteLine($"컨트롤러 상태: {status}");
+                    Console.WriteLine($"Controller status: {status}");
                     manager.Disconnect();
                 }
 

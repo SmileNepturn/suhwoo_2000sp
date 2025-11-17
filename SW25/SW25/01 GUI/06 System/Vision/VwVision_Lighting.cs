@@ -142,10 +142,10 @@ namespace SW25.GUI
             };
 
             // 이벤트 핸들러 연결
-            _btnConnect.Click += BtnConnect_Click;
-            _btnDisconnect.Click += BtnDisconnect_Click;
-            _btnRefresh.Click += BtnRefresh_Click;
-            _btnSettings.Click += BtnSettings_Click;
+            _btnConnect.Click += Btn_Connect_Click;
+            _btnDisconnect.Click += Btn_Disconnect_Click;
+            _btnRefresh.Click += Btn_Refresh_Click;
+            _btnSettings.Click += Btn_Settings_Click;
 
             // 그룹박스에 컨트롤 추가
             _groupBoxConnection.Controls.AddRange(new Control[]
@@ -186,7 +186,7 @@ namespace SW25.GUI
             btn_SavePattern.Click += Btn_SavePattern_Click;
             btn_LoadPattern.Click += Btn_LoadPattern_Click;
 
-            comboBox_Pattern.SelectedIndexChanged += ComboBox_Pattern_SelectedIndexChanged;
+            comboBox_Pattern.SelectedIndexChanged += Cmb_Pattern_SelectedIndexChanged;
         }
 
         private void TrackBar_Ch1_ValueChanged(object sender, EventArgs e)

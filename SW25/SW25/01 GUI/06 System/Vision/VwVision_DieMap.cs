@@ -128,6 +128,34 @@ namespace SW25.GUI
             }
         }
 
+        // Row 설정 (각 Row의 거리 정보)
+        public class RowInstanceSettings
+        {
+            public int Index { get; set; }              // Row 번호 (0~)
+            public float DistanceY { get; set; }        // Y축 거리 (이 Row의 모든 Col이 공유)
+
+            public RowInstanceSettings() { }
+            public RowInstanceSettings(int index, float distanceY)
+            {
+                Index = index;
+                DistanceY = distanceY;
+            }
+        }
+
+        // Col 설정 (각 Col의 거리 정보)
+        public class ColInstanceSettings
+        {
+            public int Index { get; set; }              // Col 번호 (0~)
+            public float DistanceX { get; set; }        // X축 거리 (이 Col의 모든 Row가 공유)
+
+            public ColInstanceSettings() { }
+            public ColInstanceSettings(int index, float distanceX)
+            {
+                Index = index;
+                DistanceX = distanceX;
+            }
+        }
+
         // Die Group을 담는 모델 (최상위)
         public class DieModel
         {
@@ -143,7 +171,12 @@ namespace SW25.GUI
             public int ReplicationRows { get; set; }                   // 세로 복사 개수
             public int ReplicationCols { get; set; }                   // 가로 복사 개수
 
-            // 각 인스턴스의 개별 설정 (이제 Model 레벨에서 관리)
+            // 각 Row/Col의 독립적 설정 (분리된 구조)
+            public List<RowInstanceSettings> RowSettings { get; set; }    // 각 Row의 DistanceY
+            public List<ColInstanceSettings> ColSettings { get; set; }    // 각 Col의 DistanceX
+
+            // 호환성: 각 인스턴스의 개별 설정 (메모리에만 유지, JSON 저장 안 함)
+            // 참고: JSON 저장 시 수동 처리로 제외하므로 여기서는 속성만 정의
             public List<GroupInstanceSettings> InstanceSettings { get; set; }  // 각 복제 인스턴스의 개별 설정
 
             // 그룹 리스트
@@ -157,6 +190,8 @@ namespace SW25.GUI
                 DieLayouts = new List<DieLayoutData>();
                 ReplicationRows = 1;
                 ReplicationCols = 1;
+                RowSettings = new List<RowInstanceSettings>();
+                ColSettings = new List<ColInstanceSettings>();
                 InstanceSettings = new List<GroupInstanceSettings>();
                 Groups = new List<DieGroup>();
             }
@@ -1091,6 +1126,29 @@ namespace SW25.GUI
                 }
 
                 sb.AppendLine($"{indent3}],");
+
+                // Rows 저장 (Row settings for each replication row)
+                sb.AppendLine($"{indent3}\"Rows\": [");
+                for (int j = 0; j < model.RowSettings.Count; j++)
+                {
+                    var rowSetting = model.RowSettings[j];
+                    sb.Append($"{indent4}{{ \"Index\": {rowSetting.Index}, \"DistanceY\": {rowSetting.DistanceY:F3} }}");
+                    if (j < model.RowSettings.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
+                }
+                sb.AppendLine($"{indent3}],");
+
+                // Cols 저장 (Column settings for each replication column)
+                sb.AppendLine($"{indent3}\"Cols\": [");
+                for (int j = 0; j < model.ColSettings.Count; j++)
+                {
+                    var colSetting = model.ColSettings[j];
+                    sb.Append($"{indent4}{{ \"Index\": {colSetting.Index}, \"DistanceX\": {colSetting.DistanceX:F3} }}");
+                    if (j < model.ColSettings.Count - 1) sb.AppendLine(",");
+                    else sb.AppendLine();
+                }
+                sb.AppendLine($"{indent3}],");
+
                 sb.AppendLine($"{indent3}\"Groups\": [");
 
                 for (int i = 0; i < model.Groups.Count; i++)
@@ -1308,53 +1366,164 @@ namespace SW25.GUI
                     }
                 }
 
-                // InstanceSettings 파싱 (Model 레벨)
-                model.InstanceSettings = new List<GroupInstanceSettings>();
-                int instStart = modelJson.IndexOf("\"InstanceSettings\"");
-                if (instStart >= 0)
+                // RowSettings 파싱 (새로운 분리 구조) - "Rows" 또는 "RowSettings" 키 모두 지원
+                model.RowSettings = new List<RowInstanceSettings>();
+                int rowStart = modelJson.IndexOf("\"Rows\"");
+                if (rowStart < 0) rowStart = modelJson.IndexOf("\"RowSettings\"");
+                if (rowStart >= 0)
                 {
-                    int bracketPos = modelJson.IndexOf("[", instStart + 1);
+                    int bracketPos = modelJson.IndexOf("[", rowStart + 1);
                     if (bracketPos >= 0)
                     {
-                        int instEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
-                        if (instEnd > bracketPos)
+                        int rowEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
+                        if (rowEnd > bracketPos)
                         {
-                            string instJson = modelJson.Substring(bracketPos + 1, instEnd - bracketPos - 1);
+                            string rowJson = modelJson.Substring(bracketPos + 1, rowEnd - bracketPos - 1);
                             int pos = 0;
 
-                            // 공백 건너뛰기
-                            while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
-                            {
+                            while (pos < rowJson.Length && char.IsWhiteSpace(rowJson[pos]))
                                 pos++;
-                            }
 
-                            while (pos < instJson.Length && instJson[pos] == '{')
+                            while (pos < rowJson.Length && rowJson[pos] == '{')
                             {
                                 int objStart = pos;
-                                int objEnd = FindMatchingBracket(instJson, objStart, '{', '}');
+                                int objEnd = FindMatchingBracket(rowJson, objStart, '{', '}');
                                 if (objEnd > 0)
                                 {
-                                    string objJson = instJson.Substring(objStart, objEnd - objStart + 1);
-                                    int row = ParseIntValue(objJson, "Row");
-                                    int col = ParseIntValue(objJson, "Col");
-                                    float distX = ParseFloatValue(objJson, "DistanceX");
+                                    string objJson = rowJson.Substring(objStart, objEnd - objStart + 1);
+                                    int index = ParseIntValue(objJson, "Index");
                                     float distY = ParseFloatValue(objJson, "DistanceY");
-                                    float offsetX = ParseFloatValue(objJson, "OffsetX");
-                                    float offsetY = ParseFloatValue(objJson, "OffsetY");
-                                    model.InstanceSettings.Add(new GroupInstanceSettings(row, col, distX, distY, offsetX, offsetY));
+                                    model.RowSettings.Add(new RowInstanceSettings(index, distY));
                                 }
 
                                 pos = objEnd + 1;
-                                if (pos < instJson.Length && instJson[pos] == ',')
-                                {
+                                if (pos < rowJson.Length && rowJson[pos] == ',')
                                     pos++;
+                                while (pos < rowJson.Length && char.IsWhiteSpace(rowJson[pos]))
+                                    pos++;
+                            }
+                        }
+                    }
+                }
+
+                // ColSettings 파싱 (새로운 분리 구조) - "Cols" 또는 "ColSettings" 키 모두 지원
+                model.ColSettings = new List<ColInstanceSettings>();
+                int colStart = modelJson.IndexOf("\"Cols\"");
+                if (colStart < 0) colStart = modelJson.IndexOf("\"ColSettings\"");
+                if (colStart >= 0)
+                {
+                    int bracketPos = modelJson.IndexOf("[", colStart + 1);
+                    if (bracketPos >= 0)
+                    {
+                        int colEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
+                        if (colEnd > bracketPos)
+                        {
+                            string colJson = modelJson.Substring(bracketPos + 1, colEnd - bracketPos - 1);
+                            int pos = 0;
+
+                            while (pos < colJson.Length && char.IsWhiteSpace(colJson[pos]))
+                                pos++;
+
+                            while (pos < colJson.Length && colJson[pos] == '{')
+                            {
+                                int objStart = pos;
+                                int objEnd = FindMatchingBracket(colJson, objStart, '{', '}');
+                                if (objEnd > 0)
+                                {
+                                    string objJson = colJson.Substring(objStart, objEnd - objStart + 1);
+                                    int index = ParseIntValue(objJson, "Index");
+                                    float distX = ParseFloatValue(objJson, "DistanceX");
+                                    model.ColSettings.Add(new ColInstanceSettings(index, distX));
                                 }
 
-                                while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
-                                {
+                                pos = objEnd + 1;
+                                if (pos < colJson.Length && colJson[pos] == ',')
                                     pos++;
+                                while (pos < colJson.Length && char.IsWhiteSpace(colJson[pos]))
+                                    pos++;
+                            }
+                        }
+                    }
+                }
+
+                // InstanceSettings 파싱 (호환성: 메모리에만 유지, JSON 저장 안 함)
+                // RowSettings/ColSettings이 존재하면 그걸로부터 재구성
+                model.InstanceSettings = new List<GroupInstanceSettings>();
+                if (model.RowSettings.Count > 0 && model.ColSettings.Count > 0)
+                {
+                    // RowSettings/ColSettings으로부터 InstanceSettings 재구성
+                    for (int row = 0; row < model.ReplicationRows; row++)
+                    {
+                        for (int col = 0; col < model.ReplicationCols; col++)
+                        {
+                            float distY = (row < model.RowSettings.Count) ? model.RowSettings[row].DistanceY : 0f;
+                            float distX = (col < model.ColSettings.Count) ? model.ColSettings[col].DistanceX : 0f;
+                            model.InstanceSettings.Add(new GroupInstanceSettings(row, col, distX, distY, 0f, 0f));
+                        }
+                    }
+                }
+                else
+                {
+                    // LEGACY: 이전 InstanceSettings 형식 파싱
+                    int instStart = modelJson.IndexOf("\"InstanceSettings\"");
+                    if (instStart >= 0)
+                    {
+                        int bracketPos = modelJson.IndexOf("[", instStart + 1);
+                        if (bracketPos >= 0)
+                        {
+                            int instEnd = FindMatchingBracket(modelJson, bracketPos, '[', ']');
+                            if (instEnd > bracketPos)
+                            {
+                                string instJson = modelJson.Substring(bracketPos + 1, instEnd - bracketPos - 1);
+                                int pos = 0;
+
+                                while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
+                                    pos++;
+
+                                while (pos < instJson.Length && instJson[pos] == '{')
+                                {
+                                    int objStart = pos;
+                                    int objEnd = FindMatchingBracket(instJson, objStart, '{', '}');
+                                    if (objEnd > 0)
+                                    {
+                                        string objJson = instJson.Substring(objStart, objEnd - objStart + 1);
+                                        int row = ParseIntValue(objJson, "Row");
+                                        int col = ParseIntValue(objJson, "Col");
+                                        float distX = ParseFloatValue(objJson, "DistanceX");
+                                        float distY = ParseFloatValue(objJson, "DistanceY");
+                                        float offsetX = ParseFloatValue(objJson, "OffsetX");
+                                        float offsetY = ParseFloatValue(objJson, "OffsetY");
+                                        model.InstanceSettings.Add(new GroupInstanceSettings(row, col, distX, distY, offsetX, offsetY));
+                                    }
+
+                                    pos = objEnd + 1;
+                                    if (pos < instJson.Length && instJson[pos] == ',')
+                                        pos++;
+                                    while (pos < instJson.Length && char.IsWhiteSpace(instJson[pos]))
+                                        pos++;
                                 }
                             }
+                        }
+                    }
+                }
+
+                // RowSettings/ColSettings이 없었다면 InstanceSettings으로부터 생성
+                if (model.RowSettings.Count == 0 && model.ColSettings.Count == 0 && model.InstanceSettings.Count > 0)
+                {
+                    // InstanceSettings으로부터 RowSettings/ColSettings 추출
+                    for (int row = 0; row < model.ReplicationRows; row++)
+                    {
+                        int idx = row * model.ReplicationCols;
+                        if (idx < model.InstanceSettings.Count)
+                        {
+                            model.RowSettings.Add(new RowInstanceSettings(row, model.InstanceSettings[idx].DistanceY));
+                        }
+                    }
+                    for (int col = 0; col < model.ReplicationCols; col++)
+                    {
+                        if (col < model.InstanceSettings.Count)
+                        {
+                            model.ColSettings.Add(new ColInstanceSettings(col, model.InstanceSettings[col].DistanceX));
                         }
                     }
                 }
@@ -1427,6 +1596,23 @@ namespace SW25.GUI
         /// Row/Col 값으로부터 Group 이름 생성 (A1, B1, A2, B2, ... Z99)
         /// Row: A(0), B(1), C(2), ... Z(25), AA(26), ...
         /// Col: 1(0), 2(1), 3(2), ...
+        /// </summary>
+        private string GenerateRowName(int row)
+        {
+            // Row 문자 생성 (A~Z 반복)
+            string rowChar = "";
+            int tempRow = row;
+            while (tempRow >= 0)
+            {
+                rowChar = (char)('A' + (tempRow % 26)) + rowChar;
+                tempRow = tempRow / 26 - 1;
+                if (tempRow < 0) break;
+            }
+            return rowChar;
+        }
+
+        /// <summary>
+        /// Row와 Col 번호로 그룹 이름 생성 (호환성 유지)
         /// </summary>
         private string GenerateGroupName(int row, int col)
         {
@@ -1976,9 +2162,6 @@ namespace SW25.GUI
             if (_isUpdatingUI)
                 return;
 
-            if (_selectedGroupIndex < 0 || _selectedGroupIndex >= _dieGroups.Count)
-                return;
-
             if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
                 return;
 
@@ -1987,50 +2170,77 @@ namespace SW25.GUI
 
             try
             {
-                DieGroup selectedGroup = _dieGroups[_selectedGroupIndex];
                 DieModel currentModel = _dieModels[_selectedModelIndex];
 
-                // Column 0은 읽기 전용 (Group Name)
-                if (e.ColumnIndex == 0)
-                    return;
-
-                // 해당 인스턴스 설정 가져오기
-                if (e.RowIndex >= currentModel.InstanceSettings.Count)
-                    return;
-
-                GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[e.RowIndex];
-
-                var cell = dgv_GroupRows.Rows[e.RowIndex].Cells[e.ColumnIndex];
-                string value = cell.Value?.ToString() ?? "0";
-
-                // 숫자 파싱
-                if (!float.TryParse(value, out float floatValue))
+                // Row Grid에서 값 변경된 경우
+                if (sender == dgv_GroupRows)
                 {
-                    floatValue = 0f;
+                    // Column 0은 읽기 전용 (Row Name)
+                    if (e.ColumnIndex == 0)
+                        return;
+
+                    int rowIdx = e.RowIndex;
+                    if (rowIdx >= currentModel.RowSettings.Count)
+                        return;
+
+                    var cell = dgv_GroupRows.Rows[rowIdx].Cells[e.ColumnIndex];
+                    string value = cell.Value?.ToString() ?? "0";
+
+                    if (!float.TryParse(value, out float floatValue))
+                        floatValue = 0f;
+
+                    // Column 1: Dist Y
+                    if (e.ColumnIndex == 1)
+                    {
+                        // RowSettings에 값 저장
+                        currentModel.RowSettings[rowIdx].DistanceY = floatValue;
+
+                        // 메모리 호환성: InstanceSettings도 업데이트
+                        for (int col = 0; col < currentModel.ReplicationCols; col++)
+                        {
+                            int instanceIdx = rowIdx * currentModel.ReplicationCols + col;
+                            if (instanceIdx < currentModel.InstanceSettings.Count)
+                            {
+                                currentModel.InstanceSettings[instanceIdx].DistanceY = floatValue;
+                            }
+                        }
+                        dgv_GroupRows.Rows[rowIdx].Cells[1].Value = floatValue.ToString("F3");
+                    }
                 }
-
-                // 각 컬럼별로 값 업데이트 (모두 개별 적용)
-                switch (e.ColumnIndex)
+                // Col Grid에서 값 변경된 경우
+                else if (sender == dgv_GroupCols)
                 {
-                    case 1: // Dist X - 각 인스턴스의 개별 Distance X
-                        instanceSettings.DistanceX = floatValue;
-                        dgv_GroupRows.Rows[e.RowIndex].Cells[1].Value = floatValue.ToString("F3");
-                        break;
+                    // Column 0은 읽기 전용 (Col Index)
+                    if (e.ColumnIndex == 0)
+                        return;
 
-                    case 2: // Dist Y - 각 인스턴스의 개별 Distance Y
-                        instanceSettings.DistanceY = floatValue;
-                        dgv_GroupRows.Rows[e.RowIndex].Cells[2].Value = floatValue.ToString("F3");
-                        break;
+                    int colIdx = e.RowIndex;
+                    if (colIdx >= currentModel.ColSettings.Count)
+                        return;
 
-                    case 3: // Offset X - 각 인스턴스의 개별 Offset X
-                        instanceSettings.OffsetX = floatValue;
-                        dgv_GroupRows.Rows[e.RowIndex].Cells[3].Value = floatValue.ToString("F3");
-                        break;
+                    var cell = dgv_GroupCols.Rows[colIdx].Cells[e.ColumnIndex];
+                    string value = cell.Value?.ToString() ?? "0";
 
-                    case 4: // Offset Y - 각 인스턴스의 개별 Offset Y
-                        instanceSettings.OffsetY = floatValue;
-                        dgv_GroupRows.Rows[e.RowIndex].Cells[4].Value = floatValue.ToString("F3");
-                        break;
+                    if (!float.TryParse(value, out float floatValue))
+                        floatValue = 0f;
+
+                    // Column 1: Dist X
+                    if (e.ColumnIndex == 1)
+                    {
+                        // ColSettings에 값 저장
+                        currentModel.ColSettings[colIdx].DistanceX = floatValue;
+
+                        // 메모리 호환성: InstanceSettings도 업데이트
+                        for (int row = 0; row < currentModel.ReplicationRows; row++)
+                        {
+                            int instanceIdx = row * currentModel.ReplicationCols + colIdx;
+                            if (instanceIdx < currentModel.InstanceSettings.Count)
+                            {
+                                currentModel.InstanceSettings[instanceIdx].DistanceX = floatValue;
+                            }
+                        }
+                        dgv_GroupCols.Rows[colIdx].Cells[1].Value = floatValue.ToString("F3");
+                    }
                 }
 
                 // 화면 업데이트
@@ -2052,38 +2262,26 @@ namespace SW25.GUI
             if (e.RowIndex < 0)
                 return;
 
-            // 클릭한 행을 명시적으로 선택
-            dgv_GroupRows.ClearSelection();
-            dgv_GroupRows.Rows[e.RowIndex].Selected = true;
+            // 어느 그리드에서 클릭했는지 확인
+            if (sender == dgv_GroupRows)
+            {
+                dgv_GroupRows.ClearSelection();
+                dgv_GroupRows.Rows[e.RowIndex].Selected = true;
+            }
+            else if (sender == dgv_GroupCols)
+            {
+                dgv_GroupCols.ClearSelection();
+                dgv_GroupCols.Rows[e.RowIndex].Selected = true;
+            }
         }
 
         /// <summary>
         /// GroupSettings Grid 행 선택 변경 이벤트
-        /// Grid의 행을 클릭하면 ListBox에서도 해당 그룹을 선택하도록 동기화
+        /// Row/Col Grid의 선택은 간단하므로 별다른 처리 없음
         /// </summary>
         private void Dgv_GroupSettings_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgv_GroupRows.SelectedRows.Count == 0)
-                return;
-
-            // 선택된 행의 Tag에서 그룹 인덱스와 인스턴스 인덱스 추출
-            DataGridViewRow selectedRow = dgv_GroupRows.SelectedRows[0];
-            if (selectedRow.Tag != null)
-            {
-                string[] parts = selectedRow.Tag.ToString().Split(',');
-                if (parts.Length == 2 &&
-                    int.TryParse(parts[0], out int groupIndex) &&
-                    int.TryParse(parts[1], out int _))  // instanceIndex는 향후 인스턴스별 설정에 사용 가능
-                {
-                    // 그룹 인덱스가 유효한지 확인
-                    if (groupIndex >= 0 && groupIndex < _dieGroups.Count)
-                    {
-                        // LoadGroupToUI로 그룹 선택 시 필요한 모든 UI 업데이트 처리
-                        // (nud_DieCount, nud_RepRows, nud_RepCols, dgv_DieLayout, _selectedGroupId 등)
-                        LoadGroupToUI(groupIndex);
-                    }
-                }
-            }
+            // Row/Col Grid는 정보 표시용이므로 특별한 선택 처리 불필요
         }
 
         /// <summary>
@@ -2177,113 +2375,133 @@ namespace SW25.GUI
         }
 
         /// <summary>
-        /// GroupSettings Grid 업데이트 (모든 그룹의 인스턴스들을 그리드에 표시)
-        /// 각 그룹의 ReplicationRows × ReplicationCols 만큼 행 추가
-        /// 각 행은 (GroupName_Index, Dist X, Dist Y, Offset X, Offset Y)를 포함
-        /// Row.Tag에 그룹 인덱스 저장하여 선택 시 그룹 식별 가능
+        /// Row Grid 업데이트 (ReplicationRows 개의 행만 표시)
+        /// 각 행은 (Row Index, Dist Y)를 포함
         /// </summary>
-        private void UpdateGroupSettingsGrid()
+        private void UpdateGroupRowsGrid()
         {
             _isUpdatingUI = true;
             try
             {
-                // Grid를 초기화
                 dgv_GroupRows.Rows.Clear();
 
                 if (_dieGroups == null || _dieGroups.Count == 0)
                     return;
 
-                //  현재 Model 검증
                 if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
                     return;
 
                 DieModel currentModel = _dieModels[_selectedModelIndex];
 
-                //  Model 레벨의 InstanceSettings 정규화 (정규화는 NormalizeInstanceSettings()에서 수행)
-                // 여기서는 UI 표시만 수행
-                int expectedInstanceCount = currentModel.ReplicationRows * currentModel.ReplicationCols;
-
-                // 만약 데이터가 없으면 기본값으로 패딩 (긴급 대처)
-                // 정상적으로는 NormalizeInstanceSettings()가 로드 후 자동 호출되므로 이 경로는 실행되지 않음
-                if (currentModel.InstanceSettings.Count < expectedInstanceCount)
+                // RowSettings 정규화 (ReplicationRows 개 생성)
+                if (currentModel.RowSettings.Count < currentModel.ReplicationRows)
                 {
-                    // 경고 메시지 (디버깅용)
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[Warning] UpdateGroupSettingsGrid: InstanceSettings 부족 ({currentModel.InstanceSettings.Count} < {expectedInstanceCount}). " +
-                        $"NormalizeInstanceSettings() 호출 필요.");
-
-                    // 기본값으로 패딩 (데이터 손실 방지)
-                    while (currentModel.InstanceSettings.Count < expectedInstanceCount)
+                    while (currentModel.RowSettings.Count < currentModel.ReplicationRows)
                     {
-                        int instanceIndex = currentModel.InstanceSettings.Count;
-                        int row = instanceIndex / currentModel.ReplicationCols;
-                        int col = instanceIndex % currentModel.ReplicationCols;
-                        currentModel.InstanceSettings.Add(new GroupInstanceSettings(row, col, 0f, 0f, 0f, 0f));
+                        int rowIdx = currentModel.RowSettings.Count;
+                        currentModel.RowSettings.Add(new RowInstanceSettings(rowIdx, 0f));
                     }
                 }
-                else if (currentModel.InstanceSettings.Count > expectedInstanceCount)
+                else if (currentModel.RowSettings.Count > currentModel.ReplicationRows)
                 {
-                    // 초과분 제거
-                    while (currentModel.InstanceSettings.Count > expectedInstanceCount)
+                    while (currentModel.RowSettings.Count > currentModel.ReplicationRows)
                     {
-                        currentModel.InstanceSettings.RemoveAt(currentModel.InstanceSettings.Count - 1);
+                        currentModel.RowSettings.RemoveAt(currentModel.RowSettings.Count - 1);
                     }
                 }
 
-                //  Model 레벨의 ReplicationRows × ReplicationCols 만큼만 행 생성
-                // (그룹 개수와 무관하게 고정된 행 개수만 표시)
-                // 현재 선택된 그룹의 이름을 표시
-                DieGroup selectedGroup = _selectedGroupIndex >= 0 && _selectedGroupIndex < _dieGroups.Count
-                    ? _dieGroups[_selectedGroupIndex]
-                    : null;
-
-                int groupInstanceIndex = 0;  // 곱셈 기반 인덱스 (0부터 순차 증가)
+                // ReplicationRows 개의 행 생성
                 for (int row = 0; row < currentModel.ReplicationRows; row++)
                 {
-                    for (int col = 0; col < currentModel.ReplicationCols; col++)
-                    {
-                        int rowIndex = dgv_GroupRows.Rows.Add();
-                        DataGridViewRow gridRow = dgv_GroupRows.Rows[rowIndex];
+                    int rowIndex = dgv_GroupRows.Rows.Add();
+                    DataGridViewRow gridRow = dgv_GroupRows.Rows[rowIndex];
 
-                        // 행의 Tag에 인스턴스 인덱스만 저장 (모든 그룹이 공유하는 설정)
-                        // 형식: "instanceIdx"
-                        gridRow.Tag = groupInstanceIndex.ToString();
+                    // Row 이름 생성 (A, B, C, ...)
+                    string rowName = GenerateRowName(row);
+                    gridRow.Cells[0].Value = rowName;
 
-                        //  Model 레벨의 InstanceSettings에서 인스턴스 설정 가져오기
-                        GroupInstanceSettings instanceSettings = currentModel.InstanceSettings[groupInstanceIndex];
+                    // RowSettings에서 DistanceY 가져오기
+                    RowInstanceSettings rowSettings = currentModel.RowSettings[row];
+                    gridRow.Cells[1].Value = rowSettings.DistanceY.ToString("F3");
 
-                        // 각 셀에 값 설정
-                        // 동적 이름 생성 (예: A1, A2, ..., B1, B2, ...)
-                        string groupName = GenerateGroupName(row, col);
-                        
-                        gridRow.Cells[0].Value = $"{groupName}";
-
-                        // Dist X (편집 가능) - 각 인스턴스의 개별 Distance X
-                        gridRow.Cells[1].Value = instanceSettings.DistanceX.ToString("F3");
-                        // Dist Y (편집 가능) - 각 인스턴스의 개별 Distance Y
-                        gridRow.Cells[2].Value = instanceSettings.DistanceY.ToString("F3");
-                        // Offset X (편집 가능) - 각 인스턴스의 개별 Offset X
-                        gridRow.Cells[3].Value = instanceSettings.OffsetX.ToString("F3");
-                        // Offset Y (편집 가능) - 각 인스턴스의 개별 Offset Y
-                        gridRow.Cells[4].Value = instanceSettings.OffsetY.ToString("F3");
-
-                        groupInstanceIndex++;  // 다음 인덱스로 증가
-                    }
-                }
-
-                // 모든 행의 높이를 명시적으로 설정 (클릭 가능한 영역 확보)
-                if (dgv_GroupRows.Rows.Count > 0)
-                {
-                    foreach (DataGridViewRow row in dgv_GroupRows.Rows)
-                    {
-                        row.Height = 25;  // 행 높이를 25px로 설정
-                    }
+                    // Row 정보를 Tag에 저장
+                    gridRow.Tag = row.ToString();
+                    gridRow.Height = 25;
                 }
             }
             finally
             {
                 _isUpdatingUI = false;
             }
+        }
+
+        /// <summary>
+        /// Col Grid 업데이트 (ReplicationCols 개의 행만 표시)
+        /// 각 행은 (Col Index, Dist X)를 포함
+        /// </summary>
+        private void UpdateGroupColsGrid()
+        {
+            _isUpdatingUI = true;
+            try
+            {
+                dgv_GroupCols.Rows.Clear();
+
+                if (_dieGroups == null || _dieGroups.Count == 0)
+                    return;
+
+                if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
+                    return;
+
+                DieModel currentModel = _dieModels[_selectedModelIndex];
+
+                // ColSettings 정규화 (ReplicationCols 개 생성)
+                if (currentModel.ColSettings.Count < currentModel.ReplicationCols)
+                {
+                    while (currentModel.ColSettings.Count < currentModel.ReplicationCols)
+                    {
+                        int colIdx = currentModel.ColSettings.Count;
+                        currentModel.ColSettings.Add(new ColInstanceSettings(colIdx, 0f));
+                    }
+                }
+                else if (currentModel.ColSettings.Count > currentModel.ReplicationCols)
+                {
+                    while (currentModel.ColSettings.Count > currentModel.ReplicationCols)
+                    {
+                        currentModel.ColSettings.RemoveAt(currentModel.ColSettings.Count - 1);
+                    }
+                }
+
+                // ReplicationCols 개의 행 생성
+                for (int col = 0; col < currentModel.ReplicationCols; col++)
+                {
+                    int rowIndex = dgv_GroupCols.Rows.Add();
+                    DataGridViewRow gridRow = dgv_GroupCols.Rows[rowIndex];
+
+                    // Col Index (1부터 시작)
+                    gridRow.Cells[0].Value = (col + 1).ToString();
+
+                    // ColSettings에서 DistanceX 가져오기
+                    ColInstanceSettings colSettings = currentModel.ColSettings[col];
+                    gridRow.Cells[1].Value = colSettings.DistanceX.ToString("F3");
+
+                    // Col 정보를 Tag에 저장
+                    gridRow.Tag = col.ToString();
+                    gridRow.Height = 25;
+                }
+            }
+            finally
+            {
+                _isUpdatingUI = false;
+            }
+        }
+
+        /// <summary>
+        /// GroupSettings Grid 업데이트 (호환성 유지)
+        /// </summary>
+        private void UpdateGroupSettingsGrid()
+        {
+            UpdateGroupRowsGrid();
+            UpdateGroupColsGrid();
         }
 
         /// <summary>

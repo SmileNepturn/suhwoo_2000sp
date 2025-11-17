@@ -38,10 +38,7 @@ namespace SW25.GUI
             this.col_Height = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgv_GroupRows = new System.Windows.Forms.DataGridView();
             this.col_GroupName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.col_SettingRepRows = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.col_SettingRepCols = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.col_OffsetX = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.col_OffsetY = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nud_RepRows = new System.Windows.Forms.NumericUpDown();
             this.nud_RepCols = new System.Windows.Forms.NumericUpDown();
             this.label38 = new System.Windows.Forms.Label();
@@ -86,11 +83,8 @@ namespace SW25.GUI
             this.dataGridViewTextBoxColumn9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgv_GroupCols = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.col_ColIndex = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.col_DistX = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.nud_DieCount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_DieLayout)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgv_GroupRows)).BeginInit();
@@ -202,10 +196,7 @@ namespace SW25.GUI
             this.dgv_GroupRows.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_GroupRows.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.col_GroupName,
-            this.col_SettingRepRows,
-            this.col_SettingRepCols,
-            this.col_OffsetX,
-            this.col_OffsetY});
+            this.col_SettingRepCols});
             this.dgv_GroupRows.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.dgv_GroupRows.Location = new System.Drawing.Point(10, 74);
             this.dgv_GroupRows.Name = "dgv_GroupRows";
@@ -218,31 +209,16 @@ namespace SW25.GUI
             this.dgv_GroupRows.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
             // 
             // col_GroupName
-            // 
-            this.col_GroupName.HeaderText = "Group";
+            //
+            this.col_GroupName.HeaderText = "Row";
             this.col_GroupName.Name = "col_GroupName";
             this.col_GroupName.ReadOnly = true;
             this.col_GroupName.Width = 80;
-            // 
-            // col_SettingRepRows
-            // 
-            this.col_SettingRepRows.HeaderText = "Dist X";
-            this.col_SettingRepRows.Name = "col_SettingRepRows";
-            // 
+            //
             // col_SettingRepCols
-            // 
+            //
             this.col_SettingRepCols.HeaderText = "Dist Y";
             this.col_SettingRepCols.Name = "col_SettingRepCols";
-            // 
-            // col_OffsetX
-            // 
-            this.col_OffsetX.HeaderText = "Offset X";
-            this.col_OffsetX.Name = "col_OffsetX";
-            // 
-            // col_OffsetY
-            // 
-            this.col_OffsetY.HeaderText = "Offset Y";
-            this.col_OffsetY.Name = "col_OffsetY";
             // 
             // nud_RepRows
             // 
@@ -874,11 +850,8 @@ namespace SW25.GUI
             this.dgv_GroupCols.AllowUserToDeleteRows = false;
             this.dgv_GroupCols.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_GroupCols.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn11,
-            this.dataGridViewTextBoxColumn12,
-            this.dataGridViewTextBoxColumn13,
-            this.dataGridViewTextBoxColumn14,
-            this.dataGridViewTextBoxColumn15});
+            this.col_ColIndex,
+            this.col_DistX});
             this.dgv_GroupCols.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.dgv_GroupCols.Location = new System.Drawing.Point(292, 74);
             this.dgv_GroupCols.Name = "dgv_GroupCols";
@@ -889,33 +862,18 @@ namespace SW25.GUI
             this.dgv_GroupCols.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
             this.dgv_GroupCols.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
             this.dgv_GroupCols.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
-            // 
-            // dataGridViewTextBoxColumn11
-            // 
-            this.dataGridViewTextBoxColumn11.HeaderText = "Group";
-            this.dataGridViewTextBoxColumn11.Name = "dataGridViewTextBoxColumn11";
-            this.dataGridViewTextBoxColumn11.ReadOnly = true;
-            this.dataGridViewTextBoxColumn11.Width = 80;
-            // 
-            // dataGridViewTextBoxColumn12
-            // 
-            this.dataGridViewTextBoxColumn12.HeaderText = "Dist X";
-            this.dataGridViewTextBoxColumn12.Name = "dataGridViewTextBoxColumn12";
-            // 
-            // dataGridViewTextBoxColumn13
-            // 
-            this.dataGridViewTextBoxColumn13.HeaderText = "Dist Y";
-            this.dataGridViewTextBoxColumn13.Name = "dataGridViewTextBoxColumn13";
-            // 
-            // dataGridViewTextBoxColumn14
-            // 
-            this.dataGridViewTextBoxColumn14.HeaderText = "Offset X";
-            this.dataGridViewTextBoxColumn14.Name = "dataGridViewTextBoxColumn14";
-            // 
-            // dataGridViewTextBoxColumn15
-            // 
-            this.dataGridViewTextBoxColumn15.HeaderText = "Offset Y";
-            this.dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
+            //
+            // col_ColIndex
+            //
+            this.col_ColIndex.HeaderText = "Col";
+            this.col_ColIndex.Name = "col_ColIndex";
+            this.col_ColIndex.ReadOnly = true;
+            this.col_ColIndex.Width = 80;
+            //
+            // col_DistX
+            //
+            this.col_DistX.HeaderText = "Dist X";
+            this.col_DistX.Name = "col_DistX";
             // 
             // VwVision_DieMap
             // 
@@ -1012,6 +970,8 @@ namespace SW25.GUI
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
         private System.Windows.Forms.DataGridView dgv_GroupCols;
+        private System.Windows.Forms.DataGridViewTextBoxColumn col_ColIndex;
+        private System.Windows.Forms.DataGridViewTextBoxColumn col_DistX;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn11;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn12;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn13;

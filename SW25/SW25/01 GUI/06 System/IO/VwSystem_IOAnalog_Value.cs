@@ -84,9 +84,9 @@ namespace SW25.GUI
         {
             for (int i = 0; i < 15; i++)
             {
-
-                _lblName[i].Text = _analogsum[i]; //name에 이름 넣어주기
                 string name = _analogsum[i];
+                _lblName[i].Text = name; //name에 이름 넣어주기
+                
                 int id = Io.Manager.AnMap.Values.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)).SwID;
                 Io.Manager.AnMap[id].OffDigital = SwMath.ToDouble(_txtOff[i].Text);
                 Io.Manager.AnMap[id].OffAnalog = SwMath.ToDouble(_lblOff[i].Text);
@@ -103,6 +103,7 @@ namespace SW25.GUI
                 bool isEmpty = true;
 
                 string name = _analogsum[i];
+                
                 var result = Io.Manager.AnMap.Values.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
                 if (result.Name != "")
                 {

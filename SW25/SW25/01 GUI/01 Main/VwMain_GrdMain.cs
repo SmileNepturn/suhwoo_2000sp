@@ -96,9 +96,9 @@ namespace SW25.GUI
             lbl_SplLoad.Text = $"{Spindle.Manager.GetSpl(0).GetLoad()}/{_data.SplLoadPeak}";
             // lbl_SplCurr.Text = $"{Spindle.Manager.GetSpl(0).GetCurrent()}/{_data.SplCurrPeak}";
 
-            lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
+            lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_Table_Vacuum, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
-            lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR2, 3).ToString();
+            lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_Table_Vacuum, 3).ToString();
             pnl_Air2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR2)];
 
             EPump pump = IoUnitManager.PumpState(0);

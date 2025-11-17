@@ -102,9 +102,9 @@ namespace SW25.GUI
             lbl_SplVel_2.Text = Spindle.Manager.GetSpl(1).GetVel().ToString();
             lbl_SplLoad_2.Text = Spindle.Manager.GetSpl(1).GetLoad().ToString();
 
-            lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR1, 3).ToString();
+            lbl_Air1.Text = Io.Manager.GetAnalog((int)EIo.AI_Table_Vacuum, 3).ToString();
             pnl_Air1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR1)];
-            lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_AIR2, 3).ToString();
+            lbl_Air2.Text = Io.Manager.GetAnalog((int)EIo.AI_Table_Vacuum, 3).ToString();
             pnl_Air2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_MAIN_AIR2)];
 
 

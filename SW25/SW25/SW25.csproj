@@ -89,6 +89,9 @@
     <Reference Include="EZGemPlusCS_64">
       <HintPath>D:\Suhwoo\SG2000SP\Program\_dll\EZGemPlusCS_64.dll</HintPath>
     </Reference>
+    <Reference Include="NModbus4, Version=2.1.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\NModbus4.2.1.0\lib\net40\NModbus4.dll</HintPath>
+    </Reference>
     <Reference Include="ScottPlot, Version=4.1.74.0, Culture=neutral, PublicKeyToken=86698dc10387c39e, processorArchitecture=MSIL">
       <HintPath>..\packages\ScottPlot.4.1.74\lib\net472\ScottPlot.dll</HintPath>
     </Reference>
@@ -893,6 +896,8 @@
     <Compile Include="03 Tools\Io.cs" />
     <Compile Include="03 Tools\Laser.cs" />
     <Compile Include="03 Tools\Motion.cs" />
+    <Compile Include="Load_cell.cs" />
+    <Compile Include="Power_Meter.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="01 GUI\01 Main\VwMain_Auto.resx">

@@ -1,6 +1,7 @@
 using System;
 using System.Net.Sockets;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace SwTools.Vision.Keyence
@@ -41,16 +42,41 @@ namespace SwTools.Vision.Keyence
                 tcpClient.ReceiveTimeout = timeout;
                 tcpClient.SendTimeout = timeout;
 
-                await tcpClient.ConnectAsync(ipAddress, port);
+                // Use CancellationToken with ConnectAsync to enforce timeout
+                using (var cts = new CancellationTokenSource(timeout))
+                {
+                    var connectTask = tcpClient.ConnectAsync(ipAddress, port);
+                    await Task.WhenAny(connectTask, Task.Delay(timeout, cts.Token));
+
+                    if (!connectTask.IsCompleted)
+                    {
+                        tcpClient?.Dispose();
+                        Console.WriteLine($"Connection timeout: Could not connect to {ipAddress}:{port} within {timeout}ms");
+                        isConnected = false;
+                        return false;
+                    }
+
+                    // Ensure any exception from connectTask is propagated
+                    await connectTask;
+                }
+
                 stream = tcpClient.GetStream();
                 isConnected = true;
 
                 return true;
             }
+            catch (OperationCanceledException)
+            {
+                Console.WriteLine($"Connection timeout: Could not connect to {ipAddress}:{port} within {timeout}ms");
+                isConnected = false;
+                tcpClient?.Dispose();
+                return false;
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Connection failed: {ex.Message}");
                 isConnected = false;
+                tcpClient?.Dispose();
                 return false;
             }
         }
@@ -243,7 +269,7 @@ namespace SwTools.Vision.Keyence
         public string IpAddress { get; set; }
         public int Port { get; set; } = 8501;
         public int Timeout { get; set; } = 5000;
-        public int RetryCount { get; set; } = 3;
+        public int RetryCount { get; set; } = 1;
         public int RetryDelay { get; set; } = 1000;
     }
 }

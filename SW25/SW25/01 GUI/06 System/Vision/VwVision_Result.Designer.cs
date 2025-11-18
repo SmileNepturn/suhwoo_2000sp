@@ -31,6 +31,8 @@ namespace SW25.GUI
             this.panel_Result = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.comboBox_ResultFile = new System.Windows.Forms.ComboBox();
+            this.comboBox_DeviceList = new System.Windows.Forms.ComboBox();
+            this.lbl_DeviceName = new SwComponent.ExLabel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.checkBox_ShowOK = new System.Windows.Forms.CheckBox();
@@ -63,17 +65,20 @@ namespace SW25.GUI
             this.SuspendLayout();
             // 
             // panel_Result
-            // 
+            //
             this.panel_Result.BackColor = System.Drawing.Color.Black;
             this.panel_Result.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_Result.Location = new System.Drawing.Point(10, 10);
             this.panel_Result.Name = "panel_Result";
             this.panel_Result.Size = new System.Drawing.Size(843, 834);
             this.panel_Result.TabIndex = 0;
-            // 
+            this.panel_Result.Paint += new System.Windows.Forms.PaintEventHandler(this.Panel_DieMap_Paint);
+            //
             // groupBox1
-            // 
+            //
             this.groupBox1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox1.Controls.Add(this.lbl_DeviceName);
+            this.groupBox1.Controls.Add(this.comboBox_DeviceList);
             this.groupBox1.Controls.Add(this.btn_LoadResult);
             this.groupBox1.Controls.Add(this.btn_ClearResult);
             this.groupBox1.Controls.Add(this.comboBox_ResultFile);
@@ -81,22 +86,52 @@ namespace SW25.GUI
             this.groupBox1.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.groupBox1.Location = new System.Drawing.Point(881, 14);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(500, 150);
+            this.groupBox1.Size = new System.Drawing.Size(500, 200);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Result File";
+            this.groupBox1.Text = "Device & Result File";
             // 
+            // lbl_DeviceName
+            //
+            this.lbl_DeviceName.BackColor = System.Drawing.Color.LightGreen;
+            this.lbl_DeviceName.BorderColor = System.Drawing.Color.Black;
+            this.lbl_DeviceName.BorderWidth = 1;
+            this.lbl_DeviceName.CornerMode = SwComponent.CornerMode.Round;
+            this.lbl_DeviceName.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight)
+            | SwComponent.CornerOption.BottomRight)
+            | SwComponent.CornerOption.BottomLeft)));
+            this.lbl_DeviceName.CornerRadius = 7;
+            this.lbl_DeviceName.DrawFill = true;
+            this.lbl_DeviceName.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.lbl_DeviceName.ForeColor = System.Drawing.Color.Black;
+            this.lbl_DeviceName.Location = new System.Drawing.Point(20, 25);
+            this.lbl_DeviceName.Name = "lbl_DeviceName";
+            this.lbl_DeviceName.Size = new System.Drawing.Size(460, 20);
+            this.lbl_DeviceName.TabIndex = 4;
+            this.lbl_DeviceName.Text = "Select Device";
+            this.lbl_DeviceName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // comboBox_DeviceList
+            //
+            this.comboBox_DeviceList.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.comboBox_DeviceList.FormattingEnabled = true;
+            this.comboBox_DeviceList.Location = new System.Drawing.Point(20, 50);
+            this.comboBox_DeviceList.Name = "comboBox_DeviceList";
+            this.comboBox_DeviceList.Size = new System.Drawing.Size(460, 24);
+            this.comboBox_DeviceList.TabIndex = 3;
+            this.comboBox_DeviceList.SelectedIndexChanged += new System.EventHandler(this.ComboBox_DeviceList_SelectedIndexChanged);
+            //
             // comboBox_ResultFile
-            // 
+            //
             this.comboBox_ResultFile.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.comboBox_ResultFile.FormattingEnabled = true;
-            this.comboBox_ResultFile.Location = new System.Drawing.Point(20, 50);
+            this.comboBox_ResultFile.Location = new System.Drawing.Point(20, 120);
             this.comboBox_ResultFile.Name = "comboBox_ResultFile";
             this.comboBox_ResultFile.Size = new System.Drawing.Size(460, 24);
             this.comboBox_ResultFile.TabIndex = 2;
             // 
             // groupBox2
-            // 
+            //
             this.groupBox2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.groupBox2.Controls.Add(this.lbl_TotalCount);
             this.groupBox2.Controls.Add(this.lbl_OKCount);
@@ -107,7 +142,7 @@ namespace SW25.GUI
             this.groupBox2.Controls.Add(this.txt_NGCount);
             this.groupBox2.Controls.Add(this.txt_Yield);
             this.groupBox2.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox2.Location = new System.Drawing.Point(881, 170);
+            this.groupBox2.Location = new System.Drawing.Point(881, 220);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(500, 200);
             this.groupBox2.TabIndex = 2;
@@ -115,7 +150,7 @@ namespace SW25.GUI
             this.groupBox2.Text = "Statistics";
             // 
             // groupBox3
-            // 
+            //
             this.groupBox3.BackColor = System.Drawing.Color.WhiteSmoke;
             this.groupBox3.Controls.Add(this.checkBox_ShowOK);
             this.groupBox3.Controls.Add(this.checkBox_ShowNG);
@@ -124,7 +159,7 @@ namespace SW25.GUI
             this.groupBox3.Controls.Add(this.btn_RefreshDisplay);
             this.groupBox3.Controls.Add(this.listView_Results);
             this.groupBox3.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox3.Location = new System.Drawing.Point(881, 376);
+            this.groupBox3.Location = new System.Drawing.Point(881, 426);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(500, 300);
             this.groupBox3.TabIndex = 3;
@@ -188,7 +223,8 @@ namespace SW25.GUI
             this.listView_Results.TabIndex = 5;
             this.listView_Results.UseCompatibleStateImageBehavior = false;
             this.listView_Results.View = System.Windows.Forms.View.Details;
-            // 
+            this.listView_Results.SelectedIndexChanged += new System.EventHandler(this.ListView_Results_SelectedIndexChanged);
+            //
             // groupBox4
             // 
             this.groupBox4.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -198,7 +234,7 @@ namespace SW25.GUI
             this.groupBox4.Controls.Add(this.lbl_DiePosition);
             this.groupBox4.Controls.Add(this.lbl_DieResult);
             this.groupBox4.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
-            this.groupBox4.Location = new System.Drawing.Point(881, 694);
+            this.groupBox4.Location = new System.Drawing.Point(881, 744);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(500, 150);
             this.groupBox4.TabIndex = 4;
@@ -325,7 +361,8 @@ namespace SW25.GUI
             this.btn_ExportResult.TabIndex = 3;
             this.btn_ExportResult.Text = "Export Result";
             this.btn_ExportResult.UseVisualStyleBackColor = false;
-            // 
+            this.btn_ExportResult.Click += new System.EventHandler(this.Btn_ExportResults_Click);
+            //
             // btn_RefreshDisplay
             // 
             this.btn_RefreshDisplay.BackColor = System.Drawing.Color.White;
@@ -348,7 +385,8 @@ namespace SW25.GUI
             this.btn_RefreshDisplay.TabIndex = 4;
             this.btn_RefreshDisplay.Text = "Refresh";
             this.btn_RefreshDisplay.UseVisualStyleBackColor = false;
-            // 
+            this.btn_RefreshDisplay.Click += new System.EventHandler(this.Btn_RefreshDisplay_Click);
+            //
             // lbl_TotalCount
             // 
             this.lbl_TotalCount.BackColor = System.Drawing.Color.LightGray;
@@ -527,7 +565,8 @@ namespace SW25.GUI
             this.btn_LoadResult.TabIndex = 0;
             this.btn_LoadResult.Text = "Load Result";
             this.btn_LoadResult.UseVisualStyleBackColor = false;
-            // 
+            this.btn_LoadResult.Click += new System.EventHandler(this.Btn_LoadResults_Click);
+            //
             // btn_ClearResult
             // 
             this.btn_ClearResult.BackColor = System.Drawing.Color.White;
@@ -550,24 +589,25 @@ namespace SW25.GUI
             this.btn_ClearResult.TabIndex = 1;
             this.btn_ClearResult.Text = "Clear Result";
             this.btn_ClearResult.UseVisualStyleBackColor = false;
-            // 
+            this.btn_ClearResult.Click += new System.EventHandler(this.Btn_ClearResults_Click);
+            //
             // lbl_ResultFile
-            // 
+            //
             this.lbl_ResultFile.BackColor = System.Drawing.Color.LightBlue;
             this.lbl_ResultFile.BorderColor = System.Drawing.Color.Black;
             this.lbl_ResultFile.BorderWidth = 1;
             this.lbl_ResultFile.CornerMode = SwComponent.CornerMode.Round;
-            this.lbl_ResultFile.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight) 
-            | SwComponent.CornerOption.BottomRight) 
+            this.lbl_ResultFile.CornerOption = ((SwComponent.CornerOption)((((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.TopRight)
+            | SwComponent.CornerOption.BottomRight)
             | SwComponent.CornerOption.BottomLeft)));
             this.lbl_ResultFile.CornerRadius = 7;
             this.lbl_ResultFile.DrawFill = true;
             this.lbl_ResultFile.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
             this.lbl_ResultFile.ForeColor = System.Drawing.Color.Black;
-            this.lbl_ResultFile.Location = new System.Drawing.Point(20, 25);
+            this.lbl_ResultFile.Location = new System.Drawing.Point(20, 95);
             this.lbl_ResultFile.Name = "lbl_ResultFile";
             this.lbl_ResultFile.Size = new System.Drawing.Size(460, 20);
-            this.lbl_ResultFile.TabIndex = 3;
+            this.lbl_ResultFile.TabIndex = 5;
             this.lbl_ResultFile.Text = "Select Result File";
             this.lbl_ResultFile.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -600,7 +640,9 @@ namespace SW25.GUI
         private SwComponent.ExButton btn_LoadResult;
         private SwComponent.ExButton btn_ClearResult;
         private System.Windows.Forms.ComboBox comboBox_ResultFile;
+        private System.Windows.Forms.ComboBox comboBox_DeviceList;
         private SwComponent.ExLabel lbl_ResultFile;
+        private SwComponent.ExLabel lbl_DeviceName;
         private System.Windows.Forms.GroupBox groupBox2;
         private SwComponent.ExLabel lbl_TotalCount;
         private SwComponent.ExLabel lbl_OKCount;

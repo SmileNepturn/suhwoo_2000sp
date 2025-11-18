@@ -163,7 +163,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this._progressBar);
             this.panel3.Location = new System.Drawing.Point(10, 22);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1430, 150);
+            this.panel3.Size = new System.Drawing.Size(1413, 150);
             this.panel3.TabIndex = 524;
             // 
             // _btnDisconnect
@@ -182,7 +182,7 @@ namespace SW25.GUI
             this._btnDisconnect.Text = "Disconnect";
             this._btnDisconnect.UseVisualStyleBackColor = false;
             this._btnDisconnect.Click += new System.EventHandler(this.Btn_Disconnect_Click);
-            //
+            // 
             // _btnConnect
             // 
             this._btnConnect.BackColor = System.Drawing.Color.LightGray;
@@ -199,7 +199,7 @@ namespace SW25.GUI
             this._btnConnect.Text = "Connect";
             this._btnConnect.UseVisualStyleBackColor = false;
             this._btnConnect.Click += new System.EventHandler(this.Btn_Connect_Click);
-            //
+            // 
             // label1
             // 
             this.label1.BackColor = System.Drawing.Color.DarkGray;
@@ -254,7 +254,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label5);
             this.panel1.Location = new System.Drawing.Point(10, 178);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1430, 278);
+            this.panel1.Size = new System.Drawing.Size(1413, 278);
             this.panel1.TabIndex = 526;
             // 
             // _btnClearLog
@@ -273,7 +273,7 @@ namespace SW25.GUI
             this._btnClearLog.Text = "Clear Log";
             this._btnClearLog.UseVisualStyleBackColor = false;
             this._btnClearLog.Click += new System.EventHandler(this.Btn_ClearLog_Click);
-            //
+            // 
             // label5
             // 
             this.label5.BackColor = System.Drawing.Color.DimGray;
@@ -305,7 +305,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.label2);
             this.panel2.Location = new System.Drawing.Point(10, 462);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1430, 278);
+            this.panel2.Size = new System.Drawing.Size(1413, 278);
             this.panel2.TabIndex = 527;
             // 
             // _btnResetError
@@ -324,7 +324,7 @@ namespace SW25.GUI
             this._btnResetError.Text = "Error Reset";
             this._btnResetError.UseVisualStyleBackColor = false;
             this._btnResetError.Click += new System.EventHandler(this.Btn_ResetError_Click);
-            //
+            // 
             // _btnGetStatus
             // 
             this._btnGetStatus.BackColor = System.Drawing.Color.LightGray;
@@ -341,7 +341,7 @@ namespace SW25.GUI
             this._btnGetStatus.Text = "Get Status";
             this._btnGetStatus.UseVisualStyleBackColor = false;
             this._btnGetStatus.Click += new System.EventHandler(this.Btn_GetStatus_Click);
-            //
+            // 
             // _btnTrigger
             // 
             this._btnTrigger.BackColor = System.Drawing.Color.LightGray;
@@ -358,7 +358,7 @@ namespace SW25.GUI
             this._btnTrigger.Text = "Trigger";
             this._btnTrigger.UseVisualStyleBackColor = false;
             this._btnTrigger.Click += new System.EventHandler(this.Btn_Trigger_Click);
-            //
+            // 
             // _btnSendCommand
             // 
             this._btnSendCommand.BackColor = System.Drawing.Color.LightGray;
@@ -375,7 +375,7 @@ namespace SW25.GUI
             this._btnSendCommand.Text = "Send Cmd";
             this._btnSendCommand.UseVisualStyleBackColor = false;
             this._btnSendCommand.Click += new System.EventHandler(this.Btn_SendCommand_Click);
-            //
+            // 
             // label3
             // 
             this.label3.BackColor = System.Drawing.Color.DimGray;

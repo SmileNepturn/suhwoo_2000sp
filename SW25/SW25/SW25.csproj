@@ -434,6 +434,8 @@
     <Compile Include="01 GUI\06 System\Vision\VwVision_Result.Designer.cs">
       <DependentUpon>VwVision_Result.cs</DependentUpon>
     </Compile>
+    <Compile Include="01 GUI\06 System\Vision\DieMapRenderer.cs" />
+    <Compile Include="01 GUI\06 System\Vision\DieMapConfig.cs" />
     <Compile Include="01 GUI\06 System\Vision\VwVision_KeyenceTest.cs">
       <SubType>UserControl</SubType>
     </Compile>

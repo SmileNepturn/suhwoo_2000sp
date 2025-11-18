@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 using SwComponent;
 
 namespace SW25.GUI
@@ -58,6 +59,20 @@ namespace SW25.GUI
             }
         }
 
+        // ==================== Phase 1: 디바이스 및 Die Map 관리 ====================
+        // 현재 선택된 디바이스명
+        private string _currentDeviceName = "Device_Default";
+
+        // Die Map 파일 경로
+        private string _dieMapPath = "";
+
+        // Die Map 렌더러 (Phase 2에서 구현)
+        private DieMapRenderer _dieMapRenderer;
+
+        // Die별 측정 결과 (%) - 키: "ModelIndex_GroupIndex_DieIndex"
+        private Dictionary<string, double> _dieResultPercent = new Dictionary<string, double>();
+
+        // ==================== 기존 멤버 변수 ====================
         private List<DieResult> _testResults;
         private ResultSummary _summary;
         private VwVision_DieMap _dieMapReference;
@@ -66,7 +81,6 @@ namespace SW25.GUI
         {
             InitializeComponent();
             InitializeResultSystem();
-            InitializeEventHandlers();
         }
 
         private void InitializeResultSystem()
@@ -74,21 +88,257 @@ namespace SW25.GUI
             _testResults = new List<DieResult>();
             _summary = new ResultSummary();
 
+            // Phase 4: 디바이스 목록 초기화
+            InitializeDeviceList();
+
+            // 저장된 디바이스명으로 초기화
+            string savedDeviceName = DieMapConfig.GetCurrentDeviceName();
+            Initialize(savedDeviceName);
+
             GenerateSampleResults();
             UpdateResultDisplay();
         }
 
-        private void InitializeEventHandlers()
+        // ==================== Phase 1: 초기화 메서드 ====================
+        /// <summary>
+        /// Die Map 시스템을 초기화합니다. (디바이스명으로 DMR 파일 자동 로드)
+        /// </summary>
+        /// <param name="deviceName">디바이스명 (예: "Device_A")</param>
+        public void Initialize(string deviceName)
         {
-            btn_LoadResult.Click += Btn_LoadResults_Click;
-            btn_ClearResult.Click += Btn_ClearResults_Click;
-            btn_ExportResult.Click += Btn_ExportResults_Click;
-            btn_RefreshDisplay.Click += Btn_RefreshDisplay_Click;
+            _currentDeviceName = deviceName ?? "Device_Default";
 
-            if (listView_Results != null)
+            // Phase 2: DieMapRenderer 초기화
+            if (_dieMapRenderer == null)
             {
-                listView_Results.SelectedIndexChanged += ListView_Results_SelectedIndexChanged;
+                _dieMapRenderer = new DieMapRenderer();
             }
+
+            LoadDieMapFile();
+        }
+
+        /// <summary>
+        /// 현재 디바이스명에 해당하는 Die Map 파일을 로드합니다.
+        /// 파일 경로: Data/DieMaps/{DeviceName}.dmr
+        /// </summary>
+        private void LoadDieMapFile()
+        {
+            try
+            {
+                // 파일 경로 결정
+                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                string dieMapDirectory = Path.Combine(baseDirectory, "Data", "DieMaps");
+                _dieMapPath = Path.Combine(dieMapDirectory, $"{_currentDeviceName}.dmr");
+
+                // 디렉토리가 없으면 생성
+                if (!Directory.Exists(dieMapDirectory))
+                {
+                    Directory.CreateDirectory(dieMapDirectory);
+                }
+
+                // DieMapRenderer를 통해 파일 로드
+                if (_dieMapRenderer != null)
+                {
+                    bool loadSuccess = _dieMapRenderer.LoadDieMap(_dieMapPath);
+                    if (loadSuccess)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[VwVision_Result] Die Map 로드 성공: {_dieMapPath}");
+                    }
+                    else
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[VwVision_Result] 경고: Die Map 파일을 로드할 수 없습니다. 경로: {_dieMapPath}");
+                    }
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"[VwVision_Result] 오류: DieMapRenderer가 초기화되지 않았습니다.");
+                }
+
+                // Panel 갱신 (화면에 렌더링)
+                panel_Result?.Invalidate();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[VwVision_Result] 오류: Die Map 파일 로드 실패 - {ex.Message}");
+            }
+        }
+
+        // ==================== Phase 4: 디바이스 관리 ====================
+        /// <summary>
+        /// 사용 가능한 Die Map 파일 목록을 ComboBox에 로드합니다.
+        /// DieMaps 폴더의 모든 .dmr 파일을 스캔하여 목록을 구성합니다.
+        /// </summary>
+        private void InitializeDeviceList()
+        {
+            try
+            {
+                // ComboBox 초기화
+                comboBox_DeviceList.Items.Clear();
+
+                // Die Map 디렉토리 경로
+                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                string dieMapDirectory = Path.Combine(baseDirectory, "Data", "DieMaps");
+
+                // 디렉토리가 없으면 생성 후 반환
+                if (!Directory.Exists(dieMapDirectory))
+                {
+                    Directory.CreateDirectory(dieMapDirectory);
+                    System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] Die Map 디렉토리를 생성했습니다: {dieMapDirectory}");
+                    return;
+                }
+
+                // .dmr 파일 목록 가져오기
+                string[] dieMapFiles = Directory.GetFiles(dieMapDirectory, "*.dmr");
+
+                if (dieMapFiles.Length == 0)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] Die Map 파일을 찾을 수 없습니다: {dieMapDirectory}");
+                    comboBox_DeviceList.Items.Add("No devices available");
+                    return;
+                }
+
+                // 파일명에서 확장자를 제거하여 디바이스명으로 추가
+                foreach (string filePath in dieMapFiles)
+                {
+                    string deviceName = Path.GetFileNameWithoutExtension(filePath);
+                    comboBox_DeviceList.Items.Add(deviceName);
+                }
+
+                // 현재 저장된 디바이스 선택
+                string currentDevice = DieMapConfig.GetCurrentDeviceName();
+                int selectedIndex = comboBox_DeviceList.Items.IndexOf(currentDevice);
+
+                if (selectedIndex >= 0)
+                {
+                    comboBox_DeviceList.SelectedIndex = selectedIndex;
+                }
+                else if (comboBox_DeviceList.Items.Count > 0)
+                {
+                    comboBox_DeviceList.SelectedIndex = 0;
+                }
+
+                System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] {comboBox_DeviceList.Items.Count}개의 디바이스를 로드했습니다.");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] 오류: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// ComboBox_DeviceList의 선택 변경 이벤트 핸들러
+        /// 사용자가 다른 디바이스를 선택하면 해당 Die Map을 로드합니다.
+        /// </summary>
+        private void ComboBox_DeviceList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBox_DeviceList.SelectedItem == null)
+                return;
+
+            string selectedDevice = comboBox_DeviceList.SelectedItem.ToString();
+
+            // "No devices available" 메시지는 무시
+            if (selectedDevice == "No devices available")
+                return;
+
+            try
+            {
+                // 현재 디바이스명 변경
+                _currentDeviceName = selectedDevice;
+
+                // DieMapConfig에 저장 (나중 실행 시 이 설정을 복원하기 위함)
+                DieMapConfig.SetCurrentDeviceName(selectedDevice);
+
+                // 새 Die Map 파일 로드
+                LoadDieMapFile();
+
+                // 기존 결과 초기화 (새 디바이스로 전환했으므로)
+                if (_dieMapRenderer != null)
+                {
+                    _dieMapRenderer.ClearAllResults();
+                }
+
+                System.Diagnostics.Debug.WriteLine($"[ComboBox_DeviceList_SelectedIndexChanged] 디바이스 변경: {selectedDevice}");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[ComboBox_DeviceList_SelectedIndexChanged] 오류: {ex.Message}");
+                MessageBox.Show($"디바이스 로드 실패: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// 현재 디바이스명을 가져옵니다.
+        /// </summary>
+        public string GetCurrentDeviceName()
+        {
+            return _currentDeviceName;
+        }
+
+        /// <summary>
+        /// 현재 디바이스명을 설정합니다.
+        /// </summary>
+        public void SetCurrentDeviceName(string deviceName)
+        {
+            _currentDeviceName = deviceName ?? "Device_Default";
+
+            // 결과 초기화 (새로운 디바이스로 변경되므로)
+            ClearAllDieResults();
+
+            // 파일 로드
+            LoadDieMapFile();
+        }
+
+        /// <summary>
+        /// Die별 측정 결과(%)를 저장합니다. (UI 자동 갱신 포함)
+        /// </summary>
+        /// <param name="dieKey">키 형식: "ModelIndex_GroupIndex_DieIndex"</param>
+        /// <param name="resultPercent">측정 결과 (%)</param>
+        public void SetDieResultPercent(string dieKey, double resultPercent)
+        {
+            _dieResultPercent[dieKey] = resultPercent;
+
+            // DieMapRenderer에도 업데이트
+            if (_dieMapRenderer != null)
+            {
+                _dieMapRenderer.UpdateDieResult(dieKey, resultPercent);
+            }
+
+            // Panel 갱신 (화면에 반영)
+            panel_Result?.Invalidate();
+        }
+
+        /// <summary>
+        /// Die별 측정 결과(%)를 가져옵니다.
+        /// </summary>
+        public double GetDieResultPercent(string dieKey)
+        {
+            return _dieResultPercent.ContainsKey(dieKey) ? _dieResultPercent[dieKey] : 0.0;
+        }
+
+        /// <summary>
+        /// 모든 Die 결과를 초기화합니다.
+        /// </summary>
+        public void ClearAllDieResults()
+        {
+            _dieResultPercent.Clear();
+        }
+
+        // ==================== Phase 3: Panel Paint 이벤트 ====================
+        /// <summary>
+        /// Panel_Result의 Paint 이벤트 핸들러
+        /// Die Map을 화면에 렌더링합니다.
+        /// </summary>
+        private void Panel_DieMap_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
+        {
+            // DieMapRenderer가 아직 초기화되지 않으면 검은색만 표시
+            if (_dieMapRenderer == null)
+            {
+                e.Graphics.FillRectangle(System.Windows.Forms.Brushes.Black, e.ClipRectangle);
+                return;
+            }
+
+            // DieMapRenderer로 렌더링
+            _dieMapRenderer.PaintDieMap(e.Graphics, e.ClipRectangle);
         }
 
         private void GenerateSampleResults()

@@ -2502,10 +2502,15 @@ namespace SW25.GUI
                     {
                         DieModel newModel = new DieModel(i, $"Model {i + 1}");
 
-                        // 각 새로운 Model에 기본 Group 1개 추가
-                        DieGroup newGroup = new DieGroup(_currentGroupId, "Group1");
-                        newModel.Groups.Add(newGroup);
-                        _currentGroupId++;
+                        // 각 새로운 Model에 ReplicationRows * ReplicationCols 개수의 Group 추가
+                        // 기본값: ReplicationRows=1, ReplicationCols=1 → 1개의 Group 필요
+                        int expectedGroupCount = newModel.ReplicationRows * newModel.ReplicationCols;
+                        for (int j = 0; j < expectedGroupCount; j++)
+                        {
+                            DieGroup newGroup = new DieGroup(_currentGroupId, $"Group{j + 1}");
+                            newModel.Groups.Add(newGroup);
+                            _currentGroupId++;
+                        }
 
                         _dieModels.Add(newModel);
                     }
@@ -2549,19 +2554,10 @@ namespace SW25.GUI
                 _currentRecipe.Models.Clear();
                 _currentRecipe.Models.AddRange(_dieModels);
 
-                // 모든 모델의 Groups 검증: 비어있으면 기본 Group 생성
+                // ===== 모든 모델의 DieLayouts 초기화 =====
+                // DieCount가 있는데 DieLayouts이 비어있으면, 기본 DieLayouts 생성
                 foreach (var model in _dieModels)
                 {
-                    if (model.Groups == null || model.Groups.Count == 0)
-                    {
-                        model.Groups = new List<DieGroup>();
-                        DieGroup defaultGroup = new DieGroup(0, "Group1");
-                        model.Groups.Add(defaultGroup);
-                        System.Diagnostics.Debug.WriteLine($"[Btn_UpdateModelCount_Click] Model {model.ModelIndex} had empty Groups, created default Group1");
-                    }
-
-                    // ===== 새로 추가된 부분: 모델의 DieLayouts 초기화 =====
-                    // DieCount가 있는데 DieLayouts이 비어있으면, 기본 DieLayouts 생성
                     if (model.DieLayouts == null)
                     {
                         model.DieLayouts = new List<DieLayoutData>();

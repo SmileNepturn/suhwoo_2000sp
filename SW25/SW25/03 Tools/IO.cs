@@ -46,6 +46,7 @@ namespace SW25
         X_MAIN_STOP_BUTTON = 1037,
         X_MAIN_RESET_BUTTON = 1038,
 
+        X_LOADER_MAIN_AIR = 1111,    // [A] Loader Main Air Press Check
 
         X_MAIN_BOX_SMOKE = 1160,     // [A] Main Box Smoke Detect Check
         X_MAIN_BOX_TEMP = 1161,     // [A] Main Box Temp 40℃ Alarm Check

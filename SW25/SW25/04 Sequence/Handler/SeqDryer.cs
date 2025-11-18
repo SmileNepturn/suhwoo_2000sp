@@ -613,6 +613,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Dry Event 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Dryer_RunDry);
+
                         _Log("===== RUN DRY START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -852,6 +855,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Dry Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Dryer_RunDry);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -875,6 +881,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Send out Event 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Dryer_SendOut);
+
                         _Log("===== SEND OUT START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1051,6 +1060,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Send out Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Dryer_SendOut);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");

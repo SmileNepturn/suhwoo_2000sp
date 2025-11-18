@@ -473,15 +473,15 @@ namespace SW25.Sequence
                         _timer.Restart();
                         _done = EDone.Run;
                         _step++;
-                        break;
                     }
+                    break;
 
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
                         { _step = STEP_FINISH; }
-                        break;
                     }
+                    break;
 
                 case STEP_FINISH:
                     {
@@ -490,8 +490,8 @@ namespace SW25.Sequence
                         _Log($"Tact time : {_Get_TactTime()}");
                         _Log("===== FINISH =====");
                         _step = 0;
-                        break;
                     }
+                    break;
             }
         }
 
@@ -517,16 +517,15 @@ namespace SW25.Sequence
                         _err = EErr.NONE;
                         _done = EDone.Run;
                         _step++;
-                        break;
                     }
+                    break;
 
                 case STEP_START + 1:  // 축 점검
                     {
                         if (_Check_ReadyAxes())
                         { _step++; }
-                        break;
                     }
-
+                    break;
 
 
                 case STEP_START + 2:  // 실린더 및 유틸리티 초기화
@@ -671,14 +670,17 @@ namespace SW25.Sequence
                             _Error(EErr.IN_CONV_LOADING_TIMEOUT, "Not detected Arrive-Sensor"); // 제품 Loading 제한 시간 초과, Arrive 센서 미감지)
                         }
 
-                        break;
                     }
+                    break;
 
 
                 case STEP_ACTION1 + 2:                  // 완료  데이터 처리
                     {
                         // 새로운 Strip 정보를 생성한다.
                         _myStripItem = StripMgr.CreateStripItem((int)_seq);
+
+                        _myStripItem.SetEventStart((int)EStripEvent.InConv_Loading);        // Loading을 시작하였다고 지정한다.
+                        _myStripItem.SetEventEnd((int)EStripEvent.InConv_Loading);          // Loading을 마쳤다고 지정한다.
 
                         _Log($"Create New Strip Item : {_myStripItem.InnerID}");
                         _step = STEP_FINISH;
@@ -716,6 +718,7 @@ namespace SW25.Sequence
                 case STEP_START:
                     {
                         _Log("===== BARCODE READ START =====");
+                        Data.CurSequence[_seq] = EManual.INCONV_BARCODE;
 
                         // 타이머 시작
                         _timer.Restart();
@@ -737,6 +740,13 @@ namespace SW25.Sequence
 
                 case STEP_READY: // 동작 준비 , 상태 확인용
                     {
+                        _myStripItem = StripMgr.CreateStripItem((int)_seq);
+
+                        // _myStripItem.SetEventStart((int)EStripEvent.InConv_Loading);        // Loading을 시작하였다고 지정한다.
+                        // _myStripItem.SetEventEnd((int)EStripEvent.InConv_Loading);          // Loading을 마쳤다고 지정한다.
+
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.InConv_Loading);      // Loading을 시작하였다고 지정한다.
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.InConv_Loading);        // Loading을 마쳤다고 지정한다.
 
                         _step = STEP_ACTION1;
                         break;
@@ -746,7 +756,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // Barcode를 읽는 위치로 이동시킨다.
                     {
-                        Data.CurSequence[_seq] = EManual.INCONV_BARCODE;
                         // 이동 명령 지령
                         _MoveF(_axBY, PosSystem.Handler.InConv_Barcode_BY);
                         _Log($"Move to Barcode reading position : {_axBY}");

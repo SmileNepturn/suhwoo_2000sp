@@ -14,9 +14,13 @@ namespace SW25
 
         InRail_Loading,                 // In Rail로 제품을 받아들임
         InRail_Align,                   // In Rail에서 정위치 정렬 작업 수행
+        InRail_Barcode,                 // In Rail에서 Barcode 읽기
 
         Picker1_Pickup,                 // Picker 1으로 제품을 집어올림
-        Picker1_PlaceStage1,            // Picker 1에서 Stage 1으로 제품을 내려놓음
+        Picker1_PlaceStage1,            // Picker 1에서 Stage 1로 제품을 내려놓음
+        Picker1_PlaceStage2,            // Picker 1에서 Stage 2로 제품을 내려놓음
+        Picker1_PickupStage1,           // Picker 1로 Stage 1에서 제품을 집어올림 : 현재 미사용
+        Picker1_PickupStage2,           // Picker 1로 Stage 2에서 제품을 집어올림 : 현재 미사용
 
         Stage1_BeforeProbe,            // Stage1에서 Probe 측정 수행
         Stage1_BeforeLaser,            // Stage1에서 Laser 측정 수행
@@ -27,7 +31,8 @@ namespace SW25
         Stage1_TopClean,                // Stage1에서 Top Clean 수행
 
         Picker2_PickupStage1,           // Picker 2로 Stage1에세 제품을 집어올림
-        Picker2_PlaceStage2,            // Picker 2로 Stage에 제품을 내려놓음
+        Picker2_PlaceStage1,            // Picker 2로 Stage1에 제품을 내려놓음
+        Picker2_PlaceStage2,            // Picker 2로 Stage2에 제품을 내려놓음
 
         Stage2_BeforeProbe,            // Stage1에서 Probe 측정 수행
         Stage2_BeforeLaser,            // Stage1에서 Laser 측정 수행
@@ -418,6 +423,73 @@ namespace SW25
 
             return null;    // new CStripItem();                        // 기본값 회신
         }
+
+
+        /// <summary>
+        /// 지정 Module의 Strip Event의 시작을 지정한다.
+        /// </summary>
+        public static bool SetEventStart(int nIdx, int nEvent)
+        {
+            if (nIdx >= 0 && nIdx < arrModule.Length)
+            {
+                if (arrModule[nIdx].InnerID != string.Empty)
+                {
+                    // 정상적으로 등록되어있는 Strip 정보라면
+                    if (dicStripData.ContainsKey(arrModule[nIdx].InnerID))
+                    {
+                        dicStripData[arrModule[nIdx].InnerID].SetEventStart(nEvent);        // 지정 Event 시작
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+
+
+        /// <summary>
+        /// 지정 Module의 Strip Event의 종료를 지정한다.
+        /// </summary>
+        public static bool SetEventEnd(int nIdx, int nEvent)
+        {
+            if (nIdx >= 0 && nIdx < arrModule.Length)
+            {
+                if (arrModule[nIdx].InnerID != string.Empty)
+                {
+                    // 정상적으로 등록되어있는 Strip 정보라면
+                    if (dicStripData.ContainsKey(arrModule[nIdx].InnerID))
+                    {
+                        dicStripData[arrModule[nIdx].InnerID].SetEventEnd(nEvent);        // 지정 Event 종료
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+
+        /// <summary>
+        /// 지정 Module의 Strip Event가 종료되었는지를 조회한다.
+        /// </summary>
+        public static bool IsEventEnd(int nIdx, int nEvent)
+        {
+            if (nIdx >= 0 && nIdx < arrModule.Length)
+            {
+                if (arrModule[nIdx].InnerID != string.Empty)
+                {
+                    // 정상적으로 등록되어있는 Strip 정보라면
+                    if (dicStripData.ContainsKey(arrModule[nIdx].InnerID))
+                    {
+                        return dicStripData[arrModule[nIdx].InnerID].IsEventEnd(nEvent);        // 지정 Event 종료여부 회신
+                    }
+                }
+            }
+
+            return false;
+        }
+
 
 
         /// <summary>

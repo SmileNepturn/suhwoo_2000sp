@@ -2545,6 +2545,10 @@ namespace SW25.GUI
 
                 // ===== 새로 추가된 모든 모델의 절대 좌표 계산 =====
                 // Model Count 변경 후 각 모델의 DieBoundingBoxes를 계산해야 렌더링 가능
+                // 먼저 _currentRecipe.Models을 _dieModels과 동기화
+                _currentRecipe.Models.Clear();
+                _currentRecipe.Models.AddRange(_dieModels);
+
                 foreach (var model in _dieModels)
                 {
                     ComputeAndStoreDieBoundingBoxes(model);
@@ -2900,6 +2904,10 @@ namespace SW25.GUI
                 }
 
                 // 모든 모델의 절대 좌표 캐시 재계산 (파일 로드 후 모든 모델의 DieBoundingBoxes 채우기)
+                // 먼저 _currentRecipe.Models을 _dieModels과 동기화 (CalculateGroupDieBoundingBoxes에서 recipe.Models를 참조하기 위해)
+                _currentRecipe.Models.Clear();
+                _currentRecipe.Models.AddRange(_dieModels);
+
                 foreach (var model in _dieModels)
                 {
                     ComputeAndStoreDieBoundingBoxes(model);

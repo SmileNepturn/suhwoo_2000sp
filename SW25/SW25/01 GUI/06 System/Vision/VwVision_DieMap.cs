@@ -3047,6 +3047,12 @@ namespace SW25.GUI
                         $"[SaveCurrentMap] AFTER Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}");
                 }
 
+                // ===== 모든 모델의 절대 좌표 캐시 재계산 (저장 전 _dieGroups 변경사항을 모든 모델에 반영) =====
+                foreach (var model in _dieModels)
+                {
+                    ComputeAndStoreDieBoundingBoxes(model);
+                }
+
                 // Recipe에 현재 Model 및 그룹 정보 복사
                 _currentRecipe.Models.Clear();
                 foreach (var model in _dieModels)

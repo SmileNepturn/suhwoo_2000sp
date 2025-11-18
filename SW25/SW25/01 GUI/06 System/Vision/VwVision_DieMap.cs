@@ -1904,11 +1904,10 @@ namespace SW25.GUI
                 // 3. 같은 경우: 아무것도 하지 않음 (완벽한 보존)
 
                 // DataGridView 업데이트
-                //  Model의 DieLayouts 전달
                 UpdateDieLayoutGrid(selectedGroup, currentModel);
 
                 // Model Settings Grid 업데이트 (Die Count가 변경되었으므로)
-                UpdateModelSettingsGrid();
+                //UpdateModelSettingsGrid();
 
                 // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
                 ComputeAndStoreDieBoundingBoxes(currentModel);
@@ -3078,41 +3077,32 @@ namespace SW25.GUI
                     return;
                 }
 
-                // ===== 핵심 수정: 모든 모델의 Groups 동기화 (선택된 모델 + 비선택 모델) =====
-                // 선택된 모델의 경우 _dieGroups로부터 동기화
+                // ===== Step 1: 현재 선택된 모델의 UI 편집 내용 (_dieGroups)을 모델에 동기화 =====
+                // UI에서 편집한 Groups 변경사항을 메모리의 모델에 반영
                 if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
                 {
-                    DieModel currentModel = _dieModels[_selectedModelIndex];
-                    int expectedGroupCount = currentModel.ReplicationRows * currentModel.ReplicationCols;
+                    DieModel selectedModel = _dieModels[_selectedModelIndex];
+                    int expectedGroupCount = selectedModel.ReplicationRows * selectedModel.ReplicationCols;
 
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[SaveCurrentMap] BEFORE Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}, Expected: {expectedGroupCount}");
-
-                    // === Step 1: 공통 함수를 사용하여 _dieGroups를 expectedGroupCount로 동기화 ===
+                    // _dieGroups를 expectedGroupCount로 맞추고
                     SyncDieGroupsToExpectedCount(expectedGroupCount);
 
-                    // === Step 2: _dieGroups를 model.Groups에 복사 ===
-                    currentModel.Groups.Clear();
-                    currentModel.Groups.AddRange(_dieGroups);
+                    // 동기화된 _dieGroups를 선택된 모델에 적용
+                    selectedModel.Groups.Clear();
+                    selectedModel.Groups.AddRange(_dieGroups);
 
                     System.Diagnostics.Debug.WriteLine(
-                        $"[SaveCurrentMap] AFTER Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}");
+                        $"[SaveCurrentMap] Synced selected Model {_selectedModelIndex} - Groups.Count: {selectedModel.Groups.Count}");
                 }
 
-                // === 추가 수정: 비선택 모델들도 ReplicationRows * ReplicationCols에 맞게 Groups 동기화 ===
-                // 이렇게 해야 Model 1, Model 2 등 선택되지 않은 모델들도 저장 시 올바른 Groups 개수를 유지
+                // ===== Step 2: 모든 모델의 상태 정규화 및 데이터 검증 =====
                 foreach (var model in _dieModels)
                 {
-                    // 선택된 모델은 이미 위에서 동기화했으므로 스킵
-                    if (model.ModelIndex == _selectedModelIndex)
-                        continue;
-
+                    // Groups 개수 정규화: ReplicationRows × ReplicationCols에 맞게
                     int expectedGroupCount = model.ReplicationRows * model.ReplicationCols;
 
-                    // 현재 model.Groups의 개수가 expectedGroupCount와 맞지 않으면 조정
                     if (model.Groups.Count < expectedGroupCount)
                     {
-                        // 부족한 Groups 추가
                         for (int i = model.Groups.Count; i < expectedGroupCount; i++)
                         {
                             DieGroup newGroup = new DieGroup(_currentGroupId, $"Group{i + 1}");
@@ -3122,37 +3112,41 @@ namespace SW25.GUI
                     }
                     else if (model.Groups.Count > expectedGroupCount)
                     {
-                        // 초과된 Groups 제거
                         model.Groups.RemoveRange(expectedGroupCount, model.Groups.Count - expectedGroupCount);
                     }
 
-                    System.Diagnostics.Debug.WriteLine(
-                        $"[SaveCurrentMap] Synced non-selected Model {model.ModelIndex} - Groups.Count: {model.Groups.Count}, Expected: {expectedGroupCount}");
-                }
+                    // DieLayouts 존재 여부 확인 및 초기화
+                    if (model.DieLayouts == null)
+                    {
+                        model.DieLayouts = new List<DieLayoutData>();
+                    }
 
-                // ===== 모든 모델의 절대 좌표 캐시 재계산 (저장 전 _dieGroups 변경사항을 모든 모델에 반영) =====
-                foreach (var model in _dieModels)
-                {
-                    ComputeAndStoreDieBoundingBoxes(model);
-                }
+                    if (model.DieLayouts.Count < model.DieCount)
+                    {
+                        for (int i = model.DieLayouts.Count; i < model.DieCount; i++)
+                        {
+                            model.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
+                        }
+                    }
 
-                // Recipe에 현재 Model 및 그룹 정보 복사
-                _currentRecipe.Models.Clear();
-                foreach (var model in _dieModels)
-                {
-                    //  저장 전에 InstanceSettings 개수를 Rows × Cols로 정규화
+                    // InstanceSettings 개수를 Rows × Cols로 정규화
                     NormalizeInstanceSettings(model);
+                }
 
-                    // Recipe에 먼저 Model 추가 (CalculateGroupDieBoundingBoxes에서 recipe.Models를 참조하기 위해)
-                    _currentRecipe.Models.Add(model);
+                // ===== Step 3: 절대 좌표 계산 (저장 전 최종 계산) =====
+                // Recipe에 모든 모델 추가 (절대 좌표 계산에 필요)
+                _currentRecipe.Models.Clear();
+                _currentRecipe.Models.AddRange(_dieModels);
 
-                    //  절대 좌표 계산 및 저장 (이제 recipe.Models에 model이 있으므로 정상 동작)
+                // 모든 모델의 DieBoundingBoxes 계산 및 저장
+                foreach (var model in _dieModels)
+                {
                     ComputeAndStoreDieBoundingBoxes(model);
                 }
 
                 _currentRecipe.CreatedDate = DateTime.Now;
 
-                // JSON으로 직렬화 및 저장
+                // ===== Step 4: JSON 직렬화 및 파일 저장 =====
                 string json = SerializeToJson(_currentRecipe);
                 File.WriteAllText(_currentFilePath, json, Encoding.UTF8);
 

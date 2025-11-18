@@ -2883,6 +2883,12 @@ namespace SW25.GUI
                     // group.DieLayouts로 동기화할 필요 없음 (DieGroup에 DieLayouts 필드 제거됨)
                 }
 
+                // 모든 모델의 절대 좌표 캐시 재계산 (파일 로드 후 모든 모델의 DieBoundingBoxes 채우기)
+                foreach (var model in _dieModels)
+                {
+                    ComputeAndStoreDieBoundingBoxes(model);
+                }
+
                 // 첫 번째 모델을 선택
                 _dieGroups.Clear();
                 if (_dieModels.Count > 0)

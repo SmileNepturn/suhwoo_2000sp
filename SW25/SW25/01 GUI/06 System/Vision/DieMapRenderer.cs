@@ -135,7 +135,9 @@ namespace SW25.GUI
             if (string.IsNullOrEmpty(dieKey))
                 return;
 
-            _dieResults[dieKey] = Math.Clamp(resultPercent, 0.0, 100.0);
+            // Math.Clamp은 .NET 4.8 이상에서만 지원되므로 수동 구현
+            double clampedValue = resultPercent < 0.0 ? 0.0 : (resultPercent > 100.0 ? 100.0 : resultPercent);
+            _dieResults[dieKey] = clampedValue;
         }
 
         /// <summary>

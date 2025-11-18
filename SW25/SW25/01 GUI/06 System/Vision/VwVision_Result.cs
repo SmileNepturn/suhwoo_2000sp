@@ -60,8 +60,8 @@ namespace SW25.GUI
         }
 
         // ==================== Phase 1: 디바이스 및 Die Map 관리 ====================
-        // 현재 선택된 디바이스명
-        private string _currentDeviceName = "Device_Default";
+        // Die Map 파일 기본 경로
+        private const string DIE_MAP_BASE_PATH = @"D:\Suhwoo\SG2000SP\DieMap\333.dmr";
 
         // Die Map 파일 경로
         private string _dieMapPath = "";
@@ -88,12 +88,8 @@ namespace SW25.GUI
             _testResults = new List<DieResult>();
             _summary = new ResultSummary();
 
-            // Phase 4: 디바이스 목록 초기화
-            InitializeDeviceList();
-
-            // 저장된 디바이스명으로 초기화
-            string savedDeviceName = DieMapConfig.GetCurrentDeviceName();
-            Initialize(savedDeviceName);
+            // Die Map 초기화 (333.dmr 파일 자동 로드)
+            InitializeDieMap();
 
             GenerateSampleResults();
             UpdateResultDisplay();
@@ -101,40 +97,19 @@ namespace SW25.GUI
 
         // ==================== Phase 1: 초기화 메서드 ====================
         /// <summary>
-        /// Die Map 시스템을 초기화합니다. (디바이스명으로 DMR 파일 자동 로드)
+        /// Die Map 시스템을 초기화합니다. (333.dmr 파일 자동 로드)
         /// </summary>
-        /// <param name="deviceName">디바이스명 (예: "Device_A")</param>
-        public void Initialize(string deviceName)
-        {
-            _currentDeviceName = deviceName ?? "Device_Default";
-
-            // Phase 2: DieMapRenderer 초기화
-            if (_dieMapRenderer == null)
-            {
-                _dieMapRenderer = new DieMapRenderer();
-            }
-
-            LoadDieMapFile();
-        }
-
-        /// <summary>
-        /// 현재 디바이스명에 해당하는 Die Map 파일을 로드합니다.
-        /// 파일 경로: Data/DieMaps/{DeviceName}.dmr
-        /// </summary>
-        private void LoadDieMapFile()
+        private void InitializeDieMap()
         {
             try
             {
-                // 파일 경로 결정
-                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string dieMapDirectory = Path.Combine(baseDirectory, "Data", "DieMaps");
-                _dieMapPath = Path.Combine(dieMapDirectory, $"{_currentDeviceName}.dmr");
-
-                // 디렉토리가 없으면 생성
-                if (!Directory.Exists(dieMapDirectory))
+                // Phase 2: DieMapRenderer 초기화
+                if (_dieMapRenderer == null)
                 {
-                    Directory.CreateDirectory(dieMapDirectory);
+                    _dieMapRenderer = new DieMapRenderer();
                 }
+
+                _dieMapPath = DIE_MAP_BASE_PATH;
 
                 // DieMapRenderer를 통해 파일 로드
                 if (_dieMapRenderer != null)
@@ -163,130 +138,6 @@ namespace SW25.GUI
             }
         }
 
-        // ==================== Phase 4: 디바이스 관리 ====================
-        /// <summary>
-        /// 사용 가능한 Die Map 파일 목록을 ComboBox에 로드합니다.
-        /// DieMaps 폴더의 모든 .dmr 파일을 스캔하여 목록을 구성합니다.
-        /// </summary>
-        private void InitializeDeviceList()
-        {
-            try
-            {
-                // ComboBox 초기화
-                comboBox_DeviceList.Items.Clear();
-
-                // Die Map 디렉토리 경로
-                string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                string dieMapDirectory = Path.Combine(baseDirectory, "Data", "DieMaps");
-
-                // 디렉토리가 없으면 생성 후 반환
-                if (!Directory.Exists(dieMapDirectory))
-                {
-                    Directory.CreateDirectory(dieMapDirectory);
-                    System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] Die Map 디렉토리를 생성했습니다: {dieMapDirectory}");
-                    return;
-                }
-
-                // .dmr 파일 목록 가져오기
-                string[] dieMapFiles = Directory.GetFiles(dieMapDirectory, "*.dmr");
-
-                if (dieMapFiles.Length == 0)
-                {
-                    System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] Die Map 파일을 찾을 수 없습니다: {dieMapDirectory}");
-                    comboBox_DeviceList.Items.Add("No devices available");
-                    return;
-                }
-
-                // 파일명에서 확장자를 제거하여 디바이스명으로 추가
-                foreach (string filePath in dieMapFiles)
-                {
-                    string deviceName = Path.GetFileNameWithoutExtension(filePath);
-                    comboBox_DeviceList.Items.Add(deviceName);
-                }
-
-                // 현재 저장된 디바이스 선택
-                string currentDevice = DieMapConfig.GetCurrentDeviceName();
-                int selectedIndex = comboBox_DeviceList.Items.IndexOf(currentDevice);
-
-                if (selectedIndex >= 0)
-                {
-                    comboBox_DeviceList.SelectedIndex = selectedIndex;
-                }
-                else if (comboBox_DeviceList.Items.Count > 0)
-                {
-                    comboBox_DeviceList.SelectedIndex = 0;
-                }
-
-                System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] {comboBox_DeviceList.Items.Count}개의 디바이스를 로드했습니다.");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"[InitializeDeviceList] 오류: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// ComboBox_DeviceList의 선택 변경 이벤트 핸들러
-        /// 사용자가 다른 디바이스를 선택하면 해당 Die Map을 로드합니다.
-        /// </summary>
-        private void ComboBox_DeviceList_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBox_DeviceList.SelectedItem == null)
-                return;
-
-            string selectedDevice = comboBox_DeviceList.SelectedItem.ToString();
-
-            // "No devices available" 메시지는 무시
-            if (selectedDevice == "No devices available")
-                return;
-
-            try
-            {
-                // 현재 디바이스명 변경
-                _currentDeviceName = selectedDevice;
-
-                // DieMapConfig에 저장 (나중 실행 시 이 설정을 복원하기 위함)
-                DieMapConfig.SetCurrentDeviceName(selectedDevice);
-
-                // 새 Die Map 파일 로드
-                LoadDieMapFile();
-
-                // 기존 결과 초기화 (새 디바이스로 전환했으므로)
-                if (_dieMapRenderer != null)
-                {
-                    _dieMapRenderer.ClearAllResults();
-                }
-
-                System.Diagnostics.Debug.WriteLine($"[ComboBox_DeviceList_SelectedIndexChanged] 디바이스 변경: {selectedDevice}");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"[ComboBox_DeviceList_SelectedIndexChanged] 오류: {ex.Message}");
-                MessageBox.Show($"디바이스 로드 실패: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        /// <summary>
-        /// 현재 디바이스명을 가져옵니다.
-        /// </summary>
-        public string GetCurrentDeviceName()
-        {
-            return _currentDeviceName;
-        }
-
-        /// <summary>
-        /// 현재 디바이스명을 설정합니다.
-        /// </summary>
-        public void SetCurrentDeviceName(string deviceName)
-        {
-            _currentDeviceName = deviceName ?? "Device_Default";
-
-            // 결과 초기화 (새로운 디바이스로 변경되므로)
-            ClearAllDieResults();
-
-            // 파일 로드
-            LoadDieMapFile();
-        }
 
         /// <summary>
         /// Die별 측정 결과(%)를 저장합니다. (UI 자동 갱신 포함)
@@ -437,37 +288,6 @@ namespace SW25.GUI
             }
         }
 
-        private void Btn_LoadResults_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Title = "Load Test Results";
-            openFileDialog.Filter = "CSV Files (*.csv)|*.csv|Text Files (*.txt)|*.txt|All Files (*.*)|*.*";
-
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                try
-                {
-                    LoadResultsFromFile(openFileDialog.FileName);
-                    MessageBox.Show("Test results loaded successfully!", "Load Complete",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error loading results: {ex.Message}", "Load Error",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
-        }
-
-        private void Btn_ClearResults_Click(object sender, EventArgs e)
-        {
-            _testResults.Clear();
-            _summary = new ResultSummary();
-            UpdateResultDisplay();
-
-            MessageBox.Show("All results cleared!", "Clear Complete",
-                          MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
 
         private void Btn_ExportResults_Click(object sender, EventArgs e)
         {

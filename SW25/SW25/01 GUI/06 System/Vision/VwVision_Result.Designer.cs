@@ -119,7 +119,6 @@ namespace SW25.GUI
             this.comboBox_DeviceList.Name = "comboBox_DeviceList";
             this.comboBox_DeviceList.Size = new System.Drawing.Size(460, 24);
             this.comboBox_DeviceList.TabIndex = 3;
-            this.comboBox_DeviceList.SelectedIndexChanged += new System.EventHandler(this.ComboBox_DeviceList_SelectedIndexChanged);
             //
             // comboBox_ResultFile
             //
@@ -565,7 +564,6 @@ namespace SW25.GUI
             this.btn_LoadResult.TabIndex = 0;
             this.btn_LoadResult.Text = "Load Result";
             this.btn_LoadResult.UseVisualStyleBackColor = false;
-            this.btn_LoadResult.Click += new System.EventHandler(this.Btn_LoadResults_Click);
             //
             // btn_ClearResult
             // 
@@ -589,7 +587,6 @@ namespace SW25.GUI
             this.btn_ClearResult.TabIndex = 1;
             this.btn_ClearResult.Text = "Clear Result";
             this.btn_ClearResult.UseVisualStyleBackColor = false;
-            this.btn_ClearResult.Click += new System.EventHandler(this.Btn_ClearResults_Click);
             //
             // lbl_ResultFile
             //

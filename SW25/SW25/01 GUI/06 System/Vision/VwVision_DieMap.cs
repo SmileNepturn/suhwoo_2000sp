@@ -2954,7 +2954,11 @@ namespace SW25.GUI
 
                     UpdateGroupSettingsGrid();
                 }
-             
+
+                // ===== 추가 수정: 로드된 파일의 Model Count를 nud_ModelCount에 반영 =====
+                // 이전 파일의 Model Count가 남아있을 수 있으므로 현재 로드된 모델 개수로 업데이트
+                nud_ModelCount.Value = _dieModels.Count;
+
                 // Model Settings Grid 업데이트 (파일 로드 시)
                 UpdateModelSettingsGrid();
 
@@ -3061,9 +3065,8 @@ namespace SW25.GUI
                     return;
                 }
 
-                // ===== 핵심 수정: Replication 설정에 따라 _dieGroups와 model.Groups 동기화 =====
-                // UI에서 그룹을 추가/삭제했을 때, _dieGroups는 업데이트되지만 model.Groups는 업데이트되지 않음
-                // 저장 전에 반드시 동기화해야 함
+                // ===== 핵심 수정: 모든 모델의 Groups 동기화 (선택된 모델 + 비선택 모델) =====
+                // 선택된 모델의 경우 _dieGroups로부터 동기화
                 if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
                 {
                     DieModel currentModel = _dieModels[_selectedModelIndex];
@@ -3081,6 +3084,37 @@ namespace SW25.GUI
 
                     System.Diagnostics.Debug.WriteLine(
                         $"[SaveCurrentMap] AFTER Sync - _dieGroups.Count: {_dieGroups.Count}, model.Groups.Count: {currentModel.Groups.Count}");
+                }
+
+                // === 추가 수정: 비선택 모델들도 ReplicationRows * ReplicationCols에 맞게 Groups 동기화 ===
+                // 이렇게 해야 Model 1, Model 2 등 선택되지 않은 모델들도 저장 시 올바른 Groups 개수를 유지
+                foreach (var model in _dieModels)
+                {
+                    // 선택된 모델은 이미 위에서 동기화했으므로 스킵
+                    if (model.ModelIndex == _selectedModelIndex)
+                        continue;
+
+                    int expectedGroupCount = model.ReplicationRows * model.ReplicationCols;
+
+                    // 현재 model.Groups의 개수가 expectedGroupCount와 맞지 않으면 조정
+                    if (model.Groups.Count < expectedGroupCount)
+                    {
+                        // 부족한 Groups 추가
+                        for (int i = model.Groups.Count; i < expectedGroupCount; i++)
+                        {
+                            DieGroup newGroup = new DieGroup(_currentGroupId, $"Group{i + 1}");
+                            model.Groups.Add(newGroup);
+                            _currentGroupId++;
+                        }
+                    }
+                    else if (model.Groups.Count > expectedGroupCount)
+                    {
+                        // 초과된 Groups 제거
+                        model.Groups.RemoveRange(expectedGroupCount, model.Groups.Count - expectedGroupCount);
+                    }
+
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[SaveCurrentMap] Synced non-selected Model {model.ModelIndex} - Groups.Count: {model.Groups.Count}, Expected: {expectedGroupCount}");
                 }
 
                 // ===== 모든 모델의 절대 좌표 캐시 재계산 (저장 전 _dieGroups 변경사항을 모든 모델에 반영) =====

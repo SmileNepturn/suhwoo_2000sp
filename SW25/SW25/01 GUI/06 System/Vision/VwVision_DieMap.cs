@@ -2543,6 +2543,13 @@ namespace SW25.GUI
                 // 화면 업데이트
                 _isModified = true;
 
+                // ===== 새로 추가된 모든 모델의 절대 좌표 계산 =====
+                // Model Count 변경 후 각 모델의 DieBoundingBoxes를 계산해야 렌더링 가능
+                foreach (var model in _dieModels)
+                {
+                    ComputeAndStoreDieBoundingBoxes(model);
+                }
+
                 //  절대 좌표 캐시 무효화
                 InvalidateDieBoundingBoxCache();
 

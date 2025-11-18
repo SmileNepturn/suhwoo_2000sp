@@ -702,59 +702,67 @@ namespace SW25.GUI
             g.FillRectangle(_baseBrush, baseRect);
             g.DrawRectangle(_basePen, baseRect);
 
-            // 2. 각 Group의 Die 렌더링
+            // 2. 절대 좌표 캐싱 기반 Die 렌더링 (최적화)
             // 현재 선택된 model 가져오기
             if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
                 return;
 
             DieModel currentModel = _dieModels[_selectedModelIndex];
-            if (currentModel == null || currentModel.DieLayouts == null || currentModel.DieLayouts.Count == 0)
+            if (currentModel == null || currentModel.Groups == null || currentModel.Groups.Count == 0)
                 return;
 
+            // Brush 캐시 (색상별로 한 번만 생성)
+            Dictionary<Color, Brush> brushCache = new Dictionary<Color, Brush>();
+
+            // 각 Group의 캐싱된 절대 좌표를 사용하여 렌더링
             foreach (var group in _dieGroups)
             {
-                // Replication을 적용하여 Die 렌더링
-                for (int repRow = 0; repRow < currentModel.ReplicationRows; repRow++)
+                if (group == null || group.DieBoundingBoxes == null || group.DieBoundingBoxes.Count == 0)
+                    continue;
+
+                // 이 그룹의 Brush 캐시 (같은 색상이면 재사용)
+                Color groupColor = group.Color;
+                if (!brushCache.ContainsKey(groupColor))
                 {
-                    for (int repCol = 0; repCol < currentModel.ReplicationCols; repCol++)
-                    {
-                        foreach (var layout in currentModel.DieLayouts)
-                        {
-                            // Die 스크린 위치 계산
-                            Point diePos = CalculateDieScreenPosition(baseStartX, baseStartY, group, currentModel, layout, repRow, repCol);
-
-                            // Die 픽셀 크기 계산 (scale은 위에서 이미 계산됨)
-                            int diePixelWidth = (int)(layout.Width * scale);
-                            int diePixelHeight = (int)(layout.Height * scale);
-
-                            Rectangle dieRect = new Rectangle(diePos.X, diePos.Y, diePixelWidth, diePixelHeight);
-
-                            // Base 범위 내에만 렌더링 (Clipping)
-                            if (!baseRect.IntersectsWith(dieRect))
-                                continue;
-
-                            // 선택된 그룹인지 확인하여 색상 결정
-                            //Color dieColor = (group.Id == _selectedGroupId) ? _highlightColor : group.Color;
-                            Color penColor = group.Color;
-                            Color dieColor = Color.Black;
-                            _diePen.Color = Color.Black;
-
-                            // Die 채우기 및 테두리 (캐싱된 펜 사용)
-                            using (Brush dieBrush = new SolidBrush(penColor))
-                            {
-                                g.FillRectangle(dieBrush, dieRect);
-                                g.DrawRectangle(_diePen, dieRect);
-                            }
-
-                            // Index 텍스트 표시 (캐싱된 폰트 사용)
-                            string dieText = layout.Index.ToString();
-                            SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
-                            float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
-                            float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
-                            g.DrawString(dieText, _dieIndexFont, Brushes.Black, textX, textY);
-                        }
-                    }
+                    brushCache[groupColor] = new SolidBrush(groupColor);
                 }
+                Brush groupBrush = brushCache[groupColor];
+
+                // 캐싱된 절대 좌표 리스트 반복 (4중 루프 대신 단순 반복)
+                // 루프 횟수: Group × DieCount × (RepRow × RepCol)
+                // 예: 1 × 10 × (10 × 10) = 1,000회 (기존과 동일하지만 구조적 오버헤드 제거)
+                foreach (var box in group.DieBoundingBoxes)
+                {
+                    // 절대 좌표 (mm) → 픽셀 좌표 변환
+                    int diePixelX = baseStartX + (int)(box.left * scale);
+                    int diePixelY = baseStartY + (int)(box.top * scale);
+                    int diePixelWidth = (int)(box.Width * scale);
+                    int diePixelHeight = (int)(box.Height * scale);
+
+                    Rectangle dieRect = new Rectangle(diePixelX, diePixelY, diePixelWidth, diePixelHeight);
+
+                    // Base 범위 내에만 렌더링 (Clipping)
+                    if (!baseRect.IntersectsWith(dieRect))
+                        continue;
+
+                    // Die 채우기 및 테두리
+                    g.FillRectangle(groupBrush, dieRect);
+                    _diePen.Color = Color.Black;
+                    g.DrawRectangle(_diePen, dieRect);
+
+                    // Index 텍스트 표시
+                    string dieText = box.DieLayoutIndex.ToString();
+                    SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
+                    float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
+                    float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
+                    g.DrawString(dieText, _dieIndexFont, Brushes.Black, textX, textY);
+                }
+            }
+
+            // Brush 캐시 정리
+            foreach (var brush in brushCache.Values)
+            {
+                brush?.Dispose();
             }
         }
 

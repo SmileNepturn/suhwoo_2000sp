@@ -703,59 +703,61 @@ namespace SW25.GUI
             g.DrawRectangle(_basePen, baseRect);
 
             // 2. 절대 좌표 캐싱 기반 Die 렌더링 (최적화)
-            // 현재 선택된 model 가져오기
-            if (_selectedModelIndex < 0 || _selectedModelIndex >= _dieModels.Count)
-                return;
-
-            DieModel currentModel = _dieModels[_selectedModelIndex];
-            if (currentModel == null || currentModel.Groups == null || currentModel.Groups.Count == 0)
+            // ===== 모든 모델의 모든 그룹 렌더링 =====
+            if (_dieModels == null || _dieModels.Count == 0)
                 return;
 
             // Brush 캐시 (색상별로 한 번만 생성)
             Dictionary<Color, Brush> brushCache = new Dictionary<Color, Brush>();
 
-            // 각 Group의 캐싱된 절대 좌표를 사용하여 렌더링
-            foreach (var group in _dieGroups)
+            // 모든 모델의 모든 그룹에서 Die 렌더링
+            foreach (var model in _dieModels)
             {
-                if (group == null || group.DieBoundingBoxes == null || group.DieBoundingBoxes.Count == 0)
+                if (model == null || model.Groups == null || model.Groups.Count == 0)
                     continue;
 
-                // 이 그룹의 Brush 캐시 (같은 색상이면 재사용)
-                Color groupColor = group.Color;
-                if (!brushCache.ContainsKey(groupColor))
+                // 이 모델의 모든 그룹 순회
+                foreach (var group in model.Groups)
                 {
-                    brushCache[groupColor] = new SolidBrush(groupColor);
-                }
-                Brush groupBrush = brushCache[groupColor];
-
-                // 캐싱된 절대 좌표 리스트 반복 (4중 루프 대신 단순 반복)
-                // 루프 횟수: Group × DieCount × (RepRow × RepCol)
-                // 예: 1 × 10 × (10 × 10) = 1,000회 (기존과 동일하지만 구조적 오버헤드 제거)
-                foreach (var box in group.DieBoundingBoxes)
-                {
-                    // 절대 좌표 (mm) → 픽셀 좌표 변환
-                    int diePixelX = baseStartX + (int)(box.left * scale);
-                    int diePixelY = baseStartY + (int)(box.top * scale);
-                    int diePixelWidth = (int)(box.Width * scale);
-                    int diePixelHeight = (int)(box.Height * scale);
-
-                    Rectangle dieRect = new Rectangle(diePixelX, diePixelY, diePixelWidth, diePixelHeight);
-
-                    // Base 범위 내에만 렌더링 (Clipping)
-                    if (!baseRect.IntersectsWith(dieRect))
+                    if (group == null || group.DieBoundingBoxes == null || group.DieBoundingBoxes.Count == 0)
                         continue;
 
-                    // Die 채우기 및 테두리
-                    g.FillRectangle(groupBrush, dieRect);
-                    _diePen.Color = Color.Black;
-                    g.DrawRectangle(_diePen, dieRect);
+                    // 이 그룹의 Brush 캐시 (같은 색상이면 재사용)
+                    Color groupColor = group.Color;
+                    if (!brushCache.ContainsKey(groupColor))
+                    {
+                        brushCache[groupColor] = new SolidBrush(groupColor);
+                    }
+                    Brush groupBrush = brushCache[groupColor];
 
-                    // Index 텍스트 표시
-                    string dieText = box.DieLayoutIndex.ToString();
-                    SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
-                    float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
-                    float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
-                    g.DrawString(dieText, _dieIndexFont, Brushes.Black, textX, textY);
+                    // 캐싱된 절대 좌표 리스트 반복 (4중 루프 대신 단순 반복)
+                    // 루프 횟수: Model × Group × DieCount × (RepRow × RepCol)
+                    foreach (var box in group.DieBoundingBoxes)
+                    {
+                        // 절대 좌표 (mm) → 픽셀 좌표 변환
+                        int diePixelX = baseStartX + (int)(box.left * scale);
+                        int diePixelY = baseStartY + (int)(box.top * scale);
+                        int diePixelWidth = (int)(box.Width * scale);
+                        int diePixelHeight = (int)(box.Height * scale);
+
+                        Rectangle dieRect = new Rectangle(diePixelX, diePixelY, diePixelWidth, diePixelHeight);
+
+                        // Base 범위 내에만 렌더링 (Clipping)
+                        if (!baseRect.IntersectsWith(dieRect))
+                            continue;
+
+                        // Die 채우기 및 테두리
+                        g.FillRectangle(groupBrush, dieRect);
+                        _diePen.Color = Color.Black;
+                        g.DrawRectangle(_diePen, dieRect);
+
+                        // Index 텍스트 표시
+                        string dieText = box.DieLayoutIndex.ToString();
+                        SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
+                        float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
+                        float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
+                        g.DrawString(dieText, _dieIndexFont, Brushes.Black, textX, textY);
+                    }
                 }
             }
 
@@ -1883,6 +1885,9 @@ namespace SW25.GUI
                 // Model Settings Grid 업데이트 (Die Count가 변경되었으므로)
                 UpdateModelSettingsGrid();
 
+                // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
+                ComputeAndStoreDieBoundingBoxes(currentModel);
+
                 // 화면 업데이트
                 _isModified = true;
                 panel_DieMap.Invalidate();
@@ -2036,6 +2041,9 @@ namespace SW25.GUI
                         break;
                 }
 
+                // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
+                ComputeAndStoreDieBoundingBoxes(currentModel);
+
                 // 화면 업데이트
                 _isModified = true;
                 panel_DieMap.Invalidate();
@@ -2117,6 +2125,9 @@ namespace SW25.GUI
                     }
                 }
 
+                // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
+                ComputeAndStoreDieBoundingBoxes(currentModel);
+
                 // 화면 업데이트
                 _isModified = true;
                 panel_DieMap.Invalidate();
@@ -2192,6 +2203,9 @@ namespace SW25.GUI
 
                 // GroupSettings Grid 업데이트
                 UpdateGroupSettingsGrid();
+
+                // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
+                ComputeAndStoreDieBoundingBoxes(currentModel);
 
                 // 화면 업데이트
                 _isModified = true;
@@ -2551,6 +2565,13 @@ namespace SW25.GUI
 
                 // Model Settings Grid 업데이트 (Replication이 변경되었으므로)
                 UpdateModelSettingsGrid();
+
+                // ===== 절대 좌표 재계산 (Paint에서 사용하기 위해) =====
+                if (_selectedModelIndex >= 0 && _selectedModelIndex < _dieModels.Count)
+                {
+                    DieModel currentModel = _dieModels[_selectedModelIndex];
+                    ComputeAndStoreDieBoundingBoxes(currentModel);
+                }
 
                 // 화면 업데이트
                 _isModified = true;

@@ -2877,6 +2877,15 @@ namespace SW25.GUI
                     // 로드된 절대 좌표 검증 및 동기화
                     ValidateAndSyncDieBoundingBoxes(model);
 
+                    // 만약 Groups가 비어있으면 기본 Group 1개 생성
+                    if (model.Groups == null || model.Groups.Count == 0)
+                    {
+                        model.Groups = new List<DieGroup>();
+                        DieGroup defaultGroup = new DieGroup(0, "Group1");
+                        model.Groups.Add(defaultGroup);
+                        System.Diagnostics.Debug.WriteLine($"[LoadDieMapFile] Model {model.ModelIndex} had empty Groups, created default Group1");
+                    }
+
                     _dieModels.Add(model);
 
                     //   수정: 이제 Panel_DieMap_Paint에서 model.DieLayouts를 직접 사용하므로

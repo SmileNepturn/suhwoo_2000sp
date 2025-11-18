@@ -777,7 +777,7 @@ namespace SW25.GUI
                         g.DrawRectangle(_diePen, dieRect);
 
                         // Index 텍스트 표시
-                        string dieText = box.DieLayoutIndex.ToString();
+                        string dieText = (box.DieLayoutIndex+1).ToString();
                         SizeF textSize = g.MeasureString(dieText, _dieIndexFont);
                         float textX = dieRect.X + (dieRect.Width - textSize.Width) / 2;
                         float textY = dieRect.Y + (dieRect.Height - textSize.Height) / 2;
@@ -1101,7 +1101,7 @@ namespace SW25.GUI
 
             sb.AppendLine("{");
             sb.AppendLine($"{indent1}\"Name\": \"{EscapeJson(recipe.Name)}\",");
-            sb.AppendLine($"{indent1}\"CreatedDate\": \"{recipe.CreatedDate:yyyy-MM-ddTHH:mm:ss}\",");
+            sb.AppendLine($"{indent1}\"CreatedDate\": \"{recipe.CreatedDate:yyyy-MM-dd HH:mm:ss}\",");
             sb.AppendLine($"{indent1}\"BaseWidth\": {recipe.BaseWidth:F3},");
             sb.AppendLine($"{indent1}\"BaseHeight\": {recipe.BaseHeight:F3},");
 
@@ -2918,6 +2918,49 @@ namespace SW25.GUI
                         System.Diagnostics.Debug.WriteLine($"[LoadDieMapFile] Model {model.ModelIndex} had empty Groups, created default Group1");
                     }
 
+                    // ===== RowSettings/ColSettings 정규화 (로드된 데이터가 완전한지 확인) =====
+                    // RowSettings 정규화
+                    if (model.RowSettings == null)
+                    {
+                        model.RowSettings = new List<RowInstanceSettings>();
+                    }
+
+                    if (model.RowSettings.Count < model.ReplicationRows)
+                    {
+                        for (int i = model.RowSettings.Count; i < model.ReplicationRows; i++)
+                        {
+                            // 기본값: DistanceY = 10.0mm (첫 번째는 0)
+                            model.RowSettings.Add(new RowInstanceSettings(i, i == 0 ? 0f : 10f));
+                        }
+                        System.Diagnostics.Debug.WriteLine(
+                            $"[LoadDieMapFile] Model {model.ModelIndex} RowSettings normalized: {model.RowSettings.Count}");
+                    }
+                    else if (model.RowSettings.Count > model.ReplicationRows)
+                    {
+                        model.RowSettings.RemoveRange(model.ReplicationRows, model.RowSettings.Count - model.ReplicationRows);
+                    }
+
+                    // ColSettings 정규화
+                    if (model.ColSettings == null)
+                    {
+                        model.ColSettings = new List<ColInstanceSettings>();
+                    }
+
+                    if (model.ColSettings.Count < model.ReplicationCols)
+                    {
+                        for (int i = model.ColSettings.Count; i < model.ReplicationCols; i++)
+                        {
+                            // 기본값: DistanceX = 10.0mm (첫 번째는 0)
+                            model.ColSettings.Add(new ColInstanceSettings(i, i == 0 ? 0f : 10f));
+                        }
+                        System.Diagnostics.Debug.WriteLine(
+                            $"[LoadDieMapFile] Model {model.ModelIndex} ColSettings normalized: {model.ColSettings.Count}");
+                    }
+                    else if (model.ColSettings.Count > model.ReplicationCols)
+                    {
+                        model.ColSettings.RemoveRange(model.ReplicationCols, model.ColSettings.Count - model.ReplicationCols);
+                    }
+
                     _dieModels.Add(model);
 
                     //   수정: 이제 Panel_DieMap_Paint에서 model.DieLayouts를 직접 사용하므로
@@ -3115,6 +3158,45 @@ namespace SW25.GUI
                         model.Groups.RemoveRange(expectedGroupCount, model.Groups.Count - expectedGroupCount);
                     }
 
+                    // ===== RowSettings/ColSettings 정규화 (Replication 변경 후 맞춰주기) =====
+                    // RowSettings 정규화
+                    if (model.RowSettings == null)
+                    {
+                        model.RowSettings = new List<RowInstanceSettings>();
+                    }
+
+                    if (model.RowSettings.Count < model.ReplicationRows)
+                    {
+                        for (int i = model.RowSettings.Count; i < model.ReplicationRows; i++)
+                        {
+                            // 기본값: DistanceY = 10.0mm (또는 이전 값 유지)
+                            model.RowSettings.Add(new RowInstanceSettings(i, i == 0 ? 0f : 10f));
+                        }
+                    }
+                    else if (model.RowSettings.Count > model.ReplicationRows)
+                    {
+                        model.RowSettings.RemoveRange(model.ReplicationRows, model.RowSettings.Count - model.ReplicationRows);
+                    }
+
+                    // ColSettings 정규화
+                    if (model.ColSettings == null)
+                    {
+                        model.ColSettings = new List<ColInstanceSettings>();
+                    }
+
+                    if (model.ColSettings.Count < model.ReplicationCols)
+                    {
+                        for (int i = model.ColSettings.Count; i < model.ReplicationCols; i++)
+                        {
+                            // 기본값: DistanceX = 10.0mm (또는 이전 값 유지)
+                            model.ColSettings.Add(new ColInstanceSettings(i, i == 0 ? 0f : 10f));
+                        }
+                    }
+                    else if (model.ColSettings.Count > model.ReplicationCols)
+                    {
+                        model.ColSettings.RemoveRange(model.ReplicationCols, model.ColSettings.Count - model.ReplicationCols);
+                    }
+
                     // DieLayouts 존재 여부 확인 및 초기화
                     if (model.DieLayouts == null)
                     {
@@ -3127,7 +3209,7 @@ namespace SW25.GUI
                         {
                             model.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
                         }
-                    }        
+                    }
                 }
 
                 // ===== Step 3: 절대 좌표 계산 (저장 전 최종 계산) =====

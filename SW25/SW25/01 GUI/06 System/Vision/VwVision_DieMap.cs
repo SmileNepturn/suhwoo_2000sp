@@ -2559,6 +2559,23 @@ namespace SW25.GUI
                         model.Groups.Add(defaultGroup);
                         System.Diagnostics.Debug.WriteLine($"[Btn_UpdateModelCount_Click] Model {model.ModelIndex} had empty Groups, created default Group1");
                     }
+
+                    // ===== 새로 추가된 부분: 모델의 DieLayouts 초기화 =====
+                    // DieCount가 있는데 DieLayouts이 비어있으면, 기본 DieLayouts 생성
+                    if (model.DieLayouts == null)
+                    {
+                        model.DieLayouts = new List<DieLayoutData>();
+                    }
+
+                    if (model.DieLayouts.Count < model.DieCount)
+                    {
+                        for (int i = model.DieLayouts.Count; i < model.DieCount; i++)
+                        {
+                            // 기본값: 위치(0, 0), 크기(2.5mm × 2.5mm)
+                            model.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
+                        }
+                        System.Diagnostics.Debug.WriteLine($"[Btn_UpdateModelCount_Click] Model {model.ModelIndex} DieLayouts initialized: {model.DieLayouts.Count} dies");
+                    }
                 }
 
                 foreach (var model in _dieModels)

@@ -41,7 +41,8 @@
       "Bash(git config:*)",
       "Bash(cmd /c \"\"\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe\"\" \"\"SW25\\SW25.csproj\"\" /t:Build /p:Configuration=Debug\")",
       "Bash(del nul)",
-      "Bash(xargs findstr:*)"
+      "Bash(xargs findstr:*)",
+      "Bash(Select-String -Pattern \"CS1061|error:|warning:|build\" -Context 0,2)"
     ],
     "deny": [],
     "ask": []

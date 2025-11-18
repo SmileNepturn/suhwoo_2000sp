@@ -25,9 +25,9 @@ namespace SW25.GUI
     {
         // ==================== 데이터 저장소 ====================
         /// <summary>
-        /// 로드된 Die Map 모델
+        /// 로드된 Die Map Recipe
         /// </summary>
-        private VwVision_DieMap.DieModel _dieModel;
+        private VwVision_DieMap.DieMapRecipe _dieModel;
 
         /// <summary>
         /// Die별 측정 결과 (%)
@@ -78,8 +78,8 @@ namespace SW25.GUI
                 // JSON 파일 읽기
                 string jsonContent = File.ReadAllText(filePath);
 
-                // VwVision_DieMap.DieModel로 역직렬화
-                _dieModel = JsonConvert.DeserializeObject<VwVision_DieMap.DieModel>(jsonContent);
+                // VwVision_DieMap.DieMapRecipe로 역직렬화
+                _dieModel = JsonConvert.DeserializeObject<VwVision_DieMap.DieMapRecipe>(jsonContent);
 
                 if (_dieModel == null)
                 {
@@ -91,8 +91,8 @@ namespace SW25.GUI
                 CacheAllDieBoundingBoxes();
 
                 System.Diagnostics.Debug.WriteLine(
-                    $"[DieMapRenderer] Die Map 로드 성공: {_dieModel.ModelName}, " +
-                    $"그룹={_dieModel.Groups.Count}개, " +
+                    $"[DieMapRenderer] Die Map 로드 성공: {_dieModel.Name}, " +
+                    $"모델={_dieModel.Models.Count}개, " +
                     $"Die={_cachedBoxes.Count}개");
 
                 return true;
@@ -112,14 +112,21 @@ namespace SW25.GUI
         {
             _cachedBoxes.Clear();
 
-            if (_dieModel == null || _dieModel.Groups == null)
+            if (_dieModel == null || _dieModel.Models == null)
                 return;
 
-            foreach (var group in _dieModel.Groups)
+            // 모든 모델의 그룹과 Die 경계 상자를 캐시
+            foreach (var model in _dieModel.Models)
             {
-                if (group.DieBoundingBoxes != null)
+                if (model.Groups != null)
                 {
-                    _cachedBoxes.AddRange(group.DieBoundingBoxes);
+                    foreach (var group in model.Groups)
+                    {
+                        if (group.DieBoundingBoxes != null)
+                        {
+                            _cachedBoxes.AddRange(group.DieBoundingBoxes);
+                        }
+                    }
                 }
             }
         }
@@ -232,11 +239,11 @@ namespace SW25.GUI
 
         // ==================== 헬퍼 메서드 ====================
         /// <summary>
-        /// Die Model의 이름을 가져옵니다.
+        /// Die Map Recipe의 이름을 가져옵니다.
         /// </summary>
         public string GetModelName()
         {
-            return _dieModel?.ModelName ?? "Unknown";
+            return _dieModel?.Name ?? "Unknown";
         }
 
         /// <summary>

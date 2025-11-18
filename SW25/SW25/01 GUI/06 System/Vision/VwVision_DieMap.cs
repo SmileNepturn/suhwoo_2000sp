@@ -22,6 +22,20 @@ namespace SW25.GUI
             Selected
         }
 
+        // ==================== 모델 색상 팔레트 (최대 8개 모델) ====================
+        // 각 모델마다 고정된 색상을 할당 (랜덤 X)
+        public static readonly Color[] MODEL_COLORS = new Color[]
+        {
+            Color.FromArgb(255, 100, 100),    // 0: 빨강
+            Color.FromArgb(100, 200, 255),    // 1: 파랑
+            Color.FromArgb(100, 255, 100),    // 2: 초록
+            Color.FromArgb(255, 255, 100),    // 3: 노랑
+            Color.FromArgb(255, 150, 100),    // 4: 주황
+            Color.FromArgb(200, 100, 255),    // 5: 보라
+            Color.FromArgb(100, 255, 200),    // 6: 청록
+            Color.FromArgb(255, 200, 200)     // 7: 핑크
+        };
+
         // Die 레이아웃 데이터 클래스
         public class DieLayoutData
         {
@@ -146,6 +160,17 @@ namespace SW25.GUI
 
             // 그룹 리스트
             public List<DieGroup> Groups { get; set; }
+
+            // 모델의 고정 색상 (ModelIndex에 따라 자동 할당)
+            public Color ModelColor
+            {
+                get
+                {
+                    // ModelIndex를 8로 나눈 나머지로 색상 선택 (최대 8개 모델)
+                    int colorIndex = ModelIndex % MODEL_COLORS.Length;
+                    return MODEL_COLORS[colorIndex];
+                }
+            }
 
             public DieModel(int modelIndex, string modelName = "Untitled Model")
             {
@@ -707,7 +732,7 @@ namespace SW25.GUI
             if (_dieModels == null || _dieModels.Count == 0)
                 return;
 
-            // Brush 캐시 (색상별로 한 번만 생성)
+            // Brush 캐시 (모델 색상별로 한 번만 생성)
             Dictionary<Color, Brush> brushCache = new Dictionary<Color, Brush>();
 
             // 모든 모델의 모든 그룹에서 Die 렌더링
@@ -716,19 +741,19 @@ namespace SW25.GUI
                 if (model == null || model.Groups == null || model.Groups.Count == 0)
                     continue;
 
+                // 이 모델의 고정 색상 가져오기
+                Color modelColor = model.ModelColor;
+                if (!brushCache.ContainsKey(modelColor))
+                {
+                    brushCache[modelColor] = new SolidBrush(modelColor);
+                }
+                Brush modelBrush = brushCache[modelColor];
+
                 // 이 모델의 모든 그룹 순회
                 foreach (var group in model.Groups)
                 {
                     if (group == null || group.DieBoundingBoxes == null || group.DieBoundingBoxes.Count == 0)
                         continue;
-
-                    // 이 그룹의 Brush 캐시 (같은 색상이면 재사용)
-                    Color groupColor = group.Color;
-                    if (!brushCache.ContainsKey(groupColor))
-                    {
-                        brushCache[groupColor] = new SolidBrush(groupColor);
-                    }
-                    Brush groupBrush = brushCache[groupColor];
 
                     // 캐싱된 절대 좌표 리스트 반복 (4중 루프 대신 단순 반복)
                     // 루프 횟수: Model × Group × DieCount × (RepRow × RepCol)
@@ -746,8 +771,8 @@ namespace SW25.GUI
                         if (!baseRect.IntersectsWith(dieRect))
                             continue;
 
-                        // Die 채우기 및 테두리
-                        g.FillRectangle(groupBrush, dieRect);
+                        // Die 채우기 및 테두리 (모델 색상 사용)
+                        g.FillRectangle(modelBrush, dieRect);
                         _diePen.Color = Color.Black;
                         g.DrawRectangle(_diePen, dieRect);
 

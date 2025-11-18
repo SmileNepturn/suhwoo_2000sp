@@ -23,17 +23,17 @@ namespace SW25.GUI
         }
 
         // ==================== 모델 색상 팔레트 (최대 8개 모델) ====================
-        // 각 모델마다 고정된 색상을 할당 (랜덤 X)
+        // 각 모델마다 고정된 색상을 할당 (랜덤 X, 파스텔톤 - 너무 강하지 않은 연한 색상)
         public static readonly Color[] MODEL_COLORS = new Color[]
         {
-            Color.FromArgb(255, 100, 100),    // 0: 빨강
-            Color.FromArgb(100, 200, 255),    // 1: 파랑
-            Color.FromArgb(100, 255, 100),    // 2: 초록
-            Color.FromArgb(255, 255, 100),    // 3: 노랑
-            Color.FromArgb(255, 150, 100),    // 4: 주황
-            Color.FromArgb(200, 100, 255),    // 5: 보라
-            Color.FromArgb(100, 255, 200),    // 6: 청록
-            Color.FromArgb(255, 200, 200)     // 7: 핑크
+            Color.FromArgb(255, 179, 179),    // 0: 연한 빨강
+            Color.FromArgb(179, 218, 255),    // 1: 연한 파랑
+            Color.FromArgb(179, 255, 179),    // 2: 연한 초록
+            Color.FromArgb(255, 255, 179),    // 3: 연한 노랑
+            Color.FromArgb(255, 204, 179),    // 4: 연한 주황
+            Color.FromArgb(220, 179, 255),    // 5: 연한 보라
+            Color.FromArgb(179, 255, 230),    // 6: 연한 청록
+            Color.FromArgb(255, 220, 220)     // 7: 연한 핑크
         };
 
         // Die 레이아웃 데이터 클래스

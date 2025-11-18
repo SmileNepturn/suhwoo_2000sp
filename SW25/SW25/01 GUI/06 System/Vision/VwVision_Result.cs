@@ -333,7 +333,7 @@ namespace SW25.GUI
             // DieMapRenderer가 아직 초기화되지 않으면 검은색만 표시
             if (_dieMapRenderer == null)
             {
-                e.Graphics.FillRectangle(System.Windows.Forms.Brushes.Black, e.ClipRectangle);
+                e.Graphics.FillRectangle(System.Drawing.Brushes.Black, e.ClipRectangle);
                 return;
             }
 

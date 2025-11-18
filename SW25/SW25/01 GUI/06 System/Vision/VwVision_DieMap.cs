@@ -3451,6 +3451,10 @@ namespace SW25.GUI
         private void UpdateModelSettingsGrid()
         {
             _isUpdatingModelGrid = true;
+
+            // ===== 선택된 모델 인덱스 저장 =====
+            int previousSelectedIndex = _selectedModelIndex;
+
             dgv_ModelSettings.Rows.Clear();
 
             for (int i = 0; i < _dieModels.Count; i++)
@@ -3468,6 +3472,13 @@ namespace SW25.GUI
                 dgv_ModelSettings.Rows[rowIndex].Cells[2].Value = groupRowCount;
                 dgv_ModelSettings.Rows[rowIndex].Cells[3].Value = groupColCount;
                 dgv_ModelSettings.Rows[rowIndex].Cells[4].Value = $"{model.Groups.Count} Group(s)";
+            }
+
+            // ===== 이전에 선택되었던 모델 행 다시 선택 =====
+            if (previousSelectedIndex >= 0 && previousSelectedIndex < dgv_ModelSettings.Rows.Count)
+            {
+                dgv_ModelSettings.ClearSelection();
+                dgv_ModelSettings.Rows[previousSelectedIndex].Selected = true;
             }
 
             _isUpdatingModelGrid = false;

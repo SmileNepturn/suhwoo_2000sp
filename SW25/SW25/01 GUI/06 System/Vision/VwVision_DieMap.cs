@@ -2549,6 +2549,18 @@ namespace SW25.GUI
                 _currentRecipe.Models.Clear();
                 _currentRecipe.Models.AddRange(_dieModels);
 
+                // 모든 모델의 Groups 검증: 비어있으면 기본 Group 생성
+                foreach (var model in _dieModels)
+                {
+                    if (model.Groups == null || model.Groups.Count == 0)
+                    {
+                        model.Groups = new List<DieGroup>();
+                        DieGroup defaultGroup = new DieGroup(0, "Group1");
+                        model.Groups.Add(defaultGroup);
+                        System.Diagnostics.Debug.WriteLine($"[Btn_UpdateModelCount_Click] Model {model.ModelIndex} had empty Groups, created default Group1");
+                    }
+                }
+
                 foreach (var model in _dieModels)
                 {
                     ComputeAndStoreDieBoundingBoxes(model);

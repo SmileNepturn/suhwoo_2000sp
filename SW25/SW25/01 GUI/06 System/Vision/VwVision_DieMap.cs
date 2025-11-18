@@ -2503,12 +2503,12 @@ namespace SW25.GUI
 
                         // 각 새로운 Model에 ReplicationRows * ReplicationCols 개수의 Group 추가
                         // 기본값: ReplicationRows=1, ReplicationCols=1 → 1개의 Group 필요
+                        // 각 모델마다 Group ID는 0부터 시작
                         int expectedGroupCount = newModel.ReplicationRows * newModel.ReplicationCols;
                         for (int j = 0; j < expectedGroupCount; j++)
                         {
-                            DieGroup newGroup = new DieGroup(_currentGroupId, $"Group{j + 1}");
+                            DieGroup newGroup = new DieGroup(j, $"Group{j + 1}");
                             newModel.Groups.Add(newGroup);
-                            _currentGroupId++;
                         }
 
                         _dieModels.Add(newModel);
@@ -2906,10 +2906,7 @@ namespace SW25.GUI
                 _dieModels.Clear();
                 foreach (var model in recipe.Models)
                 {
-                    // 로드 직후 InstanceSettings 정규화 (데이터 일관성 보장)
-                    NormalizeInstanceSettings(model);
-
-                    // 로드된 절대 좌표 검증 및 동기화
+                   // 로드된 절대 좌표 검증 및 동기화
                     ValidateAndSyncDieBoundingBoxes(model);
 
                     // 만약 Groups가 비어있으면 기본 Group 1개 생성
@@ -2936,6 +2933,9 @@ namespace SW25.GUI
                 {
                     ComputeAndStoreDieBoundingBoxes(model);
                 }
+
+                // ===== 로드 후 모든 모델의 Groups ID 리셋 (각 모델마다 0부터 시작) =====
+                ResetGroupIdsForAllModels();
 
                 // 첫 번째 모델을 선택
                 _dieGroups.Clear();
@@ -3127,10 +3127,7 @@ namespace SW25.GUI
                         {
                             model.DieLayouts.Add(new DieLayoutData(i, 0, 0, 2.5f, 2.5f));
                         }
-                    }
-
-                    // InstanceSettings 개수를 Rows × Cols로 정규화
-                    NormalizeInstanceSettings(model);
+                    }        
                 }
 
                 // ===== Step 3: 절대 좌표 계산 (저장 전 최종 계산) =====
@@ -3143,6 +3140,9 @@ namespace SW25.GUI
                 {
                     ComputeAndStoreDieBoundingBoxes(model);
                 }
+
+                // ===== Step 3-1: 저장 전에 모든 모델의 Groups ID 리셋 (각 모델마다 0부터 시작) =====
+                ResetGroupIdsForAllModels();
 
                 _currentRecipe.CreatedDate = DateTime.Now;
 
@@ -3158,20 +3158,6 @@ namespace SW25.GUI
             {
                 MessageManager.ShowNotice(EMessageType.WARNING, $"Save failed :\n{ex.Message}");
             }
-        }
-
-        /// <summary>
-        ///   모델의 모든 그룹에서 InstanceSettings 개수를 ReplicationRows × ReplicationCols로 정규화
-        /// 파일 저장 전에 호출하여 데이터 일관성 보장
-        /// Row/Col 정보를 자동으로 설정
-        /// </summary>
-        private void NormalizeInstanceSettings(DieModel model)
-        {
-            if (model == null || model.Groups == null)
-                return;
-
-            //   수정: 이제 Model 레벨의 RowSettings, ColSettings로 관리됨
-            // InstanceSettings는 제거됨
         }
 
         /// <summary>
@@ -3252,6 +3238,34 @@ namespace SW25.GUI
                             $" Model {model.ModelIndex}, Group {group.Id}: DieBoundingBoxes mismatch detected, updated to computed values");
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// 모델의 Groups ID를 0부터 시작하도록 리셋 및 정규화
+        /// 각 모델마다 독립적으로 Group ID가 0부터 시작되어야 함
+        /// </summary>
+        private void ResetGroupIdsForModel(DieModel model)
+        {
+            if (model == null || model.Groups == null)
+                return;
+
+            for (int i = 0; i < model.Groups.Count; i++)
+            {
+                model.Groups[i].Id = i;
+                System.Diagnostics.Debug.WriteLine(
+                    $"[ResetGroupIdsForModel] Model {model.ModelIndex}, Group {i} ID reset to {i}");
+            }
+        }
+
+        /// <summary>
+        /// 모든 모델의 Groups ID를 리셋 (각 모델마다 0부터 시작)
+        /// </summary>
+        private void ResetGroupIdsForAllModels()
+        {
+            foreach (var model in _dieModels)
+            {
+                ResetGroupIdsForModel(model);
             }
         }
 

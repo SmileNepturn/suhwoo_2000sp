@@ -2961,6 +2961,22 @@ namespace SW25.GUI
                         model.ColSettings.RemoveRange(model.ReplicationCols, model.ColSettings.Count - model.ReplicationCols);
                     }
 
+                    // ===== Groups의 InstanceIndex 검증 및 수정 =====
+                    // InstanceIndex가 로드되지 않았거나 잘못된 경우 수정
+                    int expectedGroupCount = model.ReplicationRows * model.ReplicationCols;
+                    if (model.Groups.Count == expectedGroupCount)
+                    {
+                        for (int i = 0; i < model.Groups.Count; i++)
+                        {
+                            if (model.Groups[i].InstanceIndex != i)
+                            {
+                                System.Diagnostics.Debug.WriteLine(
+                                    $"[LoadDieMapFile] Model {model.ModelIndex} Group {model.Groups[i].Id}: InstanceIndex corrected {model.Groups[i].InstanceIndex} → {i}");
+                                model.Groups[i].InstanceIndex = i;
+                            }
+                        }
+                    }
+
                     _dieModels.Add(model);
 
                     //   수정: 이제 Panel_DieMap_Paint에서 model.DieLayouts를 직접 사용하므로
@@ -3149,6 +3165,7 @@ namespace SW25.GUI
                         for (int i = model.Groups.Count; i < expectedGroupCount; i++)
                         {
                             DieGroup newGroup = new DieGroup(_currentGroupId, $"Group{i + 1}");
+                            newGroup.InstanceIndex = i;  // ===== InstanceIndex 설정 (중요!) =====
                             model.Groups.Add(newGroup);
                             _currentGroupId++;
                         }
@@ -3156,6 +3173,17 @@ namespace SW25.GUI
                     else if (model.Groups.Count > expectedGroupCount)
                     {
                         model.Groups.RemoveRange(expectedGroupCount, model.Groups.Count - expectedGroupCount);
+                    }
+
+                    // ===== 모든 Groups의 InstanceIndex 검증 및 수정 (ReplicationRows/Cols 변경 후) =====
+                    for (int i = 0; i < model.Groups.Count; i++)
+                    {
+                        if (model.Groups[i].InstanceIndex != i)
+                        {
+                            System.Diagnostics.Debug.WriteLine(
+                                $"[SaveCurrentMap] Model {model.ModelIndex} Group {model.Groups[i].Id}: InstanceIndex mismatch - correcting {model.Groups[i].InstanceIndex} → {i}");
+                            model.Groups[i].InstanceIndex = i;
+                        }
                     }
 
                     // ===== RowSettings/ColSettings 정규화 (Replication 변경 후 맞춰주기) =====

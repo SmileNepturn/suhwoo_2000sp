@@ -309,9 +309,11 @@ foreach (var model in _dieModels)
 | 함수 | 라인 | 변경 사항 |
 |------|------|---------|
 | LoadDieMapFile | 2880-2887 | Groups 자동 생성 |
+| LoadDieMapFile | 2921-2962 | RowSettings/ColSettings 정규화 |
 | LoadDieMapFile | 2895-2899 | 모든 모델 계산 |
-| Btn_UpdateModelCount_Click | 2546-2551 | 모든 모델 계산 |
+| SaveCurrentMap | 3118-3155 | RowSettings/ColSettings 정규화 |
 | SaveCurrentMap | 3050-3054 | 모든 모델 계산 |
+| Btn_UpdateModelCount_Click | 2546-2551 | 모든 모델 계산 |
 | Panel_DieMap_Paint | 744-750 | 모델 색상 사용 |
 
 #### ComputeAndStoreDieBoundingBoxes 호출 위치
@@ -348,9 +350,58 @@ foreach (var model in _dieModels)
 
 ---
 
+## 버그 #5: RowSettings/ColSettings 정규화 오류
+
+**문제 위치**: `LoadDieMapFile()`, `SaveCurrentMap()` (Line 2921-2962, 3118-3155)
+
+**문제:**
+- 파일 로드 후 Model 1+의 Row/Col distance 값이 정상이 아님
+- 모든 Groups의 DieBoundingBoxes가 동일한 값으로 계산됨
+- 저장 후 다시 로드하면 RowSettings/ColSettings가 미동기화
+
+**흐름:**
+```
+파일 로드 → Row/Col 설정 로드 → Replication 변경 → 저장
+    ↓
+미동기화: RowSettings.Count ≠ ReplicationRows
+         ColSettings.Count ≠ ReplicationCols
+    ↓
+DieBoundingBoxes: 모두 같은 값 (offset 미적용)
+```
+
+**원인:**
+- Replication (RepRows, RepCols)을 변경해도 RowSettings/ColSettings는 자동 조정 안 됨
+- SaveCurrentMap에서 Groups/DieLayouts는 정규화하지만 RowSettings/ColSettings는 미처리
+
+**해결책** (Line 2921-2962, 3118-3155):
+
+**LoadDieMapFile에서:**
+```csharp
+// RowSettings/ColSettings 정규화
+if (model.RowSettings.Count < model.ReplicationRows)
+{
+    for (int i = model.RowSettings.Count; i < model.ReplicationRows; i++)
+    {
+        model.RowSettings.Add(new RowInstanceSettings(i, i == 0 ? 0f : 10f));
+    }
+}
+else if (model.RowSettings.Count > model.ReplicationRows)
+{
+    model.RowSettings.RemoveRange(model.ReplicationRows, ...);
+}
+// ColSettings도 동일하게 처리
+```
+
+**SaveCurrentMap에서 (Step 2에):**
+- 동일한 로직으로 RowSettings/ColSettings 정규화
+- Groups/DieLayouts 정규화와 동시에 수행
+
+---
+
 ## 커밋 히스토리
 
 ```
+cf158fd fix: Normalize RowSettings and ColSettings during load and save
 cba4fc5 fix: Compute DieBoundingBoxes immediately after model count change
 02da7e8 fix: Ensure all models recalculate DieBoundingBoxes before save
 c76e26e fix: Create default Group for models with empty Groups on file load

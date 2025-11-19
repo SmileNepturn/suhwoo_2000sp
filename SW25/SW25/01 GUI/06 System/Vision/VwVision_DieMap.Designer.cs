@@ -146,6 +146,7 @@ namespace SW25.GUI
             this.dgv_DieLayout.AllowUserToAddRows = false;
             this.dgv_DieLayout.AllowUserToDeleteRows = false;
             this.dgv_DieLayout.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgv_DieLayout.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
             this.dgv_DieLayout.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_DieLayout.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.col_Index,
@@ -162,6 +163,7 @@ namespace SW25.GUI
             this.dgv_DieLayout.TabIndex = 7;
             this.dgv_DieLayout.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_DieLayout_CellClick);
             this.dgv_DieLayout.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_DieLayout_CellValueChanged);
+            this.dgv_DieLayout.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Dgv_DieLayout_KeyDown);
             // 
             // col_Index
             // 
@@ -193,6 +195,7 @@ namespace SW25.GUI
             // 
             this.dgv_RepRows.AllowUserToAddRows = false;
             this.dgv_RepRows.AllowUserToDeleteRows = false;
+            this.dgv_RepRows.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
             this.dgv_RepRows.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_RepRows.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.col_GroupName,
@@ -207,6 +210,7 @@ namespace SW25.GUI
             this.dgv_RepRows.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
             this.dgv_RepRows.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
             this.dgv_RepRows.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
+            this.dgv_RepRows.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Dgv_RepRows_KeyDown);
             // 
             // col_GroupName
             // 
@@ -466,6 +470,7 @@ namespace SW25.GUI
             // 
             this.dgv_RepCols.AllowUserToAddRows = false;
             this.dgv_RepCols.AllowUserToDeleteRows = false;
+            this.dgv_RepCols.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
             this.dgv_RepCols.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_RepCols.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.col_ColIndex,
@@ -480,6 +485,7 @@ namespace SW25.GUI
             this.dgv_RepCols.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellClick);
             this.dgv_RepCols.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Dgv_GroupSettings_CellValueChanged);
             this.dgv_RepCols.SelectionChanged += new System.EventHandler(this.Dgv_GroupSettings_SelectionChanged);
+            this.dgv_RepCols.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Dgv_RepCols_KeyDown);
             // 
             // col_ColIndex
             // 
@@ -832,6 +838,7 @@ namespace SW25.GUI
             // 
             this.dgv_ModelSettings.AllowUserToAddRows = false;
             this.dgv_ModelSettings.AllowUserToDeleteRows = false;
+            this.dgv_ModelSettings.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.Disable;
             this.dgv_ModelSettings.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgv_ModelSettings.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dataGridViewTextBoxColumn6,

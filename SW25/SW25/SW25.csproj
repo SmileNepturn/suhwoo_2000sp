@@ -411,18 +411,6 @@
     <Compile Include="01 GUI\06 System\Vision\VwVision.Designer.cs">
       <DependentUpon>VwVision.cs</DependentUpon>
     </Compile>
-    <Compile Include="01 GUI\06 System\Vision\VwVision_Position.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="01 GUI\06 System\Vision\VwVision_Position.Designer.cs">
-      <DependentUpon>VwVision_Position.cs</DependentUpon>
-    </Compile>
-    <Compile Include="01 GUI\06 System\Vision\VwVision_Lighting.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="01 GUI\06 System\Vision\VwVision_Lighting.Designer.cs">
-      <DependentUpon>VwVision_Lighting.cs</DependentUpon>
-    </Compile>
     <Compile Include="01 GUI\06 System\Vision\LightingSettingsForm.cs" />
     <Compile Include="01 GUI\06 System\Vision\VwVision_DieMap.cs">
       <SubType>UserControl</SubType>
@@ -1042,12 +1030,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_DieMap.resx">
       <DependentUpon>VwVision_DieMap.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_Lighting.resx">
-      <DependentUpon>VwVision_Lighting.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_Position.resx">
-      <DependentUpon>VwVision_Position.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="01 GUI\06 System\Vision\VwVision_KeyenceTest.resx">
       <DependentUpon>VwVision_KeyenceTest.cs</DependentUpon>

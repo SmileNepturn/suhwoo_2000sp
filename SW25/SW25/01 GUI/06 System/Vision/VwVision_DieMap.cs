@@ -1995,7 +1995,7 @@ namespace SW25.GUI
                 return;
 
             // 클릭한 행을 명시적으로 선택
-            dgv_DieLayout.ClearSelection();
+            //dgv_DieLayout.ClearSelection();
             dgv_DieLayout.Rows[e.RowIndex].Selected = true;
         }
 
@@ -2174,12 +2174,12 @@ namespace SW25.GUI
             // 어느 그리드에서 클릭했는지 확인
             if (sender == dgv_RepRows)
             {
-                dgv_RepRows.ClearSelection();
+                //dgv_RepRows.ClearSelection();
                 dgv_RepRows.Rows[e.RowIndex].Selected = true;
             }
             else if (sender == dgv_RepCols)
             {
-                dgv_RepCols.ClearSelection();
+                //dgv_RepCols.ClearSelection();
                 dgv_RepCols.Rows[e.RowIndex].Selected = true;
             }
         }
@@ -2539,7 +2539,7 @@ namespace SW25.GUI
 
                     if (dgv_ModelSettings.Rows.Count > 0)
                     {
-                        dgv_ModelSettings.ClearSelection();
+                        //dgv_ModelSettings.ClearSelection();
                         dgv_ModelSettings.Rows[_selectedModelIndex].Selected = true;
                     }
                 }
@@ -3595,7 +3595,7 @@ namespace SW25.GUI
             // ===== 이전에 선택되었던 모델 행 다시 선택 =====
             if (previousSelectedIndex >= 0 && previousSelectedIndex < dgv_ModelSettings.Rows.Count)
             {
-                dgv_ModelSettings.ClearSelection();
+                //dgv_ModelSettings.ClearSelection();
                 dgv_ModelSettings.Rows[previousSelectedIndex].Selected = true;
             }
 
@@ -3636,7 +3636,7 @@ namespace SW25.GUI
                     // 그룹 선택
                     if (dgv_RepRows.Rows.Count > 0)
                     {
-                        dgv_RepRows.ClearSelection();
+                        //dgv_RepRows.ClearSelection();
                         dgv_RepRows.Rows[0].Selected = true;
                     }
 
@@ -3826,6 +3826,207 @@ namespace SW25.GUI
 
         public void Set()
         {
+        }
+
+        /// <summary>
+        /// dgv_DieLayout의 복사/붙여넣기 기능을 구현하는 KeyDown 이벤트 핸들러
+        /// </summary>
+        private void Dgv_DieLayout_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Ctrl+C: 선택된 셀 복사
+            if (e.Control && e.KeyCode == Keys.C)
+            {
+                e.Handled = true;
+                CopyCellsToClipboard(dgv_DieLayout);
+            }
+            // Ctrl+V: 클립보드에서 붙여넣기
+            else if (e.Control && e.KeyCode == Keys.V)
+            {
+                e.Handled = true;
+                PasteCellsFromClipboard(dgv_DieLayout);
+            }
+        }
+
+        /// <summary>
+        /// dgv_RepRows의 복사/붙여넣기 기능을 구현하는 KeyDown 이벤트 핸들러
+        /// </summary>
+        private void Dgv_RepRows_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Ctrl+C: 선택된 셀 복사
+            if (e.Control && e.KeyCode == Keys.C)
+            {
+                e.Handled = true;
+                CopyCellsToClipboard(dgv_RepRows);
+            }
+            // Ctrl+V: 클립보드에서 붙여넣기
+            else if (e.Control && e.KeyCode == Keys.V)
+            {
+                e.Handled = true;
+                PasteCellsFromClipboard(dgv_RepRows);
+            }
+        }
+
+        /// <summary>
+        /// dgv_RepCols의 복사/붙여넣기 기능을 구현하는 KeyDown 이벤트 핸들러
+        /// </summary>
+        private void Dgv_RepCols_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Ctrl+C: 선택된 셀 복사
+            if (e.Control && e.KeyCode == Keys.C)
+            {
+                e.Handled = true;
+                CopyCellsToClipboard(dgv_RepCols);
+            }
+            // Ctrl+V: 클립보드에서 붙여넣기
+            else if (e.Control && e.KeyCode == Keys.V)
+            {
+                e.Handled = true;
+                PasteCellsFromClipboard(dgv_RepCols);
+            }
+        }
+
+        /// <summary>
+        /// DataGridView의 선택된 셀들을 클립보드에 복사
+        /// </summary>
+        private void CopyCellsToClipboard(DataGridView dgv)
+        {
+            try
+            {
+                // 선택된 셀이 없으면 반환
+                if (dgv.SelectedCells.Count == 0)
+                    return;
+
+                // 선택된 셀들의 범위를 찾기
+                int minRow = dgv.Rows.Count;
+                int maxRow = -1;
+                int minCol = dgv.Columns.Count;
+                int maxCol = -1;
+
+                foreach (DataGridViewCell cell in dgv.SelectedCells)
+                {
+                    minRow = Math.Min(minRow, cell.RowIndex);
+                    maxRow = Math.Max(maxRow, cell.RowIndex);
+                    minCol = Math.Min(minCol, cell.ColumnIndex);
+                    maxCol = Math.Max(maxCol, cell.ColumnIndex);
+                }
+
+                // StringBuilder를 사용해서 탭으로 구분된 문자열 생성
+                StringBuilder sb = new StringBuilder();
+
+                for (int row = minRow; row <= maxRow; row++)
+                {
+                    for (int col = minCol; col <= maxCol; col++)
+                    {
+                        // ReadOnly 열은 복사하지 않음 (Index 열)
+                        if (dgv.Columns[col].ReadOnly)
+                            continue;
+
+                        var cell = dgv.Rows[row].Cells[col];
+                        string value = cell.Value?.ToString() ?? "";
+                        sb.Append(value);
+
+                        // 마지막 열이 아니면 탭 추가
+                        if (col < maxCol)
+                            sb.Append("\t");
+                    }
+                    sb.AppendLine();
+                }
+
+                // 클립보드에 복사
+                if (sb.Length > 0)
+                {
+                    Clipboard.SetText(sb.ToString());         
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageManager.ShowNotice(EMessageType.WARNING, $"Copy failed:\n{ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 클립보드에서 붙여넣기 (활성화된 셀부터 시작)
+        /// </summary>
+        private void PasteCellsFromClipboard(DataGridView dgv)
+        {
+            try
+            {
+                // 현재 선택된 셀 가져오기
+                if (dgv.SelectedCells.Count == 0)
+                    return;
+
+                DataGridViewCell startCell = dgv.SelectedCells[0];
+                int startRow = startCell.RowIndex;
+                int startCol = startCell.ColumnIndex;
+
+                // ReadOnly 열에는 붙여넣기 불가
+                if (dgv.Columns[startCol].ReadOnly)
+                {
+                    MessageManager.ShowNotice(EMessageType.NOTICE, "Cannot paste into read-only column.");
+                    return;
+                }
+
+                // 클립보드에서 텍스트 가져오기
+                string clipboardText = Clipboard.GetText();
+                if (string.IsNullOrEmpty(clipboardText))
+                    return;
+
+                string[] lines = clipboardText.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+
+                // 붙여넣기 진행
+                for (int lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+                {
+                    int currentRow = startRow + lineIndex;
+                    if (currentRow >= dgv.Rows.Count)
+                        break;
+
+                    string[] values = lines[lineIndex].Split('\t');
+
+                    for (int colIndex = 0; colIndex < values.Length; colIndex++)
+                    {
+                        int currentCol = startCol + colIndex;
+                        if (currentCol >= dgv.Columns.Count)
+                            break;
+
+                        // ReadOnly 열은 스킵
+                        if (dgv.Columns[currentCol].ReadOnly)
+                            continue;
+
+                        try
+                        {
+                            // 값 유효성 검사 (숫자 필드인 경우)
+                            string value = values[colIndex].Trim();
+
+                            // PosX, PosY, Width, Height는 float 타입
+                            if (currentCol > 0) // Index 제외
+                            {
+                                if (float.TryParse(value, out float floatValue))
+                                {
+                                    dgv.Rows[currentRow].Cells[currentCol].Value = floatValue.ToString("F3");
+                                }
+                                else
+                                {
+                                    MessageManager.ShowNotice(EMessageType.WARNING,
+                                        $"Row {currentRow + 1}: Invalid numeric value '{value}'");
+                                }
+                            }
+                            else
+                            {
+                                dgv.Rows[currentRow].Cells[currentCol].Value = value;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageManager.ShowNotice(EMessageType.WARNING,
+                                $"Paste error at Row {currentRow + 1}, Col {currentCol + 1}:\n{ex.Message}");
+                        }
+                    }
+                }     
+            }
+            catch (Exception ex)
+            {
+                MessageManager.ShowNotice(EMessageType.WARNING, $"Paste failed:\n{ex.Message}");
+            }
         }
     }
 }

@@ -31,7 +31,7 @@ namespace SW25.GUI
             _data = Data.Grind[nIdx];
 
             ckb_Vac1.Tag = EIoUnitID.TABLE1_VACCUM;
-            ckb_Vac2.Tag = EIoUnitID.TABLE1_VACCUM;  // ?? EIoUnitID.TABLE_VACCUM2;
+            //ckb_Vac2.Tag = EIoUnitID.TABLE1_VACCUM;  // ?? EIoUnitID.TABLE_VACCUM2;
             ckb_Ejt.Tag = EIoUnitID.TABLE1_EJECT;
             ckb_Wtr.Tag = EIoUnitID.TABLE1_WATER;
         }
@@ -127,8 +127,8 @@ namespace SW25.GUI
 
             lbl_Vac1.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM1, 1).ToString();
             pnl_Vac1.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_ON)];
-            lbl_Vac2.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM2, 1).ToString();
-            pnl_Vac2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VACUUM)];
+           // lbl_Vac2.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_VACUUM2, 1).ToString();
+           // pnl_Vac2.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_VACUUM)];
             lbl_TblWater.Text = Io.Manager.GetAnalog((int)EIo.AI_TABLE_FLOW).ToString();
             pnl_TblWater.BackColor = Globals.COLOR_GL[Io.Get(EIo.X_STAGE1_TABLE_CLEAN_FLOW)];
 

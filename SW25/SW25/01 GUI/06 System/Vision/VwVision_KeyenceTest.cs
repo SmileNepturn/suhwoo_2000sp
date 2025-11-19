@@ -608,9 +608,9 @@ namespace SW25.GUI
         {
             try
             {
+                // Only pause operations, don't disconnect
+                // 화면 전환 시에도 연결을 유지하기 위해 타이머만 중지
                 _timerStatus?.Stop();
-                _keyenceManager?.Disconnect();
-                _lightingController?.Close();
             }
             catch (Exception ex)
             {

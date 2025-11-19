@@ -152,15 +152,28 @@ namespace SwTools.Vision.Keyence
         {
             switch (errorCode)
             {
+                case 02:
+                    return "Command error (The received command is invalid)";
                 case 03:
-                    return "Auto calibration is being executed or the auto calibration file is not being exited";
+                    return "Command action disabled (The received command cannot work)";
                 case 22:
-                    return "The number of command parameters or the range is invalid";
+                    return "Parameter error (The value of parameter data or the number of data pieces is outside the range)";
+                case 80:
+                    return "Password error (The specified password does not match)";
+                case 81:
+                    return "Command acceptance disabled (The command was received while the device cannot accept it)";
+                case 91:
+                    return "Timeout error";
                 default:
                     return $"Unknown error code: {errorCode}";
             }
         }
 
+        /// <summary>
+        /// Read Data - NOTE: RD command is not part of standard Keyence XG-X TCP/IP commands.
+        /// This may be for legacy/custom protocol. Use ReadVariableAsync() for standard variable reading.
+        /// </summary>
+        [Obsolete("RD is not a standard XG-X TCP/IP command. Use ReadVariableAsync() instead.")]
         public async Task<string> ReadDataAsync(string deviceName)
         {
             string command = $"RD {deviceName}";
@@ -168,6 +181,11 @@ namespace SwTools.Vision.Keyence
             return response.IsSuccess ? response.Data[0] : throw new Exception(response.ErrorMessage);
         }
 
+        /// <summary>
+        /// Write Data - NOTE: WR command is not part of standard Keyence XG-X TCP/IP commands.
+        /// This may be for legacy/custom protocol. Use WriteVariableAsync() for standard variable writing.
+        /// </summary>
+        [Obsolete("WR is not a standard XG-X TCP/IP command. Use WriteVariableAsync() instead.")]
         public async Task<bool> WriteDataAsync(string deviceName, object value)
         {
             string command = $"WR {deviceName} {value}";
@@ -205,55 +223,146 @@ namespace SwTools.Vision.Keyence
 
         public async Task<string> GetControllerStatusAsync()
         {
-            var response = await SendCommandAsync("RS");
+            var response = await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
             return response.IsSuccess ? response.Data[0] : throw new Exception(response.ErrorMessage);
         }
 
         public async Task<bool> SetControllerModeAsync(string mode)
         {
-            string command = $"MS {mode}";
+            // Deprecated: Use SwitchToRunModeAsync() or SwitchToSetupModeAsync() instead
+            string command = mode.ToUpper() == "RUN" ? KeyenceCommands.SWITCH_RUN_MODE : KeyenceCommands.SWITCH_SETUP_MODE;
             var response = await SendCommandAsync(command);
             return response.IsSuccess;
         }
 
         public async Task<KeyenceResponse> ExecuteAutoCalibrationAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.AUTO_CALIBRATION_EXECUTE);
+            // Execute Auto Calibration (자동 캘리브레이션 실행)
+            return await SendCommandAsync(KeyenceCommands.EXECUTE_AUTO_CALIBRATION);
         }
 
         public async Task<KeyenceResponse> CancelAutoCalibrationAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.AUTO_CALIBRATION_CANCEL);
+            // Cancel Auto Calibration (자동 캘리브레이션 취소)
+            return await SendCommandAsync(KeyenceCommands.CANCEL_AUTO_CALIBRATION);
         }
 
         public async Task<KeyenceResponse> CheckAutoCalibrationResultAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.AUTO_CALIBRATION_RESULT);
+            // Check Auto Calibration Result (자동 캘리브레이션 결과 확인)
+            return await SendCommandAsync(KeyenceCommands.CHECK_AUTO_CALIBRATION_RESULT);
         }
 
         public async Task<KeyenceResponse> TriggerAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.TRIGGER);
+            // Trigger 1 (트리거 1 실행)
+            return await SendCommandAsync(KeyenceCommands.TRIGGER_1);
         }
 
         public async Task<KeyenceResponse> ResetErrorAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.ERROR_RESET);
+            // Clear Error (에러 클리어)
+            return await SendCommandAsync(KeyenceCommands.CLEAR_ERROR);
         }
 
         public async Task<KeyenceResponse> GetErrorAsync()
         {
-            return await SendCommandAsync(KeyenceCommands.GET_ERROR);
+            // Note: There is no direct "GET_ERROR" command in Keyence.
+            // Use READ_RUN_SETUP_MODE to check status instead
+            return await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
         }
 
         public async Task<KeyenceResponse> ChangeSceneAsync(int sceneNumber)
         {
-            return await SendCommandAsync($"{KeyenceCommands.CHANGE_SCENE} {sceneNumber}");
+            // Change Scene by switching program (프로그램 전환을 통한 씬 변경)
+            // Format: PW,<SD Card No>,<Program No>
+            return await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},1,{sceneNumber:D3}");
         }
 
         public async Task<KeyenceResponse> ChangeBankAsync(int bankNumber)
         {
-            return await SendCommandAsync($"{KeyenceCommands.BANK_CHANGE} {bankNumber}");
+            // Change Bank by switching recipe (레시피 전환을 통한 뱅크 변경)
+            // Format: RPW,<Recipe No>
+            return await SendCommandAsync($"{KeyenceCommands.CHANGE_RECIPE_NO},{bankNumber}");
+        }
+
+        public async Task<KeyenceResponse> SwitchToRunModeAsync()
+        {
+            // Switch to Run Mode (런 모드로 전환)
+            return await SendCommandAsync(KeyenceCommands.SWITCH_RUN_MODE);
+        }
+
+        public async Task<KeyenceResponse> SwitchToSetupModeAsync()
+        {
+            // Switch to Setup Mode (셋업 모드로 전환)
+            return await SendCommandAsync(KeyenceCommands.SWITCH_SETUP_MODE);
+        }
+
+        public async Task<KeyenceResponse> ResetControllerAsync()
+        {
+            // Reset Controller (컨트롤러 리셋)
+            return await SendCommandAsync(KeyenceCommands.RESET);
+        }
+
+        public async Task<KeyenceResponse> RestartControllerAsync()
+        {
+            // Restart Controller (컨트롤러 재시작)
+            return await SendCommandAsync(KeyenceCommands.RESTART);
+        }
+
+        public async Task<KeyenceResponse> SaveSettingsAsync()
+        {
+            // Save Settings (설정 저장)
+            return await SendCommandAsync(KeyenceCommands.SETTING_SAVE);
+        }
+
+        public async Task<KeyenceResponse> SwitchProgramAsync(int sdCardNo, int programNo)
+        {
+            // Switch Program (프로그램 전환)
+            return await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},{sdCardNo},{programNo:D3}");
+        }
+
+        public async Task<KeyenceResponse> ReadProgramNoAsync()
+        {
+            // Read Current Program Number (현재 프로그램 번호 읽기)
+            return await SendCommandAsync(KeyenceCommands.PROGRAM_NO_READOUT);
+        }
+
+        public async Task<KeyenceResponse> ReadVariableAsync(string variableName)
+        {
+            // Read Variable (변수 읽기)
+            return await SendCommandAsync($"{KeyenceCommands.READ_FROM_VARIABLE},{variableName}");
+        }
+
+        public async Task<KeyenceResponse> WriteVariableAsync(string variableName, double value)
+        {
+            // Write Variable (변수 쓰기)
+            return await SendCommandAsync($"{KeyenceCommands.WRITE_TO_VARIABLE},{variableName},{value}");
+        }
+
+        public async Task<KeyenceResponse> ReadIntegerVariableAsync(string variableName)
+        {
+            // Read Integer Variable (정수 변수 읽기)
+            return await SendCommandAsync($"{KeyenceCommands.INTEGER_READ_FROM_VARIABLE},{variableName}");
+        }
+
+        public async Task<KeyenceResponse> WriteIntegerVariableAsync(string variableName, int value)
+        {
+            // Write Integer Variable (정수 변수 쓰기)
+            return await SendCommandAsync($"{KeyenceCommands.INTEGER_WRITE_TO_VARIABLE},{variableName},{value}");
+        }
+
+        public async Task<KeyenceResponse> EnableTriggerInputAsync(bool enable)
+        {
+            // Enable/Disable Trigger Input (트리거 입력 활성화/비활성화)
+            int value = enable ? 1 : 0;
+            return await SendCommandAsync($"{KeyenceCommands.ENABLE_DISABLE_TRIGGER_INPUT},{value}");
+        }
+
+        public async Task<KeyenceResponse> ReadTriggerAcceptanceAsync()
+        {
+            // Read Trigger Acceptance Status (트리거 수신 상태 읽기)
+            return await SendCommandAsync(KeyenceCommands.READ_TRIGGER_ACCEPTANCE);
         }
 
         public void Dispose()

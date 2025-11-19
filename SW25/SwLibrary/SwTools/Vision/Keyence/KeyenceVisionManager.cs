@@ -188,13 +188,16 @@ namespace SwTools.Vision.Keyence
                 switch (mode)
                 {
                     case ControllerMode.Run:
-                        modeCommand = KeyenceCommands.RUN_MODE;
+                        // Use SWITCH_RUN_MODE instead of RUN_MODE
+                        modeCommand = KeyenceCommands.SWITCH_RUN_MODE;
                         break;
                     case ControllerMode.Program:
-                        modeCommand = KeyenceCommands.PROG_MODE;
+                        // Use SWITCH_SETUP_MODE for program/setup mode
+                        modeCommand = KeyenceCommands.SWITCH_SETUP_MODE;
                         break;
                     case ControllerMode.Stop:
-                        modeCommand = KeyenceCommands.STOP_MODE;
+                        // Use RESET for stop mode
+                        modeCommand = KeyenceCommands.RESET;
                         break;
                     default:
                         throw new ArgumentException("Invalid controller mode");

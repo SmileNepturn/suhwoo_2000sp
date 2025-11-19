@@ -19,11 +19,13 @@ namespace SW25.GUI
         private bool _isConnected = false;
         private bool _isOperationInProgress = false;
         private List<CommandInfo> _commandList;
+        private Dictionary<string, string> _commandExamples;
 
         public VwVision_KeyenceTest()
         {
             InitializeComponent();
             InitializeCommandList();
+            InitializeCommandExamples();
             InitializeKeyenceManager();
             InitializeTimer();
         }
@@ -32,48 +34,246 @@ namespace SW25.GUI
         {
             _commandList = new List<CommandInfo>
             {
-                new CommandInfo("T0", "Trigger", "Triggers inspection.\nResponse: OK or ER,ErrorCode"),
-                new CommandInfo("RS", "Read Status", "Reads the controller status.\nResponse: RUN, STOP, PROG, etc."),
-                new CommandInfo("MS", "Set Mode", "Sets the controller mode.\nParameter: RUN, STOP, PROG\nExample: MS RUN"),
-                new CommandInfo("RD", "Read Data", "Reads data from the specified device.\nParameter: DeviceName\nExample: RD DM100"),
-                new CommandInfo("WR", "Write Data", "Writes data to the specified device.\nParameter: DeviceName Value\nExample: WR DM100 1"),
-                new CommandInfo("CS", "Change Scene", "Changes to the specified scene.\nParameter: SceneNumber\nExample: CS 1"),
-                new CommandInfo("BC", "Change Bank", "Changes to the specified bank.\nParameter: BankNumber\nExample: BC 0"),
-                new CommandInfo("ACE", "Execute Auto Calibration", "Executes automatic calibration.\nResponse: OK or ER,ErrorCode"),
-                new CommandInfo("ACC", "Cancel Auto Calibration", "Cancels automatic calibration.\nResponse: OK or ER,ErrorCode"),
-                new CommandInfo("ACR", "Auto Calibration Result", "Checks the result of automatic calibration.\nResponse: CalibrationType,ExecutionResult"),
-                new CommandInfo("ER", "Error Reset", "Resets the error.\nResponse: OK or ER,ErrorCode"),
-                new CommandInfo("GE", "Get Error", "Checks the current error status.\nResponse: ErrorCode or OK"),
-                new CommandInfo("VV", "Version Info", "Reads the controller version information.\nResponse: VersionInfo"),
-                new CommandInfo("TE", "Enable Teaching", "Enables Teaching mode.\nResponse: OK or ER,ErrorCode"),
-                new CommandInfo("TD", "Disable Teaching", "Disables Teaching mode.\nResponse: OK or ER,ErrorCode")
-            };
+                // ===== Mode Control (모드 제어) =====
+                new CommandInfo("R0", "Switch to Run Mode", "Switch to run mode.\nResponse: R0"),
+                new CommandInfo("S0", "Switch to Setup Mode", "Switch to setup mode.\nResponse: S0"),
+                new CommandInfo("RM", "Read Run/Setup Mode", "Read run/setup mode.\nResponse: RM,0 (Setup) or RM,1 (Run)"),
+                new CommandInfo("RS", "Reset", "Reset system.\nResponse: RS"),
+                new CommandInfo("RB", "Restart", "Restart system.\nResponse: RB"),
+                new CommandInfo("SS", "Setting Save", "Save current settings.\nResponse: SS"),
 
-            /*
-            _commandList = new List<CommandInfo>
-            {
-                new CommandInfo("T0", "트리거", "검사를 트리거합니다.\n응답: OK 또는 ER,에러코드"),
-                new CommandInfo("RS", "상태 읽기", "컨트롤러 상태를 읽습니다.\n응답: RUN, STOP, PROG 등"),
-                new CommandInfo("MS", "모드 설정", "컨트롤러 모드를 설정합니다.\n파라미터: RUN, STOP, PROG\n예: MS RUN"),
-                new CommandInfo("RD", "데이터 읽기", "지정된 디바이스의 데이터를 읽습니다.\n파라미터: 디바이스명\n예: RD DM100"),
-                new CommandInfo("WR", "데이터 쓰기", "지정된 디바이스에 데이터를 씁니다.\n파라미터: 디바이스명 값\n예: WR DM100 1"),
-                new CommandInfo("CS", "씬 변경", "지정된 씬으로 변경합니다.\n파라미터: 씬번호\n예: CS 1"),
-                new CommandInfo("BC", "뱅크 변경", "지정된 뱅크로 변경합니다.\n파라미터: 뱅크번호\n예: BC 0"),
-                new CommandInfo("ACE", "자동 캘리브레이션 실행", "자동 캘리브레이션을 실행합니다.\n응답: OK 또는 ER,에러코드"),
-                new CommandInfo("ACC", "자동 캘리브레이션 취소", "자동 캘리브레이션을 취소합니다.\n응답: OK 또는 ER,에러코드"),
-                new CommandInfo("ACR", "자동 캘리브레이션 결과", "자동 캘리브레이션 결과를 확인합니다.\n응답: 캘리브레이션타입,실행결과"),
-                new CommandInfo("ER", "에러 리셋", "에러를 리셋합니다.\n응답: OK 또는 ER,에러코드"),
-                new CommandInfo("GE", "에러 확인", "현재 에러 상태를 확인합니다.\n응답: 에러코드 또는 OK"),
-                new CommandInfo("VV", "버전 정보", "컨트롤러 버전 정보를 읽습니다.\n응답: 버전정보"),
-                new CommandInfo("TE", "티칭 활성화", "티칭 모드를 활성화합니다.\n응답: OK 또는 ER,에러코드"),
-                new CommandInfo("TD", "티칭 비활성화", "티칭 모드를 비활성화합니다.\n응답: OK 또는 ER,에러코드")
+                // ===== Trigger Control (트리거 제어) =====
+                new CommandInfo("T1", "Trigger 1", "Issue Trigger 1.\nResponse: T1", ""),
+                new CommandInfo("T2", "Trigger 2", "Issue Trigger 2.\nResponse: T2", ""),
+                new CommandInfo("T3", "Trigger 3", "Issue Trigger 3.\nResponse: T3", ""),
+                new CommandInfo("T4", "Trigger 4", "Issue Trigger 4.\nResponse: T4", ""),
+                new CommandInfo("TA", "Issue All Triggers", "Issue all triggers T1-T4.\nResponse: TA", ""),
+                new CommandInfo("TE", "Enable/Disable Trigger Input", "Enable(1)/Disable(0) trigger input.\nParameter: 0 or 1\nExample: TE,1", "1"),
+                new CommandInfo("TQ", "Read Trigger Acceptance", "Read trigger acceptance status.\nResponse: TQ,0 (Disabled) or TQ,1 (Enabled)"),
+
+                // ===== Program Control (프로그램 제어) =====
+                new CommandInfo("PW", "Switch Program No.", "Switch program No.\nParameter: SD,ProgramNo\nExample: PW,1,5", "1,5"),
+                new CommandInfo("PR", "Program No. Readout", "Read current program No.\nResponse: PR,SD,ProgramNo"),
+                new CommandInfo("PN", "Change Program Name", "Change program name.\nParameter: SD,ProgramNo,Name\nExample: PN,1,10,\"NewName\"", "1,10,\"Test\""),
+                new CommandInfo("PC", "Copy Program", "Copy program.\nParameter: SrcSD,SrcNo,DstSD,DstNo\nExample: PC,1,5,1,10", "1,5,1,10"),
+                new CommandInfo("PD", "Delete Program", "Delete program.\nParameter: SD,ProgramNo\nExample: PD,1,10", "1,10"),
+                new CommandInfo("PM", "Move Program", "Move program.\nParameter: SrcSD,SrcNo,DstSD,DstNo\nExample: PM,1,5,1,10", "1,5,1,10"),
+
+                // ===== Recipe Control (레시피 제어) =====
+                new CommandInfo("RPR", "Read Recipe No.", "Read current recipe No.\nResponse: RPR,RecipeNo"),
+                new CommandInfo("RPW", "Change Recipe No.", "Change recipe No.\nParameter: RecipeNo\nExample: RPW,5", "5"),
+                new CommandInfo("RPT", "Change Recipe by Name", "Change recipe by name.\nParameter: \"RecipeName\"\nExample: RPT,\"Recipe1\"", "\"Recipe1\""),
+                new CommandInfo("RPC", "Copy Recipe", "Copy recipe.\nParameter: SrcNo,DstNo\nExample: RPC,5,10", "5,10"),
+                new CommandInfo("RPD", "Delete Recipe", "Delete recipe.\nParameter: RecipeNo\nExample: RPD,10", "10"),
+                new CommandInfo("RPM", "Move Recipe", "Move recipe.\nParameter: SrcNo,DstNo\nExample: RPM,5,10", "5,10"),
+                new CommandInfo("RPN", "Change Recipe Name", "Change recipe name.\nParameter: RecipeNo,\"Name\"\nExample: RPN,5,\"NewRecipe\"", "5,\"NewRecipe\""),
+
+                // ===== Data I/O - Variable Operations (데이터 입출력 - 변수 작업) =====
+                new CommandInfo("MW", "Write to Variable", "Write to variable.\nParameter: VarName,Value\nExample: MW,$Var1,100", "$Var1,100"),
+                new CommandInfo("MR", "Read from Variable", "Read from variable.\nParameter: VarName\nExample: MR,$Var1", "$Var1"),
+                new CommandInfo("MS", "Simultaneous Write", "Simultaneous write.\nParameter: Var1,Val1,Var2,Val2\nExample: MS,$Var1,10,$Var2,20", "$Var1,10,$Var2,20"),
+                new CommandInfo("MWX", "Write to Array Variable", "Write to array variable.\nParameter: ArrayVar[index],Count\nExample: MWX,$Arr[0],5", "$Arr[0],5"),
+                new CommandInfo("MRX", "Read from Array Variable", "Read from array variable.\nParameter: ArrayVar[index],Count\nExample: MRX,$Arr[0],5", "$Arr[0],5"),
+                new CommandInfo("MSX", "Simultaneous Write to Array", "Simultaneous write to array.\nParameter: ArrayVar[index],Count\nExample: MSX,$Arr[0],3", "$Arr[0],3"),
+                new CommandInfo("IW", "Integer Write", "Integer write to variable.\nParameter: VarName,Value\nExample: IW,$IntVar,42", "$IntVar,42"),
+                new CommandInfo("IR", "Integer Read", "Integer read from variable.\nParameter: VarName\nExample: IR,$IntVar", "$IntVar"),
+                new CommandInfo("IS", "Simultaneous Integer Write", "Simultaneous integer write.\nParameter: Var1,Val1,Var2,Val2\nExample: IS,$Int1,10,$Int2,20", "$Int1,10,$Int2,20"),
+                new CommandInfo("IWX", "Integer Write to Array", "Integer write to array.\nParameter: ArrayVar[index],Count\nExample: IWX,$IntArr[0],5", "$IntArr[0],5"),
+                new CommandInfo("IRX", "Integer Read from Array", "Integer read from array.\nParameter: ArrayVar[index],Count\nExample: IRX,$IntArr[0],5", "$IntArr[0],5"),
+                new CommandInfo("ISX", "Simultaneous Integer Write to Array", "Simultaneous integer write to array.\nParameter: ArrayVar[index],Count\nExample: ISX,$IntArr[0],3", "$IntArr[0],3"),
+                new CommandInfo("RP", "Read from Terminal Variable", "Read terminal variable.\nParameter: TerminalVar\nExample: RP,%OutDataA", "%OutDataA"),
+                new CommandInfo("WP", "Write to Terminal Variable", "Write to terminal variable.\nParameter: TerminalVar,Value\nExample: WP,%OutDataA,100", "%OutDataA,100"),
+                new CommandInfo("WO", "Write Terminal Offset", "Write terminal offset.\nParameter: Scale,Offset\nExample: WO,1000,500", "1000,500"),
+
+                // ===== Image / Registered Image Control (이미지 제어) =====
+                new CommandInfo("BS", "Register Image", "Register image.\nParameter: ImageVar,ImageNo\nExample: BS,&Cam1,5", "&Cam1,5"),
+                new CommandInfo("NW", "Write Registered Image No.", "Write registered image No.\nParameter: UnitID,ImageNo\nExample: NW,10,5", "10,5"),
+                new CommandInfo("NR", "Read Registered Image No.", "Read registered image No.\nParameter: UnitID\nExample: NR,10", "10"),
+                new CommandInfo("NU", "Update Referenced Image No.", "Update referenced image No.\nParameter: UnitID or AL\nExample: NU,10", "10"),
+                new CommandInfo("BC", "Capture Image", "Capture image.\nParameter: CameraNo\nExample: BC,1", "1"),
+                new CommandInfo("RU", "Update Image Reference", "Update image reference.\nParameter: UnitID or AL\nExample: RU,10", "10"),
+                new CommandInfo("RI", "Read Image Type", "Read image type.\nParameter: ScreenNo or FC\nExample: RI,0", "0"),
+                new CommandInfo("WI", "Change Image Type", "Change image type.\nParameter: ScreenNo,Type\nExample: WI,0,2", "0,2"),
+
+                // ===== Error / Status Management (에러/상태 관리) =====
+                new CommandInfo("CE", "Clear Error", "Clear error.\nParameter: ErrorType(0 or 1)\nExample: CE,0", "0"),
+                new CommandInfo("RE", "Return to Beginning", "Return to beginning of flowchart.\nResponse: RE"),
+                new CommandInfo("RR", "Update Position Reference", "Update position reference.\nParameter: UnitID or AL\nExample: RR,10", "10"),
+                new CommandInfo("WG", "Waiting Status Release", "Release waiting status.\nParameter: StatusBits\nExample: WG,16", "16"),
+
+                // ===== Auto Calibration (자동 캘리브레이션) =====
+                new CommandInfo("ACE", "Execute Auto Calibration", "Execute auto calibration.\nResponse: ACE"),
+                new CommandInfo("ACC", "Cancel Auto Calibration", "Cancel auto calibration.\nResponse: ACC"),
+                new CommandInfo("ACR", "Check Auto Calibration Result", "Check auto calibration result.\nResponse: ACR,Type,Result"),
+                new CommandInfo("ACS", "End Auto Calibration", "End auto calibration.\nResponse: ACS"),
+                new CommandInfo("CSR", "Check Calibration Status", "Check calibration status.\nResponse: CSR,Status"),
+
+                // ===== Shading Correction (음영 보정) =====
+                new CommandInfo("SD", "Shading Correction Execute", "Execute shading correction.\nParameter: CameraNo\nExample: SD,1", "1"),
+                new CommandInfo("SI", "Shading Correction Read", "Read shading correction.\nParameter: CamNo,SD,FileName\nExample: SI,1,1,\"shade.csv\"", "1,1,\"shade.csv\""),
+                new CommandInfo("SE", "Shading Correction Write", "Write shading correction.\nParameter: CameraNo\nExample: SE,1", "1"),
+                new CommandInfo("SR", "Shading Correction Reset", "Reset shading correction.\nParameter: CameraNo\nExample: SR,1", "1"),
+
+                // ===== Display Control (화면 제어) =====
+                new CommandInfo("FW", "Change Focus Screen", "Change focus screen.\nParameter: ScreenNo or PV/NX\nExample: FW,1", "1"),
+                new CommandInfo("FR", "Read Focus Screen No.", "Read focus screen No.\nResponse: FR,ScreenNo"),
+                new CommandInfo("GR", "Read Page No.", "Read page No.\nResponse: GR,PageNo"),
+                new CommandInfo("GW", "Switch Page No.", "Switch page No.\nParameter: PageNo or PV/NX\nExample: GW,100", "100"),
+                new CommandInfo("SC", "Scroll", "Scroll display.\nParameter: ScreenNo,DX,DY\nExample: SC,0,10,10", "0,10,10"),
+                new CommandInfo("FT", "Fit", "Fit screen.\nParameter: ScreenNo or FC\nExample: FT,0", "0"),
+                new CommandInfo("ZM", "Zoom", "Zoom display.\nParameter: ScreenNo,Method,Ratio,X,Y\nExample: ZM,0,0,200", "0,0,200"),
+                new CommandInfo("PMR", "Profile Measurement Read", "Read profile measurement item.\nParameter: ScreenNo or FC\nExample: PMR,0", "0"),
+                new CommandInfo("PMW", "Profile Measurement Write", "Write profile measurement item.\nParameter: ScreenNo,ItemNo\nExample: PMW,0,5", "0,5"),
+                new CommandInfo("PRR", "Profile Result Read", "Read profile result display.\nParameter: ScreenNo or FC\nExample: PRR,0", "0"),
+                new CommandInfo("PRW", "Profile Result Write", "Write profile result display.\nParameter: ScreenNo,Condition,ProfileNo\nExample: PRW,0,1,1", "0,1,1"),
+                new CommandInfo("PV", "Display Profile", "Display profile.\nParameter: ScreenNo,ProfileNo\nExample: PV,0,1", "0,1"),
+                new CommandInfo("FV", "Show Flowchart in Run Mode", "Show flowchart in run mode.\nParameter: 0 or 1\nExample: FV,1", "1"),
+                new CommandInfo("FI", "Read Show/Hide Flowchart", "Read flowchart show/hide status.\nResponse: FI,Status"),
+                new CommandInfo("UR", "Read Display Unit ID", "Read display unit ID.\nParameter: ScreenNo or FC\nExample: UR,0", "0"),
+                new CommandInfo("UW", "Change Display Unit ID", "Change display unit ID.\nParameter: ScreenNo,UnitID\nExample: UW,0,10", "0,10"),
+                new CommandInfo("VR", "Read Display Template ID", "Read display template ID.\nResponse: VR,TemplateID"),
+                new CommandInfo("VW", "Change Display Template ID", "Change display template ID.\nParameter: TemplateID or PV/NX\nExample: VW,5", "5"),
+
+                // ===== Output Control (출력 제어) =====
+                new CommandInfo("OE", "Enable/Disable Output", "Enable/disable output.\nParameter: 0 or 1\nExample: OE,1", "1"),
+                new CommandInfo("OR", "Read Fixed Name", "Read fixed name in file naming rule.\nResponse: OR,Name"),
+                new CommandInfo("OW", "Change Fixed Name", "Change fixed name.\nParameter: \"FixedName\"\nExample: OW,\"Output\"", "\"Output\""),
+                new CommandInfo("OPR", "Read Destination Folder", "Read destination folder name.\nResponse: OPR,FolderName"),
+                new CommandInfo("OPW", "Rewrite Destination Folder", "Rewrite destination folder.\nParameter: \"FolderPath\"\nExample: OPW,\"D:\\\\Output\"", "\"D:\\\\Output\""),
+                new CommandInfo("LE", "Start/Stop Modification Log", "Start/stop modification logging.\nParameter: 0 or 1\nExample: LE,1", "1"),
+                new CommandInfo("LQ", "Read Modification Log Status", "Read modification logging status.\nResponse: LQ,Status"),
+
+                // ===== Character Library (문자 라이브러리) =====
+                new CommandInfo("CA", "Register Character", "Register character to library.\nParameter: UnitID,Line,CharPos,RegChar\nExample: CA,10,1,5,30", "10,1,5,30"),
+                new CommandInfo("CD", "Delete Character", "Delete character from library.\nParameter: UnitID,RegChar\nExample: CD,10,30", "10,30"),
+                new CommandInfo("CR", "Read REG", "Read REG.\nParameter: UnitID,LineNo\nExample: CR,10,1", "10,1"),
+                new CommandInfo("CW", "Write REG", "Write REG.\nParameter: UnitID,LineNo,\"String\"\nExample: CW,10,1,\"TEST\"", "10,1,\"TEST\""),
+                new CommandInfo("AT", "Automatic Tuning", "Automatic tuning.\nParameter: UnitID,ImageType\nExample: AT,10,0", "10,0"),
+
+                // ===== Menu Control (메뉴 제어) =====
+                new CommandInfo("DO", "Open Menu", "Open menu.\nParameter: MenuID\nExample: DO,10000001", "10000001"),
+                new CommandInfo("DC", "Close Menu", "Close menu.\nParameter: MenuID or AL\nExample: DC,10000001", "10000001"),
+                new CommandInfo("DR", "Read Menu ID", "Read menu ID.\nResponse: DR,MenuID"),
+                new CommandInfo("BU", "Open Edit Unit Menu", "Open edit unit menu.\nParameter: UnitID\nExample: BU,10", "10"),
+
+                // ===== Statistics (통계) =====
+                new CommandInfo("TC", "Clear Statistics Data", "Clear statistics data.\nResponse: TC"),
+                new CommandInfo("TS", "Save Statistical Data", "Save statistical data.\nResponse: TS"),
+                new CommandInfo("HR", "Read Archive Status", "Read archive status.\nResponse: HR,Status"),
+                new CommandInfo("HC", "Clear Archived Data", "Clear archived data.\nResponse: HC"),
+                new CommandInfo("HE", "Start/Stop Archive", "Start/stop archive.\nParameter: 0 or 1\nExample: HE,1", "1"),
+                new CommandInfo("HS", "Save Archived Data", "Save archived data.\nResponse: HS"),
+
+                // ===== Target Classification (타겟 분류) =====
+                new CommandInfo("CER", "Read Classification Enabled", "Read target classification enabled.\nParameter: ClassID\nExample: CER,1", "1"),
+                new CommandInfo("CEW", "Write Classification Enable", "Write target classification enable.\nParameter: ClassID,Enable\nExample: CEW,1,1", "1,1"),
+                new CommandInfo("CLR", "Read Classification Tolerance", "Read classification tolerance.\nParameter: ClassID\nExample: CLR,1", "1"),
+                new CommandInfo("CLW", "Write Classification Tolerance", "Write classification tolerance.\nParameter: ClassID,Tolerance\nExample: CLW,1,5.0", "1,5.0"),
+                new CommandInfo("CL", "Change Number of Lines", "Change number of lines.\nParameter: LineCount\nExample: CL,10", "10"),
+
+                // ===== Z-direction Measurement (Z방향 측정) =====
+                new CommandInfo("CZR", "Read Z Range Center", "Read Z-direction measurement range center.\nParameter: UnitID\nExample: CZR,10", "10"),
+                new CommandInfo("CZW", "Change Z Range Center", "Change Z-direction range center.\nParameter: UnitID,ZValue\nExample: CZW,10,100.5", "10,100.5"),
+
+                // ===== Retest Images (재검사 이미지) =====
+                new CommandInfo("BTE", "Execute Retest Images", "Execute retest images.\nResponse: BTE"),
+                new CommandInfo("BTC", "Cancel Retest Images", "Cancel retest images.\nResponse: BTC"),
+                new CommandInfo("BTR", "Check Retest Result", "Check retest images result.\nResponse: BTR,Result"),
+
+                // ===== Background Settings (백그라운드 설정) =====
+                new CommandInfo("BPL", "Load Setting in Background", "Load setting in background.\nParameter: SD,ProgramNo\nExample: BPL,1,5", "1,5"),
+                new CommandInfo("BPW", "Change Setting in Background", "Change setting in background.\nParameter: SD,ProgramNo\nExample: BPW,1,5", "1,5"),
+
+                // ===== Sectional Inspection (섹션 검사) =====
+                new CommandInfo("ASI", "Interrupt Sectional Inspection", "Interrupt sectional inspection.\nResponse: ASI"),
+
+                // ===== Measured Value Correction (측정값 보정) =====
+                new CommandInfo("MCC", "Change Measured Value Before Correction", "Change measured value before correction.\nParameter: UnitID,Value\nExample: MCC,10,100.5", "10,100.5"),
+                new CommandInfo("MCR", "Measured Value Correction Read", "Measured value correction read.\nParameter: UnitID\nExample: MCR,10", "10"),
+                new CommandInfo("MCW", "Measured Value Correction Write", "Measured value correction write.\nParameter: UnitID,Correction\nExample: MCW,10,5.0", "10,5.0"),
+
+                // ===== External Strings (외부 문자열) =====
+                new CommandInfo("STR", "Read External String", "Read externally specified string.\nParameter: StringID\nExample: STR,1", "1"),
+                new CommandInfo("STW", "Change External String", "Change externally specified string.\nParameter: StringID,\"String\"\nExample: STW,1,\"Text\"", "1,\"Text\""),
+
+                // ===== User Account Management (사용자 계정 관리) =====
+                new CommandInfo("UC", "Change User Login", "Change user login.\nParameter: UserID,\"Password\"\nExample: UC,1,\"1234\"", "1,\"1234\""),
+                new CommandInfo("UA", "Add User Account", "Add user account.\nParameter: UserID,\"Name\",\"Password\",Authority\nExample: UA,5,\"User5\",\"1234\",1", "5,\"User5\",\"1234\",1"),
+                new CommandInfo("UD", "Delete User Account", "Delete user account.\nParameter: UserID,\"Password\"\nExample: UD,5,\"1234\"", "5,\"1234\""),
+                new CommandInfo("WH", "Read User Account", "Read user account.\nResponse: WH,UserID,Name,Authority"),
+                new CommandInfo("PS", "Change Password", "Change password.\nParameter: UserID,\"OldPW\",\"NewPW\"\nExample: PS,1,\"1234\",\"5678\"", "1,\"1234\",\"5678\""),
+
+                // ===== Date/Time and Version (날짜/시간 및 버전) =====
+                new CommandInfo("TR", "Read Date/Time", "Read date/time.\nResponse: TR,YYYY,MM,DD,HH,MM,SS"),
+                new CommandInfo("TW", "Write Date/Time", "Write date/time.\nParameter: YYYY,MM,DD,HH,MM,SS\nExample: TW,2025,11,19,14,30,0", "2025,11,19,14,30,0"),
+                new CommandInfo("TZR", "Read Time Zone", "Read time zone.\nResponse: TZR,TimeZone"),
+                new CommandInfo("TZW", "Write Time Zone", "Write time zone.\nParameter: TimeZone\nExample: TZW,9", "9"),
+                new CommandInfo("VI", "Version Information", "Version information readout.\nResponse: VI,Version"),
+                new CommandInfo("TM", "Timer", "Timer.\nParameter: TimerValue\nExample: TM,1000", "1000"),
+
+                // ===== Unit Test (유닛 테스트) =====
+                new CommandInfo("UT", "Test Unit", "Test unit.\nParameter: UnitID\nExample: UT,10", "10"),
+                new CommandInfo("UE", "Reset Unit After Test", "Reset unit after test.\nResponse: UE"),
+                new CommandInfo("UQ", "Search Unit No.", "Search unit No.\nParameter: SearchCriteria\nExample: UQ,Vision", "Vision"),
+                new CommandInfo("TG", "Teaching", "Teaching.\nParameter: UnitID\nExample: TG,10", "10"),
+
+                // ===== CSV Import/Export (CSV 가져오기/내보내기) =====
+                new CommandInfo("ECU", "Export Unit Settings CSV", "Export unit settings CSV.\nResponse: ECU"),
+                new CommandInfo("ECV", "Export Variable CSV", "Export variable initial values CSV.\nResponse: ECV"),
+                new CommandInfo("ICU", "Import Unit Settings CSV", "Import unit settings CSV.\nParameter: \"FileName\"\nExample: ICU,\"settings.csv\"", "\"settings.csv\""),
+                new CommandInfo("ICV", "Import Variable CSV", "Import variable initial values CSV.\nParameter: \"FileName\"\nExample: ICV,\"variables.csv\"", "\"variables.csv\""),
+
+                // ===== VisionDatabase Commands (비전 데이터베이스 명령) =====
+                new CommandInfo("DDF", "Delete Output Image", "Delete output image for VisionDatabase.\nResponse: DDF"),
+                new CommandInfo("DSR", "Read External Input String", "Read external input string for VisionDatabase.\nResponse: DSR,String"),
+                new CommandInfo("DSW", "Change External Input String", "Change external input string for VisionDatabase.\nParameter: \"String\"\nExample: DSW,\"Data\"", "\"Data\""),
+
+                // ===== Other Commands (기타 명령) =====
+                new CommandInfo("EC", "Echo", "Echo test.\nParameter: Message\nExample: EC,TestMsg", "TestMsg"),
+                new CommandInfo("CC", "Custom Instruction", "Custom instruction execution.\nParameter: InstructionNo\nExample: CC,1", "1"),
+                new CommandInfo("LK", "Enable/Disable Device Input", "Enable/disable device input.\nParameter: Enable,Device,\"Password\"\nExample: LK,1,2,\"1234\"", "1,2,\"1234\""),
+                new CommandInfo("CPW", "Update Capture Position", "Update capture position.\nParameter: UnitID,X,Y\nExample: CPW,10,100,200", "10,100,200"),
+                new CommandInfo("KY", "Console Virtual Input", "Console virtual input.\nParameter: KeyCode\nExample: KY,13", "13"),
             };
-            */
 
             foreach (var cmd in _commandList)
             {
                 _cmbCommands.Items.Add($"{cmd.Command} - {cmd.Name}");
             }
+        }
+
+        private void InitializeCommandExamples()
+        {
+            _commandExamples = new Dictionary<string, string>();
+
+            // Program Control (프로그램 제어)
+            _commandExamples["PW"] = "PW,1";                                           // 프로그램 1로 전환
+            _commandExamples["PN"] = "PN,1,NewProgram";                               // 프로그램 이름을 'NewProgram'으로 변경
+
+            // Recipe Control (레시피 제어)
+            _commandExamples["RPW"] = "RPW,1";                                        // 레시피 1로 변경
+            _commandExamples["RPN"] = "RPN,1,NewRecipe";                              // 레시피 이름을 'NewRecipe'로 변경
+
+            // Data I/O - Write/Read Variable (데이터 입출력 - 변수 쓰기/읽기)
+            _commandExamples["MW"] = "MW,MyVar,100";                                  // 변수 'MyVar'에 100 저장
+            _commandExamples["MR"] = "MR,MyVar";                                      // 변수 'MyVar' 값 읽기
+            _commandExamples["MS"] = "MS,Var1,10,Var2,20";                            // Var1=10, Var2=20 동시 저장
+
+            // Data I/O - Integer Write/Read (데이터 입출력 - 정수형 쓰기/읽기)
+            _commandExamples["IW"] = "IW,IntVar,42";                                  // 정수형 변수 'IntVar'에 42 저장
+            _commandExamples["IR"] = "IR,IntVar";                                    // 정수형 변수 'IntVar' 값 읽기
+            _commandExamples["IS"] = "IS,IntVar1,10,IntVar2,20";                      // IntVar1=10, IntVar2=20 동시 저장
+
+            // Image / Registered Image (이미지 / 등록된 이미지)
+            _commandExamples["BS"] = "BS,5";                                          // 이미지 번호 5 등록
+            _commandExamples["NW"] = "NW,10";                                         // 등록된 이미지 번호를 10으로 설정
+
+            // Display Control (화면 제어)
+            _commandExamples["FW"] = "FW,1";                                          // 스크린 1로 변경
+            _commandExamples["GW"] = "GW,1";                                          // 페이지 1로 전환
+
+            // Other (기타)
+            _commandExamples["EC"] = "EC,TestMessage";                                // 에코 테스트 메시지 전송
         }
 
         private void InitializeKeyenceManager()
@@ -106,7 +306,7 @@ namespace SW25.GUI
                 {
                     IpAddress = ipAddress,
                     Port = port,
-                    Timeout = 5000,
+                    Timeout = 50000,
                     RetryCount = 3,
                     RetryDelay = 1000
                 };
@@ -197,34 +397,89 @@ namespace SW25.GUI
                 string command = selectedCommand.Command;
                 string parameters = _txtParameters.Text.Trim();
 
+                // Build full command
                 string fullCommand = string.IsNullOrEmpty(parameters) ? command : $"{command} {parameters}";
 
-                AddLog($"Send Command: {fullCommand}");
+                // Validate command format
+                if (!ValidateCommandFormat(command, parameters))
+                {
+                    AddLog($"Warning: Command '{command}' might require parameters.");
+                }
 
-                // Send command directly through client temporarily
+                AddLog($"[Command] {selectedCommand.Name} ({command})");
+                AddLog($"[Request] {fullCommand}");
+
+                // Send command directly through client
                 var client = new KeyenceEthernetClient(_txtIpAddress.Text.Trim(), int.Parse(_txtPort.Text.Trim()));
                 if (!client.IsConnected)
                 {
+                    AddLog("[Info] Connecting to device...");
                     await client.ConnectAsync();
                 }
+
                 var response = await client.SendCommandAsync(fullCommand);
                 client.Dispose();
-                string responseText = response.IsSuccess ?
-                    string.Join(",", response.Data) :
-                    $"Error: {response.ErrorMessage}";
+
+                // Format response
+                // 응답 형식 지정
+                string responseText;
+                if (response.IsSuccess)
+                {
+                    // response.Data is string[], use Length instead of Count
+                    responseText = (response.Data != null && response.Data.Length > 0) ?
+                        string.Join(",", response.Data) :
+                        "OK";
+                }
+                else
+                {
+                    responseText = $"Error: {response.ErrorMessage}";
+                }
 
                 _lblLastResponse.Text = $"Last Response: {responseText}";
-                AddLog($"Response: {responseText}");
+                AddLog($"[Response] {responseText}");
+                AddLog("---");
             }
             catch (Exception ex)
             {
-                AddLog($"Command Send Error: {ex.Message}");
+                AddLog($"[Error] Command Send Error: {ex.Message}");
             }
             finally
             {
                 _isOperationInProgress = false;
                 _btnSendCommand.Enabled = true;
             }
+        }
+
+        /// <summary>
+        /// Validate command format based on command type
+        /// 커맨드 타입에 따라 형식 검증
+        /// </summary>
+        private bool ValidateCommandFormat(string command, string parameters)
+        {
+            // Commands that require parameters
+            // 파라미터가 필수인 커맨드 목록
+            var commandsWithParams = new[] { "PW", "PN", "RPW", "RPN", "MW", "MR", "MS", "IW", "IR", "IS", "BS", "NW", "FW", "GW", "EC" };
+
+            // PW     - Switch Program No.         (프로그램 번호 필수)
+            // PN     - Change Program Name       (프로그램 번호, 이름 필수)
+            // RPW    - Change Recipe No.         (레시피 번호 필수)
+            // RPN    - Change Recipe Name        (레시피 번호, 이름 필수)
+            // MW/MR  - Write/Read Variable       (변수명 필수)
+            // MS     - Simultaneous Write        (변수명, 값 필수)
+            // IW/IR  - Integer Write/Read        (변수명 필수)
+            // IS     - Simultaneous Integer Write (변수명, 값 필수)
+            // BS     - Register Image            (이미지 번호 필수)
+            // NW     - Write Registered Image No. (이미지 번호 필수)
+            // FW     - Change Focus Screen       (스크린 번호 필수)
+            // GW     - Switch Page No.           (페이지 번호 필수)
+            // EC     - Echo                      (테스트 메시지 필수)
+
+            if (commandsWithParams.Contains(command) && string.IsNullOrEmpty(parameters))
+            {
+                return false; // 파라미터가 필요한데 없음
+            }
+
+            return true; // 유효한 형식
         }
 
         private async void Btn_Trigger_Click(object sender, EventArgs e)
@@ -313,6 +568,16 @@ namespace SW25.GUI
             {
                 var selectedCommand = _commandList[_cmbCommands.SelectedIndex];
                 _txtDescription.Text = selectedCommand.Description;
+
+                // Auto-populate example if available
+                if (!string.IsNullOrEmpty(selectedCommand.Example))
+                {
+                    _txtParameters.Text = selectedCommand.Example;
+                }
+                else
+                {
+                    _txtParameters.Clear();
+                }
             }
         }
 
@@ -423,12 +688,14 @@ namespace SW25.GUI
         public string Command { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
+        public string Example { get; set; }
 
-        public CommandInfo(string command, string name, string description)
+        public CommandInfo(string command, string name, string description, string example = "")
         {
             Command = command;
             Name = name;
             Description = description;
+            Example = example;
         }
     }
 }

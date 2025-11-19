@@ -67,7 +67,7 @@ namespace SW25.GUI
             this._txtIpAddress.Name = "_txtIpAddress";
             this._txtIpAddress.Size = new System.Drawing.Size(169, 33);
             this._txtIpAddress.TabIndex = 1;
-            this._txtIpAddress.Text = "192.168.1.100";
+            this._txtIpAddress.Text = "192.168.0.10";
             // 
             // _txtPort
             // 
@@ -76,7 +76,7 @@ namespace SW25.GUI
             this._txtPort.Name = "_txtPort";
             this._txtPort.Size = new System.Drawing.Size(123, 33);
             this._txtPort.TabIndex = 3;
-            this._txtPort.Text = "8501";
+            this._txtPort.Text = "8500";
             this._txtPort.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // _lblConnectionStatus
@@ -103,30 +103,30 @@ namespace SW25.GUI
             this._cmbCommands.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._cmbCommands.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F);
             this._cmbCommands.FormattingEnabled = true;
-            this._cmbCommands.Location = new System.Drawing.Point(148, 35);
+            this._cmbCommands.Location = new System.Drawing.Point(148, 39);
             this._cmbCommands.Name = "_cmbCommands";
-            this._cmbCommands.Size = new System.Drawing.Size(313, 33);
+            this._cmbCommands.Size = new System.Drawing.Size(737, 33);
             this._cmbCommands.TabIndex = 1;
             this._cmbCommands.SelectedIndexChanged += new System.EventHandler(this.Cmb_Commands_SelectedIndexChanged);
             // 
             // _txtParameters
             // 
             this._txtParameters.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F);
-            this._txtParameters.Location = new System.Drawing.Point(595, 37);
+            this._txtParameters.Location = new System.Drawing.Point(1023, 39);
             this._txtParameters.Name = "_txtParameters";
-            this._txtParameters.Size = new System.Drawing.Size(138, 32);
+            this._txtParameters.Size = new System.Drawing.Size(206, 32);
             this._txtParameters.TabIndex = 3;
             // 
             // _txtDescription
             // 
             this._txtDescription.BackColor = System.Drawing.Color.LightGray;
-            this._txtDescription.Font = new System.Drawing.Font("Consolas", 11F);
-            this._txtDescription.Location = new System.Drawing.Point(13, 134);
+            this._txtDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this._txtDescription.Location = new System.Drawing.Point(13, 114);
             this._txtDescription.Multiline = true;
             this._txtDescription.Name = "_txtDescription";
             this._txtDescription.ReadOnly = true;
             this._txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._txtDescription.Size = new System.Drawing.Size(725, 130);
+            this._txtDescription.Size = new System.Drawing.Size(1216, 150);
             this._txtDescription.TabIndex = 9;
             // 
             // _lblLastResponse
@@ -140,13 +140,13 @@ namespace SW25.GUI
             // 
             // _txtLog
             // 
-            this._txtLog.Font = new System.Drawing.Font("Consolas", 11F);
+            this._txtLog.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
             this._txtLog.Location = new System.Drawing.Point(13, 63);
             this._txtLog.Multiline = true;
             this._txtLog.Name = "_txtLog";
             this._txtLog.ReadOnly = true;
             this._txtLog.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._txtLog.Size = new System.Drawing.Size(725, 202);
+            this._txtLog.Size = new System.Drawing.Size(1231, 310);
             this._txtLog.TabIndex = 1;
             // 
             // panel3
@@ -174,7 +174,7 @@ namespace SW25.GUI
             this._btnDisconnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnDisconnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnDisconnect.ForeColor = System.Drawing.Color.Black;
-            this._btnDisconnect.Location = new System.Drawing.Point(746, 38);
+            this._btnDisconnect.Location = new System.Drawing.Point(1252, 35);
             this._btnDisconnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnDisconnect.Name = "_btnDisconnect";
             this._btnDisconnect.Size = new System.Drawing.Size(148, 109);
@@ -191,7 +191,7 @@ namespace SW25.GUI
             this._btnConnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnConnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnConnect.ForeColor = System.Drawing.Color.Black;
-            this._btnConnect.Location = new System.Drawing.Point(590, 38);
+            this._btnConnect.Location = new System.Drawing.Point(1096, 35);
             this._btnConnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnConnect.Name = "_btnConnect";
             this._btnConnect.Size = new System.Drawing.Size(148, 109);
@@ -240,7 +240,7 @@ namespace SW25.GUI
             this.label6.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label6.Name = "label6";
             this.label6.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label6.Size = new System.Drawing.Size(894, 32);
+            this.label6.Size = new System.Drawing.Size(1413, 32);
             this.label6.TabIndex = 520;
             this.label6.Text = "KEYENCE CONNECT SETTING";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -254,7 +254,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label5);
             this.panel1.Location = new System.Drawing.Point(10, 178);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1413, 278);
+            this.panel1.Size = new System.Drawing.Size(1413, 387);
             this.panel1.TabIndex = 526;
             // 
             // _btnClearLog
@@ -265,7 +265,7 @@ namespace SW25.GUI
             this._btnClearLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnClearLog.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnClearLog.ForeColor = System.Drawing.Color.Black;
-            this._btnClearLog.Location = new System.Drawing.Point(746, 63);
+            this._btnClearLog.Location = new System.Drawing.Point(1252, 63);
             this._btnClearLog.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnClearLog.Name = "_btnClearLog";
             this._btnClearLog.Size = new System.Drawing.Size(148, 125);
@@ -284,7 +284,7 @@ namespace SW25.GUI
             this.label5.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label5.Name = "label5";
             this.label5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label5.Size = new System.Drawing.Size(894, 32);
+            this.label5.Size = new System.Drawing.Size(1413, 32);
             this.label5.TabIndex = 520;
             this.label5.Text = "COMMUNICATION MONITOR";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -303,7 +303,7 @@ namespace SW25.GUI
             this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.label8);
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(10, 462);
+            this.panel2.Location = new System.Drawing.Point(10, 571);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1413, 278);
             this.panel2.TabIndex = 527;
@@ -316,7 +316,7 @@ namespace SW25.GUI
             this._btnResetError.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnResetError.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnResetError.ForeColor = System.Drawing.Color.Black;
-            this._btnResetError.Location = new System.Drawing.Point(746, 215);
+            this._btnResetError.Location = new System.Drawing.Point(1252, 215);
             this._btnResetError.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnResetError.Name = "_btnResetError";
             this._btnResetError.Size = new System.Drawing.Size(148, 49);
@@ -333,12 +333,12 @@ namespace SW25.GUI
             this._btnGetStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnGetStatus.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnGetStatus.ForeColor = System.Drawing.Color.Black;
-            this._btnGetStatus.Location = new System.Drawing.Point(746, 155);
+            this._btnGetStatus.Location = new System.Drawing.Point(1252, 155);
             this._btnGetStatus.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnGetStatus.Name = "_btnGetStatus";
             this._btnGetStatus.Size = new System.Drawing.Size(148, 49);
             this._btnGetStatus.TabIndex = 525;
-            this._btnGetStatus.Text = "Get Status";
+            this._btnGetStatus.Text = "Get Mode";
             this._btnGetStatus.UseVisualStyleBackColor = false;
             this._btnGetStatus.Click += new System.EventHandler(this.Btn_GetStatus_Click);
             // 
@@ -350,7 +350,7 @@ namespace SW25.GUI
             this._btnTrigger.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnTrigger.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnTrigger.ForeColor = System.Drawing.Color.Black;
-            this._btnTrigger.Location = new System.Drawing.Point(746, 96);
+            this._btnTrigger.Location = new System.Drawing.Point(1252, 96);
             this._btnTrigger.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnTrigger.Name = "_btnTrigger";
             this._btnTrigger.Size = new System.Drawing.Size(148, 49);
@@ -367,7 +367,7 @@ namespace SW25.GUI
             this._btnSendCommand.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnSendCommand.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnSendCommand.ForeColor = System.Drawing.Color.Black;
-            this._btnSendCommand.Location = new System.Drawing.Point(746, 37);
+            this._btnSendCommand.Location = new System.Drawing.Point(1252, 37);
             this._btnSendCommand.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnSendCommand.Name = "_btnSendCommand";
             this._btnSendCommand.Size = new System.Drawing.Size(148, 49);
@@ -386,7 +386,7 @@ namespace SW25.GUI
             this.label3.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label3.Name = "label3";
             this.label3.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label3.Size = new System.Drawing.Size(894, 32);
+            this.label3.Size = new System.Drawing.Size(1413, 32);
             this.label3.TabIndex = 520;
             this.label3.Text = "SEND COMMANDE";
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -397,11 +397,11 @@ namespace SW25.GUI
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label4.ForeColor = System.Drawing.Color.Black;
             this.label4.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label4.Location = new System.Drawing.Point(462, 35);
+            this.label4.Location = new System.Drawing.Point(890, 39);
             this.label4.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label4.Name = "label4";
             this.label4.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label4.Size = new System.Drawing.Size(130, 34);
+            this.label4.Size = new System.Drawing.Size(130, 32);
             this.label4.TabIndex = 519;
             this.label4.Text = "Parameter";
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -412,7 +412,7 @@ namespace SW25.GUI
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.Black;
             this.label8.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label8.Location = new System.Drawing.Point(15, 98);
+            this.label8.Location = new System.Drawing.Point(15, 77);
             this.label8.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label8.Name = "label8";
             this.label8.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
@@ -427,11 +427,11 @@ namespace SW25.GUI
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.Black;
             this.label2.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label2.Location = new System.Drawing.Point(15, 34);
+            this.label2.Location = new System.Drawing.Point(15, 39);
             this.label2.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label2.Size = new System.Drawing.Size(130, 34);
+            this.label2.Size = new System.Drawing.Size(130, 32);
             this.label2.TabIndex = 519;
             this.label2.Text = "Command";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;

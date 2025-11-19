@@ -483,7 +483,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER1_WAIT; // FmMain 화면에 표시하기 위함
                         _Log("===== MOVE WAIT START =====");
+
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -513,7 +515,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
                     {
-                        Data.CurSequence[_seq] = EManual.PICKER1_WAIT; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
                         _step++;
                     }
@@ -592,6 +593,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Pickup rail Event 시작
+                        StripMgr.SetEventStart((int)ESequence.INRAIL, (int)EStripEvent.Picker1_Pickup);
+
                         _Log("===== PICKUP RAIL START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -853,6 +857,15 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+
+                        // Inrail의 Data를 Picker1로 이동시켜온다.
+                        StripMgr.DataMove((int)ESequence.INRAIL, (int)ESequence.PICKER1);
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.PICKER1)}, InRail -> Picker1");
+
+
+                        // Pickup rail Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Picker1_Pickup);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -880,6 +893,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Place Stage1 Event 시작
+                        StripMgr.SetEventStart((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker1_PlaceStage1 : (int)EStripEvent.Picker1_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
+
                         _Log("===== PLACE STAGE START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1103,6 +1119,13 @@ namespace SW25.Sequence
                             // Data 이동
                             //
 
+                            // Place Stage Event 종료
+                            StripMgr.SetEventEnd((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker1_PlaceStage1 : (int)EStripEvent.Picker1_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
+
+                            // Picker1의 Data를 Target Stage로 이동시킨다.
+                            _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Picker1 -> Stage({nStage})");
+                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
+
                             _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
                             _step++;
                             break;
@@ -1277,9 +1300,6 @@ namespace SW25.Sequence
                     }
 
 
-
-
-
                 case STEP_FINAL:  // 정상 완료 처리
                     {
 
@@ -1294,6 +1314,8 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // 종료 Event는 데이터 이동하는 곳에서 미리 처리함.
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1306,7 +1328,7 @@ namespace SW25.Sequence
 
 
         /// <summary>
-        /// 지정한 STAGE에서 제품을 집어올린다. 
+        /// 지정한 STAGE에서 제품을 집어올린다. : 현재 사용할 일이 없다 ?
         /// </summary>
         /// <param name="nStage">0:Stage1, 1:Stage2</param>
         public void Cycle_PickupStage(int nStage)
@@ -1321,6 +1343,16 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Place Stage1 Event 시작
+                        if (nStage == Globals.STAGE_1)
+                        {
+                            StripMgr.SetEventStart((int)ESequence.STAGE1, (int)EStripEvent.Picker1_PickupStage1);            // Picker로 Stage1에서 제품을 집어올림
+                        }
+                        else
+                        {
+                            StripMgr.SetEventStart((int)ESequence.STAGE2, (int)EStripEvent.Picker1_PickupStage2);            // Picker로 Stage1에서 제품을 집어올림
+                        }
+
                         _Log("===== PICKUP STAGE START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1524,10 +1556,6 @@ namespace SW25.Sequence
                         if ( Check_Vacuum() )
                         {
 
-                            //
-                            // Data 이동
-                            //
-
                             _Log($"Detected Picker Vacuum On, Turn off stage {_nPickupStage} Vacuum");
 
                             _tmrVacuum.Restart();                                           // Stage 진공 파기 timeout 타이머 동작 시작
@@ -1560,6 +1588,24 @@ namespace SW25.Sequence
                         if ( _Func_StageEject(_nPickupStage, true, false) )
                         {
                             // Stage Table의 진공 흡착 파기 성공
+
+                            //
+                            // Data 이동
+                            //
+
+                            // Place Stage1 Event 종료
+                            if (nStage == Globals.STAGE_1)
+                            {
+                                StripMgr.SetEventEnd((int)ESequence.STAGE1, (int)EStripEvent.Picker1_PickupStage1);     // Picker로 Stage1에서 제품을 집어올림
+                                StripMgr.DataMove((int)ESequence.STAGE1, (int)_seq);                                    // Stage에서 Picker1로 데이터를 가져온다.
+                            }
+                            else
+                            {
+                                StripMgr.SetEventEnd((int)ESequence.STAGE2, (int)EStripEvent.Picker1_PickupStage2);            // Picker로 Stage1에서 제품을 집어올림
+                                StripMgr.DataMove((int)ESequence.STAGE2, (int)_seq);
+                            }
+
+                            _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Stage({nStage}) -> Picker1");
                             _step++;
                             break;
                         }
@@ -1730,6 +1776,8 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // 실물이 이동하는 시퀀스에서 이미 데이터 이동 및 event 지정을 마침
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");

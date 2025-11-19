@@ -164,7 +164,7 @@ namespace SW25.Sequence
                     // 자재 데이터가 없는 경우
 
                     // Gripper X축과 Lifter Z축의 위치가 대기 위치인가 ?
-                    if (Check_WaitPosition())
+                    if ( Check_WaitPosition() )
                     {
                         _work = _Work_WaitEmpty;                    // 자재가 존재하지않는 대기 상태로 간다.
                         _Log("[WORK] Standby -> WaitEmpty");
@@ -259,7 +259,7 @@ namespace SW25.Sequence
             if (_pSeqStage1.GetUnloadRequest() && StripMgr.IsStripExist((int)ESequence.STAGE1)          // Stage1에서는 Unload 요청
                 && _pSeqStage2.GetLoadRequest() && !StripMgr.IsStripExist((int)ESequence.STAGE2) )      // Stage2에서는 Load 요청
             {
-                _LoadComplete = false;                // Load 완료를 초기화 한다.
+                _LoadComplete = false;                      // Load 완료여부를 초기화 한다.
 
                 _nPickupStage = Globals.STAGE_1;            // Stage1에서 자재를 집어올린다.
                 _work = _Work_PickupStage;                  
@@ -290,19 +290,74 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_WaitExist()
         {
+            _myStripItem = StripMgr.GetStripItem((int)_seq);            // Strip 데이터 조회
 
-            // Strip Data가 더이상 존재하지 않는다면
-            if (!StripMgr.IsStripExist((int)_seq))
+            if ( _myStripItem == null)          // 데이터가 존재하는 않는다면 예외상황 발생
             {
-                // InRail 에서 Unloading을 마쳤다고 지정해주면
-                if (_UnloadComplete)
+                // 실제 진공흡착도 파기되었는가 ?
+                if ( !Check_Vacuum() )
                 {
-                    _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+                    // 제품이 사라졌다.
 
-                    _work = _Work_Wait;                  // 자재를 받아들이는 위치로 이동하는 곳으로 간다.
-                    _Log("[WORK] WaitEmpty -> Loading");
+                    _work = _Work_Wait;
+                    _Log($"Removed stip Exception, WaitExist -> Wait");
+                    return;
                 }
+
+                // 진공은 살아있는데, 제품 데이터가 사라졌을 경우 Alarm 처리
+                _Log($"Removed strip data, but Hold on vacuum");
+                _Error(EErr.PICKER1_DATA_MISSING_ERROR, "Removed strip data, but Hold on vacuum");
+                return;
             }
+
+
+            // Stage 2에서 Grinding 작업을 마치지 않았다면 Stage2로 보낸다.
+            if ( _myStripItem.IsEventEnd((int)EStripEvent.Picker2_PickupStage2) == false )
+            {
+                _UnloadComplete = false;                // Unload 완료를 초기화 한다.
+
+                _nPlaceStage = Globals.STAGE_2;            // Stage2로 자재를 내려놓도록 한다.
+                _work = _Work_PlaceStage;
+                _Log($"[WORK] _Work_WaitExist -> PlaceStage({_nPlaceStage})");
+                return;
+            }
+
+            // Sponge Clean 작업을 마치지 않았는가 ?
+            if ( _myStripItem.IsEventEnd((int)EStripEvent.Picker2_SpongeClean) == false )            // Picker 2로 Sponge Clean 수행
+            {
+                _nSpongeType = ESpongeType.Strip;       // Sponge를 통한 clean 작업의 종류 : 자재 clean
+                _work = _Work_SpongeClean;
+                _Log($"[WORK] _Work_WaitExist -> SpongeClean({_nSpongeType})");
+                return;
+            }
+
+            // Bottom Clean 작업을 마치지 않았는가 ?
+            if (_myStripItem.IsEventEnd((int)EStripEvent.Picker2_BottomClean) == false)            // Picker 2로 Bottom Clean 수행
+            {
+                _work = _Work_BottomClean;
+                _Log($"[WORK] _Work_WaitExist -> BottomClean");
+                return;
+            }
+
+
+            // Bottom Clean 작업을 마치지 않았는가 ?
+            if (_myStripItem.IsEventEnd((int)EStripEvent.Picker2_BottomClean) == false)            // Picker 2로 Bottom Clean 수행
+            {
+                _work = _Work_BottomClean;
+                _Log($"[WORK] _Work_WaitExist -> BottomClean");
+                return;
+            }
+
+            // Dryer에 제품이 존재하지않고, 받을 준비가 되어있는가 ?
+            if ( _pSeqDryer.GetLoadRequest() && StripMgr.IsStripExist((int)ESequence.DRYER) )
+            {
+                // Dryer에 내려 놓기전에 제품 유무를 확인하도록 한다.
+                _nCheckType = EDryerCheckType.BeforePlace;
+                _work = _Work_CheckDryer;
+                _Log($"[WORK] _Work_WaitExist -> BottomClean");
+                return;
+            }
+
         }
 
 
@@ -314,8 +369,16 @@ namespace SW25.Sequence
             Cycle_Wait();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] Wait -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 없을때 대기 상태로 간다.
+                _Log("[WORK] Wait -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -328,13 +391,20 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PickupStage()
         {
-            // _nPickupStage = Globals.STAGE_1;        // 임시로 고정
-
             Cycle_PickupStage(_nPickupStage);
+
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PickupStage({_nPickupStage}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재할때 대기 상태로 간다.
+                _Log($"[WORK] PickupStage({_nPickupStage}) -> WaitExist");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -346,13 +416,20 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_PlaceStage()
         {
-            // _nPlaceStage = Globals.STAGE_1;        // 임시로 고정
-
             Cycle_PickupStage(_nPlaceStage);
+
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PlaceStage({_nPlaceStage}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitEmpty;                        // 제품이 존재하지 않을때 대기 상태로 간다.
+                _Log($"[WORK] PlaceStage({_nPlaceStage}) -> WaitEmpty");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -366,13 +443,31 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_SpongeClean()
         {
-            // _nSpongeType = ESpongeType.Strip;           // 임시로 고정
-
             Cycle_SpongeClean(_nSpongeType);
+
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] SpongeClean({_nSpongeType}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                // 자재없이 Picker clean mode였다면 
+                if ( _nSpongeType == ESpongeType.Picker )
+                {
+                    _work = _Work_WaitEmpty;                        // 제품이 존재하지 않을때 대기 상태로 간다.
+                    _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
+                }
+                else
+                {
+                    // Dryer가 제품을 받을 수 있는 상황인재 제품을 들고 대기 하는 곳으로 간다.
+                    _work = _Work_WaitExist;                        // 제품이 존재하는 대기 상태로 간다.
+                    
+                    _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
+                }
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -387,8 +482,16 @@ namespace SW25.Sequence
             Cycle_BottomClean();
             if (_done == EDone.Finish)
             {
-                _Log("[WORK] BottomClean -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+                _work = _Work_WaitExist;                        // 제품이 존재하는 대기 상태로 간다.
+                _Log($"[WORK] BottomClean -> WaitExist");
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -400,13 +503,33 @@ namespace SW25.Sequence
         /// </summary>
         private void _Work_CheckDryer()
         {
-           //  _nCheckType = 0; // 임시로 고정
-
             Cycle_CheckDryer(_nCheckType);
+
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] CheckDryer({_nCheckType}) -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+
+                // 자재를 Dryer에 내려놓기전에 체크하여 통과하였다면
+                if (_nCheckType == EDryerCheckType.BeforePlace)
+                {
+                    _work = _Work_PlaceDryer;                        // Dryer에 제품을 내려놓는다.
+                    _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
+                }
+                else
+                {
+
+                    // Option에 따라서 Picker Clean을 수행한다.
+                    _nSpongeType = ESpongeType.Picker;                  // Picker Clean
+                    _work = _Work_SpongeClean;                          // 제품이 존재하지 않을때 대기 상태로 간다.
+                    _Log($"[WORK] SpongeClean({_nSpongeType}) -> WaitEmpty");
+                }
             }
             else if (_done == EDone.Error)
             { _work = null; }
@@ -421,15 +544,26 @@ namespace SW25.Sequence
             Cycle_PlaceDryer();
             if (_done == EDone.Finish)
             {
-                _Log($"[WORK] PlaceDryer -> Stop");
-                Stop();
+                if (State == EState.ToSTOP || State == EState.MANUAL)
+                {
+                    _Log("[WORK] To Stop -> Null");
+                    _Null();
+                    return;
+                }
+
+                // AutoRun 수행중이라면 
+
+                // Place 이후 자재 놓여진 상태를 화인하는 After checkk를 수행한다.\
+                _nCheckType = EDryerCheckType.AfterPlace;
+                _work = _Work_CheckDryer;                        // 제품이 제대로 놓여졌는지 Chceck하는 순서로 간다.
+                _Log($"[WORK] PlaceDryere -> CheckDryer({_nCheckType})");
             }
             else if (_done == EDone.Error)
             { _work = null; }
         }
 
-
         #endregion //of Work
+
 
 
         #region Cycle Sequence
@@ -652,6 +786,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Place Stage1 Event 시작
+                        StripMgr.SetEventStart((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker2_PlaceStage1 : (int)EStripEvent.Picker2_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
+
                         _Log("===== PLACE STAGE START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -875,6 +1012,13 @@ namespace SW25.Sequence
                             // Data 이동
                             //
 
+                            // Place Stage Event 종료
+                            StripMgr.SetEventEnd((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker2_PlaceStage1 : (int)EStripEvent.Picker2_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
+
+                            // Picker1의 Data를 Target Stage로 이동시킨다.
+                            _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Picker2 -> Stage({nStage})");
+                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
+
                             _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
                             _step++;
                             break;
@@ -1066,6 +1210,8 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // End Event 처리를 데이터 이동시 처리해준다.
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1093,6 +1239,16 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Pickup Stage Event 시작
+                        if (nStage == Globals.STAGE_1)
+                        {
+                            StripMgr.SetEventStart((int)ESequence.STAGE1, (int)EStripEvent.Picker2_PickupStage1);            // Picker로 Stage1에서 제품을 집어올림
+                        }
+                        else
+                        {
+                            StripMgr.SetEventStart((int)ESequence.STAGE2, (int)EStripEvent.Picker2_PickupStage2);            // Picker로 Stage1에서 제품을 집어올림
+                        }
+
                         _Log("===== PICKUP STAGE START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1296,11 +1452,6 @@ namespace SW25.Sequence
                         // Picker 진공압이 형성되었다면 정상 처리
                         if (Check_Vacuum())
                         {
-
-                            //
-                            // Data 이동
-                            //
-
                             _Log($"Detected Picker Vacuum On, Turn off stage {_nPickupStage} Vacuum");
 
                             _tmrVacuum.Restart();                                           // Stage 진공 파기 timeout 타이머 동작 시작
@@ -1333,6 +1484,25 @@ namespace SW25.Sequence
                         if (_Func_StageEject(_nPickupStage, true, false))
                         {
                             // Stage Table의 진공 흡착 파기 성공
+
+                            //
+                            // Data 이동
+                            //
+
+                            // Place Stage1 Event 종료
+                            if (nStage == Globals.STAGE_1)
+                            {
+                                StripMgr.SetEventEnd((int)ESequence.STAGE1, (int)EStripEvent.Picker2_PickupStage1);     // Picker로 Stage1에서 제품을 집어올림
+                                StripMgr.DataMove((int)ESequence.STAGE1, (int)_seq);                                    // Stage에서 Picker1로 데이터를 가져온다.
+                            }
+                            else
+                            {
+                                StripMgr.SetEventEnd((int)ESequence.STAGE2, (int)EStripEvent.Picker2_PickupStage2);            // Picker로 Stage1에서 제품을 집어올림
+                                StripMgr.DataMove((int)ESequence.STAGE2, (int)_seq);
+                            }
+
+                            _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Stage({nStage}) -> Picker2");
+
                             _step++;
                             break;
                         }
@@ -1502,6 +1672,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Pickup Stage Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker2_PickupStage1 : (int)EStripEvent.Picker2_PickupStage2);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1529,6 +1702,12 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Strip Sponge clean 시작
+                        if (nType == ESpongeType.Strip)     // 자재 clean인 경우에만 해당 자재의 clean event 지정
+                        {
+                            StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Picker2_SpongeClean);
+                        }
+
                         _Log("===== SPONGE CLEAN START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1737,6 +1916,13 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Strip Sponge clean 종료
+                        if (nType == ESpongeType.Strip)     // 자재 clean인 경우에만 해당 자재의 clean event 지정
+                        {
+                            StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Picker2_SpongeClean);
+                        }
+
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1763,6 +1949,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Bottom Clean Event 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Picker2_BottomClean);
+
                         _Log("===== BOTTOM CLEAN START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1963,6 +2152,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Bottom Clean Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Picker2_BottomClean);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1989,6 +2181,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Place Dryer 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Picker2_PlaceDryer);
+
                         _Log("===== PLACE DRYER START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -2238,6 +2433,21 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+
+
+                        // Place Dryer 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Picker2_PlaceDryer);
+
+                        //
+                        // Data 이동 : Picker2 -> Dryer
+                        // 
+                        StripMgr.DataMove((int)_seq, (int)ESequence.DRYER);
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.DRYER)}, Picker2 -> Dryer");
+
+                        // Dryer에 제품을 내려 놓은 뒤 Check를 마쳤다.
+                        _NeedAfterCheck = true;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ?
+                        _NeedPickerClean = true;      // Dryer에 제품을 내려놓은 뒤 Picker Clean이 필요한 상태인가 ?, Empty 상태일때 수행 CHeck
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -2265,7 +2475,19 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
-                        _Log("===== CHECK DRYER START =====");
+                        // IV Vision check 시작
+                        if (nType == EDryerCheckType.BeforePlace)     // 자재 clean인 경우에만 해당 자재의 clean event 지정
+                        {
+                            StripMgr.SetEventStart((int)_seq, (int)EStripEvent.Picker2_BeforeCheck);
+                            _Log("===== BEFORE CHECK DRYER START =====");
+                        }
+                        else
+                        {
+                            // Dryer로 Place 이후 After Vision check인 경우에는 이미 Dryerr로 Strip Data가 넘어간 상태이다.
+                            StripMgr.SetEventStart((int)ESequence.DRYER, (int)EStripEvent.Picker2_AfterCheck);
+                            _Log("===== AFTER CHECK DRYER START =====");
+                        }
+
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -2678,9 +2900,9 @@ namespace SW25.Sequence
 
 
                         //
-                        // Before Check OK 처리
+                        // After Check OK 처리
                         //
-
+                        _NeedAfterCheck = false;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ? -> 초기화
                         _step = STEP_FINISH;
                     }
                     break;
@@ -2689,9 +2911,22 @@ namespace SW25.Sequence
                 case STEP_FINISH:
                     {
                         _timer.Stop();
-                        _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
-                        _Log("===== CHECK DRYER FINISH =====");
+
+                        // IV Vision check 종료
+                        if (nType == EDryerCheckType.BeforePlace)     // 자재 clean인 경우에만 해당 자재의 clean event 지정
+                        {
+                            StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Picker2_BeforeCheck);
+                            _Log("===== BEFORE CHECK DRYER FINISH =====");
+                        }
+                        else
+                        {
+                            // Dryer로 Place 이후 After Vision check인 경우에는 이미 Dryerr로 Strip Data가 넘어간 상태이다.
+                            StripMgr.SetEventEnd((int)ESequence.DRYER, (int)EStripEvent.Picker2_AfterCheck);
+                            _Log("===== AFTER CHECK DRYER FINISH =====");
+                        }
+
+                        _done = EDone.Finish;
                         _step = 0;
                         break;
                     }

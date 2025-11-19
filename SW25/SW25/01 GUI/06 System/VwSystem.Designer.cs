@@ -42,6 +42,7 @@ namespace SW25.GUI
             this.rdb_Laser = new SwComponent.ExRadioButton();
             this.rdb_Tower = new SwComponent.ExRadioButton();
             this.rdb_Master = new SwComponent.ExRadioButton();
+            this.rdb_Vision = new SwComponent.ExRadioButton();
             this.btn_Save = new System.Windows.Forms.Button();
             this.rdb_Vision = new SwComponent.ExRadioButton();
             this.pnl_SubMenu.SuspendLayout();
@@ -66,6 +67,7 @@ namespace SW25.GUI
             this.pnl_SubMenu.Controls.Add(this.rdb_Probe);
             this.pnl_SubMenu.Controls.Add(this.rdb_Laser);
             this.pnl_SubMenu.Controls.Add(this.rdb_Tower);
+            this.pnl_SubMenu.Controls.Add(this.rdb_Vision);
             this.pnl_SubMenu.Controls.Add(this.rdb_Master);
             this.pnl_SubMenu.Controls.Add(this.rdb_Vision);
             this.pnl_SubMenu.Location = new System.Drawing.Point(10, 10);
@@ -289,7 +291,7 @@ namespace SW25.GUI
             this.rdb_Master.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Master.ForeColor = System.Drawing.Color.Black;
             this.rdb_Master.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Master.Location = new System.Drawing.Point(0, 540);
+            this.rdb_Master.Location = new System.Drawing.Point(0, 610);
             this.rdb_Master.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.rdb_Master.Name = "rdb_Master";
             this.rdb_Master.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -300,6 +302,33 @@ namespace SW25.GUI
             this.rdb_Master.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Master.UseVisualStyleBackColor = false;
             this.rdb_Master.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
+            // 
+            // rdb_Vision
+            // 
+            this.rdb_Vision.Appearance = System.Windows.Forms.Appearance.Button;
+            this.rdb_Vision.BackColor = System.Drawing.Color.Gray;
+            this.rdb_Vision.BorderColor = System.Drawing.Color.Black;
+            this.rdb_Vision.BorderWidth = 0;
+            this.rdb_Vision.CornerMode = SwComponent.CornerMode.Round;
+            this.rdb_Vision.CornerOption = ((SwComponent.CornerOption)((SwComponent.CornerOption.TopLeft | SwComponent.CornerOption.BottomLeft)));
+            this.rdb_Vision.CornerRadius = 5;
+            this.rdb_Vision.FlatAppearance.BorderSize = 0;
+            this.rdb_Vision.FlatAppearance.CheckedBackColor = System.Drawing.Color.White;
+            this.rdb_Vision.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.rdb_Vision.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
+            this.rdb_Vision.ForeColor = System.Drawing.Color.Black;
+            this.rdb_Vision.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.rdb_Vision.Location = new System.Drawing.Point(0, 540);
+            this.rdb_Vision.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.rdb_Vision.Name = "rdb_Vision";
+            this.rdb_Vision.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
+            this.rdb_Vision.Size = new System.Drawing.Size(150, 60);
+            this.rdb_Vision.TabIndex = 460;
+            this.rdb_Vision.TabStop = true;
+            this.rdb_Vision.Text = "VISION";
+            this.rdb_Vision.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.rdb_Vision.UseVisualStyleBackColor = false;
+            this.rdb_Vision.CheckedChanged += new System.EventHandler(this.rdb_Menu_CheckedChanged);
             // 
             // btn_Save
             // 

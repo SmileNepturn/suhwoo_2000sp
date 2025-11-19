@@ -101,5 +101,25 @@ namespace SW25.Sequence
         }
 
 
+        /// <summary>
+        /// Rail의 위치가 Loading을 대기하는 Dryer 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_WaitPosition()
+        {
+            return _IsStop(_axY2, PosSystem.Handler.OutConv_Wait_Y2);        // Rail의 위치 체크
+        }
+
+        /// <summary>
+        /// Rail의 위치가 당음 설비로 Unloading하는 위치인가 ?
+        /// </summary>
+        /// <returns></returns>
+        public bool Check_UnloadPosition()
+        {
+            return _IsStop(_axY2, PosSystem.Handler.OutConv_OutPass_Y2);        // Rail의 위치 체크
+        }
+
+
+
     }
 }

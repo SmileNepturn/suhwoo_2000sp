@@ -99,11 +99,12 @@ namespace SW25
 
             LogManager.Instance.Log(ELogType.SYSTEM, ELogLevel.INFO, $"Ver:{lbl_Ver.Text}, Virtual Mode:{Data.IsVirtual}");
 
+            StripMgr.Initialize(Enum.GetValues(typeof(ESequence)).Length);      // Strip 정보관리자 초기화, 다른 관리자보다 가장먼저 수행시켜주도록 한다.
 
             _InitConfig();
             _InitTools();
 
-            StripMgr.Initialize( Enum.GetValues(typeof(ESequence)).Length );
+
             SeqManager.Initialize();
             LampManager.Initialize();
             SwitchManager.Initialize();

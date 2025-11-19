@@ -755,11 +755,11 @@ namespace SW25
             /// <summary>
             /// A
             /// </summary>
-            MATL1_ID = 999621,
+            New_MATL1_ID = 999621,
             /// <summary>
             /// A
             /// </summary>
-            MATL2_ID = 999622,
+            New_MATL2_ID = 999622,
             /// <summary>
             /// Material Location Number
             /// </summary>
@@ -769,28 +769,28 @@ namespace SW25
             /// 
             /// 
             /// </summary>
-            Current_Loaded_Tool_1_ID = 999701,
+            //Current_Loaded_Tool_1_ID = 999701,
             /// <summary>
             /// A
             /// 
             /// 
             /// </summary>
-            Current_Loaded_Tool_2_ID = 999702,
+            //Current_Loaded_Tool_2_ID = 999702,
             /// <summary>
             /// A
             /// 
             /// Working Wheel ID
             /// </summary>
-            Wheel_Sg1_ID = 999711,
-            Wheel_Sg2_ID = 999712,
+            Current_Loaded_Wheel_Sg1_ID = 999711,
+            Current_Loaded_Wheel_Sg2_ID = 999712,
             /// <summary>
             /// A
             /// </summary>
-            Tool_Sg1_ID = 999721,
+            New_Wheel_Sg1_ID = 999721,
             /// <summary>
             /// A
             /// </summary>
-            Tool_Sg2_ID = 999722,
+            New_Wheel_Sg2_ID = 999722,
             /// <summary>
             /// A Wheel Serial Num
             /// </summary>

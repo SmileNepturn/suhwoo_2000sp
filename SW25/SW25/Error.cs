@@ -24,7 +24,7 @@ namespace SW25
         MAIN_POWER_SPINDLE_Z_OFF,
         MAIN_POWER_SPINDLE_OFF,
         MAIN_POWER_PUMP_OFF,
-        MAIN_ELECTRICAL_BOX_SMOKE_DETECT,
+        //MAIN_ELECTRICAL_BOX_SMOKE_DETECT,
 
 
         // Stage 1
@@ -84,7 +84,7 @@ namespace SW25
         STAGE2_PX_AXIS_ERROR,
         STAGE2_PZ_AXIS_ERROR,
         STAGE2_DZ_AXIS_ERROR,
-        STAGE2_VX_AXIS_ERROR,
+        //STAGE2_VX_AXIS_ERROR,
          
         STAGE2_INVALID_SEQUENCE_NUMBER,
         STAGE2_SPINDLE_ERROR,
@@ -251,6 +251,7 @@ namespace SW25
         OUT_CONV_Y2_AXIS_ERROR,             // Out Conveyor 위치 이동 Y축
         OUT_CONV_INVALID_SEQUENCE_NUMBER,   // Out Conveyor Invaild Sequence step number
 
+        OUT_CONV_DATA_MISSING_ERROR,        // Out Conveyor 상황과 자재 데이터간에 일치하지 않는다.
         OUT_CONV_DETECT_IN_ERROR,           // Out Conveyor의 In 감지 센서가 감지되고 있다. 제품이 존재한다.
         OUT_CONV_DETECT_ARRIVE_ERROR,       // Out Conveyor의 Arrive 센서가 감지되고 있다. 제품이 존재한다.
         OUT_CONV_LOADING_TIMEOUT,           // Out Conveyor의 제품 Loading 제한 시간 초과, Arrive 센서 미감지

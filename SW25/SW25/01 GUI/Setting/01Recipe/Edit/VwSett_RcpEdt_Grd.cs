@@ -76,7 +76,7 @@ namespace SW25.GUI.RecipeUI
                 Table = SwMath.ToDouble(txt_Tbl.Text),
                 Depth = SwMath.ToDouble(txt_Depth.Text),
                 Spark = SwMath.ToInt(txt_Spark.Text),
-                LoopCnt = 1, //SwMath.ToInt(txt_Loop.Text),
+                LoopCnt = SwMath.ToInt(txt_Loop.Text),
             };
         }
 

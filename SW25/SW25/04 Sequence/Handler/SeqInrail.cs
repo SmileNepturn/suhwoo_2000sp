@@ -30,15 +30,15 @@ namespace SW25.Sequence
             switch (axis)
             {
                 case EAx.IN_RAIL_Y:          // In rail 자재 폭 조절 Y축
-                    err = EErr.IN_CONV_Y1_AXIS_ERROR;
+                    err = EErr.IN_RAIL_Y_AXIS_ERROR;
                     break;
 
                 case EAx.IN_RAIL_X:          // In Rail Feeder X축
-                    err = EErr.IN_CONV_Y2_AXIS_ERROR;
+                    err = EErr.IN_RAIL_X_AXIS_ERROR;
                     break;
 
                 case EAx.IN_RAIL_Z:          // In Rail Lifter Z축
-                    err = EErr.IN_CONV_R1_AXIS_ERROR;
+                    err = EErr.IN_RAIL_Z_AXIS_ERROR;
                     break;
 
                 case EAx.IN_CONV_R1:        // In Conveyor R축 축
@@ -53,8 +53,6 @@ namespace SW25.Sequence
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
-
-
         protected override void _Error(EErr err, string txt = "")
         {
             _step = 0;
@@ -69,7 +67,6 @@ namespace SW25.Sequence
             _Log($"{err}:{txt}", ELogLevel.ERROR);
             Error.Set(err, txt);
         }
-
         protected override void _Null()
         {
             _step = 0;
@@ -766,7 +763,13 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.INRAIL_LOADING;         // InRail 제품을 받는 동작
+
+                        // Loading Event 시작
+                        StripMgr.SetEventStart((int)ESequence.INCONV, (int)EStripEvent.InRail_Loading);
+
                         _Log("===== LOADING START =====");
+
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -797,7 +800,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:
                     {
-                        Data.CurSequence[_seq] = EManual.INRAIL_MOVE_LOAD; // FmMain 화면에 표시를 위함
                         // Option에 따라 약간의 이동 명령 지령 -> 필요시 수행,
 
                         //old _MoveS(_axX, PosSystem.Handler.InRail_Ready_X + 2.0);          // Gripper를 Loading을 기다리는 위치에서 지정한 offet 만큼 전진시킨다.
@@ -916,6 +918,9 @@ namespace SW25.Sequence
 
                 case STEP_FINAL:  // 제품 Loading 완료 처리
                     {
+                        // Data를 InRail로 이동시켜온다.
+                        StripMgr.DataMove((int)ESequence.INCONV, (int)ESequence.INRAIL);
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.INRAIL)}, InConv -> InRail");
 
                         _step = STEP_FINISH;
                     }
@@ -925,6 +930,10 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+
+                        // Loading Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.InRail_Loading);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -951,6 +960,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Align Event 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.InRail_Align);
+
                         _Log("===== ALIGN START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1220,6 +1232,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Align Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.InRail_Align);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");
@@ -1368,6 +1383,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        // Barcode Read Event 시작
+                        StripMgr.SetEventStart((int)_seq, (int)EStripEvent.InRail_Barcode);
+
                         _Log("===== READ BARCODE START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -1525,6 +1543,9 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
+                        // Barcode Read Event 종료
+                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.InRail_Barcode);
+
                         _timer.Stop();
                         _done = EDone.Finish;
                         _Log($"Tact time : {_Get_TactTime()}");

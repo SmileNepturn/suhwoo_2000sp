@@ -46,6 +46,7 @@ namespace SW25
         X_MAIN_STOP_BUTTON = 1037,
         X_MAIN_RESET_BUTTON = 1038,
 
+        X_LOADER_MAIN_AIR = 1111,    // [A] Loader Main Air Press Check
 
         X_MAIN_BOX_SMOKE = 1160,     // [A] Main Box Smoke Detect Check
         X_MAIN_BOX_TEMP = 1161,     // [A] Main Box Temp 40℃ Alarm Check
@@ -366,20 +367,42 @@ namespace SW25
         #endregion
 
         #region Analog Input
-        AI_AIR1 = 5000,
-        AI_AIR2 = 5001,
-        AI_WHEEL_CLEANER_FLOW = 5002,
-        AI_TCLEANER_FLOW = 5003,
-        AI_IPG_COOLANT_FLOW = 5004,
-        AI_GRINDING_FLOW = 5005,
-        AI_SPINDLE_FLOW = 5006,
-        AI_TABLE_FLOW = 5007,
-        AI_SPINDLE_COOLANT_OUT_FLOW = 5009,
-        AI_TABLE_VACUUM1 = 5010,
-        AI_TABLE_VACUUM2 = 5011,
-        AI_WEIGHT_BALANCER_PRESSURE_DETECT = 5012,//추가
-        AI_IPG_OUTPUT1 = 5013,
-        AI_IPG_OUTPUT2 = 5014,
+        AI_Inrail_Air = 5100,
+        AI_Inrail_Vacuum = 5101,
+        AI_Inrail_Vacuum_Break = 5102,
+        AI_Loader_Air = 5103,
+        AI_Picker1_Air = 5104,
+        AI_Picker1_Vacuum = 5105,
+        AI_Picker2_Air = 5106,
+        AI_Picker2_Vacuum = 5107,
+
+        AI_Table_Vacuum = 5200,
+        AI_WHEEL_CLEANER_FLOW = 5201,
+        AI_TCLEANER_FLOW = 5202,
+        AI_IPG_COOLANT_FLOW = 5203,
+        AI_GRINDING_FLOW = 5204,
+        AI_SPINDLE_FLOW = 5205,
+        AI_TABLE_FLOW = 5206,
+        AI_SPINDLE_COOLANT_OUT_FLOW = 5207,
+        AI_TABLE_VACUUM1 = 5210,
+        AI_TABLE_VACUUM2 = 5211,
+        AI_WEIGHT_BALANCER_PRESSURE_DETECT = 5212,//추가
+        //AI_IPG_OUTPUT1 = 5013,
+        //AI_IPG_OUTPUT2 = 5014,
+
+        AI_Table2_Vacuum = 5300,
+        AI_Direct_Spray = 5301,
+        AI_TCLEANER2_FLOW = 5302,
+        AI_IPG2_COOLANT_FLOW = 5303,
+        AI_GRINDING2_FLOW = 5304,
+        AI_SPINDLE2_FLOW = 5305,
+        AI_TABLE2_FLOW = 5306,
+        AI_SPINDLE2_COOLANT_OUT_FLOW = 5307,
+        AI_TABLE2_VACUUM1 = 5310,
+        AI_TABLE2_VACUUM2 = 5311,
+        AI_WEIGHT_BALANCER_PRESSURE2_DETECT = 5312,
+
+        AI_Bottom_Flow = 5317,
         #endregion
 
 

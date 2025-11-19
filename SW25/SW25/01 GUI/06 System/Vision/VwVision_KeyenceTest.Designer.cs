@@ -174,7 +174,7 @@ namespace SW25.GUI
             this._btnDisconnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnDisconnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnDisconnect.ForeColor = System.Drawing.Color.Black;
-            this._btnDisconnect.Location = new System.Drawing.Point(1252, 35);
+            this._btnDisconnect.Location = new System.Drawing.Point(1249, 37);
             this._btnDisconnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnDisconnect.Name = "_btnDisconnect";
             this._btnDisconnect.Size = new System.Drawing.Size(148, 109);
@@ -191,7 +191,7 @@ namespace SW25.GUI
             this._btnConnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnConnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnConnect.ForeColor = System.Drawing.Color.Black;
-            this._btnConnect.Location = new System.Drawing.Point(1096, 35);
+            this._btnConnect.Location = new System.Drawing.Point(1096, 36);
             this._btnConnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnConnect.Name = "_btnConnect";
             this._btnConnect.Size = new System.Drawing.Size(148, 109);

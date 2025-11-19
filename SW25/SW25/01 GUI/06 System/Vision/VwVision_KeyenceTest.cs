@@ -19,13 +19,11 @@ namespace SW25.GUI
         private bool _isConnected = false;
         private bool _isOperationInProgress = false;
         private List<CommandInfo> _commandList;
-        private Dictionary<string, string> _commandExamples;
 
         public VwVision_KeyenceTest()
         {
             InitializeComponent();
             InitializeCommandList();
-            InitializeCommandExamples();
             InitializeKeyenceManager();
             InitializeTimer();
         }
@@ -61,7 +59,7 @@ namespace SW25.GUI
 
                 // ===== Recipe Control (레시피 제어) =====
                 new CommandInfo("RPR", "Read Recipe No.", "Read current recipe No.\nResponse: RPR,RecipeNo"),
-                new CommandInfo("RPW", "Change Recipe No.", "Change recipe No.\nParameter: RecipeNo\nExample: RPW,5", "5"),
+                new CommandInfo("RPW", "Change Recipe No.", "Change recipe No.\nParameter: RecipeNo,SaveFlag\nExample: RPW,5,1", "5,1"),
                 new CommandInfo("RPT", "Change Recipe by Name", "Change recipe by name.\nParameter: \"RecipeName\"\nExample: RPT,\"Recipe1\"", "\"Recipe1\""),
                 new CommandInfo("RPC", "Copy Recipe", "Copy recipe.\nParameter: SrcNo,DstNo\nExample: RPC,5,10", "5,10"),
                 new CommandInfo("RPD", "Delete Recipe", "Delete recipe.\nParameter: RecipeNo\nExample: RPD,10", "10"),
@@ -242,40 +240,6 @@ namespace SW25.GUI
             }
         }
 
-        private void InitializeCommandExamples()
-        {
-            _commandExamples = new Dictionary<string, string>();
-
-            // Program Control (프로그램 제어)
-            _commandExamples["PW"] = "PW,1";                                           // 프로그램 1로 전환
-            _commandExamples["PN"] = "PN,1,NewProgram";                               // 프로그램 이름을 'NewProgram'으로 변경
-
-            // Recipe Control (레시피 제어)
-            _commandExamples["RPW"] = "RPW,1";                                        // 레시피 1로 변경
-            _commandExamples["RPN"] = "RPN,1,NewRecipe";                              // 레시피 이름을 'NewRecipe'로 변경
-
-            // Data I/O - Write/Read Variable (데이터 입출력 - 변수 쓰기/읽기)
-            _commandExamples["MW"] = "MW,MyVar,100";                                  // 변수 'MyVar'에 100 저장
-            _commandExamples["MR"] = "MR,MyVar";                                      // 변수 'MyVar' 값 읽기
-            _commandExamples["MS"] = "MS,Var1,10,Var2,20";                            // Var1=10, Var2=20 동시 저장
-
-            // Data I/O - Integer Write/Read (데이터 입출력 - 정수형 쓰기/읽기)
-            _commandExamples["IW"] = "IW,IntVar,42";                                  // 정수형 변수 'IntVar'에 42 저장
-            _commandExamples["IR"] = "IR,IntVar";                                    // 정수형 변수 'IntVar' 값 읽기
-            _commandExamples["IS"] = "IS,IntVar1,10,IntVar2,20";                      // IntVar1=10, IntVar2=20 동시 저장
-
-            // Image / Registered Image (이미지 / 등록된 이미지)
-            _commandExamples["BS"] = "BS,5";                                          // 이미지 번호 5 등록
-            _commandExamples["NW"] = "NW,10";                                         // 등록된 이미지 번호를 10으로 설정
-
-            // Display Control (화면 제어)
-            _commandExamples["FW"] = "FW,1";                                          // 스크린 1로 변경
-            _commandExamples["GW"] = "GW,1";                                          // 페이지 1로 전환
-
-            // Other (기타)
-            _commandExamples["EC"] = "EC,TestMessage";                                // 에코 테스트 메시지 전송
-        }
-
         private void InitializeKeyenceManager()
         {
             // Initial manager will be created on connect
@@ -397,8 +361,8 @@ namespace SW25.GUI
                 string command = selectedCommand.Command;
                 string parameters = _txtParameters.Text.Trim();
 
-                // Build full command
-                string fullCommand = string.IsNullOrEmpty(parameters) ? command : $"{command} {parameters}";
+                // Build full command (with comma separator: "COMMAND,param1,param2...")
+                string fullCommand = string.IsNullOrEmpty(parameters) ? command : $"{command},{parameters}";
 
                 // Validate command format
                 if (!ValidateCommandFormat(command, parameters))
@@ -409,16 +373,8 @@ namespace SW25.GUI
                 AddLog($"[Command] {selectedCommand.Name} ({command})");
                 AddLog($"[Request] {fullCommand}");
 
-                // Send command directly through client
-                var client = new KeyenceEthernetClient(_txtIpAddress.Text.Trim(), int.Parse(_txtPort.Text.Trim()));
-                if (!client.IsConnected)
-                {
-                    AddLog("[Info] Connecting to device...");
-                    await client.ConnectAsync();
-                }
-
-                var response = await client.SendCommandAsync(fullCommand);
-                client.Dispose();
+                // Send command through existing connection (use _keyenceManager)
+                var response = await _keyenceManager.SendRawCommandAsync(fullCommand);
 
                 // Format response
                 // 응답 형식 지정

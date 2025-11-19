@@ -511,6 +511,8 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_WAIT; // FmMain 화면 표시를 위함
+
                         _Log("===== MOVE WAIT START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -544,7 +546,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:  // 투입 Conveyor 쪽으로 축을 이동시킨다.
                     {
-                        Data.CurSequence[_seq] = EManual.INCONV_WAIT; // FmMain 화면 표시를 위함
 
                         // 이동 명령 지령
                         _MoveF(_axY1, PosSystem.Handler.InConv_Wait_Y1);    // Rail 폭
@@ -604,7 +605,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.INCONV_LOADING; // FmMain 화면에 표시하기 위함
                         _Log("===== LOADING START =====");
+
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -636,8 +639,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1: // Conveyor 이동을 지령한다.
                     {
-
-                        Data.CurSequence[_seq] = EManual.INCONV_LOADING; // FmMain 화면에 표시하기 위함
                         // Jog 이동을 지령한다. 
 
                         _tmrLoading.Restart();        // 자재 받을때 Arrive 센서가 감지될때가지 Conveyor가동 제한 시간

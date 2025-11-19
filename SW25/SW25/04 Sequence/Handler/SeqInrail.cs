@@ -923,7 +923,7 @@ namespace SW25.Sequence
                     {
                         // Data를 InRail로 이동시켜온다.
                         StripMgr.DataMove((int)ESequence.INCONV, (int)ESequence.INRAIL);
-                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, InConv -> InRail");
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.INRAIL)}, InConv -> InRail");
 
                         _step = STEP_FINISH;
                     }

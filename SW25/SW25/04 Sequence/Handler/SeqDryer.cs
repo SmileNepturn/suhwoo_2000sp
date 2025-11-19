@@ -1022,10 +1022,14 @@ namespace SW25.Sequence
                             _Log("Pusher X-Axis move End, Out-Conveyor R-Axis Stop");
 
 
-                            //
-                            //  데이터 이동
-                            //
+                            // Send out Event 종료
+                            StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Dryer_SendOut);
 
+                            //
+                            // Data 이동 : Picker2 -> Dryer
+                            // 
+                            StripMgr.DataMove((int)_seq, (int)ESequence.OUTCONV);
+                            _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.OUTCONV)}, Dryer -> OutConveyor");
 
                             _step++;
                         }
@@ -1060,8 +1064,6 @@ namespace SW25.Sequence
 
                 case STEP_FINISH:
                     {
-                        // Send out Event 종료
-                        StripMgr.SetEventEnd((int)_seq, (int)EStripEvent.Dryer_SendOut);
 
                         _timer.Stop();
                         _done = EDone.Finish;

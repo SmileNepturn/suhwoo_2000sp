@@ -751,6 +751,7 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1 + 2:                  // 완료  데이터 처리
                     {
+
                         // Loading 요청을 Clear 한다.
                         SetLoadRequest(false);
                         SetLoadComplete(true);          // Loading을 완료하였다고 지정한다.
@@ -789,6 +790,8 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.OUTCONV_UNLOADING; //FmMain 화면에 표시하기 위함
+
                         _Log("===== SEND OUT START =====");
                         // 타이머 시작
                         _timer.Restart();
@@ -879,8 +882,17 @@ namespace SW25.Sequence
 
                 case STEP_ACTION2 + 2:
                     {
-                        Data.CurSequence[_seq] = EManual.OUTCONV_UNLOADING; //FmMain 화면에 표시하기 위함
-                        // 동작 완료 처리
+                                                                            // 동작 완료 처리
+
+                        //
+                        // Data 삭제
+                        // 
+
+                        _Log($"Strip Data Delete : {StripMgr.GetInnerID((int)ESequence.OUTCONV)}, OutConveyor -> SendOut");
+                        StripMgr.Delete((int)ESequence.OUTCONV);
+
+
+
 
                         _step = STEP_FINISH;
                     }

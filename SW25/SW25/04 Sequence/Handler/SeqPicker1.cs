@@ -483,7 +483,9 @@ namespace SW25.Sequence
 
                 case STEP_START:
                     {
+                        Data.CurSequence[_seq] = EManual.PICKER1_WAIT; // FmMain 화면에 표시하기 위함
                         _Log("===== MOVE WAIT START =====");
+
                         // 타이머 시작
                         _timer.Restart();
                         _err = EErr.NONE;
@@ -513,7 +515,6 @@ namespace SW25.Sequence
 
                 case STEP_ACTION1:          // Z축을 대기 위치로 이동시킨다.
                     {
-                        Data.CurSequence[_seq] = EManual.PICKER1_WAIT; // FmMain 화면에 표시하기 위함
                         _MoveF(_axZ, PosSystem.Handler.Picker1_Wait_Z);          // 대기위치로 상승 시킨다.
                         _step++;
                     }
@@ -859,7 +860,7 @@ namespace SW25.Sequence
 
                         // Inrail의 Data를 Picker1로 이동시켜온다.
                         StripMgr.DataMove((int)ESequence.INRAIL, (int)ESequence.PICKER1);
-                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, InRail -> Picker1");
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.PICKER1)}, InRail -> Picker1");
 
 
                         // Pickup rail Event 종료
@@ -1122,8 +1123,8 @@ namespace SW25.Sequence
                             StripMgr.SetEventEnd((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker1_PlaceStage1 : (int)EStripEvent.Picker1_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
 
                             // Picker1의 Data를 Target Stage로 이동시킨다.
-                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
                             _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Picker1 -> Stage({nStage})");
+                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
 
                             _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
                             _step++;
@@ -1605,7 +1606,6 @@ namespace SW25.Sequence
                             }
 
                             _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Stage({nStage}) -> Picker1");
-
                             _step++;
                             break;
                         }

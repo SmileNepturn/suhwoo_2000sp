@@ -1016,8 +1016,8 @@ namespace SW25.Sequence
                             StripMgr.SetEventEnd((int)_seq, (nStage == Globals.STAGE_1) ? (int)EStripEvent.Picker2_PlaceStage1 : (int)EStripEvent.Picker2_PlaceStage2);            // Picker 1에서 Stage로 제품을 내려놓음
 
                             // Picker1의 Data를 Target Stage로 이동시킨다.
-                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
                             _Log($"Strip Data Move : {StripMgr.GetInnerID((int)_seq)}, Picker2 -> Stage({nStage})");
+                            StripMgr.DataMove((int)_seq, (nStage == Globals.STAGE_1) ? (int)ESequence.STAGE1 : (int)ESequence.STAGE2);
 
                             _Func_PickerVacuum(false, false);               // 진공을 꺼준다.
                             _step++;
@@ -2441,7 +2441,8 @@ namespace SW25.Sequence
                         //
                         // Data 이동 : Picker2 -> Dryer
                         // 
-
+                        StripMgr.DataMove((int)_seq, (int)ESequence.DRYER);
+                        _Log($"Strip Data Move : {StripMgr.GetInnerID((int)ESequence.DRYER)}, Picker2 -> Dryer");
 
                         // Dryer에 제품을 내려 놓은 뒤 Check를 마쳤다.
                         _NeedAfterCheck = true;       // Dryer에 제품을 내려놓은 뒤 Vision check가 필요한 상황인가 ?

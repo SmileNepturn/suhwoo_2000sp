@@ -34,7 +34,6 @@ namespace SW25.GUI
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.rdb_DieMap = new System.Windows.Forms.RadioButton();
             this.rdb_Result = new System.Windows.Forms.RadioButton();
-            this.rdb_Lighting = new System.Windows.Forms.RadioButton();
             this.rdb_Keyence = new System.Windows.Forms.RadioButton();
             this.flowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -52,7 +51,6 @@ namespace SW25.GUI
             this.flowLayoutPanel1.BackColor = System.Drawing.Color.AntiqueWhite;
             this.flowLayoutPanel1.Controls.Add(this.rdb_DieMap);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Result);
-            this.flowLayoutPanel1.Controls.Add(this.rdb_Lighting);
             this.flowLayoutPanel1.Controls.Add(this.rdb_Keyence);
             this.flowLayoutPanel1.Location = new System.Drawing.Point(10, 10);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -105,29 +103,6 @@ namespace SW25.GUI
             this.rdb_Result.UseVisualStyleBackColor = false;
             this.rdb_Result.CheckedChanged += new System.EventHandler(this.rdb_Tab_CheckedChanged);
             // 
-            // rdb_Lighting
-            // 
-            this.rdb_Lighting.Appearance = System.Windows.Forms.Appearance.Button;
-            this.rdb_Lighting.BackColor = System.Drawing.Color.DimGray;
-            this.rdb_Lighting.Checked = true;
-            this.rdb_Lighting.FlatAppearance.BorderColor = System.Drawing.Color.Black;
-            this.rdb_Lighting.FlatAppearance.BorderSize = 0;
-            this.rdb_Lighting.FlatAppearance.CheckedBackColor = System.Drawing.Color.LightGray;
-            this.rdb_Lighting.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.rdb_Lighting.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
-            this.rdb_Lighting.ForeColor = System.Drawing.Color.Black;
-            this.rdb_Lighting.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Lighting.Location = new System.Drawing.Point(0, 174);
-            this.rdb_Lighting.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
-            this.rdb_Lighting.Name = "rdb_Lighting";
-            this.rdb_Lighting.Size = new System.Drawing.Size(120, 85);
-            this.rdb_Lighting.TabIndex = 193;
-            this.rdb_Lighting.TabStop = true;
-            this.rdb_Lighting.Text = "LIGHTING";
-            this.rdb_Lighting.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.rdb_Lighting.UseVisualStyleBackColor = false;
-            this.rdb_Lighting.CheckedChanged += new System.EventHandler(this.rdb_Tab_CheckedChanged);
-            // 
             // rdb_Keyence
             // 
             this.rdb_Keyence.Appearance = System.Windows.Forms.Appearance.Button;
@@ -140,13 +115,13 @@ namespace SW25.GUI
             this.rdb_Keyence.Font = new System.Drawing.Font("Arial Black", 11F, System.Drawing.FontStyle.Bold);
             this.rdb_Keyence.ForeColor = System.Drawing.Color.Black;
             this.rdb_Keyence.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.rdb_Keyence.Location = new System.Drawing.Point(0, 261);
+            this.rdb_Keyence.Location = new System.Drawing.Point(0, 174);
             this.rdb_Keyence.Margin = new System.Windows.Forms.Padding(0, 0, 0, 2);
             this.rdb_Keyence.Name = "rdb_Keyence";
             this.rdb_Keyence.Size = new System.Drawing.Size(120, 85);
             this.rdb_Keyence.TabIndex = 193;
             this.rdb_Keyence.TabStop = true;
-            this.rdb_Keyence.Text = "KEYENCE";
+            this.rdb_Keyence.Text = "CONTROL";
             this.rdb_Keyence.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.rdb_Keyence.UseVisualStyleBackColor = false;
             this.rdb_Keyence.CheckedChanged += new System.EventHandler(this.rdb_Tab_CheckedChanged);
@@ -167,7 +142,6 @@ namespace SW25.GUI
         #endregion
         private System.Windows.Forms.Panel pnl_View;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private System.Windows.Forms.RadioButton rdb_Lighting;
         private System.Windows.Forms.RadioButton rdb_Keyence;
         private System.Windows.Forms.RadioButton rdb_DieMap;
         private System.Windows.Forms.RadioButton rdb_Result;

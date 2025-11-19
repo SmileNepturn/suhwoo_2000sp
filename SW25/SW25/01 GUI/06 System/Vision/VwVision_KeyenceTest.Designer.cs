@@ -55,9 +55,28 @@ namespace SW25.GUI
             this.label4 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.btnLightDisconnect = new System.Windows.Forms.Button();
+            this.btnLightConnect = new System.Windows.Forms.Button();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txtLightPort = new System.Windows.Forms.TextBox();
+            this.txtLightIpAddress = new System.Windows.Forms.TextBox();
+            this.lblLightConnectionStatus = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.LightprogressBar = new System.Windows.Forms.ProgressBar();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.btn_AllOff = new System.Windows.Forms.Button();
+            this.btn_AllOn = new System.Windows.Forms.Button();
+            this.trackBar_Light = new System.Windows.Forms.TrackBar();
+            this.txt_Light_Value = new SwComponent.ExTextBox();
+            this.label16 = new System.Windows.Forms.Label();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.panel4.SuspendLayout();
+            this.panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBar_Light)).BeginInit();
             this.SuspendLayout();
             // 
             // _txtIpAddress
@@ -146,7 +165,7 @@ namespace SW25.GUI
             this._txtLog.Name = "_txtLog";
             this._txtLog.ReadOnly = true;
             this._txtLog.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._txtLog.Size = new System.Drawing.Size(1231, 310);
+            this._txtLog.Size = new System.Drawing.Size(569, 310);
             this._txtLog.TabIndex = 1;
             // 
             // panel3
@@ -163,7 +182,7 @@ namespace SW25.GUI
             this.panel3.Controls.Add(this._progressBar);
             this.panel3.Location = new System.Drawing.Point(10, 22);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1413, 150);
+            this.panel3.Size = new System.Drawing.Size(740, 150);
             this.panel3.TabIndex = 524;
             // 
             // _btnDisconnect
@@ -174,10 +193,10 @@ namespace SW25.GUI
             this._btnDisconnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnDisconnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnDisconnect.ForeColor = System.Drawing.Color.Black;
-            this._btnDisconnect.Location = new System.Drawing.Point(1249, 37);
+            this._btnDisconnect.Location = new System.Drawing.Point(582, 90);
             this._btnDisconnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnDisconnect.Name = "_btnDisconnect";
-            this._btnDisconnect.Size = new System.Drawing.Size(148, 109);
+            this._btnDisconnect.Size = new System.Drawing.Size(148, 57);
             this._btnDisconnect.TabIndex = 525;
             this._btnDisconnect.Text = "Disconnect";
             this._btnDisconnect.UseVisualStyleBackColor = false;
@@ -191,10 +210,10 @@ namespace SW25.GUI
             this._btnConnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnConnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnConnect.ForeColor = System.Drawing.Color.Black;
-            this._btnConnect.Location = new System.Drawing.Point(1096, 36);
+            this._btnConnect.Location = new System.Drawing.Point(582, 35);
             this._btnConnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnConnect.Name = "_btnConnect";
-            this._btnConnect.Size = new System.Drawing.Size(148, 109);
+            this._btnConnect.Size = new System.Drawing.Size(148, 51);
             this._btnConnect.TabIndex = 525;
             this._btnConnect.Text = "Connect";
             this._btnConnect.UseVisualStyleBackColor = false;
@@ -240,7 +259,7 @@ namespace SW25.GUI
             this.label6.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label6.Name = "label6";
             this.label6.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label6.Size = new System.Drawing.Size(1413, 32);
+            this.label6.Size = new System.Drawing.Size(740, 32);
             this.label6.TabIndex = 520;
             this.label6.Text = "KEYENCE CONNECT SETTING";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -254,7 +273,7 @@ namespace SW25.GUI
             this.panel1.Controls.Add(this.label5);
             this.panel1.Location = new System.Drawing.Point(10, 178);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1413, 387);
+            this.panel1.Size = new System.Drawing.Size(740, 387);
             this.panel1.TabIndex = 526;
             // 
             // _btnClearLog
@@ -265,7 +284,7 @@ namespace SW25.GUI
             this._btnClearLog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this._btnClearLog.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
             this._btnClearLog.ForeColor = System.Drawing.Color.Black;
-            this._btnClearLog.Location = new System.Drawing.Point(1252, 63);
+            this._btnClearLog.Location = new System.Drawing.Point(582, 63);
             this._btnClearLog.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
             this._btnClearLog.Name = "_btnClearLog";
             this._btnClearLog.Size = new System.Drawing.Size(148, 125);
@@ -284,7 +303,7 @@ namespace SW25.GUI
             this.label5.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
             this.label5.Name = "label5";
             this.label5.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
-            this.label5.Size = new System.Drawing.Size(1413, 32);
+            this.label5.Size = new System.Drawing.Size(740, 32);
             this.label5.TabIndex = 520;
             this.label5.Text = "COMMUNICATION MONITOR";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -436,12 +455,239 @@ namespace SW25.GUI
             this.label2.Text = "Command";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel4.Controls.Add(this.btnLightDisconnect);
+            this.panel4.Controls.Add(this.btnLightConnect);
+            this.panel4.Controls.Add(this.label9);
+            this.panel4.Controls.Add(this.label10);
+            this.panel4.Controls.Add(this.txtLightPort);
+            this.panel4.Controls.Add(this.txtLightIpAddress);
+            this.panel4.Controls.Add(this.lblLightConnectionStatus);
+            this.panel4.Controls.Add(this.label12);
+            this.panel4.Controls.Add(this.LightprogressBar);
+            this.panel4.Location = new System.Drawing.Point(756, 23);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(668, 150);
+            this.panel4.TabIndex = 524;
+            // 
+            // btnLightDisconnect
+            // 
+            this.btnLightDisconnect.BackColor = System.Drawing.Color.LightGray;
+            this.btnLightDisconnect.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnLightDisconnect.FlatAppearance.BorderSize = 2;
+            this.btnLightDisconnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLightDisconnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btnLightDisconnect.ForeColor = System.Drawing.Color.Black;
+            this.btnLightDisconnect.Location = new System.Drawing.Point(541, 90);
+            this.btnLightDisconnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btnLightDisconnect.Name = "btnLightDisconnect";
+            this.btnLightDisconnect.Size = new System.Drawing.Size(123, 57);
+            this.btnLightDisconnect.TabIndex = 525;
+            this.btnLightDisconnect.Text = "Disconnect";
+            this.btnLightDisconnect.UseVisualStyleBackColor = false;
+            this.btnLightDisconnect.Click += new System.EventHandler(this.BtnLightDisconnect_Click);
+            //
+            // btnLightConnect
+            // 
+            this.btnLightConnect.BackColor = System.Drawing.Color.LightGray;
+            this.btnLightConnect.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnLightConnect.FlatAppearance.BorderSize = 2;
+            this.btnLightConnect.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLightConnect.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btnLightConnect.ForeColor = System.Drawing.Color.Black;
+            this.btnLightConnect.Location = new System.Drawing.Point(540, 35);
+            this.btnLightConnect.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btnLightConnect.Name = "btnLightConnect";
+            this.btnLightConnect.Size = new System.Drawing.Size(123, 51);
+            this.btnLightConnect.TabIndex = 525;
+            this.btnLightConnect.Text = "Connect";
+            this.btnLightConnect.UseVisualStyleBackColor = false;
+            this.btnLightConnect.Click += new System.EventHandler(this.BtnLightConnect_Click);
+            //
+            // label9
+            // 
+            this.label9.BackColor = System.Drawing.Color.DarkGray;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.Black;
+            this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label9.Location = new System.Drawing.Point(296, 35);
+            this.label9.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label9.Name = "label9";
+            this.label9.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label9.Size = new System.Drawing.Size(109, 34);
+            this.label9.TabIndex = 519;
+            this.label9.Text = "Port No.";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // label10
+            // 
+            this.label10.BackColor = System.Drawing.Color.DarkGray;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label10.ForeColor = System.Drawing.Color.Black;
+            this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label10.Location = new System.Drawing.Point(13, 35);
+            this.label10.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label10.Size = new System.Drawing.Size(107, 34);
+            this.label10.TabIndex = 519;
+            this.label10.Text = "IP Address";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // txtLightPort
+            // 
+            this.txtLightPort.Font = new System.Drawing.Font("Microsoft Sans Serif", 17F);
+            this.txtLightPort.Location = new System.Drawing.Point(409, 36);
+            this.txtLightPort.Name = "txtLightPort";
+            this.txtLightPort.Size = new System.Drawing.Size(123, 33);
+            this.txtLightPort.TabIndex = 3;
+            this.txtLightPort.Text = "8500";
+            this.txtLightPort.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            // 
+            // txtLightIpAddress
+            // 
+            this.txtLightIpAddress.Font = new System.Drawing.Font("Microsoft Sans Serif", 17F);
+            this.txtLightIpAddress.Location = new System.Drawing.Point(125, 35);
+            this.txtLightIpAddress.Name = "txtLightIpAddress";
+            this.txtLightIpAddress.Size = new System.Drawing.Size(169, 33);
+            this.txtLightIpAddress.TabIndex = 1;
+            this.txtLightIpAddress.Text = "192.168.0.10";
+            // 
+            // lblLightConnectionStatus
+            // 
+            this.lblLightConnectionStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
+            this.lblLightConnectionStatus.ForeColor = System.Drawing.Color.Red;
+            this.lblLightConnectionStatus.Location = new System.Drawing.Point(15, 83);
+            this.lblLightConnectionStatus.Name = "lblLightConnectionStatus";
+            this.lblLightConnectionStatus.Size = new System.Drawing.Size(300, 20);
+            this.lblLightConnectionStatus.TabIndex = 6;
+            this.lblLightConnectionStatus.Text = "Connection Status: Not Connected";
+            // 
+            // label12
+            // 
+            this.label12.BackColor = System.Drawing.Color.DimGray;
+            this.label12.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label12.ForeColor = System.Drawing.Color.White;
+            this.label12.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label12.Location = new System.Drawing.Point(0, 0);
+            this.label12.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label12.Name = "label12";
+            this.label12.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label12.Size = new System.Drawing.Size(667, 32);
+            this.label12.TabIndex = 520;
+            this.label12.Text = "LIGHTING CONNECT SETTING";
+            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // LightprogressBar
+            // 
+            this.LightprogressBar.Location = new System.Drawing.Point(13, 115);
+            this.LightprogressBar.Name = "LightprogressBar";
+            this.LightprogressBar.Size = new System.Drawing.Size(519, 32);
+            this.LightprogressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.LightprogressBar.TabIndex = 7;
+            this.LightprogressBar.Visible = false;
+            // 
+            // panel5
+            // 
+            this.panel5.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel5.Controls.Add(this.btn_AllOff);
+            this.panel5.Controls.Add(this.btn_AllOn);
+            this.panel5.Controls.Add(this.trackBar_Light);
+            this.panel5.Controls.Add(this.txt_Light_Value);
+            this.panel5.Controls.Add(this.label16);
+            this.panel5.Location = new System.Drawing.Point(756, 179);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(668, 387);
+            this.panel5.TabIndex = 524;
+            // 
+            // btn_AllOff
+            // 
+            this.btn_AllOff.BackColor = System.Drawing.Color.LightGray;
+            this.btn_AllOff.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_AllOff.FlatAppearance.BorderSize = 2;
+            this.btn_AllOff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_AllOff.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_AllOff.ForeColor = System.Drawing.Color.Black;
+            this.btn_AllOff.Location = new System.Drawing.Point(206, 62);
+            this.btn_AllOff.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_AllOff.Name = "btn_AllOff";
+            this.btn_AllOff.Size = new System.Drawing.Size(148, 125);
+            this.btn_AllOff.TabIndex = 525;
+            this.btn_AllOff.Text = "Light Off";
+            this.btn_AllOff.UseVisualStyleBackColor = false;
+            this.btn_AllOff.Click += new System.EventHandler(this.BtnAllOff_Click);
+            //
+            // btn_AllOn
+            // 
+            this.btn_AllOn.BackColor = System.Drawing.Color.LightGray;
+            this.btn_AllOn.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btn_AllOn.FlatAppearance.BorderSize = 2;
+            this.btn_AllOn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_AllOn.Font = new System.Drawing.Font("Arial Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btn_AllOn.ForeColor = System.Drawing.Color.Black;
+            this.btn_AllOn.Location = new System.Drawing.Point(38, 62);
+            this.btn_AllOn.Margin = new System.Windows.Forms.Padding(20, 0, 0, 0);
+            this.btn_AllOn.Name = "btn_AllOn";
+            this.btn_AllOn.Size = new System.Drawing.Size(148, 125);
+            this.btn_AllOn.TabIndex = 525;
+            this.btn_AllOn.Text = "Light On";
+            this.btn_AllOn.UseVisualStyleBackColor = false;
+            this.btn_AllOn.Click += new System.EventHandler(this.BtnAllOn_Click);
+            //
+            // trackBar_Light
+            // 
+            this.trackBar_Light.Location = new System.Drawing.Point(38, 292);
+            this.trackBar_Light.Maximum = 255;
+            this.trackBar_Light.Name = "trackBar_Light";
+            this.trackBar_Light.Size = new System.Drawing.Size(445, 45);
+            this.trackBar_Light.TabIndex = 521;
+            this.trackBar_Light.TickStyle = System.Windows.Forms.TickStyle.None;
+            this.trackBar_Light.ValueChanged += new System.EventHandler(this.TrackBar_Light_ValueChanged);
+            //
+            // txt_Light_Value
+            // 
+            this.txt_Light_Value.BackColor = System.Drawing.Color.White;
+            this.txt_Light_Value.ExMax = 9999D;
+            this.txt_Light_Value.ExMin = 0D;
+            this.txt_Light_Value.ExSigned = SwComponent.ExTextBoxSign.SIGNED;
+            this.txt_Light_Value.ExType = SwComponent.ExTextBoxType.STRING;
+            this.txt_Light_Value.ExWaterMark = null;
+            this.txt_Light_Value.Font = new System.Drawing.Font("Arial", 17F, System.Drawing.FontStyle.Bold);
+            this.txt_Light_Value.IsPadEditing = false;
+            this.txt_Light_Value.IsWaterMarkSuppressed = false;
+            this.txt_Light_Value.Location = new System.Drawing.Point(540, 292);
+            this.txt_Light_Value.Name = "txt_Light_Value";
+            this.txt_Light_Value.Size = new System.Drawing.Size(91, 34);
+            this.txt_Light_Value.TabIndex = 522;
+            this.txt_Light_Value.Text = "0";
+            this.txt_Light_Value.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_Light_Value.TextChanged += new System.EventHandler(this.TxtLightValue_TextChanged);
+            //
+            // label16
+            // 
+            this.label16.BackColor = System.Drawing.Color.DimGray;
+            this.label16.Font = new System.Drawing.Font("Arial Black", 10F, System.Drawing.FontStyle.Bold);
+            this.label16.ForeColor = System.Drawing.Color.White;
+            this.label16.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label16.Location = new System.Drawing.Point(0, 0);
+            this.label16.Margin = new System.Windows.Forms.Padding(10, 2, 0, 0);
+            this.label16.Name = "label16";
+            this.label16.Padding = new System.Windows.Forms.Padding(0, 0, 5, 0);
+            this.label16.Size = new System.Drawing.Size(667, 32);
+            this.label16.TabIndex = 520;
+            this.label16.Text = "LIGHTING CONTROL";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // VwVision_KeyenceTest
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Transparent;
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
             this.Name = "VwVision_KeyenceTest";
             this.Size = new System.Drawing.Size(1450, 920);
@@ -451,6 +697,11 @@ namespace SW25.GUI
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.panel4.ResumeLayout(false);
+            this.panel4.PerformLayout();
+            this.panel5.ResumeLayout(false);
+            this.panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.trackBar_Light)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -483,5 +734,21 @@ namespace SW25.GUI
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Button btnLightDisconnect;
+        private System.Windows.Forms.Button btnLightConnect;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.TextBox txtLightPort;
+        private System.Windows.Forms.TextBox txtLightIpAddress;
+        private System.Windows.Forms.Label lblLightConnectionStatus;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.ProgressBar LightprogressBar;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.TrackBar trackBar_Light;
+        private SwComponent.ExTextBox txt_Light_Value;
+        private System.Windows.Forms.Button btn_AllOff;
+        private System.Windows.Forms.Button btn_AllOn;
     }
 }

@@ -18,7 +18,6 @@ namespace SW25.GUI
             NONE,
             DIEMAP,
             RESULT,
-            LIGHTING,
             KEYENCE,
         }
 
@@ -29,12 +28,10 @@ namespace SW25.GUI
             InitializeComponent();
 
             _viewManager = new ViewManager<EViewVision>(pnl_View);
-            _viewManager.Register(EViewVision.LIGHTING, new VwVision_Lighting());
             _viewManager.Register(EViewVision.DIEMAP, new VwVision_DieMap());
             _viewManager.Register(EViewVision.RESULT, new VwVision_Result());
             _viewManager.Register(EViewVision.KEYENCE, new VwVision_KeyenceTest());
 
-            rdb_Lighting.Tag = EViewVision.LIGHTING;
             rdb_DieMap.Tag = EViewVision.DIEMAP;
             rdb_Result.Tag = EViewVision.RESULT;
             rdb_Keyence.Tag = EViewVision.KEYENCE;

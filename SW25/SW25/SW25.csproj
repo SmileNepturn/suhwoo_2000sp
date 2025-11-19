@@ -424,7 +424,6 @@
       <DependentUpon>VwVision_Lighting.cs</DependentUpon>
     </Compile>
     <Compile Include="01 GUI\06 System\Vision\LightingSettingsForm.cs" />
-    <Compile Include="01 GUI\06 System\Vision\SimpleLightingController.cs" />
     <Compile Include="01 GUI\06 System\Vision\VwVision_DieMap.cs">
       <SubType>UserControl</SubType>
     </Compile>

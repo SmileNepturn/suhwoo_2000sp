@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using SwComponent;
 using SwTools.Vision.Keyence;
+using System.IO.Ports;
 
 namespace SW25.GUI
 {
@@ -20,12 +21,19 @@ namespace SW25.GUI
         private bool _isOperationInProgress = false;
         private List<CommandInfo> _commandList;
 
+        // Light control related fields (TCP/IP based)
+        private TcpLightingController _lightingController;
+        private TcpLightingSetting _lightingSetting;
+        private bool _isLightConnected = false;
+        private bool _isLightOperationInProgress = false;
+
         public VwVision_KeyenceTest()
         {
             InitializeComponent();
             InitializeCommandList();
             InitializeKeyenceManager();
             InitializeTimer();
+            InitializeLightingSystem();
         }
 
         private void InitializeCommandList()
@@ -602,6 +610,7 @@ namespace SW25.GUI
             {
                 _timerStatus?.Stop();
                 _keyenceManager?.Disconnect();
+                _lightingController?.Close();
             }
             catch (Exception ex)
             {
@@ -616,6 +625,7 @@ namespace SW25.GUI
                 _timerStatus?.Stop();
                 _timerStatus?.Dispose();
                 _keyenceManager?.Dispose();
+                _lightingController?.Dispose();
             }
             catch (Exception ex)
             {
@@ -636,6 +646,208 @@ namespace SW25.GUI
         public void Set()
         {
             // Set data
+        }
+
+        // ==================== Light Control Methods ====================
+
+        private void InitializeLightingSystem()
+        {
+            try
+            {
+                // Initialize TCP/IP based lighting controller
+                _lightingSetting = new TcpLightingSetting();
+                _lightingController = new TcpLightingController(_lightingSetting);
+
+                // Initialize TrackBar for light brightness control (0-100%)
+                trackBar_Light.Minimum = 0;
+                trackBar_Light.Maximum = 100;
+                trackBar_Light.Value = 0;
+                txt_Light_Value.Text = "0";
+            }
+            catch (Exception ex)
+            {
+                AddLog($"Light System Initialization Error: {ex.Message}");
+            }
+        }
+
+        private async void BtnLightConnect_Click(object sender, EventArgs e)
+        {
+            if (_isLightOperationInProgress) return;
+
+            try
+            {
+                _isLightOperationInProgress = true;
+                btnLightConnect.Enabled = false;
+                btnLightDisconnect.Enabled = false;
+                LightprogressBar.Visible = true;
+
+                string ipAddress = txtLightIpAddress.Text.Trim();
+                int port = int.Parse(txtLightPort.Text.Trim());
+
+                // TCP/IP 연결 설정
+                var settings = new TcpLightingSetting
+                {
+                    IpAddress = ipAddress,
+                    Port = port,
+                    ReadTimeout = 1000,
+                    RetryCount = 3,
+                    AutoReconnect = true,
+                    DebugMode = false
+                };
+
+                _lightingSetting = settings;
+                _lightingController = new TcpLightingController(_lightingSetting);
+
+                // TCP/IP 연결 시도
+                bool connected = await Task.Run(() => _lightingController.Open());
+
+                if (connected)
+                {
+                    _isLightConnected = true;
+                    lblLightConnectionStatus.Text = "Light Connection Status: Connected";
+                    lblLightConnectionStatus.ForeColor = Color.Green;
+                    btnLightConnect.Enabled = false;
+                    btnLightDisconnect.Enabled = true;
+
+                    AddLog($"Light TCP/IP Connection successful! ({ipAddress}:{port})");
+                }
+                else
+                {
+                    lblLightConnectionStatus.Text = $"Light Connection Status: Connection Failed";
+                    lblLightConnectionStatus.ForeColor = Color.Red;
+                    btnLightConnect.Enabled = true;
+                    AddLog($"Light Connection Failed: {_lightingController.StatusMessage}");
+                }
+            }
+            catch (Exception ex)
+            {
+                lblLightConnectionStatus.Text = $"Light Connection Status: Error - {ex.Message}";
+                lblLightConnectionStatus.ForeColor = Color.Red;
+                btnLightConnect.Enabled = true;
+                AddLog($"Light Connection Error: {ex.Message}");
+            }
+            finally
+            {
+                _isLightOperationInProgress = false;
+                LightprogressBar.Visible = false;
+            }
+        }
+
+        private void BtnLightDisconnect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _lightingController?.Close();
+                _isLightConnected = false;
+
+                lblLightConnectionStatus.Text = "Light Connection Status: Disconnected";
+                lblLightConnectionStatus.ForeColor = Color.Gray;
+                btnLightConnect.Enabled = true;
+                btnLightDisconnect.Enabled = false;
+
+                AddLog("Light Disconnected");
+            }
+            catch (Exception ex)
+            {
+                AddLog($"Light Disconnection Error: {ex.Message}");
+            }
+        }
+
+        private void BtnAllOn_Click(object sender, EventArgs e)
+        {
+            if (!_isLightConnected)
+            {
+                AddLog("Error: Light is not connected.");
+                return;
+            }
+
+            try
+            {
+                // Set brightness to maximum (100%)
+                _isLightOperationInProgress = true;
+                trackBar_Light.Value = 100;
+                txt_Light_Value.Text = "100";
+                _isLightOperationInProgress = false;
+                SetLightBrightness(100);
+                AddLog("Light turned ON (100%)");
+            }
+            catch (Exception ex)
+            {
+                AddLog($"Light On Error: {ex.Message}");
+            }
+        }
+
+        private void BtnAllOff_Click(object sender, EventArgs e)
+        {
+            if (!_isLightConnected)
+            {
+                AddLog("Error: Light is not connected.");
+                return;
+            }
+
+            try
+            {
+                // Set brightness to minimum (0%)
+                _isLightOperationInProgress = true;
+                trackBar_Light.Value = 0;
+                txt_Light_Value.Text = "0";
+                _isLightOperationInProgress = false;
+                SetLightBrightness(0);
+                AddLog("Light turned OFF (0%)");
+            }
+            catch (Exception ex)
+            {
+                AddLog($"Light Off Error: {ex.Message}");
+            }
+        }
+
+        private void TrackBar_Light_ValueChanged(object sender, EventArgs e)
+        {
+            if (!_isLightOperationInProgress)
+            {
+                txt_Light_Value.Text = trackBar_Light.Value.ToString();
+                SetLightBrightness(trackBar_Light.Value);
+            }
+        }
+
+        private void TxtLightValue_TextChanged(object sender, EventArgs e)
+        {
+            if (!_isLightOperationInProgress)
+            {
+                if (int.TryParse(txt_Light_Value.Text, out int value))
+                {
+                    if (value >= 0 && value <= 100)
+                    {
+                        _isLightOperationInProgress = true;
+                        trackBar_Light.Value = value;
+                        SetLightBrightness(value);
+                        _isLightOperationInProgress = false;
+                    }
+                }
+            }
+        }
+
+        private void SetLightBrightness(int brightness)
+        {
+            if (!_isLightConnected || _lightingController == null)
+            {
+                return;
+            }
+
+            try
+            {
+                // Channel 1 is typically used for white light brightness (0-100%)
+                bool success = _lightingController.SetChannelBrightness(1, brightness);
+
+                if (!success)
+                {
+                    AddLog($"Failed to set light brightness: {_lightingController.StatusMessage}");
+                }
+            }
+            catch (Exception ex)
+            {
+                AddLog($"Light Brightness Control Error: {ex.Message}");
+            }
         }
     }
 

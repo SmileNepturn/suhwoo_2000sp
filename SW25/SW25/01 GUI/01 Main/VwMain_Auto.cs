@@ -180,7 +180,7 @@ namespace SW25.GUI
                 pnl_Picker1.Visible = false;
                 pnl_Stage1.Visible = true;
             }
-            if (Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_OFF))
+            if (Io.Get(EIo.X_STAGE1_TABLE_VAC_VALVE_OFF)) 
             {
                 pnl_Stage1.Visible = false;
             }

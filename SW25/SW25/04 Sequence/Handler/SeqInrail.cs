@@ -30,15 +30,15 @@ namespace SW25.Sequence
             switch (axis)
             {
                 case EAx.IN_RAIL_Y:          // In rail 자재 폭 조절 Y축
-                    err = EErr.IN_CONV_Y1_AXIS_ERROR;
+                    err = EErr.IN_RAIL_Y_AXIS_ERROR;
                     break;
 
                 case EAx.IN_RAIL_X:          // In Rail Feeder X축
-                    err = EErr.IN_CONV_Y2_AXIS_ERROR;
+                    err = EErr.IN_RAIL_X_AXIS_ERROR;
                     break;
 
                 case EAx.IN_RAIL_Z:          // In Rail Lifter Z축
-                    err = EErr.IN_CONV_R1_AXIS_ERROR;
+                    err = EErr.IN_RAIL_Z_AXIS_ERROR;
                     break;
 
                 case EAx.IN_CONV_R1:        // In Conveyor R축 축
@@ -53,8 +53,6 @@ namespace SW25.Sequence
             txt = $"[{_axes[axis].GetName()}] " + txt;
             _Error(err, txt);
         }
-
-
         protected override void _Error(EErr err, string txt = "")
         {
             _step = 0;
@@ -69,7 +67,6 @@ namespace SW25.Sequence
             _Log($"{err}:{txt}", ELogLevel.ERROR);
             Error.Set(err, txt);
         }
-
         protected override void _Null()
         {
             _step = 0;

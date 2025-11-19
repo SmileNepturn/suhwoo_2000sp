@@ -669,6 +669,7 @@ namespace SW25.GUI
             this.btn_unLoading_InRail.Text = "UnLoading";
             this.btn_unLoading_InRail.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btn_unLoading_InRail.UseVisualStyleBackColor = false;
+            this.btn_unLoading_InRail.Visible = false;
             this.btn_unLoading_InRail.Click += new System.EventHandler(this.btn_Manual_Click);
             // 
             // btn_Loading_InConv

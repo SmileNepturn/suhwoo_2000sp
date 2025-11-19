@@ -2,12 +2,12 @@ Code,Name,Image,Note
 0,NONE,,
 10,MAIN_PRESSURE1_ERROR,,1. Check the main air pressure sensor 1.\n2. Make sure the air pressure valve supplying the equipment is open.
 11,MAIN_PRESSURE2_ERROR,,1. Check the main air pressure sensor 2.\n2. Make sure the air pressure valve supplying the equipment is open.
-12,MAIN_POWER_CONTROL_OFF,,"1. Check the POWER ON button on the front of the equipment.\n2. If the button is not lit, press the RESET button once and then press the POWER ON button."
+12,MAIN_POWER_CONTROL_OFF,,1. Check the POWER ON button on the front of the equipment.\n2. If the button is not lit press the RESET button once and then press the POWER ON button.
 13,MAIN_POWER_SERVO_OFF,,1. Check the power supplied to the servo driver.
 14,MAIN_POWER_SERVO_CONTROL_OFF,,1. Check the power supplied to the servo driver.
 15,MAIN_POWER_SPINDLE_Z_OFF,,1. Check the power supplied to the spindle Z-axis driver.
 16,MAIN_POWER_SPINDLE_OFF,,1. Check the power supplied to the spindle inverter.
-17,MAIN_POWER_PUMP_OFF,,"1. Check the power supplied to the pump.\n2. Also, check the power switch installed on the pump."
+17,MAIN_POWER_PUMP_OFF,,1. Check the power supplied to the pump.\n2. Also check the power switch installed on the pump.
 1000,STAGE1_ERROR,,1. An error has occurred in the STAGE1 area.\n2. Please check the STAGE1.
 1001,STAGE1_Y_AXIS_ERROR,,1. An error has occurred on the STAGE1 Y-axis.\n2. Please check the Y-axis servo driver.
 1002,STAGE1_Z_AXIS_ERROR,,1. An error has occurred on the STAGE1 Z-axis.\n2. Please check the Z-axis servo driver.
@@ -28,7 +28,7 @@ Code,Name,Image,Note
 1017,STAGE1_WHEEL_CLEANER_ERROR,,1. Wheel cleaner error on Stage 1.\n2. Please check the corresponding solenoid and water supply.
 1018,STAGE1_GRINDING_WATER_ERROR,,1. Grinding water error on Stage 1.\n2. Please check the water used for grinding.
 1019,STAGE1_TABLE_VACUUM_TIMEOUT,,1. Table vacuum timeout on Stage 1.\n2. Please check the vacuum pressure and pump condition.
-1020,STAGE1_TABLE_VACUUM_ERROR,,"1. Table vacuum error on Stage 1.\n2 Please check the strip position, vacuum pressure, and pump condition."
+1020,STAGE1_TABLE_VACUUM_ERROR,,1. Table vacuum error on Stage 1.\n2 Please check the strip position vacuum pressure and pump condition.
 1021,STAGE1_TABLE_EJECT_TIMEOUT,,1. Table eject timeout on Stage 1.\2. Please check the corresponding utility.
 1022,STAGE1_TABLE_WATER_TIMEOUT,,1. Table water timeout on Stage 1.\n2. Please check the water supply and the corresponding utility.
 1023,STAGE1_PUMP_ERROR,,1. Pump error on Stage 1.\n2. Please check the pump.
@@ -52,7 +52,7 @@ Code,Name,Image,Note
 1041,STAGE1_PUMP2_TEMP_HIGH,,1. High pump 2 temperature on Stage 1.\n2. Please check the temperature.
 1042,STAGE1_PUMP2_OVERLOAD,,1. Pump 2 overload on Stage 1.\n2. Please check the load rate.
 1043,STAGE1_BELLOWS_UP,,1. Bellows up error on Stage 1.\n2. Please check the bellows operation.
-1044,STAGE1_TS_TABLE_GAP_LIMIT_OVER,,1. Tool setter table gap limit over on Stage 1. Please check the table gap and tool setter condition.
+1044,STAGE1_TS_TABLE_GAP_LIMIT_OVER,,1. Tool setter table gap limit over on Stage 1.\n2. Please check the table gap and tool setter condition.
 2000,STAGE2_ERROR,,1. An error has occurred in the STAGE2 area.\n2. Please check the STAGE2.
 2001,STAGE2_Y_AXIS_ERROR,,1. An error has occurred on the STAGE2 Y-axis.\n2. Please check the Y-axis servo driver.
 2002,STAGE2_Z_AXIS_ERROR,,1. An error has occurred on the STAGE2 Z-axis.\n2. Please check the Z-axis servo driver.
@@ -72,7 +72,7 @@ Code,Name,Image,Note
 2017,STAGE2_WHEEL_CLEANER_ERROR,,1. Wheel cleaner error on STAGE2.\n2. Please check the corresponding solenoid and water supply.
 2018,STAGE2_GRINDING_WATER_ERROR,,1. Grinding water error on STAGE2.\n2. Please check the water used for grinding.
 2019,STAGE2_TABLE_VACUUM_TIMEOUT,,1. Table vacuum timeout on STAGE2.\n2. Please check the vacuum pressure and pump condition.
-2020,STAGE2_TABLE_VACUUM_ERROR,,"1. Table vacuum error on STAGE2.\n2 Please check the strip position, vacuum pressure, and pump condition."
+2020,STAGE2_TABLE_VACUUM_ERROR,,1. Table vacuum error on STAGE2.\n2 Please check the strip position vacuum pressure and pump condition.
 2021,STAGE2_TABLE_EJECT_TIMEOUT,,1. Table eject timeout on STAGE2.\2. Please check the corresponding utility.
 2022,STAGE2_TABLE_WATER_TIMEOUT,,1. Table water timeout on STAGE2.\n2. Please check the water supply and the corresponding utility.
 2023,STAGE2_PUMP_ERROR,,1. Pump error on STAGE2.\n2. Please check the pump.
@@ -96,7 +96,7 @@ Code,Name,Image,Note
 2041,STAGE2_PUMP2_TEMP_HIGH,,1. High pump 2 temperature on Stage 2.\n2. Please check the temperature.
 2042,STAGE2_PUMP2_OVERLOAD,,1. Pump 2 overload on Stage 2.\n2. Please check the load rate.
 2043,STAGE2_BELLOWS_UP,,1. Bellows up error on Stage 2.\n2. Please check the bellows operation.
-2044,STAGE2_TS_TABLE_GAP_LIMIT_OVER,,1. Tool setter table gap limit over on Stage 2. Please check the table gap and tool setter condition.
+2044,STAGE2_TS_TABLE_GAP_LIMIT_OVER,,1. Tool setter table gap limit over on Stage 2.\n2. Please check the table gap and tool setter condition.
 3000,IN_CONV_ERROR,,1. An error has occurred in the InConveyer area.\n2. Please check the InConveyor.
 3001,IN_CONV_R1_AXIS_ERROR,,1. An error has occurred on the InConveyer R1-axis.\n2. Please check the R1-axis servo driver.
 3002,IN_CONV_R2_AXIS_ERROR,,1. An error has occurred on the InConveyer R2-axis.\n2. Please check the R2-axis servo driver.
@@ -136,7 +136,7 @@ Code,Name,Image,Note
 5006,PICKER1_VACUUM_OFF_ERROR,,1. Vacuum release failure on Picker 1.\n2. Please check the strip condition and vacuum sensor.
 5007,PICKER1_VACUUM_DETECT_ERROR,,1. Vacuum remains ON on Picker 1 though no strip should be present.\n2. Please check the vacuum valve and sensor status.
 5008,PICKER1_VACUUM_NOT_DETECT_ERROR,,1. Vacuum is OFF on Picker 1 while a strip should be present.\n2. Please check the strip presence and vacuum signal.
-5009,PICKER1_DATA_MISSING_ERROR,,"1. Data mismatch error on Picker 1.\n2. The vacuum state of Picker 1 does not match the strip data.\n2. Please check the data consistency, confirm whether the strip is held by vacuum, and verify the strip location."
+5009,PICKER1_DATA_MISSING_ERROR,,1. Data mismatch error on Picker 1.\n2. The vacuum state of Picker 1 does not match the strip data.\n3. Please check the data consistency confirm whether the strip is held by vacuum and verify the strip location.
 5010,PICKER1_ROTATE0_ERROR,,1. 0-degree rotation failure on Picker 1.\n2. Please check the R-axis motor and position sensor.
 5011,PICKER1_ROTATE90_ERROR,,1. 90-degree rotation failure on Picker 1.\n2. Please check the R-axis motor and position sensor.
 5012,PICKER1_PICKUP_INRAIL_ERROR,,1. Failed to pick up a strip from InRail with Picker 1.\n2. Please check the strip position and vacuum suction.
@@ -153,7 +153,7 @@ Code,Name,Image,Note
 6006,PICKER2_VACUUM_OFF_ERROR,,1. Vacuum release failure on Picker 1.\n2. Please check the strip condition and vacuum sensor.
 6007,PICKER2_VACUUM_DETECT_ERROR,,1. Vacuum remains ON on Picker 2 though no strip should be present.\n2. Please check the vacuum valve and sensor status.
 6008,PICKER2_VACUUM_NOT_DETECT_ERROR,,1. Vacuum is OFF on Picker 2 while a strip should be present.\n2. Please check the strip presence and vacuum signal.
-6009,PICKER2_DATA_MISSING_ERROR,,"1. Data mismatch error on Picker 2.\n2. The vacuum state of Picker 1 does not match the strip data.\n2. Please check the data consistency, confirm whether the strip is held by vacuum, and verify the strip location."
+6009,PICKER2_DATA_MISSING_ERROR,,1. Data mismatch error on Picker 2.\n2. The vacuum state of Picker 1 does not match the strip data.\n3. Please check the data consistency confirm whether the strip is held by vacuum and verify the strip location.
 6010,PICKER2_ROTATE0_ERROR,,1. 0-degree rotation failure on Picker 2.\n2. Please check the R-axis motor and position sensor.
 6011,PICKER2_ROTATE90_ERROR,,1. 90-degree rotation failure on Picker 2.\n2. Please check the R-axis motor and position sensor.
 6012,PICKER2_PICKUP_STAGE1_ERROR,,1. Failed to pick up a strip from Stage 1 with Picker 2.\n2. Please check the strip position and vacuum suction.

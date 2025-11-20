@@ -299,6 +299,20 @@ namespace SW25.GUI
 
                     AddLog("Connection successful!");
 
+                    // 백그라운드 리스너 시작
+                    try
+                    {
+                        await _keyenceManager.Client.StartListeningAsync();
+                        AddLog("Background listener started - now monitoring for incoming data");
+
+                        // 데이터 수신 이벤트 구독
+                        _keyenceManager.Client.DataReceived += KeyenceClient_DataReceived;
+                    }
+                    catch (Exception ex)
+                    {
+                        AddLog($"Failed to start listener: {ex.Message}");
+                    }
+
                     // Check initial status after connection
                     await GetInitialStatus();
                 }
@@ -324,11 +338,1067 @@ namespace SW25.GUI
             }
         }
 
+        /// <summary>
+        /// 키엔스로부터 데이터 수신 이벤트 핸들러
+        /// 커맨드 응답과 검사 결과를 자동으로 구분하여 처리
+        /// </summary>
+        private void KeyenceClient_DataReceived(object sender, KeyenceDataReceivedEventArgs e)
+        {
+            AddLog($"[Data Received] {e.ReceivedTime:HH:mm:ss.fff} | Raw: {e.RawData}");
+
+            // UI 업데이트: 마지막 응답 표시
+            if (InvokeRequired)
+            {
+                Invoke(new Action(() =>
+                {
+                    _lblLastResponse.Text = $"Last Response: {e.RawData}";
+                }));
+            }
+            else
+            {
+                _lblLastResponse.Text = $"Last Response: {e.RawData}";
+            }
+
+            // 데이터 처리: 커맨드 응답 vs 검사 결과 구분
+            if (e.ParsedData != null && e.ParsedData.Length > 0)
+            {
+                string commandPrefix = e.ParsedData[0];
+
+                // 1. Keyence 커맨드 응답 판별
+                if (IsKeyenceCommand(commandPrefix))
+                {
+                    HandleCommandResponse(commandPrefix, e.ParsedData);
+                }
+                // 2. 그 외는 검사 결과 데이터로 처리
+                else
+                {
+                    HandleInspectionResult(e.ParsedData);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Keyence 커맨드인지 판별 (KeyenceCommands.cs의 상수들과 비교)
+        /// </summary>
+        private bool IsKeyenceCommand(string prefix)
+        {
+            // 모드 제어 명령어
+            if (prefix == "R0" || prefix == "S0" || prefix == "RM" || prefix == "RS" || prefix == "RB" || prefix == "SS")
+                return true;
+
+            // 트리거 제어 명령어
+            if (prefix == "T1" || prefix == "T2" || prefix == "T3" || prefix == "T4" || prefix == "TA" || prefix == "TE" || prefix == "TQ")
+                return true;
+
+            // 프로그램 제어 명령어
+            if (prefix == "PW" || prefix == "PR" || prefix == "PN" || prefix == "PC" || prefix == "PD" || prefix == "PM")
+                return true;
+
+            // 레시피 제어 명령어
+            if (prefix == "RPR" || prefix == "RPW" || prefix == "RPT" || prefix == "RPC" || prefix == "RPD" || prefix == "RPM" || prefix == "RPN")
+                return true;
+
+            // 데이터 입출력 - 변수 작업 명령어
+            if (prefix == "MW" || prefix == "MR" || prefix == "MS" || prefix == "MWX" || prefix == "MRX" || prefix == "MSX" ||
+                prefix == "IW" || prefix == "IR" || prefix == "IS" || prefix == "IWX" || prefix == "IRX" || prefix == "ISX" ||
+                prefix == "RP" || prefix == "WP" || prefix == "WO")
+                return true;
+
+            // 이미지/등록된 이미지 제어 명령어
+            if (prefix == "BS" || prefix == "NW" || prefix == "NR" || prefix == "NU" || prefix == "BC" || prefix == "RU" || prefix == "RI" || prefix == "WI")
+                return true;
+
+            // 에러/상태 관리 명령어
+            if (prefix == "CE" || prefix == "RE" || prefix == "RR" || prefix == "WG")
+                return true;
+
+            // 자동 캘리브레이션 명령어
+            if (prefix == "ACE" || prefix == "ACC" || prefix == "ACR" || prefix == "ACS" || prefix == "CSR")
+                return true;
+
+            // 음영 보정 명령어
+            if (prefix == "SD" || prefix == "SI" || prefix == "SE" || prefix == "SR")
+                return true;
+
+            // 화면 제어 명령어
+            if (prefix == "FW" || prefix == "FR" || prefix == "GR" || prefix == "GW" || prefix == "SC" || prefix == "FT" || prefix == "ZM" ||
+                prefix == "PMR" || prefix == "PMW" || prefix == "PRR" || prefix == "PRW" || prefix == "PV" || prefix == "FV" || prefix == "FI" ||
+                prefix == "UR" || prefix == "UW" || prefix == "VR" || prefix == "VW")
+                return true;
+
+            // 출력 제어 명령어
+            if (prefix == "OE" || prefix == "OR" || prefix == "OW" || prefix == "OPR" || prefix == "OPW" || prefix == "LE" || prefix == "LQ")
+                return true;
+
+            // 문자 라이브러리 명령어
+            if (prefix == "CA" || prefix == "CD" || prefix == "CR" || prefix == "CW" || prefix == "AT")
+                return true;
+
+            // 메뉴 제어 명령어
+            if (prefix == "DO" || prefix == "DC" || prefix == "DR" || prefix == "BU")
+                return true;
+
+            // 통계 명령어
+            if (prefix == "TC" || prefix == "TS" || prefix == "HR" || prefix == "HC" || prefix == "HE" || prefix == "HS")
+                return true;
+
+            // 타겟 분류 명령어
+            if (prefix == "CER" || prefix == "CEW" || prefix == "CLR" || prefix == "CLW" || prefix == "CL")
+                return true;
+
+            // Z 방향 측정 명령어
+            if (prefix == "CZR" || prefix == "CZW")
+                return true;
+
+            // 재검사 이미지 명령어
+            if (prefix == "BTE" || prefix == "BTC" || prefix == "BTR")
+                return true;
+
+            // 백그라운드 설정 명령어
+            if (prefix == "BPL" || prefix == "BPW")
+                return true;
+
+            // 섹션 검사 명령어
+            if (prefix == "ASI")
+                return true;
+
+            // 측정값 보정 명령어
+            if (prefix == "MCC" || prefix == "MCR" || prefix == "MCW")
+                return true;
+
+            // 외부 문자열 명령어
+            if (prefix == "STR" || prefix == "STW")
+                return true;
+
+            // 사용자 계정 관리 명령어
+            if (prefix == "UC" || prefix == "UA" || prefix == "UD" || prefix == "WH" || prefix == "PS")
+                return true;
+
+            // 날짜/시간 및 버전 명령어
+            if (prefix == "TR" || prefix == "TW" || prefix == "TZR" || prefix == "TZW" || prefix == "VI" || prefix == "TM")
+                return true;
+
+            // 유닛 테스트 명령어
+            if (prefix == "UT" || prefix == "UE" || prefix == "UQ" || prefix == "TG")
+                return true;
+
+            // CSV 가져오기/내보내기 명령어
+            if (prefix == "ECU" || prefix == "ECV" || prefix == "ICU" || prefix == "ICV")
+                return true;
+
+            // 비전 데이터베이스 명령어
+            if (prefix == "DDF" || prefix == "DSR" || prefix == "DSW")
+                return true;
+
+            // 기타 명령어
+            if (prefix == "EC" || prefix == "CC" || prefix == "LK" || prefix == "CPW" || prefix == "KY")
+                return true;
+
+            // 에러 응답 처리
+            if (prefix == "ER")
+                return true;
+
+            return false;
+        }
+
+        /// <summary>
+        /// Keyence 커맨드 응답 처리
+        /// 커맨드 종류별로 응답을 분류하여 처리
+        /// </summary>
+        private void HandleCommandResponse(string command, string[] data)
+        {
+            AddLog($"[Command Response] {command}");
+
+            switch (command)
+            {
+                // ===== Mode Control (모드 제어) =====
+                case "R0":
+                    AddLog("✓ Switched to Run Mode");
+                    break;
+                case "S0":
+                    AddLog("✓ Switched to Setup Mode");
+                    break;
+                case "RM":
+                    HandleStatusResponse(data);
+                    break;
+                case "RS":
+                    AddLog("✓ System Reset");
+                    break;
+                case "RB":
+                    AddLog("✓ System Restart");
+                    break;
+                case "SS":
+                    AddLog("✓ Settings Saved");
+                    break;
+
+                // ===== Trigger Control (트리거 제어) =====
+                case "T1":
+                    AddLog("✓ Trigger 1 Executed");
+                    break;
+                case "T2":
+                    AddLog("✓ Trigger 2 Executed");
+                    break;
+                case "T3":
+                    AddLog("✓ Trigger 3 Executed");
+                    break;
+                case "T4":
+                    AddLog("✓ Trigger 4 Executed");
+                    break;
+                case "TA":
+                    AddLog("✓ All Triggers (T1-T4) Executed");
+                    break;
+                case "TE":
+                    HandleTriggerEnableDisableResponse(data);
+                    break;
+                case "TQ":
+                    HandleTriggerAcceptanceResponse(data);
+                    break;
+
+                // ===== Program Control (프로그램 제어) =====
+                case "PW":
+                    AddLog("✓ Program Switched");
+                    break;
+                case "PR":
+                    HandleProgramReadResponse(data);
+                    break;
+                case "PN":
+                    AddLog("✓ Program Name Changed");
+                    break;
+                case "PC":
+                    AddLog("✓ Program Copied");
+                    break;
+                case "PD":
+                    AddLog("✓ Program Deleted");
+                    break;
+                case "PM":
+                    AddLog("✓ Program Moved");
+                    break;
+
+                // ===== Recipe Control (레시피 제어) =====
+                case "RPR":
+                    HandleRecipeReadResponse(data);
+                    break;
+                case "RPW":
+                    AddLog("✓ Recipe Changed");
+                    break;
+                case "RPT":
+                    AddLog("✓ Recipe Changed by Name");
+                    break;
+                case "RPC":
+                    AddLog("✓ Recipe Copied");
+                    break;
+                case "RPD":
+                    AddLog("✓ Recipe Deleted");
+                    break;
+                case "RPM":
+                    AddLog("✓ Recipe Moved");
+                    break;
+                case "RPN":
+                    AddLog("✓ Recipe Name Changed");
+                    break;
+
+                // ===== Data I/O - Variable Operations (데이터 입출력) =====
+                case "MW":
+                    AddLog("✓ Value Written to Variable");
+                    break;
+                case "MR":
+                    HandleVariableReadResponse(data);
+                    break;
+                case "MS":
+                    AddLog("✓ Simultaneous Write to Variable Completed");
+                    break;
+                case "MWX":
+                    AddLog("✓ Value Written to Array Variable");
+                    break;
+                case "MRX":
+                    HandleArrayVariableReadResponse(data);
+                    break;
+                case "MSX":
+                    AddLog("✓ Simultaneous Write to Array Variable Completed");
+                    break;
+                case "IW":
+                    AddLog("✓ Integer Written to Variable");
+                    break;
+                case "IR":
+                    HandleIntegerVariableReadResponse(data);
+                    break;
+                case "IS":
+                    AddLog("✓ Simultaneous Integer Write Completed");
+                    break;
+                case "IWX":
+                    AddLog("✓ Integer Written to Array Variable");
+                    break;
+                case "IRX":
+                    HandleIntegerArrayVariableReadResponse(data);
+                    break;
+                case "ISX":
+                    AddLog("✓ Simultaneous Integer Write to Array Completed");
+                    break;
+                case "RP":
+                    HandleTerminalVariableReadResponse(data);
+                    break;
+                case "WP":
+                    AddLog("✓ Terminal Variable Written");
+                    break;
+                case "WO":
+                    AddLog("✓ Terminal Offset Written");
+                    break;
+
+                // ===== Image Control (이미지 제어) =====
+                case "BS":
+                    AddLog("✓ Image Registered");
+                    break;
+                case "NW":
+                    AddLog("✓ Registered Image Number Written");
+                    break;
+                case "NR":
+                    HandleRegisteredImageReadResponse(data);
+                    break;
+                case "NU":
+                    AddLog("✓ Referenced Image Number Updated");
+                    break;
+                case "BC":
+                    AddLog("✓ Image Captured");
+                    break;
+                case "RU":
+                    AddLog("✓ Image Reference Updated");
+                    break;
+                case "RI":
+                    HandleImageTypeReadResponse(data);
+                    break;
+                case "WI":
+                    AddLog("✓ Image Type Changed");
+                    break;
+
+                // ===== Error / Status Management (에러/상태 관리) =====
+                case "CE":
+                    AddLog("✓ Error Cleared");
+                    break;
+                case "RE":
+                    AddLog("✓ Returned to Beginning of Flowchart");
+                    break;
+                case "RR":
+                    AddLog("✓ Position Reference Updated");
+                    break;
+                case "WG":
+                    AddLog("✓ Waiting Status Released");
+                    break;
+
+                // ===== Auto Calibration (자동 캘리브레이션) =====
+                case "ACE":
+                    AddLog("✓ Auto Calibration Execution Started");
+                    break;
+                case "ACC":
+                    AddLog("✓ Auto Calibration Cancelled");
+                    break;
+                case "ACR":
+                    HandleAutoCalibrationResultResponse(data);
+                    break;
+                case "ACS":
+                    AddLog("✓ Auto Calibration Ended");
+                    break;
+                case "CSR":
+                    HandleCalibrationStatusResponse(data);
+                    break;
+
+                // ===== Shading Correction (음영 보정) =====
+                case "SD":
+                    AddLog("✓ Shading Correction Executed");
+                    break;
+                case "SI":
+                    HandleShadingCorrectionReadResponse(data);
+                    break;
+                case "SE":
+                    AddLog("✓ Shading Correction Value Written");
+                    break;
+                case "SR":
+                    AddLog("✓ Shading Correction Reset");
+                    break;
+
+                // ===== Display Control (화면 제어) =====
+                case "FW":
+                    AddLog("✓ Focus Screen Changed");
+                    break;
+                case "FR":
+                    HandleFocusScreenReadResponse(data);
+                    break;
+                case "GR":
+                    HandlePageNumberReadResponse(data);
+                    break;
+                case "GW":
+                    AddLog("✓ Page Number Switched");
+                    break;
+                case "SC":
+                    AddLog("✓ Display Scrolled");
+                    break;
+                case "FT":
+                    AddLog("✓ Display Fitted");
+                    break;
+                case "ZM":
+                    AddLog("✓ Display Zoomed");
+                    break;
+                case "PMR":
+                    HandleProfileMeasurementReadResponse(data);
+                    break;
+                case "PMW":
+                    AddLog("✓ Profile Measurement Item Written");
+                    break;
+                case "PRR":
+                    HandleProfileResultReadResponse(data);
+                    break;
+                case "PRW":
+                    AddLog("✓ Profile Result Display Condition Written");
+                    break;
+                case "PV":
+                    AddLog("✓ Profile Displayed");
+                    break;
+                case "FV":
+                    AddLog("✓ Flowchart Display Changed");
+                    break;
+                case "FI":
+                    HandleFlowchartVisibilityResponse(data);
+                    break;
+                case "UR":
+                    HandleDisplayUnitIdReadResponse(data);
+                    break;
+                case "UW":
+                    AddLog("✓ Display Unit ID Changed");
+                    break;
+                case "VR":
+                    HandleDisplayTemplateIdReadResponse(data);
+                    break;
+                case "VW":
+                    AddLog("✓ Display Template ID Changed");
+                    break;
+
+                // ===== Output Control (출력 제어) =====
+                case "OE":
+                    AddLog("✓ Output Enable/Disable Changed");
+                    break;
+                case "OR":
+                    HandleFixedNameReadResponse(data);
+                    break;
+                case "OW":
+                    AddLog("✓ Fixed Name Changed");
+                    break;
+                case "OPR":
+                    HandleDestinationFolderReadResponse(data);
+                    break;
+                case "OPW":
+                    AddLog("✓ Destination Folder Changed");
+                    break;
+                case "LE":
+                    AddLog("✓ Modification Logging Started/Stopped");
+                    break;
+                case "LQ":
+                    HandleModificationLogStatusResponse(data);
+                    break;
+
+                // ===== Character Library (문자 라이브러리) =====
+                case "CA":
+                    AddLog("✓ Character Registered to Library");
+                    break;
+                case "CD":
+                    AddLog("✓ Character Deleted from Library");
+                    break;
+                case "CR":
+                    HandleCharacterReadResponse(data);
+                    break;
+                case "CW":
+                    AddLog("✓ Character Written");
+                    break;
+                case "AT":
+                    AddLog("✓ Automatic Tuning Completed");
+                    break;
+
+                // ===== Menu Control (메뉴 제어) =====
+                case "DO":
+                    AddLog("✓ Menu Opened");
+                    break;
+                case "DC":
+                    AddLog("✓ Menu Closed");
+                    break;
+                case "DR":
+                    HandleMenuIdReadResponse(data);
+                    break;
+                case "BU":
+                    AddLog("✓ Edit Unit Menu Opened");
+                    break;
+
+                // ===== Statistics (통계) =====
+                case "TC":
+                    AddLog("✓ Statistics Data Cleared");
+                    break;
+                case "TS":
+                    AddLog("✓ Statistical Data Saved");
+                    break;
+                case "HR":
+                    HandleArchiveStatusResponse(data);
+                    break;
+                case "HC":
+                    AddLog("✓ Archived Data Cleared");
+                    break;
+                case "HE":
+                    AddLog("✓ Archive Started/Stopped");
+                    break;
+                case "HS":
+                    AddLog("✓ Archived Data Saved");
+                    break;
+
+                // ===== Target Classification (타겟 분류) =====
+                case "CER":
+                    HandleClassificationEnabledResponse(data);
+                    break;
+                case "CEW":
+                    AddLog("✓ Classification Enabled/Disabled Changed");
+                    break;
+                case "CLR":
+                    HandleClassificationToleranceResponse(data);
+                    break;
+                case "CLW":
+                    AddLog("✓ Classification Tolerance Changed");
+                    break;
+                case "CL":
+                    AddLog("✓ Number of Lines Changed");
+                    break;
+
+                // ===== Z-direction Measurement (Z방향 측정) =====
+                case "CZR":
+                    HandleZRangeCenterReadResponse(data);
+                    break;
+                case "CZW":
+                    AddLog("✓ Z Range Center Changed");
+                    break;
+
+                // ===== Retest Images (재검사 이미지) =====
+                case "BTE":
+                    AddLog("✓ Retest Images Execution Started");
+                    break;
+                case "BTC":
+                    AddLog("✓ Retest Images Cancelled");
+                    break;
+                case "BTR":
+                    HandleRetestResultResponse(data);
+                    break;
+
+                // ===== Background Settings (백그라운드 설정) =====
+                case "BPL":
+                    AddLog("✓ Setting Loaded in Background");
+                    break;
+                case "BPW":
+                    AddLog("✓ Setting Changed in Background");
+                    break;
+
+                // ===== Sectional Inspection (섹션 검사) =====
+                case "ASI":
+                    AddLog("✓ Sectional Inspection Interrupted");
+                    break;
+
+                // ===== Measured Value Correction (측정값 보정) =====
+                case "MCC":
+                    AddLog("✓ Measured Value Before Correction Changed");
+                    break;
+                case "MCR":
+                    HandleMeasuredValueCorrectionReadResponse(data);
+                    break;
+                case "MCW":
+                    AddLog("✓ Measured Value Correction Written");
+                    break;
+
+                // ===== External Strings (외부 문자열) =====
+                case "STR":
+                    HandleExternalStringReadResponse(data);
+                    break;
+                case "STW":
+                    AddLog("✓ External String Changed");
+                    break;
+
+                // ===== User Account Management (사용자 계정 관리) =====
+                case "UC":
+                    AddLog("✓ User Login Changed");
+                    break;
+                case "UA":
+                    AddLog("✓ User Account Added");
+                    break;
+                case "UD":
+                    AddLog("✓ User Account Deleted");
+                    break;
+                case "WH":
+                    HandleUserAccountReadResponse(data);
+                    break;
+                case "PS":
+                    AddLog("✓ Password Changed");
+                    break;
+
+                // ===== Date/Time and Version (날짜/시간 및 버전) =====
+                case "TR":
+                    HandleDateTimeReadResponse(data);
+                    break;
+                case "TW":
+                    AddLog("✓ Date/Time Written");
+                    break;
+                case "TZR":
+                    HandleTimeZoneReadResponse(data);
+                    break;
+                case "TZW":
+                    AddLog("✓ Time Zone Written");
+                    break;
+                case "VI":
+                    HandleVersionInfoResponse(data);
+                    break;
+                case "TM":
+                    AddLog("✓ Timer Set");
+                    break;
+
+                // ===== Unit Test (유닛 테스트) =====
+                case "UT":
+                    AddLog("✓ Unit Test Executed");
+                    break;
+                case "UE":
+                    AddLog("✓ Unit Reset After Test");
+                    break;
+                case "UQ":
+                    HandleUnitSearchResponse(data);
+                    break;
+                case "TG":
+                    AddLog("✓ Teaching Completed");
+                    break;
+
+                // ===== CSV Import/Export (CSV 가져오기/내보내기) =====
+                case "ECU":
+                    AddLog("✓ Unit Settings CSV Exported");
+                    break;
+                case "ECV":
+                    AddLog("✓ Variable Initial Values CSV Exported");
+                    break;
+                case "ICU":
+                    AddLog("✓ Unit Settings CSV Imported");
+                    break;
+                case "ICV":
+                    AddLog("✓ Variable Initial Values CSV Imported");
+                    break;
+
+                // ===== VisionDatabase Commands (비전 데이터베이스 명령) =====
+                case "DDF":
+                    AddLog("✓ Output Image Deleted for VisionDatabase");
+                    break;
+                case "DSR":
+                    HandleDatabaseExternalStringReadResponse(data);
+                    break;
+                case "DSW":
+                    AddLog("✓ External Input String Changed for VisionDatabase");
+                    break;
+
+                // ===== Other Commands (기타 명령) =====
+                case "EC":
+                    HandleEchoResponse(data);
+                    break;
+                case "CC":
+                    AddLog("✓ Custom Instruction Executed");
+                    break;
+                case "LK":
+                    AddLog("✓ Device Input Enable/Disable Changed");
+                    break;
+                case "CPW":
+                    AddLog("✓ Capture Position Updated");
+                    break;
+                case "KY":
+                    AddLog("✓ Virtual Key Input Sent");
+                    break;
+
+                // ===== Error Response (에러 응답) =====
+                case "ER":
+                    HandleErrorResponse(data);
+                    break;
+
+                default:
+                    AddLog($"[Command] {command} (Response received)");
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 검사 결과 데이터 처리
+        /// Keyence 커맨드가 아닌 데이터는 검사 결과로 간주
+        /// </summary>
+        private void HandleInspectionResult(string[] data)
+        {
+            AddLog($"[Inspection Result] {string.Join(", ", data)}");
+
+            if (data.Length > 0)
+            {
+                // 결과 데이터 분석
+                string resultType = data[0];
+                AddLog($"  → Result Type: {resultType}");
+
+                // 추가 데이터 분석
+                if (data.Length > 1)
+                {
+                    for (int i = 1; i < data.Length; i++)
+                    {
+                        AddLog($"  → Data[{i}]: {data[i]}");
+                    }
+                }
+            }
+        }
+
+        // ===== Command Response Handlers (커맨드 응답 핸들러들) =====
+
+        private void HandleStatusResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string mode = data[1] == "0" ? "Setup Mode" : "Run Mode";
+                AddLog($"✓ Controller Status: {mode}");
+            }
+        }
+
+        private void HandleTriggerEnableDisableResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string status = data[1] == "1" ? "Enabled" : "Disabled";
+                AddLog($"✓ Trigger Input Status: {status}");
+            }
+        }
+
+        private void HandleTriggerAcceptanceResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string status = data[1] == "1" ? "Enabled" : "Disabled";
+                AddLog($"✓ Trigger Acceptance Status: {status}");
+            }
+        }
+
+        private void HandleProgramReadResponse(string[] data)
+        {
+            AddLog($"✓ Current Program: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleRecipeReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Current Recipe: {data[1]}");
+            }
+        }
+
+        private void HandleVariableReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Variable Value: {string.Join(",", data, 1, data.Length - 1)}");
+            }
+        }
+
+        private void HandleArrayVariableReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Array Variable Values: {string.Join(",", data, 1, data.Length - 1)}");
+            }
+        }
+
+        private void HandleIntegerVariableReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Integer Variable Value: {data[1]}");
+            }
+        }
+
+        private void HandleIntegerArrayVariableReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Integer Array Values: {string.Join(",", data, 1, data.Length - 1)}");
+            }
+        }
+
+        private void HandleTerminalVariableReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Terminal Variable: {string.Join(",", data, 1, data.Length - 1)}");
+            }
+        }
+
+        private void HandleRegisteredImageReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Registered Image Number: {data[1]}");
+            }
+        }
+
+        private void HandleImageTypeReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Image Type: {data[1]}");
+            }
+        }
+
+        private void HandleAutoCalibrationResultResponse(string[] data)
+        {
+            AddLog($"✓ Calibration Result: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleCalibrationStatusResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Calibration Status: {data[1]}");
+            }
+        }
+
+        private void HandleShadingCorrectionReadResponse(string[] data)
+        {
+            AddLog($"✓ Shading Correction Data: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleFocusScreenReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Focus Screen Number: {data[1]}");
+            }
+        }
+
+        private void HandlePageNumberReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Current Page Number: {data[1]}");
+            }
+        }
+
+        private void HandleProfileMeasurementReadResponse(string[] data)
+        {
+            AddLog($"✓ Profile Measurement Item: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleProfileResultReadResponse(string[] data)
+        {
+            AddLog($"✓ Profile Result Display Condition: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleFlowchartVisibilityResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string visibility = data[1] == "1" ? "Visible" : "Hidden";
+                AddLog($"✓ Flowchart Visibility: {visibility}");
+            }
+        }
+
+        private void HandleDisplayUnitIdReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Display Unit ID: {data[1]}");
+            }
+        }
+
+        private void HandleDisplayTemplateIdReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Display Template ID: {data[1]}");
+            }
+        }
+
+        private void HandleFixedNameReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Fixed Name: {data[1]}");
+            }
+        }
+
+        private void HandleDestinationFolderReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Destination Folder: {data[1]}");
+            }
+        }
+
+        private void HandleModificationLogStatusResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string status = data[1] == "1" ? "Active" : "Inactive";
+                AddLog($"✓ Modification Logging Status: {status}");
+            }
+        }
+
+        private void HandleCharacterReadResponse(string[] data)
+        {
+            AddLog($"✓ Character Data: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleMenuIdReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Menu ID: {data[1]}");
+            }
+        }
+
+        private void HandleArchiveStatusResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Archive Status: {data[1]}");
+            }
+        }
+
+        private void HandleClassificationEnabledResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string status = data[1] == "1" ? "Enabled" : "Disabled";
+                AddLog($"✓ Classification Enabled: {status}");
+            }
+        }
+
+        private void HandleClassificationToleranceResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Classification Tolerance: {data[1]}");
+            }
+        }
+
+        private void HandleZRangeCenterReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Z Range Center: {data[1]}");
+            }
+        }
+
+        private void HandleRetestResultResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Retest Result: {data[1]}");
+            }
+        }
+
+        private void HandleMeasuredValueCorrectionReadResponse(string[] data)
+        {
+            AddLog($"✓ Measured Value Correction: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleExternalStringReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ External String: {data[1]}");
+            }
+        }
+
+        private void HandleUserAccountReadResponse(string[] data)
+        {
+            AddLog($"✓ User Account: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleDateTimeReadResponse(string[] data)
+        {
+            if (data.Length >= 7)
+            {
+                AddLog($"✓ Date/Time: {data[1]}-{data[2]}-{data[3]} {data[4]}:{data[5]}:{data[6]}");
+            }
+        }
+
+        private void HandleTimeZoneReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Time Zone: {data[1]}");
+            }
+        }
+
+        private void HandleVersionInfoResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Version: {data[1]}");
+            }
+        }
+
+        private void HandleUnitSearchResponse(string[] data)
+        {
+            AddLog($"✓ Unit Search Result: {string.Join(",", data, 1, data.Length - 1)}");
+        }
+
+        private void HandleDatabaseExternalStringReadResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Database External String: {data[1]}");
+            }
+        }
+
+        private void HandleEchoResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                AddLog($"✓ Echo Response: {string.Join(",", data, 1, data.Length - 1)}");
+            }
+        }
+
+        private void HandleErrorResponse(string[] data)
+        {
+            if (data.Length >= 2)
+            {
+                string errorCode = data[2];
+                string errorMessage = GetErrorMessage(errorCode);
+                AddLog($"✗ Error [{errorCode}]: {errorMessage}");
+
+                if (data.Length >= 3)
+                {
+                    AddLog($"  → Additional Error Info: {data[2]}");
+                }
+            }
+        }
+
+        private string GetErrorMessage(string errorCode)
+        {
+            switch (errorCode)
+            {
+                case "02":
+                    return "Command error (The received command is invalid)";
+                case "03":
+                    return "Command action disabled (The received command cannot work)";
+                case "22":
+                    return "Parameter error (The number of parameters is invalid)";
+                case "80":
+                    return "Password error (The specified password does not match)";
+                case "81":
+                    return "Command acceptance disabled (The command was received while the device cannot accept it)";
+                case "91":
+                    return "Timeout error";
+                default:
+                    return $"Unknown error code: {errorCode}";
+            }
+        }
+
         private void Btn_Disconnect_Click(object sender, EventArgs e)
         {
             try
             {
                 _timerStatus.Stop();
+
+                // 리스너 정지
+                if (_keyenceManager?.Client != null)
+                {
+                    _keyenceManager.Client.DataReceived -= KeyenceClient_DataReceived;
+                }
+
                 _keyenceManager?.Disconnect();
                 _isConnected = false;
 
@@ -382,25 +1452,18 @@ namespace SW25.GUI
                 AddLog($"[Request] {fullCommand}");
 
                 // Send command through existing connection (use _keyenceManager)
-                var response = await _keyenceManager.SendRawCommandAsync(fullCommand);
+                bool sent = await _keyenceManager.SendRawCommandAsync(fullCommand);
 
-                // Format response
-                // 응답 형식 지정
-                string responseText;
-                if (response.IsSuccess)
+                if (sent)
                 {
-                    // response.Data is string[], use Length instead of Count
-                    responseText = (response.Data != null && response.Data.Length > 0) ?
-                        string.Join(",", response.Data) :
-                        "OK";
+                    AddLog($"[Status] Command sent successfully. Waiting for response...");
+                    _lblLastResponse.Text = "Last Response: (waiting...)";
                 }
                 else
                 {
-                    responseText = $"Error: {response.ErrorMessage}";
+                    _lblLastResponse.Text = $"Last Response: Error - {_keyenceManager.StatusMessage}";
+                    AddLog($"[Error] {_keyenceManager.StatusMessage}");
                 }
-
-                _lblLastResponse.Text = $"Last Response: {responseText}";
-                AddLog($"[Response] {responseText}");
                 AddLog("---");
             }
             catch (Exception ex)
@@ -482,8 +1545,15 @@ namespace SW25.GUI
                 _btnGetStatus.Enabled = false;
 
                 AddLog("Getting Status...");
-                string status = await _keyenceManager.GetControllerStatusAsync();
-                AddLog($"Controller Status: {status}");
+                bool sent = await _keyenceManager.GetControllerStatusAsync();
+                if (sent)
+                {
+                    AddLog("Controller status request sent, waiting for response...");
+                }
+                else
+                {
+                    AddLog($"Status Query Error: {_keyenceManager.StatusMessage}");
+                }
             }
             catch (Exception ex)
             {
@@ -574,8 +1644,15 @@ namespace SW25.GUI
         {
             try
             {
-                string status = await _keyenceManager.GetControllerStatusAsync();
-                AddLog($"Initial Status: {status}");
+                bool sent = await _keyenceManager.GetControllerStatusAsync();
+                if (sent)
+                {
+                    AddLog($"Initial status request sent, waiting for response...");
+                }
+                else
+                {
+                    AddLog($"Initial Status Check Error: {_keyenceManager.StatusMessage}");
+                }
             }
             catch (Exception ex)
             {

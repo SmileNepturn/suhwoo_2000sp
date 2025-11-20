@@ -1,11 +1,23 @@
 using System;
+using System.IO;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Concurrent;
 
 namespace SwTools.Vision.Keyence
 {
+    /// <summary>
+    /// 키엔스로부터 수신한 데이터를 나타내는 이벤트 인자
+    /// </summary>
+    public class KeyenceDataReceivedEventArgs : EventArgs
+    {
+        public string RawData { get; set; }
+        public DateTime ReceivedTime { get; set; }
+        public string[] ParsedData { get; set; }
+    }
+
     public class KeyenceResponse
     {
         public bool IsSuccess { get; set; }
@@ -25,6 +37,16 @@ namespace SwTools.Vision.Keyence
         private readonly int port;
         private readonly int timeout;
 
+        // 백그라운드 리스너 관련
+        private Task listeningTask;
+        private CancellationTokenSource listeningCts;
+        private bool isListening = false;
+
+        /// <summary>
+        /// 키엔스로부터 데이터가 수신되었을 때 발생하는 이벤트
+        /// </summary>
+        public event EventHandler<KeyenceDataReceivedEventArgs> DataReceived;
+
         public KeyenceEthernetClient(string ipAddress, int port = 8501, int timeout = 5000)
         {
             this.ipAddress = ipAddress;
@@ -33,6 +55,7 @@ namespace SwTools.Vision.Keyence
         }
 
         public bool IsConnected => isConnected && tcpClient?.Connected == true;
+        public bool IsListening => isListening;
 
         public async Task<bool> ConnectAsync()
         {
@@ -81,10 +104,36 @@ namespace SwTools.Vision.Keyence
             }
         }
 
+        public async Task StopListeningAsync()
+        {
+            if (isListening)
+            {
+                isListening = false;
+                listeningCts?.Cancel();
+
+                try
+                {
+                    if (listeningTask != null)
+                        await listeningTask;
+                }
+                catch (OperationCanceledException)
+                {
+                    // Expected when cancellation is requested
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error stopping listener: {ex.Message}");
+                }
+            }
+        }
+
         public void Disconnect()
         {
             try
             {
+                // 먼저 리스너 중지
+                StopListeningAsync().Wait();
+
                 stream?.Close();
                 tcpClient?.Close();
             }
@@ -98,25 +147,27 @@ namespace SwTools.Vision.Keyence
             }
         }
 
-        public async Task<KeyenceResponse> SendCommandAsync(string command)
+        /// <summary>
+        /// 명령을 전송만 함. 응답은 DataReceived 이벤트로 수신
+        /// 리스닝이 반드시 시작되어 있어야 함
+        /// </summary>
+        public async Task SendCommandAsync(string command)
         {
             if (!IsConnected)
                 throw new InvalidOperationException("Not connected to Keyence controller");
+
+            if (!IsListening)
+                throw new InvalidOperationException("Listener is not started. Call StartListeningAsync() first.");
 
             try
             {
                 byte[] data = Encoding.ASCII.GetBytes(command + "\r\n");
                 await stream.WriteAsync(data, 0, data.Length);
-
-                byte[] buffer = new byte[1024];
-                int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length);
-
-                string response = Encoding.ASCII.GetString(buffer, 0, bytesRead);
-                return ParseResponse(response.Trim());
+                Console.WriteLine($"Command sent: {command}");
             }
             catch (Exception ex)
             {
-                throw new Exception($"Command execution failed: {ex.Message}");
+                throw new Exception($"Command send failed: {ex.Message}");
             }
         }
 
@@ -157,7 +208,7 @@ namespace SwTools.Vision.Keyence
                 case 03:
                     return "Command action disabled (The received command cannot work)";
                 case 22:
-                    return "Parameter error (The value of parameter data or the number of data pieces is outside the range)";
+                    return "Parameter error (The number of parameters is invalid)";
                 case 80:
                     return "Password error (The specified password does not match)";
                 case 81:
@@ -172,204 +223,348 @@ namespace SwTools.Vision.Keyence
         /// <summary>
         /// Read Data - NOTE: RD command is not part of standard Keyence XG-X TCP/IP commands.
         /// This may be for legacy/custom protocol. Use ReadVariableAsync() for standard variable reading.
+        /// 응답은 DataReceived 이벤트로 수신됨
         /// </summary>
         [Obsolete("RD is not a standard XG-X TCP/IP command. Use ReadVariableAsync() instead.")]
-        public async Task<string> ReadDataAsync(string deviceName)
+        public async Task ReadDataAsync(string deviceName)
         {
             string command = $"RD {deviceName}";
-            var response = await SendCommandAsync(command);
-            return response.IsSuccess ? response.Data[0] : throw new Exception(response.ErrorMessage);
+            await SendCommandAsync(command);
         }
 
         /// <summary>
         /// Write Data - NOTE: WR command is not part of standard Keyence XG-X TCP/IP commands.
         /// This may be for legacy/custom protocol. Use WriteVariableAsync() for standard variable writing.
+        /// 응답은 DataReceived 이벤트로 수신됨
         /// </summary>
         [Obsolete("WR is not a standard XG-X TCP/IP command. Use WriteVariableAsync() instead.")]
-        public async Task<bool> WriteDataAsync(string deviceName, object value)
+        public async Task WriteDataAsync(string deviceName, object value)
         {
             string command = $"WR {deviceName} {value}";
-            var response = await SendCommandAsync(command);
-            return response.IsSuccess;
+            await SendCommandAsync(command);
         }
 
-        public async Task<string[]> ReadMultipleDataAsync(string[] deviceNames)
+        public async Task ReadMultipleDataAsync(string[] deviceNames)
         {
-            string[] results = new string[deviceNames.Length];
-
             for (int i = 0; i < deviceNames.Length; i++)
             {
-                results[i] = await ReadDataAsync(deviceNames[i]);
+                await ReadDataAsync(deviceNames[i]);
             }
-
-            return results;
         }
 
-        public async Task<bool> WriteMultipleDataAsync(string[] deviceNames, object[] values)
+        public async Task WriteMultipleDataAsync(string[] deviceNames, object[] values)
         {
             if (deviceNames.Length != values.Length)
                 throw new ArgumentException("Device names and values arrays must have same length");
 
-            bool allSuccess = true;
-
             for (int i = 0; i < deviceNames.Length; i++)
             {
-                bool success = await WriteDataAsync(deviceNames[i], values[i]);
-                allSuccess &= success;
+                await WriteDataAsync(deviceNames[i], values[i]);
             }
-
-            return allSuccess;
         }
 
-        public async Task<string> GetControllerStatusAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task GetControllerStatusAsync()
         {
-            var response = await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
-            return response.IsSuccess ? response.Data[0] : throw new Exception(response.ErrorMessage);
+            await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
         }
 
-        public async Task<bool> SetControllerModeAsync(string mode)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task SetControllerModeAsync(string mode)
         {
             // Deprecated: Use SwitchToRunModeAsync() or SwitchToSetupModeAsync() instead
             string command = mode.ToUpper() == "RUN" ? KeyenceCommands.SWITCH_RUN_MODE : KeyenceCommands.SWITCH_SETUP_MODE;
-            var response = await SendCommandAsync(command);
-            return response.IsSuccess;
+            await SendCommandAsync(command);
         }
 
-        public async Task<KeyenceResponse> ExecuteAutoCalibrationAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ExecuteAutoCalibrationAsync()
         {
             // Execute Auto Calibration (자동 캘리브레이션 실행)
-            return await SendCommandAsync(KeyenceCommands.EXECUTE_AUTO_CALIBRATION);
+            await SendCommandAsync(KeyenceCommands.EXECUTE_AUTO_CALIBRATION);
         }
 
-        public async Task<KeyenceResponse> CancelAutoCalibrationAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task CancelAutoCalibrationAsync()
         {
             // Cancel Auto Calibration (자동 캘리브레이션 취소)
-            return await SendCommandAsync(KeyenceCommands.CANCEL_AUTO_CALIBRATION);
+            await SendCommandAsync(KeyenceCommands.CANCEL_AUTO_CALIBRATION);
         }
 
-        public async Task<KeyenceResponse> CheckAutoCalibrationResultAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task CheckAutoCalibrationResultAsync()
         {
             // Check Auto Calibration Result (자동 캘리브레이션 결과 확인)
-            return await SendCommandAsync(KeyenceCommands.CHECK_AUTO_CALIBRATION_RESULT);
+            await SendCommandAsync(KeyenceCommands.CHECK_AUTO_CALIBRATION_RESULT);
         }
 
-        public async Task<KeyenceResponse> TriggerAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task TriggerAsync()
         {
             // Trigger 1 (트리거 1 실행)
-            return await SendCommandAsync(KeyenceCommands.TRIGGER_1);
+            await SendCommandAsync(KeyenceCommands.TRIGGER_1);
         }
 
-        public async Task<KeyenceResponse> ResetErrorAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ResetErrorAsync()
         {
             // Clear Error (에러 클리어)
-            return await SendCommandAsync(KeyenceCommands.CLEAR_ERROR);
+            await SendCommandAsync(KeyenceCommands.CLEAR_ERROR);
         }
 
-        public async Task<KeyenceResponse> GetErrorAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task GetErrorAsync()
         {
             // Note: There is no direct "GET_ERROR" command in Keyence.
             // Use READ_RUN_SETUP_MODE to check status instead
-            return await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
+            await SendCommandAsync(KeyenceCommands.READ_RUN_SETUP_MODE);
         }
 
-        public async Task<KeyenceResponse> ChangeSceneAsync(int sceneNumber)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ChangeSceneAsync(int sceneNumber)
         {
             // Change Scene by switching program (프로그램 전환을 통한 씬 변경)
             // Format: PW,<SD Card No>,<Program No>
-            return await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},1,{sceneNumber:D3}");
+            await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},1,{sceneNumber:D3}");
         }
 
-        public async Task<KeyenceResponse> ChangeBankAsync(int bankNumber)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ChangeBankAsync(int bankNumber)
         {
             // Change Bank by switching recipe (레시피 전환을 통한 뱅크 변경)
             // Format: RPW,<Recipe No>
-            return await SendCommandAsync($"{KeyenceCommands.CHANGE_RECIPE_NO},{bankNumber}");
+            await SendCommandAsync($"{KeyenceCommands.CHANGE_RECIPE_NO},{bankNumber}");
         }
 
-        public async Task<KeyenceResponse> SwitchToRunModeAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task SwitchToRunModeAsync()
         {
             // Switch to Run Mode (런 모드로 전환)
-            return await SendCommandAsync(KeyenceCommands.SWITCH_RUN_MODE);
+            await SendCommandAsync(KeyenceCommands.SWITCH_RUN_MODE);
         }
 
-        public async Task<KeyenceResponse> SwitchToSetupModeAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task SwitchToSetupModeAsync()
         {
             // Switch to Setup Mode (셋업 모드로 전환)
-            return await SendCommandAsync(KeyenceCommands.SWITCH_SETUP_MODE);
+            await SendCommandAsync(KeyenceCommands.SWITCH_SETUP_MODE);
         }
 
-        public async Task<KeyenceResponse> ResetControllerAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ResetControllerAsync()
         {
             // Reset Controller (컨트롤러 리셋)
-            return await SendCommandAsync(KeyenceCommands.RESET);
+            await SendCommandAsync(KeyenceCommands.RESET);
         }
 
-        public async Task<KeyenceResponse> RestartControllerAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task RestartControllerAsync()
         {
             // Restart Controller (컨트롤러 재시작)
-            return await SendCommandAsync(KeyenceCommands.RESTART);
+            await SendCommandAsync(KeyenceCommands.RESTART);
         }
 
-        public async Task<KeyenceResponse> SaveSettingsAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task SaveSettingsAsync()
         {
             // Save Settings (설정 저장)
-            return await SendCommandAsync(KeyenceCommands.SETTING_SAVE);
+            await SendCommandAsync(KeyenceCommands.SETTING_SAVE);
         }
 
-        public async Task<KeyenceResponse> SwitchProgramAsync(int sdCardNo, int programNo)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task SwitchProgramAsync(int sdCardNo, int programNo)
         {
             // Switch Program (프로그램 전환)
-            return await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},{sdCardNo},{programNo:D3}");
+            await SendCommandAsync($"{KeyenceCommands.SWITCH_PROGRAM_NO},{sdCardNo},{programNo:D3}");
         }
 
-        public async Task<KeyenceResponse> ReadProgramNoAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ReadProgramNoAsync()
         {
             // Read Current Program Number (현재 프로그램 번호 읽기)
-            return await SendCommandAsync(KeyenceCommands.PROGRAM_NO_READOUT);
+            await SendCommandAsync(KeyenceCommands.PROGRAM_NO_READOUT);
         }
 
-        public async Task<KeyenceResponse> ReadVariableAsync(string variableName)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ReadVariableAsync(string variableName)
         {
             // Read Variable (변수 읽기)
-            return await SendCommandAsync($"{KeyenceCommands.READ_FROM_VARIABLE},{variableName}");
+            await SendCommandAsync($"{KeyenceCommands.READ_FROM_VARIABLE},{variableName}");
         }
 
-        public async Task<KeyenceResponse> WriteVariableAsync(string variableName, double value)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task WriteVariableAsync(string variableName, double value)
         {
             // Write Variable (변수 쓰기)
-            return await SendCommandAsync($"{KeyenceCommands.WRITE_TO_VARIABLE},{variableName},{value}");
+            await SendCommandAsync($"{KeyenceCommands.WRITE_TO_VARIABLE},{variableName},{value}");
         }
 
-        public async Task<KeyenceResponse> ReadIntegerVariableAsync(string variableName)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ReadIntegerVariableAsync(string variableName)
         {
             // Read Integer Variable (정수 변수 읽기)
-            return await SendCommandAsync($"{KeyenceCommands.INTEGER_READ_FROM_VARIABLE},{variableName}");
+            await SendCommandAsync($"{KeyenceCommands.INTEGER_READ_FROM_VARIABLE},{variableName}");
         }
 
-        public async Task<KeyenceResponse> WriteIntegerVariableAsync(string variableName, int value)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task WriteIntegerVariableAsync(string variableName, int value)
         {
             // Write Integer Variable (정수 변수 쓰기)
-            return await SendCommandAsync($"{KeyenceCommands.INTEGER_WRITE_TO_VARIABLE},{variableName},{value}");
+            await SendCommandAsync($"{KeyenceCommands.INTEGER_WRITE_TO_VARIABLE},{variableName},{value}");
         }
 
-        public async Task<KeyenceResponse> EnableTriggerInputAsync(bool enable)
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task EnableTriggerInputAsync(bool enable)
         {
             // Enable/Disable Trigger Input (트리거 입력 활성화/비활성화)
             int value = enable ? 1 : 0;
-            return await SendCommandAsync($"{KeyenceCommands.ENABLE_DISABLE_TRIGGER_INPUT},{value}");
+            await SendCommandAsync($"{KeyenceCommands.ENABLE_DISABLE_TRIGGER_INPUT},{value}");
         }
 
-        public async Task<KeyenceResponse> ReadTriggerAcceptanceAsync()
+        /// <summary>
+        /// 응답은 DataReceived 이벤트로 수신됨
+        /// </summary>
+        public async Task ReadTriggerAcceptanceAsync()
         {
             // Read Trigger Acceptance Status (트리거 수신 상태 읽기)
-            return await SendCommandAsync(KeyenceCommands.READ_TRIGGER_ACCEPTANCE);
+            await SendCommandAsync(KeyenceCommands.READ_TRIGGER_ACCEPTANCE);
+        }
+
+        /// <summary>
+        /// 백그라운드에서 키엔스로부터의 데이터를 계속 대기
+        /// </summary>
+        public async Task StartListeningAsync()
+        {
+            if (isListening)
+            {
+                Console.WriteLine("Already listening");
+                return;
+            }
+
+            if (!IsConnected)
+                throw new InvalidOperationException("Not connected to Keyence controller");
+
+            isListening = true;
+            listeningCts = new CancellationTokenSource();
+
+            listeningTask = ListenerWorkerAsync(listeningCts.Token);
+            await Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 백그라운드 리스너 워커 - 계속해서 키엔스로부터 데이터를 읽음
+        /// </summary>
+        private async Task ListenerWorkerAsync(CancellationToken cancellationToken)
+        {
+            byte[] buffer = new byte[1024];
+
+            try
+            {
+                while (!cancellationToken.IsCancellationRequested && isListening)
+                {
+                    try
+                    {
+                        int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length, cancellationToken);
+
+                        if (bytesRead == 0)
+                        {
+                            // 연결 끊김
+                            Console.WriteLine("Connection closed by server");
+                            isConnected = false;
+                            isListening = false;
+                            break;
+                        }
+
+                        string rawData = Encoding.ASCII.GetString(buffer, 0, bytesRead).Trim();
+
+                        // 데이터 수신 이벤트 발생
+                        OnDataReceived(new KeyenceDataReceivedEventArgs
+                        {
+                            RawData = rawData,
+                            ReceivedTime = DateTime.Now,
+                            ParsedData = rawData.Split(',')
+                        });
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        // 취소 요청 받음
+                        break;
+                    }
+                    catch (IOException ex)
+                    {
+                        Console.WriteLine($"Connection error in listener: {ex.Message}");
+                        isConnected = false;
+                        isListening = false;
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected error in listener: {ex.Message}");
+                isListening = false;
+            }
+        }
+
+        /// <summary>
+        /// DataReceived 이벤트 발생
+        /// </summary>
+        protected virtual void OnDataReceived(KeyenceDataReceivedEventArgs e)
+        {
+            DataReceived?.Invoke(this, e);
         }
 
         public void Dispose()
         {
+            StopListeningAsync().Wait();
             Disconnect();
             stream?.Dispose();
             tcpClient?.Dispose();
+            listeningCts?.Dispose();
         }
     }
 

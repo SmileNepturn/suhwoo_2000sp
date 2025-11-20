@@ -488,7 +488,7 @@ namespace SW25.GUI
             this.btnLightDisconnect.Text = "Disconnect";
             this.btnLightDisconnect.UseVisualStyleBackColor = false;
             this.btnLightDisconnect.Click += new System.EventHandler(this.BtnLightDisconnect_Click);
-            //
+            // 
             // btnLightConnect
             // 
             this.btnLightConnect.BackColor = System.Drawing.Color.LightGray;
@@ -505,7 +505,7 @@ namespace SW25.GUI
             this.btnLightConnect.Text = "Connect";
             this.btnLightConnect.UseVisualStyleBackColor = false;
             this.btnLightConnect.Click += new System.EventHandler(this.BtnLightConnect_Click);
-            //
+            // 
             // label9
             // 
             this.label9.BackColor = System.Drawing.Color.DarkGray;
@@ -618,7 +618,7 @@ namespace SW25.GUI
             this.btn_AllOff.Text = "Light Off";
             this.btn_AllOff.UseVisualStyleBackColor = false;
             this.btn_AllOff.Click += new System.EventHandler(this.BtnAllOff_Click);
-            //
+            // 
             // btn_AllOn
             // 
             this.btn_AllOn.BackColor = System.Drawing.Color.LightGray;
@@ -635,7 +635,7 @@ namespace SW25.GUI
             this.btn_AllOn.Text = "Light On";
             this.btn_AllOn.UseVisualStyleBackColor = false;
             this.btn_AllOn.Click += new System.EventHandler(this.BtnAllOn_Click);
-            //
+            // 
             // trackBar_Light
             // 
             this.trackBar_Light.Location = new System.Drawing.Point(38, 292);
@@ -645,7 +645,7 @@ namespace SW25.GUI
             this.trackBar_Light.TabIndex = 521;
             this.trackBar_Light.TickStyle = System.Windows.Forms.TickStyle.None;
             this.trackBar_Light.ValueChanged += new System.EventHandler(this.TrackBar_Light_ValueChanged);
-            //
+            // 
             // txt_Light_Value
             // 
             this.txt_Light_Value.BackColor = System.Drawing.Color.White;
@@ -664,7 +664,7 @@ namespace SW25.GUI
             this.txt_Light_Value.Text = "0";
             this.txt_Light_Value.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txt_Light_Value.TextChanged += new System.EventHandler(this.TxtLightValue_TextChanged);
-            //
+            // 
             // label16
             // 
             this.label16.BackColor = System.Drawing.Color.DimGray;

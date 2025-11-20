@@ -50,12 +50,8 @@ namespace SwTools.Vision.Keyence
 
                 await Task.Delay(2000);
 
-                string result = await _visionManager.GetInspectionResultAsync("DM200");
-                if (result != null)
-                {
-                    Console.WriteLine($"Inspection result: {result}");
-                    Console.WriteLine($"Judgment: {(result == "0" ? "OK" : "NG")}");
-                }
+                await _visionManager.GetInspectionResultAsync("DM200");
+                Console.WriteLine("Inspection result read command sent - check DataReceived event for response");
 
                 return true;
             }
@@ -109,8 +105,8 @@ namespace SwTools.Vision.Keyence
                     string[] resultRegisters = { "DM200", "DM201", "DM202" };
                     foreach (string register in resultRegisters)
                     {
-                        string value = await _visionManager.ReadDeviceValueAsync(register);
-                        Console.WriteLine($"{register}: {value}");
+                        await _visionManager.ReadDeviceValueAsync(register);
+                        Console.WriteLine($"{register}: read command sent");
                     }
 
                     await Task.Delay(1000);
@@ -146,17 +142,8 @@ namespace SwTools.Vision.Keyence
                     await _visionManager.TriggerInspectionAsync();
                     await Task.Delay(2000);
 
-                    string result = await _visionManager.GetInspectionResultAsync();
-                    if (result == "0")
-                    {
-                        okCount++;
-                        Console.WriteLine($"Inspection {i + 1}: OK");
-                    }
-                    else
-                    {
-                        ngCount++;
-                        Console.WriteLine($"Inspection {i + 1}: NG (Result: {result})");
-                    }
+                    await _visionManager.GetInspectionResultAsync();
+                    Console.WriteLine($"Inspection {i + 1}: read command sent - check DataReceived for result");
 
                     await Task.Delay(500);
                 }
@@ -194,8 +181,8 @@ namespace SwTools.Vision.Keyence
 
                 if (connected)
                 {
-                    string status = await manager.GetControllerStatusAsync();
-                    Console.WriteLine($"Controller status: {status}");
+                    await manager.GetControllerStatusAsync();
+                    Console.WriteLine($"Controller status request sent");
                     manager.Disconnect();
                 }
 
@@ -214,10 +201,10 @@ namespace SwTools.Vision.Keyence
                 await manager.TriggerInspectionAsync();
                 await Task.Delay(2000);
 
-                string result = await manager.GetInspectionResultAsync();
+                await manager.GetInspectionResultAsync();
                 manager.Disconnect();
 
-                return result;
+                return "Command sent - check DataReceived for result";
             }
         }
 

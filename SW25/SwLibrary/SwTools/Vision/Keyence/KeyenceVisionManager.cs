@@ -12,6 +12,11 @@ namespace SwTools.Vision.Keyence
         public bool IsConnected => _client?.IsConnected ?? false;
         public string StatusMessage { get; private set; } = "Not initialized";
 
+        /// <summary>
+        /// 내부 KeyenceEthernetClient 접근 (리스너 제어용)
+        /// </summary>
+        public KeyenceEthernetClient Client => _client;
+
         public KeyenceVisionManager(KeyenceConnectionSettings settings)
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
@@ -111,6 +116,9 @@ namespace SwTools.Vision.Keyence
             }
         }
 
+        /// <summary>
+        /// 검사 트리거 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> TriggerInspectionAsync()
         {
             if (!IsConnected)
@@ -121,9 +129,9 @@ namespace SwTools.Vision.Keyence
 
             try
             {
-                var response = await _client.TriggerAsync();
-                StatusMessage = response.IsSuccess ? "Inspection trigger successful" : $"Inspection trigger failed: {response.ErrorMessage}";
-                return response.IsSuccess;
+                await _client.TriggerAsync();
+                StatusMessage = "Inspection trigger sent";
+                return true;
             }
             catch (Exception ex)
             {
@@ -132,27 +140,33 @@ namespace SwTools.Vision.Keyence
             }
         }
 
-        public async Task<string> GetInspectionResultAsync(string resultRegister = "DM200")
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
+        public async Task<bool> GetInspectionResultAsync(string resultRegister = "DM200")
         {
             if (!IsConnected)
             {
                 StatusMessage = "Not connected";
-                return null;
+                return false;
             }
 
             try
             {
-                string result = await _client.ReadDataAsync(resultRegister);
-                StatusMessage = "Inspection result read successful";
-                return result;
+                await _client.ReadDataAsync(resultRegister);
+                StatusMessage = "Inspection result read command sent";
+                return true;
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Inspection result read error: {ex.Message}";
-                return null;
+                return false;
             }
         }
 
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> ChangeSceneAsync(int sceneNumber)
         {
             if (!IsConnected)
@@ -163,9 +177,9 @@ namespace SwTools.Vision.Keyence
 
             try
             {
-                var response = await _client.ChangeSceneAsync(sceneNumber);
-                StatusMessage = response.IsSuccess ? $"Changed to Scene {sceneNumber} successfully" : $"Change scene failed: {response.ErrorMessage}";
-                return response.IsSuccess;
+                await _client.ChangeSceneAsync(sceneNumber);
+                StatusMessage = $"Change to Scene {sceneNumber} command sent";
+                return true;
             }
             catch (Exception ex)
             {
@@ -174,6 +188,9 @@ namespace SwTools.Vision.Keyence
             }
         }
 
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> SetControllerModeAsync(ControllerMode mode)
         {
             if (!IsConnected)
@@ -188,24 +205,21 @@ namespace SwTools.Vision.Keyence
                 switch (mode)
                 {
                     case ControllerMode.Run:
-                        // Use SWITCH_RUN_MODE instead of RUN_MODE
                         modeCommand = KeyenceCommands.SWITCH_RUN_MODE;
                         break;
                     case ControllerMode.Program:
-                        // Use SWITCH_SETUP_MODE for program/setup mode
                         modeCommand = KeyenceCommands.SWITCH_SETUP_MODE;
                         break;
                     case ControllerMode.Stop:
-                        // Use RESET for stop mode
                         modeCommand = KeyenceCommands.RESET;
                         break;
                     default:
                         throw new ArgumentException("Invalid controller mode");
                 }
 
-                bool success = await _client.SetControllerModeAsync(modeCommand);
-                StatusMessage = success ? $"Controller mode successfully changed to {mode}" : "Controller mode change failed";
-                return success;
+                await _client.SetControllerModeAsync(modeCommand);
+                StatusMessage = $"Controller mode change command sent for {mode}";
+                return true;
             }
             catch (Exception ex)
             {
@@ -214,27 +228,33 @@ namespace SwTools.Vision.Keyence
             }
         }
 
-        public async Task<string> GetControllerStatusAsync()
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
+        public async Task<bool> GetControllerStatusAsync()
         {
             if (!IsConnected)
             {
                 StatusMessage = "Not connected";
-                return null;
+                return false;
             }
 
             try
             {
-                string status = await _client.GetControllerStatusAsync();
-                StatusMessage = "Controller status read successful";
-                return status;
+                await _client.GetControllerStatusAsync();
+                StatusMessage = "Controller status read command sent";
+                return true;
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Controller status read error: {ex.Message}";
-                return null;
+                return false;
             }
         }
 
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> ExecuteAutoCalibrationAsync()
         {
             if (!IsConnected)
@@ -245,17 +265,20 @@ namespace SwTools.Vision.Keyence
 
             try
             {
-                var response = await _client.ExecuteAutoCalibrationAsync();
-                StatusMessage = response.IsSuccess ? "Automatic calibration started" : $"Automatic calibration failed: {response.ErrorMessage}";
-                return response.IsSuccess;
+                await _client.ExecuteAutoCalibrationAsync();
+                StatusMessage = "Auto calibration command sent";
+                return true;
             }
             catch (Exception ex)
             {
-                StatusMessage = $"Automatic calibration error: {ex.Message}";
+                StatusMessage = $"Auto calibration error: {ex.Message}";
                 return false;
             }
         }
 
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> ResetErrorAsync()
         {
             if (!IsConnected)
@@ -266,9 +289,9 @@ namespace SwTools.Vision.Keyence
 
             try
             {
-                var response = await _client.ResetErrorAsync();
-                StatusMessage = response.IsSuccess ? "Error reset successful" : $"Error reset failed: {response.ErrorMessage}";
-                return response.IsSuccess;
+                await _client.ResetErrorAsync();
+                StatusMessage = "Error reset command sent";
+                return true;
             }
             catch (Exception ex)
             {
@@ -277,6 +300,9 @@ namespace SwTools.Vision.Keyence
             }
         }
 
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
         public async Task<bool> WriteDeviceValueAsync(string deviceName, object value)
         {
             if (!IsConnected)
@@ -287,9 +313,9 @@ namespace SwTools.Vision.Keyence
 
             try
             {
-                bool success = await _client.WriteDataAsync(deviceName, value);
-                StatusMessage = success ? $"Successfully wrote {value} to {deviceName}" : $"Write to {deviceName} failed";
-                return success;
+                await _client.WriteDataAsync(deviceName, value);
+                StatusMessage = $"Write command sent for {deviceName}";
+                return true;
             }
             catch (Exception ex)
             {
@@ -298,45 +324,51 @@ namespace SwTools.Vision.Keyence
             }
         }
 
-        public async Task<string> ReadDeviceValueAsync(string deviceName)
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
+        public async Task<bool> ReadDeviceValueAsync(string deviceName)
         {
             if (!IsConnected)
             {
                 StatusMessage = "Not connected";
-                return null;
+                return false;
             }
 
             try
             {
-                string value = await _client.ReadDataAsync(deviceName);
-                StatusMessage = $"Read {deviceName} successful";
-                return value;
+                await _client.ReadDataAsync(deviceName);
+                StatusMessage = $"Read command sent for {deviceName}";
+                return true;
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Read {deviceName} error: {ex.Message}";
-                return null;
+                return false;
             }
         }
 
-        public async Task<KeyenceResponse> SendRawCommandAsync(string command)
+        /// <summary>
+        /// 명령만 전송 (응답은 DataReceived 이벤트로 수신)
+        /// </summary>
+        public async Task<bool> SendRawCommandAsync(string command)
         {
             if (!IsConnected)
             {
                 StatusMessage = "Not connected";
-                return new KeyenceResponse { IsError = true, ErrorMessage = "Not connected" };
+                return false;
             }
 
             try
             {
-                var response = await _client.SendCommandAsync(command);
-                StatusMessage = response.IsSuccess ? $"Command '{command}' execution successful" : $"Command '{command}' execution failed: {response.ErrorMessage}";
-                return response;
+                await _client.SendCommandAsync(command);
+                StatusMessage = $"Command '{command}' sent";
+                return true;
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Command '{command}' execution error: {ex.Message}";
-                return new KeyenceResponse { IsError = true, ErrorMessage = ex.Message };
+                return false;
             }
         }
 
